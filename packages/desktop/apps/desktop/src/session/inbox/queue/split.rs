@@ -43,6 +43,7 @@ pub(crate) struct InboxModule {
     admit_with: fn(&mut App, &str, Prompt, Delivery, bool) -> bool,
     first_queued: fn(&mut App, &str, &str, Vec<String>, bool),
     first_steerable: fn(&App, &str) -> Option<machine::Row>,
+    newest_steerable: fn(&App, &str) -> Option<machine::Row>,
     steer_first: fn(&mut App, &str),
     steer_queued: fn(&mut App, &str, &str),
     queue_pending: fn(&mut App, &str, &str, &mut Tx),
@@ -135,6 +136,7 @@ fn build_module() -> InboxModule {
         admit_with: |s, sid, prompt, delivery, first| opencode_feature_inbox::queue::admit_with(s, sid, prompt, delivery, first),
         first_queued: |s, sid, id, after, force| opencode_feature_inbox::queue::first_queued(s, sid, id, after, force),
         first_steerable: |s, sid| opencode_feature_inbox::queue::first_steerable(s, sid),
+        newest_steerable: |s, sid| opencode_feature_inbox::queue::newest_steerable(s, sid),
         steer_first: |s, sid| opencode_feature_inbox::queue::steer_first(s, sid),
         steer_queued: |s, sid, id| opencode_feature_inbox::queue::steer_queued(s, sid, id),
         queue_pending: |s, sid, id, tx| opencode_feature_inbox::queue::queue_pending(s, sid, id, tx),
@@ -274,6 +276,7 @@ pub(super) fn panel(s: &App, p: &Pal, sid: &str, busy: bool) -> El { dispatch_ui
 pub(super) fn dismiss_row(s: &App, sid: &str, tx: Option<&mut Tx>) { dispatch_ui!(s, opencode_feature_inbox::queue::dismiss_row(s, sid, tx), ui_split::dismiss_row(s, sid, tx)) }
 pub(super) fn flush_descents(s: &mut App, tx: &mut Tx) -> bool { dispatch_ui!(s, opencode_feature_inbox::queue::flush_descents(s, tx), ui_split::flush_descents(s, tx), false) }
 pub(super) fn first_steerable(s: &App, sid: &str) -> Option<machine::Row> { dispatch!(s, first_steerable(s, sid), None) }
+pub(super) fn newest_steerable(s: &App, sid: &str) -> Option<machine::Row> { dispatch!(s, newest_steerable(s, sid), None) }
 pub(super) fn launch_row_steer(s: &App, sid: &str, from: &str, id: &str, target: &str, tx: &mut Tx) { dispatch_ui!(s, opencode_feature_inbox::queue::launch_row_steer(s, sid, from, id, target, tx), ui_split::launch_row_steer(s, sid, from, id, target, tx), tx.instant()) }
 pub(super) fn enqueue_target(s: &mut App, sid: &str, id: &str, tx: &mut Tx) -> EnqueueTarget { dispatch_ui!(s, opencode_feature_inbox::queue::view::enqueue_target(s, sid, id, tx), ui_split::enqueue_target(s, sid, id, tx), None) }
 pub(super) fn enqueue_card(s: &mut App, sid: &str, prompt: &str, file: &str, caption: impl Fn(&Pal) -> El + 'static, tx: &mut Tx) { dispatch_ui!(s, opencode_feature_inbox::queue::transfer::enqueue_card(s, sid, prompt, file, caption, tx), ui_split::enqueue_card(s, sid, prompt, file, caption, tx)) }

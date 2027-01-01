@@ -340,6 +340,15 @@ pub fn first_steerable(host: &dyn QueueHost, session: &str) -> Option<machine::R
     edit::rows(host, session).into_iter().next().filter(|r| !r.pending)
 }
 
+/// The row the queue-then-interrupt gesture steers: the newest queued row (the strip's
+/// last), when no queue change is in flight. [`first_steerable`]'s mirror from the other end.
+pub fn newest_steerable(host: &dyn QueueHost, session: &str) -> Option<machine::Row> {
+    if host.queue_ops().get(session).is_some_and(|q| !matches!(q.state, machine::State::Idle)) {
+        return None;
+    }
+    edit::rows(host, session).into_iter().filter(|r| !r.pending).last()
+}
+
 /// Steers a queued prompt (sends it now when the turn has stopped).
 pub fn steer_queued(host: &mut dyn QueueHost, session: &str, id: &str) {
     #[cfg(target_arch = "wasm32")]

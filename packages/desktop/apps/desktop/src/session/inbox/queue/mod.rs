@@ -98,6 +98,7 @@ pub fn alternate_hint_for_room<H: QueueHost + 'static>(p: &Pal, room_key: &str, 
 pub fn dismiss_row(host: &App, session: &str, tx: Option<&mut Tx>) { split::dismiss_row(host, session, tx); }
 pub fn flush_descents(host: &mut App, tx: &mut Tx) -> bool { split::flush_descents(host, tx) }
 pub fn first_steerable(host: &App, session: &str) -> Option<machine::Row> { split::first_steerable(host, session) }
+pub fn newest_steerable(host: &App, session: &str) -> Option<machine::Row> { split::newest_steerable(host, session) }
 pub fn launch_row_steer(host: &App, session: &str, from: &str, id: &str, target: &str, tx: &mut Tx) { split::launch_row_steer(host, session, from, id, target, tx); }
 pub fn prompt_delivered(host: &mut App, sid: &str, id: &str) -> Option<InboxItem> {
     let item = split::prompt_delivered(host, sid, id);
