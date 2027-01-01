@@ -190,6 +190,9 @@ impl App {
             }
             return;
         }
+        // Queue-then-interrupt: a second plain Enter on the emptied composer escalates the
+        // queue — interrupt the running work and deliver the newest queued prompt into it.
+        if mode == SubmitMode::Default && self.escalate_queue(tx) { return; }
         let typed = !self.composer.text.is_empty();
         rune::marks::mark("send.submit");
         self.record_sent(|s| s.send_prompt(mode, origin, tx));
