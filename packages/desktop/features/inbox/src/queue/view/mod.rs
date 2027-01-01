@@ -251,6 +251,16 @@ fn panel_width_for_rows(has_rows: bool) -> f32 {
         .unwrap_or_else(opencode_ui::style::dock_w)
 }
 
+/// Queue-then-interrupt discoverability hint: `⏎ again to interrupt & send`.
+/// Rendered by the composer dock whenever the session is busy (2027-01-01: moved
+/// out of the queue tray, which only exists once a prompt is queued, so the hint
+/// was invisible in the busy-but-unqueued state where the gesture first matters).
+pub fn escalate_hint(p: &Pal) -> El {
+    hrow().key("queue-escalate-hint").px(6.0).pt(3.0).pb(2.0).gap(5.0).center_y()
+        .child(keycap::chord(p, Bind::Submit.keycaps(), KeycapSize::Sm, KeycapTone::Row))
+        .child(text(opencode_i18n::t!("rune.queue.escalateHint")).font(UI_MED).color(p.faint))
+}
+
 #[inline(never)]
 fn panel_inner(host: &dyn QueueHost, p: &Pal, session: &str, busy: bool, ops: &dyn QueuePanelOps) -> El {
     // Keep all reactive `Tracked` reads and `RowReveals` mutations outside `rune::memo` (which
@@ -366,15 +376,7 @@ fn build_panel(host: &dyn QueueHost, p: &Pal, session: &str, busy: bool, ops: &d
         let label = opencode_i18n::plural!("session.queue.count", n).to_uppercase();
         tray = tray.child(hrow().key("queue-count").px(6.0).pt(4.0).pb(1.0).child(odometer_reduced(format!("queue-count-{session}"), label, n as f64, LABEL, p.muted, host.reduced_motion())));
     }
-    // Queue-then-interrupt: the gesture's discoverability hint. `busy` arrives from dock.rs as
-    // `has_queue && busy`, and is already a panel_version input, so no memo change is needed.
-    if busy {
-        tray = tray.child(
-            hrow().key("queue-escalate-hint").px(6.0).pt(3.0).pb(2.0).gap(5.0).center_y()
-                .child(keycap::chord(p, Bind::Submit.keycaps(), KeycapSize::Sm, KeycapTone::Row))
-                .child(text(opencode_i18n::t!("rune.queue.escalateHint")).font(UI_MED).color(p.faint)),
-        );
-    }
+
     // Keep the viewport active even at zero overflow. On 5 → 4 the
     // scroll range must clamp to zero before a fifth row can appear again.
     let viewport = col().key("queue-scroll").w_full().h(list_h)

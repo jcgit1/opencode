@@ -34,7 +34,7 @@ pub use run::{QueueJob, QueueReply, RewriteTask, Run, Runs, apply_reply, execute
 pub use sync::{apply_inbox, inbox_landed, inbox_listed, prompt_delivered, prompt_delivered_landed, settle_inbox};
 pub(crate) use sync::sync_queue;
 pub use transfer::{Descent, flush as flush_descents};
-pub use view::{RowReveals, alternate_hint, alternate_hint_for_room, launch_row_steer, panel, pending_label, row_key, row_key_id};
+pub use view::{RowReveals, alternate_hint, alternate_hint_for_room, escalate_hint, launch_row_steer, panel, pending_label, row_key, row_key_id};
 
 use crate::send_failed::{self, SendFailedHost, Sent, State as SendState};
 use machine::{Effect, Event, Operation, Stage};

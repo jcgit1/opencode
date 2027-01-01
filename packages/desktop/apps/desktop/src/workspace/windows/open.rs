@@ -597,6 +597,10 @@ fn window_with_boot(mut w: Window, frame: Option<Frame>, boot: BootHandoff) -> W
     let app = app
         .on_ready(move |_| {
             let Some(ready) = ready_handle.take() else { return };
+            // Linux: the tray host shows a blank placeholder until the app registers its icon;
+            // the first window ready claims it once and holds it for the app's lifetime.
+            #[cfg(target_os = "linux")]
+            super::tray::create_at_startup(ready.clone());
             // Stream batches wake the window for a quiet poll, which draws only what they change.
             let wake = crate::launch::inbox_waker(ready.clone());
             // The web has no browser engine: nothing for its messages to wake.

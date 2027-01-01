@@ -681,13 +681,24 @@ pub(in crate::shell::view) fn composer_dock_with(
     // A session whose folder is gone shows its card in the composer's place, and nothing
     // over it (`region.tsx`: `above` hides while `missing()`).
     let queue = match rune::Tracked::untracked(&s.route) {
-        Route::Session { id, .. } if !missing => Some(rune::region_with("queue-room", queue_stamp, || {
-            col()
+        Route::Session { id, .. } if !missing => {
+            // Queue-then-interrupt hint lives outside the memoized `queue-room` region so it
+            // tracks `busy` directly: visible while the session works on another prompt,
+            // before anything is queued (2027-01-01).
+            let hint = s.busy(id).then(|| crate::queue::escalate_hint(p));
+            Some(col()
                 .transition(Transition::none())
                 .w_full()
                 .items_center()
-                .child(crate::queue::panel(s, p, id, has_queue && s.busy(id)))
-        })),
+                .children(hint)
+                .child(rune::region_with("queue-room", queue_stamp, || {
+                    col()
+                        .transition(Transition::none())
+                        .w_full()
+                        .items_center()
+                        .child(crate::queue::panel(s, p, id, has_queue && s.busy(id)))
+                })))
+        }
         _ => None,
     };
     let above = (has_go_limit || free_limited).then(|| {
