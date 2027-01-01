@@ -346,7 +346,7 @@ pub fn newest_steerable(host: &dyn QueueHost, session: &str) -> Option<machine::
     if host.queue_ops().get(session).is_some_and(|q| !matches!(q.state, machine::State::Idle)) {
         return None;
     }
-    edit::rows(host, session).into_iter().filter(|r| !r.pending).last()
+    edit::rows(host, session).into_iter().rfind(|r| !r.pending)
 }
 
 /// Steers a queued prompt (sends it now when the turn has stopped).

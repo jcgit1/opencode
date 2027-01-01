@@ -371,7 +371,7 @@ fn build_panel(host: &dyn QueueHost, p: &Pal, session: &str, busy: bool, ops: &d
     if busy {
         tray = tray.child(
             hrow().key("queue-escalate-hint").px(6.0).pt(3.0).pb(2.0).gap(5.0).center_y()
-                .child(keycap::chord(p, &Bind::Submit.keycaps(), KeycapSize::Sm, KeycapTone::Row))
+                .child(keycap::chord(p, Bind::Submit.keycaps(), KeycapSize::Sm, KeycapTone::Row))
                 .child(text(opencode_i18n::t!("rune.queue.escalateHint")).font(UI_MED).color(p.faint)),
         );
     }
