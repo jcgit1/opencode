@@ -87,6 +87,7 @@ pub fn has_rows(host: &App, session: &str) -> bool {
     }
 }
 pub fn panel(host: &App, p: &Pal, session: &str, busy: bool) -> El { split::panel(host, p, session, busy) }
+pub fn escalate_hint(p: &Pal) -> El { opencode_feature_inbox::queue::escalate_hint(p) }
 
 pub fn alternate_hint_for_room<H: QueueHost + 'static>(p: &Pal, room_key: &str, sm: bool, steer: bool, has_queue: bool) -> Option<El> {
     #[cfg(not(all(target_arch = "wasm32", rune_wasm_split)))]
