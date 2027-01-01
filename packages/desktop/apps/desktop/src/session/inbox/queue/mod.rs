@@ -98,6 +98,7 @@ pub fn alternate_hint_for_room<H: QueueHost + 'static>(p: &Pal, room_key: &str, 
 pub fn dismiss_row(host: &App, session: &str, tx: Option<&mut Tx>) { split::dismiss_row(host, session, tx); }
 pub fn flush_descents(host: &mut App, tx: &mut Tx) -> bool { split::flush_descents(host, tx) }
 pub fn first_steerable(host: &App, session: &str) -> Option<machine::Row> { split::first_steerable(host, session) }
+pub fn newest_steerable(host: &App, session: &str) -> Option<machine::Row> { split::newest_steerable(host, session) }
 pub fn launch_row_steer(host: &App, session: &str, from: &str, id: &str, target: &str, tx: &mut Tx) { split::launch_row_steer(host, session, from, id, target, tx); }
 pub fn prompt_delivered(host: &mut App, sid: &str, id: &str) -> Option<InboxItem> {
     let item = split::prompt_delivered(host, sid, id);
@@ -467,6 +468,22 @@ impl App {
     pub fn first_queued(&mut self, session: &str, id: &str, after: Vec<String>, force: bool) { split::first_queued(self, session, id, after, force); }
     pub fn steer_first_queued(&mut self, session: &str) { split::steer_first(self, session); }
     pub fn steer_queued(&mut self, session: &str, id: &str) { split::steer_queued(self, session, id); }
+    /// Queue-then-interrupt: the second plain Enter on an emptied composer while the session is
+    /// busy. Flips the newest queued prompt to Steer, then stops the running work with `resume`,
+    /// so the server delivers it into the successor run (`stop.rs` header). Returns false when
+    /// any guard fails; the caller's normal empty-Enter no-op stands then.
+    pub fn escalate_queue(&mut self, tx: &mut Tx) -> bool {
+        if self.kernel.slots.get(&crate::add_menu::ADD_MENU).shell() { return false; }
+        let Route::Session { id, .. } = (*self.route).clone() else { return false };
+        if !self.busy(&id) || self.stops.pending(&id) || self.opening.is_some() || self.dock_shown() { return false; }
+        if !self.composer_draft_is_empty() || !self.composer_ext.attach.context.is_empty() { return false; }
+        let Some(row) = newest_steerable(self, &id) else { return false };
+        let from = crate::queue::row_key(crate::queue::QueueHost::queue_ops(self).get(&id), &row);
+        crate::queue::launch_row_steer(self, &id, &from, &row.id, &row.steer_target_key(), tx);
+        self.steer_queued(&id, &row.id);
+        self.stop_tx(tx);
+        true
+    }
     pub fn queue_pending(&mut self, session: &str, id: &str, tx: &mut Tx) { split::queue_pending(self, session, id, tx); }
     pub fn withdraw(&mut self, session: &str, id: &str, tx: &mut Tx) { split::withdraw(self, session, id, tx); }
     pub(crate) fn unwithdraw(&mut self, session: &str, removed: Removed) { split::unwithdraw(self, session, removed); }
