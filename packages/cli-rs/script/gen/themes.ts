@@ -12,8 +12,8 @@ const themes = [
     document: parseTheme(source, name, { newDesigns: true }),
     mini: parseTheme(source, name),
   })),
-  { name: "opencode", document: getOpenCodeTheme() },
-  { name: "opencode-classic", document: getOpenCodeClassicTheme() },
+  { name: "lm9-opencode", document: getOpenCodeTheme() },
+  { name: "lm9-opencode-classic", document: getOpenCodeClassicTheme() },
 ]
 
 // One theme per line keeps the committed file small and its diffs readable.

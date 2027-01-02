@@ -4,7 +4,7 @@
 
 use std::collections::{HashMap, HashSet};
 
-use opencode_kit::servers::ServerKey;
+use lm9_opencode_kit::servers::ServerKey;
 use rune::Tracked;
 
 use crate::{App, Route};

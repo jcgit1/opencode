@@ -1,5 +1,5 @@
-//! Per-session transcript edit ledger re-exported from `opencode_runtime::transcript_edits`.
+//! Per-session transcript edit ledger re-exported from `lm9_opencode_runtime::transcript_edits`.
 
-pub(crate) use opencode_runtime::transcript_edits::TranscriptEdits;
+pub(crate) use lm9_opencode_runtime::transcript_edits::TranscriptEdits;
 
 mod versions;

@@ -10,9 +10,9 @@ use std::io::{self, ErrorKind};
 use std::ops::Bound;
 use std::path::{Path, PathBuf};
 
-use opencode_util::bundle::SERVER;
-use opencode_util::rng::SplitMix64;
-use opencode_util::temp::tempdir;
+use lm9_opencode_util::bundle::SERVER;
+use lm9_opencode_util::rng::SplitMix64;
+use lm9_opencode_util::temp::tempdir;
 
 use super::{CLIENT, Failure, Fs, OLD, SERVER_VERSION, SWEEP, lock, replace, sweep, sweep_if_idle};
 
@@ -244,7 +244,7 @@ fn version(number: u8) -> Files {
 /// Files of the user's in the install folder, which nothing may touch: theirs, a backup a failed upgrade kept, and a
 /// folder that only looks temporary.
 fn user() -> Files {
-    let files = [("notes.txt", "the user's"), ("opencode-native-backup-0/opencode", "kept"), (".tmp-1/x", "not ours")];
+    let files = [("notes.txt", "the user's"), ("lm9-opencode-native-backup-0/opencode", "kept"), (".tmp-1/x", "not ours")];
     files.into_iter().map(|(path, data)| (path.into(), data.into())).collect()
 }
 

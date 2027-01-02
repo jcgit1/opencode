@@ -139,7 +139,7 @@ pub struct Loader {
     /// The global cache directory TS installs packages into (`~/.cache/opencode`), where a target named by npm
     /// package is found ([`npm::resolve`]), and nothing installed.
     npm: Option<PathBuf>,
-    /// The TUI parts of the active server plugins, and the `plugins` entries of the user's global opencode config,
+    /// The TUI parts of the active server plugins, and the `plugins` entries of the user's global lm9-opencode config,
     /// which vouch for the parts they name.
     server: RefCell<(Vec<ServerPart>, Vec<String>)>,
     /// Cache the resolved entry while the spec remains configured. Installing a newer generation must not move a
@@ -162,10 +162,10 @@ fn real(path: &Path) -> Option<PathBuf> {
     std::fs::canonicalize(path).ok().map(plain)
 }
 
-/// `path` without a verbatim prefix ([`opencode_util::path::strip_verbatim`]).
+/// `path` without a verbatim prefix ([`lm9_opencode_util::path::strip_verbatim`]).
 fn plain(path: PathBuf) -> PathBuf {
     match path.to_str() {
-        Some(text) => PathBuf::from(opencode_util::path::strip_verbatim(text).into_owned()),
+        Some(text) => PathBuf::from(lm9_opencode_util::path::strip_verbatim(text).into_owned()),
         None => path,
     }
 }
@@ -269,8 +269,8 @@ impl Loader {
     }
 
     /// Replaces the TUI parts of the server's plugins, after the server listed its plugins, and the `plugins` entries
-    /// of the user's own configuration as written, in order and removals included: the global opencode config's
-    /// (`opencode.json`, then `opencode.jsonc`, in the config directory), then `cli.json`'s;
+    /// of the user's own configuration as written, in order and removals included: the global lm9-opencode config's
+    /// (`lm9-opencode.json`, then `lm9-opencode.jsonc`, in the config directory), then `cli.json`'s;
     /// the next [`Loader::reconcile`] applies them. They load on the JS host only. Whether either changed.
     pub fn set_server(&self, parts: Vec<ServerPart>, user: Vec<String>) -> bool {
         let next = (parts, user);
@@ -280,12 +280,12 @@ impl Loader {
     }
 
     /// Replaces the `plugins` entries of the user's own configuration ([`Loader::set_server`]), after `cli.json` or the
-    /// global opencode config changed.
+    /// global lm9-opencode config changed.
     pub fn set_user(&self, user: Vec<String>) {
         self.server.borrow_mut().1 = user;
     }
 
-    /// The global config directory, which holds `cli.json` and the global opencode config.
+    /// The global config directory, which holds `cli.json` and the global lm9-opencode config.
     pub fn config_dir(&self) -> &Path {
         &self.config_dir
     }
@@ -1067,7 +1067,7 @@ fn identity(file: &Path) -> Option<(u64, u64)> {
     }
     #[cfg(windows)]
     {
-        opencode_util::win::file_index(file).ok().map(|index| (0, index))
+        lm9_opencode_util::win::file_index(file).ok().map(|index| (0, index))
     }
     #[cfg(not(any(unix, windows)))]
     {
@@ -1132,7 +1132,7 @@ pub fn discover(directories: &[PathBuf]) -> Vec<PathBuf> {
 /// absolute too and takes `directory`'s drive.
 pub fn local_source(target: &str, directory: &Path) -> Option<PathBuf> {
     let path = if target.starts_with("file://") {
-        opencode_api_types::js::parse_url(target).ok()?.to_file_path().ok()?
+        lm9_opencode_api_types::js::parse_url(target).ok()?.to_file_path().ok()?
     } else if target.starts_with("./")
         || target.starts_with("../")
         || (cfg!(windows) && (target.starts_with(".\\") || target.starts_with("..\\")))

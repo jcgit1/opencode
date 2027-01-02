@@ -53,7 +53,7 @@ const packages = new Map(
   ]),
 )
 const linked = new Set(
-  cargo("tree", "--locked", "-p", "opencode-cli", "-e", "normal", "--target", target, "--prefix", "none", "-f", "{p}")
+  cargo("tree", "--locked", "-p", "lm9-opencode-cli", "-e", "normal", "--target", target, "--prefix", "none", "-f", "{p}")
     .trim()
     .split("\n")
     .map((line) => line.split(" (")[0]),
@@ -89,7 +89,7 @@ const sections = [...covers].map(([text, users]) => `${[...users].sort().join("\
 await Bun.write(
   path.join(directory, "THIRD-PARTY-NOTICES.txt"),
   [
-    `Third-party notices for opencode-native (${target})\n\nEach section names what it covers, then gives the licence text. OpenTUI's native library has its own in licenses/,\nand the Rust standard library in RUST-LIBRARY-NOTICES.html.\n`,
+    `Third-party notices for lm9-opencode-native (${target})\n\nEach section names what it covers, then gives the licence text. OpenTUI's native library has its own in licenses/,\nand the Rust standard library in RUST-LIBRARY-NOTICES.html.\n`,
     ...sections,
   ].join(`\n${"=".repeat(80)}\n`),
 )

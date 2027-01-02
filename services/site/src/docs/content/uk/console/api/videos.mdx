@@ -7,7 +7,7 @@ description: "Створюйте асинхронні відеозавдання
 опитування після того, як провайдер завершить роботу. Запити на створення ніколи не повертають байти відео. Натомість
 [API зображень](/console/api/images) відповідає в одному запиті.
 
-У прикладах використовуються платні моделі з OpenCode Models. Відеозавдання оплачуються з балансу робочого простору.
+У прикладах використовуються платні моделі з LM9 OpenCode Models. Відеозавдання оплачуються з балансу робочого простору.
 Значення JSON моделей у прикладах наведено для ілюстрації. [Каталог моделей](/console/models#video-models) містить
 відеомоделі xAI та їхні ціни. [Актуальний список моделей](/console/api/models#inference-model-lists) повертає кожну
 відеомодель і її поле `api`.
@@ -77,7 +77,7 @@ Grok Imagine API від xAI виконує завдання й повідомл�
 
 ```bash
 curl -X POST "https://opencode.ai/inference/xai/v1/videos/generations" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "grok-imagine-video-1.5",
@@ -129,7 +129,7 @@ curl -X POST "https://opencode.ai/inference/xai/v1/videos/generations" \
 
 ```bash
 curl "https://opencode.ai/inference/xai/v1/videos/req-9f2c1a8b" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY"
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY"
 ```
 
 Відповідь на опитування — це саме завдання, пласке, без обгортки. Поки завдання виконується, воно повідомляє статус і
@@ -154,7 +154,7 @@ curl "https://opencode.ai/inference/xai/v1/videos/req-9f2c1a8b" \
   },
   "usage": {
     "cost": 0.84,
-    "opencode": {
+    "lm9-opencode": {
       "billing_source": "balance",
       "list_cost": 0.84,
       "tokens": {
@@ -203,7 +203,7 @@ OpenRouter виконує завдання Seedance і Veo. Запит на ст
 
 ```bash
 curl -X POST "https://opencode.ai/inference/openrouter/api/v1/videos" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "veo-3.1",
@@ -264,7 +264,7 @@ curl -X POST "https://opencode.ai/inference/openrouter/api/v1/videos" \
 
 ```bash
 curl "https://opencode.ai/inference/openrouter/api/v1/videos/gen-vid-01HZX9Q2R7" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY"
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY"
 ```
 
 Запущене завдання повідомляє свій статус і може повідомляти поступ і подробицю статусу.
@@ -290,7 +290,7 @@ URL-адрес дорівнює кількості результатів, і к
   "expires_at": 1787086400,
   "usage": {
     "cost": 3.2,
-    "opencode": {
+    "lm9-opencode": {
       "billing_source": "balance",
       "list_cost": 3.2,
       "tokens": {
@@ -307,13 +307,13 @@ URL-адрес дорівнює кількості результатів, і к
 }
 ```
 
-`usage` повідомляє оплачену вартість і той самий блок `opencode`, що й у прикладі xAI. Завантажте результат тим самим
+`usage` повідомляє оплачену вартість і той самий блок `lm9-opencode`, що й у прикладі xAI. Завантажте результат тим самим
 ключем. Шлях вмісту повертає `404`, доки не завершиться розрахунок за завдання, тож повторіть спробу після того, як
 опитування повідомить `usage`.
 
 ```bash
 curl -L "$CONTENT_URL" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -o clip.mp4
 ```
 
@@ -344,7 +344,7 @@ Gemini Omni використовує API задач Interactions. Запит н�
 
 ```bash
 curl -X POST "https://opencode.ai/inference/google/v1beta/interactions" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gemini-omni-1.2-flash",
@@ -398,7 +398,7 @@ curl -X POST "https://opencode.ai/inference/google/v1beta/interactions" \
 
 ```bash
 curl "https://opencode.ai/inference/google/v1beta/interactions/v1_ChdhcDcyYXFYWkRKLXN6N0lQdktTNTRRYx" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY"
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY"
 ```
 
 Опитування повертає рідну взаємодію. Завершена взаємодія містить відео на кроці `model_output`.
@@ -429,7 +429,7 @@ curl "https://opencode.ai/inference/google/v1beta/interactions/v1_ChdhcDcyYXFYWk
     "total_thought_tokens": 1223,
     "output_tokens_by_modality": [{ "modality": "video", "tokens": 23168 }],
     "cost": 0.29,
-    "opencode": {
+    "lm9-opencode": {
       "billing_source": "balance",
       "list_cost": 0.29,
       "tokens": {
@@ -445,7 +445,7 @@ curl "https://opencode.ai/inference/google/v1beta/interactions/v1_ChdhcDcyYXFYWk
 }
 ```
 
-Опитування після розрахунку додає `cost` і `opencode` до `usage`. `opencode.tokens` для відеозавдання нульовий, а
+Опитування після розрахунку додає `cost` і `lm9-opencode` до `usage`. `opencode.tokens` для відеозавдання нульовий, а
 власні лічильники токенів моделі наведено вище. Декодуйте `steps[].content[].data` з base64 і збережіть `mime_type`.
 
 ```ts
@@ -482,7 +482,7 @@ await writeFile(`clip.${extension}`, bytes)
 
 ```bash
 curl -X POST "https://opencode.ai/inference/google/v1beta/interactions/v1_ChdhcDcyYXFYWkRKLXN6N0lQdktTNTRRYx/cancel" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY"
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY"
 ```
 
 ```json
@@ -538,5 +538,5 @@ curl -X POST "https://opencode.ai/inference/google/v1beta/interactions/v1_ChdhcD
 
 - [Каталог моделей](/console/models#video-models) містить відеомоделі xAI та їхні ціни.
 - [Актуальний список моделей](/console/api/models#inference-model-lists) повертає кожну відеомодель і її поле `api`.
-- [API інференсу](/console/api/inference) описує автентифікацію й спільні поля `cost` та `opencode`.
+- [API інференсу](/console/api/inference) описує автентифікацію й спільні поля `cost` та `lm9-opencode`.
 - [API зображень](/console/api/images) описує синхронні запити зображень.

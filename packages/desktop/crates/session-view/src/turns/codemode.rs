@@ -1,5 +1,5 @@
 //! Code Mode `execute` flattening for the New timeline
-//! (`packages/session-ui/src/timeline-next/codemode.ts`, `opencode#67341`): collapses consecutive
+//! (`packages/session-ui/src/timeline-next/codemode.ts`, `lm9-opencode#67341`): collapses consecutive
 //! identical inner tool calls into a single entry with a `count`, flattens 1..=10 collapsed calls
 //! into synthetic timeline tool parts (attaching script images to the last completed flattened part
 //! and surfacing uncaught script runtime errors as a script error card), and keeps 0-call,
@@ -12,9 +12,9 @@ pub(super) use cache::flatten as shared_execute_parts;
 
 use std::rc::Rc;
 
-pub use opencode_kit::model::{CODEMODE_LLM_TOOL, CODEMODE_SEARCH_TOOL, FLATTEN_THRESHOLD, split_tool_namespace};
-use opencode_kit::model::{Attachment, CollapsedCallStatus, CollapsedCallSummary, ToolPayload, ToolStatus};
-use opencode_ui::virtual_key::format_u64;
+pub use lm9_opencode_kit::model::{CODEMODE_LLM_TOOL, CODEMODE_SEARCH_TOOL, FLATTEN_THRESHOLD, split_tool_namespace};
+use lm9_opencode_kit::model::{Attachment, CollapsedCallStatus, CollapsedCallSummary, ToolPayload, ToolStatus};
+use lm9_opencode_ui::virtual_key::format_u64;
 
 use crate::activity::rules;
 use crate::tools::{Call, strip_ansi};
@@ -57,8 +57,8 @@ fn visible_collapsed<'a>(
 }
 
 /// Flattens an `execute` part into synthetic timeline tool parts when 1..=K collapsed calls are
-/// present (`flattenExecuteParts`, `opencode#67434`), using [`ToolPayload`]'s pre-extracted
-/// [`opencode_kit::model::ExecuteSummary`] so neither parent nor synthetic payloads expand `Value`.
+/// present (`flattenExecuteParts`, `lm9-opencode#67434`), using [`ToolPayload`]'s pre-extracted
+/// [`lm9_opencode_kit::model::ExecuteSummary`] so neither parent nor synthetic payloads expand `Value`.
 pub fn flatten_execute_parts(
     parent_id: &str,
     status: &ToolStatus,
@@ -87,8 +87,8 @@ pub fn flatten_execute_parts(
             CollapsedCallStatus::Error => Some(error.as_deref()
                 .filter(|_| vis.error_owner == Some(index))
                 .map(|report| report.split_once("\n\n").map_or(report, |(cause, _)| cause).to_owned())
-                .unwrap_or_else(|| opencode_i18n::t!("rune.tool.failed", tool = &*call.tool))),
-            CollapsedCallStatus::Interrupted => Some(opencode_i18n::t!("rune.codemode.interrupted").to_owned()),
+                .unwrap_or_else(|| lm9_opencode_i18n::t!("rune.tool.failed", tool = &*call.tool))),
+            CollapsedCallStatus::Interrupted => Some(lm9_opencode_i18n::t!("rune.codemode.interrupted").to_owned()),
             CollapsedCallStatus::Running | CollapsedCallStatus::Completed => None,
         };
         parts.push(SyntheticTool {
@@ -231,7 +231,7 @@ fn record_script_output<'a>(
 }
 
 /// Computes in-group Output placement for flat `execute` calls
-/// (`packages/session-ui/src/timeline/script-output.ts:57-65`, `opencode#67434`).
+/// (`packages/session-ui/src/timeline/script-output.ts:57-65`, `lm9-opencode#67434`).
 pub fn script_output_for_steps<'a>(steps: &[super::Step<'a>], flat: bool) -> crate::tools::script::OutputPlacement<'a> {
     let mut out = crate::tools::script::OutputPlacement::default();
     if flat {
@@ -245,7 +245,7 @@ pub fn script_output_for_steps<'a>(steps: &[super::Step<'a>], flat: bool) -> cra
 }
 
 /// Computes cross-block Output placement across top-level `blocks` in the New timeline
-/// (`changesAfter`, `packages/session-ui/src/timeline/script-output.ts:75-95`, `opencode#67434`).
+/// (`changesAfter`, `packages/session-ui/src/timeline/script-output.ts:75-95`, `lm9-opencode#67434`).
 pub fn script_output_for_blocks<'a>(blocks: &[super::Block<'a>], flat: bool) -> crate::tools::script::OutputPlacement<'a> {
     let mut out = crate::tools::script::OutputPlacement::default();
     if flat {

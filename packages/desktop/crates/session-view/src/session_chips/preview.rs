@@ -1,10 +1,10 @@
-//! Hover preview card for inline session chips (OpenCode V2 session card, matching
+//! Hover preview card for inline session chips (LM9 OpenCode V2 session card, matching
 //! `tab_preview/card.rs` and `tooltip.css` tokens).
 
 use std::borrow::Cow;
 use std::hash::{DefaultHasher, Hash, Hasher};
 
-use opencode_kit::mention::SessionRef;
+use lm9_opencode_kit::mention::SessionRef;
 use rune::{Align, Cx, El, Side, Spring, TextStyle, Transition, Tx, WakeKey, col, el, row, text};
 
 use crate::TimelineHost;
@@ -355,16 +355,16 @@ fn poll_inner(s: &mut dyn ops::ChipPreviewOps, now: f64, tx: &mut Tx) -> bool {
 
 fn eyebrow_text(info: &SessionRef) -> Option<String> {
     match info.parent.as_deref()? {
-        "" => Some(format!("↳ {}", opencode_i18n::t!("rune.session.chip.subagent"))),
-        parent => Some(format!("↳ {}", opencode_i18n::t!("rune.session.chip.subagentOf", parent = parent))),
+        "" => Some(format!("↳ {}", lm9_opencode_i18n::t!("rune.session.chip.subagent"))),
+        parent => Some(format!("↳ {}", lm9_opencode_i18n::t!("rune.session.chip.subagentOf", parent = parent))),
     }
 }
 
 fn status_row(p: &Pal, busy: bool, age: Option<&str>) -> Option<El> {
     let (dot_color, label, text_color) = if busy {
-        (p.success, opencode_i18n::t!("rune.session.chip.running").to_owned(), p.text)
+        (p.success, lm9_opencode_i18n::t!("rune.session.chip.running").to_owned(), p.text)
     } else if let Some(age) = age {
-        (p.faint.alpha(0.55), opencode_i18n::t!("rune.session.chip.active", ago = age), p.muted)
+        (p.faint.alpha(0.55), lm9_opencode_i18n::t!("rune.session.chip.active", ago = age), p.muted)
     } else {
         return None;
     };
@@ -384,7 +384,7 @@ fn f32_bits(v: f32) -> u32 {
 
 fn card_version(p: &Pal, id: &str, info: &SessionRef, age: Option<&str>, rect: [f32; 4], max_w: f32) -> u64 {
     let mut h = DefaultHasher::new();
-    (p.theme, p.generation, p.dark, p.forced, p.readable, opencode_ui::glass::stamp()).hash(&mut h);
+    (p.theme, p.generation, p.dark, p.forced, p.readable, lm9_opencode_ui::glass::stamp()).hash(&mut h);
     (p.layer1, p.text, p.muted, p.faint, p.border_muted, p.success).hash(&mut h);
     for sh in p.floating {
         (f32_bits(sh.x), f32_bits(sh.y), f32_bits(sh.blur), f32_bits(sh.spread), sh.color, sh.inset).hash(&mut h);
@@ -392,14 +392,14 @@ fn card_version(p: &Pal, id: &str, info: &SessionRef, age: Option<&str>, rect: [
     (
         crate::style::settled_software(),
         crate::themes::raised_contrast(),
-        opencode_ui::readability::stamp(),
+        lm9_opencode_ui::readability::stamp(),
         rune::theme::blends_srgb(),
         f32_bits(crate::scroller::device_scale()),
     )
         .hash(&mut h);
     // `locale()` records the reactive i18n read outside `rune::memo` (which pauses tracking);
     // `locale_revision()` also invalidates when runtime catalog blobs load for the same id.
-    (opencode_i18n::locale().id(), opencode_i18n::I18N.locale_revision(), opencode_i18n::direction() as u8)
+    (lm9_opencode_i18n::locale().id(), lm9_opencode_i18n::I18N.locale_revision(), lm9_opencode_i18n::direction() as u8)
         .hash(&mut h);
     (rune::text::font_epoch(), rune::text::system_fonts_enabled()).hash(&mut h);
     (id, info.title.as_str(), info.parent.as_deref(), info.busy, age).hash(&mut h);
@@ -462,8 +462,8 @@ fn build_card(p: &Pal, id: &str, info: &SessionRef, age: Option<&str>, rect: [f3
         .anchored_round()
         .w(CARD_W)
         .max_w(max_w);
-    if opencode_ui::glass::is_active() {
-        opencode_ui::glass::apply(card, opencode_ui::glass::GlassTier::Popover)
+    if lm9_opencode_ui::glass::is_active() {
+        lm9_opencode_ui::glass::apply(card, lm9_opencode_ui::glass::GlassTier::Popover)
     } else {
         card.fill(p.layer1).elevate(p.floating)
     }

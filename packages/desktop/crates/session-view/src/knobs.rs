@@ -165,7 +165,7 @@ pub const TIMELINE: &[Knob] = &[
 
 pub const TIMELINE_GROUP: Group = Group::new("Timeline", "timeline", TIMELINE);
 
-/// Markdown table card surface in assistant replies (`opencode_ui::style::markdown_style`).
+/// Markdown table card surface in assistant replies (`lm9_opencode_ui::style::markdown_style`).
 /// Defaults to `Console Tray v2` (`1`), matching current `dev` (`#2695`).
 pub const TABLE_SURFACE: Knob = Knob::choice(
     "Surface",
@@ -233,13 +233,13 @@ pub const TABLES: Group = Group::new(
 pub(crate) fn decode_tables(
     k: &Knobs,
 ) -> (
-    opencode_ui::readability::TableLook,
-    opencode_ui::readability::TableWidth,
+    lm9_opencode_ui::readability::TableLook,
+    lm9_opencode_ui::readability::TableWidth,
     bool,
-    opencode_ui::readability::TableFade,
-    opencode_ui::readability::TableColumns,
+    lm9_opencode_ui::readability::TableFade,
+    lm9_opencode_ui::readability::TableColumns,
 ) {
-    use opencode_ui::readability::{TableColumns, TableFade, TableLook, TableWidth};
+    use lm9_opencode_ui::readability::{TableColumns, TableFade, TableLook, TableWidth};
     let look = match k.get(&TABLE_SURFACE).round() as usize {
         0 => TableLook::Flat,
         2 => TableLook::TonalTray,
@@ -267,12 +267,12 @@ pub(crate) fn decode_tables(
     (look, width, hug, fade, columns)
 }
 
-/// Pushes the 5 `Tables` knobs into [`opencode_ui::readability`] for this frame's Markdown builds
+/// Pushes the 5 `Tables` knobs into [`lm9_opencode_ui::readability`] for this frame's Markdown builds
 /// and row memo stamps.
 pub fn sync_tables(k: &Knobs) {
     let (look, width, hug, fade, columns) = decode_tables(k);
-    opencode_ui::readability::sync_table_knobs(look, width, hug, fade, columns);
-    opencode_ui::readability::set_user_markdown(k.get(&USER_MARKDOWN) > 0.5);
+    lm9_opencode_ui::readability::sync_table_knobs(look, width, hug, fade, columns);
+    lm9_opencode_ui::readability::set_user_markdown(k.get(&USER_MARKDOWN) > 0.5);
 }
 
 /// The Working row's sweep (`working.rs`): a wide soft band at a steady speed.

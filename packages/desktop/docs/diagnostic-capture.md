@@ -14,16 +14,16 @@ Open the command palette (`Cmd+K` / `Ctrl+K` or `Cmd+Shift+P` / `Ctrl+Shift+P`) 
 Inspect or diff saved captures offline with `rune-cli`:
 
 ```bash
-rune capture inspect opencode-capture-20261209T120000.runecap
+rune capture inspect lm9-opencode-capture-20261209T120000.runecap
 rune capture diff before.runecap after.runecap
 ```
 
 ## Live inspector socket (`--inspect-socket` v2)
 
-Native `opencode-desktop` builds link `rune/tooling`, enabling Rune's newline-delimited JSON-RPC 2.0 v2 inspector endpoint (strict superset of v1):
+Native `lm9-opencode-desktop` builds link `rune/tooling`, enabling Rune's newline-delimited JSON-RPC 2.0 v2 inspector endpoint (strict superset of v1):
 
 - **macOS / Linux:** `--inspect-socket /path/to/opencode.sock` (Unix domain socket)
-- **Windows:** `--inspect-socket \\.\pipe\opencode-inspect` (same-user local named pipe guarded by a protected single-ACE `TokenUser` DACL and `PIPE_REJECT_REMOTE_CLIENTS`)
+- **Windows:** `--inspect-socket \\.\pipe\lm9-opencode-inspect` (same-user local named pipe guarded by a protected single-ACE `TokenUser` DACL and `PIPE_REJECT_REMOTE_CLIENTS`)
 
 New v2 methods exposed alongside `hello`, `windows`, `tree`, `snap`, `input`, `wait`, and `clock`:
 

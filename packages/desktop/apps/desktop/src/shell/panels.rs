@@ -1,4 +1,4 @@
-//! Desktop host adapter for `opencode-feature-panels` (`features/panels`).
+//! Desktop host adapter for `lm9-opencode-feature-panels` (`features/panels`).
 
 mod dispatch;
 mod fast_keys;
@@ -13,14 +13,14 @@ pub(crate) use focus::{
 };
 pub(crate) use root_cache::{PANEL_ROOT_CACHE, trim_panel_root_cache};
 
-pub use opencode_feature_panels::*;
+pub use lm9_opencode_feature_panels::*;
 
 use std::collections::hash_map::DefaultHasher;
 use std::hash::{Hash, Hasher};
 use std::rc::Rc;
 
-use opencode_kernel::{CommandEntry, Feature, KernelBuilder, Slot};
-use opencode_ui::keymap::{Bind, Chord};
+use lm9_opencode_kernel::{CommandEntry, Feature, KernelBuilder, Slot};
+use lm9_opencode_ui::keymap::{Bind, Chord};
 use rune::{Drag, El, Ime, KeyEvent, Tx};
 use session_view::palette::Pal;
 
@@ -392,7 +392,7 @@ impl App {
 
     /// The session whose side panel strip the routed session shows: its root's when a tab holds
     /// that root, so a subagent's page shows its parent's tabs and a tab picked there is the
-    /// parent's too (official `session-layout.ts` `panelKey`, opencode#65957).
+    /// parent's too (official `session-layout.ts` `panelKey`, lm9-opencode#65957).
     pub fn panel_session_id(&self) -> Option<&str> {
         self.active_session_id().map(|id| self.panel_root(id))
     }
@@ -406,7 +406,7 @@ impl App {
 
     /// Whether session `sid`'s side panel is the one on the page (`AppEnv::panel_shows`).
     pub fn panel_shows(&self, sid: &str) -> bool {
-        opencode_kernel::AppEnv::panel_shows(self, sid)
+        lm9_opencode_kernel::AppEnv::panel_shows(self, sid)
     }
 
     pub fn dock_placement(&self) -> DockPlacement {
@@ -539,7 +539,7 @@ impl App {
                 crate::plugin_host::console::version(),
                 self.kernel.slots.untracked(&SIDE).resolved_gen(),
                 crate::updater::revision_untracked(self),
-                opencode_i18n::I18N.locale_untracked(),
+                lm9_opencode_i18n::I18N.locale_untracked(),
                 half_fp(self),
             )
         });
@@ -551,7 +551,7 @@ impl App {
         }
         let _guard = Guard(POLL_SURFACES.replace(PollSurfaces::Empty));
         let changed = crate::plugin_host::with_surface_version_cache(|| {
-            opencode_feature_panels::keys::poll_panels_deferred(self, tx, defer_route_settle)
+            lm9_opencode_feature_panels::keys::poll_panels_deferred(self, tx, defer_route_settle)
         });
         let next = if !changed && !defer_route_settle && side_quiet(self) {
             match self.panel_session_id() {
@@ -595,7 +595,7 @@ impl App {
                                     && crate::plugin_host::console::version() == cv
                                     && self.kernel.slots.untracked(&SIDE).resolved_gen() == rg
                                     && crate::updater::revision_untracked(self) == ur
-                                    && opencode_i18n::I18N.locale_untracked() == loc
+                                    && lm9_opencode_i18n::I18N.locale_untracked() == loc
                                     && half_fp(self) == hf
                                     && crate::plugin_host::native::browser::dep_fast_stamp(self)
                                         == fk.browser_dep
@@ -734,7 +734,7 @@ impl Feature<App> for PanelsFeature {
             .register_slot(&crate::session_cost::COST_BUMPS);
         flight::register_slot(builder);
         builder.register_overlay(
-            opencode_kernel::OverlayRegistration::<App>::new("overlay.panel_menus")
+            lm9_opencode_kernel::OverlayRegistration::<App>::new("overlay.panel_menus")
                 .with_is_open(|s| !matches!(s.kernel.slots.get(&SIDE).menu, SideMenu::Closed))
                 .with_render(crate::overlays::layer::FLOATING_CHROME, |s, cx| {
                     let p = &crate::palette::pal(s.dark(cx));
@@ -743,7 +743,7 @@ impl Feature<App> for PanelsFeature {
                 .above("overlay.line_comment_toolbar"),
         );
         builder.register_overlay(
-            opencode_kernel::OverlayRegistration::<App>::new("overlay.panel_drag")
+            lm9_opencode_kernel::OverlayRegistration::<App>::new("overlay.panel_drag")
                 .with_is_open(|s| matches!(s.kernel.slots.get(&SIDE).pane_drag.state, drag::PaneDragState::Dragging { .. }))
                 .with_render(crate::overlays::layer::FLOATING_CHROME, |s, cx| {
                     let p = &crate::palette::pal(s.dark(cx));
@@ -755,7 +755,7 @@ impl Feature<App> for PanelsFeature {
         builder.add_command(
             CommandEntry::<App>::from_key(
                 "side",
-                opencode_i18n::key!("rune.panel.toggle"),
+                lm9_opencode_i18n::key!("rune.panel.toggle"),
                 crate::commands::order::SIDE,
                 |s, tx| { if !crate::shell::focus_mode::toggle_last_layout(s, false, tx) { s.toggle_side_region(tx); } },
             )

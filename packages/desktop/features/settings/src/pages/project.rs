@@ -13,15 +13,15 @@ pub mod split_bridge;
 #[cfg(target_arch = "wasm32")]
 use std::any::Any;
 
-use opencode_i18n::t;
-use opencode_kit::model::{Project, project_meta};
-use opencode_kit::servers::ServerKey;
-use opencode_ui::focus::FocusExt;
-use opencode_ui::popup::PopupHost;
+use lm9_opencode_i18n::t;
+use lm9_opencode_kit::model::{Project, project_meta};
+use lm9_opencode_kit::servers::ServerKey;
+use lm9_opencode_ui::focus::FocusExt;
+use lm9_opencode_ui::popup::PopupHost;
 use rune::{Color, Cursor, Drag, El, Icon, Phase, Shadow, Span, TextEdit, TextStyle, Tx, col, el, icon, rich, row, text};
 use rune_theme_opencode::icons as ic;
 use serde_json::{Value, json};
-use opencode_ui::palette::{Elevate as _, Pal, kit};
+use lm9_opencode_ui::palette::{Elevate as _, Pal, kit};
 
 #[cfg(not(target_arch = "wasm32"))]
 use super::select;
@@ -434,7 +434,7 @@ fn resize_grip<H: ProjectHost>() -> El {
 
 #[inline(never)]
 fn startup_input_face(p: &Pal, edit: &TextEdit, startup_h: Option<f32>) -> El {
-    let input = opencode_ui::style::field(edit, STARTUP)
+    let input = lm9_opencode_ui::style::field(edit, STARTUP)
         .key("settings-project-startup-input")
         .w_full()
         .color(p.text)

@@ -14,12 +14,12 @@ use std::thread;
 use std::time::{Duration, Instant};
 
 use base64::Engine;
-use opencode_pty::daemon::{PipeConnection, Registration};
-use opencode_pty::protocol::{
+use lm9_opencode_pty::daemon::{PipeConnection, Registration};
+use lm9_opencode_pty::protocol::{
     AttachmentRole, Envelope, Request, Response, SubscriptionEvent, read_frame,
     read_subscription_event, write_frame,
 };
-use opencode_pty::service::{CreatePty, ProcessInfo, ProcessMode, TerminalLifecycle};
+use lm9_opencode_pty::service::{CreatePty, ProcessInfo, ProcessMode, TerminalLifecycle};
 use terminal_fixture::{Command as FixtureCommand, Deadline, Fixture, TempDir};
 use windows_sys::Win32::Foundation::{STATUS_CONTROL_C_EXIT, WAIT_OBJECT_0};
 use windows_sys::Win32::System::Threading::{
@@ -187,7 +187,7 @@ fn spawn(directory: &Path) -> Child {
 }
 
 fn spawn_with_flags(directory: &Path, creation_flags: u32) -> Child {
-    let mut command = Command::new(env!("CARGO_BIN_EXE_opencode-pty"));
+    let mut command = Command::new(env!("CARGO_BIN_EXE_lm9-opencode-pty"));
     command
         .args(["daemon", "--name"])
         .arg(directory.file_name().unwrap())
@@ -206,14 +206,14 @@ fn registration(child: &mut Child, directory: &Path) -> Registration {
     let deadline = Instant::now() + Duration::from_secs(4);
     loop {
         // The checked reader also proves the published file is private.
-        if let Ok(registration) = opencode_pty::daemon::read_registration(directory)
+        if let Ok(registration) = lm9_opencode_pty::daemon::read_registration(directory)
             && registration.pid == child.id()
         {
             assert_eq!(registration.protocol, 9);
             assert_eq!(
                 registration.socket,
                 PathBuf::from(format!(
-                    r"\\.\pipe\opencode-pty-{}",
+                    r"\\.\pipe\lm9-opencode-pty-{}",
                     registration.instance_id
                 ))
             );
@@ -715,7 +715,7 @@ fn observer_disconnect_and_control_input_preserve_independent_terminals() {
     daemon.wait();
 }
 
-const CTRL_C_FIXTURE_ENV: &str = "OPENCODE_PTY_CTRL_C_FIXTURE";
+const CTRL_C_FIXTURE_ENV: &str = "LM9_OPENCODE_PTY_CTRL_C_FIXTURE";
 
 #[test]
 #[ignore = "subprocess fixture, launched inside a ConPTY"]

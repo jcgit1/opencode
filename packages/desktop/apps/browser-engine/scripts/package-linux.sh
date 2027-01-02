@@ -5,9 +5,9 @@
 #   package-linux.sh [--arch x64|arm64] --combine <cef.tar.zst> <wrapper.tar.zst> [<out-dir>]
 #
 # Components:
-#   combined (default): OpenCode-Browser-Engine-<cef>.<rev>-linux-<arch>.tar.zst (target linux-<arch>)
-#   cef:                OpenCode-Browser-CEF-<cef>-linux-<arch>.tar.zst (target linux-<arch>-cef; no Cargo build)
-#   wrapper:            OpenCode-Browser-Engine-Wrapper-<cef>.<rev>-linux-<arch>.tar.zst (target linux-<arch>-wrapper)
+#   combined (default): LM9 OpenCode-Browser-Engine-<cef>.<rev>-linux-<arch>.tar.zst (target linux-<arch>)
+#   cef:                LM9 OpenCode-Browser-CEF-<cef>-linux-<arch>.tar.zst (target linux-<arch>-cef; no Cargo build)
+#   wrapper:            LM9 OpenCode-Browser-Engine-Wrapper-<cef>.<rev>-linux-<arch>.tar.zst (target linux-<arch>-wrapper)
 #
 # CEF is our own prebuilt minimal distribution (anomalyco/cef-builds) with the proprietary
 # codecs (H.264, AAC, HEVC) the official builds leave out, fetched once and checked against the
@@ -132,7 +132,7 @@ check_elf_glibc() {
   local max_glibc=$2
   local forbid_libstdcxx=${3:-1}
   command -v readelf >/dev/null 2>&1 || {
-    echo "package-linux: readelf not found (install binutils) while OPENCODE_RUNE_MAX_GLIBC=$max_glibc is set" >&2
+    echo "package-linux: readelf not found (install binutils) while LM9_OPENCODE_RUNE_MAX_GLIBC=$max_glibc is set" >&2
     return 1
   }
   local elf_info
@@ -170,7 +170,7 @@ if [ -n "$combine_cef" ]; then
   [[ $cef_build =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && $revision =~ ^[0-9]+$ ]]
   work=$(mktemp -d "$out/.linux.XXXXXXXX")
   trap 'rm -rf "$work"' EXIT
-  bundle='OpenCode Browser Engine'
+  bundle='LM9 OpenCode Browser Engine'
   app="$work/$bundle"
   tar --zstd -xf "$combine_cef" -C "$work"
   tar --zstd -xf "$combine_wrapper" -C "$work"
@@ -178,12 +178,12 @@ if [ -n "$combine_cef" ]; then
     echo "package-linux: combined archive missing required binaries under $app" >&2
     exit 1
   }
-  if [ -n "${OPENCODE_RUNE_MAX_GLIBC:-}" ]; then
-    check_elf_glibc "$app/libcef.so" "$OPENCODE_RUNE_MAX_GLIBC" 0
-    check_elf_glibc "$app/opencode-browser-engine" "$OPENCODE_RUNE_MAX_GLIBC"
-    check_elf_glibc "$app/opencode-browser-engine-helper" "$OPENCODE_RUNE_MAX_GLIBC"
+  if [ -n "${LM9_OPENCODE_RUNE_MAX_GLIBC:-}" ]; then
+    check_elf_glibc "$app/libcef.so" "$LM9_OPENCODE_RUNE_MAX_GLIBC" 0
+    check_elf_glibc "$app/opencode-browser-engine" "$LM9_OPENCODE_RUNE_MAX_GLIBC"
+    check_elf_glibc "$app/opencode-browser-engine-helper" "$LM9_OPENCODE_RUNE_MAX_GLIBC"
   fi
-  name="OpenCode-Browser-Engine-$cef_build.$revision-$target_key.tar.zst"
+  name="LM9 OpenCode-Browser-Engine-$cef_build.$revision-$target_key.tar.zst"
   tar --format=ustar --sort=name --mtime=@0 --owner=0 --group=0 -C "$work" -cf - "$bundle" | zstd -T2 -10 -o "$work/$name"
   mv "$work/$name" "$out/"
   printf '%s (%s bytes)\nsha256 %s\n' "$out/$name" "$(stat -c %s "$out/$name")" "$(sha256sum "$out/$name" | cut -d' ' -f1)"
@@ -258,15 +258,15 @@ revision=$(sed -n 's/^pub const ENGINE_REVISION: u32 = \([0-9]*\);/\1/p' ../../c
 
 work=$(mktemp -d "$out/.linux.XXXXXXXX")
 trap 'rm -rf "$work"' EXIT
-bundle='OpenCode Browser Engine'
+bundle='LM9 OpenCode Browser Engine'
 app="$work/$bundle"
 mkdir -p "$app"
 
 if [ "$component" != "cef" ]; then
   install -m755 "$bin/opencode-browser-engine" "$bin/opencode-browser-engine-helper" "$app/"
-  if [ -n "${OPENCODE_RUNE_MAX_GLIBC:-}" ]; then
-    check_elf_glibc "$app/opencode-browser-engine" "$OPENCODE_RUNE_MAX_GLIBC"
-    check_elf_glibc "$app/opencode-browser-engine-helper" "$OPENCODE_RUNE_MAX_GLIBC"
+  if [ -n "${LM9_OPENCODE_RUNE_MAX_GLIBC:-}" ]; then
+    check_elf_glibc "$app/opencode-browser-engine" "$LM9_OPENCODE_RUNE_MAX_GLIBC"
+    check_elf_glibc "$app/opencode-browser-engine-helper" "$LM9_OPENCODE_RUNE_MAX_GLIBC"
   fi
 fi
 
@@ -274,8 +274,8 @@ if [ "$component" != "wrapper" ]; then
   mkdir -p "$app/locales"
   # The distribution carries debug symbols in libcef.so. Only its dynamic symbols ship.
   strip --strip-unneeded -o "$app/libcef.so" "$cef/libcef.so"
-  if [ -n "${OPENCODE_RUNE_MAX_GLIBC:-}" ]; then
-    check_elf_glibc "$app/libcef.so" "$OPENCODE_RUNE_MAX_GLIBC" 0
+  if [ -n "${LM9_OPENCODE_RUNE_MAX_GLIBC:-}" ]; then
+    check_elf_glibc "$app/libcef.so" "$LM9_OPENCODE_RUNE_MAX_GLIBC" 0
   fi
   install -m644 "$cef"/{chrome_100_percent.pak,chrome_200_percent.pak,icudtl.dat,resources.pak,v8_context_snapshot.bin,CREDITS.html} "$app/"
   install -m644 "$cef/libvulkan.so.1" "$app/"
@@ -293,21 +293,21 @@ fi
 
 case "$component" in
   combined)
-    name="OpenCode-Browser-Engine-$version.$revision-$target_key.tar.zst"
+    name="LM9 OpenCode-Browser-Engine-$version.$revision-$target_key.tar.zst"
     index_name="index.json"
     artifact="browser-engine"
     index_version="$version-$revision"
     index_target="$target_key"
     ;;
   cef)
-    name="OpenCode-Browser-CEF-$version-$target_key.tar.zst"
+    name="LM9 OpenCode-Browser-CEF-$version-$target_key.tar.zst"
     index_name="index.json"
     artifact="browser-engine"
     index_version="$version-$revision"
     index_target="$target_key-cef"
     ;;
   wrapper)
-    name="OpenCode-Browser-Engine-Wrapper-$version.$revision-$target_key.tar.zst"
+    name="LM9 OpenCode-Browser-Engine-Wrapper-$version.$revision-$target_key.tar.zst"
     index_name="index.json"
     artifact="browser-engine"
     index_version="$version-$revision"

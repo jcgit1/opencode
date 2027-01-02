@@ -174,8 +174,8 @@ description = "__TITLE_ESC__ panel and command"
   $initJs = @'
 // __TITLE__ plugin (`plugins/__ID__`): Lane A UI feature hot-reloaded under `--plugin-hot`.
 
-const plugin = require("@opencode/plugin");
-const ui = require("@opencode/ui");
+const plugin = require("@lm9opencode/plugin");
+const ui = require("@lm9opencode/ui");
 
 const PANEL = "main";
 
@@ -273,8 +273,8 @@ if ((Test-Path -LiteralPath $rootToml) -and ([System.IO.File]::ReadAllText($root
   [Console]::Error.WriteLine("error: 'features/$Id' is already listed in Cargo.toml")
   exit 1
 }
-if ((Test-Path -LiteralPath $desktopToml) -and ([regex]::IsMatch([System.IO.File]::ReadAllText($desktopToml), "(?m)^opencode-feature-$([regex]::Escape($Id))\s*="))) {
-  [Console]::Error.WriteLine("error: 'opencode-feature-$Id' is already listed in apps/desktop/Cargo.toml")
+if ((Test-Path -LiteralPath $desktopToml) -and ([regex]::IsMatch([System.IO.File]::ReadAllText($desktopToml), "(?m)^lm9-opencode-feature-$([regex]::Escape($Id))\s*="))) {
+  [Console]::Error.WriteLine("error: 'lm9-opencode-feature-$Id' is already listed in apps/desktop/Cargo.toml")
   exit 1
 }
 
@@ -283,15 +283,15 @@ $srcDir = Join-Path $target 'src'
 
 $cargoToml = @'
 [package]
-name = "opencode-feature-__ID__"
+name = "lm9-opencode-feature-__ID__"
 version = "0.0.1"
-description = "__TITLE_ESC__ feature crate for OpenCode (Rune)"
+description = "__TITLE_ESC__ feature crate for LM9 OpenCode (Rune)"
 edition.workspace = true
 license.workspace = true
 publish = false
 
 [dependencies]
-opencode-kernel = { path = "../../crates/opencode-kernel" }
+lm9-opencode-kernel = { path = "../../crates/opencode-kernel" }
 rune.workspace = true
 
 [lints]
@@ -371,7 +371,7 @@ pub fn poll(host: &mut dyn __PASCAL__Host, tx: &mut rune::Tx) -> bool {
 '@
 
 $adapterRs = @'
-//! Desktop host adapter for `opencode-feature-__ID__` (`features/__ID__`).
+//! Desktop host adapter for `lm9-opencode-feature-__ID__` (`features/__ID__`).
 
 pub use opencode_feature___SNAKE__::*;
 
@@ -469,9 +469,9 @@ if (Test-Path -LiteralPath $desktopToml) {
   $out = [System.Collections.Generic.List[string]]::new()
   $seenFeat = $false
   $inserted = $false
-  $entry = "opencode-feature-$Id = { path = `"../../features/$Id`" }"
+  $entry = "lm9-opencode-feature-$Id = { path = `"../../features/$Id`" }"
   foreach ($line in $lines) {
-    if ($line -cmatch '^opencode-feature-([a-z0-9-]+)[ \t]*=[ \t]*\{[ \t]*path[ \t]*=[ \t]*"\.\./\.\./features/') {
+    if ($line -cmatch '^lm9-opencode-feature-([a-z0-9-]+)[ \t]*=[ \t]*\{[ \t]*path[ \t]*=[ \t]*"\.\./\.\./features/') {
       $cur = $Matches[1]
       if (-not $inserted -and ($ord.Compare($cur, $Id) -gt 0)) {
         $out.Add($entry)
@@ -491,10 +491,10 @@ if (Test-Path -LiteralPath $desktopToml) {
     Write-Utf8Lf -Path $desktopToml -Content ($out -join "`n")
     $updated.Add('apps/desktop/Cargo.toml')
   } else {
-    $manual.Add("apps/desktop/Cargo.toml ([dependencies]): add ``opencode-feature-$Id = { path = `"../../features/$Id`" }``")
+    $manual.Add("apps/desktop/Cargo.toml ([dependencies]): add ``lm9-opencode-feature-$Id = { path = `"../../features/$Id`" }``")
   }
 } else {
-  $manual.Add("apps/desktop/Cargo.toml ([dependencies]): add ``opencode-feature-$Id = { path = `"../../features/$Id`" }``")
+  $manual.Add("apps/desktop/Cargo.toml ([dependencies]): add ``lm9-opencode-feature-$Id = { path = `"../../features/$Id`" }``")
 }
 
 # 3. apps/desktop/src/surfaces/mod.rs

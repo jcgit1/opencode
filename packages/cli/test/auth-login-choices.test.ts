@@ -2,7 +2,7 @@ import { expect, test } from "bun:test"
 import { Effect, Fiber } from "effect"
 import { TestClock } from "effect/testing"
 import { EOL } from "node:os"
-import { OpenCode, type IntegrationInfo } from "@opencode/client"
+import { LM9OpenCode, type IntegrationInfo } from "@lm9opencode/client"
 import { it } from "../../core/test/lib/effect"
 import { formatConnections } from "../src/commands/handlers/auth/list"
 import { connectedMessage, loginChoices } from "../src/commands/handlers/auth/login"
@@ -15,7 +15,7 @@ const integration = (value: Partial<IntegrationInfo> & Pick<IntegrationInfo, "id
   ...value,
 })
 
-test("ranks OpenCode first ahead of MCP servers while keeping stable login IDs", () => {
+test("ranks LM9 OpenCode first ahead of MCP servers while keeping stable login IDs", () => {
   expect(
     loginChoices([
       integration({ id: "mistral", name: "Mistral" }),
@@ -26,23 +26,23 @@ test("ranks OpenCode first ahead of MCP servers while keeping stable login IDs",
       integration({ id: "google-ai-plan", name: "Google AI Ultra plan" }),
       integration({ id: "linear", name: "Linear", metadata: { source: "mcp" } }),
       integration({ id: "github", name: "GitHub", metadata: { source: "mcp" } }),
-      integration({ id: "opencode", name: "OpenCode" }),
+      integration({ id: "lm9-opencode", name: "LM9 OpenCode" }),
       integration({
-        id: "opencode-go",
-        name: "OpenCode Go",
+        id: "lm9-opencode-go",
+        name: "LM9 OpenCode Go",
         connections: [{ type: "credential", id: "go", label: "Go", method: "key" }],
       }),
       integration({ id: "unused", name: "Unused", methods: [{ type: "env", names: ["UNUSED_KEY"] }] }),
     ]),
   ).toEqual([
     {
-      value: "opencode",
-      label: "OpenCode",
+      value: "lm9-opencode",
+      label: "LM9 OpenCode",
       category: "Popular",
       connected: false,
       keywords: ["console", "go", "zen", "plus", "account"],
     },
-    { value: "opencode-go", label: "OpenCode Go", category: "Popular", connected: true },
+    { value: "lm9-opencode-go", label: "LM9 OpenCode Go", category: "Popular", connected: true },
     { value: "google-ai-plan", label: "Google AI Ultra plan", category: "Popular", connected: false },
     { value: "openai", label: "OpenAI", category: "Popular", connected: false },
     { value: "anthropic", label: "Anthropic", category: "Popular", connected: false },
@@ -54,32 +54,32 @@ test("ranks OpenCode first ahead of MCP servers while keeping stable login IDs",
   ])
 })
 
-test("hides OpenCode Go until a Go key is saved", () => {
+test("hides LM9 OpenCode Go until a Go key is saved", () => {
   expect(
     loginChoices([
-      integration({ id: "opencode", name: "OpenCode" }),
-      integration({ id: "opencode-go", name: "OpenCode Go", connections: [{ type: "env", name: "OPENCODE_API_KEY" }] }),
+      integration({ id: "lm9-opencode", name: "LM9 OpenCode" }),
+      integration({ id: "lm9-opencode-go", name: "LM9 OpenCode Go", connections: [{ type: "env", name: "LM9_OPENCODE_API_KEY" }] }),
     ]).map((choice) => choice.value),
-  ).toEqual(["opencode"])
+  ).toEqual(["lm9-opencode"])
 })
 
-test("matches OpenCode on related search terms in the picker", () => {
-  const [choice] = loginChoices([integration({ id: "opencode", name: "OpenCode" })])
+test("matches LM9 OpenCode on related search terms in the picker", () => {
+  const [choice] = loginChoices([integration({ id: "lm9-opencode", name: "LM9 OpenCode" })])
   for (const term of ["console", "go", "zen", "plus", "account", "CONSOLE"]) {
     expect(matchesIntegration(term, choice)).toBe(true)
   }
   expect(matchesIntegration("unrelated", choice)).toBe(false)
 })
 
-test("resolves OpenCode target aliases without overriding exact IDs or names", async () => {
+test("resolves LM9 OpenCode target aliases without overriding exact IDs or names", async () => {
   const list = [
-    integration({ id: "opencode", name: "OpenCode" }),
-    integration({ id: "opencode-go", name: "OpenCode Go" }),
+    integration({ id: "lm9-opencode", name: "LM9 OpenCode" }),
+    integration({ id: "lm9-opencode-go", name: "LM9 OpenCode Go" }),
   ]
   for (const target of ["console", "zen", "go", "Console"]) {
-    expect((await Effect.runPromise(resolveIntegration(list, target))).id).toBe("opencode")
+    expect((await Effect.runPromise(resolveIntegration(list, target))).id).toBe("lm9-opencode")
   }
-  expect((await Effect.runPromise(resolveIntegration(list, "opencode-go"))).id).toBe("opencode-go")
+  expect((await Effect.runPromise(resolveIntegration(list, "lm9-opencode-go"))).id).toBe("lm9-opencode-go")
 
   const withCollision = [...list, integration({ id: "mcp_console", name: "console", metadata: { source: "mcp" } })]
   expect((await Effect.runPromise(resolveIntegration(withCollision, "console"))).id).toBe("mcp_console")
@@ -88,7 +88,7 @@ test("resolves OpenCode target aliases without overriding exact IDs or names", a
 it.effect("reports a successful login and aborts a stalled account label lookup", () =>
   Effect.gen(function* () {
     const lookup = Promise.withResolvers<RequestInit["signal"]>()
-    const client = OpenCode.make({
+    const client = LM9OpenCode.make({
       baseUrl: "https://example.test",
       fetch: Object.assign(
         (_: RequestInfo | URL, init?: RequestInit) => {
@@ -98,21 +98,21 @@ it.effect("reports a successful login and aborts a stalled account label lookup"
         { preconnect: fetch.preconnect },
       ),
     })
-    const login = yield* connectedMessage(client, integration({ id: "opencode", name: "OpenCode" })).pipe(
+    const login = yield* connectedMessage(client, integration({ id: "lm9-opencode", name: "LM9 OpenCode" })).pipe(
       Effect.forkChild({ startImmediately: true }),
     )
     const signal = yield* Effect.promise(() => lookup.promise)
     yield* TestClock.adjust("1 second")
     expect(signal?.aborted).toBe(true)
-    expect(yield* Fiber.join(login)).toBe("Connected to OpenCode")
+    expect(yield* Fiber.join(login)).toBe("Connected to LM9 OpenCode")
   }),
 )
 
 test("formats active markers and needs_auth status in auth list output", () => {
   const lines = formatConnections([
     integration({
-      id: "opencode",
-      name: "OpenCode",
+      id: "lm9-opencode",
+      name: "LM9 OpenCode",
       connections: [
         { type: "credential", id: "cred_1", label: "Acme", method: "oauth" },
         {

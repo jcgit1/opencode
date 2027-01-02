@@ -15,14 +15,14 @@ Ejecútalo desde la TUI e indica qué archivo revisar:
 /review src/auth.ts
 ```
 
-OpenCode envía `Review src/auth.ts for bugs and missing tests.` como prompt del usuario.
+LM9 OpenCode envía `Review src/auth.ts for bugs and missing tests.` como prompt del usuario.
 
 ## Markdown
 
-Pon los comandos globales en `~/.config/opencode/commands/` y los comandos de proyecto en `.opencode/commands/`.
+Pon los comandos globales en `~/.config/lm9-opencode/commands/` y los comandos de proyecto en `.opencode/commands/`.
 
 ```text
-~/.config/opencode/commands/review.md
+~/.config/lm9-opencode/commands/review.md
 .opencode/commands/review.md
 ```
 
@@ -49,10 +49,10 @@ Review $ARGUMENTS. Report bugs first.
 
 ## JSON
 
-Define comandos en `commands` en cualquier [archivo de configuración](/config) JSON o JSONC de OpenCode. Cada comando requiere una
+Define comandos en `commands` en cualquier [archivo de configuración](/config) JSON o JSONC de LM9 OpenCode. Cada comando requiere una
 `template`.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "commands": {
@@ -79,7 +79,7 @@ El frontmatter de Markdown y las entradas JSON aceptan los mismos campos, salvo 
 
 Por ejemplo, este comando JSON define todos los campos opcionales actuales:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "commands": {
     "audit": {
@@ -121,11 +121,11 @@ El marcador con el número más alto consume su argumento y todo lo que viene de
 Compare $1 with $2.
 ```
 
-Para `/compare api stable branch`, OpenCode envía `Compare api with stable branch.`
+Para `/compare api stable branch`, LM9 OpenCode envía `Compare api with stable branch.`
 
 ## Alternativa
 
-Cuando una plantilla no tiene `$ARGUMENTS` ni marcadores posicionales, OpenCode agrega los argumentos no vacíos después de una línea en blanco.
+Cuando una plantilla no tiene `$ARGUMENTS` ni marcadores posicionales, LM9 OpenCode agrega los argumentos no vacíos después de una línea en blanco.
 
 ```md title=".opencode/commands/explain.md"
 Explain this code clearly.
@@ -149,7 +149,7 @@ Review this diff:
 !`git diff --stat && git diff`
 ```
 
-OpenCode ejecuta cada bloque con el shell configurado en la ubicación activa del proyecto e inserta su salida combinada.
+LM9 OpenCode ejecuta cada bloque con el shell configurado en la ubicación activa del proyecto e inserta su salida combinada.
 Los marcadores de argumento se expanden primero:
 
 ```md title=".opencode/commands/history.md"
@@ -161,7 +161,7 @@ Summarize these commits:
 Para `/history 5`, el shell recibe `git log --oneline -5`. No coloques argumentos que no sean de confianza dentro de bloques de shell.
 
 <Callout type="warning">
-  Los bloques de shell se ejecutan cuando OpenCode evalúa el comando, fuera del flujo de permisos de herramientas del agente. Usa solo comandos de
+  Los bloques de shell se ejecutan cuando LM9 OpenCode evalúa el comando, fuera del flujo de permisos de herramientas del agente. Usa solo comandos de
   fuentes en las que confíes.
 </Callout>
 
@@ -173,7 +173,7 @@ Las plantillas guardadas no expanden `@path`; sigue siendo texto normal del prom
 Review @README.md.
 ```
 
-Para adjuntar un archivo, agrégalo desde el campo de entrada al invocar el comando. OpenCode conserva esos adjuntos del campo de entrada
+Para adjuntar un archivo, agrégalo desde el campo de entrada al invocar el comando. LM9 OpenCode conserva esos adjuntos del campo de entrada
 cuando envía el prompt expandido.
 
 ## Ejecución
@@ -222,7 +222,7 @@ subagent: true
 Audit $ARGUMENTS for bugs and missing tests.
 ```
 
-El padre sigue disponible y conserva su agente y su modelo. OpenCode devuelve el resultado o el fallo del hijo al padre
+El padre sigue disponible y conserva su agente y su modelo. LM9 OpenCode devuelve el resultado o el fallo del hijo al padre
 cuando el hijo termina.
 
 | Valor | Comportamiento |
@@ -246,16 +246,16 @@ Este ejemplo se ejecuta en la sesión actual porque `subagent` tiene prioridad.
 Los comandos Markdown y JSON comparten un solo registro. Las fuentes posteriores sustituyen a los comandos anteriores con el mismo nombre.
 
 ```text
-~/.config/opencode/commands/review.md   # Lower priority
+~/.config/lm9-opencode/commands/review.md   # Lower priority
 .opencode/commands/review.md           # Replaces the global command
 ```
 
 Las fuentes del proyecto tienen prioridad sobre las globales, y las fuentes del proyecto más cercanas tienen prioridad sobre las de directorios
-superiores. Una definición personalizada también puede sustituir a un comando integrado anterior. OpenCode recarga automáticamente los archivos de comandos
+superiores. Una definición personalizada también puede sustituir a un comando integrado anterior. LM9 OpenCode recarga automáticamente los archivos de comandos
 y los cambios de configuración.
 
 ```md title=".opencode/commands/review.md"
 Review only the staged changes: !`git diff --cached`
 ```
 
-Guardar este archivo actualiza `/review` sin reiniciar OpenCode.
+Guardar este archivo actualiza `/review` sin reiniciar LM9 OpenCode.

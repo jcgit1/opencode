@@ -7,28 +7,28 @@ use std::process::Command;
 use std::sync::Arc;
 use std::time::Duration;
 
-use opencode_api::transport::Reqwest;
-use opencode_service::ensure::{self, Options, Timing};
-use opencode_service::ts_command::TsCommand;
+use lm9_opencode_api::transport::Reqwest;
+use lm9_opencode_service::ensure::{self, Options, Timing};
+use lm9_opencode_service::ts_command::TsCommand;
 use rustix::process::{Pid, Signal, kill_process, test_kill_process};
 
 fn ts_root() -> Option<PathBuf> {
-    let root = std::env::var_os("OPENCODE_TS_ROOT")
+    let root = std::env::var_os("LM9_OPENCODE_TS_ROOT")
         .map(PathBuf::from)
         .unwrap_or_else(|| Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../.."));
     let ready = root.join("node_modules").is_dir() && root.join("packages/cli/src/index.ts").is_file();
     if !ready {
         assert!(
-            std::env::var_os("OPENCODE_RS_REQUIRE_TS").is_none(),
-            "OPENCODE_RS_REQUIRE_TS is set, but skipped: no TypeScript checkout with node_modules; set OPENCODE_TS_ROOT"
+            std::env::var_os("LM9_OPENCODE_RS_REQUIRE_TS").is_none(),
+            "LM9_OPENCODE_RS_REQUIRE_TS is set, but skipped: no TypeScript checkout with node_modules; set LM9_OPENCODE_TS_ROOT"
         );
-        eprintln!("skipped: no TypeScript checkout with node_modules; set OPENCODE_TS_ROOT");
+        eprintln!("skipped: no TypeScript checkout with node_modules; set LM9_OPENCODE_TS_ROOT");
     }
     ready.then_some(root)
 }
 
 struct Isolation {
-    root: opencode_util::temp::TempDir,
+    root: lm9_opencode_util::temp::TempDir,
 }
 
 impl Isolation {
@@ -44,16 +44,16 @@ impl Isolation {
             ("XDG_CONFIG_HOME", self.path("config")),
             ("XDG_DATA_HOME", self.path("data")),
             ("XDG_CACHE_HOME", self.path("cache")),
-            ("OPENCODE_CONFIG_DIR", self.path("config/opencode")),
+            ("LM9_OPENCODE_CONFIG_DIR", self.path("config/opencode")),
         ]
         .map(|(name, value)| format!("{name}='{}'", value.display()))
         .join(" ");
         let script = format!(
-            "#!/bin/sh\ncd '{}/packages/cli' || exit 1\nexec env -i PATH=\"$PATH\" {vars} OPENCODE_DISABLE_MODELS_FETCH=1 bun run src/index.ts \"$@\"\n",
+            "#!/bin/sh\ncd '{}/packages/cli' || exit 1\nexec env -i PATH=\"$PATH\" {vars} LM9_OPENCODE_DISABLE_MODELS_FETCH=1 bun run src/index.ts \"$@\"\n",
             ts_root.display()
         );
-        let wrapper = self.path("opencode-ts");
-        opencode_service::ts_command::write_script(&wrapper, &script);
+        let wrapper = self.path("lm9-opencode-ts");
+        lm9_opencode_service::ts_command::write_script(&wrapper, &script);
         wrapper
     }
 }
@@ -94,7 +94,7 @@ fn stop(pid: u32) {
 #[tokio::test(flavor = "multi_thread")]
 async fn typescript_service_status_sees_a_service_rust_started() {
     let Some(ts_root) = ts_root() else { return };
-    let isolation = Isolation { root: opencode_util::temp::tempdir().unwrap() };
+    let isolation = Isolation { root: lm9_opencode_util::temp::tempdir().unwrap() };
     for dir in ["home", "state/opencode", "config/opencode", "data", "cache"] {
         std::fs::create_dir_all(isolation.path(dir)).unwrap();
     }

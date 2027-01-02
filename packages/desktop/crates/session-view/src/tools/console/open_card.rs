@@ -312,7 +312,7 @@ fn highlighted_code<S: TimelineHost>(p: &Pal, raw: &str, lang: &'static str, lim
         .virtual_rows_key_with(
             row_count,
             20.0 * VIRTUAL_CHUNK_LINES as f32,
-            |_: &S, i, emit| opencode_ui::virtual_key::emit_index_key("", i, emit),
+            |_: &S, i, emit| lm9_opencode_ui::virtual_key::emit_index_key("", i, emit),
             move |_: &S, i| highlighted_chunk_row(&pal, &text_rc, &ends, &spans, i),
         )
         .virtual_rows_version(())
@@ -343,7 +343,7 @@ pub(in crate::tools) fn open_console<S: TimelineHost>(s: &S, p: &Pal, args: Open
         let section = if f.display.mounted() {
             let (sess, cid) = (args.session.to_owned(), args.id.to_owned());
             let copy = move |s: &mut S| with_call(s, &sess, &cid, |c| c.summary().command().unwrap_or("").to_owned());
-            section(s, p, args.id, Part { name: "command", fill: p.bg_base, label: opencode_i18n::t!("ui.message.copy"), rule: false }, words, copy)
+            section(s, p, args.id, Part { name: "command", fill: p.bg_base, label: lm9_opencode_i18n::t!("ui.message.copy"), rule: false }, words, copy)
         } else {
             col().key("command").w_full().child(section_text(p, words, 0.0))
         };
@@ -360,7 +360,7 @@ fn output_console<S: TimelineHost>(s: &S, p: &Pal, session: &str, id: &str, (out
         let (sess, cid) = (session.to_owned(), id.to_owned());
         let copy = move |s: &mut S| with_call(s, &sess, &cid, |c| plain::clean(&shell_notice::current_output(s, Some(&sess), &c)).into_owned());
         let rule = matches!(fold, ConsoleFold::Command(_));
-        let result = section(s, p, id, Part { name: "result", fill: p.layer1, label: opencode_i18n::t!("ui.message.copyOutput"), rule }, words, copy);
+        let result = section(s, p, id, Part { name: "result", fill: p.layer1, label: lm9_opencode_i18n::t!("ui.message.copyOutput"), rule }, words, copy);
         stack = stack.child(result);
     }
     console_shell(p, stack, fold, false)
@@ -376,13 +376,13 @@ pub(in crate::tools) fn script_console<S: TimelineHost>(
     let failed = matches!(args.result, Some((_, true)));
     let code = args.code.map(|src| {
         let words = highlighted_code::<S>(p, src, "js", src.len());
-        section(s, p, args.notice_id, Part { name: "code", fill: p.bg_base, label: opencode_i18n::t!("ui.tool.execute.copyCode"), rule: failed }, words, copy_code)
+        section(s, p, args.notice_id, Part { name: "code", fill: p.bg_base, label: lm9_opencode_i18n::t!("ui.tool.execute.copyCode"), rule: failed }, words, copy_code)
     });
     let result = args.result.map(|(raw, is_error)| {
         let (fill, label, words) = if is_error {
-            let tint = opencode_ui::palette::over(p.layer1, p.danger, if p.dark { 0.08 } else { 0.05 });
+            let tint = lm9_opencode_ui::palette::over(p.layer1, p.danger, if p.dark { 0.08 } else { 0.05 });
             let w = execute::report::<S>(p, raw);
-            (tint, opencode_i18n::t!("ui.toolErrorCard.copyError"), w)
+            (tint, lm9_opencode_i18n::t!("ui.toolErrorCard.copyError"), w)
         } else {
             let (formatted, json_len) = if raw.len() <= MAX_JSON_FORMAT_BYTES {
                 details::format_execute_output(raw)
@@ -394,7 +394,7 @@ pub(in crate::tools) fn script_console<S: TimelineHost>(
                 Some(n) if shown.len() <= MAX_SYNTAX_BYTES => highlighted_code::<S>(p, shown, "json", n),
                 _ => output_view_opt::<S>(p, args.session, args.call_id, shown, None, true),
             };
-            (p.layer1, opencode_i18n::t!("ui.tool.execute.copyOutput"), w)
+            (p.layer1, lm9_opencode_i18n::t!("ui.tool.execute.copyOutput"), w)
         };
         let part = Part { name: "result", fill, label, rule: !is_error && code.is_some() };
         section(s, p, args.notice_id, part, words, copy_result)
@@ -406,7 +406,7 @@ pub(in crate::tools) fn script_console<S: TimelineHost>(
 
 #[inline(never)]
 fn save_raw_button_face(p: &Pal) -> El {
-    let save = opencode_i18n::t!("rune.scale.save");
+    let save = lm9_opencode_i18n::t!("rune.scale.save");
     row().key("save-raw").role("button").focusable(true).focus_default(p).label_static(save)
         .px(8.0).min_h(28.0).center().radius(6.0).fill(p.layer2).hover(p.hover)
         .child(text_static(save).font(crate::style::UI_MED).color(p.text))
@@ -414,8 +414,8 @@ fn save_raw_button_face(p: &Pal) -> El {
 
 #[inline(never)]
 fn excerpt_card_frame(p: &Pal, bytes: usize, save_btn: Option<El>, body_el: El) -> El {
-    let count = opencode_i18n::integer(bytes as i64);
-    let notice = opencode_i18n::t!("rune.scale.tooLarge", size = [count.as_str(), " B"].concat());
+    let count = lm9_opencode_i18n::integer(bytes as i64);
+    let notice = lm9_opencode_i18n::t!("rune.scale.tooLarge", size = [count.as_str(), " B"].concat());
     let head = row().w_full().gap(8.0).center_y().child(text(notice).font(crate::style::UI).color(p.muted).wrap()).children(save_btn);
     col().w_full().padding(12.0).radius(6.0).fill(p.bg_base).border(0.5, p.ring).gap(4.0).child(head).child(body_el)
 }
@@ -440,7 +440,7 @@ fn section_frame(p: &Pal, part: Part, words: El, button: El) -> El {
     let backdrop = el().key("backdrop").absolute(-24.0, -4.0).size(52.0, 36.0).clip_fade_linear(24.0, 8.0, 0.0, 8.0).child(el().w_full().h_full().fill(part.fill));
     let holder = crate::style::hover_reveal(el().key("copy-holder").size(24.0, 24.0).pin(None, Some(4.0 + rule_h), Some(4.0), None)).child(backdrop).child(button);
     // `border-block-start: 0.5px` (`message-part.css:901`) takes one snapped device pixel above
-    // `bash-pre`'s 10×12 pt padding (`timeline-next.css:745`, `opencode#67341`).
+    // `bash-pre`'s 10×12 pt padding (`timeline-next.css:745`, `lm9-opencode#67341`).
     let inset = section_text(p, words, rule_h);
     let mut sec = col().key(part.name).w_full().fill(part.fill).child(inset).child(holder);
     // `border-block-start: 0.5px solid border-base` (`message-part.css:901`): one whole device

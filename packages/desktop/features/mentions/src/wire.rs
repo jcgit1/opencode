@@ -4,12 +4,12 @@
 use std::collections::HashMap;
 use std::ops::Range;
 
-use opencode_kit::client::{AgentInput, FileInput, Mention, SkillInput};
-use opencode_kit::json::lenient::{
+use lm9_opencode_kit::client::{AgentInput, FileInput, Mention, SkillInput};
+use lm9_opencode_kit::json::lenient::{
     DataList, KeyStr, SeqItem, StrictIgnored, StrictLenientBool, StrictLenientString, strict_map,
 };
-use opencode_kit::mention::{CatalogMention, MentionKind, UserMention};
-pub use opencode_kit::path::{absolute, encode_path};
+use lm9_opencode_kit::mention::{CatalogMention, MentionKind, UserMention};
+pub use lm9_opencode_kit::path::{absolute, encode_path};
 
 /// `parseSessionMention`: an id the server turns back into a session.
 pub fn session_id_ok(id: &str) -> bool {
@@ -18,7 +18,7 @@ pub fn session_id_ok(id: &str) -> bool {
 
 /// `getFilename`: the last segment, ignoring trailing separators.
 pub fn filename(path: &str) -> &str {
-    opencode_kit::path::basename(path)
+    lm9_opencode_kit::path::basename(path)
 }
 
 /// A file's lines sent as context without a mention (`request.ts:187-196`):
@@ -53,7 +53,7 @@ pub struct Wire {
     pub skills: Vec<SkillInput>,
     /// File mentions as `file://` references the server reads.
     pub files: Vec<FileInput>,
-    /// Inline `@` mentions targeting attached prompt media (keyed by attachment key, `opencode#68157`).
+    /// Inline `@` mentions targeting attached prompt media (keyed by attachment key, `lm9-opencode#68157`).
     pub attachment_mentions: HashMap<String, Vec<Mention>>,
     /// The badges a local echo of `text` shows until the server's copy lands, as bytes of
     /// `text`. Session mentions aren't here: the bubble finds their `@session:` tokens itself.
@@ -169,7 +169,7 @@ fn wire_resolved_inner(
                 mention,
                 ..Default::default()
             }),
-            // Attached prompt media mentions attach to their inline or path attachment on send (`opencode#68157`).
+            // Attached prompt media mentions attach to their inline or path attachment on send (`lm9-opencode#68157`).
             "attachment" => {
                 if let Some(m) = mention {
                     out.attachment_mentions.entry(value.to_owned()).or_default().push(m);
@@ -181,7 +181,7 @@ fn wire_resolved_inner(
             // as plain text in `text` (`packages/app/src/composer/request.ts:126-154`); log any
             // unrecognized pill kind here so a malformed/unprefixed pill never vanishes silently.
             other => {
-                opencode_kernel::diag_eprintln!("opencode-mentions: unrecognized mention pill kind {other:?} (id={id:?}, text={shown:?}); sent as plain text");
+                lm9_opencode_kernel::diag_eprintln!("lm9-opencode-mentions: unrecognized mention pill kind {other:?} (id={id:?}, text={shown:?}); sent as plain text");
             }
         }
         at = range.end;
@@ -261,7 +261,7 @@ strict_map!('de, WireSubagent, WireSubagent(None), |map| {
 /// Streams `GET /api/agent` JSON bytes directly into `(id_or_name, description)` subagents,
 /// draining unread agent `"prompt"` and `"permission"` payloads via [`StrictIgnored`].
 pub fn parse_subagents_bytes(bytes: &[u8]) -> Result<Vec<(String, String)>, String> {
-    opencode_kit::json::from_slice::<DataList<WireSubagent>>(bytes)
+    lm9_opencode_kit::json::from_slice::<DataList<WireSubagent>>(bytes)
         .map(|r| r.0)
         .map_err(|e| e.to_string())
 }
@@ -301,7 +301,7 @@ strict_map!('de, WireSkill, WireSkill(None), |map| {
 /// Streams `GET /api/skill` JSON bytes directly into [`crate::Skill`] entries, draining multi-20 KiB
 /// `SKILL.md` `"content"` strings via [`StrictIgnored`].
 pub fn parse_skills_bytes(bytes: &[u8]) -> Result<Vec<crate::Skill>, String> {
-    opencode_kit::json::from_slice::<DataList<WireSkill>>(bytes)
+    lm9_opencode_kit::json::from_slice::<DataList<WireSkill>>(bytes)
         .map(|r| r.0)
         .map_err(|e| e.to_string())
 }
@@ -374,7 +374,7 @@ strict_map!('de, WireReference, WireReference(None), |map| {
 /// Streams `GET /api/reference` JSON bytes directly into [`crate::Reference`] entries while draining
 /// unread fields via [`StrictIgnored`].
 pub fn parse_references_bytes(bytes: &[u8]) -> Result<Vec<crate::Reference>, String> {
-    opencode_kit::json::from_slice::<DataList<WireReference>>(bytes)
+    lm9_opencode_kit::json::from_slice::<DataList<WireReference>>(bytes)
         .map(|r| r.0)
         .map_err(|e| e.to_string())
 }

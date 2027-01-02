@@ -1,6 +1,6 @@
 //! Named `--scene` fixtures for the queued-prompt composer dock (`queue*`).
 
-use opencode_kit::model::{
+use lm9_opencode_kit::model::{
     CommentOrigin, Delivery, DiffSide, FileComment, InboxItem, NoteComment, PromptComment, Quote,
     parse_inbox_item,
 };
@@ -59,12 +59,12 @@ pub(super) fn seed_quotes(s: &mut App, session: &str) {
                 origin: "browser".into(),
                 label: "Page note".into(),
                 title: Some(
-                    "Hex Capture · Unified Settings Specification & Cross-Platform Backend Matrix — OpenCode Console (v4)"
+                    "Hex Capture · Unified Settings Specification & Cross-Platform Backend Matrix — LM9 OpenCode Console (v4)"
                         .into(),
                 ),
                 subtitle: Some("http://localhost:3000/settings".into()),
                 icon: Some("globe".into()),
-                subject: "page `Hex Capture · Unified Settings Specification & Cross-Platform Backend Matrix — OpenCode Console (v4)`".into(),
+                subject: "page `Hex Capture · Unified Settings Specification & Cross-Platform Backend Matrix — LM9 OpenCode Console (v4)`".into(),
                 comment: "skip the Linux section".into(),
                 ..Default::default()
             }
@@ -172,7 +172,7 @@ pub(super) fn seed_more_quotes(s: &mut App, session: &str) {
 }
 
 fn inbox_row(id: &str, display: &str, comments: Vec<PromptComment>, attachments: Value) -> Value {
-    let text = opencode_kit::quote::model_text(display, &comments);
+    let text = lm9_opencode_kit::quote::model_text(display, &comments);
     let comments: Vec<Value> = comments.iter().map(PromptComment::json).collect();
     json!({
         "id": id,

@@ -2,10 +2,10 @@
 
 use std::rc::Rc;
 
-use opencode_plugin_runtime::js::{
+use lm9_opencode_plugin_runtime::js::{
     HostCtx, JsResult, Key, Val, arg_opt_str, arg_str, method, record,
 };
-use opencode_plugin_spec as spec;
+use lm9_opencode_plugin_spec as spec;
 use rune_kit::diff::FileStatus;
 
 use super::super::opt_str_val;

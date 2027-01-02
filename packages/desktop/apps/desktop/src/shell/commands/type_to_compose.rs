@@ -209,7 +209,7 @@ fn paste(s: &mut App, content: &ClipboardContent, draft: Option<String>, require
         return;
     }
     // Rich-text Office pastes carry a rendered image beside the text; skip files/images
-    // (`opencode#68197`), but still stage oversized text as a file attachment.
+    // (`lm9-opencode#68197`), but still stage oversized text as a file attachment.
     if attachments::is_rich_text_paste(content) {
         match attachments::try_attach_pasted_text(s, content.text()) {
             attachments::PasteOutcome::Attached => {
@@ -316,7 +316,7 @@ fn paste_audio(s: &mut App, mime: &str, ext: &str, bytes: Vec<u8>) -> attachment
     });
     if bytes.len() > attachments::MAX_BYTES || !s.attachment_input().audio {
         crate::attachments::upload_clipboard(s, name, mime, bytes);
-    } else if !s.composer_paste_attachment(opencode_kit::model::Attachment {
+    } else if !s.composer_paste_attachment(lm9_opencode_kit::model::Attachment {
         mime: mime.to_owned(), name, bytes: bytes.into(), media: None,
     }) {
         return attachments::PasteOutcome::Unhandled;

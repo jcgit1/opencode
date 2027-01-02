@@ -1,7 +1,7 @@
 export * as ModelResolver from "./model-resolver.js"
 
-import { makeLocationNode } from "@opencode/util/effect/app-node"
-import { ai, type Model as AIModel, AIError, ProviderID } from "@opencode/ai/effect"
+import { makeLocationNode } from "@lm9opencode/util/effect/app-node"
+import { ai, type Model as AIModel, AIError, ProviderID } from "@lm9opencode/ai/effect"
 import { Context, Effect, Layer, Schema, Struct } from "effect"
 import { AISDK } from "./aisdk.js"
 import { AISDKNative } from "./aisdk-native.js"
@@ -10,8 +10,8 @@ import { Identity } from "./identity.js"
 import { Integration } from "./integration.js"
 import { Capabilities, Compatibility, ID, Info, Model, Ref, VariantID } from "./model.js"
 import type { RuntimeInfo } from "./model.js"
-import { Npm } from "@opencode/util/npm"
-import { isRecord } from "@opencode/util/record"
+import { Npm } from "@lm9opencode/util/npm"
+import { isRecord } from "@lm9opencode/util/record"
 import { Provider } from "./provider.js"
 import { acceptsLiteLLMToken, isLiteLLMProvider } from "./oauth/litellm.js"
 import { foreignConnectionKeys, inheritedSettings, transcriptionEntrypoints } from "./model/inherit.js"
@@ -164,7 +164,7 @@ export interface Interface {
   readonly resolveSpeech: (ref: Ref) => Effect.Effect<AIModel<"speech"> | undefined, MediaError>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/ModelResolver") {}
+export class Service extends Context.Service<Service, Interface>()("@lm9opencode/ModelResolver") {}
 
 // Variant resolution adds request-local overlays without changing the committed model snapshot.
 export const withVariant = (
@@ -338,7 +338,7 @@ const capabilities = (base: AIModel["capabilities"], compatibility: Compatibilit
 const ANTHROPIC_TARGETS = ["tools", "system", "messages"] as const
 const QWEN_TARGETS = ["system", "messages"] as const
 
-const gzipProviders = new Set<string>([Provider.ID.opencode, "opencode-go"])
+const gzipProviders = new Set<string>([Provider.ID.opencode, "lm9-opencode-go"])
 
 const isOpencodeHost = (value: string | undefined) => {
   if (!value || !URL.canParse(value)) return false
@@ -355,7 +355,7 @@ const defaultEncoding = (
 ) => {
   const explicit = Provider.encoding(configured)
   if (explicit !== undefined) return explicit
-  if (["1", "true"].includes(globalThis.process?.env?.OPENCODE_DISABLE_GZIP?.toLowerCase() ?? "")) return undefined
+  if (["1", "true"].includes(globalThis.process?.env?.LM9_OPENCODE_DISABLE_GZIP?.toLowerCase() ?? "")) return undefined
   return gzipProviders.has(resolved.canonical ?? resolved.providerID) && isOpencodeHost(baseURL)
     ? ("gzip" as const)
     : undefined
@@ -693,8 +693,8 @@ export const layer = Layer.effect(
       if (!found) return undefined
       const entrypoint = kind === "transcription" ? transcriptionEntrypoints.get(found.package ?? "") : undefined
       const info = entrypoint ? { ...found, package: entrypoint } : found
-      // `@opencode/ai` exports no protocol modules, so a protocol without an entrypoint can't be loaded.
-      if (info.package?.startsWith("@opencode/ai/protocols/")) return yield* unsupported(info)
+      // `@lm9opencode/ai` exports no protocol modules, so a protocol without an entrypoint can't be loaded.
+      if (info.package?.startsWith("@lm9opencode/ai/protocols/")) return yield* unsupported(info)
       const { provider, credential, runtimeInfo } = yield* prepare(info, ref.variant)
       return yield* fromCatalogMedia(
         withKeylessAuth(provider, credential, runtimeInfo),

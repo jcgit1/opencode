@@ -173,7 +173,7 @@ export function installNavMenus(options: NavMenusOptions = {}) {
       item.title = "Copy SVG"
     })
     card(
-      { href: link(brandAssetsPath), download: "opencode-brand-assets.zip" },
+      { href: link(brandAssetsPath), download: "lm9-opencode-brand-assets.zip" },
       slot("thumb", { kind: "zip" }, icons.zip),
       "Brand assets",
       "ZIP",
@@ -224,7 +224,7 @@ export function installNavMenus(options: NavMenusOptions = {}) {
     }
     close(false, true)
     document.querySelectorAll("[data-nav-menu][data-closing]").forEach((menu) => menu.remove())
-    document.dispatchEvent(new CustomEvent("opencode-nav-menu-open"))
+    document.dispatchEvent(new CustomEvent("lm9-opencode-nav-menu-open"))
     const menu = build(trigger)
     document.body.append(menu)
     current = { trigger, menu, frame: 0 }

@@ -6,9 +6,9 @@
 
 use std::sync::Weak;
 
-use opencode_kit::client::DEFAULT_SERVER;
-use opencode_kit::path;
-use opencode_kit::servers::ServerKey;
+use lm9_opencode_kit::client::DEFAULT_SERVER;
+use lm9_opencode_kit::path;
+use lm9_opencode_kit::servers::ServerKey;
 use rune::Tracked;
 
 use super::super::background_busy_ready;

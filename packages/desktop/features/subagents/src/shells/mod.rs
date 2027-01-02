@@ -36,7 +36,7 @@ pub use wire::{JobListReply, StopTarget, SubagentJob, SubagentReply, SubagentReq
 use std::cell::{Cell, RefCell};
 use std::collections::{BTreeMap, HashSet};
 
-use opencode_kit::model::{Assistant, JobKind, JobTracker, Message, Part, ToolStatus};
+use lm9_opencode_kit::model::{Assistant, JobKind, JobTracker, Message, Part, ToolStatus};
 use rune::Tx;
 use serde_json::Value;
 
@@ -424,7 +424,7 @@ fn apply_reply_non_jobs(host: &mut dyn SubagentsHost, reply: SubagentReply) {
             // toast failures and reconcile subagents while dropping cross-server replies.
             if !matches_stop && !same_server { return; }
             if same_server && host.active_route_matches_server() && ok { capsule::stop_settled(host); }
-            if same_server && !ok { host.toast_fail(opencode_i18n::t!("common.requestFailed").to_owned(), String::new()); }
+            if same_server && !ok { host.toast_fail(lm9_opencode_i18n::t!("common.requestFailed").to_owned(), String::new()); }
             if matches_stop { dispatch_impl(host, Event::StopSettled { scope, attempt, stopped: ok, now }); }
             if same_server && reconcile { host.reconcile_subagent_stop(); }
         }

@@ -6,13 +6,13 @@
 //! translates it. Fields of `settings.v3` the app doesn't know (`general.releaseNotes`,
 //! `sessionSummary`, …) are kept as they are.
 
-use opencode_platform::storage;
+use lm9_opencode_platform::storage;
 use serde_json::{Map, Value, json};
 
 use crate::Settings;
 use crate::types::{CODE_FONTS, UI_FONTS};
 
-pub(crate) const GLOBAL: &str = "opencode.global.dat";
+pub(crate) const GLOBAL: &str = "lm9-opencode.global.dat";
 const V3: &str = "settings.v3";
 const RUNE: &str = "rune.settings";
 const LANGUAGE: &str = "language";

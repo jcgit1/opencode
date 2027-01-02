@@ -1,7 +1,7 @@
 export * as MachineTools from "./machine.js"
 
-import type { Context } from "@opencode/plugin/effect/plugin"
-import { ToolFailure } from "@opencode/ai/effect"
+import type { Context } from "@lm9opencode/plugin/effect/plugin"
+import { ToolFailure } from "@lm9opencode/ai/effect"
 import { randomUUID } from "node:crypto"
 import { Effect, Exit, Schema, Stream } from "effect"
 import { Environment } from "../../environment/index.js"
@@ -41,7 +41,7 @@ const UnforwardInput = Schema.Struct({
 const UnforwardOutput = Schema.Struct({ removed: Schema.Boolean })
 
 export const Plugin = {
-  id: "opencode.tool.machine",
+  id: "lm9-opencode.tool.machine",
   effect: Effect.fn("MachineTools.Plugin")(function* (ctx: Context) {
     const environment = yield* Environment.Service
     const machines = yield* Machines.Service

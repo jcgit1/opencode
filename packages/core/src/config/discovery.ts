@@ -2,15 +2,15 @@ export * as ConfigDiscovery from "./discovery.js"
 
 import path from "path"
 import { Effect } from "effect"
-import { FSUtil } from "@opencode/util/fs-util"
-import { Global } from "@opencode/util/global"
+import { FSUtil } from "@lm9opencode/util/fs-util"
+import { Global } from "@lm9opencode/util/global"
 import { Location } from "../location.js"
 import { Project } from "../project.js"
 import { AbsolutePath } from "../schema.js"
 import type { Options } from "../config.js"
 import { ConfigHost } from "#config-host"
 
-export const names = ["opencode.json", "opencode.jsonc"]
+export const names = ["lm9-opencode.json", "lm9-opencode.jsonc"]
 
 /** Eligible sources in priority order, including paths that may appear later. */
 export interface Sources {
@@ -32,20 +32,20 @@ export function systemDirectory(
   platform: NodeJS.Platform = process.platform,
   windowsDirectory = ConfigHost.windowsDirectory,
 ) {
-  if (platform === "darwin") return AbsolutePath.make("/Library/Application Support/opencode")
+  if (platform === "darwin") return AbsolutePath.make("/Library/Application Support/lm9-opencode")
   // ProgramData on the drive Windows runs from, never `%ProgramData%`: whoever launches OpenCode sets its environment,
   // and managed policy must not follow it.
   if (platform === "win32")
-    return AbsolutePath.make(path.win32.join(path.win32.parse(windowsDirectory()).root, "ProgramData", "opencode"))
-  return AbsolutePath.make("/etc/opencode")
+    return AbsolutePath.make(path.win32.join(path.win32.parse(windowsDirectory()).root, "ProgramData", "lm9-opencode"))
+  return AbsolutePath.make("/etc/lm9-opencode")
 }
 
 /** macOS MDM managed preferences plists, most specific first; the first one present wins. */
 export function preferencePaths(user: string) {
-  const machine = AbsolutePath.make("/Library/Managed Preferences/ai.opencode.managed.plist")
+  const machine = AbsolutePath.make("/Library/Managed Preferences/ai.lm9opencode.managed.plist")
   // Anything but one path segment could point the per-user plist outside Managed Preferences.
   if (!user || user === "." || user === ".." || /[/\0]/.test(user)) return [machine]
-  return [AbsolutePath.make(path.posix.join("/Library/Managed Preferences", user, "ai.opencode.managed.plist")), machine]
+  return [AbsolutePath.make(path.posix.join("/Library/Managed Preferences", user, "ai.lm9opencode.managed.plist")), machine]
 }
 
 // Keys macOS and MDM profiles inject into managed preferences that are not OpenCode config.
@@ -66,7 +66,7 @@ export function stripPreferenceMetadata(json: string) {
 }
 
 /** Windows Group Policy key whose `Config` string value holds managed config; only administrators can write HKLM. */
-export const registryKey = "HKLM\\SOFTWARE\\Policies\\opencode"
+export const registryKey = "HKLM\\SOFTWARE\\Policies\\lm9-opencode"
 
 /** The project's personal config dir under the global config dir, layered above the repo's own `.opencode` dirs. */
 export const overlay = Effect.fn("ConfigDiscovery.overlay")(function* (options?: Options) {

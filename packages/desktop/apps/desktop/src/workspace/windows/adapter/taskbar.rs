@@ -7,11 +7,11 @@
 use std::cell::Cell;
 use std::collections::{HashMap, HashSet};
 
-use opencode_feature_windows::close;
-use opencode_feature_windows::taskbar::{Effect, Event, Summary, Taskbar};
-use opencode_kernel::Slot;
-use opencode_kit::model::{Pending, SessionInfo};
-use opencode_kit::servers::ServerKey;
+use lm9_opencode_feature_windows::close;
+use lm9_opencode_feature_windows::taskbar::{Effect, Event, Summary, Taskbar};
+use lm9_opencode_kernel::Slot;
+use lm9_opencode_kit::model::{Pending, SessionInfo};
+use lm9_opencode_kit::servers::ServerKey;
 use rune::{Tracked, WindowHandle};
 use rustc_hash::FxHashSet;
 
@@ -49,7 +49,7 @@ static TASKBAR_STAMP: Slot<Cell<Option<TaskbarStamp>>> = Slot::new();
 
 impl App {
     /// Every session tab in the window, on any server, as their avatars mark them: Desktop's
-    /// `useWindowTabActivity` (opencode#65317) reads each tab on its own server. A tab on a server
+    /// `useWindowTabActivity` (lm9-opencode#65317) reads each tab on its own server. A tab on a server
     /// the window isn't checked out on counts as its mark was when the window last read it there.
     fn taskbar_summary(&self) -> Summary {
         let server = runtime::active(self);

@@ -20,7 +20,7 @@ import { deriveLookupKey, lookupBuckets, PairTable, PAIR_ALPN } from "../../bloo
 import { startMockRelay } from "../../blood-p2p/sdk/ts/src/testing.ts"
 
 const LIB = process.env.BLOOD_P2P_LIB ?? resolve(import.meta.dir, "../../blood-p2p/.build/libblood_p2p.so")
-const BIN = process.env.OPENCODE_WORKER_BIN ?? resolve(import.meta.dir, "../opencode-worker-bin")
+const BIN = process.env.LM9_OPENCODE_WORKER_BIN ?? resolve(import.meta.dir, "../opencode-worker-bin")
 
 const relay = startMockRelay()
 const stateDir = mkdtempSync(join(tmpdir(), "blood-worker-e2e-"))
@@ -67,7 +67,7 @@ const hostEp = await bind({
       }, now + 3n)
       await stream.write(resp)
       pairDone = true
-    } else if (proto === "opencode-link/1") {
+    } else if (proto === "lm9-opencode-link/1") {
       const stream = await conn.acceptStream()
       if (!stream) throw new Error("no link stream")
       const msg1 = await stream.read()
@@ -107,7 +107,7 @@ try {
   if (!linkConnected || refused !== "removed" || !statusRes.stdout.includes("refused: removed")) {
     throw new Error(`link/revocation failed: code=${runRes.code} refused=${refused} status=${statusRes.stdout}`)
   }
-  console.log("OK: live Blood opencode-worker <-> Bun @anomaly/p2p E2E passed")
+  console.log("OK: live Blood lm9-opencode-worker <-> Bun @anomaly/p2p E2E passed")
 } finally {
   lk.wipe()
   table.free()

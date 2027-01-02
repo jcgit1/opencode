@@ -3,9 +3,9 @@
 //! Git project's), Choose directory and, when the project's own checkout is another folder, Move
 //! to it. The button whose move runs reads "Moving session…".
 
-use opencode_i18n::t;
-use opencode_ui::palette::{Elevate as _, Pal, kit};
-use opencode_ui::style::dock_w;
+use lm9_opencode_i18n::t;
+use lm9_opencode_ui::palette::{Elevate as _, Pal, kit};
+use lm9_opencode_ui::style::dock_w;
 use rune::{El, TextStyle, Tx, col, el, icon, row, text};
 use rune_theme_opencode::icons as ic;
 use session_view::dock::{Variant, button};
@@ -56,10 +56,10 @@ pub(crate) fn panel(s: &App, p: &Pal) -> El {
                 .child(text(subject.directory.clone()).key("location-missing-path").font(PATH).color(p.muted).wrap_anywhere().selectable(true).selection_style(p.field_selection))
                 .child(text(description.clone()).key("location-description").font(COPY).color(p.muted).wrap()),
         );
-    let glass = opencode_ui::glass::is_active();
+    let glass = lm9_opencode_ui::glass::is_active();
     let body_base = col().key("location-body").w_full().padding(8.0).radius(10.0);
     let body = if glass {
-        opencode_ui::glass::apply(body_base, opencode_ui::glass::GlassTier::Composer)
+        lm9_opencode_ui::glass::apply(body_base, lm9_opencode_ui::glass::GlassTier::Composer)
     } else {
         body_base.fill(p.bg_base).elevate(p.raised)
     }
@@ -77,7 +77,7 @@ pub(crate) fn panel(s: &App, p: &Pal) -> El {
         .center_y()
         .justify_end();
     let footer = if glass {
-        opencode_ui::glass::apply(footer_base.mt(8.0).pt(8.0).radius(10.0), opencode_ui::glass::GlassTier::Composer)
+        lm9_opencode_ui::glass::apply(footer_base.mt(8.0).pt(8.0).radius(10.0), lm9_opencode_ui::glass::GlassTier::Composer)
     } else {
         footer_base
             .mt(-TUCK)
@@ -108,7 +108,7 @@ pub(crate) fn panel(s: &App, p: &Pal) -> El {
 }
 
 fn session_actions(s: &App, p: &Pal, subject: &Subject, card: &Card, footer: El) -> El {
-    let git = subject.project.as_deref().is_some_and(opencode_kit::model::project_git);
+    let git = subject.project.as_deref().is_some_and(lm9_opencode_kit::model::project_git);
     let live = !card.disabled();
     // Back to the project's own checkout, the likely move when it is another folder than this
     // one: it leads the tray, and Choose directory steps back to quiet.
@@ -177,18 +177,18 @@ fn loading(p: &Pal, key: &str, label: &'static str) -> El {
         .focusable(false)
         .hit()
         .cursor(rune::Cursor::NotAllowed)
-        .child(opencode_ui::widgets::loader().size(16.0).color(p.icon_muted).build(&kit(p)))
+        .child(lm9_opencode_ui::widgets::loader().size(16.0).color(p.icon_muted).build(&kit(p)))
         .child(text(label).font(BUTTON).color(p.text))
 }
 
 /// The project's own checkout, when the session can obviously go back to it: a Git project whose
 /// checkout is another folder than the one that's gone. Its folder and its name.
 pub(super) fn root(s: &App, subject: &Subject) -> Option<(String, String)> {
-    let project = subject.project.as_deref().filter(|id| opencode_kit::model::project_git(id))?;
+    let project = subject.project.as_deref().filter(|id| lm9_opencode_kit::model::project_git(id))?;
     let dir = s
         .project(project)
         .map(|p| p.directory.clone())
-        .filter(|d| !d.is_empty() && !opencode_kit::path::same(opencode_kit::path::trim(d), opencode_kit::path::trim(&subject.directory)))?;
-    let name = opencode_kit::path::basename(&dir).to_owned();
+        .filter(|d| !d.is_empty() && !lm9_opencode_kit::path::same(lm9_opencode_kit::path::trim(d), lm9_opencode_kit::path::trim(&subject.directory)))?;
+    let name = lm9_opencode_kit::path::basename(&dir).to_owned();
     Some((dir, name))
 }

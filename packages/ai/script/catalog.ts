@@ -40,108 +40,108 @@ const AZURE_OPENAI = "https://${AZURE_RESOURCE_NAME}.openai.azure.com/openai/v1"
 // models.dev protocols) -> [API name, base URL the provider sends that API to, kind].
 const PROVIDERS: Record<string, Record<string, ApiRoute>> = {
   alibaba: {
-    "@opencode/ai/providers/alibaba/chat": [
+    "@lm9opencode/ai/providers/alibaba/chat": [
       "chat-completions",
       "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
       "language",
     ],
-    "@opencode/ai/providers/alibaba/messages": [
+    "@lm9opencode/ai/providers/alibaba/messages": [
       "messages",
       "https://dashscope-intl.aliyuncs.com/apps/anthropic/v1",
       "language",
     ],
-    "@opencode/ai/providers/alibaba/responses": [
+    "@lm9opencode/ai/providers/alibaba/responses": [
       "responses",
       "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
       "language",
     ],
-    "@opencode/ai/providers/alibaba/images": ["alibaba-images", "https://dashscope-intl.aliyuncs.com/api/v1", "image"],
-    "@opencode/ai/providers/alibaba/videos": ["alibaba-video", "https://dashscope-intl.aliyuncs.com", "video"],
-    "@opencode/ai/providers/alibaba/embeddings": [
+    "@lm9opencode/ai/providers/alibaba/images": ["alibaba-images", "https://dashscope-intl.aliyuncs.com/api/v1", "image"],
+    "@lm9opencode/ai/providers/alibaba/videos": ["alibaba-video", "https://dashscope-intl.aliyuncs.com", "video"],
+    "@lm9opencode/ai/providers/alibaba/embeddings": [
       "openai-embeddings",
       "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
       "embedding",
     ],
   },
   "amazon-bedrock": {
-    "@opencode/ai/providers/amazon-bedrock": [
+    "@lm9opencode/ai/providers/amazon-bedrock": [
       "converse",
       "https://bedrock-runtime.${AWS_REGION}.amazonaws.com",
       "language",
     ],
     // Mantle defaults Responses and Chat to `/v1`; models served only under `/openai/v1` require a custom `baseURL`.
-    "@opencode/ai/providers/amazon-bedrock/mantle/responses": [
+    "@lm9opencode/ai/providers/amazon-bedrock/mantle/responses": [
       "responses",
       "https://bedrock-mantle.${AWS_REGION}.api.aws/v1",
       "language",
     ],
-    "@opencode/ai/providers/amazon-bedrock/mantle/chat": [
+    "@lm9opencode/ai/providers/amazon-bedrock/mantle/chat": [
       "chat-completions",
       "https://bedrock-mantle.${AWS_REGION}.api.aws/v1",
       "language",
     ],
-    "@opencode/ai/providers/amazon-bedrock/mantle/messages": [
+    "@lm9opencode/ai/providers/amazon-bedrock/mantle/messages": [
       "messages",
       "https://bedrock-mantle.${AWS_REGION}.api.aws/anthropic/v1",
       "language",
     ],
   },
-  anthropic: { "@opencode/ai/providers/anthropic": ["messages", "https://api.anthropic.com/v1", "language"] },
+  anthropic: { "@lm9opencode/ai/providers/anthropic": ["messages", "https://api.anthropic.com/v1", "language"] },
   azure: {
-    "@opencode/ai/providers/azure/responses": ["responses", AZURE_OPENAI, "language"],
-    "@opencode/ai/providers/azure/chat": ["chat-completions", AZURE_OPENAI, "language"],
-    "@opencode/ai/providers/anthropic-compatible": [
+    "@lm9opencode/ai/providers/azure/responses": ["responses", AZURE_OPENAI, "language"],
+    "@lm9opencode/ai/providers/azure/chat": ["chat-completions", AZURE_OPENAI, "language"],
+    "@lm9opencode/ai/providers/anthropic-compatible": [
       "messages",
       "https://${AZURE_RESOURCE_NAME}.services.ai.azure.com/anthropic/v1",
       "language",
     ],
-    "@opencode/ai/providers/azure/images": ["openai-images", AZURE_OPENAI, "image"],
-    "@opencode/ai/providers/azure/embeddings": ["openai-embeddings", AZURE_OPENAI, "embedding"],
-    "@opencode/ai/providers/azure/decisions": ["openai-decisions", AZURE_OPENAI, "decision"],
+    "@lm9opencode/ai/providers/azure/images": ["openai-images", AZURE_OPENAI, "image"],
+    "@lm9opencode/ai/providers/azure/embeddings": ["openai-embeddings", AZURE_OPENAI, "embedding"],
+    "@lm9opencode/ai/providers/azure/decisions": ["openai-decisions", AZURE_OPENAI, "decision"],
   },
   baseten: {
-    "@opencode/ai/providers/baseten": ["chat-completions", "https://inference.baseten.co/v1", "language"],
-    "@opencode/ai/providers/baseten/decisions": ["baseten-system-one", "https://inference.baseten.co/v1", "decision"],
+    "@lm9opencode/ai/providers/baseten": ["chat-completions", "https://inference.baseten.co/v1", "language"],
+    "@lm9opencode/ai/providers/baseten/decisions": ["baseten-system-one", "https://inference.baseten.co/v1", "decision"],
   },
   byteplus: {
-    "@opencode/ai/providers/byteplus/videos": [
+    "@lm9opencode/ai/providers/byteplus/videos": [
       "seedance-video",
       "https://ark.ap-southeast.bytepluses.com/api/v3",
       "video",
     ],
   },
   cerebras: {
-    "@opencode/ai/providers/cerebras": ["chat-completions", "https://api.cerebras.ai/v1", "language"],
+    "@lm9opencode/ai/providers/cerebras": ["chat-completions", "https://api.cerebras.ai/v1", "language"],
   },
   "cloudflare-ai-gateway": {
     // Native `responses`/`messages` passthrough endpoints require stripping `openai/` and `anthropic/` (and `.` -> `-`),
     // which only the package-path `model()` helper does, so only REST `chat-completions` is bundled for language.
-    "@opencode/ai/providers/cloudflare-ai-gateway#chat-completions": ["chat-completions", `${CF_AI}/v1`, "language"],
+    "@lm9opencode/ai/providers/cloudflare-ai-gateway#chat-completions": ["chat-completions", `${CF_AI}/v1`, "language"],
     // models.dev splits `/run` into `path`; `cloudflareAIGateway` puts `/ai/run` in `baseURL` with an empty `path`.
-    "@opencode/ai/providers/cloudflare-ai-gateway/decisions": ["cloudflare-run-decisions", CF_AI, "decision"],
+    "@lm9opencode/ai/providers/cloudflare-ai-gateway/decisions": ["cloudflare-run-decisions", CF_AI, "decision"],
   },
   "cloudflare-workers-ai": {
-    "@opencode/ai/providers/cloudflare-workers-ai": ["chat-completions", `${CF_AI}/v1`, "language"],
-    "@opencode/ai/providers/cloudflare-workers-ai/images": [
+    "@lm9opencode/ai/providers/cloudflare-workers-ai": ["chat-completions", `${CF_AI}/v1`, "language"],
+    "@lm9opencode/ai/providers/cloudflare-workers-ai/images": [
       "cloudflare-workers-ai-images",
       `${CF_AI}/run`,
       "image",
     ],
-    "@opencode/ai/providers/cloudflare-workers-ai/decisions": ["cloudflare-run-decisions", `${CF_AI}/run`, "decision"],
+    "@lm9opencode/ai/providers/cloudflare-workers-ai/decisions": ["cloudflare-run-decisions", `${CF_AI}/run`, "decision"],
   },
   cohere: {
-    "@opencode/ai/providers/cohere": ["cohere-chat", "https://api.cohere.com/v2", "language"],
-    "@opencode/ai/providers/cohere/chat": ["chat-completions", "https://api.cohere.ai/compatibility/v1", "language"],
-    "@opencode/ai/providers/cohere/embeddings": [
+    "@lm9opencode/ai/providers/cohere": ["cohere-chat", "https://api.cohere.com/v2", "language"],
+    "@lm9opencode/ai/providers/cohere/chat": ["chat-completions", "https://api.cohere.ai/compatibility/v1", "language"],
+    "@lm9opencode/ai/providers/cohere/embeddings": [
       "openai-embeddings",
       "https://api.cohere.ai/compatibility/v1",
       "embedding",
     ],
   },
   deepinfra: {
-    "@opencode/ai/providers/deepinfra": ["chat-completions", "https://api.deepinfra.com/v1/openai", "language"],
-    "@opencode/ai/providers/deepinfra/images": ["openai-images", "https://api.deepinfra.com/v1/openai", "image"],
-    "@opencode/ai/providers/deepinfra/embeddings": [
+    "@lm9opencode/ai/providers/deepinfra": ["chat-completions", "https://api.deepinfra.com/v1/openai", "language"],
+    "@lm9opencode/ai/providers/deepinfra/images": ["openai-images", "https://api.deepinfra.com/v1/openai", "image"],
+    "@lm9opencode/ai/providers/deepinfra/embeddings": [
       "openai-embeddings",
       "https://api.deepinfra.com/v1/openai",
       "embedding",
@@ -149,152 +149,152 @@ const PROVIDERS: Record<string, Record<string, ApiRoute>> = {
   },
   deepseek: {
     // DeepSeek serves `/v1` (the provider's default) as an alias of `https://api.deepseek.com`.
-    "@opencode/ai/providers/deepseek": ["chat-completions", "https://api.deepseek.com", "language"],
+    "@lm9opencode/ai/providers/deepseek": ["chat-completions", "https://api.deepseek.com", "language"],
   },
   digitalocean: {
-    "@opencode/ai/providers/digitalocean": ["chat-completions", "https://inference.do-ai.run/v1", "language"],
-    "@opencode/ai/providers/openai-compatible/responses": ["responses", "https://inference.do-ai.run/v1", "language"],
-    "@opencode/ai/providers/digitalocean/images": ["openai-images", "https://inference.do-ai.run/v1", "image"],
-    "@opencode/ai/providers/digitalocean/embeddings": [
+    "@lm9opencode/ai/providers/digitalocean": ["chat-completions", "https://inference.do-ai.run/v1", "language"],
+    "@lm9opencode/ai/providers/openai-compatible/responses": ["responses", "https://inference.do-ai.run/v1", "language"],
+    "@lm9opencode/ai/providers/digitalocean/images": ["openai-images", "https://inference.do-ai.run/v1", "image"],
+    "@lm9opencode/ai/providers/digitalocean/embeddings": [
       "openai-embeddings",
       "https://inference.do-ai.run/v1",
       "embedding",
     ],
-    "@opencode/ai/providers/digitalocean/decisions": ["system-one", "https://inference.do-ai.run/v1", "decision"],
+    "@lm9opencode/ai/providers/digitalocean/decisions": ["system-one", "https://inference.do-ai.run/v1", "decision"],
   },
   elevenlabs: {
-    "@opencode/ai/providers/elevenlabs#speech": ["elevenlabs-speech", "https://api.elevenlabs.io", "speech"],
-    "@opencode/ai/providers/elevenlabs#transcriptions": [
+    "@lm9opencode/ai/providers/elevenlabs#speech": ["elevenlabs-speech", "https://api.elevenlabs.io", "speech"],
+    "@lm9opencode/ai/providers/elevenlabs#transcriptions": [
       "elevenlabs-transcription",
       "https://api.elevenlabs.io",
       "transcription",
     ],
   },
   fireworks: {
-    "@opencode/ai/providers/fireworks": ["chat-completions", "https://api.fireworks.ai/inference/v1", "language"],
-    "@opencode/ai/providers/fireworks/embeddings": [
+    "@lm9opencode/ai/providers/fireworks": ["chat-completions", "https://api.fireworks.ai/inference/v1", "language"],
+    "@lm9opencode/ai/providers/fireworks/embeddings": [
       "openai-embeddings",
       "https://api.fireworks.ai/inference/v1",
       "embedding",
     ],
   },
   google: {
-    "@opencode/ai/providers/google": ["generate-content", "https://generativelanguage.googleapis.com/v1beta", "language"],
-    "@opencode/ai/providers/google/interactions": [
+    "@lm9opencode/ai/providers/google": ["generate-content", "https://generativelanguage.googleapis.com/v1beta", "language"],
+    "@lm9opencode/ai/providers/google/interactions": [
       "interactions",
       "https://generativelanguage.googleapis.com/v1beta",
       "language",
     ],
-    "@opencode/ai/providers/google/images": [
+    "@lm9opencode/ai/providers/google/images": [
       "google-images",
       "https://generativelanguage.googleapis.com/v1beta",
       "image",
     ],
-    "@opencode/ai/providers/google/interactions-images": [
+    "@lm9opencode/ai/providers/google/interactions-images": [
       "interactions-images",
       "https://generativelanguage.googleapis.com/v1beta",
       "image",
     ],
-    "@opencode/ai/providers/google/videos": [
+    "@lm9opencode/ai/providers/google/videos": [
       "google-interactions-video",
       "https://generativelanguage.googleapis.com/v1beta",
       "video",
     ],
-    "@opencode/ai/providers/google/speech": [
+    "@lm9opencode/ai/providers/google/speech": [
       "google-speech",
       "https://generativelanguage.googleapis.com/v1beta",
       "speech",
     ],
-    "@opencode/ai/providers/google/transcriptions": [
+    "@lm9opencode/ai/providers/google/transcriptions": [
       "google-transcription",
       "https://generativelanguage.googleapis.com/v1beta",
       "transcription",
     ],
-    "@opencode/ai/providers/google/embeddings": [
+    "@lm9opencode/ai/providers/google/embeddings": [
       "google-embed-content",
       "https://generativelanguage.googleapis.com/v1beta",
       "embedding",
     ],
-    "@opencode/ai/providers/google/decisions": [
+    "@lm9opencode/ai/providers/google/decisions": [
       "google-decisions",
       "https://generativelanguage.googleapis.com/v1beta",
       "decision",
     ],
   },
   "google-vertex": {
-    "@opencode/ai/providers/google-vertex/gemini": ["generate-content", `${VERTEX_BASE}/publishers/google`, "language"],
-    "@opencode/ai/providers/google-vertex/interactions": ["interactions", VERTEX_BASE, "language"],
-    "@opencode/ai/providers/google-vertex/chat": ["chat-completions", `${VERTEX_V1}/endpoints/openapi`, "language"],
-    "@opencode/ai/providers/google-vertex/responses": ["responses", `${VERTEX_V1}/endpoints/openapi`, "language"],
-    "@opencode/ai/providers/google-vertex/messages": [
+    "@lm9opencode/ai/providers/google-vertex/gemini": ["generate-content", `${VERTEX_BASE}/publishers/google`, "language"],
+    "@lm9opencode/ai/providers/google-vertex/interactions": ["interactions", VERTEX_BASE, "language"],
+    "@lm9opencode/ai/providers/google-vertex/chat": ["chat-completions", `${VERTEX_V1}/endpoints/openapi`, "language"],
+    "@lm9opencode/ai/providers/google-vertex/responses": ["responses", `${VERTEX_V1}/endpoints/openapi`, "language"],
+    "@lm9opencode/ai/providers/google-vertex/messages": [
       "messages",
       `${VERTEX_V1}/publishers/anthropic/models`,
       "language",
     ],
-    "@opencode/ai/providers/google-vertex/mistral": [
+    "@lm9opencode/ai/providers/google-vertex/mistral": [
       "mistral-chat",
       `${VERTEX_V1}/publishers/mistralai/models`,
       "language",
     ],
-    "@opencode/ai/providers/google-vertex/images": ["google-images", `${VERTEX_BASE}/publishers/google`, "image"],
-    "@opencode/ai/providers/google-vertex/speech": ["google-speech", `${VERTEX_BASE}/publishers/google`, "speech"],
-    "@opencode/ai/providers/google-vertex/transcriptions": [
+    "@lm9opencode/ai/providers/google-vertex/images": ["google-images", `${VERTEX_BASE}/publishers/google`, "image"],
+    "@lm9opencode/ai/providers/google-vertex/speech": ["google-speech", `${VERTEX_BASE}/publishers/google`, "speech"],
+    "@lm9opencode/ai/providers/google-vertex/transcriptions": [
       "google-transcription",
       `${VERTEX_BASE}/publishers/google`,
       "transcription",
     ],
-    "@opencode/ai/providers/google-vertex/decisions": ["google-decisions", VERTEX_BASE, "decision"],
-    "@opencode/ai/providers/google-vertex/embeddings#predict": [
+    "@lm9opencode/ai/providers/google-vertex/decisions": ["google-decisions", VERTEX_BASE, "decision"],
+    "@lm9opencode/ai/providers/google-vertex/embeddings#predict": [
       "google-vertex-predict-embeddings",
       `${VERTEX_BASE}/publishers/google`,
       "embedding",
     ],
-    "@opencode/ai/providers/google-vertex/embeddings#embed-content": [
+    "@lm9opencode/ai/providers/google-vertex/embeddings#embed-content": [
       "google-vertex-embed-content",
       `${VERTEX_BASE}/publishers/google`,
       "embedding",
     ],
   },
   groq: {
-    "@opencode/ai/providers/groq": ["chat-completions", "https://api.groq.com/openai/v1", "language"],
+    "@lm9opencode/ai/providers/groq": ["chat-completions", "https://api.groq.com/openai/v1", "language"],
   },
   meta: {
-    "@opencode/ai/providers/meta/responses": ["responses", "https://api.meta.ai/v1", "language"],
-    "@opencode/ai/providers/meta/chat": ["chat-completions", "https://api.meta.ai/v1", "language"],
-    "@opencode/ai/providers/meta/messages": ["messages", "https://api.meta.ai/v1", "language"],
-    "@opencode/ai/providers/meta/images": ["meta-images", "https://api.meta.ai/v1", "image"],
-    "@opencode/ai/providers/meta/videos": ["meta-video", "https://api.meta.ai/v1", "video"],
+    "@lm9opencode/ai/providers/meta/responses": ["responses", "https://api.meta.ai/v1", "language"],
+    "@lm9opencode/ai/providers/meta/chat": ["chat-completions", "https://api.meta.ai/v1", "language"],
+    "@lm9opencode/ai/providers/meta/messages": ["messages", "https://api.meta.ai/v1", "language"],
+    "@lm9opencode/ai/providers/meta/images": ["meta-images", "https://api.meta.ai/v1", "image"],
+    "@lm9opencode/ai/providers/meta/videos": ["meta-video", "https://api.meta.ai/v1", "video"],
   },
   minimax: {
-    "@opencode/ai/providers/minimax/messages": ["messages", "https://api.minimax.io/anthropic/v1", "language"],
-    "@opencode/ai/providers/minimax/chat": ["chat-completions", "https://api.minimax.io/v1", "language"],
-    "@opencode/ai/providers/minimax/responses": ["responses", "https://api.minimax.io/v1", "language"],
-    "@opencode/ai/providers/minimax/images": ["minimax-images", "https://api.minimax.io/v1", "image"],
-    "@opencode/ai/providers/minimax/videos": ["minimax-video", "https://api.minimax.io", "video"],
+    "@lm9opencode/ai/providers/minimax/messages": ["messages", "https://api.minimax.io/anthropic/v1", "language"],
+    "@lm9opencode/ai/providers/minimax/chat": ["chat-completions", "https://api.minimax.io/v1", "language"],
+    "@lm9opencode/ai/providers/minimax/responses": ["responses", "https://api.minimax.io/v1", "language"],
+    "@lm9opencode/ai/providers/minimax/images": ["minimax-images", "https://api.minimax.io/v1", "image"],
+    "@lm9opencode/ai/providers/minimax/videos": ["minimax-video", "https://api.minimax.io", "video"],
   },
   mistral: {
-    "@opencode/ai/providers/mistral": ["mistral-chat", "https://api.mistral.ai/v1", "language"],
+    "@lm9opencode/ai/providers/mistral": ["mistral-chat", "https://api.mistral.ai/v1", "language"],
   },
   moonshot: {
-    "@opencode/ai/providers/moonshot/chat": ["chat-completions", "https://api.moonshot.ai/v1", "language"],
-    "@opencode/ai/providers/moonshot/messages": ["messages", "https://api.moonshot.ai/anthropic/v1", "language"],
-    "@opencode/ai/providers/moonshot/responses": ["responses", "https://api.moonshot.ai/v1", "language"],
+    "@lm9opencode/ai/providers/moonshot/chat": ["chat-completions", "https://api.moonshot.ai/v1", "language"],
+    "@lm9opencode/ai/providers/moonshot/messages": ["messages", "https://api.moonshot.ai/anthropic/v1", "language"],
+    "@lm9opencode/ai/providers/moonshot/responses": ["responses", "https://api.moonshot.ai/v1", "language"],
   },
   openai: {
-    "@opencode/ai/providers/openai/responses": ["responses", "https://api.openai.com/v1", "language"],
-    "@opencode/ai/providers/openai/chat": ["chat-completions", "https://api.openai.com/v1", "language"],
-    "@opencode/ai/providers/openai/images": ["openai-images", "https://api.openai.com/v1", "image"],
-    "@opencode/ai/providers/openai/speech": ["openai-speech", "https://api.openai.com/v1", "speech"],
-    "@opencode/ai/providers/openai/transcriptions": [
+    "@lm9opencode/ai/providers/openai/responses": ["responses", "https://api.openai.com/v1", "language"],
+    "@lm9opencode/ai/providers/openai/chat": ["chat-completions", "https://api.openai.com/v1", "language"],
+    "@lm9opencode/ai/providers/openai/images": ["openai-images", "https://api.openai.com/v1", "image"],
+    "@lm9opencode/ai/providers/openai/speech": ["openai-speech", "https://api.openai.com/v1", "speech"],
+    "@lm9opencode/ai/providers/openai/transcriptions": [
       "openai-transcription",
       "https://api.openai.com/v1",
       "transcription",
     ],
-    "@opencode/ai/providers/openai/embeddings": ["openai-embeddings", "https://api.openai.com/v1", "embedding"],
-    "@opencode/ai/providers/openai/decisions": ["openai-decisions", "https://api.openai.com/v1", "decision"],
+    "@lm9opencode/ai/providers/openai/embeddings": ["openai-embeddings", "https://api.openai.com/v1", "embedding"],
+    "@lm9opencode/ai/providers/openai/decisions": ["openai-decisions", "https://api.openai.com/v1", "decision"],
   },
   opencode: {
-    "@opencode/ai/providers/openai-compatible": [
+    "@lm9opencode/ai/providers/openai-compatible": [
       "chat-completions",
       "https://opencode.ai/inference/openai/v1",
       "language",
@@ -302,7 +302,7 @@ const PROVIDERS: Record<string, Record<string, ApiRoute>> = {
     "@opencode/ai/providers/anthropic": ["messages", "https://opencode.ai/inference/anthropic/v1", "language"],
     "@opencode/ai/providers/openai/responses": ["responses", "https://opencode.ai/inference/openai/v1", "language"],
     "@opencode/ai/providers/google": ["generate-content", "https://opencode.ai/inference/google/v1beta", "language"],
-    "@opencode/ai/providers/google/interactions": [
+    "@lm9opencode/ai/providers/google/interactions": [
       "interactions",
       "https://opencode.ai/inference/google/v1beta",
       "language",
@@ -310,126 +310,126 @@ const PROVIDERS: Record<string, Record<string, ApiRoute>> = {
     "@opencode/ai/providers/mistral": ["mistral-chat", "https://opencode.ai/inference/openai/v1", "language"],
     "@opencode/ai/providers/openai/images": ["openai-images", "https://opencode.ai/inference/openai/v1", "image"],
     "@opencode/ai/providers/google/images": ["google-images", "https://opencode.ai/inference/google/v1beta", "image"],
-    "@opencode/ai/providers/google/interactions-images": [
+    "@lm9opencode/ai/providers/google/interactions-images": [
       "interactions-images",
       "https://opencode.ai/inference/google/v1beta",
       "image",
     ],
     "@opencode/ai/providers/xai/images": ["xai-images", "https://opencode.ai/inference/xai/v1", "image"],
-    "@opencode/ai/providers/openrouter/images": [
+    "@lm9opencode/ai/providers/openrouter/images": [
       "openrouter-images",
       "https://opencode.ai/inference/openrouter/api/v1",
       "image",
     ],
-    "@opencode/ai/providers/openai-compatible/images": [
+    "@lm9opencode/ai/providers/openai-compatible/images": [
       "minimax-openai-images",
       "https://opencode.ai/inference/minimax/v1",
       "image",
     ],
-    "@opencode/ai/providers/google/videos": [
+    "@lm9opencode/ai/providers/google/videos": [
       "google-interactions-video",
       "https://opencode.ai/inference/google/v1beta",
       "video",
     ],
     "@opencode/ai/providers/xai/videos": ["xai-video", "https://opencode.ai/inference/xai/v1", "video"],
     "@opencode/ai/providers/minimax/videos": ["minimax-video", "https://opencode.ai/inference/minimax", "video"],
-    "@opencode/ai/providers/byteplus/videos": [
+    "@lm9opencode/ai/providers/byteplus/videos": [
       "seedance-video",
       "https://opencode.ai/inference/byteplus/api/v3",
       "video",
     ],
     "@opencode/ai/providers/meta/videos": ["meta-video", "https://opencode.ai/inference/meta/v1", "video"],
-    "@opencode/ai/providers/openrouter/videos": [
+    "@lm9opencode/ai/providers/openrouter/videos": [
       "openrouter-video",
       "https://opencode.ai/inference/openrouter/api/v1",
       "video",
     ],
     "@opencode/ai/providers/opencode/speech": ["openai-speech", "https://opencode.ai/inference/openai/v1", "speech"],
-    "@opencode/ai/providers/opencode/transcriptions": [
+    "@lm9opencode/ai/providers/opencode/transcriptions": [
       "openai-transcription",
       "https://opencode.ai/inference/openai/v1",
       "transcription",
     ],
-    "@opencode/ai/providers/openai/embeddings": [
+    "@lm9opencode/ai/providers/openai/embeddings": [
       "openai-embeddings",
       "https://opencode.ai/inference/openai/v1",
       "embedding",
     ],
-    "@opencode/ai/providers/openai-compatible/embeddings": [
+    "@lm9opencode/ai/providers/openai-compatible/embeddings": [
       "openai-embeddings",
       "https://opencode.ai/inference/openai/v1",
       "embedding",
     ],
-    "@opencode/ai/providers/opencode/decisions": [
+    "@lm9opencode/ai/providers/opencode/decisions": [
       "system-one",
       "https://opencode.ai/inference/systemone/v1",
       "decision",
     ],
-    "@opencode/ai/providers/openai/decisions": [
+    "@lm9opencode/ai/providers/openai/decisions": [
       "openai-decisions",
       "https://opencode.ai/inference/openai/v1",
       "decision",
     ],
   },
   openrouter: {
-    "@opencode/ai/providers/openrouter": ["chat-completions", "https://openrouter.ai/api/v1", "language"],
-    "@opencode/ai/providers/openai-compatible/responses": ["responses", "https://openrouter.ai/api/v1", "language"],
-    "@opencode/ai/providers/openrouter/images": ["openai-images", "https://openrouter.ai/api/v1", "image"],
-    "@opencode/ai/providers/openrouter/videos": ["openrouter-video", "https://openrouter.ai/api/v1", "video"],
-    "@opencode/ai/providers/openrouter/decisions": ["system-one", "https://openrouter.ai/api/v1", "decision"],
-    "@opencode/ai/providers/openrouter/embeddings": ["openai-embeddings", "https://openrouter.ai/api/v1", "embedding"],
+    "@lm9opencode/ai/providers/openrouter": ["chat-completions", "https://openrouter.ai/api/v1", "language"],
+    "@lm9opencode/ai/providers/openai-compatible/responses": ["responses", "https://openrouter.ai/api/v1", "language"],
+    "@lm9opencode/ai/providers/openrouter/images": ["openai-images", "https://openrouter.ai/api/v1", "image"],
+    "@lm9opencode/ai/providers/openrouter/videos": ["openrouter-video", "https://openrouter.ai/api/v1", "video"],
+    "@lm9opencode/ai/providers/openrouter/decisions": ["system-one", "https://openrouter.ai/api/v1", "decision"],
+    "@lm9opencode/ai/providers/openrouter/embeddings": ["openai-embeddings", "https://openrouter.ai/api/v1", "embedding"],
   },
   togetherai: {
-    "@opencode/ai/providers/togetherai": ["chat-completions", "https://api.together.xyz/v1", "language"],
+    "@lm9opencode/ai/providers/togetherai": ["chat-completions", "https://api.together.xyz/v1", "language"],
   },
   "typesafe-ai": {
-    "@opencode/ai/providers/typesafe-ai/decisions": ["system-one", "https://api.typesafe.ai/v1", "decision"],
+    "@lm9opencode/ai/providers/typesafe-ai/decisions": ["system-one", "https://api.typesafe.ai/v1", "decision"],
   },
   venice: {
-    "@opencode/ai/providers/venice": ["chat-completions", "https://api.venice.ai/api/v1", "language"],
-    "@opencode/ai/providers/openai-compatible/responses": ["responses", "https://api.venice.ai/api/v1", "language"],
+    "@lm9opencode/ai/providers/venice": ["chat-completions", "https://api.venice.ai/api/v1", "language"],
+    "@lm9opencode/ai/providers/openai-compatible/responses": ["responses", "https://api.venice.ai/api/v1", "language"],
   },
   "vercel-ai-gateway": {
-    "@opencode/ai/providers/vercel-ai-gateway": ["chat-completions", "https://ai-gateway.vercel.sh/v1", "language"],
-    "@opencode/ai/providers/vercel-ai-gateway/messages": ["messages", "https://ai-gateway.vercel.sh/v1", "language"],
-    "@opencode/ai/providers/vercel-ai-gateway/responses": ["responses", "https://ai-gateway.vercel.sh/v1", "language"],
-    "@opencode/ai/providers/vercel-ai-gateway/images": ["openai-images", "https://ai-gateway.vercel.sh/v1", "image"],
-    "@opencode/ai/providers/vercel-ai-gateway/decisions": [
+    "@lm9opencode/ai/providers/vercel-ai-gateway": ["chat-completions", "https://ai-gateway.vercel.sh/v1", "language"],
+    "@lm9opencode/ai/providers/vercel-ai-gateway/messages": ["messages", "https://ai-gateway.vercel.sh/v1", "language"],
+    "@lm9opencode/ai/providers/vercel-ai-gateway/responses": ["responses", "https://ai-gateway.vercel.sh/v1", "language"],
+    "@lm9opencode/ai/providers/vercel-ai-gateway/images": ["openai-images", "https://ai-gateway.vercel.sh/v1", "image"],
+    "@lm9opencode/ai/providers/vercel-ai-gateway/decisions": [
       "openai-decisions",
       "https://ai-gateway.vercel.sh/v1",
       "decision",
     ],
-    "@opencode/ai/providers/vercel-ai-gateway/embeddings": [
+    "@lm9opencode/ai/providers/vercel-ai-gateway/embeddings": [
       "openai-embeddings",
       "https://ai-gateway.vercel.sh/v1",
       "embedding",
     ],
   },
   volcengine: {
-    "@opencode/ai/providers/volcengine/videos": [
+    "@lm9opencode/ai/providers/volcengine/videos": [
       "seedance-video",
       "https://ark.cn-beijing.volces.com/api/v3",
       "video",
     ],
   },
   xai: {
-    "@opencode/ai/providers/xai": ["responses", "https://api.x.ai/v1", "language"],
-    "@opencode/ai/providers/openai-compatible": ["chat-completions", "https://api.x.ai/v1", "language"],
-    "@opencode/ai/providers/xai/images": ["xai-images", "https://api.x.ai/v1", "image"],
-    "@opencode/ai/providers/xai/videos": ["xai-video", "https://api.x.ai/v1", "video"],
+    "@lm9opencode/ai/providers/xai": ["responses", "https://api.x.ai/v1", "language"],
+    "@lm9opencode/ai/providers/openai-compatible": ["chat-completions", "https://api.x.ai/v1", "language"],
+    "@lm9opencode/ai/providers/xai/images": ["xai-images", "https://api.x.ai/v1", "image"],
+    "@lm9opencode/ai/providers/xai/videos": ["xai-video", "https://api.x.ai/v1", "video"],
   },
   zai: {
-    "@opencode/ai/providers/zai/chat": ["chat-completions", "https://api.z.ai/api/paas/v4", "language"],
-    "@opencode/ai/providers/zai/images": ["zai-images", "https://api.z.ai/api/paas/v4", "image"],
+    "@lm9opencode/ai/providers/zai/chat": ["chat-completions", "https://api.z.ai/api/paas/v4", "language"],
+    "@lm9opencode/ai/providers/zai/images": ["zai-images", "https://api.z.ai/api/paas/v4", "image"],
   },
   "zai-coding-plan": {
-    "@opencode/ai/providers/zai-coding-plan/chat": [
+    "@lm9opencode/ai/providers/zai-coding-plan/chat": [
       "chat-completions",
       "https://api.z.ai/api/coding/paas/v4",
       "language",
     ],
-    "@opencode/ai/providers/zai-coding-plan/messages": ["messages", "https://api.z.ai/api/anthropic/v1", "language"],
-    "@opencode/ai/providers/zai-coding-plan/responses": ["responses", "https://api.z.ai/api/v1", "language"],
+    "@lm9opencode/ai/providers/zai-coding-plan/messages": ["messages", "https://api.z.ai/api/anthropic/v1", "language"],
+    "@lm9opencode/ai/providers/zai-coding-plan/responses": ["responses", "https://api.z.ai/api/v1", "language"],
   },
 }
 

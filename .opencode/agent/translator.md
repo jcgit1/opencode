@@ -27,8 +27,8 @@ If no locale-specific glossary exists, use the shared glossary only.
 When translating the marketing site (`services/site/src/i18n/<locale>.ts` and `services/site/src/i18n/content/<locale>.ts`):
 
 - Keep every `{{param}}`, every link id in `[text](id)` (translate the text, keep the id) and every `` `code` `` span exactly.
-- Keep these names as written: OpenCode, OpenCode Models, OpenCode Go, OpenCode Go Plus, Claude Opus 5.5, Anomaly, Console, and every company, model and app name.
-- Never describe OpenCode as an AI coding agent: it is an "open source coding agent". Do not add "AI" to that phrase in any language. "AI models" and "AI providers" are fine.
+- Keep these names as written: LM9 OpenCode, LM9 OpenCode Models, LM9 OpenCode Go, LM9 OpenCode Go Plus, Claude Opus 5.5, Anomaly, Console, and every company, model and app name.
+- Never describe LM9 OpenCode as an AI coding agent: it is an "open source coding agent". Do not add "AI" to that phrase in any language. "AI models" and "AI providers" are fine.
 - Prefer natural phrasing over literal translation. Use statements, not questions. Avoid colons where the language allows another construction.
 - Keep strings about as long as the English. Nav items, buttons, labels and one-line descriptions must stay within 40% of the English width.
 - From `services/site`, run `bun src/i18n/check.ts <locale>` to list what is untranslated or changed in English, translate those entries, and run it again until it reports 0 errors. Then run `bun src/i18n/check.ts <locale> --stamp` to record the English each entry was translated from (`src/i18n/stamps/<locale>.json`).
@@ -42,7 +42,7 @@ When translating a page of the latest docs (`services/site/src/docs/content`):
 - Translate the English page at `src/docs/content/<same path>.mdx` into `src/docs/content/<locale>/<same path>.mdx`, using the site's language folder (`zh`, `zht`, `ko`, `de`, `es`, `fr`, `it`, `da`, `ja`, `pl`, `ru`, `uk`, `ar`, `no`, `br`, `th`, `tr`). English stays at the root.
 - Translate the frontmatter's `title` and `description`; keep every other key and value as written.
 - Keep the English heading structure: the same headings, in the same order and depth. Translated pages reuse the English heading ids, so `#anchors` keep working in every language. A translation whose heading depths differ is treated as stale: the build warns, the page shows the English fallback, and `check-translations.ts` lists it. If the English page gains a heading, update the translation's headings in the same place.
-- Never call OpenCode an "AI coding agent": it is an "open source coding agent" in every language. Do not add "AI" to that phrase; "AI models" and "AI providers" are fine.
+- Never call LM9 OpenCode an "AI coding agent": it is an "open source coding agent" in every language. Do not add "AI" to that phrase; "AI models" and "AI providers" are fine.
 - Keep every MDX component, prop, code block, inline code span, path, URL, command, flag, config key and product name exactly as written. Translate only prose, table headers and code-block captions.
 - Keep internal links docs-root-relative (`/config`): the site adds the page's language prefix. Do not write `/docs/...`, `/<locale>/docs/...` or `https://opencode.ai/docs/...`.
 - A page you do not translate is served in English under that language's chrome, with a notice, so partial translations are safe.
@@ -73,7 +73,7 @@ Locale guidance does not override code/command preservation rules or the global 
 
 ---
 
-# Do-Not-Translate Terms (OpenCode Docs)
+# Do-Not-Translate Terms (LM9 OpenCode Docs)
 
 Generated from: `services/site/src/docs/v1/content/*.mdx` (default English docs)
 Generated on: 2026-02-10
@@ -88,9 +88,9 @@ General rules (verbatim, even if not listed below):
 
 ## Proper nouns and product names
 
-- OpenCode Models
-- OpenCode Go
-- OpenCode Go Plus
+- LM9 OpenCode Models
+- LM9 OpenCode Go
+- LM9 OpenCode Go Plus
 - Claude Opus 5.5
 - Anomaly
 
@@ -112,8 +112,8 @@ Neovim
 Node.js
 npm
 Obsidian
-opencode
-opencode-ai
+lm9-opencode
+lm9-opencode-ai
 Paru
 pnpm
 ripgrep
@@ -196,15 +196,15 @@ OAuth
 Ollama integration docs
 OpenAI's Data Policies
 OpenChamber
-OpenCode
-OpenCode config
-OpenCode Config
-OpenCode TUI with the opencode theme
-OpenCode Web - Active Session
-OpenCode Web - New Session
-OpenCode Web - See Servers
-OpenCode Zen
-OpenCode-Obsidian
+LM9 OpenCode
+LM9 OpenCode config
+LM9 OpenCode Config
+LM9 OpenCode TUI with the lm9-opencode theme
+LM9 OpenCode Web - Active Session
+LM9 OpenCode Web - New Session
+LM9 OpenCode Web - See Servers
+LM9 OpenCode Zen
+LM9 OpenCode-Obsidian
 OpenRouter dashboard
 OpenWork
 OVHcloud panel
@@ -345,7 +345,7 @@ NoeFabris
 OpenAI
 OpenAPI
 OpenChamber
-OpenCode
+LM9 OpenCode
 OpenRouter
 OpenTUI
 OpenWork
@@ -369,68 +369,68 @@ xAI
 ZenMux
 ```
 
-## OpenCode CLI commands (as shown in docs)
+## LM9 OpenCode CLI commands (as shown in docs)
 
 ```text
-opencode
-opencode [project]
-opencode /path/to/project
-opencode acp
-opencode agent [command]
-opencode agent create
-opencode agent list
-opencode attach [url]
-opencode attach http://10.20.30.40:4096
-opencode attach http://localhost:4096
-opencode auth [command]
-opencode auth list
-opencode auth login
-opencode auth logout
-opencode auth ls
-opencode export [sessionID]
-opencode github [command]
-opencode github install
-opencode github run
-opencode import <file>
-opencode import https://opncd.ai/s/abc123
-opencode import session.json
-opencode mcp [command]
-opencode mcp add
-opencode mcp auth [name]
-opencode mcp auth list
-opencode mcp auth ls
-opencode mcp auth my-oauth-server
-opencode mcp auth sentry
-opencode mcp debug <name>
-opencode mcp debug my-oauth-server
-opencode mcp list
-opencode mcp logout [name]
-opencode mcp logout my-oauth-server
-opencode mcp ls
-opencode models --refresh
-opencode models [provider]
-opencode models anthropic
-opencode run [message..]
-opencode run Explain the use of context in Go
-opencode serve
-opencode serve --cors http://localhost:5173 --cors https://app.example.com
-opencode serve --hostname 0.0.0.0 --port 4096
-opencode serve [--port <number>] [--hostname <string>] [--cors <origin>]
-opencode session [command]
-opencode session list
-opencode session delete <sessionID>
-opencode stats
-opencode uninstall
-opencode upgrade
-opencode upgrade [target]
-opencode upgrade v0.1.48
-opencode web
-opencode web --cors https://example.com
-opencode web --hostname 0.0.0.0
-opencode web --mdns
-opencode web --mdns --mdns-domain myproject.local
-opencode web --port 4096
-opencode web --port 4096 --hostname 0.0.0.0
+lm9-opencode
+lm9-opencode [project]
+lm9-opencode /path/to/project
+lm9-opencode acp
+lm9-opencode agent [command]
+lm9-opencode agent create
+lm9-opencode agent list
+lm9-opencode attach [url]
+lm9-opencode attach http://10.20.30.40:4096
+lm9-opencode attach http://localhost:4096
+lm9-opencode auth [command]
+lm9-opencode auth list
+lm9-opencode auth login
+lm9-opencode auth logout
+lm9-opencode auth ls
+lm9-opencode export [sessionID]
+lm9-opencode github [command]
+lm9-opencode github install
+lm9-opencode github run
+lm9-opencode import <file>
+lm9-opencode import https://opncd.ai/s/abc123
+lm9-opencode import session.json
+lm9-opencode mcp [command]
+lm9-opencode mcp add
+lm9-opencode mcp auth [name]
+lm9-opencode mcp auth list
+lm9-opencode mcp auth ls
+lm9-opencode mcp auth my-oauth-server
+lm9-opencode mcp auth sentry
+lm9-opencode mcp debug <name>
+lm9-opencode mcp debug my-oauth-server
+lm9-opencode mcp list
+lm9-opencode mcp logout [name]
+lm9-opencode mcp logout my-oauth-server
+lm9-opencode mcp ls
+lm9-opencode models --refresh
+lm9-opencode models [provider]
+lm9-opencode models anthropic
+lm9-opencode run [message..]
+lm9-opencode run Explain the use of context in Go
+lm9-opencode serve
+lm9-opencode serve --cors http://localhost:5173 --cors https://app.example.com
+lm9-opencode serve --hostname 0.0.0.0 --port 4096
+lm9-opencode serve [--port <number>] [--hostname <string>] [--cors <origin>]
+lm9-opencode session [command]
+lm9-opencode session list
+lm9-opencode session delete <sessionID>
+lm9-opencode stats
+lm9-opencode uninstall
+lm9-opencode upgrade
+lm9-opencode upgrade [target]
+lm9-opencode upgrade v0.1.48
+lm9-opencode web
+lm9-opencode web --cors https://example.com
+lm9-opencode web --hostname 0.0.0.0
+lm9-opencode web --mdns
+lm9-opencode web --mdns --mdns-domain myproject.local
+lm9-opencode web --port 4096
+lm9-opencode web --port 4096 --hostname 0.0.0.0
 opencode.server.close()
 ```
 
@@ -625,47 +625,47 @@ NODE_ENV
 NODE_EXTRA_CA_CERTS
 NPM_AUTH_TOKEN
 OC_ALLOW_WAYLAND
-OPENCODE_API_KEY
-OPENCODE_AUTH_JSON
-OPENCODE_AUTO_SHARE
-OPENCODE_CLIENT
-OPENCODE_CONFIG
-OPENCODE_CONFIG_CONTENT
-OPENCODE_CONFIG_DIR
-OPENCODE_DISABLE_AUTOCOMPACT
-OPENCODE_DISABLE_AUTOUPDATE
-OPENCODE_DISABLE_CLAUDE_CODE
-OPENCODE_DISABLE_CLAUDE_CODE_PROMPT
-OPENCODE_DISABLE_CLAUDE_CODE_SKILLS
-OPENCODE_DISABLE_DEFAULT_PLUGINS
-OPENCODE_DISABLE_LSP_DOWNLOAD
-OPENCODE_DISABLE_MODELS_FETCH
-OPENCODE_DISABLE_PRUNE
-OPENCODE_DISABLE_TERMINAL_TITLE
-OPENCODE_ENABLE_EXA
-OPENCODE_ENABLE_EXPERIMENTAL_MODELS
-OPENCODE_EXPERIMENTAL
-OPENCODE_EXPERIMENTAL_BASH_DEFAULT_TIMEOUT_MS
-OPENCODE_EXPERIMENTAL_DISABLE_COPY_ON_SELECT
-OPENCODE_EXPERIMENTAL_DISABLE_FILEWATCHER
-OPENCODE_EXPERIMENTAL_EXA
-OPENCODE_EXPERIMENTAL_FILEWATCHER
-OPENCODE_EXPERIMENTAL_ICON_DISCOVERY
-OPENCODE_EXPERIMENTAL_LSP_TOOL
-OPENCODE_EXPERIMENTAL_LSP_TY
-OPENCODE_EXPERIMENTAL_MARKDOWN
-OPENCODE_EXPERIMENTAL_OUTPUT_TOKEN_MAX
-OPENCODE_EXPERIMENTAL_OXFMT
-OPENCODE_EXPERIMENTAL_PLAN_MODE
-OPENCODE_ENABLE_QUESTION_TOOL
-OPENCODE_FAKE_VCS
-OPENCODE_GIT_BASH_PATH
-OPENCODE_MODEL
-OPENCODE_MODELS_URL
-OPENCODE_PERMISSION
-OPENCODE_PORT
-OPENCODE_SERVER_PASSWORD
-OPENCODE_SERVER_USERNAME
+LM9_OPENCODE_API_KEY
+LM9_OPENCODE_AUTH_JSON
+LM9_OPENCODE_AUTO_SHARE
+LM9_OPENCODE_CLIENT
+LM9_OPENCODE_CONFIG
+LM9_OPENCODE_CONFIG_CONTENT
+LM9_OPENCODE_CONFIG_DIR
+LM9_OPENCODE_DISABLE_AUTOCOMPACT
+LM9_OPENCODE_DISABLE_AUTOUPDATE
+LM9_OPENCODE_DISABLE_CLAUDE_CODE
+LM9_OPENCODE_DISABLE_CLAUDE_CODE_PROMPT
+LM9_OPENCODE_DISABLE_CLAUDE_CODE_SKILLS
+LM9_OPENCODE_DISABLE_DEFAULT_PLUGINS
+LM9_OPENCODE_DISABLE_LSP_DOWNLOAD
+LM9_OPENCODE_DISABLE_MODELS_FETCH
+LM9_OPENCODE_DISABLE_PRUNE
+LM9_OPENCODE_DISABLE_TERMINAL_TITLE
+LM9_OPENCODE_ENABLE_EXA
+LM9_OPENCODE_ENABLE_EXPERIMENTAL_MODELS
+LM9_OPENCODE_EXPERIMENTAL
+LM9_OPENCODE_EXPERIMENTAL_BASH_DEFAULT_TIMEOUT_MS
+LM9_OPENCODE_EXPERIMENTAL_DISABLE_COPY_ON_SELECT
+LM9_OPENCODE_EXPERIMENTAL_DISABLE_FILEWATCHER
+LM9_OPENCODE_EXPERIMENTAL_EXA
+LM9_OPENCODE_EXPERIMENTAL_FILEWATCHER
+LM9_OPENCODE_EXPERIMENTAL_ICON_DISCOVERY
+LM9_OPENCODE_EXPERIMENTAL_LSP_TOOL
+LM9_OPENCODE_EXPERIMENTAL_LSP_TY
+LM9_OPENCODE_EXPERIMENTAL_MARKDOWN
+LM9_OPENCODE_EXPERIMENTAL_OUTPUT_TOKEN_MAX
+LM9_OPENCODE_EXPERIMENTAL_OXFMT
+LM9_OPENCODE_EXPERIMENTAL_PLAN_MODE
+LM9_OPENCODE_ENABLE_QUESTION_TOOL
+LM9_OPENCODE_FAKE_VCS
+LM9_OPENCODE_GIT_BASH_PATH
+LM9_OPENCODE_MODEL
+LM9_OPENCODE_MODELS_URL
+LM9_OPENCODE_PERMISSION
+LM9_OPENCODE_PORT
+LM9_OPENCODE_SERVER_PASSWORD
+LM9_OPENCODE_SERVER_USERNAME
 PROJECT_ROOT
 RESOURCE_NAME
 RUST_LOG
@@ -679,8 +679,8 @@ XDG_CONFIG_HOME
 ```text
 ../../../config.mjs
 @astrojs/starlight/components
-@opencode-ai/plugin
-@opencode-ai/sdk
+@lm9-opencode-ai/plugin
+@lm9-opencode-ai/sdk
 path
 shescape
 zod
@@ -693,7 +693,7 @@ zod
 @ai-sdk/openai-compatible
 @File#L37-42
 @modelcontextprotocol/server-everything
-@opencode
+@lm9-opencode
 ```
 
 ## GitHub owner/repo slugs referenced in docs
@@ -746,7 +746,7 @@ rebelot/kanagawa.nvim
 remorses/kimaki
 sainnhe/everforest
 shekohex/opencode-google-antigravity-auth
-shekohex/opencode-pty.git
+shekohex/lm9-opencode-pty.git
 spoons-and-mirrors/subtask2
 sudo-tee/opencode.nvim
 supermemoryai/opencode-supermemory
@@ -798,11 +798,11 @@ zenobi-us/opencode-skillful
 {file:path/to/file}
 **/*.js
 %USERPROFILE%/intelephense/license.txt
-%USERPROFILE%\.cache\opencode
-%USERPROFILE%\.config\opencode\opencode.jsonc
-%USERPROFILE%\.config\opencode\plugins
-%USERPROFILE%\.local\share\opencode
-%USERPROFILE%\.local\share\opencode\log
+%USERPROFILE%\.cache\lm9-opencode
+%USERPROFILE%\.config\lm9-opencode\lm9-opencode.jsonc
+%USERPROFILE%\.config\lm9-opencode\plugins
+%USERPROFILE%\.local\share\lm9-opencode
+%USERPROFILE%\.local\share\lm9-opencode\log
 <project-root>/.opencode/themes/*.json
 <providerId>/<modelId>
 <your-project>/.opencode/plugins/
@@ -818,25 +818,25 @@ zenobi-us/opencode-skillful
 ~/.claude/skills/
 ~/.claude/skills/*/SKILL.md
 ~/.claude/skills/<name>/SKILL.md
-~/.config/opencode
-~/.config/opencode/AGENTS.md
-~/.config/opencode/agents/
-~/.config/opencode/commands/
-~/.config/opencode/modes/
-~/.config/opencode/opencode.json
-~/.config/opencode/opencode.jsonc
-~/.config/opencode/plugins/
-~/.config/opencode/skills/*/SKILL.md
-~/.config/opencode/skills/<name>/SKILL.md
-~/.config/opencode/themes/*.json
-~/.config/opencode/tools/
+~/.config/lm9-opencode
+~/.config/lm9-opencode/AGENTS.md
+~/.config/lm9-opencode/agents/
+~/.config/lm9-opencode/commands/
+~/.config/lm9-opencode/modes/
+~/.config/lm9-opencode/lm9-opencode.json
+~/.config/lm9-opencode/lm9-opencode.jsonc
+~/.config/lm9-opencode/plugins/
+~/.config/lm9-opencode/skills/*/SKILL.md
+~/.config/lm9-opencode/skills/<name>/SKILL.md
+~/.config/lm9-opencode/themes/*.json
+~/.config/lm9-opencode/tools/
 ~/.config/zed/settings.json
 ~/.local/share
-~/.local/share/opencode/
-~/.local/share/opencode/auth.json
-~/.local/share/opencode/log/
-~/.local/share/opencode/mcp-auth.json
-~/.local/share/opencode/opencode.jsonc
+~/.local/share/lm9-opencode/
+~/.local/share/lm9-opencode/auth.json
+~/.local/share/lm9-opencode/log/
+~/.local/share/lm9-opencode/mcp-auth.json
+~/.local/share/lm9-opencode/lm9-opencode.jsonc
 ~/.npmrc
 ~/.zshrc
 ~/code/
@@ -926,7 +926,7 @@ WIN+R
 ## Model ID strings referenced
 
 ```text
-{env:OPENCODE_MODEL}
+{env:LM9_OPENCODE_MODEL}
 anthropic/claude-3-5-sonnet-20241022
 anthropic/claude-haiku-4-20250514
 anthropic/claude-haiku-4-5

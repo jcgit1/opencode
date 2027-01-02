@@ -13,9 +13,9 @@ use std::collections::btree_map::Entry;
 use std::collections::{BTreeMap, VecDeque};
 use std::sync::OnceLock;
 
-use opencode_feature_plugin_boot::host::FirstScreenPlan;
-use opencode_kit::model::{Message, Part, ProseText};
-use opencode_plugin_runtime::sources::Found;
+use lm9_opencode_feature_plugin_boot::host::FirstScreenPlan;
+use lm9_opencode_kit::model::{Message, Part, ProseText};
+use lm9_opencode_plugin_runtime::sources::Found;
 use rune::Tracked;
 use serde_json::Value;
 

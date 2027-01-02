@@ -1,6 +1,6 @@
-import type { JobInfo, ModelInfo, SessionMessageInfo } from "@opencode/client"
-import { lastAssistantWithUsage } from "@opencode/client/solid"
-import { SessionTurn } from "@opencode/util/session-turn"
+import type { JobInfo, ModelInfo, SessionMessageInfo } from "@lm9opencode/client"
+import { lastAssistantWithUsage } from "@lm9opencode/client/solid"
+import { SessionTurn } from "@lm9opencode/util/session-turn"
 import { Locale } from "./locale"
 
 type SessionNode = {
@@ -115,7 +115,7 @@ export function scriptLabel(messages: readonly SessionMessageInfo[], job: JobInf
   return line ?? job.title ?? "Script"
 }
 
-// Matches `OPENER` in `packages/core/src/codemode/input-blocks.ts` without pulling `@opencode/codemode` into the TUI.
+// Matches `OPENER` in `packages/core/src/codemode/input-blocks.ts` without pulling `@lm9opencode/codemode` into the TUI.
 const INPUT_OPENER = /^\s*\/\/\s*@input:\s*([A-Za-z_$][\w$]*)\s*<<\s*(['"]?)([A-Za-z_$][\w$]*)\2\s*$/
 
 function firstCodeLine(code: string): string | undefined {

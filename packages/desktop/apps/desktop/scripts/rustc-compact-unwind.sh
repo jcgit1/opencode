@@ -41,11 +41,11 @@
 # passes the inner wrapper as `$1` (matching `rustc-share-generics.rs`).
 #
 # Opt-outs:
-#   OPENCODE_RUNE_SHARE_GENERICS=0  disable `-Zshare-generics=yes`
-#   OPENCODE_RUNE_COMPACT_UNWIND=0  disable both unwind flags (unless OPENCODE_RUNE_SYNC_UNWIND=1)
-#   OPENCODE_RUNE_SYNC_UNWIND=0     disable `-Zuse-sync-unwind=yes` (defaults to COMPACT_UNWIND)
-#   OPENCODE_RUNE_REMAP_PATHS=0     disable `--remap-path-prefix` (also skipped when
-#                                   OPENCODE_RUNE_KEEP_SYMBOLS=1, debuginfo/debug-assertions is on,
+#   LM9_OPENCODE_RUNE_SHARE_GENERICS=0  disable `-Zshare-generics=yes`
+#   LM9_OPENCODE_RUNE_COMPACT_UNWIND=0  disable both unwind flags (unless LM9_OPENCODE_RUNE_SYNC_UNWIND=1)
+#   LM9_OPENCODE_RUNE_SYNC_UNWIND=0     disable `-Zuse-sync-unwind=yes` (defaults to COMPACT_UNWIND)
+#   LM9_OPENCODE_RUNE_REMAP_PATHS=0     disable `--remap-path-prefix` (also skipped when
+#                                   LM9_OPENCODE_RUNE_KEEP_SYMBOLS=1, debuginfo/debug-assertions is on,
 #                                   or the caller already supplies `--remap-path-prefix`)
 #
 # -Z needs RUSTC_BOOTSTRAP. It is set for cargo's own compile units only (they carry
@@ -136,8 +136,8 @@ done
 [ "$unit" = 1 ] || exec "$rustc" ${1+"$@"}
 extra=()
 needs_bootstrap=0
-compact_unwind=${OPENCODE_RUNE_COMPACT_UNWIND:-1}
-sync_unwind=${OPENCODE_RUNE_SYNC_UNWIND:-$compact_unwind}
+compact_unwind=${LM9_OPENCODE_RUNE_COMPACT_UNWIND:-1}
+sync_unwind=${LM9_OPENCODE_RUNE_SYNC_UNWIND:-$compact_unwind}
 if [ "$sync_unwind" = 1 ] || [ "$compact_unwind" = 1 ]; then
   is_darwin=0
   case "$target" in
@@ -166,7 +166,7 @@ if [ "$sync_unwind" = 1 ] || [ "$compact_unwind" = 1 ]; then
     extra+=(-Cllvm-args=--emit-compact-unwind-non-canonical)
   fi
 fi
-if [ "${OPENCODE_RUNE_SHARE_GENERICS:-1}" = 1 ] && [ "$fat_lto" = 0 ] && [ "$has_share_generics" = 0 ]; then
+if [ "${LM9_OPENCODE_RUNE_SHARE_GENERICS:-1}" = 1 ] && [ "$fat_lto" = 0 ] && [ "$has_share_generics" = 0 ]; then
   extra+=(-Zshare-generics=yes)
   needs_bootstrap=1
 fi
@@ -181,8 +181,8 @@ if [ "$has_remap" = 0 ] && [ -n "${CARGO_ENCODED_RUSTFLAGS:-}" ]; then
     *"${us}--remap-path-prefix${us}"* | *"${us}--remap-path-prefix="*) has_remap=1 ;;
   esac
 fi
-if [ "${OPENCODE_RUNE_REMAP_PATHS:-1}" = 1 ] \
-  && [ "${OPENCODE_RUNE_KEEP_SYMBOLS:-0}" != 1 ] \
+if [ "${LM9_OPENCODE_RUNE_REMAP_PATHS:-1}" = 1 ] \
+  && [ "${LM9_OPENCODE_RUNE_KEEP_SYMBOLS:-0}" != 1 ] \
   && [ "$is_probe" = 0 ] \
   && [ "$is_proc_macro" = 0 ] \
   && [ "$has_debuginfo" = 0 ] \

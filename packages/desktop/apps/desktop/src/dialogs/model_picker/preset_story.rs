@@ -70,35 +70,35 @@ fn catalog() -> (Value, Value) {
     // Claude Agent's models as its server lists them: under Claude Code's own ids, an alias
     // ("haiku") or a full id ("claude-haiku-4-5"), with no family (`claude-agent/provider.ts`).
     let agent_opus = reads(model("opus", "claude-agent", "Opus 4.1", "", 0.0, FIVE), &["image", "pdf"], 200_000);
-    let flagship = reads(model("gpt-5", "opencode", "GPT-5", "gpt", 2.0, FIVE), &["image", "pdf"], 400_000);
+    let flagship = reads(model("gpt-5", "lm9-opencode", "GPT-5", "gpt", 2.0, FIVE), &["image", "pdf"], 400_000);
     let models = json!([
         reads(model("haiku", "claude-agent", "Haiku 4.5", "", 0.0, FIVE), &["image", "pdf"], 200_000),
         reads(model("claude-haiku-4-5", "claude-agent", "Haiku 4.5", "", 0.0, FIVE), &["image", "pdf"], 200_000),
         agent_opus,
         at_speed(&agent_opus, "fast", true, 2.0),
         reads(model("sonnet", "claude-agent", "Sonnet 4.5", "", 0.0, FIVE), &["image", "pdf"], 200_000),
-        reads(model("claude-opus-4-1", "opencode", "Claude Opus 4.1", "claude-opus", 5.0, FIVE), &["image", "pdf"], 200_000),
-        offered(reads(model("gemini-2.5-pro", "opencode", "Gemini 2.5 Pro", "gemini", 2.5, &["low", "medium", "high"]), &["image", "pdf", "audio", "video"], 1_048_576), 0.5, "2027-01-01"),
+        reads(model("claude-opus-4-1", "lm9-opencode", "Claude Opus 4.1", "claude-opus", 5.0, FIVE), &["image", "pdf"], 200_000),
+        offered(reads(model("gemini-2.5-pro", "lm9-opencode", "Gemini 2.5 Pro", "gemini", 2.5, &["low", "medium", "high"]), &["image", "pdf", "audio", "video"], 1_048_576), 0.5, "2027-01-01"),
         flagship,
-        model("gpt-6.3-sol", "opencode", "GPT-6.3 Sol", "gpt-sol", 2.0, FIVE),
-        model("gpt-5.6-sol", "opencode", "GPT-5.6 Sol", "gpt-sol", 2.0, FIVE),
-        model("gpt-6.3-astra", "opencode", "GPT-6.3 Astra", "gpt-astra", 8.0, FIVE),
+        model("gpt-6.3-sol", "lm9-opencode", "GPT-6.3 Sol", "gpt-sol", 2.0, FIVE),
+        model("gpt-5.6-sol", "lm9-opencode", "GPT-5.6 Sol", "gpt-sol", 2.0, FIVE),
+        model("gpt-6.3-astra", "lm9-opencode", "GPT-6.3 Astra", "gpt-astra", 8.0, FIVE),
         at_speed(&flagship, "flex", false, 0.5),
         at_speed(&flagship, "fast", true, 2.0),
         offered(at_speed(&flagship, "ultrafast", true, 6.0), 0.5, "2027-03-01"),
-        model("glm-4.5", "opencode", "GLM-4.5", "glm", 1.0, THREE),
-        model("glm-4.5-air", "opencode", "GLM-4.5 Air", "glm", 0.3, THREE),
-        model("deepseek-v3", "opencode", "DeepSeek V3", "deepseek", 0.3, THREE),
-        model("deepseek-v3-free", "opencode", "DeepSeek V3 Free", "deepseek", 0.0, THREE),
-        model("deepseek-v4.1-flash-free", "opencode", "DeepSeek V4.1 Flash 1214 Free", "deepseek", 0.0, THREE),
+        model("glm-4.5", "lm9-opencode", "GLM-4.5", "glm", 1.0, THREE),
+        model("glm-4.5-air", "lm9-opencode", "GLM-4.5 Air", "glm", 0.3, THREE),
+        model("deepseek-v3", "lm9-opencode", "DeepSeek V3", "deepseek", 0.3, THREE),
+        model("deepseek-v3-free", "lm9-opencode", "DeepSeek V3 Free", "deepseek", 0.0, THREE),
+        model("deepseek-v4.1-flash-free", "lm9-opencode", "DeepSeek V4.1 Flash 1214 Free", "deepseek", 0.0, THREE),
         model("deepseek-v4.1-flash", "console-fireworks-ai", "DeepSeek V4.1 Flash 1214", "deepseek", 0.3, THREE),
         model("deepseek-v4-flash", "console-deepseek", "DeepSeek V4 Flash Latest", "deepseek", 0.3, THREE),
-        model("big-pickle", "opencode", "Big Pickle", "pickle", 0.0, NONE),
-        model("flint-1.1-free", "opencode", "Flint 1.1 Free", "flint", 0.0, NONE),
-        model("nimbus-3-free", "opencode", "Nimbus 3 (Free)", "nimbus", 0.0, NONE),
-        model("quartz-mini-free", "opencode", "Quartz Mini Free", "quartz", 0.0, NONE),
-        model("ember-2-free", "opencode", "Ember 2 Free", "ember", 0.0, NONE),
-        model("tundra-free", "opencode", "Tundra Free", "tundra", 0.0, NONE),
+        model("big-pickle", "lm9-opencode", "Big Pickle", "pickle", 0.0, NONE),
+        model("flint-1.1-free", "lm9-opencode", "Flint 1.1 Free", "flint", 0.0, NONE),
+        model("nimbus-3-free", "lm9-opencode", "Nimbus 3 (Free)", "nimbus", 0.0, NONE),
+        model("quartz-mini-free", "lm9-opencode", "Quartz Mini Free", "quartz", 0.0, NONE),
+        model("ember-2-free", "lm9-opencode", "Ember 2 Free", "ember", 0.0, NONE),
+        model("tundra-free", "lm9-opencode", "Tundra Free", "tundra", 0.0, NONE),
         model("deepseek-v3", "console-deepseek", "DeepSeek V3", "deepseek", 0.3, THREE),
         model("deepseek-r1", "console-deepseek", "DeepSeek R1", "deepseek", 1.0, THREE),
         model("deepseek-v3-0324", "console-fireworks-ai", "DeepSeek V3", "deepseek", 0.3, THREE),
@@ -109,18 +109,18 @@ fn catalog() -> (Value, Value) {
         model("glm-4.5", "console-manhattan-glm", "GLM-4.5", "glm", 1.0, THREE),
         model("glm-4.5", "console-z-ai", "GLM-4.5", "glm", 1.0, THREE),
         model("glm-4.6", "console-z-ai", "GLM-4.6", "glm", 1.2, THREE),
-        reads(model("kimi-k2.5", "opencode-go", "Kimi K2.5", "kimi", 1.0, &["none", "high"]), &["image", "video"], 262_144),
-        offered(model("glm-4.5", "opencode-go", "GLM-4.5", "glm", 1.0, &["none", "high"]), 0.0, "2026-12-14"),
+        reads(model("kimi-k2.5", "lm9-opencode-go", "Kimi K2.5", "kimi", 1.0, &["none", "high"]), &["image", "video"], 262_144),
+        offered(model("glm-4.5", "lm9-opencode-go", "GLM-4.5", "glm", 1.0, &["none", "high"]), 0.0, "2026-12-14"),
     ]);
     let providers = json!([
         { "id": "claude-agent", "name": "Claude Agent" },
-        { "id": "opencode", "name": "Anomaly / OpenCode API", "integrationID": "opencode" },
-        { "id": "opencode-go", "name": "Anomaly / OpenCode Go", "integrationID": "opencode" },
-        { "id": "console-deepseek", "name": "Anomaly / DeepSeek", "integrationID": "opencode" },
-        { "id": "console-fireworks-ai", "name": "Anomaly / Fireworks AI", "integrationID": "opencode" },
-        { "id": "console-google", "name": "Anomaly / Google", "integrationID": "opencode" },
-        { "id": "console-manhattan-glm", "name": "Anomaly / Manhattan GLM-4.5 Dedicated Capacity", "integrationID": "opencode" },
-        { "id": "console-z-ai", "name": "Anomaly / Z.AI", "integrationID": "opencode" },
+        { "id": "lm9-opencode", "name": "Anomaly / LM9 OpenCode API", "integrationID": "lm9-opencode" },
+        { "id": "lm9-opencode-go", "name": "Anomaly / LM9 OpenCode Go", "integrationID": "lm9-opencode" },
+        { "id": "console-deepseek", "name": "Anomaly / DeepSeek", "integrationID": "lm9-opencode" },
+        { "id": "console-fireworks-ai", "name": "Anomaly / Fireworks AI", "integrationID": "lm9-opencode" },
+        { "id": "console-google", "name": "Anomaly / Google", "integrationID": "lm9-opencode" },
+        { "id": "console-manhattan-glm", "name": "Anomaly / Manhattan GLM-4.5 Dedicated Capacity", "integrationID": "lm9-opencode" },
+        { "id": "console-z-ai", "name": "Anomaly / Z.AI", "integrationID": "lm9-opencode" },
     ]);
     (models, providers)
 }
@@ -142,18 +142,18 @@ fn seed(s: &mut App) {
         pk.prefs.set_variant("console-fireworks-ai:deepseek-v4.1-flash", "high");
         pk.prefs.set_variant("console-deepseek:deepseek-v4-flash", "high");
         pk.prefs.recent.extend(["console-fireworks-ai:deepseek-v4.1-flash", "console-deepseek:deepseek-v4-flash"].map(str::to_owned));
-        apply_preset(s, &preset("opencode", "deepseek-v4.1-flash-free", "high"));
+        apply_preset(s, &preset("lm9-opencode", "deepseek-v4.1-flash-free", "high"));
         return;
     }
     // Same model, different saved efforts. Leave Air and Turbo unset, as on first use.
     if variant != 2 {
-        pk.prefs.set_variant("opencode:glm-4.5", "high");
+        pk.prefs.set_variant("lm9-opencode:glm-4.5", "high");
         pk.prefs.set_variant("console-fireworks-ai:glm-4p5", "low");
         pk.prefs.set_variant("console-manhattan-glm:glm-4.5", "max");
         pk.prefs.set_variant("console-z-ai:glm-4.5", "high");
     }
     let haiku = preset("claude-agent", "haiku", "high");
-    let console_opus = preset("opencode", "claude-opus-4-1", "high");
+    let console_opus = preset("lm9-opencode", "claude-opus-4-1", "high");
     let favorites: Vec<Preset> = match variant {
         1 => vec![haiku.clone()],
         2 => Vec::new(),
@@ -161,9 +161,9 @@ fn seed(s: &mut App) {
             haiku.clone(),
             Preset { speed: Some("fast".into()), ..preset("claude-agent", "opus", "high") },
             console_opus.clone(),
-            preset("opencode", "gemini-2.5-pro", "medium"),
+            preset("lm9-opencode", "gemini-2.5-pro", "medium"),
             preset("console-z-ai", "glm-4.6", "high"),
-            preset("opencode-go", "kimi-k2.5", "high"),
+            preset("lm9-opencode-go", "kimi-k2.5", "high"),
         ],
     };
     let pk = &mut s.composer_ext.pickers;
@@ -173,7 +173,7 @@ fn seed(s: &mut App) {
     apply_preset(s, if matches!(variant, 1 | 2) { &console_opus } else { &haiku });
     // A new user has no recent models.
     if variant != 2 {
-        let used = ["claude-agent:sonnet", "opencode:gpt-5", "console-z-ai:glm-4.5", "opencode-go:kimi-k2.5"];
+        let used = ["claude-agent:sonnet", "lm9-opencode:gpt-5", "console-z-ai:glm-4.5", "lm9-opencode-go:kimi-k2.5"];
         s.composer_ext.pickers.prefs.recent.extend(used.map(str::to_owned));
     }
 }
@@ -196,7 +196,7 @@ fn open(s: &mut App, _: &mut Play<App>) {
         6 => search(s, "free"),
         7 => search(s, "fast"),
         8 => {
-            s.composer_ext.pickers.preset_menu.active = "model:opencode:gpt-5".into();
+            s.composer_ext.pickers.preset_menu.active = "model:lm9-opencode:gpt-5".into();
             open_speeds(s, true);
         }
         // Gemini 2.5 Pro, the favorite that reads everything.
@@ -215,6 +215,6 @@ rune_register::register!(crate::scenes::SCENE_LIST: crate::scenes::Scene = [
     ("model-presets", |s| {
         crate::scenes::open_scene(s);
         seed(s);
-        apply_preset(s, &preset("opencode", "gpt-5", "high"));
+        apply_preset(s, &preset("lm9-opencode", "gpt-5", "high"));
     }),
 ]);

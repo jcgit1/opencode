@@ -3,8 +3,8 @@ export * as ConfigVariable from "./variable.js"
 import path from "path"
 import { Effect } from "effect"
 import { type ParseError, parse } from "jsonc-parser"
-import { FSUtil } from "@opencode/util/fs-util"
-import { Global } from "@opencode/util/global"
+import { FSUtil } from "@lm9opencode/util/fs-util"
+import { Global } from "@lm9opencode/util/global"
 
 type ParseSource =
   | {

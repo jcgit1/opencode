@@ -2,8 +2,8 @@
 
 use std::collections::HashSet;
 
-use opencode_api::generated::{JobCodeMode, SessionInfo};
-use opencode_store::State;
+use lm9_opencode_api::generated::{JobCodeMode, SessionInfo};
+use lm9_opencode_store::State;
 
 use super::{Family, Glyph, Names};
 use crate::prelude::*;

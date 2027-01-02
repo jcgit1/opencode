@@ -1,6 +1,6 @@
-import { fingerprint } from "@opencode/core/plugin/provider/gateway"
-import { SharedCache } from "@opencode/core/shared-cache"
-import { gatewayURL } from "@opencode/core/util/gateway-url"
+import { fingerprint } from "@lm9opencode/core/plugin/provider/gateway"
+import { SharedCache } from "@lm9opencode/core/shared-cache"
+import { gatewayURL } from "@lm9opencode/core/util/gateway-url"
 import { describe, expect, test } from "bun:test"
 
 describe("gatewayURL", () => {

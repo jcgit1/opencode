@@ -1,5 +1,5 @@
 # Builds the site's OpenMono files. With the font build's folder as its argument (the "app-nerd" output
-# of the OpenMono build, whose Regular, Bold and Italic OpenCode Desktop bundles too) it reads
+# of the OpenMono build, whose Regular, Bold and Italic LM9 OpenCode Desktop bundles too) it reads
 # woff2/OpenMonoNerd-<Style>-text.woff2 and LICENSE from there and also writes them to
 # src/docs/assets/fonts (as OpenMono-<Style>.woff2) and src/asset/fonts/OpenMono-OFL.txt; without one it
 # rebuilds from those copies. The copies are OpenMono 1.001.
@@ -8,7 +8,7 @@
 # shapes, box drawing and a few keys and common symbols: what the site sets in mono), "cyrillic" (the
 # Russian and Ukrainian pages, and those languages' names in a language menu) and "rest" (every other
 # character the font has), each only fetched when a page uses one of its characters. No character is
-# left out. OpenCode Desktop's script (packages/app/script/openmono.py) follows the same rules; with
+# left out. LM9 OpenCode Desktop's script (packages/app/script/openmono.py) follows the same rules; with
 # the same lists of keys and symbols as below, both make the same files. The ranges are written to
 # src/asset/fonts/openmono.json for mono-fonts.ts; if they change, write them into
 # src/style/fonts.css too (test/fonts.test.ts compares the two). packages/data/app serves copies of
@@ -57,7 +57,7 @@ symbols = {
     *(0x22EF, 0xFFFD),
     # ⁰ ⁴ ⁵ ⁶ ⁷ ⁸ ⁹, ₀ ₁ and σ: the numbers on /font (¹ ² ³ are in Latin-1). Σ too: the page sets its σ in capitals
     *(0x2070, 0x2074, 0x2075, 0x2076, 0x2077, 0x2078, 0x2079, 0x2080, 0x2081, 0x03C3, 0x03A3),
-    # The OpenCode logo (since OpenMono 1.001), which is set in running text
+    # The LM9 OpenCode logo (since OpenMono 1.001), which is set in running text
     0x10C0DE,
 }
 cyrillic = [(0x0400, 0x052F), (0x1C80, 0x1C8F), (0x2DE0, 0x2DFF), (0xA640, 0xA69F)]

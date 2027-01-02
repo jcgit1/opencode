@@ -1,9 +1,9 @@
 export * as ClaudeWebSearch from "./websearch.js"
 
 import type { Client } from "@modelcontextprotocol/client"
-import type { WebSearch } from "@opencode/plugin/effect"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
-import { Global } from "@opencode/util/global"
+import type { WebSearch } from "@lm9opencode/plugin/effect"
+import { makeGlobalNode } from "@lm9opencode/util/effect/app-node"
+import { Global } from "@lm9opencode/util/global"
 import { type Cause, Context, Effect, Layer, RcMap, Schema } from "effect"
 import { mkdir } from "node:fs/promises"
 import path from "node:path"
@@ -39,7 +39,7 @@ export interface Interface {
   readonly search: (launch: Launch, query: string) => Effect.Effect<WebSearch.Result[], unknown>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/ClaudeWebSearch") {}
+export class Service extends Context.Service<Service, Interface>()("@lm9opencode/ClaudeWebSearch") {}
 
 // Global, so every Location shares one claude. Starting one per search uses far more CPU and memory.
 const layer = Layer.effect(
@@ -48,7 +48,7 @@ const layer = Layer.effect(
     const clients: RcMap.RcMap<Launch, Shared, Error | Cause.UnknownError> = yield* RcMap.make({
       lookup: Effect.fnUntraced(function* (launch: Launch) {
         const { Client } = yield* Effect.promise(() => import("@modelcontextprotocol/client"))
-        const client = new Client({ name: "opencode", version: "1" })
+        const client = new Client({ name: "lm9-opencode", version: "1" })
         const dropped = { value: false }
         // Runs once while this entry is still live, so a delayed close never drops a replacement
         const drop = Effect.suspend(() => {

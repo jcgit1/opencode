@@ -11,8 +11,8 @@ import {
   ToolCallPart,
   ToolDefinition,
   ToolResultPart,
-} from "@opencode/ai"
-import { openai } from "@opencode/ai/providers"
+} from "@lm9opencode/ai"
+import { openai } from "@lm9opencode/ai/providers"
 
 // The canonical message model, built by hand. Nothing here sends a request, so it uses the default `ai` client,
 // which sends with `globalThis.fetch`.

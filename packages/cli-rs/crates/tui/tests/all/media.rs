@@ -8,13 +8,13 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use base64::Engine;
-use opencode_api::generated::{LocationRef, SessionMessageInfo};
-use opencode_local::cli_config::Info;
-use opencode_tui::media::model::{self as media, MediaItem, MediaKind};
-use opencode_tui::media::seek::{Throttle, head, time_at};
-use opencode_tui::media::tile::strip_tiles;
-use opencode_tui::{Deps, Route};
-use opencode_util::temp::TempDir;
+use lm9_opencode_api::generated::{LocationRef, SessionMessageInfo};
+use lm9_opencode_local::cli_config::Info;
+use lm9_opencode_tui::media::model::{self as media, MediaItem, MediaKind};
+use lm9_opencode_tui::media::seek::{Throttle, head, time_at};
+use lm9_opencode_tui::media::tile::strip_tiles;
+use lm9_opencode_tui::{Deps, Route};
+use lm9_opencode_util::temp::TempDir;
 use opentui::prelude::*;
 use opentui::testing::TestApp;
 use serde_json::{Value, json};
@@ -365,9 +365,9 @@ fn durations_and_posters_match_typescript() {
     let cases: Vec<Value> = seconds.iter().map(|seconds| json!(seconds)).collect();
     let Some(expected) = typescript("duration", &cases) else { return };
     for (seconds, expected) in seconds.iter().zip(expected) {
-        assert_eq!(json!(opencode_tui::media::tile::format_duration(*seconds)), expected[0], "{seconds}");
+        assert_eq!(json!(lm9_opencode_tui::media::tile::format_duration(*seconds)), expected[0], "{seconds}");
         // serde_json reads floats to within an ulp.
-        let poster = opencode_tui::media::tile::poster_time(*seconds);
+        let poster = lm9_opencode_tui::media::tile::poster_time(*seconds);
         assert!((poster - expected[1].as_f64().unwrap()).abs() < 1e-9, "{seconds}: {poster} {}", expected[1]);
     }
 }
@@ -380,7 +380,7 @@ fn pruning_matches_typescript() {
     }
     let mut rng = Rng::new(5);
     for _ in 0..20 {
-        let (rust, ts) = (opencode_util::temp::tempdir().unwrap(), opencode_util::temp::tempdir().unwrap());
+        let (rust, ts) = (lm9_opencode_util::temp::tempdir().unwrap(), lm9_opencode_util::temp::tempdir().unwrap());
         let now = std::time::SystemTime::now();
         // Ages well away from the one- and seven-day limits, so the two runs' clocks do not matter.
         let ages = [
@@ -399,8 +399,8 @@ fn pruning_matches_typescript() {
             }
         }
         let bytes = rng.below(120) as u64;
-        let limits = opencode_tui::media::files::Limits { bytes, ..opencode_tui::media::files::LIMITS };
-        opencode_tui::media::files::prune(rust.path(), limits, now);
+        let limits = lm9_opencode_tui::media::files::Limits { bytes, ..lm9_opencode_tui::media::files::LIMITS };
+        lm9_opencode_tui::media::files::prune(rust.path(), limits, now);
         typescript("prune", &[json!({ "directory": ts.path(), "bytes": bytes })]).unwrap();
         assert_eq!(listing(&rust), listing(&ts), "budget {bytes}");
     }
@@ -450,7 +450,7 @@ fn strip_tiles_match_typescript() {
 /// the same view, crop and cells, with steps that multiply back to 1 landing on the fit.
 #[test]
 fn zoom_matches_typescript() {
-    use opencode_tui::media::zoom::{self, Geometry, Point, Size, View};
+    use lm9_opencode_tui::media::zoom::{self, Geometry, Point, Size, View};
     let mut rng = Rng::new(43);
     let uniform =
         |rng: &mut Rng, low: f64, high: f64| low + (high - low) * (rng.below(1 << 20) as f64 / f64::from(1 << 20));
@@ -535,7 +535,7 @@ fn zoom_matches_typescript() {
 /// supports them, blocks in tmux, and Sixel only with a known pixel size.
 #[test]
 fn image_protocols_match_typescript() {
-    use opencode_tui::media::resolve_protocol;
+    use lm9_opencode_tui::media::resolve_protocol;
     use opentui::native::ImageProtocol;
     let protocols = [ImageProtocol::Auto, ImageProtocol::Kitty, ImageProtocol::Sixel, ImageProtocol::Blocks];
     let name = |protocol: ImageProtocol| match protocol {
@@ -565,7 +565,7 @@ fn image_protocols_match_typescript() {
 /// scrolls nothing and resizes no tile. Each tile is near the screen exactly when it is within half a screen of it.
 #[test]
 fn posters_follow_a_tile_moved_without_a_scroll_or_resize() {
-    use opencode_tui::media::tile::Strip;
+    use lm9_opencode_tui::media::tile::Strip;
     let app = TestApp::new(60, 20);
     let tui =
         support::mount_empty(&app, support::component_info(json!({ "experimental": { "rich_media": true } })), None);
@@ -616,8 +616,8 @@ fn rich_media_asks_for_the_kitty_file_transport() {
     for _ in 0..12 {
         let on = rng.below(2) == 0;
         // Without a config file, a settings write applies at once.
-        opencode_tui::dialogs::settings::update(&tui, move |draft| {
-            opencode_tui::dialogs::settings::set_path(draft, &["experimental", "rich_media"], json!(on));
+        lm9_opencode_tui::dialogs::settings::update(&tui, move |draft| {
+            lm9_opencode_tui::dialogs::settings::set_path(draft, &["experimental", "rich_media"], json!(on));
         });
         let requested = tui.app.kitty_image_transport_status().requested;
         assert_eq!(requested, if on { KittyImageTransport::File } else { before }, "rich media {on}");
@@ -717,9 +717,9 @@ impl Model for Posters {
                 Step::Scroll(down) => h.app.scroll(50, 10, *down),
                 Step::Resize(rows) => h.app.resize(100, *rows),
                 Step::Viewer(true) => {
-                    opencode_tui::media::viewer::open(&h.tui, vec![media_item()], 0, Default::default())
+                    lm9_opencode_tui::media::viewer::open(&h.tui, vec![media_item()], 0, Default::default())
                 }
-                Step::Viewer(false) => opencode_tui::media::viewer::close(&h.tui),
+                Step::Viewer(false) => lm9_opencode_tui::media::viewer::close(&h.tui),
                 Step::Wait(ms) => h.app.advance(Duration::from_millis(*ms)),
                 Step::Hover => {
                     let (x, y) = support::at(&h.app.text(), "▶").unwrap_or((99, 29));
@@ -738,7 +738,7 @@ impl Model for Posters {
             }
         }
         // Once nothing plays, every tile near the screen gets its still, one at a time, and then no decoder is left.
-        opencode_tui::media::viewer::close(&h.tui);
+        lm9_opencode_tui::media::viewer::close(&h.tui);
         h.app.hover(99, 29);
         let media = &h.tui.media;
         let settled = || (media.tile_decoders(), media.stills_shown(), media.posters_shown());
@@ -848,10 +848,10 @@ fn a_reply_shows_the_videos_it_names_and_the_viewer_lists_them() {
             _ => support::base(seen, "/work"),
         }
     });
-    let home = opencode_util::temp::tempdir().unwrap();
+    let home = lm9_opencode_util::temp::tempdir().unwrap();
     let deps = Deps {
         config: support::config(Info { animations: Some(false), ..rich() }),
-        route: Route::Session { id: opencode_api::generated::SessionID(ID.into()) },
+        route: Route::Session { id: lm9_opencode_api::generated::SessionID(ID.into()) },
         roots: support::roots(support::paths(home.path()), "test"),
         ..support::deps(Arc::new(fake))
     };
@@ -873,7 +873,7 @@ fn a_reply_shows_the_videos_it_names_and_the_viewer_lists_them() {
 /// stays on a screen it fits on.
 #[test]
 fn the_pip_stays_on_screen_wherever_it_is_dragged() {
-    use opencode_tui::media::pip::{place, size};
+    use lm9_opencode_tui::media::pip::{place, size};
     let mut rng = Rng::new(19);
     for _ in 0..20_000 {
         let screen = (1 + rng.below(240) as u16, 1 + rng.below(90) as u16);
@@ -907,9 +907,9 @@ fn a_press_on_a_pip_control_drags_nothing() {
     let video = file("clip.mp4", "video/mp4", &fixture("video-only.mp4"));
     let (h, _home) = open(100, 40, user("msg_1", 1000, "Clip"), vec![tool("call_1", vec![video])], rich());
     h.wait_for("▶ 0:0");
-    let item = opencode_tui::media::gallery(&h.tui, &opencode_api::generated::SessionID(ID.into()));
-    let playback = opencode_tui::media::viewer::Playback { playing: Some(false), ..Default::default() };
-    opencode_tui::media::pip::open(&h.tui, item[0].clone(), playback);
+    let item = lm9_opencode_tui::media::gallery(&h.tui, &lm9_opencode_api::generated::SessionID(ID.into()));
+    let playback = lm9_opencode_tui::media::viewer::Playback { playing: Some(false), ..Default::default() };
+    lm9_opencode_tui::media::pip::open(&h.tui, item[0].clone(), playback);
     for control in ["⤢", "✕"] {
         let (grip, _) = h.find("⠿");
         let (x, y) = h.find(control);
@@ -1018,9 +1018,9 @@ fn kept_prompts_match_typescript() {
             })
             .collect();
         let prompt = json!({ "text": "x", "pasted": [], "files": files });
-        let (rust, ts) = (opencode_util::temp::tempdir().unwrap(), opencode_util::temp::tempdir().unwrap());
+        let (rust, ts) = (lm9_opencode_util::temp::tempdir().unwrap(), lm9_opencode_util::temp::tempdir().unwrap());
         let server = "http://127.0.0.1:4096";
-        let actual = opencode_tui::prompt::media::persistable(&prompt, rust.path(), server);
+        let actual = lm9_opencode_tui::prompt::media::persistable(&prompt, rust.path(), server);
         let expected =
             &typescript("persist", &[json!({ "prompt": prompt, "state": ts.path(), "server": server })]).unwrap()[0];
         assert_eq!(normalized(&actual, rust.path()), normalized(&expected["prompt"], ts.path()), "{prompt}");
@@ -1043,7 +1043,7 @@ fn prompt_media_pruning_matches_typescript() {
     }
     let mut rng = Rng::new(31);
     for _ in 0..20 {
-        let (rust, ts) = (opencode_util::temp::tempdir().unwrap(), opencode_util::temp::tempdir().unwrap());
+        let (rust, ts) = (lm9_opencode_util::temp::tempdir().unwrap(), lm9_opencode_util::temp::tempdir().unwrap());
         let now = std::time::SystemTime::now();
         let names: Vec<String> = (0..rng.below(6)).map(|index| format!("{index:064}.mp4")).collect();
         let named: Vec<&String> = names.iter().filter(|_| rng.below(2) == 0).collect();
@@ -1065,7 +1065,7 @@ fn prompt_media_pruning_matches_typescript() {
                 _ => {}
             }
         }
-        opencode_tui::prompt::media::prune_prompt_media(rust.path(), now);
+        lm9_opencode_tui::prompt::media::prune_prompt_media(rust.path(), now);
         let expected = typescript("prompts", &[json!({ "state": ts.path() })]).unwrap();
         let mut left: Vec<String> = std::fs::read_dir(rust.path().join("prompt-media"))
             .unwrap()
@@ -1103,7 +1103,7 @@ fn kept_attachments_match_typescript() {
         let case = json!({ "files": files, "local": local, "server": server });
         let Some(expected) = typescript("keep", &[case]) else { return };
         for (file, kept) in files.iter().zip(expected[0].as_array().unwrap()) {
-            let (_, dropped) = opencode_tui::prompt::media::sendable(&json!({ "files": [file] }), local, server);
+            let (_, dropped) = lm9_opencode_tui::prompt::media::sendable(&json!({ "files": [file] }), local, server);
             assert_eq!(json!(!dropped.is_empty()), *kept, "{file} local {local} server {server:?}");
         }
     }
@@ -1114,11 +1114,11 @@ fn kept_attachments_match_typescript() {
 /// video beside a few bytes.
 #[test]
 fn pastes_match_typescript() {
-    use opencode_tui_ui::prompt_input::attach::{self, MAX_LOCAL_ATTACHMENT_BYTES as LIMIT, Resolved};
+    use lm9_opencode_tui_ui::prompt_input::attach::{self, MAX_LOCAL_ATTACHMENT_BYTES as LIMIT, Resolved};
     if support::ts_root().is_none() {
         return;
     }
-    let dir = opencode_util::temp::tempdir().unwrap();
+    let dir = lm9_opencode_util::temp::tempdir().unwrap();
     let files = [
         ("near.mp4", LIMIT - 1),
         ("at.mov", LIMIT),
@@ -1233,10 +1233,10 @@ fn mount(
         }
         _ => support::base(seen, "/work"),
     });
-    let (home, log) = (opencode_util::temp::tempdir().unwrap(), fake.log());
+    let (home, log) = (lm9_opencode_util::temp::tempdir().unwrap(), fake.log());
     let deps = Deps {
         config: support::config(Info { animations: Some(false), ..info }),
-        route: Route::Session { id: opencode_api::generated::SessionID(ID.into()) },
+        route: Route::Session { id: lm9_opencode_api::generated::SessionID(ID.into()) },
         roots: support::roots(support::paths(home.path()), "test"),
         ..support::deps(Arc::new(fake))
     };
@@ -1282,7 +1282,7 @@ fn the_viewer_adds_unloaded_pages_without_their_bytes() {
     release.send(()).unwrap();
     h.app.press("i");
     h.wait_for("1×1");
-    let gallery = opencode_tui::media::gallery(&h.tui, &opencode_api::generated::SessionID(ID.into()));
+    let gallery = lm9_opencode_tui::media::gallery(&h.tui, &lm9_opencode_api::generated::SessionID(ID.into()));
     assert!(gallery.iter().all(|item| item.uri.starts_with("lazy:ses_media:")), "{gallery:?}");
     h.app.press("left");
     h.wait_for("1 of 2");
@@ -1303,7 +1303,7 @@ fn media_view_waits_for_unloaded_pages() {
                 .then(|| json!({ "data": data, "cursor": { "next": next.filter(|_| !older) } }))
         });
         h.wait_for("Hi");
-        let has_media = || opencode_tui::media::has_media(&h.tui, &opencode_api::generated::SessionID(ID.into()));
+        let has_media = || lm9_opencode_tui::media::has_media(&h.tui, &lm9_opencode_api::generated::SessionID(ID.into()));
         assert_eq!(has_media(), more);
         if more {
             h.dispatch("session.media.view");
@@ -1322,10 +1322,10 @@ fn mount_assets(
             _ => support::base(seen, "/work"),
         })
     });
-    let (home, log) = (opencode_util::temp::tempdir().unwrap(), fake.log());
+    let (home, log) = (lm9_opencode_util::temp::tempdir().unwrap(), fake.log());
     let deps = Deps {
         config: support::config(Info { animations: Some(false), ..rich() }),
-        route: Route::Session { id: opencode_api::generated::SessionID(ID.into()) },
+        route: Route::Session { id: lm9_opencode_api::generated::SessionID(ID.into()) },
         roots: support::roots(support::paths(home.path()), "test"),
         ..support::deps(Arc::new(fake))
     };
@@ -1341,7 +1341,7 @@ fn asset_row(id: &str, key: &str, blob_id: &str) -> Value {
 }
 
 fn enqueue_image(h: &Harness, inbox_id: &str, delivery: &str, seq: i64, data: &str) {
-    let event: opencode_api::generated::V2Event = serde_json::from_value(json!({
+    let event: lm9_opencode_api::generated::V2Event = serde_json::from_value(json!({
         "id": format!("evt_{inbox_id}"), "created": seq, "type": "session.inbox.enqueued",
         "durable": { "aggregateID": ID, "seq": seq, "version": 1 },
         "data": {
@@ -1399,11 +1399,11 @@ fn viewer_clamps_and_closes_when_indexed_assets_are_removed() {
         _ => None,
     });
     h.wait_for("Hi");
-    opencode_tui::media::open_gallery(&h.tui, &opencode_api::generated::SessionID(ID.into()), None);
+    lm9_opencode_tui::media::open_gallery(&h.tui, &lm9_opencode_api::generated::SessionID(ID.into()), None);
     h.wait_for("2 of 2");
     list.lock().unwrap().pop();
     let remove = |id: &str, asset_id: &str| {
-        serde_json::from_value::<opencode_api::generated::V2Event>(json!({
+        serde_json::from_value::<lm9_opencode_api::generated::V2Event>(json!({
             "id": id, "created": 10, "type": "session.asset.removed",
             "data": { "sessionID": ID, "assetID": asset_id },
         }))
@@ -1427,11 +1427,11 @@ fn viewer_empty_asset_index_and_503_fallback() {
         _ => None,
     });
     h.wait_for("Hi");
-    let sid = opencode_api::generated::SessionID(ID.into());
-    assert!(opencode_tui::media::has_media(&h.tui, &sid));
+    let sid = lm9_opencode_api::generated::SessionID(ID.into());
+    assert!(lm9_opencode_tui::media::has_media(&h.tui, &sid));
     h.dispatch("session.media.view");
     h.wait_for("No media in this session");
-    assert!(!opencode_tui::media::has_media(&h.tui, &sid));
+    assert!(!lm9_opencode_tui::media::has_media(&h.tui, &sid));
     assert!(!log.lock().unwrap().iter().any(|seen| seen.path.ends_with("/message") && seen.query.contains("cursor=")));
 
     // 503 ServiceUnavailableError falls back to the legacy page walker.

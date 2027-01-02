@@ -1,5 +1,5 @@
 {
-  "name": "opencode-site-production",
+  "name": "lm9-opencode-site-production",
   "compatibilityDate": "2026-07-25",
   "compatibilityFlags": ["nodejs_compat"],
   "assets": {

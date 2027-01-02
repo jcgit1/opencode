@@ -13,8 +13,8 @@ import {
   type FormFields,
   type FormValue,
   type LocationRef,
-} from "@opencode/client"
-import { openUrl } from "@opencode/util/open"
+} from "@lm9opencode/client"
+import { openUrl } from "@lm9opencode/util/open"
 import { createEffect, createMemo, createSignal, For, onCleanup, onMount, Show } from "solid-js"
 import { createStore } from "solid-js/store"
 import { useNewDesigns } from "../config"
@@ -53,7 +53,7 @@ import {
 
 const INTEGRATION_PRIORITY: Record<string, number> = {
   opencode: 0,
-  "opencode-go": 1,
+  "lm9-opencode-go": 1,
   "google-ai-plan": 2,
   openai: 3,
   anthropic: 4,
@@ -92,7 +92,7 @@ const OAUTH_CODE = /[A-Z0-9]{4}-[A-Z0-9]{4,5}/
 // OpenCode Go connects through OpenCode, so it's only listed for people who already saved a Go key.
 export function integrationOptions(list: IntegrationInfo[]) {
   return list
-    .filter((integration) => integration.id !== "opencode-go" || credentialConnections(integration).length > 0)
+    .filter((integration) => integration.id !== "lm9-opencode-go" || credentialConnections(integration).length > 0)
     .filter((integration) => !list.some((item) => item.id === LISTED_UNDER[integration.id]))
     .toSorted(
       (a, b) =>
@@ -390,7 +390,7 @@ function selectMethod(
         options={choices.map((choice) => ({
           title: choice.method.type === "key" ? (choice.method.label ?? "API key") : choice.method.label,
           value: choice.method.type === "key" ? "key" : choice.method.id,
-          footer: choice.integration.id === "opencode" && choice.method.type === "oauth" ? "Recommended" : undefined,
+          footer: choice.integration.id === "lm9-opencode" && choice.method.type === "oauth" ? "Recommended" : undefined,
           onSelect: () => openMethod(choice.integration, choice.method, location, dialog, onConnected),
         }))}
       />
@@ -881,9 +881,9 @@ function KeyMethod(props: {
           .catch((cause) => setError(errorMessage(cause)))
       }}
       description={() => (
-        <Show when={props.integration.id === "opencode" || error()}>
+        <Show when={props.integration.id === "lm9-opencode" || error()}>
           <box gap={1}>
-            <Show when={props.integration.id === "opencode"}>
+            <Show when={props.integration.id === "lm9-opencode"}>
               <box flexDirection="row" flexWrap="wrap">
                 <text fg={theme.text.muted}>Create a key at </text>
                 <Link href={OPENCODE_CONSOLE_URL} fg={theme.markdown.link}>
@@ -934,10 +934,10 @@ function OAuthStarting(props: {
 
   onMount(() => {
     const answer =
-      props.integration.id === "opencode" &&
+      props.integration.id === "lm9-opencode" &&
       props.method.id === "device" &&
       props.method.form?.some((field) => field.key === "client_id")
-        ? { ...props.answer, client_id: "opencode-tui" }
+        ? { ...props.answer, client_id: "lm9-opencode-tui" }
         : props.answer
     void client.api.integration.oauth
       .connect({

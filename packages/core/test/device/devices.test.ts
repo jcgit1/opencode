@@ -1,11 +1,11 @@
 import { expect } from "bun:test"
-import { Database } from "@opencode/core/database/database"
-import { DeviceClientTable, DeviceLegacyTokenTable, Devices } from "@opencode/core/device/index"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Environment } from "@opencode/core/environment/index"
-import { MachineTable } from "@opencode/core/machine/sql"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Global } from "@opencode/util/global"
+import { Database } from "@lm9opencode/core/database/database"
+import { DeviceClientTable, DeviceLegacyTokenTable, Devices } from "@lm9opencode/core/device/index"
+import { AppNodeBuilder } from "@lm9opencode/core/effect/app-node-builder"
+import { Environment } from "@lm9opencode/core/environment/index"
+import { MachineTable } from "@lm9opencode/core/machine/sql"
+import { LayerNode } from "@lm9opencode/util/effect/layer-node"
+import { Global } from "@lm9opencode/util/global"
 import { eq } from "drizzle-orm"
 import { randomBytes } from "node:crypto"
 import path from "node:path"
@@ -31,7 +31,7 @@ const tempGlobal = (directory: string) =>
 const buildFileLayers = (directory: string) =>
   AppNodeBuilder.build(LayerNode.group([Database.node, Devices.node]), [
     tempGlobal(directory),
-    Database.node.replace(Database.configured({ path: path.join(directory, "opencode.db") })),
+    Database.node.replace(Database.configured({ path: path.join(directory, "lm9-opencode.db") })),
   ])
 
 const buildMemoryLayers = (directory: string) =>
@@ -257,9 +257,9 @@ it.effect("persists legacy tokens, deny-lists them, and reloads caches across re
       clientId = created.device.id
       clientToken = created.token
 
-      const l1 = yield* devices.recordLegacyToken(revokedHash, "OpenCode-iOS/1.0")
+      const l1 = yield* devices.recordLegacyToken(revokedHash, "LM9 OpenCode-iOS/1.0")
       yield* TestClock.adjust(Duration.seconds(1))
-      const l2 = yield* devices.recordLegacyToken(activeHash, "OpenCode-Android/1.0")
+      const l2 = yield* devices.recordLegacyToken(activeHash, "LM9 OpenCode-Android/1.0")
       legacyId = l1.id
       activeLegacyId = l2.id
       expect(l1.id.startsWith("old_")).toBe(true)

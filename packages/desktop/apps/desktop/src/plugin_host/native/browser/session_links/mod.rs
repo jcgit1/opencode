@@ -1,5 +1,5 @@
 //! High-signal links from the active session for the browser New tab page
-//! (`packages/gui-plugins/src/browser/session-links.ts`, `opencode#67580`): incremental session
+//! (`packages/gui-plugins/src/browser/session-links.ts`, `lm9-opencode#67580`): incremental session
 //! cache, enrichment from visits and open tabs, GitHub PR status overlay, and built-in JS
 //! service bindings.
 
@@ -8,8 +8,8 @@ mod classify;
 use std::collections::HashMap;
 use std::sync::{Mutex, OnceLock};
 
-use opencode_kit::model::Message;
-use opencode_plugin_runtime::js::{HostCtx, JsResult, Key, Val, arg_str, arg_val};
+use lm9_opencode_kit::model::Message;
+use lm9_opencode_plugin_runtime::js::{HostCtx, JsResult, Key, Val, arg_str, arg_val};
 use url::Url;
 
 use self::classify::{
@@ -192,7 +192,7 @@ fn pick_title(detail: &str, candidates: &[Option<&str>]) -> String {
     String::new()
 }
 
-fn opt_str_field(ctx: &HostCtx<'_>, obj: Val, key: opencode_plugin_runtime::js::Key) -> Option<String> {
+fn opt_str_field(ctx: &HostCtx<'_>, obj: Val, key: lm9_opencode_plugin_runtime::js::Key) -> Option<String> {
     let v = ctx.obj_get(obj, key)?;
     if v.is_nullish() { None } else { ctx.as_str(v).filter(|s| !s.is_empty()) }
 }

@@ -1,9 +1,9 @@
 export * as Flag from "./flag.js"
 
 import { Context, Effect, Layer, PubSub, Record, Stream } from "effect"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
-import { ConfigFlag } from "@opencode/schema/config/flag"
-import { Event, type Entry } from "@opencode/schema/config"
+import { makeLocationNode } from "@lm9opencode/util/effect/app-node"
+import { ConfigFlag } from "@lm9opencode/schema/config/flag"
+import { Event, type Entry } from "@lm9opencode/schema/config"
 import { Bus } from "./bus.js"
 import { App } from "./app.js"
 import { Config } from "./config.js"
@@ -21,7 +21,7 @@ export interface Interface {
   readonly fullCodeMode: (model?: FlagResolve.ModelTarget) => Effect.Effect<boolean>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Flag") {}
+export class Service extends Context.Service<Service, Interface>()("@lm9opencode/Flag") {}
 
 export const Overrides = FlagResolve.Overrides
 

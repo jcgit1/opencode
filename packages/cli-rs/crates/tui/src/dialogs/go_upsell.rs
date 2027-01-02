@@ -1,15 +1,15 @@
-//! OpenCode Go subscription offer and device sign-in.
+//! LM9 OpenCode Go subscription offer and device sign-in.
 
 use std::time::Instant;
 
-use opencode_api::generated::{
+use lm9_opencode_api::generated::{
     ConnectionInfo, IntegrationAttempt, IntegrationAttemptID, IntegrationAttemptStatus, IntegrationID,
     IntegrationMethod, IntegrationMethodID, IntegrationOauthCancelInput, IntegrationOauthConnectInput,
     IntegrationOauthStatusInput, LocationQueryInput, ModelInfoStatus,
 };
-use opencode_local::model_pref::Model;
-use opencode_store::Catalog;
-use opencode_tui_ui::dialog::{DIALOG_INSET, DialogCx, FooterAction, FooterProps, footer, layout_view};
+use lm9_opencode_local::model_pref::Model;
+use lm9_opencode_store::Catalog;
+use lm9_opencode_tui_ui::dialog::{DIALOG_INSET, DialogCx, FooterAction, FooterProps, footer, layout_view};
 
 use super::{go_upsell_art, integration};
 use crate::local::Local;
@@ -23,8 +23,8 @@ const WAIT_POLL: Duration = Duration::from_secs(5);
 const WAIT_POLL_SLOW: Duration = Duration::from_secs(15);
 const WAIT_POLL_BACKOFF: Duration = Duration::from_secs(2 * 60);
 const WAIT_POLL_MAX: Duration = Duration::from_secs(10 * 60);
-const MISSING_INTEGRATION: &str = "OpenCode Console integration is unavailable. Retry to check again.";
-const MISSING_METHOD: &str = "OpenCode Console device sign-in is unavailable. Retry or connect with /connect.";
+const MISSING_INTEGRATION: &str = "LM9 OpenCode Console integration is unavailable. Retry to check again.";
+const MISSING_METHOD: &str = "LM9 OpenCode Console device sign-in is unavailable. Retry or connect with /connect.";
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum ConnectPhase {
@@ -295,7 +295,7 @@ fn build(cx: &Rc<DialogCx>, local: &Rc<Local>, offer: Offer) -> View {
     );
     let used =
         Text::new(app, "You've used today's free messages.").fg(theme.text.muted).bg(text_bg).wrap(WrapMode::Word);
-    let pitch = Text::new(app, "OpenCode Go gives you reliable access to the best open-source models for $10/month.")
+    let pitch = Text::new(app, "LM9 OpenCode Go gives you reliable access to the best open-source models for $10/month.")
         .fg(theme.text.muted)
         .bg(text_bg)
         .wrap(WrapMode::Word);
@@ -326,7 +326,7 @@ fn build(cx: &Rc<DialogCx>, local: &Rc<Local>, offer: Offer) -> View {
         let colors = go_upsell_art::Colors {
             background: base,
             primary,
-            logo_base: opencode_tui_ui::theme::tint(base, theme.text.base, 0.62),
+            logo_base: lm9_opencode_tui_ui::theme::tint(base, theme.text.base, 0.62),
         };
         art = Some(go_upsell_art::new(app, colors, &anchor));
     }
@@ -461,7 +461,7 @@ fn build_connect(cx: &Rc<DialogCx>, state: &Rc<Connect>) -> View {
     );
     cx.layer(
         KeymapLayer::new(vec![
-            cmd("return", "Open OpenCode Go", |state| state.open_go()),
+            cmd("return", "Open LM9 OpenCode Go", |state| state.open_go()),
             cmd("r", "Check Go subscription", Connect::check_again),
         ])
         .enabled(Condition::when(bind!(state, |state| state.phase.get() == ConnectPhase::Waiting))),
@@ -492,8 +492,8 @@ impl Connect {
 
     fn title(&self) -> String {
         let fallback = match self.phase.get() {
-            ConnectPhase::Waiting => return "Waiting for OpenCode Go".to_owned(),
-            ConnectPhase::Error => "Connect OpenCode Console",
+            ConnectPhase::Waiting => return "Waiting for LM9 OpenCode Go".to_owned(),
+            ConnectPhase::Error => "Connect LM9 OpenCode Console",
             ConnectPhase::Loading | ConnectPhase::Auth => "Connect an integration",
         };
         self.method().map_or_else(|| fallback.to_owned(), |(label, _)| label)
@@ -532,7 +532,7 @@ impl Connect {
             }
             (ConnectPhase::Waiting, _) => {
                 ui.body.add(
-                    &Text::new(app, "Finish subscribing to OpenCode Go in your browser, then check again.")
+                    &Text::new(app, "Finish subscribing to LM9 OpenCode Go in your browser, then check again.")
                         .fg(theme.text.muted)
                         .wrap(WrapMode::Word),
                 );
@@ -571,9 +571,9 @@ impl Connect {
         app.request_redraw();
     }
 
-    // The `opencode` integration and its device OAuth method, once the integrations have loaded.
+    // The `lm9-opencode` integration and its device OAuth method, once the integrations have loaded.
     fn method(&self) -> Option<(String, Vec<Value>)> {
-        let integration = self.local.integration("opencode")?;
+        let integration = self.local.integration("lm9-opencode")?;
         integration.methods.into_iter().find_map(|method| match method {
             // The fields as JSON: only `type`, `key`, and `default` matter for the answer.
             IntegrationMethod::Oauth(method) if method.id.0 == "device" => Some((
@@ -586,7 +586,7 @@ impl Connect {
 
     // The first credential connection has no error status.
     fn valid(&self) -> bool {
-        let Some(integration) = self.local.integration("opencode") else { return false };
+        let Some(integration) = self.local.integration("lm9-opencode") else { return false };
         integration
             .connections
             .iter()
@@ -641,7 +641,7 @@ impl Connect {
         if self.closed.get() {
             return;
         }
-        // Recover automatically if the opencode integration loads asynchronously after an initial empty list.
+        // Recover automatically if the lm9-opencode integration loads asynchronously after an initial empty list.
         let missing = matches!(*self.error.borrow(), Some((_, ErrorKind::Missing)));
         if self.phase.get() == ConnectPhase::Error && missing && (self.valid() || self.method().is_some()) {
             self.started.set(false);
@@ -667,7 +667,7 @@ impl Connect {
             self.start_oauth(&form);
             return;
         }
-        let message = if self.local.integration("opencode").is_some() { MISSING_METHOD } else { MISSING_INTEGRATION };
+        let message = if self.local.integration("lm9-opencode").is_some() { MISSING_METHOD } else { MISSING_INTEGRATION };
         self.fail(message, ErrorKind::Missing);
     }
 
@@ -691,10 +691,10 @@ impl Connect {
             .filter_map(|field| Some((field["key"].as_str()?.to_owned(), field["default"].clone())))
             .collect();
         if form.iter().any(|field| field["key"] == "client_id") {
-            answer.insert("client_id".to_owned(), Value::String("opencode-tui".to_owned()));
+            answer.insert("client_id".to_owned(), Value::String("lm9-opencode-tui".to_owned()));
         }
         let input = IntegrationOauthConnectInput {
-            integration_id: IntegrationID("opencode".into()),
+            integration_id: IntegrationID("lm9-opencode".into()),
             location: self.location(),
             method_id: IntegrationMethodID("device".into()),
             answer: (!answer.is_empty()).then(|| serde_json::from_value(Value::Object(answer)).ok()).flatten(),
@@ -723,7 +723,7 @@ impl Connect {
 
     fn poll_oauth(self: &Rc<Self>, attempt: IntegrationAttemptID) {
         let input = IntegrationOauthStatusInput {
-            integration_id: IntegrationID("opencode".into()),
+            integration_id: IntegrationID("lm9-opencode".into()),
             attempt_id: attempt.clone(),
             location: self.location(),
         };
@@ -808,7 +808,7 @@ impl Connect {
             self.checking.set(true);
             self.render();
         }
-        // Refresh usage first so the server triggers an opencode provider reload once Go becomes active.
+        // Refresh usage first so the server triggers an lm9-opencode provider reload once Go becomes active.
         let usage = self.local.reload(Catalog::UsageLimits);
         self.local.app.spawn(
             usage,
@@ -855,8 +855,8 @@ impl Connect {
                         if announce {
                             let name = state
                                 .local
-                                .integration("opencode")
-                                .map_or("OpenCode Console".to_owned(), |item| item.name);
+                                .integration("lm9-opencode")
+                                .map_or("LM9 OpenCode Console".to_owned(), |item| item.name);
                             state.local.toasts.show(ToastOptions::new(Variant::Success, format!("Connected {name}")));
                         }
                         if state.finish() {
@@ -880,7 +880,7 @@ impl Connect {
             models
                 .iter()
                 .find(|item| {
-                    item.provider_id.0 == "opencode-go"
+                    item.provider_id.0 == "lm9-opencode-go"
                         && !matches!(item.status, ModelInfoStatus::Deprecated)
                         && !GLOBAL_REGION_MODELS.contains(&item.id.as_str())
                 })
@@ -914,7 +914,7 @@ impl Connect {
 
     fn cancel(&self, attempt: IntegrationAttemptID) {
         let input = IntegrationOauthCancelInput {
-            integration_id: IntegrationID("opencode".into()),
+            integration_id: IntegrationID("lm9-opencode".into()),
             attempt_id: attempt,
             location: self.location(),
         };

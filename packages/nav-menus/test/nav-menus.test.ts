@@ -6,7 +6,7 @@ let stop: () => void
 beforeEach(() => {
   document.body.innerHTML = `
     <header>
-      <a href="/" data-nav-logo aria-label="OpenCode home" aria-haspopup="menu" aria-expanded="false"><svg width="20" height="25"></svg></a>
+      <a href="/" data-nav-logo aria-label="LM9 OpenCode home" aria-haspopup="menu" aria-expanded="false"><svg width="20" height="25"></svg></a>
       <a href="/data" data-nav-name>Data</a>
     </header>
     <main><a href="#elsewhere">Elsewhere</a></main>`
@@ -49,7 +49,7 @@ describe("logo menu", () => {
       "https://example.test/brand",
       "https://example.test/press",
     ])
-    expect(items(menu)[8]!.getAttribute("download")).toBe("opencode-brand-assets.zip")
+    expect(items(menu)[8]!.getAttribute("download")).toBe("lm9-opencode-brand-assets.zip")
     expect(items(menu)[0]!.tagName).toBe("BUTTON")
     expect(items(menu)[0]!.getAttribute("aria-label")).toBe("Copy logo SVG, light")
     expect(items(menu)[0]!.querySelector("svg")).not.toBeNull()
@@ -144,7 +144,7 @@ describe("closing", () => {
 
   test("tells the host when it opens, so it can close its own menus", () => {
     const opened: string[] = []
-    document.addEventListener("opencode-nav-menu-open", () => opened.push("open"), { once: true })
+    document.addEventListener("lm9-opencode-nav-menu-open", () => opened.push("open"), { once: true })
 
     press(logo(), "ContextMenu")
 

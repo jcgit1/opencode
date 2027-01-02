@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# publish-worker.sh <opencode-worker-binaries dir>: uploads the standalone opencode-worker binaries
+# publish-worker.sh <lm9-opencode-worker-binaries dir>: uploads the standalone lm9-opencode-worker binaries
 # to opencode.ai/files and registers the worker update artifact for OPENCODE_CHANNEL / OPENCODE_VERSION.
 . "$(dirname "$0")/lib.sh"
 
@@ -12,4 +12,4 @@ worker=(
 )
 
 files=$(upload_files "${worker[@]}")
-publish_update worker opencode "$(jq -n --argjson files "$files" '{files: $files}')"
+publish_update worker lm9-opencode "$(jq -n --argjson files "$files" '{files: $files}')"

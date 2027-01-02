@@ -1,7 +1,7 @@
 {
-  "name": "@opencode/pty",
+  "name": "@lm9opencode/pty",
   "version": "0.6.1",
-  "description": "Persistent PTY service for OpenCode",
+  "description": "Persistent PTY service for LM9 OpenCode",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -17,7 +17,7 @@
     "./package.json": "./package.json"
   },
   "bin": {
-    "opencode-pty": "./bin/opencode-pty.js"
+    "lm9-opencode-pty": "./bin/lm9-opencode-pty.js"
   },
   "files": [
     "bin",
@@ -25,14 +25,14 @@
     "index.js"
   ],
   "optionalDependencies": {
-    "@opencode/pty-darwin-arm64": "0.6.1",
-    "@opencode/pty-darwin-x64": "0.6.1",
-    "@opencode/pty-linux-arm64-gnu": "0.6.1",
-    "@opencode/pty-linux-arm64-musl": "0.6.1",
-    "@opencode/pty-linux-x64-gnu": "0.6.1",
-    "@opencode/pty-linux-x64-musl": "0.6.1",
-    "@opencode/pty-win32-arm64": "0.6.1",
-    "@opencode/pty-win32-x64": "0.6.1"
+    "@lm9opencode/pty-darwin-arm64": "0.6.1",
+    "@lm9opencode/pty-darwin-x64": "0.6.1",
+    "@lm9opencode/pty-linux-arm64-gnu": "0.6.1",
+    "@lm9opencode/pty-linux-arm64-musl": "0.6.1",
+    "@lm9opencode/pty-linux-x64-gnu": "0.6.1",
+    "@lm9opencode/pty-linux-x64-musl": "0.6.1",
+    "@lm9opencode/pty-win32-arm64": "0.6.1",
+    "@lm9opencode/pty-win32-x64": "0.6.1"
   },
   "publishConfig": {
     "access": "public"

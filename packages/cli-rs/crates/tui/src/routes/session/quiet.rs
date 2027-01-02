@@ -17,15 +17,15 @@ use std::borrow::Cow;
 use std::collections::HashSet;
 use std::time::Instant;
 
-use opencode_api::generated::{
+use lm9_opencode_api::generated::{
     SessionMessageAssistantContentItem, SessionMessageAssistantReasoning, SessionMessageAssistantToolState,
     SessionMessageCompaction, SessionMessageSynthetic,
 };
-use opencode_store::{MessageKey, SessionStatus, State};
-use opencode_tui_ui::locale::{string_width, truncate_width};
-use opencode_tui_ui::motion::{ActivityColors, ActivityLine, ActivitySprites, ActivityState};
-use opencode_tui_ui::theme::{ThemeMode, tint};
-use opencode_tui_ui::tool_info::ToolKind;
+use lm9_opencode_store::{MessageKey, SessionStatus, State};
+use lm9_opencode_tui_ui::locale::{string_width, truncate_width};
+use lm9_opencode_tui_ui::motion::{ActivityColors, ActivityLine, ActivitySprites, ActivityState};
+use lm9_opencode_tui_ui::theme::{ThemeMode, tint};
+use lm9_opencode_tui_ui::tool_info::ToolKind;
 
 use super::grouping::{Group, Kind, has_instruction_paths, nest};
 use super::messages::list::{Context, Messages, Spec};
@@ -253,7 +253,7 @@ pub(crate) fn resolve_background(tui: &Tui, bg: Color) -> Color {
 }
 
 /// Opaque background behind the live line, compositing semi-transparent themes over the terminal palette.
-pub(crate) fn page_background(tui: &Tui, theme: &opencode_tui_ui::theme::Theme) -> Color {
+pub(crate) fn page_background(tui: &Tui, theme: &lm9_opencode_tui_ui::theme::Theme) -> Color {
     resolve_background(tui, theme.background.base)
 }
 
@@ -617,7 +617,7 @@ impl Inner {
             None => {
                 self.point(None);
                 let active = self.indicator.is_active();
-                if immediate || !opencode_tui_ui::motion::running() || (!changed && !active) {
+                if immediate || !lm9_opencode_tui_ui::motion::running() || (!changed && !active) {
                     if active {
                         self.indicator.hide();
                     }
@@ -711,11 +711,11 @@ enum PillAction {
 }
 
 impl Pill {
-    pub(crate) fn new(tui: &Tui, theme: &opencode_tui_ui::theme::Theme, slot: &View) -> Rc<Self> {
+    pub(crate) fn new(tui: &Tui, theme: &lm9_opencode_tui_ui::theme::Theme, slot: &View) -> Rc<Self> {
         Self::new_on(tui, theme, page_background(tui, theme), slot)
     }
 
-    pub(crate) fn new_on(tui: &Tui, theme: &opencode_tui_ui::theme::Theme, background: Color, slot: &View) -> Rc<Self> {
+    pub(crate) fn new_on(tui: &Tui, theme: &lm9_opencode_tui_ui::theme::Theme, background: Color, slot: &View) -> Rc<Self> {
         let app = &tui.app;
         let colors = ActivityColors::new(theme, background);
         let sprites = tui.frame.activity.clone();
@@ -763,7 +763,7 @@ impl Pill {
     pub(crate) fn sync(
         &self,
         tui: &Tui,
-        theme: &opencode_tui_ui::theme::Theme,
+        theme: &lm9_opencode_tui_ui::theme::Theme,
         busy: Busy,
         working: Option<(String, ActivityState)>,
         away: bool,
@@ -775,7 +775,7 @@ impl Pill {
     /// Like [`Self::sync`], using an explicit opaque `background` (e.g. a child strip's raised surface).
     pub(crate) fn sync_on(
         &self,
-        theme: &opencode_tui_ui::theme::Theme,
+        theme: &lm9_opencode_tui_ui::theme::Theme,
         background: Color,
         busy: Busy,
         working: Option<(String, ActivityState)>,
@@ -818,7 +818,7 @@ impl Pill {
                 if !was_shown && !active {
                     return label_changed;
                 }
-                if opencode_tui_ui::motion::running() {
+                if lm9_opencode_tui_ui::motion::running() {
                     if restyled {
                         self.indicator.set_colors(colors);
                     }
@@ -878,7 +878,7 @@ fn resolve_placeholders(
     tui: Weak<Tui>,
     sprites: Rc<ActivitySprites>,
     claimed: Rc<Cell<bool>>,
-) -> opencode_tui_ui::motion::TargetFn {
+) -> lm9_opencode_tui_ui::motion::TargetFn {
     Box::new(move || {
         let Some(tui) = tui.upgrade() else { return (None, false) };
         let result = crate::frame::ring::activity_placeholders(&tui);

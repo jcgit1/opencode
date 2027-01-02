@@ -1,6 +1,6 @@
 //! The two informational groups follow all actionable results, including plugin rows.
-use opencode_kit::mention::CatalogRef;
-use opencode_search::case_fold::lower_query;
+use lm9_opencode_kit::mention::CatalogRef;
+use lm9_opencode_search::case_fold::lower_query;
 
 use super::{Item, Kind, MentionsHost, Target, fuzzysort};
 
@@ -9,7 +9,7 @@ pub(super) fn append(host: &dyn MentionsHost, query: &str, items: &mut Vec<Item>
     let projects = host.mention_projects().iter().filter(|p| {
         !p.directory.is_empty() && !p.id.is_empty() && p.id != "global"
     }).map(|p| {
-        let name = if p.name.is_empty() { opencode_kit::path::basename(&p.directory) } else { &p.name };
+        let name = if p.name.is_empty() { lm9_opencode_kit::path::basename(&p.directory) } else { &p.name };
         let target = CatalogRef::Project { name: name.into(), directory: p.directory.clone(), id: p.id.clone() };
         (target, p.directory.clone(), p.id.as_str())
     });

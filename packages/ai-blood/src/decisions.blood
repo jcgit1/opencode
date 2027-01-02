@@ -2,10 +2,10 @@
 /// (`namespace ai`, prefix `aid_`). Depends only on `std` and shared `namespace ai` schema/JSON helpers
 /// (`caps: []`).
 ///
-/// Protocol notes aligned with upstream `@opencode/ai` decision codecs and recordings:
+/// Protocol notes aligned with upstream `@lm9opencode/ai` decision codecs and recordings:
 /// - `SystemOne`: `POST <base>/systemone` with `{ model, state, [assets|images|audio|videos],
 ///   questions: { <name>: ... } }`, decoding `{ model, answers: { <name>: ... }, usage?, id?,
-///   provider? }`. Covers TypeSafe, Baseten, DigitalOcean, OpenCode, and OpenRouter hosts.
+///   provider? }`. Covers TypeSafe, Baseten, DigitalOcean, LM9 OpenCode, and OpenRouter hosts.
 /// - `OpenAi`: `POST <base>/decisions` with `{ model, input: [{ role: "user", content: [...] }],
 ///   questions: [{ name, type, ... }], prompt_cache_key?, prompt_cache_options?,
 ///   safety_identifier? }`, decoding `{ model, answers: [{ name, type, ... }], usage? }`.
@@ -494,7 +494,7 @@ priv fn aid_detect_from_body(body: str, map_questions_default: DecisionProtocol)
 
 /// Detects the decision wire protocol from an endpoint `url` and optional request/response JSON
 /// `body`. Identifies every upstream recording URL pattern (TypeSafe, Baseten, DigitalOcean,
-/// OpenCode, OpenRouter `/systemone`; OpenAI and gateway `/decisions`; Google `*.googleapis.com`
+/// LM9 OpenCode, OpenRouter `/systemone`; OpenAI and gateway `/decisions`; Google `*.googleapis.com`
 /// `/decisions`; Cloudflare `/ai/run`), disambiguates custom `/decisions` hosts from `body`, and
 /// falls back to JSON body shape when `url` has no decision path.
 pub fn detect_decision_protocol(url: str, body: str) -> Option<DecisionProtocol> {

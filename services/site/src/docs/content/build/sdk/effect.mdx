@@ -1,13 +1,13 @@
 ---
 title: "Effect SDK"
-description: "Host OpenCode in an Effect program with @opencode/sdk/effect, the Effect-native embedded SDK."
+description: "Host LM9 OpenCode in an Effect program with @lm9opencode/sdk/effect, the Effect-native embedded SDK."
 ---
 
-`@opencode/sdk/effect` is the Effect-native embedded SDK. Operations return typed Effects and Streams, and closing
+`@lm9opencode/sdk/effect` is the Effect-native embedded SDK. Operations return typed Effects and Streams, and closing
 the owning Scope releases the router, Location services, fibers, and plugin registrations.
 
 ```sh
-bun add @opencode/sdk effect@4.0.1
+bun add @lm9opencode/sdk effect@4.0.1
 ```
 
 ## Create a host
@@ -15,12 +15,12 @@ bun add @opencode/sdk effect@4.0.1
 Create the host inside `Effect.scoped`, then use its generated API groups or the `sessions` alias.
 
 ```ts
-import { AbsolutePath, Location, OpenCode } from "@opencode/sdk/effect"
+import { AbsolutePath, Location, LM9 OpenCode } from "@lm9opencode/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.scoped(
   Effect.gen(function* () {
-    const opencode = yield* OpenCode.create()
+    const lm9-opencode = yield* LM9 OpenCode.create()
     const session = yield* opencode.sessions.create({
       location: Location.Ref.make({ directory: AbsolutePath.make("/workspace") }),
     })
@@ -36,7 +36,7 @@ const session = await Effect.runPromise(program)
 ```
 
 The embedded host uses the same schema values, declared errors, request options, and Streams as
-`@opencode/client/effect`.
+`@lm9opencode/client/effect`.
 
 ```ts
 const info = yield* opencode.server.info()
@@ -52,18 +52,18 @@ background.
 import { Effect, Stream } from "effect"
 
 yield* opencode.events.subscribe().pipe(
-  Stream.runForEach((event) => Effect.logInfo("OpenCode event", { type: event.type })),
+  Stream.runForEach((event) => Effect.logInfo("LM9 OpenCode event", { type: event.type })),
   Effect.forkScoped,
 )
 ```
 
 ## Customize
 
-Customize your OpenCode instance by registering Effect plugins. Use the embedded
+Customize your LM9 OpenCode instance by registering Effect plugins. Use the embedded
 host to customize agents, models, tools, and other behavior:
 
 ```ts
-import { Plugin } from "@opencode/plugin/effect"
+import { Plugin } from "@lm9opencode/plugin/effect"
 import { Effect } from "effect"
 
 const plugin = Plugin.define({
@@ -87,16 +87,16 @@ hooks, transforms, tools, and the complete plugin context.
 
 ## Layer
 
-Use `OpenCode.layer()` when the embedded host should be an application service.
+Use `LM9 OpenCode.layer()` when the embedded host should be an application service.
 
 ```ts
-import { OpenCode } from "@opencode/sdk/effect"
+import { LM9 OpenCode } from "@lm9opencode/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.gen(function* () {
-  const opencode = yield* OpenCode.Service
+  const lm9-opencode = yield* LM9 OpenCode.Service
   return yield* opencode.server.info()
 })
 
-const health = await Effect.runPromise(program.pipe(Effect.provide(OpenCode.layer())))
+const health = await Effect.runPromise(program.pipe(Effect.provide(LM9 OpenCode.layer())))
 ```

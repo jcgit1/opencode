@@ -1,4 +1,4 @@
-//! Serves MCP tools to the OpenCode server, one JSON-RPC message per WebSocket text frame. [`connect`] reconnects
+//! Serves MCP tools to the LM9 OpenCode server, one JSON-RPC message per WebSocket text frame. [`connect`] reconnects
 //! with backoff until the connection closes or drops.
 
 use std::sync::Arc;
@@ -21,7 +21,7 @@ pub const RECONNECT_MAX: Duration = Duration::from_secs(10);
 /// `connectClientMcp`'s options.
 #[derive(Clone)]
 pub struct Options {
-    /// The opencode server's base URL. Its query is kept.
+    /// The lm9-opencode server's base URL. Its query is kept.
     pub url: Url,
     /// `[a-zA-Z0-9_-]+`. The model sees the tools as `<name>_<tool>`.
     pub name: String,
@@ -46,7 +46,7 @@ pub struct Tool {
 
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Context {
-    /// The opencode session that called the tool.
+    /// The lm9-opencode session that called the tool.
     pub session_id: Option<String>,
 }
 
@@ -197,7 +197,7 @@ async fn serve(
                 };
                 let Some(message) = parse(&text) else { continue };
                 let method = message.get("method").and_then(Value::as_str);
-                // Reset backoff only once the opencode server finished initializing, so a failed attach keeps
+                // Reset backoff only once the lm9-opencode server finished initializing, so a failed attach keeps
                 // backing off.
                 if method == Some("notifications/initialized") {
                     *delay = RECONNECT_MIN;
@@ -228,7 +228,7 @@ pub async fn respond(options: &Options, method: &str, params: &Value) -> Map<Str
     };
     match method {
         "initialize" => result(json!({
-            // The opencode server only offers versions it supports, so echo its choice.
+            // The lm9-opencode server only offers versions it supports, so echo its choice.
             "protocolVersion": params
                 .get("protocolVersion")
                 .and_then(Value::as_str)
@@ -358,7 +358,7 @@ mod tests {
             let reply = self
                 .request(
                     "initialize",
-                    json!({ "protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": { "name": "opencode", "version": "1.0.0" } }),
+                    json!({ "protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": { "name": "lm9-opencode", "version": "1.0.0" } }),
                 )
                 .await;
             self.send(json!({ "jsonrpc": "2.0", "method": "notifications/initialized" })).await;

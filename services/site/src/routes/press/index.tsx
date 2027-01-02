@@ -65,7 +65,7 @@ export default function Press() {
   // The boilerplate accordion: OpenCode open from the server render. Rows animate only once someone
   // has toggled one, so the first paint never runs the opening animation. The static page drives the
   // same markup from src/client/islands/press.ts.
-  const [openProducts, setOpenProducts] = createSignal(["OpenCode"])
+  const [openProducts, setOpenProducts] = createSignal(["LM9 OpenCode"])
   const [accordionReady, setAccordionReady] = createSignal(false)
   onMount(() => {
     // A link to a closed row (#boilerplate-…, or anything inside one) opens it.
@@ -255,7 +255,7 @@ export default function Press() {
         {/* OpenCode first, then the company's other products, each a row of the site's FAQ accordion
             with its long and short text. OpenCode starts open; any number of rows can be open. */}
         <ul data-component="faq" data-slot="boilerplate-accordion" data-ready={accordionReady() ? "" : undefined}>
-          <For each={[{ name: "OpenCode", ...content().about.boilerplate }, ...content().about.products]}>
+          <For each={[{ name: "LM9 OpenCode", ...content().about.boilerplate }, ...content().about.products]}>
             {(product) => (
               <li id={`boilerplate-${slug(product.name)}`}>
                 <Faq
@@ -405,7 +405,7 @@ export default function Press() {
           <p data-slot="text">{content().brand.usage}</p>
         </div>
         <div data-slot="links">
-          <a href={content().brand.all.href} download="opencode-brand-assets.zip" data-component="site-button">
+          <a href={content().brand.all.href} download="lm9-opencode-brand-assets.zip" data-component="site-button">
             {content().brand.all.text}
             <DownloadIcon />
           </a>
@@ -434,7 +434,7 @@ export default function Press() {
               <div data-slot="links">
                 <a
                   href={zip()}
-                  download="opencode-press-photos.zip"
+                  download="lm9-opencode-press-photos.zip"
                   data-component="site-button"
                   data-variant="neutral"
                 >

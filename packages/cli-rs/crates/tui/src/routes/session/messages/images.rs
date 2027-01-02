@@ -1,11 +1,11 @@
 //! Image previews for user messages and tool results. Inline data decodes locally; media references fetch by hash.
 
-use opencode_api::generated::{
+use lm9_opencode_api::generated::{
     ExperimentalMediaGetInput, MediaHash, PromptFileAttachment, PromptFileSource, SessionMessageAssistantTool,
     SessionMessageAssistantToolState, ToolContent,
 };
-use opencode_store::Data;
-use opencode_tui_ui::prompt_input::attach::data_uri;
+use lm9_opencode_store::Data;
+use lm9_opencode_tui_ui::prompt_input::attach::data_uri;
 use opentui::native::ImageFit;
 use opentui::widget::ImageView;
 

@@ -1,9 +1,9 @@
 export * as ConfigMcpPlugin from "./mcp.js"
 
-import type { EventDomain } from "@opencode/plugin/effect/event"
-import { define } from "@opencode/plugin/effect/plugin"
-import { Document, type Entry } from "@opencode/schema/config"
-import type { ServerConfig } from "@opencode/schema/mcp"
+import type { EventDomain } from "@lm9opencode/plugin/effect/event"
+import { define } from "@lm9opencode/plugin/effect/plugin"
+import { Document, type Entry } from "@lm9opencode/schema/config"
+import type { ServerConfig } from "@lm9opencode/schema/mcp"
 import { Effect, Stream } from "effect"
 import { Config } from "../../config.js"
 import { Mcp } from "../../mcp/index.js"
@@ -45,7 +45,7 @@ const observe = Effect.fnUntraced(function* (config: Config.Interface, event: Ev
 })
 
 export const Plugin = define({
-  id: "opencode.config.mcp",
+  id: "lm9-opencode.config.mcp",
   effect: Effect.fn(function* (ctx) {
     const config = yield* Config.Service
     const mcp = yield* Mcp.Service

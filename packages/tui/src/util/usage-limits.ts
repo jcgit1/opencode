@@ -1,5 +1,5 @@
-import type { UsageLimitsBudget, UsageLimitsInfo } from "@opencode/client"
-import type { GoRefusal } from "@opencode/schema/go-refusal"
+import type { UsageLimitsBudget, UsageLimitsInfo } from "@lm9opencode/client"
+import type { GoRefusal } from "@lm9opencode/schema/go-refusal"
 
 /** A model as the usage limits read it: its OpenCode IDs, its price and context window, and its provider. */
 export type LimitedModel = {
@@ -35,7 +35,7 @@ export type UsageLevel = "plenty" | "low" | "out" | "reached"
 
 /** OpenCode Console serves the model, so the workspace's limits can apply; OpenCode Go bills its own allowance. */
 export function servedByConsole(provider: LimitedProvider | undefined) {
-  return provider?.integrationID === "opencode" && provider.id !== "opencode-go"
+  return provider?.integrationID === "lm9-opencode" && provider.id !== "lm9-opencode-go"
 }
 
 /** The limits on a paid model, or nothing when none applies; free models stay usable whatever is spent. */

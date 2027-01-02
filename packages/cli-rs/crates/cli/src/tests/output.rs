@@ -10,7 +10,7 @@ use crate::parse::{self, Outcome};
 use crate::prompt::wrap::strip;
 use crate::{completions, tests::lines_diff};
 
-const PROGRAM: &str = "opencode";
+const PROGRAM: &str = "lm9-opencode";
 
 fn fixtures() -> &'static Path {
     Path::new(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/cli"))
@@ -28,7 +28,7 @@ fn every_command() -> Vec<Vec<&'static Spec>> {
     out
 }
 
-/// `help` without the lines of opencode-native's own flags (`Flag::own`) and subcommands (`Spec::own`), which the
+/// `help` without the lines of lm9-opencode-native's own flags (`Flag::own`) and subcommands (`Spec::own`), which the
 /// TypeScript CLI does not have (`D01-no-plugins`). Each is no wider than its siblings, so the other lines keep their
 /// columns.
 fn typescript_view(help: &str) -> String {
@@ -71,10 +71,10 @@ fn help_flag_selects_the_command() {
         Outcome::Help(path) => parse::command_path(&path, PROGRAM).join(" "),
         _ => panic!("{line:?} is not help"),
     };
-    assert_eq!(help(&["session", "list", "--help"]), "opencode session list");
-    assert_eq!(help(&["-h", "update"]), "opencode upgrade");
-    assert_eq!(help(&["run", "--bogus", "-h", "false"]), "opencode run");
-    assert_eq!(help(&["--wizard", "--help"]), "opencode");
+    assert_eq!(help(&["session", "list", "--help"]), "lm9-opencode session list");
+    assert_eq!(help(&["-h", "update"]), "lm9-opencode upgrade");
+    assert_eq!(help(&["run", "--bogus", "-h", "false"]), "lm9-opencode run");
+    assert_eq!(help(&["--wizard", "--help"]), "lm9-opencode");
 }
 
 /// login-alias.test.ts: `login` appears in the root's help and completions, and helps like `auth login`.
@@ -85,7 +85,7 @@ fn login_is_shown_and_helps_like_auth_login() {
     assert!(root.contains("\n  auth "), "{root}");
     assert!(root.contains("\n  login "), "{root}");
     let login = help(&["login"]);
-    assert!(login.contains("opencode login [flags] [<target>]"), "{login}");
+    assert!(login.contains("lm9-opencode login [flags] [<target>]"), "{login}");
     let sections = |help: &str| help[help.find("ARGUMENTS").unwrap()..].to_string();
     assert_eq!(sections(&login), sections(&help(&["auth", "login"])));
     for shell in [Shell::Zsh, Shell::Fish, Shell::Powershell] {

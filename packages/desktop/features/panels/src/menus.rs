@@ -1,10 +1,10 @@
 //! Side region empty-state launcher cards and tab/`+` contextual menus.
 
-use opencode_ui::keymap::{self, Bind};
-use opencode_ui::palette::Pal;
-use opencode_ui::popover::{self, MENU, Opt};
-use opencode_ui::style::UI;
-use opencode_ui::virtual_key::with_stack_key_parts;
+use lm9_opencode_ui::keymap::{self, Bind};
+use lm9_opencode_ui::palette::Pal;
+use lm9_opencode_ui::popover::{self, MENU, Opt};
+use lm9_opencode_ui::style::UI;
+use lm9_opencode_ui::virtual_key::with_stack_key_parts;
 use rune::{Align, El, Icon, Key, KeyEvent, PointerPress, ScrollSpec, Side, Tx, col, el, icon, row, text};
 use rune_knobs::Knobs;
 
@@ -480,15 +480,15 @@ fn context_menus_inner(host: &dyn PanelsHost, ops: &dyn ContextMenuOps, p: &Pal)
             if let Some((id, url)) = meta.browser {
                 let has_url = url.is_some();
                 rows = rows
-                    .child(ops.tab_row(p, "side-tab-menu-open-out", opencode_i18n::t!("plugin.browser.menu.openPage"), has_url, TabMenuAction::OpenOut(id)))
-                    .child(ops.tab_row(p, "side-tab-menu-copy-url", opencode_i18n::t!("plugin.browser.link.copy"), has_url, TabMenuAction::CopyUrl(url)))
+                    .child(ops.tab_row(p, "side-tab-menu-open-out", lm9_opencode_i18n::t!("plugin.browser.menu.openPage"), has_url, TabMenuAction::OpenOut(id)))
+                    .child(ops.tab_row(p, "side-tab-menu-copy-url", lm9_opencode_i18n::t!("plugin.browser.link.copy"), has_url, TabMenuAction::CopyUrl(url)))
                     .child(col().w_full().py(4.0).child(popover::divider(p, "side-tab-menu-divider")));
             }
             let rows = rows
-                .child(ops.tab_row(p, "side-tab-menu-close", opencode_i18n::t!("common.closeTab"), meta.can_close, TabMenuAction::Close(tk)))
-                .child(ops.tab_row(p, "side-tab-menu-close-others", opencode_i18n::t!("session.tab.closeOthers"), has_others, TabMenuAction::CloseList(meta.others)))
+                .child(ops.tab_row(p, "side-tab-menu-close", lm9_opencode_i18n::t!("common.closeTab"), meta.can_close, TabMenuAction::Close(tk)))
+                .child(ops.tab_row(p, "side-tab-menu-close-others", lm9_opencode_i18n::t!("session.tab.closeOthers"), has_others, TabMenuAction::CloseList(meta.others)))
                 .child(ops.tab_row(p, "side-tab-menu-close-after", meta.after_label, has_after, TabMenuAction::CloseList(meta.after)));
-            let menu = ops.surface(p, "side-tab-menu", opencode_i18n::t!("common.key.tab")).min_w(160.0);
+            let menu = ops.surface(p, "side-tab-menu", lm9_opencode_i18n::t!("common.key.tab")).min_w(160.0);
             ops.finish_tab(menu, rows, (x, y))
         }
         SideMenu::Add { pane, active } => {
@@ -507,12 +507,12 @@ fn context_menus_inner(host: &dyn PanelsHost, ops: &dyn ContextMenuOps, p: &Pal)
                 let mut o = Opt::new(key, desc.title.clone()).role("menuitem").active(lit)
                     .lead(icon(&desc.icon, popover::SLOT).color(p.icon_muted));
                 if !caps.is_empty() {
-                    let tone = if lit { opencode_ui::keycap::Tone::Selected } else { opencode_ui::keycap::Tone::Row };
-                    o = o.trailing(opencode_ui::keycap::chord(p, &caps, opencode_ui::keycap::Size::Md, tone).key("hint"));
+                    let tone = if lit { lm9_opencode_ui::keycap::Tone::Selected } else { lm9_opencode_ui::keycap::Tone::Row };
+                    o = o.trailing(lm9_opencode_ui::keycap::chord(p, &caps, lm9_opencode_ui::keycap::Size::Md, tone).key("hint"));
                 }
                 rows = rows.child(ops.add_row(p, o, AddRowMeta { pane, idx, launch, id: desc.id }));
             }
-            let mut menu = ops.surface(p, "side-add-menu", opencode_i18n::t!("session.tab.add"))
+            let mut menu = ops.surface(p, "side-add-menu", lm9_opencode_i18n::t!("session.tab.add"))
                 .min_w(220.0).focusable(true).tab_index(-1).no_focus_ring();
             if let Some(key) = active_key { menu = menu.active_descendant(key); }
             ops.finish_add(menu, rows, pane)
@@ -556,10 +556,10 @@ fn tab_menu_meta(host: &dyn PanelsHost, target_key: &str) -> TabMenuMeta {
                 .collect()
         })
         .unwrap_or_default();
-    let after_label = if opencode_i18n::direction() == opencode_i18n::Direction::Rtl {
-        opencode_i18n::t!("common.closeTabsToLeft")
+    let after_label = if lm9_opencode_i18n::direction() == lm9_opencode_i18n::Direction::Rtl {
+        lm9_opencode_i18n::t!("common.closeTabsToLeft")
     } else {
-        opencode_i18n::t!("common.closeTabsToRight")
+        lm9_opencode_i18n::t!("common.closeTabsToRight")
     };
     let browser = split_panel_key(target_key)
         .filter(|(plugin, _)| *plugin == "browser")
@@ -595,7 +595,7 @@ fn menu_scrim<H: PanelsHost + 'static>(close: fn(&mut dyn PanelsHost)) -> El {
         .press_focuses_below()
         .on_press(move |s: &mut H, tx: &mut Tx| close_menu_layer(s, close, tx))
         .on_secondary_press(move |s: &mut H, _: PointerPress, tx: &mut Tx| close_menu_layer(s, close, tx));
-    if opencode_ui::popup::PRESS_ON_DOWN {
+    if lm9_opencode_ui::popup::PRESS_ON_DOWN {
         scrim.press_on_down()
     } else {
         scrim
@@ -618,7 +618,7 @@ fn menu_row<H: PanelsHost + 'static>(
         o = o.lead(icon(glyph, popover::SLOT).color(p.icon_muted));
     }
     if !caps.is_empty() {
-        o = o.trailing(opencode_ui::keycap::chord(p, caps, opencode_ui::keycap::Size::Md, opencode_ui::keycap::Tone::Row).key("hint"));
+        o = o.trailing(lm9_opencode_ui::keycap::chord(p, caps, lm9_opencode_ui::keycap::Size::Md, lm9_opencode_ui::keycap::Tone::Row).key("hint"));
     }
     popover::option::<H>(p, MENU, o, |_| {}, pick)
         .hover(p.row_active)

@@ -14,9 +14,9 @@
 //!   the new car unrolls from `delay = 0.0` behind a `14 pt` linear edge locked to the gliding
 //!   neighbour's left edge — zero gap, zero doubling, zero renames.
 
-use opencode_ui::inline::InlineSwap;
-use opencode_ui::roll::SLIDE;
-use opencode_ui::virtual_key::{with_prefixed_key, with_stack_key_parts};
+use lm9_opencode_ui::inline::InlineSwap;
+use lm9_opencode_ui::roll::SLIDE;
+use lm9_opencode_ui::virtual_key::{with_prefixed_key, with_stack_key_parts};
 use rune::{Edge, Effect, El, Reveal, SpringPair, Transition, row, text};
 
 use super::Step;
@@ -345,7 +345,7 @@ pub(super) fn activity_words<S: TimelineHost>(
     });
 
     // Keep the single-line train-car strip bounded inside the trigger before the disclosure
-    // chevron (`packages/session-ui/src/timeline-next/timeline-next.css:31-37`, `opencode#66821`).
+    // chevron (`packages/session-ui/src/timeline-next/timeline-next.css:31-37`, `lm9-opencode#66821`).
     // Resolve overflow from the persistent column width (fast conservative upper bound, exact
     // `text::measure` only when near/over the edge) instead of per-row `layout_size_in` reads,
     // which started at `None` on every newly mounted row and forced `settle_layout_reads` to
@@ -380,7 +380,7 @@ impl Label {
 
     /// `ui.messagePart.tools.used` for `count` and `title`, cut where its count and title stand.
     fn used(count: usize, title: String) -> Label {
-        let text = opencode_i18n::plural!("ui.messagePart.tools.used", count, tools = title);
+        let text = lm9_opencode_i18n::plural!("ui.messagePart.tools.used", count, tools = title);
         let at = text.find(&title).unwrap_or(text.len());
         let before = text[..at].trim();
         let after: Box<str> = text.get(at + title.len()..).unwrap_or("").trim().into();
@@ -441,7 +441,7 @@ pub fn label(steps: &[Step]) -> Label {
     if notices > 0 {
         return Label::counted(
             notices,
-            opencode_i18n::plural!("ui.messagePart.context.notice", notices),
+            lm9_opencode_i18n::plural!("ui.messagePart.context.notice", notices),
         );
     }
     let is_thought = |s: &Step| matches!(s, Step::Thought { .. });
@@ -453,10 +453,10 @@ pub fn label(steps: &[Step]) -> Label {
     if thoughts > 0 {
         return Label::used(
             thoughts,
-            opencode_i18n::plural!("ui.messagePart.context.thought", thoughts),
+            lm9_opencode_i18n::plural!("ui.messagePart.context.thought", thoughts),
         );
     }
-    let updates = opencode_i18n::t!("ui.messagePart.context.updates");
+    let updates = lm9_opencode_i18n::t!("ui.messagePart.context.updates");
     Label {
         count: None,
         title: Box::default(),

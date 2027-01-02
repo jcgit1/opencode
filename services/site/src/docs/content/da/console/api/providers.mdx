@@ -3,7 +3,7 @@ title: "API til udbydere"
 description: "Kald de udbydere, der er tilsluttet dit arbejdsområde, gennem Console-gatewayen med en Console-nøgle."
 ---
 
-Hver [udbyder](/console/providers), der er tilsluttet dit arbejdsområde, kan nås via sin egen URL på Console-gatewayen. OpenCode bruger gatewayen automatisk efter `/connect`; brug URL'en direkte for at tilgå de samme udbydere fra dine egne værktøjer. Console tilføjer udbyderens legitimationsoplysninger, inden anmodningen videresendes, så den hemmelige nøgle aldrig forlader arbejdsområdet.
+Hver [udbyder](/console/providers), der er tilsluttet dit arbejdsområde, kan nås via sin egen URL på Console-gatewayen. LM9 OpenCode bruger gatewayen automatisk efter `/connect`; brug URL'en direkte for at tilgå de samme udbydere fra dine egne værktøjer. Console tilføjer udbyderens legitimationsoplysninger, inden anmodningen videresendes, så den hemmelige nøgle aldrig forlader arbejdsområdet.
 
 ```bash
 curl -X POST "https://opencode.ai/inference/custom/conn_.../chat/completions" \

@@ -1,9 +1,9 @@
-import { AIError, ToolFailure, type FinishReason } from "@opencode/ai/effect"
-import { Tool } from "@opencode/schema/tool"
-import { GoRefusal } from "@opencode/schema/go-refusal"
-import { SessionError } from "@opencode/schema/session-error"
+import { AIError, ToolFailure, type FinishReason } from "@lm9opencode/ai/effect"
+import { Tool } from "@lm9opencode/schema/tool"
+import { GoRefusal } from "@lm9opencode/schema/go-refusal"
+import { SessionError } from "@lm9opencode/schema/session-error"
 import { PlatformError } from "effect"
-import { AppProcess } from "@opencode/util/process"
+import { AppProcess } from "@lm9opencode/util/process"
 import { Environment } from "../environment/index.js"
 import { EnvironmentPath } from "../environment/path.js"
 import { Machine } from "../machine/index.js"
@@ -36,12 +36,12 @@ const tokenSharingMessages = {
 }
 
 const FREE_USAGE_LIMIT_MESSAGE =
-  "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models."
+  "Free usage limit reached. Connect a provider or subscribe to LM9 OpenCode Go to keep going, or switch models."
 const BUDGET_LIMIT_MESSAGE = "Workspace usage limit reached. Model use is paused until the limit resets."
 const MODEL_BUDGET_LIMIT_MESSAGE = "You've reached the spend limit for this model. Switch models to keep going."
 const CERTIFICATE_HINT =
-  "\n\nIf this certificate is trusted elsewhere, the OpenCode background service may have started before it changed. " +
-  "Set the CA with `opencode service set env NODE_EXTRA_CA_CERTS <pem>`, then run `opencode service restart`."
+  "\n\nIf this certificate is trusted elsewhere, the LM9 OpenCode background service may have started before it changed. " +
+  "Set the CA with `lm9-opencode service set env NODE_EXTRA_CA_CERTS <pem>`, then run `lm9-opencode service restart`."
 
 // Keep the typed cause available to the runner while showing the note before the resolved failure.
 export class ToolFailureWithNote extends Tool.Error {
@@ -77,7 +77,7 @@ export function toSessionError(cause: unknown): SessionError.Error {
       if (reason.body?.includes("FreeLimitGoActiveError"))
         return {
           ...providerError("provider.go-active", reason),
-          message: "Free usage limit reached. Switch to an OpenCode Go model to keep going.",
+          message: "Free usage limit reached. Switch to an LM9 OpenCode Go model to keep going.",
         }
       if (reason.body?.includes("FreeUsageLimitError"))
         return { ...providerError("provider.free-limit", reason), message: FREE_USAGE_LIMIT_MESSAGE }
@@ -202,7 +202,7 @@ function goLimit(reason: AIError["reason"]): SessionError.Error {
   const name = /"limitName"\s*:\s*"([^"]+)"/.exec(reason.body ?? "")?.[1]
   return {
     ...providerError("provider.go-limit", reason),
-    message: `OpenCode Go ${name ? `${name} ` : ""}usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in OpenCode Console to keep going.`,
+    message: `LM9 OpenCode Go ${name ? `${name} ` : ""}usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in LM9 OpenCode Console to keep going.`,
   }
 }
 

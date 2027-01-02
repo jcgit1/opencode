@@ -1,7 +1,7 @@
 //! Ranking of what storage found: its rows as the surfaces' [`Row`]s, one line of context each.
 
-use opencode_kit::model::{OptTimestamp, SessionInfo, SharedStr, intern_directory};
-use opencode_search::fulltext::{self, Kind};
+use lm9_opencode_kit::model::{OptTimestamp, SessionInfo, SharedStr, intern_directory};
+use lm9_opencode_search::fulltext::{self, Kind};
 
 use super::{FulltextHost, QueryScope, ROWS, Row};
 

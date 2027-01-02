@@ -7,7 +7,7 @@ use indexmap::IndexMap;
 use opentui::native::{ProgramKind, ProgramState, ProgramStatus};
 use regex::Regex;
 
-const APP: &str = "opencode";
+const APP: &str = "lm9-opencode";
 const ROOT: &str = "";
 
 #[derive(Clone, Debug, PartialEq)]
@@ -161,7 +161,7 @@ fn record_id(id: &str) -> String {
     if valid {
         return id.to_owned();
     }
-    format!("ses_{}", &opencode_util::hash::sha256_hex(id.as_bytes())[..16])
+    format!("ses_{}", &lm9_opencode_util::hash::sha256_hex(id.as_bytes())[..16])
 }
 
 /// `clip`: records reject control characters and oversized fields, so the text becomes one line within `bytes`,

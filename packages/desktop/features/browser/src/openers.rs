@@ -9,7 +9,7 @@
 use std::collections::HashMap;
 
 use browser_pane::{BrowserHost, BrowserTab};
-use opencode_kit::servers::ServerKey;
+use lm9_opencode_kit::servers::ServerKey;
 use rune::Tx;
 use rustc_hash::{FxHashMap, FxHashSet};
 

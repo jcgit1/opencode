@@ -3,7 +3,7 @@
 
 #![deny(unsafe_code)]
 
-use opencode_i18n::t;
+use lm9_opencode_i18n::t;
 use rune::lazy::LazyError;
 use rune::split::SplitError;
 use rune::{El, Key, KeyEvent, Tx, col, row, text};

@@ -19,13 +19,13 @@ export const DEFAULT_SUITE = ["binary-size", "update-restart", "launch", "intera
 export const HEADLESS_SUITE = ["binary-size", "update-restart", "interactions-headless"] as const
 export const ENVELOPE_BEGIN = "PRE_RELEASE_REPORT_BEGIN"
 export const ENVELOPE_END = "PRE_RELEASE_REPORT_END"
-export const PR_COMMENT_MARKER = "<!-- opencode-pre-release-perf -->"
+export const PR_COMMENT_MARKER = "<!-- lm9-opencode-pre-release-perf -->"
 
 const CLI_SUITES = new Set<string>(HEADLESS_SUITE)
 const NATIVE_SUITES = new Set<string>(["launch", "interactions", "streaming", "content"])
 const BUSY_COMPILERS = new Set(["cargo", "rustc", "lld-link", "lld", "ld64.lld", "rust-lld"])
-const EXCLUDED_MAC_BINARIES = new Set(["opencode-cli", "opencode-pty", "opencode-browser-engine", "opencode-office-engine"])
-const PREFERRED_MAC_BINARIES = ["opencode-desktop", "OpenCode", "OpenCode Dev", "opencode-dev", "opencode-rune"]
+const EXCLUDED_MAC_BINARIES = new Set(["lm9-opencode-cli", "lm9-opencode-pty", "lm9-opencode-browser-engine", "lm9-opencode-office-engine"])
+const PREFERRED_MAC_BINARIES = ["lm9-opencode-desktop", "LM9 OpenCode", "LM9 OpenCode Dev", "lm9-opencode-dev", "lm9-opencode-rune"]
 const DOWNLOAD_TIMEOUT_MS = 10 * 60 * 1000
 const MEMORY_PROBE_TARGETS: ReadonlyArray<{ suite: string; filter?: string }> = [
   { suite: "interactions", filter: "scroll-busy" },
@@ -260,7 +260,7 @@ const DESKTOP_DIR = path.resolve(PERF_DIR, "..")
 
 export function usageText(): string {
   return [
-    "pre-release.ts — cross-platform Strobe pre-release regression runner for OpenCode (Rune)",
+    "pre-release.ts — cross-platform Strobe pre-release regression runner for LM9 OpenCode (Rune)",
     "",
     "Run on dedicated local bare-metal macOS and Windows machines only (never on shared CI runners).",
     "Never builds or invokes cargo/rustc; compares two built binaries or release tags.",
@@ -270,7 +270,7 @@ export function usageText(): string {
     "  bun run packages/desktop/perf/pre-release.ts --base-tag <tag> --head-tag <tag> [options]",
     "  bun run packages/desktop/perf/pre-release.ts --base-tag <tag> --head-tag <tag> \\",
     '    --machines <win,mac> --remote-cmd "ssh {host} --" \\',
-    '    --remote-repo "win=C:\\work\\opencode" --remote-shell win=pwsh \\',
+    '    --remote-repo "win=C:\\work\\lm9-opencode" --remote-shell win=pwsh \\',
     '    --remote-repo "mac=~/opencode" --remote-shell mac=posix [options]',
     "",
     "Variants (one --base* and one --head* required):",
@@ -365,7 +365,7 @@ export function parseArgs(argv: string[]): Options {
   let repo = DEFAULT_REPO
   let filesBase: string | undefined
   let filesBaseExplicit = false
-  let cacheDir = path.join(tmpdir(), "opencode-pre-release-cache")
+  let cacheDir = path.join(tmpdir(), "lm9-opencode-pre-release-cache")
   let machines: string[] = []
   let remoteCmd: string | undefined
   let remoteRepo: string | undefined
@@ -384,7 +384,7 @@ export function parseArgs(argv: string[]): Options {
   let allowMissing = false
   let checkOnly = false
   let headlessOnly = false
-  let outDir = path.join(tmpdir(), `opencode-pre-release-${new Date().toISOString().replace(/[:.]/g, "-")}`)
+  let outDir = path.join(tmpdir(), `lm9-opencode-pre-release-${new Date().toISOString().replace(/[:.]/g, "-")}`)
   let saveHtml = false
   let postPr: number | undefined
   let waitIdle = 300
@@ -926,14 +926,14 @@ function sameFsPath(a: string, b: string): boolean {
 export function candidateAssetsForPlatform(platform: string, arch: string): string[] {
   const normalizedArch = arch === "arm64" ? "arm64" : arch === "x64" ? "x64" : arch
   if (platform === "win32") {
-    return [`opencode-desktop-win-${normalizedArch}.zip`, `opencode-desktop-win-${normalizedArch}.tar.zst`]
+    return [`lm9-opencode-desktop-win-${normalizedArch}.zip`, `lm9-opencode-desktop-win-${normalizedArch}.tar.zst`]
   }
   if (platform === "darwin") {
-    return [`opencode-desktop-mac-${normalizedArch}.zip`, `opencode-desktop-mac-${normalizedArch}.dmg`]
+    return [`lm9-opencode-desktop-mac-${normalizedArch}.zip`, `lm9-opencode-desktop-mac-${normalizedArch}.dmg`]
   }
   if (platform === "linux") {
     const linuxArch = normalizedArch === "x64" ? "x86_64" : normalizedArch
-    return [`opencode-desktop-linux-${linuxArch}.tar.zst`]
+    return [`lm9-opencode-desktop-linux-${linuxArch}.tar.zst`]
   }
   return []
 }
@@ -978,11 +978,11 @@ function findDesktopBinary(rootDir: string, depth = 0): string | null {
   if (depth > 3 || !existsSync(rootDir)) return null
   if (process.platform === "darwin" && rootDir.endsWith(".app")) return resolveMacAppExecutable(rootDir)
   if (process.platform === "win32") {
-    const direct = path.join(rootDir, "opencode-desktop.exe")
+    const direct = path.join(rootDir, "lm9-opencode-desktop.exe")
     if (existsSync(direct) && statSync(direct).isFile()) return direct
   }
   if (process.platform === "linux") {
-    const direct = path.join(rootDir, "opencode-desktop")
+    const direct = path.join(rootDir, "lm9-opencode-desktop")
     if (existsSync(direct) && statSync(direct).isFile()) return direct
   }
   const entries = readdirSync(rootDir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))
@@ -1056,7 +1056,7 @@ async function extractArchive(archivePath: string, extractDir: string): Promise<
     throw new Error(`failed to extract ${path.basename(archivePath)}: ${ditto.stderr.trim() || unzip.stderr.trim()}`)
   }
   if (process.platform === "darwin" && lower.endsWith(".dmg")) {
-    const mountDir = mkdtempSync(path.join(tmpdir(), "opencode-dmg-"))
+    const mountDir = mkdtempSync(path.join(tmpdir(), "lm9-opencode-dmg-"))
     let attached = false
     let detached = false
     try {
@@ -1672,7 +1672,7 @@ export function variantPairForSuite(
     return {
       baseArg: baseDir,
       headArg: headDir,
-      env: { OPENCODE_PERF_BASE_EXE: basePath, OPENCODE_PERF_HEAD_EXE: headPath },
+      env: { LM9_OPENCODE_PERF_BASE_EXE: basePath, LM9_OPENCODE_PERF_HEAD_EXE: headPath },
     }
   }
   return { baseArg: `exe:${basePath}`, headArg: `exe:${headPath}` }
@@ -1736,11 +1736,11 @@ async function runWorker(options: Options): Promise<MachineReport> {
   }
 
   // If both binaries share a parent directory (e.g. two .app bundles side by side), give strobe's
-  // cli() target distinct empty folders while resolveVariantExe reads OPENCODE_PERF_*_EXE.
+  // cli() target distinct empty folders while resolveVariantExe reads LM9_OPENCODE_PERF_*_EXE.
   let cliScratchParent: string | null = null
   let cliScratch: { baseDir: string; headDir: string } | undefined
   if (presentSuites.some((s) => suiteTargetKind(s) === "cli") && sameFsPath(variantFolderForCli(basePath), variantFolderForCli(headPath))) {
-    cliScratchParent = mkdtempSync(path.join(tmpdir(), "opencode-cli-variants-"))
+    cliScratchParent = mkdtempSync(path.join(tmpdir(), "lm9-opencode-cli-variants-"))
     cliScratch = { baseDir: path.join(cliScratchParent, "base"), headDir: path.join(cliScratchParent, "head") }
     mkdirSync(cliScratch.baseDir, { recursive: true })
     mkdirSync(cliScratch.headDir, { recursive: true })
@@ -1792,7 +1792,7 @@ async function runWorker(options: Options): Promise<MachineReport> {
         console.error(`[pre-release] [${label}] A/A: ${suite}`)
         const aaEnv =
           targetKind === "cli"
-            ? { OPENCODE_PERF_EXE: headPath, OPENCODE_PERF_BASE_EXE: headPath, OPENCODE_PERF_HEAD_EXE: headPath }
+            ? { LM9_OPENCODE_PERF_EXE: headPath, LM9_OPENCODE_PERF_BASE_EXE: headPath, LM9_OPENCODE_PERF_HEAD_EXE: headPath }
             : undefined
         const aa = await execCmd(buildAaArgs(strobeCmd, suite, variants.headArg, options), DESKTOP_DIR, aaEnv)
         const aaJson = parseJsonObject(aa.stdout) as StrobeResult | null
@@ -2321,7 +2321,7 @@ function printDryRun(options: Options): void {
     console.log(`  [note]     update-restart enforces --noworse ${noworseArgForSuite("update-restart", options.noworse)} (blocks on update.full_dll_hashes > 0)`)
   }
   if (options.suite.some((s) => suiteTargetKind(s) === "cli")) {
-    console.log("  [note]     cli() suites use folder variants (+ OPENCODE_PERF_BASE_EXE / OPENCODE_PERF_HEAD_EXE) and skip --why always")
+    console.log("  [note]     cli() suites use folder variants (+ LM9_OPENCODE_PERF_BASE_EXE / LM9_OPENCODE_PERF_HEAD_EXE) and skip --why always")
   }
   if (options.memoryProbe) {
     for (const target of MEMORY_PROBE_TARGETS) {

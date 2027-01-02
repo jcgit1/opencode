@@ -3,7 +3,7 @@
 // dialog opens. Limits read before show while the new read runs; a read that fails, or takes
 // longer than 15 s, offers Try again; a server not signed in to Console says so.
 
-const plugin = require("@opencode/plugin");
+const plugin = require("@lm9opencode/plugin");
 let _limits = null;
 function getLimits() {
     return _limits || (_limits = require("./limits.js"));
@@ -133,8 +133,8 @@ module.exports = plugin.defineWindow((ctx) => {
 
     function isServedEntry(m) {
         return (
-            m.providerId !== "opencode-go" &&
-            (m.providerId === "opencode" || m.integration === "opencode")
+            m.providerId !== "lm9-opencode-go" &&
+            (m.providerId === "lm9-opencode" || m.integration === "lm9-opencode")
         );
     }
 
@@ -161,10 +161,10 @@ module.exports = plugin.defineWindow((ctx) => {
     }
 
     function isServedProvider(providerId, server) {
-        if (providerId === "opencode-go") {
+        if (providerId === "lm9-opencode-go") {
             return false;
         }
-        if (providerId === "opencode") {
+        if (providerId === "lm9-opencode") {
             return true;
         }
         const srv = server != null ? server : readServer();

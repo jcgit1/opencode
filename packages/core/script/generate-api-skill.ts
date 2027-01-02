@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 
-// Writes the `opencode` skill's API reference (`skill://opencode/api.md` and `api/<group>.md`) from the protocol's
+// Writes the `opencode` skill's API reference (`skill://lm9-opencode/api.md` and `api/<group>.md`) from the protocol's
 // OpenAPI document. Protocol's `bun run generate` runs it after writing openapi.json; `bun run generate:api-skill` from
 // packages/core runs it alone. test/opencode-api-skill.test.ts fails when the files are stale.
 
@@ -56,15 +56,15 @@ type Endpoint = {
 }
 
 const INDEX_HEADER = [
-  "# OpenCode HTTP API",
+  "# LM9 OpenCode HTTP API",
   "",
-  'Call any endpoint below from Code Mode with `fetch("opencode:///api/...")`. Each group\'s file lists its parameters, bodies and responses.',
+  'Call any endpoint below from Code Mode with `fetch("lm9-opencode:///api/...")`. Each group\'s file lists its parameters, bodies and responses.',
   "",
   "- Use the `sessionID` global for the calling session's ID in paths and request bodies.",
   "- Requests use the session's directory unless the `location[directory]` query or `x-opencode-directory` header sets one.",
   "- Failed requests return a non-2xx status with `{ _tag, message }`.",
-  "- `opencode:///` resolves to the current server and is already authenticated, so requests need no host, port, or `Authorization` header.",
-  "- `opencode:///` only exposes this curated subset of the API (use built-in tools for anything else), and string request bodies default to `Content-Type: application/json`.",
+  "- `lm9-opencode:///` resolves to the current server and is already authenticated, so requests need no host, port, or `Authorization` header.",
+  "- `lm9-opencode:///` only exposes this curated subset of the API (use built-in tools for anything else), and string request bodies default to `Content-Type: application/json`.",
   "",
 ]
 

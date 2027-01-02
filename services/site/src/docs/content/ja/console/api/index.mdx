@@ -1,6 +1,6 @@
 ---
 title: "API の概要"
-description: "パーソナル API キーまたはサービスアカウントキーで OpenCode Console API を認証し、キーごとに実行できる操作の範囲を指定します。"
+description: "パーソナル API キーまたはサービスアカウントキーで LM9 OpenCode Console API を認証し、キーごとに実行できる操作の範囲を指定します。"
 ---
 
 Console API を使用すると、スクリプトや連携からモデルを呼び出し、使用量をエクスポートし、ワークスペースのメンバー、タグ、ロール、招待を管理できます。すべてのリクエストは API キーで認証します。
@@ -18,7 +18,7 @@ curl --fail-with-body "https://opencode.ai/inference/v1/models" \
 | [画像](/console/api/images)                             | プロバイダー固有のネイティブ API                                                                                               |
 | [動画](/console/api/videos)                             | プロバイダー固有のネイティブ API                                                                                               |
 | [バッチ](/console/api/batches)                          | `https://opencode.ai/inference/v1/batches`                                                                                     |
-| [AI SDK](/console/api/ai-sdk)                           | `@opencode/ai-sdk-provider`                                                                                                    |
+| [AI SDK](/console/api/ai-sdk)                           | `@lm9opencode/ai-sdk-provider`                                                                                                    |
 | [プロバイダー](/console/api/providers)                  | `https://opencode.ai/inference/custom/...`                                                                                     |
 | [Web 検索](/console/websearch#http-api)                 | `https://opencode.ai/console/api/websearch`                                                                                    |
 | [使用量エクスポート](/console/api/usage-export)         | `https://opencode.ai/console/api/v2/usage/export`                                                                              |

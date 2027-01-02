@@ -2,8 +2,8 @@
 
 use std::rc::Rc;
 
-use opencode_kit::model::SharedStr;
-use opencode_kit::servers::ServerKey;
+use lm9_opencode_kit::model::SharedStr;
+use lm9_opencode_kit::servers::ServerKey;
 use rustc_hash::FxHashMap;
 
 use super::{

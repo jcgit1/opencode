@@ -3,9 +3,9 @@ import { createHash } from "node:crypto"
 import { PassThrough } from "node:stream"
 import { Context, Deferred, Effect, Exit, Layer, Option, Redacted, Scope } from "effect"
 import { TestClock } from "effect/testing"
-import { ServerAuth } from "@opencode/server/auth"
-import { ServerPairing } from "@opencode/server/pairing"
-import { DeviceStreamTracker } from "@opencode/server/stream-tracker"
+import { ServerAuth } from "@lm9opencode/server/auth"
+import { ServerPairing } from "@lm9opencode/server/pairing"
+import { DeviceStreamTracker } from "@lm9opencode/server/stream-tracker"
 
 const runWithPairing = <A, E>(eff: Effect.Effect<A, E, ServerPairing.Service | TestClock.TestClock>) =>
   Effect.runPromise(eff.pipe(Effect.provide(Layer.mergeAll(ServerPairing.layer, TestClock.layer()))))
@@ -26,7 +26,7 @@ describe("BIP-39 wordlist and four-word code helpers", () => {
     expect(digest).toBe(ServerPairing.BIP39_WORDLIST_SHA256)
   })
 
-  test("encodeWordCode matches blood-p2p opencode-pair/1 golden vectors", () => {
+  test("encodeWordCode matches blood-p2p lm9-opencode-pair/1 golden vectors", () => {
     const vectors: ReadonlyArray<readonly [string, string]> = [
       ["000000000000", "abandon-abandon-abandon-abandon"],
       ["ffffffffffff", "zoo-zoo-zoo-zoo"],
@@ -90,10 +90,10 @@ describe("BIP-39 wordlist and four-word code helpers", () => {
     })
   })
 
-  test("hashWordCode uses opencode-pair.v1.code-hash domain separation", () => {
+  test("hashWordCode uses lm9-opencode-pair.v1.code-hash domain separation", () => {
     const code = "violin-garden-tiger-lamp"
     const expected = createHash("sha256")
-      .update("opencode-pair.v1.code-hash")
+      .update("lm9-opencode-pair.v1.code-hash")
       .update(Buffer.from([0]))
       .update(code)
       .digest("hex")
@@ -557,7 +557,7 @@ describe("ServerAuth Principal, principal-bound file tickets, and URL redaction"
   })
 
   test("principal-bound file tickets bind to principalId, fail immediately on revocation, and stay domain-isolated", () => {
-    const config: ServerAuth.Info = { password: Option.some("secret"), username: "opencode" }
+    const config: ServerAuth.Info = { password: Option.some("secret"), username: "lm9-opencode" }
     const now = 1_700_000_000_000
     const path = "gpu:~/clip.mp4"
     const revoked = new Set<string>()
@@ -611,7 +611,7 @@ describe("ServerAuth Principal, principal-bound file tickets, and URL redaction"
     expect(ServerAuth.verifyFileTicket(issued.ticket, path, config, now)).toBe(false)
     expect(ServerAuth.verifySession(issued.ticket, config)).toBe(false)
     expect(
-      ServerAuth.authorized({ username: "opencode", password: Redacted.make(issued.ticket) }, config),
+      ServerAuth.authorized({ username: "lm9-opencode", password: Redacted.make(issued.ticket) }, config),
     ).toBe(false)
 
     // Legacy file ticket & session token cannot pass verifyPrincipalFileTicket.

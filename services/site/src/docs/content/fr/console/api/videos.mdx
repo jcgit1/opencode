@@ -7,7 +7,7 @@ La génération de vidéos est une tâche asynchrone. Une requête de création 
 vidéo arrive lors d’une interrogation ultérieure, une fois le fournisseur terminé. Les requêtes de création ne renvoient
 jamais d’octets vidéo. L’[API d’images](/console/api/images) répond en une seule requête à la place.
 
-Les exemples utilisent des modèles payants d’OpenCode Models. Les tâches vidéo sont facturées sur le solde de l’espace
+Les exemples utilisent des modèles payants d’LM9 OpenCode Models. Les tâches vidéo sont facturées sur le solde de l’espace
 de travail. Les valeurs JSON des modèles dans les exemples sont indicatives. Le
 [catalogue de modèles](/console/models#video-models) liste les modèles vidéo xAI et leurs prix. La
 [liste des modèles à jour](/console/api/models#inference-model-lists) renvoie chaque modèle vidéo et son entrée `api`.
@@ -78,7 +78,7 @@ la passerelle cesse de la suivre à l’échéance de 24 heures.
 
 ```bash
 curl -X POST "https://opencode.ai/inference/xai/v1/videos/generations" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "grok-imagine-video-1.5",
@@ -130,7 +130,7 @@ Lite liste des entrées texte et image, sans audio.
 
 ```bash
 curl "https://opencode.ai/inference/xai/v1/videos/req-9f2c1a8b" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY"
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY"
 ```
 
 L’interrogation renvoie la tâche elle-même, à plat, sans enveloppe. Pendant que la tâche s’exécute, la réponse signale un statut
@@ -155,7 +155,7 @@ téléchargez-la rapidement ou interrogez de nouveau pour en obtenir une nouvell
   },
   "usage": {
     "cost": 0.84,
-    "opencode": {
+    "lm9-opencode": {
       "billing_source": "balance",
       "list_cost": 0.84,
       "tokens": {
@@ -204,7 +204,7 @@ peut donc tout de même finir `cancelled` en amont.
 
 ```bash
 curl -X POST "https://opencode.ai/inference/openrouter/api/v1/videos" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "veo-3.1",
@@ -265,7 +265,7 @@ Seedance liste aussi des entrées vidéo et audio. Un champ `callback_url`, `pre
 
 ```bash
 curl "https://opencode.ai/inference/openrouter/api/v1/videos/gen-vid-01HZX9Q2R7" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY"
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY"
 ```
 
 Une tâche en cours signale son statut et peut signaler une progression et un détail de statut.
@@ -291,7 +291,7 @@ Unix. Le nombre d’URL correspond au nombre de sorties, et chaque URL porte son
   "expires_at": 1787086400,
   "usage": {
     "cost": 3.2,
-    "opencode": {
+    "lm9-opencode": {
       "billing_source": "balance",
       "list_cost": 3.2,
       "tokens": {
@@ -308,13 +308,13 @@ Unix. Le nombre d’URL correspond au nombre de sorties, et chaque URL porte son
 }
 ```
 
-`usage` indique le coût facturé et le même bloc `opencode` que l’exemple xAI. Téléchargez une sortie avec la même clé. Le
+`usage` indique le coût facturé et le même bloc `lm9-opencode` que l’exemple xAI. Téléchargez une sortie avec la même clé. Le
 chemin de contenu renvoie `404` tant que la facturation de la tâche n’est pas réglée, réessayez donc après que
 l’interrogation a signalé `usage`.
 
 ```bash
 curl -L "$CONTENT_URL" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -o clip.mp4
 ```
 
@@ -347,7 +347,7 @@ d’être renvoyé.
 
 ```bash
 curl -X POST "https://opencode.ai/inference/google/v1beta/interactions" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gemini-omni-1.2-flash",
@@ -401,7 +401,7 @@ aucun de ces champs.
 
 ```bash
 curl "https://opencode.ai/inference/google/v1beta/interactions/v1_ChdhcDcyYXFYWkRKLXN6N0lQdktTNTRRYx" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY"
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY"
 ```
 
 Une interrogation renvoie l’interaction native. Une interaction terminée contient sa vidéo dans une étape `model_output`.
@@ -432,7 +432,7 @@ Une interrogation renvoie l’interaction native. Une interaction terminée cont
     "total_thought_tokens": 1223,
     "output_tokens_by_modality": [{ "modality": "video", "tokens": 23168 }],
     "cost": 0.29,
-    "opencode": {
+    "lm9-opencode": {
       "billing_source": "balance",
       "list_cost": 0.29,
       "tokens": {
@@ -448,7 +448,7 @@ Une interrogation renvoie l’interaction native. Une interaction terminée cont
 }
 ```
 
-Une interrogation réglée ajoute `cost` et `opencode` à `usage`. `opencode.tokens` vaut zéro pour une tâche vidéo, et les
+Une interrogation réglée ajoute `cost` et `lm9-opencode` à `usage`. `opencode.tokens` vaut zéro pour une tâche vidéo, et les
 compteurs de tokens du modèle figurent ci-dessus. Décodez `steps[].content[].data` à partir du base64 et conservez le
 `mime_type`.
 
@@ -487,7 +487,7 @@ Annulez une interaction en cours avec un POST. La réponse est un objet vide. Un
 
 ```bash
 curl -X POST "https://opencode.ai/inference/google/v1beta/interactions/v1_ChdhcDcyYXFYWkRKLXN6N0lQdktTNTRRYx/cancel" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY"
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY"
 ```
 
 ```json
@@ -544,5 +544,5 @@ d’authentification et de recherche utilisent toujours les statuts HTTP ci-dess
 
 - Le [catalogue de modèles](/console/models#video-models) liste les modèles vidéo xAI et leurs prix.
 - La [liste des modèles à jour](/console/api/models#inference-model-lists) renvoie chaque modèle vidéo et son entrée `api`.
-- L’[API d’inférence](/console/api/inference) couvre l’authentification et les champs partagés `cost` et `opencode`.
+- L’[API d’inférence](/console/api/inference) couvre l’authentification et les champs partagés `cost` et `lm9-opencode`.
 - L’[API d’images](/console/api/images) couvre les requêtes d’image synchrones.

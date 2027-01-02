@@ -3,7 +3,7 @@
 //! `State::begin_*` registers what may overtake it and returns what to fetch; whoever runs the store fetches it and
 //! hands the answer back as a [`Completion`]. Nothing here waits, locks or fetches.
 
-use opencode_api::generated::*;
+use lm9_opencode_api::generated::*;
 
 use crate::assets::AssetRead;
 use crate::location::{Catalog, Loaded, Location};

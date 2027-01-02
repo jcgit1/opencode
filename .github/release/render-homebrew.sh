@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# render-homebrew.sh <sign-macos dir> <build-archives dir> <tap dir>: writes Formula opencode-v2.rb with the
+# render-homebrew.sh <sign-macos dir> <build-archives dir> <tap dir>: writes Formula lm9-opencode-v2.rb with the
 # hashes of the signed macOS and the Linux archives.
 . "$(dirname "$0")/lib.sh"
 
@@ -11,13 +11,13 @@ cat > "$tap/opencode-v2.rb" <<FORMULA
 # frozen_string_literal: true
 
 class OpencodeV2 < Formula
-  desc "OpenCode V2 - the AI coding agent for the terminal"
+  desc "LM9 OpenCode V2 - the AI coding agent for the terminal"
   homepage "https://github.com/anomalyco/opencode"
-  version "$OPENCODE_VERSION"
+  version "$LM9_OPENCODE_VERSION"
   license "MIT"
 
   depends_on "ripgrep"
-  conflicts_with "opencode", because: "both install an opencode binary"
+  conflicts_with "lm9-opencode", because: "both install an lm9-opencode binary"
 
   on_macos do
     if Hardware::CPU.arm?
@@ -40,7 +40,7 @@ class OpencodeV2 < Formula
   end
 
   def install
-    bin.install "opencode"
+    bin.install "lm9-opencode"
   end
 end
 FORMULA

@@ -43,7 +43,7 @@ const v1ConfigValues = {
  */
 export function docs(): Plugin {
   return {
-    name: "opencode-docs",
+    name: "lm9-opencode-docs",
     enforce: "pre",
     resolveId(id, importer) {
       if (id === pages) return `\0${pages}`

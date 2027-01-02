@@ -3,7 +3,7 @@
 
 use std::f32::consts::PI;
 
-use opencode_kit::model::{Field, FieldKind};
+use lm9_opencode_kit::model::{Field, FieldKind};
 use rune::{Anim, Color, Curve, Easing, El, KeyEvent, Shadow, Spring, TextEdit, TextStyle, Transition, Tx, col, el, icon, row, text};
 use rune_theme_opencode::icons as ic;
 
@@ -65,8 +65,8 @@ fn wrap_body_card_inner(p: &Pal, fade: Transition, header: El, options: Option<E
         .key("question").w_full().pt(pad[0]).pr(pad[1]).pb(pad[2]).pl(pad[3]).gap(gap)
         .radius(crate::composer::RADIUS).transition(fade)
         .child(header).children(options).children(extra);
-    let body = if opencode_ui::glass::is_active() {
-        opencode_ui::glass::apply(base, opencode_ui::glass::GlassTier::Popover)
+    let body = if lm9_opencode_ui::glass::is_active() {
+        lm9_opencode_ui::glass::apply(base, lm9_opencode_ui::glass::GlassTier::Popover)
     } else {
         base.fill(p.bg_base).elevate(p.raised)
     };
@@ -455,7 +455,7 @@ fn compact_progress_glyphs(p: &Pal) -> (El, El) {
 fn compact_progress_row(p: &Pal, tab: usize, total: usize, show_counter: bool, prev: El, next: El) -> El {
     let counter = show_counter.then(|| {
         row().key("q-progress-count").min_w(compact_counter_w(total)).h(20.0).center()
-            .help(opencode_i18n::t!("session.question.progress", current = tab + 1, total = total)).help_above()
+            .help(lm9_opencode_i18n::t!("session.question.progress", current = tab + 1, total = total)).help_above()
             .child(rune::el::text_fmt(format_args!("{} / {}", tab + 1, total)).dir(rune::Direction::Ltr).font(COUNTER).color(p.muted))
     });
     row().key("q-progress").gap(2.0).center_y().hit().child(prev).children(counter).child(next)
@@ -463,7 +463,7 @@ fn compact_progress_row(p: &Pal, tab: usize, total: usize, show_counter: bool, p
 
 #[inline(never)]
 fn dash_segment_face(p: &Pal, i: usize, color: Color, live: bool, active: bool) -> El {
-    let mut seg = el().key(format!("q-seg-{i}")).role("button").label(opencode_i18n::t!("ui.tool.questions.numbered", number = i + 1))
+    let mut seg = el().key(format!("q-seg-{i}")).role("button").label(lm9_opencode_i18n::t!("ui.tool.questions.numbered", number = i + 1))
         .size(20.0, 20.0).radius(4.0).focus_inset(p).center().child(el().key("bar").size(14.0, 2.0).fill(color));
     if active {
         seg = seg.current(rune::Current::Step);
@@ -475,13 +475,13 @@ pub(super) fn progress<S: DockHost>(s: &S, p: &Pal, f: &Form, bound: &std::rc::R
     let total = f.fields.len();
     if let ProgressMode::Compact { show_counter } = mode {
         let (prev_glyph, next_glyph) = compact_progress_glyphs(p);
-        let prev = progress_step_btn::<S>(p, bound, "q-progress-prev", opencode_i18n::t!("rune.question.previous"), Some(crate::keymap::Bind::QuestionBack.keycaps()), prev_glyph, (live && tab > 0).then(|| tab - 1));
-        let next = progress_step_btn::<S>(p, bound, "q-progress-next", opencode_i18n::t!("rune.question.next"), None, next_glyph, (live && tab + 1 < total).then(|| tab + 1));
+        let prev = progress_step_btn::<S>(p, bound, "q-progress-prev", lm9_opencode_i18n::t!("rune.question.previous"), Some(crate::keymap::Bind::QuestionBack.keycaps()), prev_glyph, (live && tab > 0).then(|| tab - 1));
+        let next = progress_step_btn::<S>(p, bound, "q-progress-next", lm9_opencode_i18n::t!("rune.question.next"), None, next_glyph, (live && tab + 1 < total).then(|| tab + 1));
         return compact_progress_row(p, tab, total, show_counter, prev, next);
     }
     row().key("q-progress").gap(2.0).center_y().children((0..total).map(|i| {
         let active = i == tab;
-        let color = if active { p.icon_muted } else if answered(s, f, i) { if opencode_ui::glass::is_active() && p.dark { p.accent } else { p.bg_accent } } else { p.q.layer4 };
+        let color = if active { p.icon_muted } else if answered(s, f, i) { if lm9_opencode_ui::glass::is_active() && p.dark { p.accent } else { p.bg_accent } } else { p.q.layer4 };
         let seg = dash_segment_face(p, i, color, live, active);
         if live {
             let bound = std::rc::Rc::clone(bound);
@@ -497,10 +497,10 @@ pub(super) fn mark(p: &Pal, picked: bool, keyboard: bool, unpicked: Option<Color
     let b = el().key("box").size(16.0, 16.0).center().radius(4.0).motion(Spring::NONE);
     let b = if picked {
         b.fill(p.bg_accent).gradient(Color::WHITE.alpha(0.2), Color::WHITE.alpha(0.0))
-    } else if let Some(fill) = unpicked && !opencode_ui::glass::is_active() {
+    } else if let Some(fill) = unpicked && !lm9_opencode_ui::glass::is_active() {
         b.fill(fill)
     } else {
-        b.fill(if opencode_ui::glass::is_active() { p.hover } else { p.bg_base }).gradient(Color::WHITE.alpha(0.06), Color::WHITE.alpha(0.0))
+        b.fill(if lm9_opencode_ui::glass::is_active() { p.hover } else { p.bg_base }).gradient(Color::WHITE.alpha(0.06), Color::WHITE.alpha(0.0))
     };
     let b = b.box_shadow(Shadow { spread: 0.5, color: p.q.border_strong, inset: true, ..Shadow::default() });
     let inner = icon(&ic::CHECK, 16.0).key("check").color(p.icon_contrast);

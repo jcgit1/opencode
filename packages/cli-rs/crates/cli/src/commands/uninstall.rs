@@ -1,6 +1,6 @@
-use opencode_local::paths::Paths;
-use opencode_service::ts_command::TsCommand;
-use opencode_util::{bundle, error, retained};
+use lm9_opencode_local::paths::Paths;
+use lm9_opencode_service::ts_command::TsCommand;
+use lm9_opencode_util::{bundle, error, retained};
 
 use super::Context;
 use crate::args::UninstallArgs;

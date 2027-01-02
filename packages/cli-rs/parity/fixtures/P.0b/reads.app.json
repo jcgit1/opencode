@@ -11,7 +11,7 @@
  },
  "args": {},
  "env": {
-  "OPENCODE_PARITY_PLUGIN": "p0b"
+  "LM9_OPENCODE_PARITY_PLUGIN": "p0b"
  },
  "routes": [],
  "steps": [

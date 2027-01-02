@@ -1,12 +1,12 @@
 export * as ImageGenerateTool from "./image-generate.js"
 
 import path from "path"
-import { ToolFailure } from "@opencode/ai/effect"
-import type { Context } from "@opencode/plugin/effect/plugin"
-import type { Document, Entry } from "@opencode/schema/config"
-import { ImageAspect } from "@opencode/schema/generate"
-import { Identifier } from "@opencode/schema/identifier"
-import { Global } from "@opencode/util/global"
+import { ToolFailure } from "@lm9opencode/ai/effect"
+import type { Context } from "@lm9opencode/plugin/effect/plugin"
+import type { Document, Entry } from "@lm9opencode/schema/config"
+import { ImageAspect } from "@lm9opencode/schema/generate"
+import { Identifier } from "@lm9opencode/schema/identifier"
+import { Global } from "@lm9opencode/util/global"
 import { Duration, Effect, Result, Schema, Scope } from "effect"
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http"
 import { toolFailure } from "../runtime.js"
@@ -93,7 +93,7 @@ export const Input = Schema.Struct({
 export const Output = Schema.String
 
 export const Plugin = {
-  id: "opencode.tool.image-generate",
+  id: "lm9-opencode.tool.image-generate",
   effect: Effect.fn("ImageGenerateTool.Plugin")(function* (ctx: Context) {
     const access = yield* FileAccess.Service
     const environment = yield* Environment.Service

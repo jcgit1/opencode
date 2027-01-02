@@ -159,7 +159,7 @@ Gemini için son parça.
   "prompt_tokens": 1200,
   "completion_tokens": 300,
   "cost": 0.00412,
-  "opencode": {
+  "lm9-opencode": {
     "billing_source": "balance",
     "list_cost": 0.00412,
     "tokens": { "input": 1200, "output": 300, "reasoning": 120, "cache_read": 8000, "cache_write_5m": 0, "cache_write_1h": 0 }
@@ -172,7 +172,7 @@ Gemini için son parça.
 | `cost`                    | Bakiyenizden tahsil edilen ABD doları. Ücretsiz modellerde ve [Go](/console/go) kullanımında limitleri içinde `0`. Kendi sağlayıcı anahtarınızla, sağlayıcınızın kendi tutarını bildirmediği sürece onun ücretlendireceği tahmini tutar; modelin fiyatı yoksa bulunmaz. |
 | `opencode.billing_source` | `free`, `balance`, `go`, `go-plus` veya `byok` (kendi sağlayıcı anahtarınız).                                              |
 | `opencode.list_cost`      | Modelin fiyatından ABD doları, yoğun saatler ve uzun bağlam fiyatlandırması dahil.                                           |
-| `opencode.estimated`      | `cost` OpenCode'un tahsil ettiği bir tutar değil modelin fiyatından bir tahmin olduğunda `true`. Yalnızca kendi sağlayıcı anahtarınızla ayarlanır. |
+| `opencode.estimated`      | `cost` LM9 OpenCode'un tahsil ettiği bir tutar değil modelin fiyatından bir tahmin olduğunda `true`. Yalnızca kendi sağlayıcı anahtarınızla ayarlanır. |
 | `opencode.allowance`      | Yalnızca Go: isteğin [kullanım limitlerinize](/console/go#usage-limits) ne kadar sayıldığı, planın aylık limitinin doları cinsinden. |
 | `opencode.tokens`         | Faturalandırıldığınız token'lar. `input` önbellek okumalarını ve yazmalarını içermez; `output` `reasoning` içerir.            |
 

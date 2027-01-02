@@ -1,23 +1,23 @@
 //! Links opened with the app (`App::on_open_url`) use `launch::product`'s scheme:
-//! `opencode://` on stable and `opencode-rune://` on dev.
+//! `lm9-opencode://` on stable and `lm9-opencode-rune://` on dev.
 //!
 //! - `open-project?directory=<folder>` (and the older `open?project=<folder>`) asks the user to
-//!   confirm opening `<folder>` before adding it as a project (`opencode#65803`,
+//!   confirm opening `<folder>` before adding it as a project (`lm9-opencode#65803`,
 //!   `packages/app/src/shell/deep-links/{machine.ts,deep-links.tsx}`);
 //!   `new-session?directory=<folder>&prompt=<text>` does the same with the prompt typed in, not
 //!   sent. Links are asked about one at a time in arrival order and only local absolute folders
 //!   (no UNC/network shares, no `.`/`..`, no control/bidi characters) are accepted.
 //! - `notification/<id>?…` is a clicked notification (`rune_notify::click_from_url`): its
 //!   session opens, the app coming forward, also when the click started it.
-//! - `console/authorized` and `go/activated` (each with an optional `?window=<id>`) are OpenCode
+//! - `console/authorized` and `go/activated` (each with an optional `?window=<id>`) are LM9 OpenCode
 //!   Console's return links after sign-in or Go activation: the named window (or the main window)
 //!   comes forward, and `go/activated` refreshes catalogs and invalidates cached Go usage.
-//! - `session/<id>` (`opencode#64180`, `packages/app/src/shell/deep-links/{machine.ts,deep-links.tsx}`)
+//! - `session/<id>` (`lm9-opencode#64180`, `packages/app/src/shell/deep-links/{machine.ts,deep-links.tsx}`)
 //!   opens the session from the app's own server, or the first other listed server that has it,
 //!   without asking for folder confirmation.
 //! - `new-window`, `new-session` and `session?id=<id>` are the jump list's (`jump_list`): a new
 //!   window, a new session in the window in front, a session on the app's own server. On
-//!   Windows a jump list made by OpenCode Desktop (Electron) starts the app with
+//!   Windows a jump list made by LM9 OpenCode Desktop (Electron) starts the app with
 //!   `--opencode-task=new-window` or `--opencode-task=new-session` instead (`task`): the same two
 //!   entries, at launch and in a launch handed to the running app, until Rune's own list replaces it.
 
@@ -86,7 +86,7 @@ impl Default for DeepLinkConfirm {
 
 /// Links the system handed the app: folder links confirm one at a time, while session links
 /// bypass confirmation; both wait until the window and server are ready (`machine.ts`,
-/// `opencode#65803`, `opencode#64180`).
+/// `lm9-opencode#65803`, `lm9-opencode#64180`).
 #[cfg(not(target_arch = "wasm32"))]
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct DeepLinks {
@@ -232,7 +232,7 @@ impl DeepLinks {
                     effects.push(DeepLinkEffect::Open { server: q.server, dir: q.dir, prompt: q.prompt });
                 }
                 DeepLink::Session { session_id } => {
-                    if !ready(opencode_kit::servers::ServerKey::SIDECAR) {
+                    if !ready(lm9_opencode_kit::servers::ServerKey::SIDECAR) {
                         later.push(DeepLink::Session { session_id });
                         continue;
                     }
@@ -267,7 +267,7 @@ fn advance_confirm(attempt: u64, mut queued: Vec<Queued>) -> DeepLinkConfirm {
 /// A message may have been written by a different build. Only session addresses
 /// are portable; never dispatch other app actions from Markdown.
 pub(crate) fn message_session(url: &str) -> Option<&str> {
-    session::link_id(url, &["opencode-rune", "opencode", "rune"])
+    session::link_id(url, &["lm9-opencode-rune", "lm9-opencode", "rune"])
 }
 
 pub(crate) fn open_message_session(s: &mut App, id: &str, tx: &mut Tx) {
@@ -336,7 +336,7 @@ pub fn open(s: &mut App, url: &str, tx: &mut Tx) {
                 .step(DeepLinkEvent::Received(DeepLink::Folder(Queued { server, dir, prompt })), |server| ready.iter().any(|r| r == server));
             run(s, effects, tx);
         }
-        _ => eprintln!("opencode-rune: ignored a link it doesn't open: {}", redact_for_log(url)),
+        _ => eprintln!("lm9-opencode-rune: ignored a link it doesn't open: {}", redact_for_log(url)),
     }
 }
 
@@ -347,7 +347,7 @@ fn redact_for_log(url: &str) -> &str {
     url.trim().split(['?', '#']).next().unwrap_or("")
 }
 
-/// Reveals and focuses the window named by an OpenCode Console return link, falling back to the
+/// Reveals and focuses the window named by an LM9 OpenCode Console return link, falling back to the
 /// most recently focused main window (or `s` when none other is open). On `GoActivated`, also
 /// refreshes catalogs and invalidates cached Go usage on that window.
 #[cfg(not(target_arch = "wasm32"))]
@@ -391,7 +391,7 @@ fn activate_main(s: &mut App) {
 }
 
 /// Refreshes integration, provider, and model catalogs and invalidates cached Go usage so newly
-/// activated OpenCode Go models appear immediately on return from OpenCode Console.
+/// activated LM9 OpenCode Go models appear immediately on return from LM9 OpenCode Console.
 #[cfg(not(target_arch = "wasm32"))]
 fn refresh_after_go_activated(s: &mut App) {
     if !crate::connect::ConnectHost::server_connected(s) {
@@ -498,7 +498,7 @@ fn run(s: &mut App, effects: Effects<DeepLinkEffect>, tx: &mut Tx) -> bool {
             DeepLinkEffect::Focus if s.live() => s.activate_window(None),
             DeepLinkEffect::Focus => {}
             DeepLinkEffect::Open { server, dir, prompt } => {
-                let key = opencode_kit::servers::ServerKey::new(&server);
+                let key = lm9_opencode_kit::servers::ServerKey::new(&server);
                 s.close_settings();
                 crate::servers::runtime::switch(s, &key);
                 let before = match &*s.route {
@@ -522,12 +522,12 @@ fn run(s: &mut App, effects: Effects<DeepLinkEffect>, tx: &mut Tx) -> bool {
 /// The server a link opens on: the app's own (a folder on this machine).
 #[cfg(not(target_arch = "wasm32"))]
 fn server_of(_: &App) -> Option<ServerId> {
-    Some(opencode_kit::servers::ServerKey::SIDECAR.to_owned())
+    Some(lm9_opencode_kit::servers::ServerKey::SIDECAR.to_owned())
 }
 
 /// The servers the window has a half of that can take writes, gated on restore hydration in live
 /// mode so links opened at startup aren't replaced when saved tabs hydrate
-/// (`packages/app/src/shell/deep-links/deep-links.tsx:35-42`, `opencode#64180`).
+/// (`packages/app/src/shell/deep-links/deep-links.tsx:35-42`, `lm9-opencode#64180`).
 #[cfg(not(target_arch = "wasm32"))]
 fn ready_servers(s: &mut App) -> Vec<ServerId> {
     if s.live() && !s.kernel.slots.get(&crate::restore::RESTORE).hydrated() {
@@ -633,7 +633,7 @@ mod scenes {
 
     fn open_deep_link_confirm(s: &mut App) {
         crate::scenes::open_scene(s);
-        let server = opencode_kit::servers::ServerKey::SIDECAR.to_owned();
+        let server = lm9_opencode_kit::servers::ServerKey::SIDECAR.to_owned();
         let _ = s.services.deep_links.step(
             DeepLinkEvent::Received(DeepLink::Folder(Queued {
                 server: server.clone(),
@@ -654,7 +654,7 @@ mod scenes {
 
     fn open_deep_link_confirm_prompt(s: &mut App) {
         crate::scenes::open_scene(s);
-        let server = opencode_kit::servers::ServerKey::SIDECAR.to_owned();
+        let server = lm9_opencode_kit::servers::ServerKey::SIDECAR.to_owned();
         let _ = s.services.deep_links.step(
             DeepLinkEvent::Received(DeepLink::Folder(Queued {
                 server,
@@ -665,7 +665,7 @@ mod scenes {
         );
     }
 
-    /// Exercises `opencode#64180` session deep link: receives `session/ses_fx0003...` without
+    /// Exercises `lm9-opencode#64180` session deep link: receives `session/ses_fx0003...` without
     /// opening the folder confirmation dialog and lets `drain` resolve and open it on first tick.
     fn open_deep_link_session(s: &mut App) {
         crate::scenes::open_scene(s);
@@ -677,7 +677,7 @@ mod scenes {
         );
     }
 
-    /// Exercises `opencode#67608` not-found toast when a `session/<id>` deep link matches no server.
+    /// Exercises `lm9-opencode#67608` not-found toast when a `session/<id>` deep link matches no server.
     fn open_deep_link_session_not_found(s: &mut App) {
         crate::scenes::open_scene(s);
         let _ = s.services.deep_links.step(

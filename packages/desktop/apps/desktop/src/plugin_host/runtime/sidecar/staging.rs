@@ -6,9 +6,9 @@
 
 use std::collections::BTreeMap;
 
-use opencode_kit::servers::ServerKey;
-use opencode_plugin_runtime::sidecar_gui::SidecarGuiState;
-use opencode_plugin_runtime::sources::Origin;
+use lm9_opencode_kit::servers::ServerKey;
+use lm9_opencode_plugin_runtime::sidecar_gui::SidecarGuiState;
+use lm9_opencode_plugin_runtime::sources::Origin;
 
 use super::fetch::{CachedBundle, FetchedPackage};
 

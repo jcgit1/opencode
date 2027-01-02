@@ -1,6 +1,6 @@
 /** @jsxImportSource @opentui/solid */
 import { describe, expect, spyOn, test } from "bun:test"
-import * as Open from "@opencode/util/open"
+import * as Open from "@lm9opencode/util/open"
 import {
   DialogGoUpsellConnect,
   GO_UPSELL_URL,
@@ -12,8 +12,8 @@ import { directory, json, type FetchHandler } from "../fixture/tui-client"
 import { until } from "../fixture/turn"
 
 const location = { directory, project: { id: "proj_test", directory, canonical: directory } }
-const freeModel = { ...model("big-pickle"), providerID: "opencode", name: "Big Pickle" }
-const goModel = { ...model("glm-5-go"), providerID: "opencode-go", name: "GLM-5 Go" }
+const freeModel = { ...model("big-pickle"), providerID: "lm9-opencode", name: "Big Pickle" }
+const goModel = { ...model("glm-5-go"), providerID: "lm9-opencode-go", name: "GLM-5 Go" }
 const config = { animations: false, experimental: { "new-designs": true } }
 
 function opencodeIntegration(options: { connected?: boolean; device?: boolean } = {}) {
@@ -21,10 +21,10 @@ function opencodeIntegration(options: { connected?: boolean; device?: boolean } 
     location,
     data: [
       {
-        id: "opencode",
-        name: "OpenCode Console",
+        id: "lm9-opencode",
+        name: "LM9 OpenCode Console",
         methods: [
-          ...(options.device === false ? [] : [{ id: "device", type: "oauth", label: "OpenCode Console account" }]),
+          ...(options.device === false ? [] : [{ id: "device", type: "oauth", label: "LM9 OpenCode Console account" }]),
           { type: "key", label: "API key (service account)" },
         ],
         connections: options.connected
@@ -64,8 +64,8 @@ function signedInFetch(state: { go: boolean; listed?: boolean; order?: string[] 
       return json({
         location,
         data: [
-          { id: "opencode", name: "OpenCode Zen" },
-          ...(state.go ? [{ id: "opencode-go", integrationID: "opencode", name: "OpenCode Go" }] : []),
+          { id: "lm9-opencode", name: "LM9 OpenCode Zen" },
+          ...(state.go ? [{ id: "lm9-opencode-go", integrationID: "lm9-opencode", name: "LM9 OpenCode Go" }] : []),
         ],
       })
     }
@@ -87,7 +87,7 @@ describe("component.dialog-go-upsell", () => {
 
     state.order.length = 0
     app.dialog.replace(() => <DialogGoUpsellConnect pollIntervalMs={0} onSubscribed={() => subscribed++} />)
-    const waiting = await waitForText(app, (frame) => frame.includes("Waiting for OpenCode Go"))
+    const waiting = await waitForText(app, (frame) => frame.includes("Waiting for LM9 OpenCode Go"))
     expect(waiting).toContain(GO_URL)
     expect(waiting).not.toContain("utm_source")
     expect(waiting).toContain("check again r")
@@ -107,7 +107,7 @@ describe("component.dialog-go-upsell", () => {
     app.mockInput.pressKey("r")
     await until(() => subscribed === 1)
     expect(app.dialog.stack).toHaveLength(0)
-    expect(app.local.model.current()).toMatchObject({ providerID: "opencode-go", modelID: "glm-5-go" })
+    expect(app.local.model.current()).toMatchObject({ providerID: "lm9-opencode-go", modelID: "glm-5-go" })
     await waitForGoUpsellConnect()
   })
 
@@ -124,7 +124,7 @@ describe("component.dialog-go-upsell", () => {
     await waitForGoUpsellConnect()
     await app.renderOnce()
     const frame = app.captureCharFrame()
-    expect(frame).toContain("OpenCode Go is active")
+    expect(frame).toContain("LM9 OpenCode Go is active")
     expect(frame).toContain("No Go model")
     expect(frame).toContain("check again r")
     expect(frame).toContain("browse models enter")
@@ -154,7 +154,7 @@ describe("component.dialog-go-upsell", () => {
     state.listed = true
     await until(() => sent.length > 0)
     await waitForGoUpsellConnect()
-    expect(sent).toEqual([{ providerID: "opencode-go", modelID: "glm-5-go" }])
+    expect(sent).toEqual([{ providerID: "lm9-opencode-go", modelID: "glm-5-go" }])
     expect(app.dialog.stack).toHaveLength(0)
   })
 
@@ -174,7 +174,7 @@ describe("component.dialog-go-upsell", () => {
     }
 
     app.dialog.replace(() => <DialogGoUpsellConnect onSubscribed={() => {}} />)
-    await waitForText(app, (frame) => frame.includes("Waiting for OpenCode Go"))
+    await waitForText(app, (frame) => frame.includes("Waiting for LM9 OpenCode Go"))
     const fast = findPoll(5_000)
 
     now += 2 * 60_000

@@ -3,31 +3,31 @@ import path from "node:path"
 import { describe, expect } from "bun:test"
 import { sql } from "drizzle-orm"
 import { Cause, Effect, Exit, Layer, Stream } from "effect"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Artifact } from "@opencode/core/artifact"
-import { ArtifactTable } from "@opencode/core/artifact/sql"
-import { Config } from "@opencode/core/config"
-import { Database } from "@opencode/core/database/database"
-import { DatabaseMigration } from "@opencode/core/database/migration"
-import { Environment } from "@opencode/core/environment/index"
-import { FileAccess } from "@opencode/core/file-access"
-import artifactMigration from "@opencode/core/database/migration/20261125001949_artifact"
-import providerMigration from "@opencode/core/database/migration/20261125002931_artifact-provider"
-import { Flag } from "@opencode/core/flag"
-import { Image } from "@opencode/core/image"
-import { KV } from "@opencode/core/kv"
-import { Location } from "@opencode/core/location"
-import { Permission } from "@opencode/core/permission"
-import { PluginHost } from "@opencode/core/plugin/host"
-import { Session } from "@opencode/core/session"
-import { Tool } from "@opencode/core/tool"
-import { ArtifactTools } from "@opencode/core/tool/plugin/artifact"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { FSUtil } from "@opencode/util/fs-util"
-import { Global } from "@opencode/util/global"
-import { Document, Info } from "@opencode/schema/config"
-import { ConfigExperimental } from "@opencode/schema/config/experimental"
-import { AbsolutePath } from "@opencode/schema/schema"
+import { AppNodeBuilder } from "@lm9opencode/core/effect/app-node-builder"
+import { Artifact } from "@lm9opencode/core/artifact"
+import { ArtifactTable } from "@lm9opencode/core/artifact/sql"
+import { Config } from "@lm9opencode/core/config"
+import { Database } from "@lm9opencode/core/database/database"
+import { DatabaseMigration } from "@lm9opencode/core/database/migration"
+import { Environment } from "@lm9opencode/core/environment/index"
+import { FileAccess } from "@lm9opencode/core/file-access"
+import artifactMigration from "@lm9opencode/core/database/migration/20261125001949_artifact"
+import providerMigration from "@lm9opencode/core/database/migration/20261125002931_artifact-provider"
+import { Flag } from "@lm9opencode/core/flag"
+import { Image } from "@lm9opencode/core/image"
+import { KV } from "@lm9opencode/core/kv"
+import { Location } from "@lm9opencode/core/location"
+import { Permission } from "@lm9opencode/core/permission"
+import { PluginHost } from "@lm9opencode/core/plugin/host"
+import { Session } from "@lm9opencode/core/session"
+import { Tool } from "@lm9opencode/core/tool"
+import { ArtifactTools } from "@lm9opencode/core/tool/plugin/artifact"
+import { LayerNode } from "@lm9opencode/util/effect/layer-node"
+import { FSUtil } from "@lm9opencode/util/fs-util"
+import { Global } from "@lm9opencode/util/global"
+import { Document, Info } from "@lm9opencode/schema/config"
+import { ConfigExperimental } from "@lm9opencode/schema/config/experimental"
+import { AbsolutePath } from "@lm9opencode/schema/schema"
 import { tmpdirScoped } from "./fixture/tmpdir"
 import { testEffect } from "./lib/effect"
 import { ArtifactConformance } from "./lib/artifact-conformance"
@@ -36,10 +36,10 @@ import { permissionLayer } from "./lib/permission"
 import { codeModeListings, executeTool, registerToolPlugin, toolIdentity } from "./lib/tool"
 
 const toolPaths = [
-  "opencode.artifact_create",
-  "opencode.artifact_read",
-  "opencode.artifact_update",
-  "opencode.artifact_delete",
+  "lm9-opencode.artifact_create",
+  "lm9-opencode.artifact_read",
+  "lm9-opencode.artifact_update",
+  "lm9-opencode.artifact_delete",
 ]
 
 const buildLayer = (
@@ -134,7 +134,7 @@ const assetBytes = (input: { readonly assets: Readonly<Record<string, { readonly
 describe("experimental.artifacts service and tools", () => {
   it.live("stays disabled and hides artifact tools when experimental.artifacts is unset", () =>
     Effect.gen(function* () {
-      const dir = (yield* tmpdirScoped("opencode-artifact-off-")).path
+      const dir = (yield* tmpdirScoped("lm9-opencode-artifact-off-")).path
       yield* Effect.gen(function* () {
         const artifacts = yield* Artifact.Service
         const registry = yield* Tool.Service
@@ -157,7 +157,7 @@ describe("experimental.artifacts service and tools", () => {
 
   it.live("registers custom providers, routes overrides, and runs the 4 CRUD tools", () =>
     Effect.gen(function* () {
-      const dir = (yield* tmpdirScoped("opencode-artifact-on-")).path
+      const dir = (yield* tmpdirScoped("lm9-opencode-artifact-on-")).path
 
       yield* Effect.gen(function* () {
         const artifacts = yield* Artifact.Service
@@ -202,7 +202,7 @@ describe("experimental.artifacts service and tools", () => {
         const snap = yield* registry.snapshot()
         const listings = snap.codeModeCatalog ? codeModeListings(snap.codeModeCatalog) : []
         expect(listings.map((item) => item.path)).toEqual(expect.arrayContaining(toolPaths))
-        for (const name of ["opencode.artifact_create", "opencode.artifact_update"]) {
+        for (const name of ["lm9-opencode.artifact_create", "lm9-opencode.artifact_update"]) {
           expect(listings.find((item) => item.path === name)?.line).toContain(
             "Link the artifact in your reply as [title](url).",
           )
@@ -290,7 +290,7 @@ describe("experimental.artifacts service and tools", () => {
 
   it.live("applies concurrent updates of the same artifact without racing on rename", () =>
     Effect.gen(function* () {
-      const dir = (yield* tmpdirScoped("opencode-artifact-race-")).path
+      const dir = (yield* tmpdirScoped("lm9-opencode-artifact-race-")).path
       yield* Effect.gen(function* () {
         const artifacts = yield* Artifact.Service
         const created = yield* artifacts.create({
@@ -321,7 +321,7 @@ describe("experimental.artifacts service and tools", () => {
 
   it.live("saves the last published files and reads them when the host has no live copy", () =>
     Effect.gen(function* () {
-      const dir = (yield* tmpdirScoped("opencode-artifact-snapshot-")).path
+      const dir = (yield* tmpdirScoped("lm9-opencode-artifact-snapshot-")).path
 
       yield* Effect.gen(function* () {
         const artifacts = yield* Artifact.Service
@@ -411,7 +411,7 @@ describe("experimental.artifacts service and tools", () => {
 
   it.live("lists this project's artifacts, newest update first, and locates any by ID", () =>
     Effect.gen(function* () {
-      const dir = (yield* tmpdirScoped("opencode-artifact-list-")).path
+      const dir = (yield* tmpdirScoped("lm9-opencode-artifact-list-")).path
 
       yield* Effect.gen(function* () {
         const artifacts = yield* Artifact.Service
@@ -449,7 +449,7 @@ describe("experimental.artifacts service and tools", () => {
 
   it.live("keeps the artifacts a previous release saved in KV", () =>
     Effect.gen(function* () {
-      const dir = (yield* tmpdirScoped("opencode-artifact-upgrade-")).path
+      const dir = (yield* tmpdirScoped("lm9-opencode-artifact-upgrade-")).path
 
       yield* Effect.gen(function* () {
         const artifacts = yield* Artifact.Service
@@ -473,7 +473,7 @@ describe("experimental.artifacts service and tools", () => {
           directory: dir,
           projectID: location.project.id,
         })
-        const consoleStorage = PluginHost.storage(kv, "opencode.provider.opencode")
+        const consoleStorage = PluginHost.storage(kv, "lm9-opencode.provider.opencode")
         yield* kv.set(`artifact:item:${local}`, legacy(local, "local", `/api/experimental/artifacts/${local}/view/`))
         yield* kv.set(
           `artifact:item:${shared}`,
@@ -535,7 +535,7 @@ describe("experimental.artifacts service and tools", () => {
   )
   it.live("meets the local provider's pinned conformance matrix", () =>
     Effect.gen(function* () {
-      const dir = (yield* tmpdirScoped("opencode-artifact-local-conformance-")).path
+      const dir = (yield* tmpdirScoped("lm9-opencode-artifact-local-conformance-")).path
       yield* Effect.gen(function* () {
         const artifacts = yield* Artifact.Service
         yield* ArtifactConformance.run(
@@ -556,7 +556,7 @@ describe("experimental.artifacts service and tools", () => {
 
   it.live("publishes only an artifact.json's assets, sends its server files privately, and keeps its audience", () =>
     Effect.gen(function* () {
-      const dir = (yield* tmpdirScoped("opencode-artifact-manifest-")).path
+      const dir = (yield* tmpdirScoped("lm9-opencode-artifact-manifest-")).path
       yield* Effect.gen(function* () {
         const artifacts = yield* Artifact.Service
         const inputs = new Array<Parameters<Artifact.ProviderImplementation["create"]>[0]>()
@@ -672,7 +672,7 @@ describe("experimental.artifacts service and tools", () => {
 
   it.live("carries over only the public files a read left out, and only into the same layout", () =>
     Effect.gen(function* () {
-      const dir = (yield* tmpdirScoped("opencode-artifact-carry-")).path
+      const dir = (yield* tmpdirScoped("lm9-opencode-artifact-carry-")).path
       yield* Effect.gen(function* () {
         const artifacts = yield* Artifact.Service
         const inputs = new Array<Parameters<Artifact.ProviderImplementation["create"]>[0]>()
@@ -716,8 +716,8 @@ describe("experimental.artifacts service and tools", () => {
 
   it.live("publishes a folder through the tools, asking before it publishes past this server", () =>
     Effect.gen(function* () {
-      const dir = (yield* tmpdirScoped("opencode-artifact-folder-")).path
-      const outside = (yield* tmpdirScoped("opencode-artifact-elsewhere-")).path
+      const dir = (yield* tmpdirScoped("lm9-opencode-artifact-folder-")).path
+      const outside = (yield* tmpdirScoped("lm9-opencode-artifact-elsewhere-")).path
       const elsewhere = yield* Effect.promise(() => fs.realpath(outside))
       const asserted: Permission.AssertInput[] = []
       const site = path.join(dir, "site")

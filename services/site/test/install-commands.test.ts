@@ -7,11 +7,11 @@ import { desktopInstall, docsInstalls, installs, sdkInstalls } from "../src/lib/
 // the opencode-ai npm package, the unversioned install script, the tap's opencode formula and the
 // opencode-bin AUR package. Scoped @opencode-ai/... packages are code samples, not installs.
 const v1 = [
-  { name: "the opencode-ai npm package", pattern: /(?<![@\w/-])opencode-ai(?![\w/-])/ },
-  { name: "the OpenCode 1 install script", pattern: /opencode\.ai\/install\b/ },
-  { name: "the tap's OpenCode 1 formula", pattern: /anomalyco\/tap\/opencode(?![\w-])/ },
-  { name: "the opencode-bin AUR package", pattern: /\bopencode-bin\b/ },
-  { name: "the AUR opencode package", pattern: /\b(paru|yay|pacman) -S opencode(?![\w-])/ },
+  { name: "the lm9-opencode-ai npm package", pattern: /(?<![@\w/-])opencode-ai(?![\w/-])/ },
+  { name: "the LM9 OpenCode 1 install script", pattern: /opencode\.ai\/install\b/ },
+  { name: "the tap's LM9 OpenCode 1 formula", pattern: /anomalyco\/tap\/opencode(?![\w-])/ },
+  { name: "the lm9-opencode-bin AUR package", pattern: /\bopencode-bin\b/ },
+  { name: "the AUR lm9-opencode package", pattern: /\b(paru|yay|pacman) -S opencode(?![\w-])/ },
 ]
 
 const app = path.join(import.meta.dir, "..")
@@ -23,7 +23,7 @@ const text = /\.(tsx?|jsx?|css|md|mdx|txt|json|html|xml|webmanifest)$/
 // as history, not as an install command. The V1 docs are OpenCode 1's, so they install it.
 const exempt = (file: string) => file === "src/lib/github-snapshot.json" || file.startsWith("src/docs/v1/")
 // `opencode-ai` is also the Rust crate on crates.io (packages/ai-rs). Allow crate mentions in the
-// @opencode/ai docs and explicit Rust/Cargo lines while still blocking V1 npm/CLI installs.
+// @lm9opencode/ai docs and explicit Rust/Cargo lines while still blocking V1 npm/CLI installs.
 const rustCrate = (file: string, line: string) =>
   file.startsWith("src/docs/content/build/ai/") ||
   /(?:cargo add opencode-ai|opencode-ai\s*=|(?:crates\.io\/crates|docs\.rs)\/opencode-ai|@opencode\/ai and opencode-ai)/.test(
@@ -43,7 +43,7 @@ async function files() {
 }
 
 describe("install commands", () => {
-  test("every command installs OpenCode 2", () => {
+  test("every command installs LM9 OpenCode 2", () => {
     const commands = [
       ...installs.map((item) => item.command),
       ...docsInstalls.map((item) => item.code),
@@ -53,14 +53,14 @@ describe("install commands", () => {
     commands.forEach((command) => v1.forEach((item) => expect(command).not.toMatch(item.pattern)))
     expect(installs.map((item) => item.command)).toEqual([
       "curl -fsSL https://opencode.ai/v2/install | bash",
-      "npm install -g @opencode/cli",
-      "bun install -g --trust @opencode/cli",
+      "npm install -g @lm9opencode/cli",
+      "bun install -g --trust @lm9opencode/cli",
       "brew install anomalyco/tap/opencode-v2",
-      "paru -S opencode-beta",
+      "paru -S lm9-opencode-beta",
     ])
   })
 
-  test("site copy and generated text name no OpenCode 1 install", async () => {
+  test("site copy and generated text name no LM9 OpenCode 1 install", async () => {
     const list = await files()
     expect(list.length).toBeGreaterThan(100)
     const hits = (
@@ -74,7 +74,7 @@ describe("install commands", () => {
                   .filter(
                     (item) =>
                       item.pattern.test(line) &&
-                      !(item.name === "the opencode-ai npm package" && rustCrate(file, line)),
+                      !(item.name === "the lm9-opencode-ai npm package" && rustCrate(file, line)),
                   )
                   .map((item) => `${file}:${index + 1} ${item.name}`),
           ),

@@ -1,16 +1,16 @@
 [package]
-name = "opencode-feature-plugin-dormancy"
+name = "lm9-opencode-feature-plugin-dormancy"
 version = "0.0.1"
-description = "Plugin dormancy lifecycle, periodic active-window sleep sweeps, page-scoped Settings wakes, and quiescent poll gating for OpenCode (Rune)"
+description = "Plugin dormancy lifecycle, periodic active-window sleep sweeps, page-scoped Settings wakes, and quiescent poll gating for LM9 OpenCode (Rune)"
 edition.workspace = true
 license.workspace = true
 publish = false
 
 [dependencies]
-opencode-i18n = { path = "../../crates/opencode-i18n" }
-opencode-plugin-runtime = { path = "../../crates/opencode-plugin-runtime" }
-opencode-plugin-spec = { path = "../../crates/opencode-plugin-spec" }
-opencode-runtime = { path = "../../crates/opencode-runtime" }
+lm9-opencode-i18n = { path = "../../crates/lm9-opencode-i18n" }
+lm9-opencode-plugin-runtime = { path = "../../crates/lm9-opencode-plugin-runtime" }
+lm9-opencode-plugin-spec = { path = "../../crates/lm9-opencode-plugin-spec" }
+lm9-opencode-runtime = { path = "../../crates/lm9-opencode-runtime" }
 rune.workspace = true
 serde_json.workspace = true
 

@@ -1,4 +1,4 @@
-//! Desktop host adapter for `opencode-feature-subagents` (`features/subagents`).
+//! Desktop host adapter for `lm9-opencode-feature-subagents` (`features/subagents`).
 //!
 //! `SHELLS`, `WORKING_JOBS`, `ACTIVITY_CLOCK`, and `SUBAGENT_FAILURES` stay registered eagerly in
 //! `main.wasm` so unmodified callers reading them via `StateSlots::get` / `untracked` / `version`
@@ -24,19 +24,19 @@ use std::cell::Cell;
 use std::collections::HashSet;
 use std::hash::{Hash, Hasher};
 
-pub use opencode_feature_subagents::activity;
-use opencode_feature_subagents::shells::PollChange;
+pub use lm9_opencode_feature_subagents::activity;
+use lm9_opencode_feature_subagents::shells::PollChange;
 #[cfg(not(all(target_arch = "wasm32", rune_wasm_split)))]
-use opencode_feature_subagents::execute_request;
+use lm9_opencode_feature_subagents::execute_request;
 #[cfg(all(target_arch = "wasm32", rune_wasm_split))]
-use opencode_feature_subagents::{JobListReply, SubagentReply, SubagentRequest};
-use opencode_feature_subagents::{
+use lm9_opencode_feature_subagents::{JobListReply, SubagentReply, SubagentRequest};
+use lm9_opencode_feature_subagents::{
     Running, Shells, SubagentFailures, SubagentJob, SubagentModel, SubagentsHost, apply_reply,
 };
-use opencode_kernel::{CommandEntry, EscapeLayer, Feature, KernelBuilder, Slot};
-use opencode_kit::client::{Prompt, Write};
-use opencode_kit::model::{JobInfo, JobKind, JobTracker, SessionInfo, Transcript};
-use opencode_kit::servers::ServerKey;
+use lm9_opencode_kernel::{CommandEntry, EscapeLayer, Feature, KernelBuilder, Slot};
+use lm9_opencode_kit::client::{Prompt, Write};
+use lm9_opencode_kit::model::{JobInfo, JobKind, JobTracker, SessionInfo, Transcript};
+use lm9_opencode_kit::servers::ServerKey;
 use rune::{El, Tracked, Tx};
 use rune_knobs::Knobs;
 use session_view::activity::events::SubagentTarget;
@@ -150,7 +150,7 @@ fn resolve_poll_stamp(s: &App, quick: QuickStamp, prev: Option<CachedPollStamp>)
 /// Shared composer pill shell, routed through `chip_with_knobs` so callers stay in `main.wasm`
 /// without materializing the `dyn SubagentsHost` vtable.
 pub fn chip(host: &App, p: &Pal, key: &str, label: String, open: bool) -> El {
-    opencode_feature_subagents::chip_with_knobs(&host.diag.knobs, p, key, label, open)
+    lm9_opencode_feature_subagents::chip_with_knobs(&host.diag.knobs, p, key, label, open)
 }
 
 pub(crate) fn fallback_visual_tag(s: &App, id: &str) -> u8 {
@@ -184,7 +184,7 @@ pub fn capsule(s: &App, p: &Pal, id: &str) -> Option<El> {
 
 #[cfg(all(target_arch = "wasm32", rune_wasm_split))]
 fn is_known_child_unloaded(s: &App, parent: &str, child: &str) -> bool {
-    use opencode_kit::model::{Message, NoticeKind, Part};
+    use lm9_opencode_kit::model::{Message, NoticeKind, Part};
     if let Some(info) = s.session_untracked(child) {
         if info.parent.as_deref() != Some(parent) { return false; }
         if info.created > 0 || info.updated > 0 || server_scope_of(s).is_empty() { return true; }
@@ -263,8 +263,8 @@ pub mod shells {
     }
 
     #[cfg(all(not(target_arch = "wasm32"), feature = "stories"))]
-    pub fn dispatch(s: &mut App, event: opencode_feature_subagents::activity::Event) {
-        opencode_feature_subagents::shells::dispatch(s, event);
+    pub fn dispatch(s: &mut App, event: lm9_opencode_feature_subagents::activity::Event) {
+        lm9_opencode_feature_subagents::shells::dispatch(s, event);
     }
 }
 
@@ -304,13 +304,13 @@ pub mod jobs {
     }
 
     #[cfg(all(not(target_arch = "wasm32"), feature = "stories"))]
-    pub fn scripts(s: &App, id: &str) -> Vec<opencode_feature_subagents::jobs::Script> {
-        opencode_feature_subagents::jobs::scripts(s, id)
+    pub fn scripts(s: &App, id: &str) -> Vec<lm9_opencode_feature_subagents::jobs::Script> {
+        lm9_opencode_feature_subagents::jobs::scripts(s, id)
     }
 }
 
 pub mod marks {
-    use opencode_kit::model::Message;
+    use lm9_opencode_kit::model::Message;
     use serde_json::Value;
     use super::split;
     use crate::App;
@@ -370,10 +370,10 @@ fn open_subagent_session_impl(s: &mut App, parent: &str, child: &str, title: &st
     } else if s.session(child).is_none() {
         let from = s.session(parent).cloned().unwrap_or_default();
         s.sessions.push(SessionInfo {
-            id: opencode_kit::model::SharedStr::new(child),
-            parent: opencode_kit::model::intern_parent(parent),
+            id: lm9_opencode_kit::model::SharedStr::new(child),
+            parent: lm9_opencode_kit::model::intern_parent(parent),
             project: from.project, directory: from.directory, title: Box::from(title),
-            agent: opencode_kit::model::intern_agent_opt(agent), ..Default::default()
+            agent: lm9_opencode_kit::model::intern_agent_opt(agent), ..Default::default()
         });
         s.fetch_info(child);
     }
@@ -414,7 +414,7 @@ impl SubagentsHost for App {
         let m = session_view::TimelineHost::subagent_model_ref(self, id)?;
         Some(SubagentModel {
             provider: self.composer_ext.pickers.provider_label(m),
-            provider_icon: opencode_pickers::mark::icon_for(&m.provider, None, Some(&m.id)),
+            provider_icon: lm9_opencode_pickers::mark::icon_for(&m.provider, None, Some(&m.id)),
             name: self.composer_ext.pickers.model_name(m),
             variant: (!m.variant.is_empty() && m.variant != "default").then(|| m.variant.clone()),
         })
@@ -444,7 +444,7 @@ impl SubagentsHost for App {
         if sync_if_headless && crate::headless() && !crate::harness_writes() {
             if let Source::Live { server, .. } = &*self.source {
                 let srv = server.clone();
-                let reply = opencode_kit::async_task::block_on_fast(execute_request(&srv, request));
+                let reply = lm9_opencode_kit::async_task::block_on_fast(execute_request(&srv, request));
                 apply_reply(self, reply);
             }
             return;
@@ -455,8 +455,8 @@ impl SubagentsHost for App {
         match request {
             SubagentRequest::ListJobs { attempt, scope } => self.job_async(move |srv| async move {
                 let result = match srv.list_jobs(&scope.query()).await {
-                    Ok(opencode_kit::client::JobEndpoint::Supported(jobs)) => JobListReply::Supported(jobs),
-                    Ok(opencode_kit::client::JobEndpoint::Unsupported) => JobListReply::Unsupported,
+                    Ok(lm9_opencode_kit::client::JobEndpoint::Supported(jobs)) => JobListReply::Supported(jobs),
+                    Ok(lm9_opencode_kit::client::JobEndpoint::Unsupported) => JobListReply::Unsupported,
                     Err(_) => JobListReply::Failed,
                 };
                 Box::new(move |s: &mut App, _tx: &mut Tx| apply_reply(s, SubagentReply::Jobs { attempt, result })) as Apply
@@ -475,7 +475,7 @@ impl SubagentsHost for App {
             && crate::servers::runtime::same_peer_key(&server, crate::servers::runtime::active(self))
             && !self.queue.starts.has(&id)
         {
-            opencode_feature_subagents::jobs::list(self, &id);
+            lm9_opencode_feature_subagents::jobs::list(self, &id);
         }
     }
     fn server_scope(&self) -> &str { server_scope_of(self) }
@@ -612,7 +612,7 @@ impl Feature<App> for SubagentsFeature {
         // Neither has a `/name` in Desktop (`use-session-commands.tsx:476-482`, `session-identity-header.tsx`).
         builder.add_command(
             CommandEntry::<App>::from_key(
-                "background", opencode_i18n::key!("command.session.background"), crate::commands::order::BACKGROUND,
+                "background", lm9_opencode_i18n::key!("command.session.background"), crate::commands::order::BACKGROUND,
                 |s, tx| { s.move_to_background(tx); },
             )
             .bind_id(Bind::Background.id())
@@ -645,7 +645,7 @@ impl Feature<App> for SubagentsFeature {
         builder.register_slot(&SUBAGENT_FAILURES);
         builder.register_slot(&POLL_STAMP);
         builder.register_overlay(
-            opencode_kernel::OverlayRegistration::<App>::new("overlay.subagents")
+            lm9_opencode_kernel::OverlayRegistration::<App>::new("overlay.subagents")
                 .with_is_open(|s| {
                     if !matches!(*s.route, Route::Session { .. }) { return false; }
                     if split::is_open(s) { return true; }

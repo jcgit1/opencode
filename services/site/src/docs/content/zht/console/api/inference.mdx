@@ -19,7 +19,7 @@ curl -X POST "https://opencode.ai/inference/openai/v1/chat/completions" \
 ## 驗證
 
 將 `<token>` 替換為[個人 API 金鑰](/console/api#personal-api-keys)或[服務帳號金鑰](/console/api#service-accounts)，兩者都在[控制台](https://opencode.ai/console)建立。付費模型
-需要此標頭。免費方案聊天模型只能在 OpenCode 內使用；其他用戶端會收到 HTTP `403`，
+需要此標頭。免費方案聊天模型只能在 LM9 OpenCode 內使用；其他用戶端會收到 HTTP `403`，
 即使具有 API 金鑰也一樣。請從其他用戶端使用付費模型或 [Go](/console/go) 訂閱。
 
 ```text
@@ -159,7 +159,7 @@ Messages 的 `message_delta`，以及 Gemini 的最後一個區塊。
   "prompt_tokens": 1200,
   "completion_tokens": 300,
   "cost": 0.00412,
-  "opencode": {
+  "lm9-opencode": {
     "billing_source": "balance",
     "list_cost": 0.00412,
     "tokens": { "input": 1200, "output": 300, "reasoning": 120, "cache_read": 8000, "cache_write_5m": 0, "cache_write_1h": 0 }
@@ -172,7 +172,7 @@ Messages 的 `message_delta`，以及 Gemini 的最後一個區塊。
 | `cost` | 從餘額扣除的金額，以美元計。免費模型及未超過方案上限的 [Go](/console/go) 用量均為 `0`。使用自備的供應商金鑰時，這裡會顯示預估的供應商費用，除非供應商自行回報費用；模型未設定價格時，則不會有此欄位。 |
 | `opencode.billing_source` | `free`、`balance`、`go`、`go-plus` 或 `byok`（你自己的供應商金鑰）。 |
 | `opencode.list_cost` | 依模型定價計算的金額（美元），包含尖峰時段與長上下文定價。 |
-| `opencode.estimated` | 當 `cost` 是依模型價格估算，而非 OpenCode 實際收取的金額時為 `true`。只在使用自己的供應商金鑰時設定。 |
+| `opencode.estimated` | 當 `cost` 是依模型價格估算，而非 LM9 OpenCode 實際收取的金額時為 `true`。只在使用自己的供應商金鑰時設定。 |
 | `opencode.allowance` | 僅限 Go：此請求計入[用量上限](/console/go#usage-limits)的金額，以方案每月上限所用的美元表示。 |
 | `opencode.tokens` | 向你計費的 token。`input` 不含快取讀取與寫入；`output` 包含 `reasoning`。 |
 

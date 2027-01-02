@@ -1,11 +1,11 @@
 export * as SessionProjectFallback from "./project-fallback.js"
 
-import type { FileAttachment } from "@opencode/schema/prompt"
-import { FSUtil } from "@opencode/util/fs-util"
-import { Global } from "@opencode/util/global"
-import { Hash } from "@opencode/util/hash"
-import { Patch } from "@opencode/util/patch"
-import { collectStream } from "@opencode/util/process"
+import type { FileAttachment } from "@lm9opencode/schema/prompt"
+import { FSUtil } from "@lm9opencode/util/fs-util"
+import { Global } from "@lm9opencode/util/global"
+import { Hash } from "@lm9opencode/util/hash"
+import { Patch } from "@lm9opencode/util/patch"
+import { collectStream } from "@lm9opencode/util/process"
 import { Cache, Duration, Effect, Exit, Option, Result } from "effect"
 import { ChildProcess } from "effect/process"
 import path from "node:path"
@@ -281,7 +281,7 @@ const remoteGitProject = Effect.fnUntraced(function* (environment: Environment.I
   if (common.value.exitCode === 0) {
     const rawCommon = common.value.stdout.trim()
     if (rawCommon) {
-      const opencodeFile = environment.path.join(environment.path.resolve(directory, rawCommon), "opencode")
+      const opencodeFile = environment.path.join(environment.path.resolve(directory, rawCommon), "lm9-opencode")
       const cached = yield* environment.files.read(opencodeFile, { offset: 0, length: CACHED_ID_MAX_BYTES }).pipe(
         Effect.map((result) => Project.cachedID(new TextDecoder().decode(result.bytes))),
         Effect.timeoutOption(RESOLVE_TIMEOUT),
@@ -376,8 +376,8 @@ export const make = Effect.gen(function* () {
     if (isLocal) return localInternalRoots
     if (!home) return []
     return [
-      rules.join(home, ".local/share/opencode"),
-      rules.join(home, ".config/opencode"),
+      rules.join(home, ".local/share/lm9-opencode"),
+      rules.join(home, ".config/lm9-opencode"),
       rules.join(home, ".cache/opencode"),
       rules.join(home, ".local/state/opencode"),
     ].map(normalizeForCompare)

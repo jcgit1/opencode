@@ -1,26 +1,26 @@
 import { describe, expect } from "bun:test"
 import { and, asc, eq } from "drizzle-orm"
 import { Effect, Schema } from "effect"
-import { Database } from "@opencode/core/database/database"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Bus } from "@opencode/core/bus"
-import { Event } from "@opencode/schema/event"
-import { EventTable } from "@opencode/core/event/sql"
-import { InstructionDiscovery } from "@opencode/core/instruction-discovery"
-import { Instructions } from "@opencode/core/instructions/index"
-import { Project } from "@opencode/core/project"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { AbsolutePath } from "@opencode/core/schema"
-import { InstructionState } from "@opencode/core/session/instruction-state"
-import { SessionProjector } from "@opencode/core/session/projector"
-import { SessionSchema } from "@opencode/core/session/schema"
+import { Database } from "@lm9opencode/core/database/database"
+import { AppNodeBuilder } from "@lm9opencode/core/effect/app-node-builder"
+import { LayerNode } from "@lm9opencode/util/effect/layer-node"
+import { Bus } from "@lm9opencode/core/bus"
+import { Event } from "@lm9opencode/schema/event"
+import { EventTable } from "@lm9opencode/core/event/sql"
+import { InstructionDiscovery } from "@lm9opencode/core/instruction-discovery"
+import { Instructions } from "@lm9opencode/core/instructions/index"
+import { Project } from "@lm9opencode/core/project"
+import { ProjectTable } from "@lm9opencode/core/project/sql"
+import { AbsolutePath } from "@lm9opencode/core/schema"
+import { InstructionState } from "@lm9opencode/core/session/instruction-state"
+import { SessionProjector } from "@lm9opencode/core/session/projector"
+import { SessionSchema } from "@lm9opencode/core/session/schema"
 import {
   InstructionBlobTable,
   InstructionStateTable,
   SessionMessageTable,
   SessionTable,
-} from "@opencode/core/session/sql"
+} from "@lm9opencode/core/session/sql"
 import { testEffect } from "./lib/effect"
 
 const it = testEffect(

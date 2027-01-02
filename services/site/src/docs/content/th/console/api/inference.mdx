@@ -21,7 +21,7 @@ curl -X POST "https://opencode.ai/inference/openai/v1/chat/completions" \
 ## การตรวจสอบสิทธิ์
 
 แทนที่ `<token>` ด้วย[คีย์ API ส่วนตัว](/console/api#personal-api-keys)หรือ[คีย์บัญชีบริการ](/console/api#service-accounts)ที่สร้างใน [Console](https://opencode.ai/console) โมเดลแบบเสียค่าใช้จ่าย
-ต้องใช้เฮดเดอร์นี้ โมเดลแชตระดับฟรีใช้ได้จากภายใน OpenCode เท่านั้น ไคลเอนต์อื่นจะได้รับ HTTP `403`
+ต้องใช้เฮดเดอร์นี้ โมเดลแชตระดับฟรีใช้ได้จากภายใน LM9 OpenCode เท่านั้น ไคลเอนต์อื่นจะได้รับ HTTP `403`
 แม้มีคีย์ API ให้ใช้โมเดลแบบเสียค่าใช้จ่ายหรือการสมัครสมาชิก [Go](/console/go) จากไคลเอนต์อื่น
 
 ```text
@@ -161,7 +161,7 @@ Anthropic และใน `usageMetadata` สำหรับ Gemini สตรี
   "prompt_tokens": 1200,
   "completion_tokens": 300,
   "cost": 0.00412,
-  "opencode": {
+  "lm9-opencode": {
     "billing_source": "balance",
     "list_cost": 0.00412,
     "tokens": { "input": 1200, "output": 300, "reasoning": 120, "cache_read": 8000, "cache_write_5m": 0, "cache_write_1h": 0 }
@@ -174,7 +174,7 @@ Anthropic และใน `usageMetadata` สำหรับ Gemini สตรี
 | `cost`                    | ดอลลาร์สหรัฐที่เรียกเก็บจากยอดคงเหลือของคุณ `0` สำหรับโมเดลฟรีและสำหรับการใช้งาน [Go](/console/go) ภายในขีดจำกัด เมื่อใช้คีย์ผู้ให้บริการของคุณเอง จะเป็นประมาณการค่าบริการของผู้ให้บริการ เว้นแต่ผู้ให้บริการรายงานเอง ไม่มีฟิลด์นี้เมื่อโมเดลไม่มีราคา |
 | `opencode.billing_source` | `free`, `balance`, `go`, `go-plus` หรือ `byok` (คีย์ผู้ให้บริการของคุณเอง)                                                       |
 | `opencode.list_cost`      | ดอลลาร์สหรัฐตามราคาของโมเดล รวมช่วงเวลาที่มีผู้ใช้หนาแน่นและราคาสำหรับบริบทขนาดยาว                                              |
-| `opencode.estimated`      | `true` เมื่อ `cost` เป็นการประมาณการตามราคาของโมเดล ไม่ใช่จำนวนที่ OpenCode เรียกเก็บ ตั้งค่าเฉพาะเมื่อใช้คีย์ผู้ให้บริการของคุณเอง |
+| `opencode.estimated`      | `true` เมื่อ `cost` เป็นการประมาณการตามราคาของโมเดล ไม่ใช่จำนวนที่ LM9 OpenCode เรียกเก็บ ตั้งค่าเฉพาะเมื่อใช้คีย์ผู้ให้บริการของคุณเอง |
 | `opencode.allowance`      | เฉพาะ Go: จำนวนที่คำขอนับเข้า[ขีดจำกัดการใช้งาน](/console/go#usage-limits) เป็นดอลลาร์ของขีดจำกัดรายเดือนของแพ็กเกจ |
 | `opencode.tokens`         | จำนวนโทเคนที่นำมาคิดค่าบริการ `input` ไม่รวมการอ่านและเขียนแคช ส่วน `output` รวม `reasoning` |
 

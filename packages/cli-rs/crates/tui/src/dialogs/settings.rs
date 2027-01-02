@@ -4,12 +4,12 @@ use std::cell::Ref;
 use std::collections::VecDeque;
 use std::sync::{Arc, Mutex, PoisonError};
 
-use opencode_api::js::number_to_string;
-use opencode_local::cli_config::{CliConfig, Info, Permissions, Resolved, merge};
-use opencode_local::serial::Serial;
-use opencode_local::watch::Watch;
-use opencode_tui_ui::select::{Choice, Detail, select};
-use opencode_tui_ui::theme::ModeSetting;
+use lm9_opencode_api::js::number_to_string;
+use lm9_opencode_local::cli_config::{CliConfig, Info, Permissions, Resolved, merge};
+use lm9_opencode_local::serial::Serial;
+use lm9_opencode_local::watch::Watch;
+use lm9_opencode_tui_ui::select::{Choice, Detail, select};
+use lm9_opencode_tui_ui::theme::ModeSetting;
 use serde_json::Map;
 
 use super::scroll_config;
@@ -142,7 +142,7 @@ pub const SETTINGS: &[Setting] = &[
         "Appearance",
         &["theme", "name"],
         "Color theme used across the interface",
-        S("opencode"),
+        S("lm9-opencode"),
         &[],
         &[],
         &["color scheme", "colors"],
@@ -664,7 +664,7 @@ fn apply(tui: &Tui, info: Info) {
     {
         let mut state = tui.theme.borrow_mut();
         if new.name != old.name {
-            state.config_name(new.name.as_deref().unwrap_or("opencode"));
+            state.config_name(new.name.as_deref().unwrap_or("lm9-opencode"));
             changed = true;
         }
         if new.mode != old.mode
@@ -677,17 +677,17 @@ fn apply(tui: &Tui, info: Info) {
     if changed {
         tui.theme_changed();
     }
-    opencode_tui_ui::motion::set_running(&tui.app, opencode_tui_ui::motion::enabled(info.animations));
+    lm9_opencode_tui_ui::motion::set_running(&tui.app, lm9_opencode_tui_ui::motion::enabled(info.animations));
     crate::frame::ring::sync_spinner(tui, &before.info);
     tui.dialogs.set_scroll(scroll_config(&info));
     let leader = tui.settings.config().leader_timeout;
     tui.keymap.set_leader_timeout(leader);
     let keybinds = tui.settings.config().keybinds();
     if keybinds != before.keybinds() {
-        tui.keymap.set_keybinds(opencode_tui_ui::keymap::Keybinds::resolve(&keybinds, !cfg!(windows)).unwrap_or_else(
+        tui.keymap.set_keybinds(lm9_opencode_tui_ui::keymap::Keybinds::resolve(&keybinds, !cfg!(windows)).unwrap_or_else(
             |error| {
                 log::warn!("invalid keybinds config: {error}");
-                opencode_tui_ui::keymap::Keybinds::defaults()
+                lm9_opencode_tui_ui::keymap::Keybinds::defaults()
             },
         ));
     }
@@ -855,7 +855,7 @@ pub fn show(tui: &Tui, current: Option<&str>) {
 /// Calls `refresh` after each config change while the dialog of `cx` is open.
 pub(crate) fn refresh_on_change(
     tui: &Tui,
-    cx: Weak<opencode_tui_ui::dialog::DialogCx>,
+    cx: Weak<lm9_opencode_tui_ui::dialog::DialogCx>,
     refresh: impl Fn(&Tui) + 'static,
 ) {
     if let Some(cx) = cx.upgrade() {
@@ -873,9 +873,9 @@ pub fn install(tui: &Rc<Tui>) {
             .slash(slash)
     };
     let layer = KeymapLayer::global(vec![
-        command("opencode.settings", "Open settings", "settings", |tui| show(tui, None))
+        command("lm9-opencode.settings", "Open settings", "settings", |tui| show(tui, None))
             .suggested(opentui::keymap::Condition::Always),
-        command("opencode.debug", "View debug info", "debug", super::debug::show),
+        command("lm9-opencode.debug", "View debug info", "debug", super::debug::show),
     ]);
     match tui.keymap.layer(layer) {
         Ok(disposer) => tui.settings.layers.borrow_mut().push(disposer),
@@ -976,7 +976,7 @@ mod tests {
     use super::*;
 
     fn themed(name: &str) -> Info {
-        opencode_local::cli_config::decode_text(&format!(r#"{{ "theme": {{ "name": "{name}" }} }}"#)).unwrap()
+        lm9_opencode_local::cli_config::decode_text(&format!(r#"{{ "theme": {{ "name": "{name}" }} }}"#)).unwrap()
     }
 
     fn theme_name(info: Option<Info>) -> Option<String> {

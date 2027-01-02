@@ -1,9 +1,9 @@
 //! Atomic prompt extmarks for file, agent, and skill mentions.
 
-use opencode_api::generated::{PromptAgentAttachment, PromptInputSkillAttachment};
+use lm9_opencode_api::generated::{PromptAgentAttachment, PromptInputSkillAttachment};
 use opentui::widget::{ExtmarkId, ExtmarkOptions};
 
-use opencode_tui_ui::prompt_input;
+use lm9_opencode_tui_ui::prompt_input;
 
 use crate::prelude::*;
 use crate::prompt::editor::Inner;
@@ -151,7 +151,7 @@ pub fn restore(prompt: &Inner) {
 /// Reapply mention styles without changing text, selection, or edit history.
 pub fn restyle(prompt: &Inner, old: &Theme, new: &Theme) {
     const SCOPES: [&str; 4] = ["extmark.file", "extmark.agent", "extmark.skill", "extmark.paste"];
-    let (old, new) = (opencode_tui_ui::code::syntax_theme(old), opencode_tui_ui::code::syntax_theme(new));
+    let (old, new) = (lm9_opencode_tui_ui::code::syntax_theme(old), lm9_opencode_tui_ui::code::syntax_theme(new));
     let mut marks = prompt.textarea.extmarks();
     marks.sort_by_key(|mark| mark.id);
     let mut tracked = prompt.parts.marks.borrow_mut();
@@ -310,7 +310,7 @@ pub fn typed_skill_mentions(entry: &Value, skill_ids: &[&str], measure: impl Fn(
     result
 }
 
-pub use opencode_tui_ui::prompt_input::replace;
+pub use lm9_opencode_tui_ui::prompt_input::replace;
 
 /// An atomic mark in the kind's `extmark.*` style.
 fn options(prompt: &Inner, kind: Kind) -> ExtmarkOptions {
@@ -321,7 +321,7 @@ fn options(prompt: &Inner, kind: Kind) -> ExtmarkOptions {
 pub(crate) fn styled(prompt: &Inner, scope: &str) -> ExtmarkOptions {
     let options = ExtmarkOptions::default().atomic();
     let Some(tui) = prompt.tui.upgrade() else { return options };
-    match opencode_tui_ui::code::syntax_theme(&tui.page()).get(scope) {
+    match lm9_opencode_tui_ui::code::syntax_theme(&tui.page()).get(scope) {
         Some(style) => options.style(style),
         None => options,
     }

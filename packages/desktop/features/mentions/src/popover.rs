@@ -4,9 +4,9 @@ use std::borrow::Cow;
 use std::collections::HashMap;
 use std::rc::Rc;
 
-use opencode_ui::palette::Pal;
-use opencode_ui::popover::{ComposerPopupRowRef, ComposerRowTrailRef};
-use opencode_ui::style::SESSION as SPEECH_BUBBLE;
+use lm9_opencode_ui::palette::Pal;
+use lm9_opencode_ui::popover::{ComposerPopupRowRef, ComposerRowTrailRef};
+use lm9_opencode_ui::style::SESSION as SPEECH_BUBBLE;
 use rune::{Color, Cx, El, Tx, icon};
 use rune_theme_opencode::icons as ic;
 
@@ -30,8 +30,8 @@ fn row_icon(
             .unwrap_or_else(|| icon(&ic::FOLDER, 16.0).color(ink)),
         Kind::Model => {
             let (provider, id) = item.description.split_once('/').unwrap_or_default();
-            let mark = opencode_ui::provider_mark::icon_for(provider, None, Some(id))
-                .unwrap_or(&opencode_ui::provider_mark::CUSTOM);
+            let mark = lm9_opencode_ui::provider_mark::icon_for(provider, None, Some(id))
+                .unwrap_or(&lm9_opencode_ui::provider_mark::CUSTOM);
             icon(mark, 16.0).color(ink)
         }
         Kind::Session => icon(&SPEECH_BUBBLE, 16.0).color(ink),
@@ -43,7 +43,7 @@ fn row_icon(
 }
 
 fn heading(item: &Item) -> &'static str {
-    use opencode_i18n::t;
+    use lm9_opencode_i18n::t;
     match item.kind {
         Kind::Attachment => t!("ui.promptInput.attachmentsSection"),
         Kind::Skill => t!("plugin.details.skills"),
@@ -74,11 +74,11 @@ fn prepare_view(
         }
     }
     let section = (headers.is_empty() && att_count > 0 && att_count < items.len())
-        .then(|| (opencode_i18n::t!("ui.promptInput.attachmentsSection").to_owned(), att_count));
+        .then(|| (lm9_opencode_i18n::t!("ui.promptInput.attachmentsSection").to_owned(), att_count));
     let spec = Spec {
         key: "mentions",
-        label: opencode_i18n::t!("rune.composer.mentions"),
-        empty: opencode_i18n::t!("ui.promptInput.noMatchingItems"),
+        label: lm9_opencode_i18n::t!("rune.composer.mentions"),
+        empty: lm9_opencode_i18n::t!("ui.promptInput.noMatchingItems"),
         width,
         boundary,
         search: None,
@@ -101,7 +101,7 @@ pub fn view<H: MentionsHost + 'static>(s: &H, p: &Pal, cx: &Cx<H>) -> Option<El>
     let attached_map: HashMap<&str, &AttachedItem> =
         attachments.iter().map(|a| (a.id.as_str(), a)).collect();
     let ink = p.icon;
-    let info = if opencode_ui::glass::is_active() {
+    let info = if lm9_opencode_ui::glass::is_active() {
         p.accent
     } else {
         rune::color::hex(if p.dark { "#fabbff" } else { "#912a9a" }).unwrap_or(p.info)

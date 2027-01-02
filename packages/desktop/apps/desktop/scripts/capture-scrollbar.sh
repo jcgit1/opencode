@@ -2,7 +2,7 @@
 set -eu
 OUT=${LEASE_OUT:-captures/scrollbar}
 mkdir -p "$OUT"
-cargo build --locked --release -p opencode-desktop
+cargo build --locked --release -p lm9-opencode-desktop
 TARGET=$(cargo metadata --format-version 1 --no-deps | python3 -c 'import json,sys; print(json.load(sys.stdin)["target_directory"])')
 BIN="$TARGET/release/opencode-desktop"
 COMMON="--fixture apps/desktop/assets/fixture.json --scene session --zoom 1.6 --size 1280x820 --scale 2 --theme dark"

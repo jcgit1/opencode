@@ -4,12 +4,12 @@
 use std::collections::VecDeque;
 use std::sync::Arc;
 
-use opencode_kit::model::preview;
-use opencode_kit::servers::ServerKey;
+use lm9_opencode_kit::model::preview;
+use lm9_opencode_kit::servers::ServerKey;
 #[cfg(not(target_arch = "wasm32"))]
-use opencode_storage::Storage;
+use lm9_opencode_storage::Storage;
 #[cfg(not(target_arch = "wasm32"))]
-use opencode_storage::native::search::{SessionMeta, meta as search_meta};
+use lm9_opencode_storage::native::search::{SessionMeta, meta as search_meta};
 
 use super::{INDEX, KEEP, key};
 use crate::RestoreHost;

@@ -10,7 +10,7 @@ with `:streamGenerateContent`; both finish in that same response. Video generati
 
 ```bash
 curl https://opencode.ai/inference/openai/v1/images/generations \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gpt-image-2.5-sunburst",
@@ -22,7 +22,7 @@ curl https://opencode.ai/inference/openai/v1/images/generations \
 ## Authentication
 
 Send a [personal API key](/console/api#personal-api-keys) or [service account key](/console/api#service-accounts) as a
-bearer token. Image models are paid OpenCode Models and bill the workspace balance. A Go subscription or the free tier
+bearer token. Image models are paid LM9 OpenCode Models and bill the workspace balance. A Go subscription or the free tier
 does not cover them.
 
 ```text
@@ -57,7 +57,7 @@ completed event carries usage.
 
 ```bash
 curl -X POST "https://opencode.ai/inference/openai/v1/images/generations" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gpt-image-2.5-sunburst",
@@ -72,7 +72,7 @@ event: image_generation.partial_image
 data: {"type":"image_generation.partial_image","partial_image_index":0,"b64_json":"..."}
 
 event: image_generation.completed
-data: {"type":"image_generation.completed","b64_json":"...","output_format":"png","usage":{"input_tokens":20,"output_tokens":10,"total_tokens":30,"cost":1.00046,"opencode":{"billing_source":"balance","list_cost":1.00046,"tokens":{"input":20,"output":10,"reasoning":0,"cache_read":0,"cache_write_5m":0,"cache_write_1h":0}}}}
+data: {"type":"image_generation.completed","b64_json":"...","output_format":"png","usage":{"input_tokens":20,"output_tokens":10,"total_tokens":30,"cost":1.00046,"lm9-opencode":{"billing_source":"balance","list_cost":1.00046,"tokens":{"input":20,"output":10,"reasoning":0,"cache_read":0,"cache_write_5m":0,"cache_write_1h":0}}}}
 ```
 
 An edit streams `image_edit.partial_image` and `image_edit.completed` instead.
@@ -82,7 +82,7 @@ chunks. Read the inline data and the final `usageMetadata`.
 
 ```bash
 curl -X POST "https://opencode.ai/inference/google/v1beta/models/gemini-nano-banana-3:streamGenerateContent" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "contents": [{ "role": "user", "parts": [{ "text": "A paper-plane icon on a blue background" }] }],
@@ -93,7 +93,7 @@ curl -X POST "https://opencode.ai/inference/google/v1beta/models/gemini-nano-ban
 ```text
 data: {"candidates":[{"content":{"parts":[{"inlineData":{"mimeType":"image/png","data":"..."}}]}}]}
 data: {"candidates":[{"finishReason":"STOP","content":{"parts":[{"inlineData":{"mimeType":"image/png","data":"..."}}]}}]}
-data: {"usageMetadata":{"promptTokenCount":7,"candidatesTokenCount":1667,"totalTokenCount":1674,"candidatesTokensDetails":[{"modality":"IMAGE","tokenCount":1667}],"cost":0.0500205,"opencode":{"billing_source":"balance","list_cost":0.0500205,"tokens":{"input":7,"output":1667,"reasoning":0,"cache_read":0,"cache_write_5m":0,"cache_write_1h":0}}}}
+data: {"usageMetadata":{"promptTokenCount":7,"candidatesTokenCount":1667,"totalTokenCount":1674,"candidatesTokensDetails":[{"modality":"IMAGE","tokenCount":1667}],"cost":0.0500205,"lm9-opencode":{"billing_source":"balance","list_cost":0.0500205,"tokens":{"input":7,"output":1667,"reasoning":0,"cache_read":0,"cache_write_5m":0,"cache_write_1h":0}}}}
 ```
 
 The completed event or final Google chunk also carries the billing fields described under [Billing](#billing). The image
@@ -106,7 +106,7 @@ For MiniMax, set `stream: true` with `response_format: "url"`. Each finished ima
 
 ```bash
 curl -X POST "https://opencode.ai/inference/minimax/v1/images/generations" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "minimax-h3-image",
@@ -121,7 +121,7 @@ event: image_generation.partial_succeeded
 data: {"type":"image_generation.partial_succeeded","image_index":0,"url":"https://example.com/h3-image/output-0.jpg","size":"2720x1536","output_format":"jpeg"}
 
 event: image_generation.completed
-data: {"type":"image_generation.completed","request_id":"021792308678142a2c883cf675b9804d","usage":{"generated_images":1,"total_tokens":3000,"input_tokens":1000,"output_tokens":2000,"input_tokens_details":{"text_tokens":1000,"image_tokens":0},"output_tokens_details":{"image_tokens":2000},"cost":0.0099,"opencode":{"billing_source":"balance","list_cost":0.0099,"tokens":{"input":1000,"output":2000,"reasoning":0,"cache_read":0,"cache_write_5m":0,"cache_write_1h":0}}}}
+data: {"type":"image_generation.completed","request_id":"021792308678142a2c883cf675b9804d","usage":{"generated_images":1,"total_tokens":3000,"input_tokens":1000,"output_tokens":2000,"input_tokens_details":{"text_tokens":1000,"image_tokens":0},"output_tokens_details":{"image_tokens":2000},"cost":0.0099,"lm9-opencode":{"billing_source":"balance","list_cost":0.0099,"tokens":{"input":1000,"output":2000,"reasoning":0,"cache_read":0,"cache_write_5m":0,"cache_write_1h":0}}}}
 ```
 
 ## OpenAI Images
@@ -133,7 +133,7 @@ with the image's reported format.
 
 ```bash
 curl -X POST "https://opencode.ai/inference/openai/v1/images/generations" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gpt-image-2.5-sunburst",
@@ -169,7 +169,7 @@ curl -X POST "https://opencode.ai/inference/openai/v1/images/generations" \
     "output_tokens": 4160,
     "total_tokens": 4172,
     "cost": 1.124896,
-    "opencode": {
+    "lm9-opencode": {
       "billing_source": "balance",
       "list_cost": 1.124896,
       "tokens": {
@@ -195,7 +195,7 @@ PNG mask in `mask`.
 
 ```bash
 curl -X POST "https://opencode.ai/inference/openai/v1/images/edits" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -F model=gpt-image-2.5-sunburst \
   -F "image[]=@living-room.png" \
   -F "mask=@window-mask.png" \
@@ -215,7 +215,7 @@ and returns the native candidates, with inline base64 image parts.
 
 ```bash
 curl -X POST "https://opencode.ai/inference/google/v1beta/models/gemini-nano-banana-3:generateContent" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "contents": [{ "role": "user", "parts": [{ "text": "A paper-plane icon on a blue background" }] }],
@@ -263,7 +263,7 @@ candidate and non-thought inline part. `n` is not a Gemini field; send another r
     "totalTokenCount": 1674,
     "candidatesTokensDetails": [{ "modality": "IMAGE", "tokenCount": 1667 }],
     "cost": 0.0500205,
-    "opencode": {
+    "lm9-opencode": {
       "billing_source": "balance",
       "list_cost": 0.0500205,
       "tokens": {
@@ -314,7 +314,7 @@ xAI models answer JSON with base64 rows, regardless of the requested output form
 
 ```bash
 curl -X POST "https://opencode.ai/inference/xai/v1/images/generations" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "grok-imagine-image-2.0",
@@ -346,7 +346,7 @@ curl -X POST "https://opencode.ai/inference/xai/v1/images/generations" \
   "usage": {
     "cost_in_usd_ticks": 800000000,
     "cost": 0.08,
-    "opencode": {
+    "lm9-opencode": {
       "billing_source": "balance",
       "list_cost": 0.08,
       "tokens": { "input": 0, "output": 0, "reasoning": 0, "cache_read": 0, "cache_write_5m": 0, "cache_write_1h": 0 }
@@ -357,7 +357,7 @@ curl -X POST "https://opencode.ai/inference/xai/v1/images/generations" \
 
 xAI can withhold an image for moderation. A withheld row has `respect_moderation: false` and no bytes. Only delivered
 rows are billed. `cost_in_usd_ticks` is xAI's own reported charge metadata, not the amount Console bills; the `cost`
-and `opencode` fields are the Console billing fields.
+and `lm9-opencode` fields are the Console billing fields.
 
 ### Edit an xAI image
 
@@ -366,7 +366,7 @@ a base64 data URL.
 
 ```bash
 curl -X POST "https://opencode.ai/inference/xai/v1/images/edits" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "grok-imagine-image-2.0",
@@ -388,7 +388,7 @@ rows with `url` or `b64_json`.
 
 ```bash
 curl -X POST "https://opencode.ai/inference/minimax/v1/images/generations" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "minimax-h3-image",
@@ -437,7 +437,7 @@ per-image errors in `data`.
     "input_tokens_details": { "text_tokens": 1000, "image_tokens": 0 },
     "output_tokens_details": { "image_tokens": 2000 },
     "cost": 0.0099,
-    "opencode": {
+    "lm9-opencode": {
       "billing_source": "balance",
       "list_cost": 0.0099,
       "tokens": { "input": 1000, "output": 2000, "reasoning": 0, "cache_read": 0, "cache_write_5m": 0, "cache_write_1h": 0 }
@@ -454,7 +454,7 @@ Send 1 to 16 ordered reference images as `images[].image_url`, or upload them as
 
 ```bash
 curl -X POST "https://opencode.ai/inference/minimax/v1/images/edits" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "minimax-h3-image",
@@ -480,7 +480,7 @@ OpenRouter base URL. Console also serves the OpenAI-compatible `/images/generati
 
 ```bash
 curl -X POST "https://opencode.ai/inference/openrouter/api/v1/images" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "seedream-5.5",
@@ -511,7 +511,7 @@ curl -X POST "https://opencode.ai/inference/openrouter/api/v1/images" \
     "completion_tokens": 4096,
     "total_tokens": 4108,
     "cost": 0.02,
-    "opencode": {
+    "lm9-opencode": {
       "billing_source": "balance",
       "list_cost": 0.02,
       "tokens": {
@@ -619,5 +619,5 @@ A failed image never bills. Console does not store generated images; keep the ba
 ## Related
 
 - [Batch API](/console/api/batches#generate-images) generates images from prompts on batch-capable image models at a batch price.
-- [`generate_image`](/tools#image-generate) uses an image model from an OpenCode session.
+- [`generate_image`](/tools#image-generate) uses an image model from an LM9 OpenCode session.
 - [Videos API](/console/api/videos) creates asynchronous video jobs.

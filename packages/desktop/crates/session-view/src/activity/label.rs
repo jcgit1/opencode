@@ -12,7 +12,7 @@ use super::rules::{self, Layout, Mode};
 use crate::turns::Step;
 
 /// The label's words: the verb in muted ink, optional namespace chips, what it touched in base
-/// ink, and the rest (plus optional `used <chips>`) after a dot (`activity-label.ts`, `opencode#67341`).
+/// ink, and the rest (plus optional `used <chips>`) after a dot (`activity-label.ts`, `lm9-opencode#67341`).
 /// One semantically stable clause in an activity label (e.g. `read`, `search`, `command`,
 /// `edit`), keeping its node identity across mode promotions (`Explored -> Ran -> Edited`) so
 /// surviving clauses glide horizontally instead of tearing down and remounting the whole row.
@@ -113,7 +113,7 @@ pub fn step_event(st: &Step) -> Option<Event> {
 /// without allocating match indexes.
 pub fn work_events(steps: &[Step]) -> Vec<Event> {
     /// What becomes of a step's event once launches and reports are matched.
-    enum Fate { Drop, Keep, Ended { verb: Verb, failed: bool, shell_result: Option<std::sync::Arc<opencode_kit::model::ShellFinished>> } }
+    enum Fate { Drop, Keep, Ended { verb: Verb, failed: bool, shell_result: Option<std::sync::Arc<lm9_opencode_kit::model::ShellFinished>> } }
     /// Which event sources have been pushed into `out`; tracks per-item origin only once both appear.
     enum Seen { None, Tools, Notices, Mixed(Vec<bool>) }
     let mut out = Vec::new();
@@ -250,7 +250,7 @@ impl<'s> Counts<'s> {
         }
     }
 
-    fn record_summary(&mut self, raw_name: &'s str, summary: &'s opencode_kit::model::ToolSummary, rule: rules::Rule) {
+    fn record_summary(&mut self, raw_name: &'s str, summary: &'s lm9_opencode_kit::model::ToolSummary, rule: rules::Rule) {
         match rule.mode {
             Mode::Edit => {
                 self.set_flag(Self::FLAG_EDIT);
@@ -298,8 +298,8 @@ impl<'s> Counts<'s> {
     }
 
     /// Expands an `execute` script's pre-extracted `metadata.toolCalls` facts directly into `self`
-    /// (`stepFacts`, `packages/session-ui/src/timeline/facts.ts:307-350`, `opencode#66650`).
-    fn record_script_summary(&mut self, summary: &'s opencode_kit::model::ToolSummary) -> bool {
+    /// (`stepFacts`, `packages/session-ui/src/timeline/facts.ts:307-350`, `lm9-opencode#66650`).
+    fn record_script_summary(&mut self, summary: &'s lm9_opencode_kit::model::ToolSummary) -> bool {
         let Some(exec) = summary.execute() else { return false };
         let g = &exec.group;
         if !g.any {
@@ -367,22 +367,22 @@ fn shell_clause(b: &events::Bucket, text: String) -> Clause {
 
 /// A shell bucket's own self-verbed car (`Started 1 shell`).
 fn shell_car(b: &events::Bucket) -> Car {
-    let text = opencode_i18n::plural!("ui.timeline.event.shells", b.count);
+    let text = lm9_opencode_i18n::plural!("ui.timeline.event.shells", b.count);
     car(shell_verb_id(b.verb), events::verb_word(b.verb), Vec::new(), vec![shell_clause(b, text)])
 }
 
 /// The verb a mode names a group with.
 fn mode_verb(mode: Mode) -> &'static str {
     match mode {
-        Mode::Explore => opencode_i18n::t!("ui.timeline.activity.explored"),
-        Mode::Edit => opencode_i18n::t!("ui.timeline.activity.edited"),
-        Mode::Run => opencode_i18n::t!("ui.timeline.activity.ran"),
-        Mode::Tool => opencode_i18n::t!("ui.timeline.activity.used"),
+        Mode::Explore => lm9_opencode_i18n::t!("ui.timeline.activity.explored"),
+        Mode::Edit => lm9_opencode_i18n::t!("ui.timeline.activity.edited"),
+        Mode::Run => lm9_opencode_i18n::t!("ui.timeline.activity.ran"),
+        Mode::Tool => lm9_opencode_i18n::t!("ui.timeline.activity.used"),
     }
 }
 
 /// A group's activity label, or `None` for one with neither calls nor work that runs on.
-/// A script counts as the calls it made rather than as itself (`opencode#66650`), and an edit step
+/// A script counts as the calls it made rather than as itself (`lm9-opencode#66650`), and an edit step
 /// leads only once its files have landed (`activity-label.ts:53-59`).
 pub fn activity<'s>(steps: &[Step<'s>]) -> Option<Activity> {
     let work = work_events(steps);
@@ -391,7 +391,7 @@ pub fn activity<'s>(steps: &[Step<'s>]) -> Option<Activity> {
 
 /// Like [`activity`], reusing precomputed `work_events(steps)`.
 pub fn activity_with_work<'s>(steps: &[Step<'s>], work: &[Event]) -> Option<Activity> {
-    use opencode_i18n::{plural, t};
+    use lm9_opencode_i18n::{plural, t};
     let mut counts = Counts::default();
     let mut fallback_scripts: Vec<&str> = Vec::new();
     let mut non_fallback_calls = false;
@@ -412,7 +412,7 @@ pub fn activity_with_work<'s>(steps: &[Step<'s>], work: &[Event]) -> Option<Acti
             } else {
                 // A stepless script counts as itself only when nothing else in its group counts,
                 // other than its own script file changes (`withoutFallbacks`,
-                // `packages/session-ui/src/timeline/facts.ts:313-323`, `opencode#67428`).
+                // `packages/session-ui/src/timeline/facts.ts:313-323`, `lm9-opencode#67428`).
                 fallback_scripts.push(t.id);
             }
             continue;

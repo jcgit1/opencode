@@ -1,8 +1,8 @@
 import { describe, expect } from "bun:test"
 import { Deferred, Effect, Exit, Fiber, Layer } from "effect"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Npm } from "@opencode/util/npm"
-import { PluginUpdate } from "@opencode/core/plugin/update"
+import { AppNodeBuilder } from "@lm9opencode/core/effect/app-node-builder"
+import { Npm } from "@lm9opencode/util/npm"
+import { PluginUpdate } from "@lm9opencode/core/plugin/update"
 import { testEffect } from "../lib/effect"
 
 // Updates wait on `release` before finishing, so callers can overlap.

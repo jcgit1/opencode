@@ -5,7 +5,7 @@
 
 use std::hash::{Hash, Hasher};
 
-use opencode_ui::virtual_key::{with_prefixed_key, with_stack_key_parts};
+use lm9_opencode_ui::virtual_key::{with_prefixed_key, with_stack_key_parts};
 use rune::{El, Tx, col, el, row, text};
 #[cfg(not(target_arch = "wasm32"))]
 use rune_psychoscript::Script;
@@ -81,7 +81,7 @@ pub(in crate::plugin_host) fn render_opt_lazy_impl(app: &App, p: &Pal, i: usize,
     struct DarkGuard<'a>(&'a std::cell::Cell<bool>, bool);
     impl Drop for DarkGuard<'_> { fn drop(&mut self) { self.0.set(self.1); } }
     let prev_dark = plugins.dark.replace(p.dark);
-    let _dark = opencode_ui::glass::is_active().then(|| DarkGuard(&plugins.dark, prev_dark));
+    let _dark = lm9_opencode_ui::glass::is_active().then(|| DarkGuard(&plugins.dark, prev_dark));
     let reduced_motion = *app.appearance_state.reduced_motion;
     let dep_stamp = {
         let reads = half.reads.borrow();
@@ -101,12 +101,12 @@ pub(in crate::plugin_host) fn render_opt_lazy_impl(app: &App, p: &Pal, i: usize,
     let vm_id = f.vm_id();
     (
         (half.surface_version(Some(vm)), vm_id, surface_epoch_for_key(surface)),
-        (p.theme, p.generation, p.dark, opencode_ui::glass::stamp(), reduced_motion),
+        (p.theme, p.generation, p.dark, lm9_opencode_ui::glass::stamp(), reduced_motion),
         (
-            opencode_ui::scroller::device_scale().to_bits(),
+            lm9_opencode_ui::scroller::device_scale().to_bits(),
             panel_scale,
-            opencode_ui::style::touch_controls(),
-            opencode_ui::style::hover_none(),
+            lm9_opencode_ui::style::touch_controls(),
+            lm9_opencode_ui::style::hover_none(),
             settings_layout,
         ),
         props_hash,
@@ -122,7 +122,7 @@ pub(in crate::plugin_host) fn render_opt_lazy_impl(app: &App, p: &Pal, i: usize,
         impl Drop for Restore { fn drop(&mut self) { FAILED.set(self.0); RENDER_DEPTH.set(self.1); } }
         let restore = Restore(FAILED.replace(false), RENDER_DEPTH.replace(RENDER_DEPTH.get() + 1));
         script.set_reduced_motion(reduced_motion);
-        opencode_ui::odometer::set_reduced_motion(reduced_motion);
+        lm9_opencode_ui::odometer::set_reduced_motion(reduced_motion);
         let props = build_props();
         let before = script.metrics().renders;
         #[cfg(not(target_arch = "wasm32"))]
@@ -271,8 +271,8 @@ fn hash_dep_unprobed(app: &App, plugins: &crate::plugin_host::PluginHost, dep: &
             (app.has_composer(), app.settings_open(), edit.focused, edit.is_composing()).hash(h);
         }
         cx::Dep::ComposerText => rune::Tracked::untracked(&app.composer).text.hash(h),
-        cx::Dep::Locale => opencode_i18n::locale().id().hash(h),
-        cx::Dep::NarrowReview(_) => (services::dep_version(app, dep), opencode_ui::style::a11y_active()).hash(h),
+        cx::Dep::Locale => lm9_opencode_i18n::locale().id().hash(h),
+        cx::Dep::NarrowReview(_) => (services::dep_version(app, dep), lm9_opencode_ui::style::a11y_active()).hash(h),
         other => services::dep_version(app, other).hash(h),
     }
 }
@@ -375,7 +375,7 @@ pub use super::slots::{
 #[allow(clippy::too_many_arguments)]
 pub(in crate::plugin_host) fn with_composer_pill_view<R>(
     app: &App, pl: &crate::plugin_host::Plugin, script: &dyn LiveVm, key: &'static str, session: &str, directory: &str, capture_runs: bool,
-    get_show: impl FnOnce() -> Option<JsFn>, f: impl FnOnce(&opencode_plugin_spec::ComposerPillView) -> R,
+    get_show: impl FnOnce() -> Option<JsFn>, f: impl FnOnce(&lm9_opencode_plugin_spec::ComposerPillView) -> R,
 ) -> Option<R> {
     super::slots::with_cached_composer_pill(app, pl, script, key, session, directory, capture_runs, get_show, |_, v| f(&v.view))
 }
@@ -404,7 +404,7 @@ pub fn server_row(app: &App, p: &Pal, key: &str, rec: &crate::plugin_host::Serve
         }
         return None;
     };
-    let health = crate::servers::health::get(&opencode_kit::servers::ServerKey::new(key));
+    let health = crate::servers::health::get(&lm9_opencode_kit::servers::ServerKey::new(key));
     let mut h = std::hash::DefaultHasher::new();
     (rec.id.as_str(), key).hash(&mut h);
     hash_health(health.as_ref(), &mut h);
@@ -415,8 +415,8 @@ pub fn server_row(app: &App, p: &Pal, key: &str, rec: &crate::plugin_host::Serve
     }))
 }
 
-fn hash_health(health: Option<&opencode_servers::health::Health>, h: &mut impl Hasher) {
-    use opencode_servers::health::{Health, ProbeResult};
+fn hash_health(health: Option<&lm9_opencode_servers::health::Health>, h: &mut impl Hasher) {
+    use lm9_opencode_servers::health::{Health, ProbeResult};
     match health {
         Some(Health::Probe(ProbeResult::Healthy { version, .. })) => (0u8, version.as_deref()).hash(h),
         Some(Health::Checking { managed: true }) => 1u8.hash(h),
@@ -428,8 +428,8 @@ fn hash_health(health: Option<&opencode_servers::health::Health>, h: &mut impl H
 
 /// A server's health as plugins read it (`ServerHealth`, `toPluginHealth`): it has no stages,
 /// so a server that isn't ready, or not checked yet, has none.
-pub fn health_data(health: Option<&opencode_servers::health::Health>) -> Data {
-    use opencode_servers::health::{Health, ProbeResult};
+pub fn health_data(health: Option<&lm9_opencode_servers::health::Health>) -> Data {
+    use lm9_opencode_servers::health::{Health, ProbeResult};
     match health {
         Some(Health::Probe(ProbeResult::Healthy { version, .. })) => map([("healthy", Data::Bool(true)), ("version", version.clone().map_or(Data::Nil, Data::String))]),
         Some(Health::Checking { managed: true }) => map([("healthy", Data::Bool(false)), ("checking", Data::Bool(true))]),
@@ -496,7 +496,7 @@ pub fn setting_rows(app: &App, p: &Pal, i: usize) -> Vec<(String, String, String
 
 /// The settings pages plugins add: on host page `page` as sections, or as pages of their own
 /// (`page` None), by key.
-fn page_specs(app: &App, page: Option<&str>) -> Vec<(usize, &'static str, opencode_plugin_spec::SettingsPageSpec, Option<JsFn>)> {
+fn page_specs(app: &App, page: Option<&str>) -> Vec<(usize, &'static str, lm9_opencode_plugin_spec::SettingsPageSpec, Option<JsFn>)> {
     each::<(), _>(app, |c| c.settings_pages.iter().map(|s| (s.key, s.spec.clone(), s.f("render").cloned())).collect())
         .into_iter()
         .filter(|(_, (_, spec, _))| spec.page.map(|p| p.as_str()) == page)
@@ -505,12 +505,12 @@ fn page_specs(app: &App, page: Option<&str>) -> Vec<(usize, &'static str, openco
 }
 
 /// What page `spec` of plugin `i` draws at the end of its header, when it draws anything.
-fn page_actions(app: &App, p: &Pal, i: usize, spec: &opencode_plugin_spec::SettingsPageSpec) -> Option<El> {
+fn page_actions(app: &App, p: &Pal, i: usize, spec: &lm9_opencode_plugin_spec::SettingsPageSpec) -> Option<El> {
     let f = rune::Tracked::untracked(&app.plugins).list[i].half.contribs.borrow().settings_pages.iter().find(|c| c.spec.id == spec.id).and_then(|c| c.f("renderActions").cloned())?;
     Some(with_prefixed_key("page-actions:", &spec.id, |surf| render(app, p, i, surf, &f, Data::Nil)))
 }
 
-fn page_body(app: &App, p: &Pal, i: usize, spec: &opencode_plugin_spec::SettingsPageSpec, f: &JsFn) -> El {
+fn page_body(app: &App, p: &Pal, i: usize, spec: &lm9_opencode_plugin_spec::SettingsPageSpec, f: &JsFn) -> El {
     let target = crate::settings::revealed_target_app(app);
     let mut h = std::hash::DefaultHasher::new();
     target.hash(&mut h);
@@ -543,11 +543,11 @@ pub fn settings_pages(app: &App, p: &Pal, page: &str) -> Vec<El> {
     want_asleep(app, &indices, true);
     let plugins = rune::Tracked::untracked(&app.plugins);
     let reduced_motion = *app.appearance_state.reduced_motion;
-    let scale_bits = opencode_ui::scroller::device_scale().to_bits();
-    let pointer = (opencode_ui::style::touch_controls(), opencode_ui::style::hover_none());
+    let scale_bits = lm9_opencode_ui::scroller::device_scale().to_bits();
+    let pointer = (lm9_opencode_ui::style::touch_controls(), lm9_opencode_ui::style::hover_none());
     let layout = (crate::settings::rows_wrap(), crate::settings::compact());
-    let pal_key = (p.theme, p.generation, p.dark, p.forced, p.readable, opencode_ui::readability::stamp());
-    let locale = opencode_i18n::locale().id();
+    let pal_key = (p.theme, p.generation, p.dark, p.forced, p.readable, lm9_opencode_ui::readability::stamp());
+    let locale = lm9_opencode_i18n::locale().id();
     let target = crate::settings::revealed_target_app(app);
     let reveal = crate::settings::reveal_stamp_app(app);
     found
@@ -585,7 +585,7 @@ pub fn settings_page_ids(app: &App) -> Vec<(String, bool)> {
     page_specs(app, None).into_iter().map(|(_, key, spec, _)| (key.to_owned(), spec.about == Some(true))).collect()
 }
 
-fn own_page(app: &App, key: &str) -> Option<(usize, &'static str, opencode_plugin_spec::SettingsPageSpec, Option<JsFn>)> {
+fn own_page(app: &App, key: &str) -> Option<(usize, &'static str, lm9_opencode_plugin_spec::SettingsPageSpec, Option<JsFn>)> {
     page_specs(app, None).into_iter().find(|(_, k, spec, _)| *k == key || spec.id == key)
 }
 
@@ -612,15 +612,15 @@ pub fn settings_page_icon(app: &App, key: &str) -> Option<rune::IconSource> {
 /// Error card with Reload shown when a plugin Settings page fails to render or its plugin errored.
 fn page_error_card(p: &Pal, id: &str, name: &str, why: Option<&str>) -> El {
     let plugin_id = id.to_owned();
-    let title = opencode_i18n::t!("rune.plugins.settingsError.title", name = name);
+    let title = lm9_opencode_i18n::t!("rune.plugins.settingsError.title", name = name);
     let desc = why
         .filter(|s| !s.is_empty())
         .map(str::to_owned)
-        .unwrap_or_else(|| opencode_i18n::t!("rune.plugins.settingsError.description").to_owned());
+        .unwrap_or_else(|| lm9_opencode_i18n::t!("rune.plugins.settingsError.description").to_owned());
     let btn =
         with_prefixed_key("plugin-page-reload-", id, |k| row().key(k))
         .role("button")
-        .label(opencode_i18n::t!("rune.plugins.reload"))
+        .label(lm9_opencode_i18n::t!("rune.plugins.reload"))
         .h(28.0)
         .px(10.0)
         .center()
@@ -638,7 +638,7 @@ fn page_error_card(p: &Pal, id: &str, name: &str, why: Option<&str>) -> El {
                 reload_plugin(app, idx);
             }
         })
-        .child(text(opencode_i18n::t!("rune.plugins.reload")).font(UI_MED).color(p.text));
+        .child(text(lm9_opencode_i18n::t!("rune.plugins.reload")).font(UI_MED).color(p.text));
     crate::settings::settings_card(
         p,
         &format!("plugin-page-error-{id}"),
@@ -709,7 +709,7 @@ pub fn file_viewer(app: &App, p: &Pal, session: &str, directory: &str, path: &st
     }
     let (i, (key, spec, f)) = found.into_iter().find(|(i, _)| plugins.list[*i].running())?;
     let f = f?;
-    let abs_parts: [&str; 3] = if opencode_kit::path::is_absolute(path) {
+    let abs_parts: [&str; 3] = if lm9_opencode_kit::path::is_absolute(path) {
         [path, "", ""]
     } else {
         [directory.trim_end_matches(['/', '\\']), "/", path]

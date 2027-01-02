@@ -1,4 +1,4 @@
-import { containsDirectory } from "@opencode/util/path"
+import { containsDirectory } from "@lm9opencode/util/path"
 import { sql } from "drizzle-orm"
 import { Effect } from "effect"
 import type { DatabaseMigration } from "../migration.js"

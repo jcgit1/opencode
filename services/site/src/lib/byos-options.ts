@@ -20,16 +20,16 @@ import { providerLogo } from "~/lib/providers"
  */
 export const byosOptions = {
   leads: {
-    rows: "Use the subscriptions, API keys and local models you already have, or an OpenCode subscription.",
-    wall: "Log in with ChatGPT Plus or Pro, GitHub Copilot, SuperGrok or GitLab Duo, or connect any of 200+ providers with an API key. Or use an OpenCode subscription.",
+    rows: "Use the subscriptions, API keys and local models you already have, or an LM9 OpenCode subscription.",
+    wall: "Log in with ChatGPT Plus or Pro, GitHub Copilot, SuperGrok or GitLab Duo, or connect any of 200+ providers with an API key. Or use an LM9 OpenCode subscription.",
     names:
-      "Use the subscriptions and API keys you already have, or run models on your own machine. Or use an OpenCode subscription.",
+      "Use the subscriptions and API keys you already have, or run models on your own machine. Or use an LM9 OpenCode subscription.",
   },
   rows: {
     subscriptions: "Subscriptions",
     providers: "Providers",
     local: "Local",
-    opencode: "OpenCode",
+    opencode: "LM9 OpenCode",
     providersMore: "200+ through models.dev",
   },
   all: "All 200+ providers",
@@ -51,7 +51,7 @@ export const byosOptions = {
   // The same pages as Get started and the main nav link (lib/get-started.ts, links.ts).
   opencode: [
     { name: "Free models", href: docsUrl("/console/models/#free-models") },
-    { name: "OpenCode Go", href: "/console/go" },
-    { name: "OpenCode Models", href: "/console/models" },
+    { name: "LM9 OpenCode Go", href: "/console/go" },
+    { name: "LM9 OpenCode Models", href: "/console/models" },
   ],
 } as const

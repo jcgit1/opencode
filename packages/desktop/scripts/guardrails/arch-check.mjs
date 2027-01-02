@@ -41,62 +41,62 @@ const CORE_FORBID_UNSAFE = [
 const FEATURE_UNSAFE_ALLOWLIST = new Set(["egg", "office", "open-in"]);
 
 const CORE_ISOLATION = {
-  "opencode-kernel": new Set([
+  "lm9-opencode-kernel": new Set([
     "session-view",
     "terminal",
     "browser-pane",
     "office-preview",
-    "opencode-storage",
+    "lm9-opencode-storage",
   ]),
-  "opencode-runtime": new Set([
+  "lm9-opencode-runtime": new Set([
     "session-view",
     "terminal",
     "browser-pane",
     "office-preview",
-    "opencode-storage",
+    "lm9-opencode-storage",
   ]),
-  "opencode-ui": new Set([
+  "lm9-opencode-ui": new Set([
     "session-view",
-    "opencode-storage",
+    "lm9-opencode-storage",
     "terminal",
     "browser-pane",
     "office-preview",
-    "opencode-runtime",
+    "lm9-opencode-runtime",
   ]),
-  "opencode-code-view": new Set([
+  "lm9-opencode-code-view": new Set([
     "session-view",
-    "opencode-storage",
+    "lm9-opencode-storage",
     "terminal",
     "browser-pane",
     "office-preview",
-    "opencode-runtime",
+    "lm9-opencode-runtime",
   ]),
-  "opencode-pickers": new Set([
+  "lm9-opencode-pickers": new Set([
     "session-view",
     "rune-parts",
-    "opencode-storage",
+    "lm9-opencode-storage",
     "terminal",
     "browser-pane",
     "office-preview",
-    "opencode-runtime",
+    "lm9-opencode-runtime",
   ]),
   "session-view": new Set([
-    "opencode-pickers",
+    "lm9-opencode-pickers",
   ]),
-  "opencode-search": new Set([
+  "lm9-opencode-search": new Set([
     "session-view",
-    "opencode-ui",
-    "opencode-code-view",
-    "opencode-pickers",
-    "opencode-storage",
+    "lm9-opencode-ui",
+    "lm9-opencode-code-view",
+    "lm9-opencode-pickers",
+    "lm9-opencode-storage",
     "terminal",
     "browser-pane",
     "office-preview",
-    "opencode-runtime",
+    "lm9-opencode-runtime",
   ]),
-  "opencode-plugin-runtime": new Set([
+  "lm9-opencode-plugin-runtime": new Set([
     "session-view",
-    "opencode-storage",
+    "lm9-opencode-storage",
     "terminal",
     "browser-pane",
     "office-preview",
@@ -278,7 +278,7 @@ function needsFullResolve(adj, pkgById, wsMeta, wsByName, wsByDir) {
     if (!isSafeLocalPatch(root, patch, lock, wsByName, wsByDir, RUNE_CRATE_RE, wsFeats)) return true;
   }
   const searchWs = new Set();
-  const search = wsByName.get("opencode-search");
+  const search = wsByName.get("lm9-opencode-search");
   if (search) {
     searchWs.add(search.id);
     for (let i = 0, q = [search.id]; i < q.length; i++) {
@@ -377,7 +377,7 @@ for (const src of [...wsMeta.values()].sort((a, b) => a.name.localeCompare(b.nam
 
       // Rule 2: Zero cross-feature crate dependencies
       if (src.tier === "feature" && dst.tier === "feature" && dst.id !== src.id) {
-        const msg = `${src.manifestRel}: cross-feature dependency ${src.name} -> ${dst.name} via ${chain}; decouple via opencode-kernel`;
+        const msg = `${src.manifestRel}: cross-feature dependency ${src.name} -> ${dst.name} via ${chain}; decouple via lm9-opencode-kernel`;
         if (!checkException(exceptions, "cross-feature", src.name, dst.name, msg)) {
           errors.push(msg);
         }
@@ -394,8 +394,8 @@ for (const src of [...wsMeta.values()].sort((a, b) => a.name.localeCompare(b.nam
     }
 
     // Rule 2b (external): opencode-search must stay strictly free of rune / rune-* crates
-    if (src.name === "opencode-search" && RUNE_CRATE_RE.test(info.name)) {
-      const msg = `${src.manifestRel}: opencode-search must stay free of rune/UI dependencies (found ${info.name} via ${chain})`;
+    if (src.name === "lm9-opencode-search" && RUNE_CRATE_RE.test(info.name)) {
+      const msg = `${src.manifestRel}: lm9-opencode-search must stay free of rune/UI dependencies (found ${info.name} via ${chain})`;
       if (!checkException(exceptions, "isolation", src.name, info.name, msg)) {
         errors.push(msg);
       }
@@ -626,16 +626,16 @@ let appFieldStats = { direct: 0, wrappers: 0, wrapperSubfields: 0, effective: 0 
 // ── Rule 6: Unified web library (resolved from cargo metadata) ────────────────
 
 {
-  const web = wsByName.get("opencode-web");
+  const web = wsByName.get("lm9-opencode-web");
   if (!web) {
-    errors.push("apps/web/Cargo.toml: opencode-web missing from workspace members");
+    errors.push("apps/web/Cargo.toml: lm9-opencode-web missing from workspace members");
   } else {
     const webDeps = adj.get(web.id) ?? [];
     const hasDesktopNormal = webDeps.some(
-      (d) => wsMeta.get(d.wsId)?.name === "opencode-desktop" && d.kinds.has("normal"),
+      (d) => wsMeta.get(d.wsId)?.name === "lm9-opencode-desktop" && d.kinds.has("normal"),
     );
     if (!hasDesktopNormal) {
-      errors.push(`${web.manifestRel}: must have a normal dependency on opencode-desktop`);
+      errors.push(`${web.manifestRel}: must have a normal dependency on lm9-opencode-desktop`);
     }
     const dupFeatures = webDeps
       .filter((d) => wsMeta.get(d.wsId)?.tier === "feature")
@@ -643,7 +643,7 @@ let appFieldStats = { direct: 0, wrappers: 0, wrapperSubfields: 0, effective: 0 
       .sort();
     if (dupFeatures.length > 0) {
       errors.push(
-        `${web.manifestRel}: duplicates features/* dependencies (${dupFeatures.join(", ")}); depend on opencode-desktop instead`,
+        `${web.manifestRel}: duplicates features/* dependencies (${dupFeatures.join(", ")}); depend on lm9-opencode-desktop instead`,
       );
     }
   }
@@ -682,7 +682,7 @@ for (const feat of FEATURE_UNSAFE_ALLOWLIST) {
 for (const info of wsMeta.values()) {
   if (info.tier === "feature") {
     const dirName = info.relDir.split("/")[1];
-    const expected = `opencode-feature-${dirName}`;
+    const expected = `lm9-opencode-feature-${dirName}`;
     if (info.name !== expected) {
       errors.push(`${info.manifestRel}: feature crate name "${info.name}" must match "${expected}"`);
     }

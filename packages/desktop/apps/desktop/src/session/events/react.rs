@@ -66,7 +66,7 @@ impl App {
             // odometers / subagent chips) — each snaps on `Commit::Unprompted` otherwise. A Code
             // Mode script's nested calls arrive as `session.tool.progress`, so its "Ran N
             // commands" rolls only when progress animates too; a call that fails ends on
-            // `session.tool.failed` (`opencode_kit::model::transcript`, official `data.ts`).
+            // `session.tool.failed` (`lm9_opencode_kit::model::transcript`, official `data.ts`).
             let smooth = session_view::TimelineHost::smooth_timeline(self);
             let delivery_open = |kind: &str| {
                 e.done.inbox
@@ -118,7 +118,7 @@ impl App {
                     crate::queue::QueueHost::queue_ops(self).get(id),
                     &face.id,
                 );
-                tx.motion(opencode_ui::roll::SLIDE);
+                tx.motion(lm9_opencode_ui::roll::SLIDE);
                 Self::launch_visible_queue_row(&key, &face.face, &face.id, true, tx);
                 Some(face.row.clone())
             } else {
@@ -373,7 +373,7 @@ impl App {
         if ty.starts_with("shell.") {
             changed |= crate::subagents::shells::event(self, ty, data);
         }
-        if opencode_kit::model::is_job_event(ty) {
+        if lm9_opencode_kit::model::is_job_event(ty) {
             changed |= crate::subagents::jobs::event(self, ty, data);
         }
         if ty.starts_with("session.revert.") && !sid.is_empty() {

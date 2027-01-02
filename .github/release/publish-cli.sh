@@ -10,14 +10,14 @@ for target in darwin-arm64 darwin-x64 darwin-x64-baseline; do cli+=("$macos/open
 for target in windows-arm64 windows-x64 windows-x64-baseline; do cli+=("$windows/opencode-$target.zip"); done
 
 files=$(upload_files "${cli[@]}")
-publish_update cli npm '{"package": "@opencode/cli"}'
-publish_update cli opencode "$(jq -n --argjson files "$files" '{files: $files}')"
+publish_update cli npm '{"package": "@lm9opencode/cli"}'
+publish_update cli lm9-opencode "$(jq -n --argjson files "$files" '{files: $files}')"
 
-if [ "$OPENCODE_CHANNEL" != latest ]; then
+if [ "$LM9_OPENCODE_CHANNEL" != latest ]; then
   node=()
-  for target in linux-arm64 linux-x64; do node+=("$archives/opencode2-node-$target.tar.gz"); done
-  for target in darwin-arm64 windows-arm64 windows-x64; do node+=("$archives/opencode2-node-$target.zip"); done
+  for target in linux-arm64 linux-x64; do node+=("$archives/lm9-opencode2-node-$target.tar.gz"); done
+  for target in darwin-arm64 windows-arm64 windows-x64; do node+=("$archives/lm9-opencode2-node-$target.zip"); done
   files=$(upload_files "${node[@]}")
-  publish_update cli-node npm '{"package": "@opencode/cli-node"}'
-  publish_update cli-node opencode "$(jq -n --argjson files "$files" '{files: $files}')"
+  publish_update cli-node npm '{"package": "@lm9opencode/cli-node"}'
+  publish_update cli-node lm9-opencode "$(jq -n --argjson files "$files" '{files: $files}')"
 fi

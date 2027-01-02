@@ -21,9 +21,9 @@ use std::sync::mpsc::{Receiver, TryRecvError, channel};
 use std::task::Poll;
 use std::time::Duration;
 
-use opencode_kit::async_task::spawn_async;
-use opencode_kit::client::Server;
-use opencode_kit::persistent_pty::{PersistentPtySnapshot, attachment_id};
+use lm9_opencode_kit::async_task::spawn_async;
+use lm9_opencode_kit::client::Server;
+use lm9_opencode_kit::persistent_pty::{PersistentPtySnapshot, attachment_id};
 use rune_core::Waker;
 use rune_core::time::Instant;
 use wasm_bindgen::JsCast;

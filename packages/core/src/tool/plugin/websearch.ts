@@ -1,7 +1,7 @@
 export * as WebSearchTool from "./websearch.js"
 
-import type { Context } from "@opencode/plugin/effect/plugin"
-import { ToolFailure } from "@opencode/ai/effect"
+import type { Context } from "@lm9opencode/plugin/effect/plugin"
+import { ToolFailure } from "@lm9opencode/ai/effect"
 import { Effect, Schema, Semaphore } from "effect"
 import { HttpClientError } from "effect/http"
 import { Form } from "../../form.js"
@@ -17,7 +17,7 @@ const httpErrors = new Map([
   [401, "Web search authentication failed (HTTP 401)"],
 ])
 const hostedPaymentRequired =
-  "OpenCode Web Search requires payment (HTTP 402). Check workspace credits in OpenCode Console → Billing (https://opencode.ai/console) or choose another websearch.provider."
+  "LM9 OpenCode Web Search requires payment (HTTP 402). Check workspace credits in LM9 OpenCode Console → Billing (https://opencode.ai/console) or choose another websearch.provider."
 
 export const description = `Search the web using the user's selected search integration. Use this for current information beyond knowledge cutoff.
 
@@ -36,7 +36,7 @@ const Output = Schema.Array(
   }),
 )
 export const Plugin = {
-  id: "opencode.tool.websearch",
+  id: "lm9-opencode.tool.websearch",
   effect: Effect.fn("WebSearchTool.Plugin")(function* (ctx: Context) {
     const permission = yield* Permission.Service
     const forms = yield* Form.Service
@@ -84,7 +84,7 @@ export const Plugin = {
                           fields: [
                             {
                               key: "choice",
-                              description: "Allow OpenCode to search the web for up-to-date information?",
+                              description: "Allow LM9 OpenCode to search the web for up-to-date information?",
                               type: "string",
                               required: true,
                               custom: false,
@@ -174,7 +174,7 @@ export const Plugin = {
                 if (Schema.is(WebSearch.ProviderRequiredError)(error))
                   return new ToolFailure({
                     message:
-                      "No web search provider is configured. Sign in to OpenCode Console, connect a provider, or set a search API key (https://opencode.ai/docs/websearch).",
+                      "No web search provider is configured. Sign in to LM9 OpenCode Console, connect a provider, or set a search API key (https://opencode.ai/docs/websearch).",
                     error,
                   })
                 if (Schema.is(WebSearch.DisabledError)(error))
@@ -190,7 +190,7 @@ export const Plugin = {
                     ? `Web search failed: ${error.cause.message}`
                     : status === undefined
                       ? fallback
-                      : status === 402 && error.providerID === "opencode"
+                      : status === 402 && error.providerID === "lm9-opencode"
                         ? hostedPaymentRequired
                         : (httpErrors.get(status) ?? `Web search request failed (HTTP ${status})`),
                   error,

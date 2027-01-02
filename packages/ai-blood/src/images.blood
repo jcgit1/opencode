@@ -2,9 +2,9 @@
 /// (`namespace ai`, prefix `aii_`). Depends only on `std`, `src/schema.blood`,
 /// `src/poll.blood`, `src/media_common.blood`, and `src/transport.blood` (`caps: []`).
 ///
-/// Protocol notes aligned with upstream `@opencode/ai` image codecs and recordings:
+/// Protocol notes aligned with upstream `@lm9opencode/ai` image codecs and recordings:
 /// - `OpenAi`: `POST <base>/images/generations` and `/images/edits` (also used by
-///   OpenRouter, Vercel AI Gateway, Azure, DeepInfra, and OpenCode OpenAI routes).
+///   OpenRouter, Vercel AI Gateway, Azure, DeepInfra, and LM9 OpenCode OpenAI routes).
 ///   Decodes JSON `{ data: [{ b64_json | url, media_type?, mime_type?, revised_prompt? }],
 ///   output_format?, usage? }` (accepting both `input_tokens`/`output_tokens` and
 ///   `prompt_tokens`/`completion_tokens`/`cost`), `text/event-stream` responses
@@ -142,7 +142,7 @@ pub enum OpenAiImageInput {
 /// Normalized image generation or JSON edit request passed to `encode_image_request` and
 /// `build_image_request`. `GoogleInteractions` is always queued and emits `background: true` and
 /// `store: true`; all other protocols (including `Alibaba`) encode synchronous requests, matching
-/// upstream `@opencode/ai`.
+/// upstream `@lm9opencode/ai`.
 @derive(Eq, Show)
 pub struct ImageRequest {
     pub model: str,
@@ -1551,7 +1551,7 @@ pub fn build_image_request(
 
 /// Builds the outbound HTTP poll request for an async image job as a relative endpoint path
 /// (matching `build_video_poll_request`). Supports `GoogleInteractions` (`/interactions/<id>`)
-/// and (as a DashScope async-task extension matching the decoder, not in upstream `@opencode/ai`)
+/// and (as a DashScope async-task extension matching the decoder, not in upstream `@lm9opencode/ai`)
 /// `Alibaba` (`/tasks/<id>`, resolved against `.../api/v1`). Fails with `.Unsupported` on
 /// synchronous-only protocols even when `polling_url` is supplied. On supported protocols, a
 /// non-empty `polling_url` is returned trimmed in `path` without requiring `job_id`; otherwise a
@@ -1583,7 +1583,7 @@ pub fn build_image_poll_request(
 /// Builds the outbound HTTP cancel request for an async image job as a relative endpoint path
 /// (matching `build_video_cancel_request`). Supports `GoogleInteractions`
 /// (`POST /interactions/<id>/cancel`) and, as a DashScope async-task extension not in upstream
-/// `@opencode/ai`, `Alibaba` (`POST /tasks/<id>/cancel`, resolved against `.../api/v1`). Fails
+/// `@lm9opencode/ai`, `Alibaba` (`POST /tasks/<id>/cancel`, resolved against `.../api/v1`). Fails
 /// with `.Unsupported` on synchronous-only protocols and `.InvalidRequest` when the trimmed
 /// `job_id` is empty, `"."`, or `".."`.
 pub fn build_image_cancel_request(

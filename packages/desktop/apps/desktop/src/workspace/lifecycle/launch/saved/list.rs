@@ -11,7 +11,7 @@
 //! one it was started for. With none of those the window is what it was without the list: Home's
 //! setup card, not a list that shows and then gives way to it.
 //!
-//! OpenCode Desktop keeps no such copy: its window shows a splash until its server is ready
+//! LM9 OpenCode Desktop keeps no such copy: its window shows a splash until its server is ready
 //! (`packages/desktop/src/renderer/startup/machine.ts`), and Home's list shows placeholder rows
 //! while it loads (`packages/app/src/home/sessions/load-machine.ts`).
 //!
@@ -24,17 +24,17 @@
 #[cfg(not(target_arch = "wasm32"))]
 use std::sync::{Mutex, PoisonError};
 
-use opencode_kit::model::SessionInfo;
-use opencode_kit::servers::ServerKey;
-pub use opencode_runtime::saved_list::SavedList;
-use opencode_runtime::saved_list::{
+use lm9_opencode_kit::model::SessionInfo;
+use lm9_opencode_kit::servers::ServerKey;
+pub use lm9_opencode_runtime::saved_list::SavedList;
+use lm9_opencode_runtime::saved_list::{
     DecodedProject, decode, encode_payload, encode_sessions, materialize_projects,
 };
 
 use crate::App;
 
 /// Desktop's global storage name: what every window shares, all of it in the boot record.
-const GLOBAL: &str = "opencode.global.dat";
+const GLOBAL: &str = "lm9-opencode.global.dat";
 const KEY: &str = "rune.launch.list";
 /// Matches Home's visible root session cap (`HOME_SESSION_LIMIT = 64`, `packages/app/src/home/sessions/index.ts`).
 const SESSIONS: usize = crate::home_search::HOME_SESSION_LIMIT;

@@ -56,9 +56,9 @@ fn candidates(id: &str) -> Vec<PathBuf> {
         "zen" => &["Zen Browser", "zen.exe"],
         "librewolf" => &["LibreWolf", "librewolf.exe"],
         "floorp" => &["Ablaze Floorp", "floorp.exe"],
-        "opencode" => &["Programs", "OpenCode", "OpenCode.exe"],
-        "opencode-beta" => &["Programs", "OpenCode Beta", "OpenCode Beta.exe"],
-        "opencode-dev" => &["Programs", "OpenCode Dev", "OpenCode Dev.exe"],
+        "lm9-opencode" => &["Programs", "LM9 OpenCode", "LM9 OpenCode.exe"],
+        "lm9-opencode-beta" => &["Programs", "LM9 OpenCode Beta", "LM9 OpenCode Beta.exe"],
+        "lm9-opencode-dev" => &["Programs", "LM9 OpenCode Dev", "LM9 OpenCode Dev.exe"],
         _ => &[],
     };
     if parts.is_empty() {
@@ -85,9 +85,9 @@ fn candidates(id: &str) -> Vec<PathBuf> {
         "zen" => &["Zen", "Zen Browser"],
         "librewolf" => &["LibreWolf"],
         "floorp" => &["Floorp"],
-        "opencode" => &["OpenCode"],
-        "opencode-beta" => &["OpenCode Beta"],
-        "opencode-dev" => &["OpenCode Dev"],
+        "lm9-opencode" => &["LM9 OpenCode"],
+        "lm9-opencode-beta" => &["LM9 OpenCode Beta"],
+        "lm9-opencode-dev" => &["LM9 OpenCode Dev"],
         _ => &[],
     };
     let home = std::env::var_os("HOME")

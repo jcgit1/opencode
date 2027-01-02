@@ -1,4 +1,4 @@
-import { Device } from "@opencode/schema/device"
+import { Device } from "@lm9opencode/schema/device"
 import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiSchema, OpenApi } from "effect/http-api"
 import {

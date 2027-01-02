@@ -1,22 +1,22 @@
 ---
 title: "Cloudflare"
-description: "@opencode/sdk/workerd で Cloudflare Durable Object の内部で OpenCode を実行します。オブジェクトの SQLite ストレージを基盤にします。"
+description: "@lm9opencode/sdk/workerd で Cloudflare Durable Object の内部で LM9 OpenCode を実行します。オブジェクトの SQLite ストレージを基盤にします。"
 ---
 
-Cloudflare Durable Object 内では `@opencode/sdk/workerd` を使用します。このプロファイルは、インスタンスがメモリから解放された後も復旧できるよう、オブジェクトの SQLite ストレージに永続イベントを保存します。また、この環境で利用できないローカルファイルシステムやプロセスのサービスを置き換えます。
+Cloudflare Durable Object 内では `@lm9opencode/sdk/workerd` を使用します。このプロファイルは、インスタンスがメモリから解放された後も復旧できるよう、オブジェクトの SQLite ストレージに永続イベントを保存します。また、この環境で利用できないローカルファイルシステムやプロセスのサービスを置き換えます。
 
 ```sh
-bun add @opencode/sdk
+bun add @lm9opencode/sdk
 ```
 
 リクエストごとに作成するのではなく、Durable Object インスタンスの存続期間中 1 つのホストを保持します。
 
 ```ts
-import { OpenCodeWorkerd } from "@opencode/sdk/workerd"
+import { OpenCodeWorkerd } from "@lm9opencode/sdk/workerd"
 import myPlugin from "./my-plugin"
 
 export class OpenCodeDO {
-  private readonly opencode: Promise<OpenCodeWorkerd.Interface>
+  private readonly lm9-opencode: Promise<OpenCodeWorkerd.Interface>
 
   constructor(state: DurableObjectState) {
     this.opencode = state.blockConcurrencyWhile(() =>
@@ -29,7 +29,7 @@ export class OpenCodeDO {
   }
 
   async fetch() {
-    const opencode = await this.opencode
+    const lm9-opencode = await this.opencode
     return Response.json(await opencode.server.info())
   }
 }
@@ -45,7 +45,7 @@ constructor(state: DurableObjectState) {
 }
 ```
 
-Wrangler は `workerd` のパッケージ条件に基づき、Workerd で動作する OpenCode の実装を選びます。Cloudflare はクリーンアップを実行せずに Durable Object をメモリから解放することがあるため、`close()` が呼ばれなくても正しく動作する設計になっています。
+Wrangler は `workerd` のパッケージ条件に基づき、Workerd で動作する LM9 OpenCode の実装を選びます。Cloudflare はクリーンアップを実行せずに Durable Object をメモリから解放することがあるため、`close()` が呼ばれなくても正しく動作する設計になっています。
 
 ```jsonc title="wrangler.jsonc"
 {
@@ -55,7 +55,7 @@ Wrangler は `workerd` のパッケージ条件に基づき、Workerd で動作�
 
 ## 外向きのリクエストをルーティングする
 
-`fetch` を渡すと、OpenCode の外向きの HTTP リクエスト（OpenCode Console の設定、モデルリクエスト、Web フェッチと検索、well-known 設定、リモートの MCP サーバー）を、Service Binding などのカスタムハンドラー経由でルーティングできます。Code Mode のエージェントコードは引き続き `globalThis.fetch` を使用します。
+`fetch` を渡すと、LM9 OpenCode の外向きの HTTP リクエスト（LM9 OpenCode Console の設定、モデルリクエスト、Web フェッチと検索、well-known 設定、リモートの MCP サーバー）を、Service Binding などのカスタムハンドラー経由でルーティングできます。Code Mode のエージェントコードは引き続き `globalThis.fetch` を使用します。
 
 ```ts
 OpenCodeWorkerd.create({
@@ -69,11 +69,11 @@ OpenCodeWorkerd.create({
 
 ## カスタマイズ
 
-Worker にバンドルしたプラグインを登録して OpenCode のインスタンスをカスタマイズします。`OpenCodeWorkerd.create()` にプラグインを渡すと、エージェント、モデル、ツール、その他の動作をカスタマイズできます。
+Worker にバンドルしたプラグインを登録して LM9 OpenCode のインスタンスをカスタマイズします。`OpenCodeWorkerd.create()` にプラグインを渡すと、エージェント、モデル、ツール、その他の動作をカスタマイズできます。
 
 ```ts
-import { Plugin } from "@opencode/plugin"
-import { OpenCodeWorkerd } from "@opencode/sdk/workerd"
+import { Plugin } from "@lm9opencode/plugin"
+import { OpenCodeWorkerd } from "@lm9opencode/sdk/workerd"
 
 const plugin = Plugin.define({
   id: "customize-agent",

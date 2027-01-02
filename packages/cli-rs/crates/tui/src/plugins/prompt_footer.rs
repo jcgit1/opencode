@@ -1,10 +1,10 @@
 //! Prompt footer for session activity, hints, and status.
 
-use opencode_plugin::abi::interact::{Event, Handled};
-use opencode_plugin::abi::v2::{ContentRef, MountId, Node, Place, Source, Surface, SurfaceInput};
-use opencode_plugin::abi::{self, Absolute, Click, Layout, Placement, PromptInput, SlotInput, Span, Width, Wrap};
-use opencode_plugin::slot;
-use opencode_tui_ui::locale::{string_width, truncate_width};
+use lm9_opencode_plugin::abi::interact::{Event, Handled};
+use lm9_opencode_plugin::abi::v2::{ContentRef, MountId, Node, Place, Source, Surface, SurfaceInput};
+use lm9_opencode_plugin::abi::{self, Absolute, Click, Layout, Placement, PromptInput, SlotInput, Span, Width, Wrap};
+use lm9_opencode_plugin::slot;
+use lm9_opencode_tui_ui::locale::{string_width, truncate_width};
 use unicode_width::UnicodeWidthStr;
 
 use super::goal::{self, Goal, Goals};
@@ -15,7 +15,7 @@ use crate::prelude::*;
 use crate::subagents::Busy;
 
 /// The footer's plugin ID; the host answers it reads it answers no other plugin.
-pub(crate) const ID: &str = "opencode.prompt.footer";
+pub(crate) const ID: &str = "lm9-opencode.prompt.footer";
 
 pub fn plugin() -> abi::Plugin {
     abi::Plugin { id: ID, setup }
@@ -50,7 +50,7 @@ pub(crate) const AWAY: &str = "session.away.";
 /// background work, so the footer reserves width for the host-rendered pill while scrolled away.
 pub(crate) const STATUS: &str = "session.quiet_status.";
 /// The section in the sidebar that shows the usage the indicator would repeat.
-const CONTEXT: &str = "opencode.sidebar.context";
+const CONTEXT: &str = "lm9-opencode.sidebar.context";
 
 fn setup(setup: &mut abi::Setup) -> Result<(), String> {
     let goals = Rc::new(Goals::default());
@@ -443,7 +443,7 @@ fn view(model: &Model, session: &str) -> Node {
                     // The pie and the tokens light together, so the hover is the row's.
                     let image = Node::image(Source::Content(pie)).layout(cell);
                     let rest = text(numbers[1..].to_vec()).fg(if model.hovered { "text.base" } else { "text.muted" });
-                    let hover = opencode_plugin::abi::interact::Interact { hover_events: true, ..Default::default() };
+                    let hover = lm9_opencode_plugin::abi::interact::Interact { hover_events: true, ..Default::default() };
                     // The rings a change would show next, hidden, so the host has decoded them when they show.
                     let ahead = model.pie.1.iter().map(|ring| Node::image(Source::Content(*ring)).layout(cell));
                     let ahead = Node::row(ahead.collect()).visible(false);
@@ -639,7 +639,7 @@ impl Pies {
     /// that dims the footer closes.
     fn sync(
         pies: &mut Option<Pies>,
-        cx: &mut opencode_plugin::abi::v2::View<'_>,
+        cx: &mut lm9_opencode_plugin::abi::v2::View<'_>,
         glyphs: Glyphs,
         percent: Option<i64>,
         hovered: bool,

@@ -3,9 +3,9 @@
 //! draft. Focus leaving it for the draft keeps the preview to edit (`popover.close`); leaving
 //! it for anywhere else puts the draft back (`popover.dismiss`).
 
-use opencode_search::case_fold::{contains_fold, lower_query};
-use opencode_ui::popover::ViewportWindow;
-use opencode_ui::virtual_key::{with_prefixed_key, with_u64_key};
+use lm9_opencode_search::case_fold::{contains_fold, lower_query};
+use lm9_opencode_ui::popover::ViewportWindow;
+use lm9_opencode_ui::virtual_key::{with_prefixed_key, with_u64_key};
 use rune::{Color, Cx, El, TextStyle, Transition, Tx, col, el, row, text};
 use session_view::composer::composer_fill;
 use session_view::palette::{Elevate as _, Pal};
@@ -101,7 +101,7 @@ fn prepare_history_view<'a>(host: &'a dyn SuggestionsHost, p: &Pal, boundary: Op
     let active = list.active.id();
     let active_index = active.and_then(parse_history_id);
     let font = if host.shell_mode() { SHELL_TITLE } else { TITLE };
-    let lit = if opencode_ui::glass::is_active() { p.row_active } else if p.dark { Color::WHITE.alpha(0.10) } else { p.hover };
+    let lit = if lm9_opencode_ui::glass::is_active() { p.row_active } else if p.dark { Color::WHITE.alpha(0.10) } else { p.hover };
     let limit = max_height(boundary.unwrap_or(2.0 * 320.0), true, true);
     let list_h = (rows.len().max(1) as f32 * ROW_H).min(limit - 2.0 * PAD - 28.0);
     Some(PreparedHistory { rows, active, active_index, font, lit, list_h })
@@ -131,7 +131,7 @@ fn row_shell(p: &Pal, id: &str, title: String, font: TextStyle, is_active: bool,
 }
 
 fn frame_shell(p: &Pal, width: f32, list_h: f32, search: El, row_els: Vec<El>, windowed: bool) -> El {
-    let mut items = col().key("history-list").role("listbox").label_static(opencode_i18n::t!("ui.promptInput.history")).w_full();
+    let mut items = col().key("history-list").role("listbox").label_static(lm9_opencode_i18n::t!("ui.promptInput.history")).w_full();
     if row_els.is_empty() {
         items = items.child(
             row()
@@ -139,7 +139,7 @@ fn frame_shell(p: &Pal, width: f32, list_h: f32, search: El, row_els: Vec<El>, w
                 .h(28.0)
                 .px(8.0)
                 .center_y()
-                .child(text(opencode_i18n::t!("ui.promptInput.noMatchingItems")).font(UI).color(p.muted)),
+                .child(text(lm9_opencode_i18n::t!("ui.promptInput.noMatchingItems")).font(UI).color(p.muted)),
         );
     } else {
         items = items.children(row_els);
@@ -161,8 +161,8 @@ fn frame_shell(p: &Pal, width: f32, list_h: f32, search: El, row_els: Vec<El>, w
         .child(search)
         // `MenuScroll` (`editor.tsx:1314`).
         .child(scroller("history-scroll").bar(Bar::MenuScroll).build::<()>(p, viewport, items));
-    if opencode_ui::glass::is_active() {
-        opencode_ui::glass::apply(base, opencode_ui::glass::GlassTier::Popover)
+    if lm9_opencode_ui::glass::is_active() {
+        lm9_opencode_ui::glass::apply(base, lm9_opencode_ui::glass::GlassTier::Popover)
     } else {
         base.elevate(p.raised).fill(composer_fill(p))
     }
@@ -202,7 +202,7 @@ pub fn view<H: SuggestionsHost + 'static>(s: &H, p: &Pal, cx: &Cx<H>) -> Option<
         let id = format!("history:{entry_idx}");
         let pick = id.clone();
         let title = if title.is_empty() {
-            opencode_i18n::t!("ui.promptInput.history.contextOnly").to_owned()
+            lm9_opencode_i18n::t!("ui.promptInput.history.contextOnly").to_owned()
         } else {
             title.replace('\n', " ")
         };
@@ -218,8 +218,8 @@ pub fn view<H: SuggestionsHost + 'static>(s: &H, p: &Pal, cx: &Cx<H>) -> Option<
     let search = suggest_search::<H>(
         p,
         &s.suggest().search,
-        opencode_i18n::t!("ui.promptInput.history"),
-        opencode_i18n::t!("ui.promptInput.history.search"),
+        lm9_opencode_i18n::t!("ui.promptInput.history"),
+        lm9_opencode_i18n::t!("ui.promptInput.history.search"),
         active_key.as_deref(),
     );
     Some(frame_shell(p, width, prepared.list_h, search, row_els, window.is_some()).on_press(|_: &mut H| {}))

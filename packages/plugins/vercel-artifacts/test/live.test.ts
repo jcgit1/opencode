@@ -1,10 +1,10 @@
 import { describe, expect } from "bun:test"
 import { Effect, Layer } from "effect"
-import { Artifact } from "@opencode/core/artifact"
-import { Flag } from "@opencode/core/flag"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHost } from "@opencode/core/plugin/host"
-import { PluginPromise } from "@opencode/core/plugin/promise"
+import { Artifact } from "@lm9opencode/core/artifact"
+import { Flag } from "@lm9opencode/core/flag"
+import { Plugin } from "@lm9opencode/core/plugin"
+import { PluginHost } from "@lm9opencode/core/plugin/host"
+import { PluginPromise } from "@lm9opencode/core/plugin/promise"
 import { ArtifactConformance } from "../../../core/test/lib/artifact-conformance"
 import { testEffect } from "../../../core/test/lib/effect"
 import { PluginTestLayer } from "../../../core/test/plugin/fixture"
@@ -29,7 +29,7 @@ const start = Effect.fnUntraced(function* () {
   const host = yield* PluginHost.make(yield* Plugin.Service, "test")
   yield* PluginPromise.fromPromise(VercelArtifacts).effect({
     ...host,
-    options: { token, teamId: team, projectPrefix: "opencode-artifacts-test" },
+    options: { token, teamId: team, projectPrefix: "lm9-opencode-artifacts-test" },
   })
 })
 

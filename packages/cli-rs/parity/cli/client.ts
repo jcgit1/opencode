@@ -28,13 +28,13 @@ export function command(side: Side, args: string[]) {
       path.join(cli, "src/index.ts"),
       ...args,
     ]
-  return [process.env.OPENCODE_RS_BIN ?? path.join(rs, "target/debug/opencode-native"), ...args]
+  return [process.env.LM9_OPENCODE_RS_BIN ?? path.join(rs, "target/debug/opencode-native"), ...args]
 }
 
 // Builds the debug `opencode-native` (and the other debug binaries scenarios run) once per run, unless
-// OPENCODE_RS_BIN names a binary.
+// LM9_OPENCODE_RS_BIN names a binary.
 export async function buildRust(sides: Side[]) {
-  if (!sides.includes("rs") || process.env.OPENCODE_RS_BIN) return
+  if (!sides.includes("rs") || process.env.LM9_OPENCODE_RS_BIN) return
   // The package script `cargo` runs first: OpenTUI's native library for the pin, when it is missing.
   const proc = Bun.spawn(["bun", "run", "--silent", "cargo", "build", "--quiet", "-p", "opencode-cli", "--bins"], {
     cwd: rs,
@@ -47,7 +47,7 @@ export async function buildRust(sides: Side[]) {
 export type Sandbox = { root: string; cwd: string; env: Record<string, string> }
 
 // A temporary root with `home`, the XDG roots, `tmp`, and `work` (the working directory). The
-// environment starts empty, so no OPENCODE_* variable of the calling session leaks in.
+// environment starts empty, so no LM9_OPENCODE_* variable of the calling session leaks in.
 //
 // The root must not lie under the user's home: the TS server discovers `.agents`, `.claude`, and
 // `.opencode` in every ancestor of the working directory and watches them, so a sandbox under
@@ -83,15 +83,15 @@ export async function sandbox(env: Record<string, string> = {}): Promise<Sandbox
       PATH: process.env.PATH ?? "/usr/bin:/bin",
       LANG: "C.UTF-8",
       HOME: paths.home,
-      // The TS home for discovery and the global skill folders (`@opencode/util/global`).
-      OPENCODE_TEST_HOME: paths.home,
+      // The TS home for discovery and the global skill folders (`@lm9opencode/util/global`).
+      LM9_OPENCODE_TEST_HOME: paths.home,
       XDG_CONFIG_HOME: paths.config,
       XDG_DATA_HOME: paths.data,
       XDG_STATE_HOME: paths.state,
       XDG_CACHE_HOME: paths.cache,
       TMPDIR: paths.tmp,
-      OPENCODE_CLI_NAME: "opencode",
-      OPENCODE_DISABLE_AUTOUPDATE: "1",
+      LM9_OPENCODE_CLI_NAME: "opencode",
+      LM9_OPENCODE_DISABLE_AUTOUPDATE: "1",
       ...env,
     },
   }

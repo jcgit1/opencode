@@ -10,13 +10,13 @@
 
 use std::sync::Arc;
 
-use opencode_feature_tab_preview::preview;
-use opencode_feature_timeline_extras::agent_rows::{self, Run};
-use opencode_feature_timeline_extras::todos::{self, Todo};
-use opencode_kit::model::ToolStatus;
+use lm9_opencode_feature_tab_preview::preview;
+use lm9_opencode_feature_timeline_extras::agent_rows::{self, Run};
+use lm9_opencode_feature_timeline_extras::todos::{self, Todo};
+use lm9_opencode_kit::model::ToolStatus;
 #[cfg(all(not(target_arch = "wasm32"), feature = "stories"))]
-use opencode_kit::model::Transcript;
-use opencode_ui::palette::Pal;
+use lm9_opencode_kit::model::Transcript;
+use lm9_opencode_ui::palette::Pal;
 use rune::{Cx, El, Tx};
 use serde_json::Value;
 use session_view::ChangedFile;

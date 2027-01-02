@@ -1,4 +1,4 @@
-//! OpenCode-specific `rune_update` configuration: dual-protocol `AnomalyFeed`
+//! LM9 OpenCode-specific `rune_update` configuration: dual-protocol `AnomalyFeed`
 //! (`anoma.ly/release` and `opencode.ai/update`), trust policies, and host hooks.
 
 use std::sync::Arc;
@@ -18,39 +18,39 @@ use rune_update::trust::{MacTeamPolicy, SignatureMode, TrustPolicy, WindowsPubli
 use crate::config_os::{linux_package_name, linux_wm_class};
 
 /// Channel bundle IDs eligible for macOS team updates (`packages/desktop/src/main/identity.ts`).
-pub const TEAM_BUNDLE_ID: &str = match option_env!("OPENCODE_RUNE_BUILD_CHANNEL") {
+pub const TEAM_BUNDLE_ID: &str = match option_env!("LM9_OPENCODE_RUNE_BUILD_CHANNEL") {
     Some(ch) if matches!(ch.as_bytes(), b"stable") => "ai.opencode.desktop",
     Some(ch) if matches!(ch.as_bytes(), b"beta") => "anomaly.opencode-rune.beta",
     _ => "ai.opencode.desktop.dev",
 };
 
 const MAC_SIGNING_TEAM: &str = "5NZ4Q7NXJ4";
-pub(crate) const LEGACY_ENV_PREFIX: &str = "OPENCODE_UPDATE";
-const HELPER_PREFIX: &str = "opencode-update-helper-";
+pub(crate) const LEGACY_ENV_PREFIX: &str = "LM9_OPENCODE_UPDATE";
+const HELPER_PREFIX: &str = "lm9-opencode-update-helper-";
 
 pub(crate) const GUI_EXE_NAMES: &[&str] = &[
-    "OpenCode",
-    "OpenCode Dev",
-    "opencode-desktop",
-    "opencode-dev",
-    "opencode-dev-local",
-    "opencode-rune",
+    "LM9 OpenCode",
+    "LM9 OpenCode Dev",
+    "lm9-opencode-desktop",
+    "lm9-opencode-dev",
+    "lm9-opencode-dev-local",
+    "lm9-opencode-rune",
 ];
 
 pub(crate) const EXCLUDED_SIBLING_BINARIES: &[&str] = &[
-    "opencode-cli",
-    "opencode-pty",
-    "opencode-browser-engine",
-    "opencode-office-engine",
+    "lm9-opencode-cli",
+    "lm9-opencode-pty",
+    "lm9-opencode-browser-engine",
+    "lm9-opencode-office-engine",
 ];
 
 #[cfg(any(target_os = "macos", target_os = "linux"))]
 pub(crate) const PREWARM_DATA_FILES: &[&str] = &[
-    "opencode.sqlite",
-    "opencode.sqlite-wal",
-    "opencode.sqlite-shm",
-    "opencode.sqlite-boot",
-    "opencode.sqlite-handoff",
+    "lm9-opencode.sqlite",
+    "lm9-opencode.sqlite-wal",
+    "lm9-opencode.sqlite-shm",
+    "lm9-opencode.sqlite-boot",
+    "lm9-opencode.sqlite-handoff",
 ];
 
 /// A trimmed non-empty environment variable value.
@@ -68,23 +68,23 @@ pub(crate) fn debug_feed() -> Option<String> {
     }
     #[cfg(any(target_os = "macos", target_os = "linux"))]
     {
-        env("OPENCODE_RUNE_UPDATE_FEED").or_else(|| env("OPENCODE_RUNE_RELEASE_URL"))
+        env("LM9_OPENCODE_RUNE_UPDATE_FEED").or_else(|| env("LM9_OPENCODE_RUNE_RELEASE_URL"))
     }
     #[cfg(not(any(target_os = "macos", target_os = "linux")))]
     {
-        env("OPENCODE_RUNE_UPDATE_FEED")
+        env("LM9_OPENCODE_RUNE_UPDATE_FEED")
     }
 }
 
 #[cfg(target_os = "macos")]
 pub(crate) fn debug_skip_gatekeeper() -> bool {
-    cfg!(debug_assertions) && env("OPENCODE_RUNE_SKIP_GATEKEEPER").as_deref() == Some("1")
+    cfg!(debug_assertions) && env("LM9_OPENCODE_RUNE_SKIP_GATEKEEPER").as_deref() == Some("1")
 }
 
 pub(crate) fn harness_opt_in() -> bool {
-    let update_feed = env("OPENCODE_RUNE_UPDATE_FEED");
-    let release_url = env("OPENCODE_RUNE_RELEASE_URL");
-    let allow = env("OPENCODE_RUNE_ALLOW_HARNESS_UPDATES");
+    let update_feed = env("LM9_OPENCODE_RUNE_UPDATE_FEED");
+    let release_url = env("LM9_OPENCODE_RUNE_RELEASE_URL");
+    let allow = env("LM9_OPENCODE_RUNE_ALLOW_HARNESS_UPDATES");
     rune_update::policy::opt_in_active(
         cfg!(debug_assertions),
         cfg!(any(target_os = "macos", target_os = "linux")),
@@ -99,10 +99,10 @@ const NIX_MACOS_BUNDLE_ID_TAG: &[u8] = b"<string>ai.opencode.desktop.nix</string
 #[cfg(target_os = "macos")]
 const INFO_PLIST_MAX_BYTES: u64 = 16 * 1024;
 
-/// True when `OPENCODE_DISABLE_AUTOUPDATE` is set to `1` or `true` (case-insensitive),
+/// True when `LM9_OPENCODE_DISABLE_AUTOUPDATE` is set to `1` or `true` (case-insensitive),
 /// matching `packages/cli/src/services/updater.ts`.
 pub(crate) fn env_autoupdate_disabled() -> bool {
-    env("OPENCODE_DISABLE_AUTOUPDATE").is_some_and(|v| v == "1" || v.eq_ignore_ascii_case("true"))
+    env("LM9_OPENCODE_DISABLE_AUTOUPDATE").is_some_and(|v| v == "1" || v.eq_ignore_ascii_case("true"))
 }
 
 #[cfg(unix)]
@@ -191,7 +191,7 @@ fn is_unified_service(service_base: &str) -> bool {
 fn effective_build_channel() -> &'static str {
     let ch = crate::build_channel();
     if ch == "local" {
-        option_env!("OPENCODE_RUNE_BUILD_CHANNEL")
+        option_env!("LM9_OPENCODE_RUNE_BUILD_CHANNEL")
             .filter(|s| !s.is_empty())
             .unwrap_or(ch)
     } else {
@@ -216,7 +216,7 @@ fn wire_channel_for<'a>(service_base: &str, feed_channel: &'a str) -> &'a str {
 }
 
 fn initial_delay() -> Duration {
-    env("OPENCODE_RUNE_UPDATE_INITIAL_DELAY_MS")
+    env("LM9_OPENCODE_RUNE_UPDATE_INITIAL_DELAY_MS")
         .and_then(|v| v.parse::<u64>().ok())
         .map_or(DEFAULT_INITIAL_DELAY, Duration::from_millis)
 }
@@ -225,7 +225,7 @@ fn manifest_timeout() -> Duration {
     #[cfg(debug_assertions)]
     if crate::build_channel() == "local"
         && let Some(ms) =
-            env("OPENCODE_RUNE_MANIFEST_TIMEOUT_MS").and_then(|s| s.parse::<u64>().ok())
+            env("LM9_OPENCODE_RUNE_MANIFEST_TIMEOUT_MS").and_then(|s| s.parse::<u64>().ok())
     {
         return Duration::from_millis(ms.max(50));
     }
@@ -253,7 +253,7 @@ fn bundle_id_for_os() -> String {
     }
 }
 
-/// Builds OpenCode's `rune_update::config::UpdaterConfig`.
+/// Builds LM9 OpenCode's `rune_update::config::UpdaterConfig`.
 pub(crate) fn build_updater_config() -> RuneUpdaterConfig {
     let service = active_service_url();
     let build_ch = BuildChannel::parse(crate::build_channel());
@@ -272,12 +272,12 @@ pub(crate) fn build_updater_config() -> RuneUpdaterConfig {
         .with_user_agent(user_agent)
         .with_manifest_timeout(manifest_timeout());
 
-    cfg.app_slug = "opencode-rune".to_owned();
+    cfg.app_slug = "lm9-opencode-rune".to_owned();
     cfg.bundle_id = bundle_id_for_os();
     cfg.initial_delay = initial_delay();
     cfg.check_interval = DEFAULT_CHECK_INTERVAL;
     cfg.auto_check = crate::auto_check_enabled();
-    cfg.auto_install_on_ready = env("OPENCODE_RUNE_AUTO_INSTALL_ON_READY").as_deref() == Some("1");
+    cfg.auto_install_on_ready = env("LM9_OPENCODE_RUNE_AUTO_INSTALL_ON_READY").as_deref() == Some("1");
     cfg.install_on_quit = crate::install_on_quit_enabled();
     cfg.updates_dir = crate::updates_dir();
     cfg.gui_exe_names = GUI_EXE_NAMES.iter().map(|s| (*s).to_owned()).collect();
@@ -355,19 +355,19 @@ pub(crate) fn build_feed(service: &str, feed_channel: &str) -> Arc<dyn Feed> {
     } else {
         AnomalyProtocol::Auto
     };
-    Arc::new(AnomalyFeed::new(service, "opencode", artifact, feed_channel).with_protocol(protocol))
+    Arc::new(AnomalyFeed::new(service, "lm9-opencode", artifact, feed_channel).with_protocol(protocol))
 }
 
 /// Parses a raw `rune-update` apply-failure string (`"Could not install <ver>: <why>"` on
 /// macOS/Linux or `"Failed to install update <ver>: <why>"` on Windows) and formats it once
-/// through OpenCode's localized `rune.updater.applyFailed` template.
+/// through LM9 OpenCode's localized `rune.updater.applyFailed` template.
 pub(crate) fn format_raw_apply_error(err: &str) -> Option<String> {
     let rest = err
         .strip_prefix("Could not install ")
         .or_else(|| err.strip_prefix("Failed to install update "))?;
     let (version, why) = rest.split_once(": ")?;
     Some(
-        opencode_i18n::t!(
+        lm9_opencode_i18n::t!(
             "rune.updater.applyFailed",
             version = version,
             why = crate::default_plain_error(why)
@@ -387,7 +387,7 @@ pub(crate) struct OpenCodeUpdateHooks;
 
 impl UpdateHooks for OpenCodeUpdateHooks {
     fn holds_profile(&self) -> ProfileLease {
-        match opencode_storage::holds_profile() {
+        match lm9_opencode_storage::holds_profile() {
             Some(true) => ProfileLease::Held,
             Some(false) => ProfileLease::NotHeld,
             None => ProfileLease::Unknown,

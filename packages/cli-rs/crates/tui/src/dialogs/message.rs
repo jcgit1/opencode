@@ -1,8 +1,8 @@
 //! Jump to, revert, copy, or fork from a user message.
 
-use opencode_api::generated::{SessionMessageAssistantContentItem, SessionMessageID, SessionRevertStageInput};
-use opencode_tui_ui::dialog::Dialogs;
-use opencode_tui_ui::select::Select;
+use lm9_opencode_api::generated::{SessionMessageAssistantContentItem, SessionMessageID, SessionRevertStageInput};
+use lm9_opencode_tui_ui::dialog::Dialogs;
+use lm9_opencode_tui_ui::select::Select;
 
 use crate::prelude::*;
 

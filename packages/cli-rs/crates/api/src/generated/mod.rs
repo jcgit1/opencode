@@ -3,7 +3,7 @@
 
 mod methods;
 
-pub use opencode_api_types::types;
+pub use lm9_opencode_api_types::types;
 pub use types::*;
 
 /// Endpoints in the generated client.

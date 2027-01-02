@@ -1,5 +1,5 @@
-use opencode_api::generated::{ModelInfo, ModelRef, ProviderID};
-use opencode_util::json_object;
+use lm9_opencode_api::generated::{ModelInfo, ModelRef, ProviderID};
+use lm9_opencode_util::json_object;
 use serde_json::{Value, json};
 
 use crate::catalog::{BUILTIN_COMMANDS, Catalog, find_model};

@@ -1,31 +1,31 @@
 import { describe, expect, test } from "bun:test"
-import { Agent } from "@opencode/core/agent"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { FileMutation } from "@opencode/core/file-mutation"
-import { FileWrite } from "@opencode/core/file-write"
-import { Flag } from "@opencode/core/flag"
-import { Formatter } from "@opencode/core/formatter"
-import { InstructionBuiltIns } from "@opencode/core/instructions/builtins"
-import { InstructionDiscovery } from "@opencode/core/instruction-discovery"
-import { Instructions } from "@opencode/core/instructions/index"
-import { Location } from "@opencode/core/location"
-import { Mcp } from "@opencode/core/mcp/index"
-import { Model } from "@opencode/core/model"
-import { AgentPlugin } from "@opencode/core/plugin/agent"
-import { Provider } from "@opencode/core/provider"
-import { ReferenceInstructions } from "@opencode/core/reference/instructions"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Session } from "@opencode/core/session"
-import { SessionContext } from "@opencode/core/session/context"
-import { SessionRunnerModel } from "@opencode/core/session/runner/model"
-import { SkillInstructions } from "@opencode/core/skill/instructions"
-import { Tool } from "@opencode/core/tool"
-import { modelTools } from "@opencode/core/tool/model-policy"
-import { EditTool } from "@opencode/core/tool/plugin/edit"
-import { PatchTool } from "@opencode/core/tool/plugin/patch"
-import { WriteTool } from "@opencode/core/tool/plugin/write"
-import { WebSearch } from "@opencode/core/websearch"
-import { LayerNode } from "@opencode/util/effect/layer-node"
+import { Agent } from "@lm9opencode/core/agent"
+import { AppNodeBuilder } from "@lm9opencode/core/effect/app-node-builder"
+import { FileMutation } from "@lm9opencode/core/file-mutation"
+import { FileWrite } from "@lm9opencode/core/file-write"
+import { Flag } from "@lm9opencode/core/flag"
+import { Formatter } from "@lm9opencode/core/formatter"
+import { InstructionBuiltIns } from "@lm9opencode/core/instructions/builtins"
+import { InstructionDiscovery } from "@lm9opencode/core/instruction-discovery"
+import { Instructions } from "@lm9opencode/core/instructions/index"
+import { Location } from "@lm9opencode/core/location"
+import { Mcp } from "@lm9opencode/core/mcp/index"
+import { Model } from "@lm9opencode/core/model"
+import { AgentPlugin } from "@lm9opencode/core/plugin/agent"
+import { Provider } from "@lm9opencode/core/provider"
+import { ReferenceInstructions } from "@lm9opencode/core/reference/instructions"
+import { AbsolutePath } from "@lm9opencode/core/schema"
+import { Session } from "@lm9opencode/core/session"
+import { SessionContext } from "@lm9opencode/core/session/context"
+import { SessionRunnerModel } from "@lm9opencode/core/session/runner/model"
+import { SkillInstructions } from "@lm9opencode/core/skill/instructions"
+import { Tool } from "@lm9opencode/core/tool"
+import { modelTools } from "@lm9opencode/core/tool/model-policy"
+import { EditTool } from "@lm9opencode/core/tool/plugin/edit"
+import { PatchTool } from "@lm9opencode/core/tool/plugin/patch"
+import { WriteTool } from "@lm9opencode/core/tool/plugin/write"
+import { WebSearch } from "@lm9opencode/core/websearch"
+import { LayerNode } from "@lm9opencode/util/effect/layer-node"
 import { Effect, Layer, Schema } from "effect"
 import { testEffect } from "./lib/effect"
 import { readInitial } from "./lib/instructions"
@@ -199,7 +199,7 @@ const setupContext = Effect.gen(function* () {
       description: "Move session",
       input: Schema.Struct({}),
       output: Schema.String,
-      options: { namespace: "opencode", codemode: { pinned: true } },
+      options: { namespace: "lm9-opencode", codemode: { pinned: true } },
       execute: () => Effect.succeed({ output: "moved" }),
     })
   })
@@ -242,7 +242,7 @@ describe("SessionContext.select model tool policy", () => {
       const gpt = yield* select("openai", "gpt-5")
       expect(names(gpt).join(",")).toBe("glob,grep,patch,read,shell,websearch,execute")
       expect(gpt.tools.definitions.find((tool) => tool.name === "read")?.description).toBe("Direct read")
-      expect(paths(gpt)).toEqual(["alpha.search", "opencode.session_move"])
+      expect(paths(gpt)).toEqual(["alpha.search", "lm9-opencode.session_move"])
     }),
   )
 
@@ -266,7 +266,7 @@ describe("SessionContext.select model tool policy", () => {
         const gptListings = codeModeListings(gpt.tools.codeModeCatalog!)
         expect(gptListings.map((entry) => entry.path)).toEqual([
           "alpha.search",
-          "opencode.session_move",
+          "lm9-opencode.session_move",
           "patch",
           "read",
           "shell",

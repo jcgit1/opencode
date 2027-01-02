@@ -1,12 +1,12 @@
 //! Connects the way the CLI does and prints the server version from `/api/info`.
 //!
-//! `cargo run -p opencode-service --example connect [-- --print-logs] [--server URL]
+//! `cargo run -p lm9-opencode-service --example connect [-- --print-logs] [--server URL]
 //! [--standalone] [--no-autostart]`. Without a running service it starts the TypeScript one
-//! (`OPENCODE_TS_BIN`, else `opencode`).
+//! (`LM9_OPENCODE_TS_BIN`, else `lm9-opencode`).
 
-use opencode_api::transport::Reqwest;
-use opencode_local::paths::Paths;
-use opencode_service::connect::{self, Env, Options};
+use lm9_opencode_api::transport::Reqwest;
+use lm9_opencode_local::paths::Paths;
+use lm9_opencode_service::connect::{self, Env, Options};
 use std::sync::Arc;
 
 #[tokio::main]

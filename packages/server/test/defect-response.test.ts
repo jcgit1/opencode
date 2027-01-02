@@ -1,8 +1,8 @@
 import path from "node:path"
 import { expect } from "bun:test"
-import { OpenCode } from "@opencode/client"
-import { Database } from "@opencode/core/database/database"
-import { Global } from "@opencode/util/global"
+import { LM9OpenCode } from "@lm9opencode/client"
+import { Database } from "@lm9opencode/core/database/database"
+import { Global } from "@lm9opencode/util/global"
 import { Context, Effect, Logger, References } from "effect"
 import { tempGlobalLayer } from "../../core/test/fixture/global"
 import { tmpdirScoped } from "../../core/test/fixture/tmpdir"
@@ -12,11 +12,11 @@ import { serveRoutes } from "./fixture/routes"
 const large = "x".repeat(60_000)
 
 const boot = Effect.gen(function* () {
-  const dir = yield* tmpdirScoped("opencode-defect-response-")
+  const dir = yield* tmpdirScoped("lm9-opencode-defect-response-")
   const server = yield* serveRoutes(
     {
       app: { version: "test" },
-      database: { path: path.join(dir.path, "opencode.db") },
+      database: { path: path.join(dir.path, "lm9-opencode.db") },
       models: { fetch: false },
       fs: { filewatcher: false },
     },
@@ -36,7 +36,7 @@ const boot = Effect.gen(function* () {
         })
         return { status: response.status, body: await response.text() }
       }),
-    api: OpenCode.make({
+    api: LM9OpenCode.make({
       baseUrl: "http://opencode.local",
       fetch: Object.assign(
         (input: string | URL | Request, init?: RequestInit) => server.handler(new Request(input, init)),

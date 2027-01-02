@@ -1,0 +1,39 @@
+[package]
+name = "lm9-opencode-ai-replay"
+description = "Cassette replay conformance harness for lm9-opencode-ai matching @lm9opencode/http-recorder"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[features]
+default = ["lm9-opencode-ai/full", "embedding", "decision", "baseten", "typesafe-ai"]
+baseten = ["lm9-opencode-ai/baseten"]
+decision = ["lm9-opencode-ai/decision"]
+embedding = ["lm9-opencode-ai/embedding"]
+experimental = ["lm9-opencode-ai/experimental"]
+typesafe-ai = ["lm9-opencode-ai/typesafe-ai"]
+websocket = ["lm9-opencode-ai/websocket"]
+
+
+[dependencies]
+lm9-opencode-ai.workspace = true
+base64.workspace = true
+bytes.workspace = true
+futures-util.workspace = true
+regex.workspace = true
+ring.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["test-util"] }
+url.workspace = true
+
+[dev-dependencies]
+tokio-tungstenite.workspace = true

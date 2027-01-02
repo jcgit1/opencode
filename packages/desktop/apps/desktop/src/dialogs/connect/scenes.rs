@@ -6,7 +6,7 @@
 
 use std::rc::Rc;
 
-use opencode_kit::integration::{Authorization, Method, MethodKind};
+use lm9_opencode_kit::integration::{Authorization, Method, MethodKind};
 
 use super::dialog::{ReturnTo, Step};
 use super::machine::{Catalog, Paste, Retry, Sel, Signin, State};
@@ -18,7 +18,7 @@ fn sel(method: Method) -> Sel { Sel { attempt: 2, catalog: Rc::new(Catalog { int
 fn connect(state: State) -> Step { Step::Connect { back: ReturnTo::Picker, copied: None, connect: state } }
 
 fn console_catalog() -> (Method, Method, Rc<Catalog>) {
-    let (device, key) = (oauth("device", "Sign in with OpenCode"), api_key_method());
+    let (device, key) = (oauth("device", "Sign in with LM9 OpenCode"), api_key_method());
     let catalog = Rc::new(Catalog { integration: None, methods: vec![device.clone(), key.clone()] });
     (device, key, catalog)
 }
@@ -72,14 +72,14 @@ fn single_models(s: &mut App) {
 
 /// Multi-provider Console workspace models (tests sticky provider headers + prefix strip).
 fn multi_models(s: &mut App) {
-    use opencode_feature_connect::{ProviderInfo, seed_catalogs};
-    use opencode_kit::integration::Integration;
+    use lm9_opencode_feature_connect::{ProviderInfo, seed_catalogs};
+    use lm9_opencode_kit::integration::Integration;
     seed_catalogs(
         s,
-        vec![Integration { id: "opencode".into(), name: "OpenCode".into(), ..Default::default() }],
+        vec![Integration { id: "lm9-opencode".into(), name: "LM9 OpenCode".into(), ..Default::default() }],
         vec![
-            ProviderInfo { id: "ws-openai".into(), name: "Acme / OpenAI".into(), integration: Some("opencode".into()) },
-            ProviderInfo { id: "ws-anthropic".into(), name: "Acme / Anthropic".into(), integration: Some("opencode".into()) },
+            ProviderInfo { id: "ws-openai".into(), name: "Acme / OpenAI".into(), integration: Some("lm9-opencode".into()) },
+            ProviderInfo { id: "ws-anthropic".into(), name: "Acme / Anthropic".into(), integration: Some("lm9-opencode".into()) },
         ],
     );
     s.composer_ext.pickers.catalog.mutate_models(|models| {
@@ -88,13 +88,13 @@ fn multi_models(s: &mut App) {
             scene_model("ws-anthropic", "Acme / Anthropic", "claude-sonnet", "Claude Sonnet", false, false),
         ]);
     });
-    super::preview_step(s, "opencode", Step::Models);
+    super::preview_step(s, "lm9-opencode", Step::Models);
 }
 
 /// Anthropic and Claude Agent, both still to connect: the list shows one row for the two.
 fn anthropic_and_claude(s: &mut App) {
-    use opencode_feature_connect::seed_catalogs;
-    use opencode_kit::integration::Integration;
+    use lm9_opencode_feature_connect::seed_catalogs;
+    use lm9_opencode_kit::integration::Integration;
     let claude = Method { kind: MethodKind::External, id: Some("claude-login".into()), label: Some("Claude Agent".into()), form: vec![] };
     let integration = |id: &str, name: &str, method| Integration { id: id.into(), name: name.into(), methods: vec![method], ..Default::default() };
     seed_catalogs(s, vec![integration("anthropic", "Anthropic", api_key_method()), integration("claude-agent", "Claude Agent", claude)], vec![]);
@@ -122,44 +122,44 @@ rune_register::register!(crate::scenes::SCENE_LIST: crate::scenes::Scene = [
     }),
     ("connect-console-start", |s| {
         let (_, _, catalog) = console_catalog();
-        super::preview_step(s, "opencode", connect(State::Choosing { attempt: 1, catalog }));
+        super::preview_step(s, "lm9-opencode", connect(State::Choosing { attempt: 1, catalog }));
     }),
     ("connect-console-key", |s| {
         let (_, key, catalog) = console_catalog();
         let sel = Sel { attempt: 1, catalog, method: 1, answer: None };
-        super::preview_step(s, "opencode", connect(State::Entering(sel, Signin::Key(key), None)));
+        super::preview_step(s, "lm9-opencode", connect(State::Entering(sel, Signin::Key(key), None)));
     }),
     ("connect-console-signin", |s| {
         let (method, _, catalog) = console_catalog();
         let sel = Sel { attempt: 1, catalog, method: 0, answer: None };
         let auth = browser_auth("con_console", "https://opencode.ai/console/device?user_code=ABCD-1234", "Confirm this code in your browser: ABCD-1234", false, None);
-        super::preview_step(s, "opencode", connect(State::Waiting(sel, Signin::Browser { method, auth, failed: false, paste: Paste::Unsupported })));
+        super::preview_step(s, "lm9-opencode", connect(State::Waiting(sel, Signin::Browser { method, auth, failed: false, paste: Paste::Unsupported })));
     }),
     ("connect-console-signin-failed", |s| {
         let (method, _, catalog) = console_catalog();
         let sel = Sel { attempt: 1, catalog, method: 0, answer: None };
         let auth = browser_auth("con_console", "https://opencode.ai/console/device?user_code=ABCD-1234", "Confirm this code in your browser: ABCD-1234", false, None);
-        super::preview_step(s, "opencode", connect(State::Waiting(sel, Signin::Browser { method, auth, failed: true, paste: Paste::Unsupported })));
+        super::preview_step(s, "lm9-opencode", connect(State::Waiting(sel, Signin::Browser { method, auth, failed: true, paste: Paste::Unsupported })));
     }),
     // An unfunded workspace with no Go and no providers of its own: after the sign-in's
-    // re-sync, OpenCode lists only free models (opencode-console#10374).
+    // re-sync, LM9 OpenCode lists only free models (lm9-opencode-console#10374).
     ("connect-console-unfunded", |s| {
-        use opencode_feature_connect::{CatalogRead, ConnectReply, SyncAfter, apply_reply};
-        use opencode_kit::integration::{Connection, Integration};
-        let method = oauth("device", "Sign in with OpenCode");
+        use lm9_opencode_feature_connect::{CatalogRead, ConnectReply, SyncAfter, apply_reply};
+        use lm9_opencode_kit::integration::{Connection, Integration};
+        let method = oauth("device", "Sign in with LM9 OpenCode");
         let signin = Signin::Key(method.clone());
-        super::preview_step(s, "opencode", connect(State::Refreshing(sel(method), signin)));
+        super::preview_step(s, "lm9-opencode", connect(State::Refreshing(sel(method), signin)));
         let credential = Connection { credential: true, id: "cred-personal".into(), label: "Personal".into(), method: "oauth".into(), status: None, identity: None };
         let read = CatalogRead {
-            integrations: Some(vec![Integration { id: "opencode".into(), name: "OpenCode".into(), connections: vec![credential], ..Default::default() }]),
-            providers: Some(serde_json::json!([{ "id": "opencode", "name": "Personal / OpenCode", "integrationID": "opencode" }])),
+            integrations: Some(vec![Integration { id: "lm9-opencode".into(), name: "LM9 OpenCode".into(), connections: vec![credential], ..Default::default() }]),
+            providers: Some(serde_json::json!([{ "id": "lm9-opencode", "name": "Personal / LM9 OpenCode", "integrationID": "lm9-opencode" }])),
             models: Some(serde_json::json!([
-                { "id": "big-pickle", "providerID": "opencode", "name": "Big Pickle", "cost": [{ "input": 0.0 }] },
-                { "id": "minimax-free", "providerID": "opencode", "name": "MiniMax M2.5 Free", "cost": [{ "input": 0.0 }] },
+                { "id": "big-pickle", "providerID": "lm9-opencode", "name": "Big Pickle", "cost": [{ "input": 0.0 }] },
+                { "id": "minimax-free", "providerID": "lm9-opencode", "name": "MiniMax M2.5 Free", "cost": [{ "input": 0.0 }] },
             ])),
             agents: None,
         };
-        let after = SyncAfter::RefreshConnection { dir: None, provider: "opencode".into(), session: 1, attempt: 2, tries: Some(20) };
+        let after = SyncAfter::RefreshConnection { dir: None, provider: "lm9-opencode".into(), session: 1, attempt: 2, tries: Some(20) };
         apply_reply(s, ConnectReply::CatalogsSynced { dir: None, read, after }, &mut rune::Tx::default());
     }),
     ("connect-browser", |s| {
@@ -168,15 +168,15 @@ rune_register::register!(crate::scenes::SCENE_LIST: crate::scenes::Scene = [
         super::preview_step(s, "poe", connect(State::Waiting(sel(method.clone()), Signin::Browser { method, auth, failed: false, paste: Paste::Unsupported })));
     }),
     ("connect-browser-device", |s| {
-        use opencode_feature_connect::seed_catalogs;
-        use opencode_kit::integration::Integration;
+        use lm9_opencode_feature_connect::seed_catalogs;
+        use lm9_opencode_kit::integration::Integration;
         let method = oauth("device", "Login with GitHub Copilot");
         seed_catalogs(s, vec![Integration { id: "github-copilot".into(), name: "GitHub Copilot".into(), methods: vec![method.clone()], ..Default::default() }], vec![]);
         let auth = browser_auth("con_copilot", "https://github.com/login/device", "Enter code: ABCD-1234", false, None);
         super::preview_step(s, "github-copilot", connect(State::Waiting(sel(method.clone()), Signin::Browser { method, auth, failed: false, paste: Paste::Unsupported })));
     }),
     ("connect-browser-paste", |s| {
-        use opencode_feature_connect::ConnectHost;
+        use lm9_opencode_feature_connect::ConnectHost;
         let method = oauth("google", "Sign in with Google (AI Ultra)");
         let auth = browser_auth("con_paste", "https://accounts.google.com/o/oauth2/v2/auth", "Complete Google sign-in in your browser.", true, None);
         super::preview_step(s, "google-ai-plan", connect(State::Waiting(sel(method.clone()), Signin::Browser { method, auth, failed: false, paste: Paste::Editing { open: Some(true), error: None } })));
@@ -211,32 +211,32 @@ rune_register::register!(crate::scenes::SCENE_LIST: crate::scenes::Scene = [
     ("chatgpt-workspace-usage-limit-copied", |s| preview_usage_limit(s, true, super::CopyStatus::Copied)),
     ("chatgpt-workspace-usage-limit-failed", |s| preview_usage_limit(s, true, super::CopyStatus::Failed)),
     ("connect-list", |s| {
-        use opencode_feature_connect::seed_catalogs;
-        use opencode_kit::integration::Integration;
+        use lm9_opencode_feature_connect::seed_catalogs;
+        use lm9_opencode_kit::integration::Integration;
         let item = |id: &str, name: &str| Integration { id: id.into(), name: name.into(), methods: vec![api_key_method()], ..Default::default() };
-        seed_catalogs(s, vec![item("opencode", "OpenCode"), item("openai", "OpenAI"), item("anthropic", "Anthropic"), item("google", "Google"), item("github-copilot", "GitHub Copilot")], vec![]);
+        seed_catalogs(s, vec![item("lm9-opencode", "LM9 OpenCode"), item("openai", "OpenAI"), item("anthropic", "Anthropic"), item("google", "Google"), item("github-copilot", "GitHub Copilot")], vec![]);
         super::open(s, None, false, &mut rune::Tx::default());
     }),
     ("unpaid-models", |s| {
         crate::scenes::open_scene(s);
-        s.composer_ext.pickers.catalog.set_provider_order(vec!["opencode".into()]);
+        s.composer_ext.pickers.catalog.set_provider_order(vec!["lm9-opencode".into()]);
         s.composer_ext.pickers.catalog.set_models(vec![
-            scene_model("opencode", "OpenCode", "big-pickle", "Big Pickle (free)", true, true),
-            scene_model("opencode", "OpenCode", "minimax-free", "MiniMax M2.5 Free", true, false),
+            scene_model("lm9-opencode", "LM9 OpenCode", "big-pickle", "Big Pickle (free)", true, true),
+            scene_model("lm9-opencode", "LM9 OpenCode", "minimax-free", "MiniMax M2.5 Free", true, false),
         ]);
         super::unpaid::preview(s);
     }),
     ("unpaid-models-connected", |s| {
-        use opencode_feature_connect::seed_catalogs;
-        use opencode_kit::integration::{Connection, Integration};
+        use lm9_opencode_feature_connect::seed_catalogs;
+        use lm9_opencode_kit::integration::{Connection, Integration};
         crate::scenes::open_scene(s);
         let cred = Connection { credential: true, id: "cred-personal".into(), label: "Personal".into(), method: "oauth".into(), status: None, identity: None };
         let item = |id: &str, name: &str, connections| Integration { id: id.into(), name: name.into(), connections, methods: vec![api_key_method()], ..Default::default() };
-        seed_catalogs(s, vec![item("opencode", "OpenCode", vec![cred]), item("openai", "OpenAI", vec![]), item("anthropic", "Anthropic", vec![]), item("google", "Google", vec![]), item("github-copilot", "GitHub Copilot", vec![])], vec![]);
-        s.composer_ext.pickers.catalog.set_provider_order(vec!["opencode".into()]);
+        seed_catalogs(s, vec![item("lm9-opencode", "LM9 OpenCode", vec![cred]), item("openai", "OpenAI", vec![]), item("anthropic", "Anthropic", vec![]), item("google", "Google", vec![]), item("github-copilot", "GitHub Copilot", vec![])], vec![]);
+        s.composer_ext.pickers.catalog.set_provider_order(vec!["lm9-opencode".into()]);
         s.composer_ext.pickers.catalog.set_models(vec![
-            scene_model("opencode", "OpenCode", "big-pickle", "Big Pickle (free)", true, true),
-            scene_model("opencode", "OpenCode", "minimax-free", "MiniMax M2.5 Free", true, false),
+            scene_model("lm9-opencode", "LM9 OpenCode", "big-pickle", "Big Pickle (free)", true, true),
+            scene_model("lm9-opencode", "LM9 OpenCode", "minimax-free", "MiniMax M2.5 Free", true, false),
         ]);
         super::unpaid::preview(s);
     }),

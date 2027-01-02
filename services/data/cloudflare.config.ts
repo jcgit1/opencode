@@ -16,7 +16,7 @@ export default defineConfig(({ mode }) => {
     // Anomaly
     accountId: stageAccount(current),
     worker: {
-      name: `opencode-data-${current}`,
+      name: `lm9-opencode-data-${current}`,
       compatibilityDate: "2026-07-25",
       // The Nitro server is built with node compatibility, which also copies string bindings into process.env
       // (packages/data/core/src/resource.ts).

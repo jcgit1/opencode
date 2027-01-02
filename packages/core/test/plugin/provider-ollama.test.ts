@@ -1,13 +1,13 @@
-import { Bus } from "@opencode/core/bus"
-import { Config } from "@opencode/core/config"
-import { Environment } from "@opencode/core/environment/index"
-import { Model } from "@opencode/core/model"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHost } from "@opencode/core/plugin/host"
-import { OllamaPlugin, make } from "@opencode/core/plugin/provider/ollama"
-import { ProviderPlugins } from "@opencode/core/plugin/provider"
-import { Provider } from "@opencode/core/provider"
-import { Document, Event, Info } from "@opencode/schema/config"
+import { Bus } from "@lm9opencode/core/bus"
+import { Config } from "@lm9opencode/core/config"
+import { Environment } from "@lm9opencode/core/environment/index"
+import { Model } from "@lm9opencode/core/model"
+import { Plugin } from "@lm9opencode/core/plugin"
+import { PluginHost } from "@lm9opencode/core/plugin/host"
+import { OllamaPlugin, make } from "@lm9opencode/core/plugin/provider/ollama"
+import { ProviderPlugins } from "@lm9opencode/core/plugin/provider"
+import { Provider } from "@lm9opencode/core/provider"
+import { Document, Event, Info } from "@lm9opencode/schema/config"
 import { describe, expect } from "bun:test"
 import { Duration, Effect, Layer, Schema } from "effect"
 import { eventually } from "../lib/eventually"
@@ -79,8 +79,8 @@ describe("OllamaPlugin", () => {
           const providers = yield* Provider.Service
           const modelState = yield* Model.Service
           const providerID = Provider.ID.make("ollama")
-          expect(OllamaPlugin.id).toBe("opencode.provider.ollama")
-          expect(ProviderPlugins.map((item) => item.id)).toContain("opencode.provider.ollama")
+          expect(OllamaPlugin.id).toBe("lm9-opencode.provider.ollama")
+          expect(ProviderPlugins.map((item) => item.id)).toContain("lm9-opencode.provider.ollama")
           yield* addPlugin(server.url.origin)
           const model = yield* eventually(
             modelState.get(providerID, Model.ID.make("gemma3:4b")),
@@ -91,7 +91,7 @@ describe("OllamaPlugin", () => {
             id: providerID,
             name: "Ollama",
             activation: "enabled",
-            package: "@opencode/ai/providers/openai-compatible",
+            package: "@lm9opencode/ai/providers/openai-compatible",
             settings: { baseURL: `${server.url.origin}/v1`, provider: "ollama", apiKey: "" },
           })
           expect(model).toMatchObject({

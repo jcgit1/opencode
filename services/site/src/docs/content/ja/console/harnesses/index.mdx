@@ -3,7 +3,7 @@ title: "harness"
 description: "他のコーディングエージェントや AI アプリから Console と Go のモデルを使用します。"
 ---
 
-Console は OpenCode 以外のコーディングエージェントでも使用できます。harness の接続先に Console のゲートウェイを指定し、API キーを設定すると、任意の有料モデルや Go のモデルを利用できます。料金は他のリクエストと同様にワークスペースに請求されます。
+Console は LM9 OpenCode 以外のコーディングエージェントでも使用できます。harness の接続先に Console のゲートウェイを指定し、API キーを設定すると、任意の有料モデルや Go のモデルを利用できます。料金は他のリクエストと同様にワークスペースに請求されます。
 
 | harness                                       | 従量課金 | Go       | MCP  |
 | --------------------------------------------- | -------- | -------- | ---- |
@@ -14,7 +14,7 @@ Console は OpenCode 以外のコーディングエージェントでも使用�
 | [Pi](/console/harnesses/pi)                   | 組み込み | 組み込み | 対応 |
 | [Raycast](/console/harnesses/raycast)         | 拡張機能 | 拡張機能 | 対応 |
 
-無料枠のチャットモデルは OpenCode 内でのみ利用できます。他の harness がこれらのモデルを要求すると、Console の API キーがあっても HTTP `403` が返ります。有料モデルまたは Go のサブスクリプションを使用してください。
+無料枠のチャットモデルは LM9 OpenCode 内でのみ利用できます。他の harness がこれらのモデルを要求すると、Console の API キーがあっても HTTP `403` が返ります。有料モデルまたは Go のサブスクリプションを使用してください。
 
 ## Console CLI
 
@@ -22,12 +22,12 @@ Console は OpenCode 以外のコーディングエージェントでも使用�
 
 | harness          | コマンド                                       |
 | ---------------- | ---------------------------------------------- |
-| Claude Code      | `npx @opencode/console setup claude-code`      |
-| Codex            | `npx @opencode/console setup codex`            |
-| Hermes           | `npx @opencode/console setup hermes`           |
-| OpenClaw         | `npx @opencode/console setup openclaw`         |
-| Pi               | `npx @opencode/console setup pi`               |
-| DeepSeek Harness | `npx @opencode/console setup deepseek-harness` |
+| Claude Code      | `npx @lm9opencode/console setup claude-code`      |
+| Codex            | `npx @lm9opencode/console setup codex`            |
+| Hermes           | `npx @lm9opencode/console setup hermes`           |
+| OpenClaw         | `npx @lm9opencode/console setup openclaw`         |
+| Pi               | `npx @lm9opencode/console setup pi`               |
+| DeepSeek Harness | `npx @lm9opencode/console setup deepseek-harness` |
 
 ブラウザで Console が開き、サインインを承認してワークスペースを選択します。その後、harness は次のものを利用できます。
 
@@ -40,7 +40,7 @@ CLI は harness とワークスペースを同期し続け、自身も更新し�
 Claude や ChatGPT のサブスクリプションなど、harness 自身のサインインとモデルを維持するには、`--keep-provider` を追加します。その場合も、harness はワークスペースのポリシー、MCP サーバー、スキル、指示を利用できます。Claude Code、Codex、Hermes、OpenClaw で使用できます。
 
 ```bash
-npx @opencode/console setup codex --keep-provider
+npx @lm9opencode/console setup codex --keep-provider
 ```
 
 harness を手動で設定する場合や、CLI が対応していない harness を使う場合は、API キーと以下のベース URL を使用します。
@@ -102,4 +102,4 @@ MCP に対応した harness は、Console MCP サーバーを通じてワーク�
 https://opencode.ai/console/mcp
 ```
 
-各 harness のページに追加方法が記載されています。OpenCode は、ワークスペースで有効になると `opencode_console` としてサーバーを自動的に追加し、初回使用時にブラウザからのサインインを求めます。
+各 harness のページに追加方法が記載されています。LM9 OpenCode は、ワークスペースで有効になると `opencode_console` としてサーバーを自動的に追加し、初回使用時にブラウザからのサインインを求めます。

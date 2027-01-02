@@ -22,7 +22,7 @@ export function startThemeSwitch(
   document.addEventListener("click", (event) => {
     if (!(event.target as Element).closest?.('[data-component="theme-toggle"] [data-slot="cycle"]')) return
     const next = themes[(themes.indexOf(site.dataset.theme as Theme) + 1) % 3]
-    localStorage.setItem("opencode-theme", next)
+    localStorage.setItem("lm9-opencode-theme", next)
     show(next)
   })
   return show

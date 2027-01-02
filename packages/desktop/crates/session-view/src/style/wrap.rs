@@ -6,7 +6,7 @@ use std::hash::{DefaultHasher, Hash, Hasher};
 use std::num::NonZeroU64;
 use std::rc::Rc;
 
-use opencode_kit::model::{Message, Part, ProseText, SharedStr, Transcript};
+use lm9_opencode_kit::model::{Message, Part, ProseText, SharedStr, Transcript};
 use rune::{El, Tx, col, el, icon, row};
 use rune_kit::MarkdownStyle;
 use rune_theme_opencode::icons as ic;
@@ -88,7 +88,7 @@ fn intern_scope(scope: &str) -> Rc<str> {
 
 /// Identifies the exact assistant text slice backing a streaming reply so `code_card` can resolve
 /// an open fenced block's text lazily on press instead of cloning the growing buffer every frame.
-/// Pinned to the part's [`opencode_kit::model::TextAppendProof`] epoch so any non-append rewrite
+/// Pinned to the part's [`lm9_opencode_kit::model::TextAppendProof`] epoch so any non-append rewrite
 /// between render and press is rejected instead of copying replaced text.
 #[derive(Clone)]
 pub(crate) struct CodeSourceRef {
@@ -614,7 +614,7 @@ fn code_card_inner(p: &Pal, card: El, c: &rune_kit::CodeFrame<'_>, m: &CodeCardM
         .pin(Some(-24.0), Some(-3.0), Some(-3.0), Some(-8.0))
         .clip_fade_linear(24.0, 0.0, 0.0, 8.0)
         .inert()
-        .child(el().w_full().h_full().radius(5.0).fill(if opencode_ui::glass::is_active() { p.bg_base } else { p.code_bg }));
+        .child(el().w_full().h_full().radius(5.0).fill(if lm9_opencode_ui::glass::is_active() { p.bg_base } else { p.code_bg }));
     let buttons = row()
         .key("code-actions")
         .gap(2.0)
@@ -637,7 +637,7 @@ fn code_card_inner(p: &Pal, card: El, c: &rune_kit::CodeFrame<'_>, m: &CodeCardM
 
 #[inline(never)]
 fn wrap_button_face(p: &Pal, wrapped: bool) -> El {
-    let label = if wrapped { opencode_i18n::t!("ui.message.unwrapLines") } else { opencode_i18n::t!("ui.message.wrapLines") };
+    let label = if wrapped { lm9_opencode_i18n::t!("ui.message.unwrapLines") } else { lm9_opencode_i18n::t!("ui.message.wrapLines") };
     row()
         .key("wrap").role("button").label(label).help(label).help_above()
         .size(24.0, 24.0).center().radius(6.0).focus_default(p).hover(p.hover).press(p.pressed)
@@ -747,7 +747,7 @@ fn copy_button<S: TimelineHost>(p: &Pal, done: bool, abs_index: usize, payload: 
         p,
         "copy",
         done,
-        opencode_i18n::t!("ui.message.copy"),
+        lm9_opencode_i18n::t!("ui.message.copy"),
         true,
         glyph,
         move |s| match &payload {

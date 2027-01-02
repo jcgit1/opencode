@@ -1,8 +1,8 @@
 //! Live Plugin DevTools / Inspector modal opened from Settings › Extensions › Plugins.
 //!
 //! State lives in an explicit state machine ([`InspectorState`]) inside an
-//! `opencode_kernel::Slot` registered by `PluginHostFeature` so `struct App` gains zero fields.
-//! Renders through `opencode_ui::widgets::sized_modal` with `DialogSize::Large`.
+//! `lm9_opencode_kernel::Slot` registered by `PluginHostFeature` so `struct App` gains zero fields.
+//! Renders through `lm9_opencode_ui::widgets::sized_modal` with `DialogSize::Large`.
 
 // `deny` instead of `forbid`: `split` uses `#[rune::split]` which expands `#[allow(unsafe_code)]`.
 #![deny(unsafe_code)]
@@ -11,13 +11,13 @@ mod split;
 
 use std::fmt::Write as _;
 
-use opencode_i18n::t;
-use opencode_ui::dialog::{DialogSize, TITLE};
-use opencode_ui::focus::FocusExt;
-use opencode_ui::palette::{Elevate as _, Pal, kit};
-use opencode_ui::style::UI_SMALL;
-use opencode_ui::virtual_key::{with_prefixed_key, with_u64_key};
-use opencode_ui::widgets::{BODY, DIALOG_CLOSE, Fit, button, dialog_window, sized_modal, status_dot};
+use lm9_opencode_i18n::t;
+use lm9_opencode_ui::dialog::{DialogSize, TITLE};
+use lm9_opencode_ui::focus::FocusExt;
+use lm9_opencode_ui::palette::{Elevate as _, Pal, kit};
+use lm9_opencode_ui::style::UI_SMALL;
+use lm9_opencode_ui::virtual_key::{with_prefixed_key, with_u64_key};
+use lm9_opencode_ui::widgets::{BODY, DIALOG_CLOSE, Fit, button, dialog_window, sized_modal, status_dot};
 use rune::{Cx, El, Key, KeyEvent, TextEdit, TextStyle, Tx, col, el, icon, row, rule, spacer, text};
 use rune_kit::{ButtonVariant, TextInput};
 use rune_psychoscript::LogLevel;
@@ -41,7 +41,7 @@ const MONO: TextStyle = UI_SMALL.mono().lh(18.0);
 const MONO_SMALL: TextStyle = TextStyle::new(11.0, 530.0).lh(16.0).mono().features("'tnum' 1");
 const SECTION_TITLE: TextStyle = TextStyle::new(12.0, 530.0).lh(16.0);
 
-pub(crate) static PLUGIN_INSPECTOR: opencode_kernel::Slot<InspectorSlot> = opencode_kernel::Slot::new();
+pub(crate) static PLUGIN_INSPECTOR: lm9_opencode_kernel::Slot<InspectorSlot> = lm9_opencode_kernel::Slot::new();
 
 /// Whether a scene requested automatic VM logs and REPL expressions once plugins finish booting.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -218,8 +218,8 @@ pub(in crate::plugin_host) fn dismiss_unloaded(app: &mut App, tx: &mut Tx) {
         return;
     }
     let _ = step(&mut app.kernel.slots.get_mut(&PLUGIN_INSPECTOR).state, InspectorEvent::Close);
-    for fx in app.kernel.step_overlay(opencode_kernel::OverlayEvent::Close(OVERLAY_ID)) {
-        if let opencode_kernel::OverlayEffect::Dismissed { restore_focus: Some(focus), .. } = fx {
+    for fx in app.kernel.step_overlay(lm9_opencode_kernel::OverlayEvent::Close(OVERLAY_ID)) {
+        if let lm9_opencode_kernel::OverlayEffect::Dismissed { restore_focus: Some(focus), .. } = fx {
             tx.return_focus(focus, tx.focus_visible());
         }
     }
@@ -289,14 +289,14 @@ fn run_effects(app: &mut App, effects: Vec<InspectorEffect>, mut tx: Option<&mut
             InspectorEffect::OverlayOpened { return_focus, focus_repl } => {
                 app.composer.focused = false;
                 crate::plugin_host::blur_fields(app);
-                opencode_kernel::AppOverlays::on_overlay_opened(app, OVERLAY_ID, return_focus);
+                lm9_opencode_kernel::AppOverlays::on_overlay_opened(app, OVERLAY_ID, return_focus);
                 if focus_repl && let Some(t) = tx.as_deref_mut() {
                     t.focus(REPL_INPUT_KEY, t.focus_visible());
                 }
             }
             InspectorEffect::OverlayClosed => {
-                for fx in app.kernel.step_overlay(opencode_kernel::OverlayEvent::Close(OVERLAY_ID)) {
-                    if let opencode_kernel::OverlayEffect::Dismissed { restore_focus: Some(focus), .. } = fx
+                for fx in app.kernel.step_overlay(lm9_opencode_kernel::OverlayEvent::Close(OVERLAY_ID)) {
+                    if let lm9_opencode_kernel::OverlayEffect::Dismissed { restore_focus: Some(focus), .. } = fx
                         && let Some(t) = tx.as_deref_mut()
                     {
                         t.return_focus(focus, t.focus_visible());
@@ -754,7 +754,7 @@ rune_register::register!(crate::scenes::SCENE_LIST: crate::scenes::Scene = [
             r#"console.log("Browser plugin VM ready")"#.to_owned(),
             r#"console.warn("Live heap & console stream active")"#.to_owned(),
         ];
-        let repl = vec![r#"({ plugin: "browser", contract: require("@opencode/plugin").contract, sum: 21 * 2 })"#.to_owned()];
+        let repl = vec![r#"({ plugin: "browser", contract: require("@lm9opencode/plugin").contract, sum: 21 * 2 })"#.to_owned()];
         dispatch(
             s,
             InspectorEvent::Open {

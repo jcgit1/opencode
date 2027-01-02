@@ -14,7 +14,7 @@ export function createTuiResolvedConfig(input: ResolvedInput = {}) {
     {
       ...input,
       experimental: { "new-designs": false, ...input.experimental },
-      theme: { name: "opencode-classic", ...input.theme },
+      theme: { name: "lm9-opencode-classic", ...input.theme },
     },
     { terminalSuspend: process.platform !== "win32", environment: {} },
   )

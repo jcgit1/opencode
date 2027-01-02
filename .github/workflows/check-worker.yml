@@ -1,6 +1,6 @@
 name: check-worker
 
-# Checks packages/worker (pure-Blood opencode-worker) on Linux and macOS.
+# Checks packages/worker (pure-Blood lm9-opencode-worker) on Linux and macOS.
 on:
   push:
     branches: [dev]

@@ -4,7 +4,7 @@
 // options popover + More tools submenu, Find in page bar, Refusal notices with 500 ms activation
 // delay, Device toolbar, plain-language error page, and new tab page.
 
-const plugin = require("@opencode/plugin");
+const plugin = require("@lm9opencode/plugin");
 
 let _extensions = null;
 function getExtensions() {
@@ -44,7 +44,7 @@ function settingsEntries(i18n, caps) {
             id: "settings-browser-links",
             title: i18n.T("settings.links.title"),
             description: i18n.T("settings.links.description"),
-            keywords: "links open system default browser opencode's browser web shift click",
+            keywords: "links open system default browser lm9-opencode's browser web shift click",
         },
         {
             id: "settings-browser-mute-agent",

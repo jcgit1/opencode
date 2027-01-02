@@ -22,7 +22,7 @@ curl -X POST "https://opencode.ai/inference/openai/v1/chat/completions" \
 
 Ersetze `<token>` durch einen [persönlichen API-Schlüssel](/console/api#personal-api-keys) oder einen
 [Schlüssel eines Service-Kontos](/console/api#service-accounts), der in der [Console](https://opencode.ai/console)
-erstellt wurde. Kostenpflichtige Modelle erfordern den Header. Chat-Modelle des Free-Tarifs sind nur aus OpenCode
+erstellt wurde. Kostenpflichtige Modelle erfordern den Header. Chat-Modelle des Free-Tarifs sind nur aus LM9 OpenCode
 heraus verfügbar; andere Clients erhalten HTTP `403`, selbst mit einem API-Schlüssel. Nutze aus anderen Clients
 kostenpflichtige Modelle oder ein [Go](/console/go)-Abo.
 
@@ -167,7 +167,7 @@ letzten Chunk.
   "prompt_tokens": 1200,
   "completion_tokens": 300,
   "cost": 0.00412,
-  "opencode": {
+  "lm9-opencode": {
     "billing_source": "balance",
     "list_cost": 0.00412,
     "tokens": { "input": 1200, "output": 300, "reasoning": 120, "cache_read": 8000, "cache_write_5m": 0, "cache_write_1h": 0 }
@@ -180,7 +180,7 @@ letzten Chunk.
 | `cost`                    | Betrag in US-Dollar, der von deinem Guthaben abgebucht wurde. `0` für kostenlose Modelle und für [Go](/console/go)-Nutzung innerhalb der Limits. Mit eigenem Anbieterschlüssel ist der Betrag eine Schätzung, sofern der Anbieter die Kosten nicht selbst meldet. Das Feld fehlt, wenn für das Modell kein Preis hinterlegt ist. |
 | `opencode.billing_source` | `free`, `balance`, `go`, `go-plus` oder `byok` (dein eigener Anbieterschlüssel).                                              |
 | `opencode.list_cost`      | In US-Dollar zum Preis des Modells, einschließlich Stoßzeiten und Preisen für langen Kontext.                                |
-| `opencode.estimated`      | `true`, wenn `cost` eine Schätzung zum Preis des Modells ist und kein von OpenCode berechneter Betrag. Wird nur mit deinem eigenen Anbieterschlüssel gesetzt. |
+| `opencode.estimated`      | `true`, wenn `cost` eine Schätzung zum Preis des Modells ist und kein von LM9 OpenCode berechneter Betrag. Wird nur mit deinem eigenen Anbieterschlüssel gesetzt. |
 | `opencode.allowance`      | Nur Go: wie viel die Anfrage auf deine [Nutzungslimits](/console/go#usage-limits) angerechnet wurde, in Dollar des Monatslimits des Tarifs. |
 | `opencode.tokens`         | Die Tokens, die dir berechnet wurden. `input` schließt Cache-Lesevorgänge und -Schreibvorgänge aus; `output` enthält `reasoning`. |
 

@@ -1,7 +1,7 @@
 // Lazily loaded Pair a device dialog (QR code, links, four-word code, countdown, address editor,
 // paired/cancelled states, and retry states). Deferred until the user opens the Pair a device dialog.
 
-const ui = require("@opencode/ui");
+const ui = require("@lm9opencode/ui");
 
 // `text-13-regular` as the page's alerts draw it.
 const ALERT = Object.freeze({

@@ -4,21 +4,21 @@ import fs from "fs/promises"
 import path from "path"
 import { Cause, Context, Deferred, Effect, Exit, Fiber, Layer, Option, Schema, Scope, Stream } from "effect"
 import { TestClock } from "effect/testing"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { AppProcess } from "@opencode/util/process"
-import { FSUtil } from "@opencode/util/fs-util"
-import { Git } from "@opencode/core/git"
-import { Bus } from "@opencode/core/bus"
-import { Environment, makeFiles, makeMemoryDriver } from "@opencode/core/environment/index"
-import { Location } from "@opencode/core/location"
-import { Workspace } from "@opencode/schema/workspace"
-import { AbsolutePath } from "@opencode/core/schema"
-import { State } from "@opencode/core/state"
-import { Vcs } from "@opencode/core/vcs"
-import { VcsGitPlugin } from "@opencode/core/plugin/vcs/git"
-import type { VcsDefinition, VcsDiffInput } from "@opencode/plugin/effect/vcs"
-import { FileSystem } from "@opencode/schema/filesystem"
-import { VcsEvent } from "@opencode/schema/vcs-event"
+import { LayerNode } from "@lm9opencode/util/effect/layer-node"
+import { AppProcess } from "@lm9opencode/util/process"
+import { FSUtil } from "@lm9opencode/util/fs-util"
+import { Git } from "@lm9opencode/core/git"
+import { Bus } from "@lm9opencode/core/bus"
+import { Environment, makeFiles, makeMemoryDriver } from "@lm9opencode/core/environment/index"
+import { Location } from "@lm9opencode/core/location"
+import { Workspace } from "@lm9opencode/schema/workspace"
+import { AbsolutePath } from "@lm9opencode/core/schema"
+import { State } from "@lm9opencode/core/state"
+import { Vcs } from "@lm9opencode/core/vcs"
+import { VcsGitPlugin } from "@lm9opencode/core/plugin/vcs/git"
+import type { VcsDefinition, VcsDiffInput } from "@lm9opencode/plugin/effect/vcs"
+import { FileSystem } from "@lm9opencode/schema/filesystem"
+import { VcsEvent } from "@lm9opencode/schema/vcs-event"
 import { git, initGit } from "./fixture/git"
 import { location } from "./fixture/location"
 import { tmpdirScoped } from "./fixture/tmpdir"
@@ -1363,7 +1363,7 @@ describe.concurrent("Vcs", () => {
         })
         expect(yield* git.history.branch(linked)).toBeUndefined()
         expect(
-          yield* Effect.promise(() => Bun.file(path.join(linked.gitDirectory, "opencode-review.json")).exists()),
+          yield* Effect.promise(() => Bun.file(path.join(linked.gitDirectory, "lm9-opencode-review.json")).exists()),
         ).toBeFalse()
         yield* Effect.gen(function* () {
           const vcs = yield* Vcs.Service
@@ -1381,21 +1381,21 @@ describe.concurrent("Vcs", () => {
           expect(yield* vcs.base()).toEqual({ name: "v2", ref: "refs/remotes/origin/v2", source: "reflog" })
         }).pipe(provide(linked.worktree, { git: true }))
         expect(
-          yield* Effect.promise(() => Bun.file(path.join(linked.gitDirectory, "opencode-review.json")).exists()),
+          yield* Effect.promise(() => Bun.file(path.join(linked.gitDirectory, "lm9-opencode-review.json")).exists()),
         ).toBeFalse()
         const fromHead = yield* git.worktree.create({
           repository,
           directory: AbsolutePath.make(path.join(directory, "from-head")),
         })
         expect(
-          yield* Effect.promise(() => Bun.file(path.join(fromHead.gitDirectory, "opencode-review.json")).exists()),
+          yield* Effect.promise(() => Bun.file(path.join(fromHead.gitDirectory, "lm9-opencode-review.json")).exists()),
         ).toBeFalse()
         const detached = yield* git.worktree.create({
           repository: fromHead,
           directory: AbsolutePath.make(path.join(directory, "detached-source")),
         })
         expect(
-          yield* Effect.promise(() => Bun.file(path.join(detached.gitDirectory, "opencode-review.json")).exists()),
+          yield* Effect.promise(() => Bun.file(path.join(detached.gitDirectory, "lm9-opencode-review.json")).exists()),
         ).toBeFalse()
       }),
     ),

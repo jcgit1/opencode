@@ -1,5 +1,5 @@
 import { NodeFileSystem } from "@effect/platform-node"
-import { Global } from "@opencode/util/global"
+import { Global } from "@lm9opencode/util/global"
 import { afterEach, beforeEach, expect, test } from "bun:test"
 import { Effect, FileSystem } from "effect"
 import fs from "node:fs/promises"
@@ -12,7 +12,7 @@ import { renderHelp } from "./fixture/help"
 
 let root = ""
 beforeEach(async () => {
-  root = await fs.mkdtemp(path.join(os.tmpdir(), "opencode-pair-remote-consent-"))
+  root = await fs.mkdtemp(path.join(os.tmpdir(), "lm9-opencode-pair-remote-consent-"))
 })
 afterEach(async () => {
   await fs.rm(root, { recursive: true, force: true })
@@ -111,9 +111,9 @@ test("pair --remote without a terminal fails before enabling anything, and help 
   expect(pair.exitCode).toBe(1)
   expect(pair.output).toBe(
     [
-      "This will expose your OpenCode server to the internet.",
+      "This will expose your LM9 OpenCode server to the internet.",
       "Traffic is end-to-end encrypted, and access is limited to paired devices and your server password.",
-      "To pair locally instead, run `opencode pair` without the --remote flag.",
+      "To pair locally instead, run `lm9-opencode pair` without the --remote flag.",
       "Run interactively or pass --yes to continue.",
       "",
     ].join(os.EOL),

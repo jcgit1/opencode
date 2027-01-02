@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test"
 import { EOL } from "node:os"
-import { renderUnicodeCompact } from "@opencode/util/qr"
+import { renderUnicodeCompact } from "@lm9opencode/util/qr"
 import { formatPairOutput, isFourWordCode, remoteWarning } from "../src/commands/handlers/pair"
 
 describe("isFourWordCode", () => {

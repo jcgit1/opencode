@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@opencode/util",
+  "name": "@lm9opencode/util",
   "version": "2.7.0",
   "type": "module",
   "license": "MIT",

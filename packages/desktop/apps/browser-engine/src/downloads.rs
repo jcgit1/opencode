@@ -1,7 +1,7 @@
 //! Page downloads for both human users and agent-driven tabs (`notes/review-rd-engine.md` §4):
 //!
 //! - **Human downloads** (`!agent_driven`) and explicit right-click **"Save image as…"**
-//!   (`SaveImage`) NEVER write to `opencode-page-downloads` and NEVER enter `BrowserTab.files`.
+//!   (`SaveImage`) NEVER write to `lm9-opencode-page-downloads` and NEVER enter `BrowserTab.files`.
 //!   Instead, the engine holds CEF's `BeforeDownloadCallback` and asks the host app
 //!   (`EngineMsg::DownloadSaveRequest`) to present a native OS Save dialog (`HostMsg::AnswerDownloadSave`),
 //!   rejecting any destination inside the engine profile or download staging directories.
@@ -40,8 +40,8 @@ use crate::prompts::TabPrompts;
 use crate::wire::{DownloadFile, DownloadState, EngineMsg};
 
 /// The default-context agent downloads folder name in the engine's profile.
-pub const DIR_NAME: &str = "opencode-page-downloads";
-/// Marker proving the engine created `opencode-page-downloads`.
+pub const DIR_NAME: &str = "lm9-opencode-page-downloads";
+/// Marker proving the engine created `lm9-opencode-page-downloads`.
 const MARKER: &str = ".opencode-page-downloads";
 /// Marker proving the engine created an isolated downloads `pid-<pid>` folder.
 const ISOLATED_MARKER: &str = ".opencode-isolated-downloads";
@@ -83,7 +83,7 @@ struct PendingSave {
 pub struct Downloads {
     /// Forbidden root directories that human `AnswerDownloadSave` paths must never land inside.
     forbidden_roots: Vec<PathBuf>,
-    /// `None` when `opencode-page-downloads` exists without our marker or cannot be created.
+    /// `None` when `lm9-opencode-page-downloads` exists without our marker or cannot be created.
     default_dir: Option<PathBuf>,
     /// Lazily initialized sibling directory `<lasting>-isolated-downloads/pid-<pid>` for isolated
     /// agent tabs (`RemoteServer`, `Private`) so isolated downloads never touch `<profile>`.
@@ -363,7 +363,7 @@ impl Downloads {
     }
 }
 
-/// Removes `profile`'s `opencode-page-downloads` folder only when it is not a symlink/reparse
+/// Removes `profile`'s `lm9-opencode-page-downloads` folder only when it is not a symlink/reparse
 /// point and holds our marker.
 pub fn remove_owned(profile: &Path) {
     let dir = profile.join(DIR_NAME);

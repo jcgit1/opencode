@@ -1,6 +1,6 @@
 export * as SessionSide from "./side.js"
 
-import { TextBoundary } from "@opencode/util/text-boundary"
+import { TextBoundary } from "@lm9opencode/util/text-boundary"
 import type { SessionMessage } from "./message.js"
 import type { SessionSchema } from "./schema.js"
 

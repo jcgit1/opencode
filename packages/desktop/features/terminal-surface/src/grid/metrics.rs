@@ -23,13 +23,13 @@ rune::tls::thread_local! {
 
 /// Puts installed family `name` (empty for none) before the terminal's default face.
 ///
-/// Delegates to `opencode_ui::terminal_font::resolve_custom` so built-ins borrow static literals,
+/// Delegates to `lm9_opencode_ui::terminal_font::resolve_custom` so built-ins borrow static literals,
 /// installed families canonicalize and deduplicate without a breaking entry cap, and unresolvable
 /// names fall back without leaking memory.
 pub fn set_custom_font(name: &str) {
-    CUSTOM.set(opencode_ui::terminal_font::resolve_custom(
+    CUSTOM.set(lm9_opencode_ui::terminal_font::resolve_custom(
         name,
-        opencode_ui::terminal_font::ResolveMode::Committed,
+        lm9_opencode_ui::terminal_font::ResolveMode::Committed,
     ));
 }
 
@@ -109,7 +109,7 @@ fn measure(choice: u8, style: TextStyle, scale: f32) -> MetricVal {
     let advance = rune::text::advance("MMMMMMMMMM", style) / 10.0;
     let advance = if advance > 1.0 { advance } else { (style.size * 0.6).max(6.0) };
     let cw = (advance * scale).round().max(1.0) / scale;
-    // OpenMono's font box (hhea 965 up, 220 down at 1000 UPM, `opencode#64797`), each side
+    // OpenMono's font box (hhea 965 up, 220 down at 1000 UPM, `lm9-opencode#64797`), each side
     // rounded as the canvas reports it; another face keeps its line height.
     let ch = if choice == 3 {
         let px = style.size * scale;

@@ -1,5 +1,5 @@
 //! Per-window split-web persistence ledger (`PersistLedger`), server-checkout origin, and
-//! server/session cleanup helpers for `opencode-feature-inbox`.
+//! server/session cleanup helpers for `lm9-opencode-feature-inbox`.
 //!
 //! Compiled strictly under `all(target_arch = "wasm32", rune_wasm_split)`. Holding `pending`,
 //! `committed`, and `any_failed` under one `Mutex` eliminates races between concurrent
@@ -8,9 +8,9 @@
 use std::collections::{HashMap, HashSet};
 use std::sync::{Mutex, Weak};
 
-use opencode_feature_inbox::send_failed::Sent;
-use opencode_kit::servers::ServerKey;
-use opencode_runtime::ContextFile;
+use lm9_opencode_feature_inbox::send_failed::Sent;
+use lm9_opencode_kit::servers::ServerKey;
+use lm9_opencode_runtime::ContextFile;
 use rune::Tracked;
 
 use crate::queue::split::{INBOX_SPLIT, ready_module};

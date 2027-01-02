@@ -1,8 +1,8 @@
 //! The radio cards of Settings › General's layout and navigation rows (`interface-mode.tsx`'s `ModeSketch` and `ModeCheck`, `interface-mode.css`;
-//! one style for both since opencode#65800): a 120 pt card whose window shows only its navigation and fades into the card's name.
+//! one style for both since lm9-opencode#65800): a 120 pt card whose window shows only its navigation and fades into the card's name.
 
-use opencode_ui::focus::FocusExt;
-use opencode_ui::palette::{Pal, kit};
+use lm9_opencode_ui::focus::FocusExt;
+use lm9_opencode_ui::palette::{Pal, kit};
 use rune::{Color, Direction, El, col, el, row, text};
 
 

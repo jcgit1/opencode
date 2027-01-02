@@ -19,11 +19,11 @@ body:
       required: false
 
   - type: input
-    id: opencode-version
+    id: lm9-opencode-version
     attributes:
-      label: OpenCode version
-      description: What version of OpenCode are you using?
-      placeholder: e.g., 2.6.7 (run opencode --version)
+      label: LM9 OpenCode version
+      description: What version of LM9 OpenCode are you using?
+      placeholder: e.g., 2.6.7 (run lm9-opencode --version)
     validations:
       required: true
 

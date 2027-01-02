@@ -13,8 +13,8 @@ use std::rc::{self, Rc};
 use std::sync::{Arc, OnceLock, Weak, mpsc};
 use std::time::Duration;
 
-use opencode_plugin_abi::interact::{self, Handled};
-use opencode_plugin_abi::{self as abi, v2};
+use lm9_opencode_plugin_abi::interact::{self, Handled};
+use lm9_opencode_plugin_abi::{self as abi, v2};
 use psychoscript::{HostError, HostFunction, HostResult, HostString, HostValue, Val};
 use serde::Serialize;
 use serde::de::DeserializeOwned;
@@ -27,7 +27,7 @@ use crate::current::{ChangedSlot, Current, Enter, EnterChanged, Slot};
 /// Maximum per-location entries kept for cached `models` / `providers` snapshots.
 const MAX_LOC_CACHE: usize = 8;
 
-/// The host-provided `opencode:plugin` module source.
+/// The host-provided `lm9-opencode:plugin` module source.
 pub(crate) const PRELUDE: &str = include_str!("prelude.js");
 
 /// The most of one `console.*` line the log keeps, in bytes of the plugin's text.
@@ -284,7 +284,7 @@ pub(crate) fn compile(sources: &crate::source::Sources, id: &str, entry: &str) -
     Compiled::new(sources, id, entry, PRELUDE, bindings(id))
 }
 
-/// The host functions `opencode:host` exports for the prelude, and the `console` global, for plugin `plugin_id`.
+/// The host functions `lm9-opencode:host` exports for the prelude, and the `console` global, for plugin `plugin_id`.
 pub(super) fn bindings(plugin_id: &str) -> HostBindings {
     let read = |&(name, f): &(&'static str, ReadFn)| {
         let read = vm::direct(move |args| f(CURRENT.with(Slot::get).read().map_err(located)?, args));
@@ -1135,7 +1135,7 @@ mod tests {
 
     #[test]
     fn script_stub_matches_bindings() {
-        let stub = include_str!("opencode-plugin.d.ts");
+        let stub = include_str!("lm9-opencode-plugin.d.ts");
         let reads = ts_interface_methods(stub, "export interface Read {");
         let host = ts_interface_methods(stub, "export interface Host extends Read {");
 
@@ -1144,13 +1144,13 @@ mod tests {
             EFFECTS.iter().map(|&(name, _)| name).chain(WAITS.iter().copied()).collect();
         assert_eq!(expected_reads.len(), READS.len(), "duplicate name in READS");
         assert_eq!(expected_host.len(), EFFECTS.len() + WAITS.len(), "duplicate name in EFFECTS + WAITS");
-        assert_eq!(reads, expected_reads, "Read interface in opencode-plugin.d.ts drifted from READS");
-        assert_eq!(host, expected_host, "Host interface in opencode-plugin.d.ts drifted from EFFECTS + WAITS");
+        assert_eq!(reads, expected_reads, "Read interface in lm9-opencode-plugin.d.ts drifted from READS");
+        assert_eq!(host, expected_host, "Host interface in lm9-opencode-plugin.d.ts drifted from EFFECTS + WAITS");
     }
 
     fn ts_interface_methods<'a>(stub: &'a str, header: &str) -> BTreeSet<&'a str> {
         let mut lines = stub.lines();
-        assert!(lines.any(|line| line.trim() == header), "missing `{header}` in opencode-plugin.d.ts");
+        assert!(lines.any(|line| line.trim() == header), "missing `{header}` in lm9-opencode-plugin.d.ts");
         let mut names = BTreeSet::new();
         for line in lines {
             if line == "  }" {

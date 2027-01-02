@@ -1,12 +1,12 @@
 //! Non-generic viewport pointer, drag, wheel, scrollbar, and quote handlers with thin `El`
 //! callback adapters.
 
-use opencode_ui::keymap::logo_held;
+use lm9_opencode_ui::keymap::logo_held;
 use rune::{
     Cursor, Drag, El, KeyEvent, Phase, PointerButton, PointerEvent, RegionToken, Tx, WakeKey,
     WheelEvent, el,
 };
-use opencode_ui::palette::Pal;
+use lm9_opencode_ui::palette::Pal;
 use terminal::{
     GhosttyKey, GridPoint, KeyInput, MouseBtn, MouseInput, MouseKind, ScrollOp, ScrollbarSnapshot,
     SelectionOp,

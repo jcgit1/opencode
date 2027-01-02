@@ -97,21 +97,21 @@ function writeNulList(filePath, entries) {
 function prepareCacheEnv(tmpDir) {
   const resolvedRoot = resolve(root);
   const norm = (p) => (process.platform === "win32" ? resolve(p).toLowerCase() : resolve(p));
-  const sameRoot = Boolean(process.env.OPENCODE_GUARDRAILS_ROOT) && norm(process.env.OPENCODE_GUARDRAILS_ROOT) === norm(resolvedRoot);
+  const sameRoot = Boolean(process.env.LM9_OPENCODE_GUARDRAILS_ROOT) && norm(process.env.LM9_OPENCODE_GUARDRAILS_ROOT) === norm(resolvedRoot);
   const env = { ...process.env };
-  delete env.OPENCODE_GUARDRAILS_ROOT;
-  delete env.OPENCODE_GUARDRAILS_GIT_PREFIX;
-  delete env.OPENCODE_GUARDRAILS_FILES_PATH;
-  delete env.OPENCODE_GUARDRAILS_SLICE_DIR;
+  delete env.LM9_OPENCODE_GUARDRAILS_ROOT;
+  delete env.LM9_OPENCODE_GUARDRAILS_GIT_PREFIX;
+  delete env.LM9_OPENCODE_GUARDRAILS_FILES_PATH;
+  delete env.LM9_OPENCODE_GUARDRAILS_SLICE_DIR;
   if (!tmpDir) return { env, rsFiles: null };
   let rsFiles = null;
   let cached = false;
-  if (sameRoot && process.env.OPENCODE_GUARDRAILS_GIT_PREFIX !== undefined) {
-    env.OPENCODE_GUARDRAILS_GIT_PREFIX = process.env.OPENCODE_GUARDRAILS_GIT_PREFIX;
+  if (sameRoot && process.env.LM9_OPENCODE_GUARDRAILS_GIT_PREFIX !== undefined) {
+    env.LM9_OPENCODE_GUARDRAILS_GIT_PREFIX = process.env.LM9_OPENCODE_GUARDRAILS_GIT_PREFIX;
     cached = true;
   } else {
     try {
-      env.OPENCODE_GUARDRAILS_GIT_PREFIX = execFileSync("git", ["rev-parse", "--show-prefix"], {
+      env.LM9_OPENCODE_GUARDRAILS_GIT_PREFIX = execFileSync("git", ["rev-parse", "--show-prefix"], {
         cwd: root,
         encoding: "utf8",
         stdio: ["ignore", "pipe", "ignore"],
@@ -155,12 +155,12 @@ function prepareCacheEnv(tmpDir) {
       writeFileSync(join(sliceDir, "worktree.nul"), rawWorktree);
     } catch {}
     rsFiles = rs;
-    env.OPENCODE_GUARDRAILS_FILES_PATH = allPath;
-    env.OPENCODE_GUARDRAILS_SLICE_DIR = sliceDir;
+    env.LM9_OPENCODE_GUARDRAILS_FILES_PATH = allPath;
+    env.LM9_OPENCODE_GUARDRAILS_SLICE_DIR = sliceDir;
     cached = true;
   } catch {}
   if (cached) {
-    env.OPENCODE_GUARDRAILS_ROOT = resolvedRoot;
+    env.LM9_OPENCODE_GUARDRAILS_ROOT = resolvedRoot;
   }
   return { env, rsFiles };
 }
@@ -223,7 +223,7 @@ async function runRsBatch(indices, rsFiles, env) {
     ["text-clip", textClip.createTextClipCheck],
   ]);
   const gh = env.GITHUB_ACTIONS === "true";
-  const ghPrefix = gh ? (env.OPENCODE_GUARDRAILS_GIT_PREFIX ?? rustScan.gitPrefix(root)) : "";
+  const ghPrefix = gh ? (env.LM9_OPENCODE_GUARDRAILS_GIT_PREFIX ?? rustScan.gitPrefix(root)) : "";
   const batch = indices.map((index) => {
     const out = [];
     const err = [];
@@ -356,7 +356,7 @@ function flushReady() {
   }
 }
 
-const tmpDir = checks.length > 0 ? mkdtempSync(join(os.tmpdir(), "opencode-guardrails-")) : "";
+const tmpDir = checks.length > 0 ? mkdtempSync(join(os.tmpdir(), "lm9-opencode-guardrails-")) : "";
 let childEnv;
 let cachedRsFiles = null;
 

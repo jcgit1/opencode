@@ -2,20 +2,20 @@
 //! `anomalyco/opencode#63531`).
 //!
 //! A `provider.free-limit` refusal from any session shows this panel over the composer until
-//! dismissed, the next send, or a paid provider is connected. OpenCode Console jitters a free-tier
+//! dismissed, the next send, or a paid provider is connected. LM9 OpenCode Console jitters a free-tier
 //! refusal's `retry-after` on purpose, so it is no reset time: the panel names none, persists
 //! nothing and never locks the composer.
 
-use opencode_ui::focus::FocusExt;
+use lm9_opencode_ui::focus::FocusExt;
 
-use opencode_i18n::t;
-use opencode_kernel::{AppOverlays, Feature, KernelBuilder, OverlayRegistration, Slot};
-use opencode_kit::servers::ServerKey;
-use opencode_ui::dialog::{TITLE, dialog_close_button};
-use opencode_ui::palette::{Elevate as _, Pal, kit};
-use opencode_ui::style::{UI, UI_MED, dock_w};
-use opencode_ui::widgets::{
-    BODY, DialogKind, DialogSize, Fit, OPENCODE_LOGO, button, dialog_card, dialog_window, sized_modal,
+use lm9_opencode_i18n::t;
+use lm9_opencode_kernel::{AppOverlays, Feature, KernelBuilder, OverlayRegistration, Slot};
+use lm9_opencode_kit::servers::ServerKey;
+use lm9_opencode_ui::dialog::{TITLE, dialog_close_button};
+use lm9_opencode_ui::palette::{Elevate as _, Pal, kit};
+use lm9_opencode_ui::style::{UI, UI_MED, dock_w};
+use lm9_opencode_ui::widgets::{
+    BODY, DialogKind, DialogSize, Fit, LM9_OPENCODE_LOGO, button, dialog_card, dialog_window, sized_modal,
 };
 use rune::{Cx, El, Key, KeyEvent, Tx, col, el, hairline, icon, row, spacer, text};
 use rune_kit::ButtonVariant;
@@ -79,7 +79,7 @@ fn step_go_dialog(state: &mut GoDialog, event: GoDialogEvent) -> GoDialogEffect 
 pub struct FreeLimit {
     /// Servers where a `provider.free-limit` refusal is currently shown.
     hit: Vec<ServerKey>,
-    /// OpenCode Go explanation dialog shown before opening checkout.
+    /// LM9 OpenCode Go explanation dialog shown before opening checkout.
     dialog: GoDialog,
 }
 
@@ -229,8 +229,8 @@ pub(crate) fn panel_ready(p: &Pal) -> El {
         .min_w(0.0)
         .shrink()
         .corners([RADIUS; 4]);
-    let card = if opencode_ui::glass::is_active() {
-        opencode_ui::glass::apply(card, opencode_ui::glass::GlassTier::Composer)
+    let card = if lm9_opencode_ui::glass::is_active() {
+        lm9_opencode_ui::glass::apply(card, lm9_opencode_ui::glass::GlassTier::Composer)
     } else {
         card.box_shadow(Pal::ring_out(p.bg_base))
             .fill(composer_fill(p))
@@ -265,7 +265,7 @@ fn dialog_open(s: &App) -> bool {
     s.kernel.slots.get(&FREE_LIMIT).dialog == GoDialog::Open
 }
 
-fn opencode_connected(s: &App) -> bool {
+fn lm9_opencode_connected(s: &App) -> bool {
     let dir = match &*s.route {
         Route::Session { id, .. } => {
             s.session_untracked(id).map(|sess| sess.directory.as_str()).filter(|d| !d.is_empty())
@@ -273,7 +273,7 @@ fn opencode_connected(s: &App) -> bool {
         _ => Some(s.draft_dir()).filter(|d| !d.is_empty()),
     };
     s.integrations(dir)
-        .and_then(|list| list.iter().find(|i| i.id == "opencode"))
+        .and_then(|list| list.iter().find(|i| i.id == "lm9-opencode"))
         .and_then(|i| i.accounts().first().copied())
         .is_some_and(|c| c.status.is_none())
 }
@@ -293,11 +293,11 @@ fn dispatch_go_dialog(s: &mut App, event: GoDialogEvent, tx: &mut Tx) {
         }
         GoDialogEffect::OpenCheckout { sign_in } => {
             AppOverlays::on_overlay_closed(s, GO_DIALOG_OVERLAY_ID);
-            // Only the native build that owns the opencode:// scheme should offer a return to Desktop.
+            // Only the native build that owns the lm9-opencode:// scheme should offer a return to Desktop.
             let url = if s.console_desktop_return() { format!("{GO_URL}&from=desktop") } else { GO_URL.to_owned() };
             crate::open_in::open_external(tx, &url);
             if sign_in {
-                s.open_connect(Some("opencode"), false, tx);
+                s.open_connect(Some("lm9-opencode"), false, tx);
             }
             tx.animated();
         }
@@ -325,7 +325,7 @@ fn go_dialog(s: &App, p: &Pal, cx: &Cx<App>) -> Vec<El> {
     if !dialog_open(s) {
         return Vec::new();
     }
-    let connected = opencode_connected(s);
+    let connected = lm9_opencode_connected(s);
     let title = t!("usage.section.go");
     let account_line = if connected {
         t!("rune.session.freeLimit.dialog.accountConnected")
@@ -341,7 +341,7 @@ fn go_dialog(s: &App, p: &Pal, cx: &Cx<App>) -> Vec<El> {
         .key("go-dialog-cancel");
     let continue_btn = button(t!("rune.session.freeLimit.dialog.continue"), ButtonVariant::Submit)
         .on_press(|s: &mut App, tx: &mut Tx| {
-            let connected = opencode_connected(s);
+            let connected = lm9_opencode_connected(s);
             dispatch_go_dialog(s, GoDialogEvent::Continue { connected }, tx);
         })
         .build(k)
@@ -356,7 +356,7 @@ fn go_dialog(s: &App, p: &Pal, cx: &Cx<App>) -> Vec<El> {
         .pb(12.0)
         .gap(8.0)
         .center_y()
-        .child(icon(&OPENCODE_LOGO, 16.0).color(p.text))
+        .child(icon(&LM9_OPENCODE_LOGO, 16.0).color(p.text))
         .child(text(title).font(TITLE).color(p.text).grow(1.0).shrink().min_w(0.0))
         .child(close);
 
@@ -401,7 +401,7 @@ fn go_dialog(s: &App, p: &Pal, cx: &Cx<App>) -> Vec<El> {
     sized_modal("go-dialog", p, DialogSize::Normal, Fit::Content, dialog_window(cx, s.effective_zoom()), card)
 }
 
-/// Kernel feature registration for the Free Limit Reached panel and OpenCode Go dialog.
+/// Kernel feature registration for the Free Limit Reached panel and LM9 OpenCode Go dialog.
 pub struct FreeLimitFeature;
 
 impl Feature<App> for FreeLimitFeature {
@@ -432,10 +432,10 @@ impl Feature<App> for FreeLimitFeature {
 #[cfg(not(target_arch = "wasm32"))]
 fn seed_free_limit_scene(s: &mut App) {
     crate::scenes::open_scene(s);
-    // Keep only a free OpenCode model so `has_paid_provider()` stays false in the scene.
-    s.composer_ext.pickers.catalog.set_provider_order(vec!["opencode".into()]);
+    // Keep only a free LM9 OpenCode model so `has_paid_provider()` stays false in the scene.
+    s.composer_ext.pickers.catalog.set_provider_order(vec!["lm9-opencode".into()]);
     s.composer_ext.pickers.catalog.set_models(vec![
-        crate::pickers::Model::new("opencode", "big-pickle", "OpenCode", "Big Pickle")
+        crate::pickers::Model::new("lm9-opencode", "big-pickle", "LM9 OpenCode", "Big Pickle")
             .with_free(true)
             .with_tools(true),
     ]);

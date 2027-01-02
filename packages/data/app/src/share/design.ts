@@ -5,8 +5,8 @@ import { createSignal } from "solid-js"
 import { createStore } from "solid-js/store"
 import { defaultShareOptions, type ShareOptions } from "./card"
 
-const modeKey = "opencode-data-design-mode"
-const optionsKey = "opencode-data-share-options"
+const modeKey = "lm9-opencode-data-design-mode"
+const optionsKey = "lm9-opencode-data-share-options"
 
 export const shareControls = [
   {

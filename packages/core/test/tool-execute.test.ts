@@ -1,25 +1,25 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test"
 import fs from "fs/promises"
 import path from "path"
-import { CodeModeDiffs } from "@opencode/core/codemode/diffs"
-import { CodeModeApi } from "@opencode/core/codemode/api"
-import { CodeModeRepl } from "@opencode/core/codemode/repl"
-import { CodeModeTool } from "@opencode/core/codemode/tool"
-import { ai } from "@opencode/ai/effect"
-import { openai } from "@opencode/ai/providers"
+import { CodeModeDiffs } from "@lm9opencode/core/codemode/diffs"
+import { CodeModeApi } from "@lm9opencode/core/codemode/api"
+import { CodeModeRepl } from "@lm9opencode/core/codemode/repl"
+import { CodeModeTool } from "@lm9opencode/core/codemode/tool"
+import { ai } from "@lm9opencode/ai/effect"
+import { openai } from "@lm9opencode/ai/providers"
 import { compileRequest } from "../../ai/test/lib/testing"
-import { Location } from "@opencode/core/location"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Permission } from "@opencode/core/permission"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Tool } from "@opencode/core/tool"
-import { ToolOutput } from "@opencode/core/tool-output"
-import { definition, execute } from "@opencode/core/tool/runtime"
-import { Global } from "@opencode/util/global"
-import { Agent } from "@opencode/schema/agent"
-import { Session } from "@opencode/schema/session"
-import { SessionMessage } from "@opencode/schema/session-message"
-import type { Info } from "@opencode/schema/tool"
+import { Location } from "@lm9opencode/core/location"
+import { AbsolutePath } from "@lm9opencode/core/schema"
+import { Permission } from "@lm9opencode/core/permission"
+import { AppNodeBuilder } from "@lm9opencode/core/effect/app-node-builder"
+import { Tool } from "@lm9opencode/core/tool"
+import { ToolOutput } from "@lm9opencode/core/tool-output"
+import { definition, execute } from "@lm9opencode/core/tool/runtime"
+import { Global } from "@lm9opencode/util/global"
+import { Agent } from "@lm9opencode/schema/agent"
+import { Session } from "@lm9opencode/schema/session"
+import { SessionMessage } from "@lm9opencode/schema/session-message"
+import type { Info } from "@lm9opencode/schema/tool"
 import { Cause, Context, Deferred, Effect, Fiber, Schema } from "effect"
 import { TestClock } from "effect/testing"
 import { codeModeServices } from "./fixture/codemode"
@@ -1114,8 +1114,8 @@ describe("fetch permissions", () => {
   })
 })
 
-describe("Code Mode opencode:// fetch", () => {
-  // Only the API and a Location, without the full_codemode file services: opencode:// doesn't need them.
+describe("Code Mode lm9-opencode:// fetch", () => {
+  // Only the API and a Location, without the full_codemode file services: lm9-opencode:// doesn't need them.
   const api = (handle: CodeModeApi.Interface["fetch"]) =>
     Context.make(CodeModeApi.Service, { fetch: handle }).pipe(
       Context.add(Location.Service, Location.Service.of(location({ directory: AbsolutePath.make("/workspace/demo") }))),
@@ -1141,14 +1141,14 @@ describe("Code Mode opencode:// fetch", () => {
         ),
       ).execute(
         {
-          code: `const a = await (await fetch(\`opencode:///api/session/\${sessionID}/message?limit=1\`)).json()
-            const b = await (await fetch("opencode:///api/session", {
+          code: `const a = await (await fetch(\`lm9-opencode:///api/session/\${sessionID}/message?limit=1\`)).json()
+            const b = await (await fetch("lm9-opencode:///api/session", {
               method: "POST",
               headers: { "x-opencode-directory": encodeURIComponent("/custom/dir") },
               body: JSON.stringify({ title: "demo" }),
             })).json()
-            const c = await (await fetch("opencode:///api/vcs/status?location[directory]=/query/dir")).json()
-            const d = await (await fetch(\`opencode:///api/experimental/session/\${sessionID}/wait?timeout=1\`, { method: "POST" })).json()
+            const c = await (await fetch("lm9-opencode:///api/vcs/status?location[directory]=/query/dir")).json()
+            const d = await (await fetch(\`lm9-opencode:///api/experimental/session/\${sessionID}/wait?timeout=1\`, { method: "POST" })).json()
             return [a.ok, b.ok, c.ok, d.ok]`,
         },
         context,
@@ -1192,7 +1192,7 @@ describe("Code Mode opencode:// fetch", () => {
       Effect.runPromise(
         createCodeMode(new Map(), permission, undefined, handle).execute(
           {
-            code: 'try { await fetch(`opencode:///api/session/${sessionID}/prompt`, { method: "POST", body: "{}" }); return "sent" } catch (e) { return e.message }',
+            code: 'try { await fetch(`lm9-opencode:///api/session/${sessionID}/prompt`, { method: "POST", body: "{}" }); return "sent" } catch (e) { return e.message }',
           },
           context,
         ),
@@ -1214,30 +1214,30 @@ describe("Code Mode opencode:// fetch", () => {
     expect(sent).toHaveLength(1)
   })
 
-  test("accepts only opencode:///api/... URLs and fails when the API is unavailable", async () => {
+  test("accepts only lm9-opencode:///api/... URLs and fails when the API is unavailable", async () => {
     const run = (code: string, api?: Context.Context<CodeModeTool.Api>) =>
       Effect.runPromise(createCodeMode(new Map(), allowAll, undefined, api).execute({ code }, context)).then(
         (result) => result.output.output,
       )
     const never = api(() => Effect.die("never sent"))
-    for (const url of ["opencode://api/session", "opencode:x@evil.com/api/info", "opencode:///openapi.json"])
+    for (const url of ["lm9-opencode://api/session", "lm9-opencode:x@evil.com/api/info", "lm9-opencode:///openapi.json"])
       expect(await run(`try { await fetch(${JSON.stringify(url)}) } catch (e) { return e.message }`, never)).toContain(
-        "use opencode:///api/...",
+        "use lm9-opencode:///api/...",
       )
     const unavailable = Context.add(never, CodeModeApi.Service, CodeModeApi.unavailable)
     expect(
-      await run(`try { await fetch("opencode:///api/info") } catch (e) { return e.message }`, unavailable),
-    ).toContain("opencode:// URLs are unavailable")
-    expect(await run(`try { await fetch("opencode:///api/info") } catch (e) { return e.message }`)).toContain(
-      "opencode:// URLs are unavailable",
+      await run(`try { await fetch("lm9-opencode:///api/info") } catch (e) { return e.message }`, unavailable),
+    ).toContain("lm9-opencode:// URLs are unavailable")
+    expect(await run(`try { await fetch("lm9-opencode:///api/info") } catch (e) { return e.message }`)).toContain(
+      "lm9-opencode:// URLs are unavailable",
     )
     // An ambient CodeModeApi.Service must not leak in when `api` is omitted (such as in CodeModeTool.check).
     const ambient = await Effect.runPromise(
       createCodeMode(new Map(), allowAll)
-        .execute({ code: `try { await fetch("opencode:///api/info") } catch (e) { return e.message }` }, context)
+        .execute({ code: `try { await fetch("lm9-opencode:///api/info") } catch (e) { return e.message }` }, context)
         .pipe(Effect.provideService(CodeModeApi.Service, { fetch: () => Effect.die("leaked ambient api") })),
     )
-    expect(ambient.output.output).toContain("opencode:// URLs are unavailable")
+    expect(ambient.output.output).toContain("lm9-opencode:// URLs are unavailable")
   })
 })
 

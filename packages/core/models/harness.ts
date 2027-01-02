@@ -5,9 +5,9 @@ import { mkdirSync } from "node:fs"
 import { mkdtemp, rm } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import path from "node:path"
-import { Bus } from "@opencode/core/bus"
-import { Database } from "@opencode/core/database/database"
-import { Global } from "@opencode/util/global"
+import { Bus } from "@lm9opencode/core/bus"
+import { Database } from "@lm9opencode/core/database/database"
+import { Global } from "@lm9opencode/util/global"
 import { Clock, Context, Effect, Exit, Layer, ManagedRuntime, Scope } from "effect"
 import { TestDatabase } from "../test/lib/database"
 
@@ -80,7 +80,7 @@ export interface OpenCoreAppOptions<S> {
 
 export async function openCoreApp<S>(options: OpenCoreAppOptions<S>): Promise<CoreApp<S>> {
   const db = await openPersistentDb()
-  const home = await mkdtemp(path.join(tmpdir(), `opencode-model-${options.prefix}-`))
+  const home = await mkdtemp(path.join(tmpdir(), `lm9-opencode-model-${options.prefix}-`))
   const dataDir = path.join(home, "data")
   const dir = (name: string) => {
     const full = path.join(home, name)

@@ -13,8 +13,8 @@ use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};
 use std::time::Duration;
 
-use opencode_kit::model::{Message, SessionInfo, Transcript};
-use opencode_kit::servers::ServerKey;
+use lm9_opencode_kit::model::{Message, SessionInfo, Transcript};
+use lm9_opencode_kit::servers::ServerKey;
 use rune::time::Instant;
 use rune::{Tx, Waker};
 use session_view::jump::Ends;

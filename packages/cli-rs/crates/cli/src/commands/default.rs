@@ -1,17 +1,17 @@
 use std::sync::Arc;
 
-use opencode_api::client::Client;
-use opencode_api::generated::{FileListInput, LocationGetInput, LocationQueryInput, SessionID};
-use opencode_api::transport::Reqwest;
-use opencode_local::channel::{self, Channels};
-use opencode_local::cli_config::{CliConfig, Resolved};
-use opencode_local::paths::{self, Paths};
-use opencode_local::registration;
-use opencode_service::connect::{self, Env, Options, Source};
-use opencode_service::delegate;
-use opencode_tui::plugins::host::External;
-use opencode_tui::{Args, Deps, Launch, Route, app::Roots};
-use opencode_util::{err, error, retained};
+use lm9_opencode_api::client::Client;
+use lm9_opencode_api::generated::{FileListInput, LocationGetInput, LocationQueryInput, SessionID};
+use lm9_opencode_api::transport::Reqwest;
+use lm9_opencode_local::channel::{self, Channels};
+use lm9_opencode_local::cli_config::{CliConfig, Resolved};
+use lm9_opencode_local::paths::{self, Paths};
+use lm9_opencode_local::registration;
+use lm9_opencode_service::connect::{self, Env, Options, Source};
+use lm9_opencode_service::delegate;
+use lm9_opencode_tui::plugins::host::External;
+use lm9_opencode_tui::{Args, Deps, Launch, Route, app::Roots};
+use lm9_opencode_util::{err, error, retained};
 
 use super::Context;
 use crate::args::RootArgs;
@@ -25,7 +25,7 @@ pub fn run(context: &Context, args: &RootArgs) -> error::Result<()> {
     }
     // TS changes directory only for an explicit one.
     let directory = match &args.directory {
-        // `opencode login` reads as a mistyped command more often than a directory, so answer with help, not ENOENT.
+        // `lm9-opencode login` reads as a mistyped command more often than a directory, so answer with help, not ENOENT.
         Some(directory) if !std::path::Path::new(directory).is_dir() => return not_a_directory(directory),
         Some(directory) => paths::enter(std::path::Path::new(directory))?,
         None => paths::current_dir()?,
@@ -36,7 +36,7 @@ pub fn run(context: &Context, args: &RootArgs) -> error::Result<()> {
     let runtime = tokio::runtime::Builder::new_multi_thread()
         .worker_threads(2)
         .enable_all()
-        .thread_name("opencode-tui")
+        .thread_name("lm9-opencode-tui")
         .build()?;
     let transport = Arc::new(Reqwest::default());
     let env = Env::from_env();
@@ -66,13 +66,13 @@ pub fn run(context: &Context, args: &RootArgs) -> error::Result<()> {
         },
     ))?;
     // A managed service's client follows the service when it restarts on a new port or password.
-    let client = opencode_service::follow::client(transport, &connection, &paths, &env)?;
+    let client = lm9_opencode_service::follow::client(transport, &connection, &paths, &env)?;
     // A `--session` ID the server does not know becomes the ID of the session the first prompt creates.
     let session = match &args.session {
         Some(id) => {
             let id = SessionID(id.clone());
             let found = runtime
-                .block_on(opencode_store::target::find_session(&client, &id))
+                .block_on(lm9_opencode_store::target::find_session(&client, &id))
                 .map_err(|error| err!(error.error_message()))?;
             Some((id, found.is_some()))
         }
@@ -87,9 +87,9 @@ pub fn run(context: &Context, args: &RootArgs) -> error::Result<()> {
     let location = runtime.block_on(server_directory(&client, &directory.to_string_lossy()))?;
     let route = match &session {
         Some((id, true)) => Route::Session { id: id.clone() },
-        _ => std::env::var("OPENCODE_ROUTE")
+        _ => std::env::var("LM9_OPENCODE_ROUTE")
             .ok()
-            .and_then(|value| opencode_tui::features::startup::env_route(&value))
+            .and_then(|value| lm9_opencode_tui::features::startup::env_route(&value))
             .unwrap_or(Route::Home),
     };
     // Managed and standalone servers run here; an explicit `--server` may be on another machine.
@@ -106,10 +106,10 @@ pub fn run(context: &Context, args: &RootArgs) -> error::Result<()> {
         managed: matches!(connection.source, Source::Service { .. }),
         server_executable: connection.executable(),
         auto: args.permissions.auto(),
-        environment: local.then(opencode_store::environment::session_environment),
+        environment: local.then(lm9_opencode_store::environment::session_environment),
         no_plugins: args.no_plugins,
-        flags: std::env::var("OPENCODE_FLAGS").ok(),
-        skip_initial_loading: std::env::var_os("OPENCODE_FAST_BOOT").is_some_and(|value| !value.is_empty()),
+        flags: std::env::var("LM9_OPENCODE_FLAGS").ok(),
+        skip_initial_loading: std::env::var_os("LM9_OPENCODE_FAST_BOOT").is_some_and(|value| !value.is_empty()),
         storage_key: context
             .server
             .server
@@ -121,7 +121,7 @@ pub fn run(context: &Context, args: &RootArgs) -> error::Result<()> {
     let updater_paths = paths.clone();
     // The TUI's tasks run on this runtime: `App::runtime` uses the multi-threaded runtime it starts in.
     let _guard = runtime.enter();
-    opencode_tui::run(Launch {
+    lm9_opencode_tui::run(Launch {
         deps: Deps {
             client,
             directory: location,
@@ -131,7 +131,7 @@ pub fn run(context: &Context, args: &RootArgs) -> error::Result<()> {
             // The TUI skips it when `--session` names a session, known or new.
             continue_: args.continue_,
             events: true,
-            builtins: vec![opencode_mermaid::plugin().into(), opencode_latex::plugin().into()],
+            builtins: vec![lm9_opencode_mermaid::plugin().into(), lm9_opencode_latex::plugin().into()],
         },
         args: tui_args,
         keep: Box::new(connection),
@@ -153,13 +153,13 @@ fn not_a_directory(directory: &str) -> error::Result<()> {
 /// `ServiceConfig.storageKey`: the key that stores an explicit server's tabs apart, by its origin and base path. The
 /// registered service (`dev:live` too) has none, so it shares the managed TUI's layout.
 fn storage_key(state: &std::path::Path, channel: &str, server: &str) -> Option<String> {
-    let url = opencode_api::js::parse_url(server).ok()?;
+    let url = lm9_opencode_api::js::parse_url(server).ok()?;
     let address = url.origin().ascii_serialization() + url.path().trim_end_matches('/');
     let registered = registration::read(&state.join(channel::filename(channel)));
     if registered.is_some_and(|registered| registered.url.trim_end_matches('/') == address) {
         return None;
     }
-    Some(opencode_util::hash::sha256_hex(address.as_bytes()))
+    Some(lm9_opencode_util::hash::sha256_hex(address.as_bytes()))
 }
 
 /// A remote server may not see the client's working directory; fall back to the server's directory.
@@ -177,8 +177,8 @@ async fn server_directory(client: &Client, directory: &str) -> error::Result<Str
 mod tests {
     use std::sync::Arc;
 
-    use opencode_api::client::Client;
-    use opencode_api::memory::{Memory, Route};
+    use lm9_opencode_api::client::Client;
+    use lm9_opencode_api::memory::{Memory, Route};
     use serde_json::json;
 
     fn directory(routes: Vec<Route>) -> String {
@@ -190,14 +190,14 @@ mod tests {
     // An explicit server keeps its own layout, by origin and base path, unless it is the registered service.
     #[test]
     fn storage_key_separates_explicit_servers_but_not_the_service() {
-        let state = opencode_util::temp::tempdir().unwrap();
+        let state = lm9_opencode_util::temp::tempdir().unwrap();
         let local = "http://127.0.0.1:49374";
         std::fs::write(state.path().join("service.json"), json!({ "url": local, "pid": 1 }).to_string()).unwrap();
         let key = |server: &str| super::storage_key(state.path(), "dev", server);
         assert_eq!(key(&format!("{local}/")), None);
         let first = key("https://EXAMPLE.com:443/first/");
         // `Hash.sha256(url.origin + pathname)` as TypeScript names the file.
-        assert_eq!(first, Some(opencode_util::hash::sha256_hex(b"https://example.com/first")));
+        assert_eq!(first, Some(lm9_opencode_util::hash::sha256_hex(b"https://example.com/first")));
         assert_eq!(key("https://example.com/first"), first);
         assert_ne!(key("https://example.com/second"), first);
         assert!(key("http://127.0.0.1:5000").is_some());

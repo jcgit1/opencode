@@ -21,7 +21,7 @@ curl -X POST "https://opencode.ai/inference/openai/v1/chat/completions" \
 ## المصادقة
 
 استبدل `<token>` بـ[مفتاح API شخصي](/console/api#personal-api-keys) أو [مفتاح حساب خدمة](/console/api#service-accounts) أنشأته في [Console](https://opencode.ai/console). وتتطلب النماذج المدفوعة
-هذه الترويسة. أما نماذج المحادثة في الخطة المجانية فلا تتاح إلا من داخل OpenCode؛ ويتلقى العملاء الآخرون HTTP `403`،
+هذه الترويسة. أما نماذج المحادثة في الخطة المجانية فلا تتاح إلا من داخل LM9 OpenCode؛ ويتلقى العملاء الآخرون HTTP `403`،
 حتى مع مفتاح API. فاستخدم النماذج المدفوعة أو اشتراك [Go](/console/go) من عملاء آخرين.
 
 ```text
@@ -163,7 +163,7 @@ curl -X POST "https://opencode.ai/inference/openai/v1/embeddings" \
   "prompt_tokens": 1200,
   "completion_tokens": 300,
   "cost": 0.00412,
-  "opencode": {
+  "lm9-opencode": {
     "billing_source": "balance",
     "list_cost": 0.00412,
     "tokens": { "input": 1200, "output": 300, "reasoning": 120, "cache_read": 8000, "cache_write_5m": 0, "cache_write_1h": 0 }
@@ -176,7 +176,7 @@ curl -X POST "https://opencode.ai/inference/openai/v1/embeddings" \
 | `cost`                    | دولارات أمريكية تُخصم من رصيدك. و`0` للنماذج المجانية ولاستخدام [Go](/console/go) ضمن حدوده. ومع مفتاح مزوّدك، تقدير لما يتقاضاه مزوّدك، إلا إذا أفاد بسعره؛ ويغيب عندما لا يكون للنموذج سعر. |
 | `opencode.billing_source` | `free` أو `balance` أو `go` أو `go-plus` أو `byok` (مفتاح مزوّدك).                                                       |
 | `opencode.list_cost`      | دولارات أمريكية بسعر النموذج، بما في ذلك ساعات الذروة وتسعير السياق الطويل.                                              |
-| `opencode.estimated`      | `true` عندما يكون `cost` تقديرًا بسعر النموذج لا مبلغًا خصمته OpenCode. ولا يُضبط إلا مع مفتاح مزوّدك. |
+| `opencode.estimated`      | `true` عندما يكون `cost` تقديرًا بسعر النموذج لا مبلغًا خصمته LM9 OpenCode. ولا يُضبط إلا مع مفتاح مزوّدك. |
 | `opencode.allowance`      | لـ Go فقط: مقدار ما احتُسب للطلب ضمن [حدود استخدامك](/console/go#usage-limits)، بدولارات الحد الشهري للخطة. |
 | `opencode.tokens`         | الرموز التي دُفعت تكلفتها. لا يشمل `input` الرموز المقروءة من الذاكرة المؤقتة أو المكتوبة فيها، ويشمل `output` رموز `reasoning`.                      |
 

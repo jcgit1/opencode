@@ -6,13 +6,13 @@
 use std::cell::RefCell;
 use std::collections::{BTreeMap, BTreeSet};
 
-use opencode_kit::json::__serde::de::Deserialize;
-use opencode_kit::servers::ServerKey;
+use lm9_opencode_kit::json::__serde::de::Deserialize;
+use lm9_opencode_kit::servers::ServerKey;
 
 use crate::Menus;
 use crate::host::SessionMenuHost;
 
-pub const NAMESPACE: &str = "opencode.global.dat";
+pub const NAMESPACE: &str = "lm9-opencode.global.dat";
 pub const KEY: &str = "notification.manual-unread";
 
 type Marks = BTreeMap<String, BTreeSet<String>>;

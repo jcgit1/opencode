@@ -29,8 +29,8 @@ use std::cell::{Cell, RefCell};
 use std::collections::HashSet;
 use std::sync::Arc;
 
-use opencode_kernel::Slot;
-use opencode_kit::model::Transcript;
+use lm9_opencode_kernel::Slot;
+use lm9_opencode_kit::model::Transcript;
 use rune::split::{DEFAULT_SPLIT_SLOT_OPTIONS, SplitSlot, slot};
 use rune::tracked::Paused;
 use rune::{Tracked, Tx, WakeKey, Waker};

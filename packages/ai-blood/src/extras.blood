@@ -2,7 +2,7 @@
 /// Depends only on `std`, `src/schema.blood`, `src/http_error.blood`, and `src/transport.blood`
 /// (`caps: []`).
 ///
-/// Protocol notes aligned with upstream `@opencode/ai` codecs and recordings:
+/// Protocol notes aligned with upstream `@lm9opencode/ai` codecs and recordings:
 /// - **Structured Extraction** (`CloudflareWorkersAi` / Clairic): `POST .../ai/run/<model>` with
 ///   `{ model, state, fields: { <name>: { type, instructions?, ... } } }`. Decodes both Cloudflare
 ///   `{ result: { model, answers, usage? }, success: true, errors?, messages? }` envelopes and

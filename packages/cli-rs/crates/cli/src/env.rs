@@ -43,15 +43,15 @@ pub fn no_proxy(upper: Option<&str>, lower: Option<&str>) -> String {
     entries.join(",")
 }
 
-/// `OPENCODE_CLIENT` defaults to `opencode-native`. An explicitly empty value is retained.
+/// `LM9_OPENCODE_CLIENT` defaults to `lm9-opencode-native`. An explicitly empty value is retained.
 pub fn client() -> String {
-    std::env::var("OPENCODE_CLIENT").unwrap_or_else(|_| "opencode-native".to_owned())
+    std::env::var("LM9_OPENCODE_CLIENT").unwrap_or_else(|_| "lm9-opencode-native".to_owned())
 }
 
-/// Whether `OPENCODE_TUI` delegates interactive TUI commands to the TypeScript binary (`ts`, trimmed,
+/// Whether `LM9_OPENCODE_TUI` delegates interactive TUI commands to the TypeScript binary (`ts`, trimmed,
 /// ASCII case-insensitive).
 pub fn use_ts_tui() -> bool {
-    is_ts_tui(std::env::var_os("OPENCODE_TUI").as_deref())
+    is_ts_tui(std::env::var_os("LM9_OPENCODE_TUI").as_deref())
 }
 
 pub(crate) fn is_ts_tui(value: Option<&std::ffi::OsStr>) -> bool {
@@ -78,7 +78,7 @@ mod tests {
     }
 
     #[test]
-    fn opencode_tui_selects_ts_case_insensitively() {
+    fn lm9_opencode_tui_selects_ts_case_insensitively() {
         for (value, expected) in [
             (Some("ts"), true),
             (Some("TS"), true),

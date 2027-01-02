@@ -9,7 +9,7 @@ Messages.
 
 <Callout>
   The [Console CLI](/console/harnesses#console-cli) sets up Claude Code with one command, including the workspace's
-  policies, MCP servers, skills and instructions. Run `npx @opencode/console setup claude-code`, adding `--go` on a Go
+  policies, MCP servers, skills and instructions. Run `npx @lm9opencode/console setup claude-code`, adding `--go` on a Go
   workspace so every alias stays in Go. The steps below set it up by hand.
 </Callout>
 
@@ -67,7 +67,7 @@ large allowance. Once a model's monthly Go allowance is spent, its requests are 
 ```
 
 The [Console CLI](/console/harnesses#console-cli) sets the same aliases with
-`npx @opencode/console setup claude-code --go`.
+`npx @lm9opencode/console setup claude-code --go`.
 
 ## Models
 
@@ -86,4 +86,4 @@ Add the [Console MCP](/console/harnesses#console-mcp) server for all your projec
 claude mcp add --transport http --scope user opencode-console https://opencode.ai/console/mcp
 ```
 
-Run `/mcp` in Claude Code, select `opencode-console`, and sign in from the browser.
+Run `/mcp` in Claude Code, select `lm9-opencode-console`, and sign in from the browser.

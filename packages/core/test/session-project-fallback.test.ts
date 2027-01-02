@@ -2,29 +2,29 @@ import { describe, expect } from "bun:test"
 import fs from "fs/promises"
 import path from "path"
 import { pathToFileURL } from "url"
-import { Media, MediaPart, Message, ToolCallPart, ToolResultPart } from "@opencode/ai/effect"
-import { ChatCompletions } from "@opencode/ai/apis"
-import { Agent } from "@opencode/schema/agent"
-import { Money } from "@opencode/schema/money"
-import { Base64, FileAttachment } from "@opencode/schema/prompt"
-import { Session } from "@opencode/schema/session"
-import { Workspace } from "@opencode/schema/workspace"
-import { App } from "@opencode/core/app"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Environment } from "@opencode/core/environment/index"
-import { Location } from "@opencode/core/location"
-import { PluginHooks } from "@opencode/core/plugin/hooks"
-import { Project } from "@opencode/core/project"
-import { AbsolutePath } from "@opencode/core/schema"
-import { SessionMessage } from "@opencode/core/session/message"
-import { SessionModelRequest } from "@opencode/core/session/model-request"
-import { SessionProjectFallback } from "@opencode/core/session/project-fallback"
-import { SessionModelTransport } from "@opencode/core/session/model-transport"
-import { SessionRunnerModel } from "@opencode/core/session/runner/model"
-import { FSUtil } from "@opencode/util/fs-util"
-import { Global } from "@opencode/util/global"
-import { Hash } from "@opencode/util/hash"
-import { LayerNode } from "@opencode/util/effect/layer-node"
+import { Media, MediaPart, Message, ToolCallPart, ToolResultPart } from "@lm9opencode/ai/effect"
+import { ChatCompletions } from "@lm9opencode/ai/apis"
+import { Agent } from "@lm9opencode/schema/agent"
+import { Money } from "@lm9opencode/schema/money"
+import { Base64, FileAttachment } from "@lm9opencode/schema/prompt"
+import { Session } from "@lm9opencode/schema/session"
+import { Workspace } from "@lm9opencode/schema/workspace"
+import { App } from "@lm9opencode/core/app"
+import { AppNodeBuilder } from "@lm9opencode/core/effect/app-node-builder"
+import { Environment } from "@lm9opencode/core/environment/index"
+import { Location } from "@lm9opencode/core/location"
+import { PluginHooks } from "@lm9opencode/core/plugin/hooks"
+import { Project } from "@lm9opencode/core/project"
+import { AbsolutePath } from "@lm9opencode/core/schema"
+import { SessionMessage } from "@lm9opencode/core/session/message"
+import { SessionModelRequest } from "@lm9opencode/core/session/model-request"
+import { SessionProjectFallback } from "@lm9opencode/core/session/project-fallback"
+import { SessionModelTransport } from "@lm9opencode/core/session/model-transport"
+import { SessionRunnerModel } from "@lm9opencode/core/session/runner/model"
+import { FSUtil } from "@lm9opencode/util/fs-util"
+import { Global } from "@lm9opencode/util/global"
+import { Hash } from "@lm9opencode/util/hash"
+import { LayerNode } from "@lm9opencode/util/effect/layer-node"
 import { Context, DateTime, Deferred, Effect, Fiber, Stream } from "effect"
 import { TestClock } from "effect/testing"
 import type { ChildProcessSpawner } from "effect/process"
@@ -427,7 +427,7 @@ describe("SessionModelRequest project header fallback", () => {
     }),
   )
 
-  it.effect("ignores OpenCode internal data, config, cache, state, and tmp paths", () =>
+  it.effect("ignores LM9 OpenCode internal data, config, cache, state, and tmp paths", () =>
     Effect.gen(function* () {
       const global = yield* Global.Service
       const root = AbsolutePath.make(global.home)
@@ -445,14 +445,14 @@ describe("SessionModelRequest project header fallback", () => {
         path.join(global.data, "scratch", "note.md"),
         path.join(global.data, "repos", "some-repo", "README.md"),
         path.join(global.config, "skills", "my-skill", "SKILL.md"),
-        "~/.local/share/opencode/scratch/tilde-note.md",
-        "~/.config/opencode/skills/tilde-skill/SKILL.md",
+        "~/.local/share/lm9-opencode/scratch/tilde-note.md",
+        "~/.config/lm9-opencode/skills/tilde-skill/SKILL.md",
         path.join(global.cache, "models.json"),
         path.join(global.state, "kv.json"),
         path.join(global.tmp, "temp.txt"),
       ]
 
-      const messages: Array<Message> = [Message.user("inspect opencode files")]
+      const messages: Array<Message> = [Message.user("inspect lm9-opencode files")]
       internalFiles.forEach((file, index) => {
         messages.push(...toolStep("edit", { path: file, oldString: "a", newString: "b" }, `c${index}`))
       })

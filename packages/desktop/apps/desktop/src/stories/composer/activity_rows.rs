@@ -1,7 +1,7 @@
 //! The storybook's activity list with long rows (Composer › Activity list, long rows): six
 //! subagents across gateway and direct providers (`opencode/gemini-2.5-pro`,
 //! `console-acme/deepseek-v3`, `claude-agent/opus`, `openai/gpt-5`,
-//! `opencode-go/kimi-k2.5`, plus an unnamed model fallback), one waiting on a permission and one
+//! `lm9-opencode-go/kimi-k2.5`, plus an unnamed model fallback), one waiting on a permission and one
 //! whose step failed, a clickable background script, two video generations and an image generation
 //! (one video reporting its progress), and two background shells, the list open over
 //! the composer. Subagent rows resolve their downstream model-maker logo, scripts and shells drill
@@ -13,7 +13,7 @@
 //! one script with one subagent and one shell under it. Script-started media and shell rows nest
 //! under their script. O opens and closes it, C drills into or leaves the script, R replays.
 
-use opencode_kit::model::{Assistant, Message, ModelRef, Pending, Retry, SessionInfo, Transcript};
+use lm9_opencode_kit::model::{Assistant, Message, ModelRef, Pending, Retry, SessionInfo, Transcript};
 use rune::{Play, Tx};
 
 use crate::App;
@@ -45,11 +45,11 @@ pub const KEYS: &[Trigger] = &[
 
 /// Agent, provider, model id, variant, title, and how long ago it started.
 const TASKS: &[(&str, &str, &str, &str, &str, i64)] = &[
-    ("general", "opencode", "gemini-2.5-pro", "high", "Fix the parser's error recovery after an unclosed brace in nested match arms", 3_306_000),
+    ("general", "lm9-opencode", "gemini-2.5-pro", "high", "Fix the parser's error recovery after an unclosed brace in nested match arms", 3_306_000),
     ("explore", "console-acme", "deepseek-v3", "", "Move the diff helpers into their own crate and delete the old walker module", 3_148_000),
     ("general", "claude-agent", "opus", "high", "Approved: also drop the legacy env override in this cleanup pass and update the docs", 3_061_000),
     ("general", "openai", "gpt-5", "high", "Vectorize the byte scanner with a 64-lane mask and keep a scalar fallback", 1_742_000),
-    ("general", "opencode-go", "kimi-k2.5", "", "Replace the hand-rolled JSON concatenation with the streaming writer", 1_160_000),
+    ("general", "lm9-opencode-go", "kimi-k2.5", "", "Replace the hand-rolled JSON concatenation with the streaming writer", 1_160_000),
     ("general", "", "", "", "Evict test-only fakes from production files in the terminal package", 762_000),
 ];
 
@@ -128,13 +128,13 @@ fn child(k: usize) -> String {
 fn toggle_script(s: &mut App, _: &mut Play<App>) {
     let mut tx = Tx::default();
     if s.kernel.slots.get(&crate::subagents::SHELLS).activity.shown_script().is_some() {
-        crate::subagents::shells::dispatch(s, opencode_feature_subagents::activity::Event::Back);
+        crate::subagents::shells::dispatch(s, lm9_opencode_feature_subagents::activity::Event::Back);
         return;
     }
     let parent = sid(s);
     if let Some(sc) = crate::subagents::jobs::scripts(s, &parent).into_iter().find(|sc| sc.id == SCRIPT_ID) {
         crate::subagents::shells::set_open(s, true);
-        opencode_feature_subagents::shells_view::open_script(s, sc, &mut tx);
+        lm9_opencode_feature_subagents::shells_view::open_script(s, sc, &mut tx);
     }
 }
 
@@ -167,11 +167,11 @@ fn open(s: &mut App, play: &mut Play<App>) {
         let agent = "ses_story_rows_children_agent";
         let mut child = SessionInfo {
             id: agent.into(),
-            parent: opencode_kit::model::intern_parent(&parent),
+            parent: lm9_opencode_kit::model::intern_parent(&parent),
             project: from.project.clone(),
             directory: from.directory.share(),
             title: "Run the workspace checks".into(),
-            agent: opencode_kit::model::intern_agent_opt("general"),
+            agent: lm9_opencode_kit::model::intern_agent_opt("general"),
             created: now - 480_000,
             updated: now,
             ..Default::default()
@@ -179,7 +179,7 @@ fn open(s: &mut App, play: &mut Play<App>) {
         child.set_codemode_run(Some(job));
         s.sessions.push(child);
         s.running.insert(agent.to_owned());
-        s.kernel.slots.get_mut(&crate::subagents::SHELLS).push_running(opencode_feature_subagents::Shell {
+        s.kernel.slots.get_mut(&crate::subagents::SHELLS).push_running(lm9_opencode_feature_subagents::Shell {
             id: "sh_story_rows_children".into(),
             session: parent.clone(),
             call: format!("call_{job}"),
@@ -197,12 +197,12 @@ fn open(s: &mut App, play: &mut Play<App>) {
             let parent_id = if parent_suffix.is_empty() { parent.clone() } else { format!("ses_story_rows_nested_{parent_suffix}") };
             s.sessions.push(SessionInfo {
                 id: id.as_str().into(),
-                parent: opencode_kit::model::intern_parent(&parent_id),
+                parent: lm9_opencode_kit::model::intern_parent(&parent_id),
                 project: from.project.clone(),
                 directory: from.directory.share(),
                 title: (*title).into(),
-                agent: opencode_kit::model::intern_agent_opt(agent),
-                model: opencode_kit::model::intern_model_opt(ModelRef {
+                agent: lm9_opencode_kit::model::intern_agent_opt(agent),
+                model: lm9_opencode_kit::model::intern_model_opt(ModelRef {
                     provider: (*provider).into(),
                     id: (*model).into(),
                     variant: String::new(),
@@ -245,12 +245,12 @@ fn open(s: &mut App, play: &mut Play<App>) {
             let id = format!("ses_story_rows_spawned_{suffix}");
             let mut info = SessionInfo {
                 id: id.as_str().into(),
-                parent: opencode_kit::model::intern_parent(&parent),
+                parent: lm9_opencode_kit::model::intern_parent(&parent),
                 project: from.project.clone(),
                 directory: from.directory.share(),
                 title: (*title).into(),
-                agent: opencode_kit::model::intern_agent_opt(agent),
-                model: opencode_kit::model::intern_model_opt(ModelRef {
+                agent: lm9_opencode_kit::model::intern_agent_opt(agent),
+                model: lm9_opencode_kit::model::intern_model_opt(ModelRef {
                     provider: (*provider).into(),
                     id: (*model).into(),
                     variant: String::new(),
@@ -269,12 +269,12 @@ fn open(s: &mut App, play: &mut Play<App>) {
         let nested_id = "ses_story_rows_every_nested".to_owned();
         s.sessions.push(SessionInfo {
             id: nested_id.as_str().into(),
-            parent: opencode_kit::model::intern_parent(&owner),
+            parent: lm9_opencode_kit::model::intern_parent(&owner),
             project: from.project.clone(),
             directory: from.directory.share(),
             title: "Verify the frame checksum across virtual rows".into(),
-            agent: opencode_kit::model::intern_agent_opt("general"),
-            model: opencode_kit::model::intern_model_opt(ModelRef {
+            agent: lm9_opencode_kit::model::intern_agent_opt("general"),
+            model: lm9_opencode_kit::model::intern_model_opt(ModelRef {
                 provider: "anthropic".into(),
                 id: "claude-opus-4-5".into(),
                 variant: String::new(),
@@ -301,12 +301,12 @@ fn open(s: &mut App, play: &mut Play<App>) {
         for (k, (agent, provider, model, variant, title, ago)) in TASKS.iter().enumerate() {
             s.sessions.push(SessionInfo {
                 id: child(k).into(),
-                parent: opencode_kit::model::intern_parent(&parent),
+                parent: lm9_opencode_kit::model::intern_parent(&parent),
                 project: from.project.clone(),
                 directory: from.directory.share(),
                 title: (*title).into(),
-                agent: opencode_kit::model::intern_agent_opt(agent),
-                model: opencode_kit::model::intern_model_opt(ModelRef {
+                agent: lm9_opencode_kit::model::intern_agent_opt(agent),
+                model: lm9_opencode_kit::model::intern_model_opt(ModelRef {
                     provider: (*provider).into(),
                     id: (*model).into(),
                     variant: (*variant).into(),
@@ -347,7 +347,7 @@ fn open(s: &mut App, play: &mut Play<App>) {
         crate::subagents::jobs::event(s, "experimental.job.updated", &serde_json::json!({ "info": info }));
         super::capsule::name_script(s, &parent, SCRIPT_ID, SCRIPT_CODE);
         for (k, (command, ago)) in SHELLS.iter().enumerate() {
-            s.kernel.slots.get_mut(&crate::subagents::SHELLS).push_running(opencode_feature_subagents::Shell {
+            s.kernel.slots.get_mut(&crate::subagents::SHELLS).push_running(lm9_opencode_feature_subagents::Shell {
                 id: format!("sh_story_rows_{k}"),
                 session: parent.clone(),
                 call: if k == 0 { format!("call_{SCRIPT_ID}") } else { String::new() },
@@ -359,7 +359,7 @@ fn open(s: &mut App, play: &mut Play<App>) {
     }
     if variant == 6 {
         for (k, (command, ago)) in SHELLS.iter().enumerate() {
-            s.kernel.slots.get_mut(&crate::subagents::SHELLS).push_running(opencode_feature_subagents::Shell {
+            s.kernel.slots.get_mut(&crate::subagents::SHELLS).push_running(lm9_opencode_feature_subagents::Shell {
                 id: format!("sh_story_rows_{k}"),
                 session: parent.clone(),
                 call: if k == 0 { format!("call_{SPAWNER_ID}") } else { String::new() },

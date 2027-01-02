@@ -92,7 +92,7 @@ fn animate_if_panes_moved(host: &dyn PanelsHost, was: (bool, bool), tx: &mut Tx)
     if panes_shown(host) != was {
         // Under reduced motion the slot width/height snaps immediately; commit instantly too so
         // opacity and newly mounted presence tracks don't fade a panel in over an empty void.
-        if host.reduced_motion() || opencode_ui::style::settled_software() {
+        if host.reduced_motion() || lm9_opencode_ui::style::settled_software() {
             tx.instant();
             super::flight::cancel(host);
         } else {
@@ -404,7 +404,7 @@ fn toggle_side_region_inner(host: &mut dyn PanelsHost, tx: &mut Tx, from_toggle:
         // Closing gives focus back to the prompt when it was in the region (`panels.tsx`
         // `toggle`'s `giveBackFocus`), rather than to nothing.
         // The toggle in the region's strip belongs to the session: closing from it hands focus to
-        // the header's toggle (`panels.tsx`, opencode#65308, UP-146).
+        // the header's toggle (`panels.tsx`, lm9-opencode#65308, UP-146).
         let saved = {
             let side = host.side_mut();
             set_side_open(side, shared, &sid, false);

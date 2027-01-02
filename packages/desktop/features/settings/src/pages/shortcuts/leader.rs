@@ -4,11 +4,11 @@
 #[cfg(target_arch = "wasm32")]
 use std::any::Any;
 
-use opencode_i18n::t;
-use opencode_ui::focus::FocusExt;
-use opencode_ui::keycap::{self, Size as KeycapSize, Tone as KeycapTone};
-use opencode_ui::keymap::sequence;
-use opencode_ui::palette::Pal;
+use lm9_opencode_i18n::t;
+use lm9_opencode_ui::focus::FocusExt;
+use lm9_opencode_ui::keycap::{self, Size as KeycapSize, Tone as KeycapTone};
+use lm9_opencode_ui::keymap::sequence;
+use lm9_opencode_ui::palette::Pal;
 use rune::{Chord, El, Tx, col, row, text};
 
 use super::render::{DESC, KEYS, KEYS_BUTTON, UNASSIGNED};

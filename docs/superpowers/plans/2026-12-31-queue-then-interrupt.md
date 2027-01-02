@@ -6,7 +6,7 @@
 
 **Architecture:** Compose the two existing explicit machines — flip the newest queued inbox item to `Steer` via the queue machine's `Operation::Steer`, then fire the existing stop path (`stop_tx` → `Write::Interrupt` → `POST /interrupt?resume=true`). The server's resume finds the steer at the control boundary and delivers it into the successor run. A new `newest_steerable` selector mirrors `first_steerable` from the other end of the queue. Writes go through one serial write-lane per session, so flip-then-interrupt ordering holds.
 
-**Tech Stack:** Rust (desktop workspace at `packages/desktop`), rune UI framework, existing `opencode-feature-inbox` queue machinery.
+**Tech Stack:** Rust (desktop workspace at `packages/desktop`), rune UI framework, existing `lm9-opencode-feature-inbox` queue machinery.
 
 **Spec:** `docs/superpowers/specs/2026-12-31-queue-then-interrupt-design.md`
 
@@ -103,7 +103,7 @@ pub fn newest_steerable(host: &App, session: &str) -> Option<machine::Row> { spl
 
 - [ ] **Step 4: Verify compile**
 
-Run: `cd ~/repos/opencode/packages/desktop && cargo check -p opencode-feature-inbox -p opencode-desktop`
+Run: `cd ~/repos/opencode/packages/desktop && cargo check -p lm9-opencode-feature-inbox -p lm9-opencode-desktop`
 Expected: no errors. (`send.rs`/`split.rs` stay under the 800-line cap: split.rs +1.)
 
 - [ ] **Step 5: Commit**
@@ -164,12 +164,12 @@ Placement is deliberate: after the Alternate branch and after the queue-edit/und
 
 - [ ] **Step 3: Verify compile**
 
-Run: `cd ~/repos/opencode/packages/desktop && cargo check -p opencode-desktop`
+Run: `cd ~/repos/opencode/packages/desktop && cargo check -p lm9-opencode-desktop`
 Expected: clean; `send.rs` ≤800 lines.
 
 - [ ] **Step 4: Build and run the app**
 
-Run: `cd ~/repos/opencode/packages/desktop && cargo build -p opencode-desktop` then launch `./target/debug/opencode-desktop` (restart the user's running instance if one is open — same binary path).
+Run: `cd ~/repos/opencode/packages/desktop && cargo build -p lm9-opencode-desktop` then launch `./target/debug/opencode-desktop` (restart the user's running instance if one is open — same binary path).
 
 - [ ] **Step 5: Live-verify the gesture and the regressions** (Review Focus 1-6, 8, 9)
 
@@ -227,7 +227,7 @@ Note: locale staleness under the panel memo is pre-existing (the count label's `
 
 - [ ] **Step 3: Verify compile + tables-check**
 
-Run: `cd ~/repos/opencode/packages/desktop && cargo check -p opencode-feature-inbox && scripts/tables-check.sh`
+Run: `cd ~/repos/opencode/packages/desktop && cargo check -p lm9-opencode-feature-inbox && scripts/tables-check.sh`
 Expected: clean; no i18n coverage complaints.
 
 - [ ] **Step 4: Build, run, live-verify** (Review Focus 7)
@@ -268,11 +268,11 @@ Expected: all 14 checks pass. (Required before any PR/push; run it now while the
 
 - [ ] **Step 4: Best-effort wasm check** (Review Focus 10)
 
-Run: `cargo check -p opencode-feature-inbox --target wasm32-unknown-unknown` (skip with a note if the target isn't installed; native paths are covered by Steps 1-2).
+Run: `cargo check -p lm9-opencode-feature-inbox --target wasm32-unknown-unknown` (skip with a note if the target isn't installed; native paths are covered by Steps 1-2).
 
 - [ ] **Step 5: Final debug build for the user's binary**
 
-Run: `cargo build -p opencode-desktop`
+Run: `cargo build -p lm9-opencode-desktop`
 Expected: `./target/debug/opencode-desktop` refreshed — tell the user to restart the app to pick it up.
 
 - [ ] **Step 6: Report**

@@ -19,7 +19,7 @@ export function firstAllowedGoModel<T>(models: readonly T[], ref: (model: T) => 
     const value = ref(model)
 
     return (
-      value.providerID === "opencode-go" &&
+      value.providerID === "lm9-opencode-go" &&
       value.status !== "deprecated" &&
       !GLOBAL_REGION_MODELS.has(value.modelID)
     )

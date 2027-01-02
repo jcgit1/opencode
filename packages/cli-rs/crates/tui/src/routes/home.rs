@@ -1,7 +1,7 @@
 //! Home route, prompt and footer.
 
-use opencode_store::{Catalog, Location, Parts};
-use opencode_tui_ui::theme::tint;
+use lm9_opencode_store::{Catalog, Location, Parts};
+use lm9_opencode_tui_ui::theme::tint;
 
 use super::RouteView;
 
@@ -22,7 +22,7 @@ pub struct Home {
     tip: Rc<ConnectTip>,
     /// A global form owns input while visible; the prompt must not take focus.
     forms: crate::features::home_forms::HomeForms,
-    slot: Rc<RefCell<Rc<opencode_plugin::SlotMount>>>,
+    slot: Rc<RefCell<Rc<lm9_opencode_plugin::SlotMount>>>,
     footer: View,
 }
 
@@ -161,8 +161,8 @@ fn tip_spans(theme: &Theme) -> Vec<Span<'static>> {
     ]
 }
 
-fn footer_slot(tui: &Tui, footer: &View) -> opencode_plugin::SlotMount {
-    crate::plugins::host::slot(tui, footer, opencode_plugin::slot::HOME_FOOTER, &Default::default())
+fn footer_slot(tui: &Tui, footer: &View) -> lm9_opencode_plugin::SlotMount {
+    crate::plugins::host::slot(tui, footer, lm9_opencode_plugin::slot::HOME_FOOTER, &Default::default())
 }
 
 impl RouteView for Home {

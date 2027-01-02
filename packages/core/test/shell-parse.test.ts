@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test"
 import { Effect } from "effect"
 import os from "os"
 import path from "path"
-import { ShellParse } from "@opencode/core/shell/parse"
+import { ShellParse } from "@lm9opencode/core/shell/parse"
 
 describe("ShellParse", () => {
   test("splits bash commands and derives reusable prefixes", async () => {
@@ -18,20 +18,20 @@ describe("ShellParse", () => {
     })
   })
 
-  test("scopes opencode api saved prefixes to the method or subcommand", async () => {
+  test("scopes lm9-opencode api saved prefixes to the method or subcommand", async () => {
     const result = await Effect.runPromise(
       ShellParse.scan(
-        "opencode api get /api/info && opencode api post /api/session && opencode api session.list && opencode api --help && opencode api get",
+        "lm9-opencode api get /api/info && lm9-opencode api post /api/session && lm9-opencode api session.list && lm9-opencode api --help && lm9-opencode api get",
         "/bin/bash",
         "/workspace",
       ),
     )
     expect(result.commands).toEqual([
-      { resource: "opencode api get /api/info", save: "opencode api get *" },
-      { resource: "opencode api post /api/session", save: "opencode api post *" },
-      { resource: "opencode api session.list", save: "opencode api session.list *" },
-      { resource: "opencode api --help", save: "opencode api --help *" },
-      { resource: "opencode api get", save: "opencode api get *" },
+      { resource: "lm9-opencode api get /api/info", save: "lm9-opencode api get *" },
+      { resource: "lm9-opencode api post /api/session", save: "lm9-opencode api post *" },
+      { resource: "lm9-opencode api session.list", save: "lm9-opencode api session.list *" },
+      { resource: "lm9-opencode api --help", save: "lm9-opencode api --help *" },
+      { resource: "lm9-opencode api get", save: "lm9-opencode api get *" },
     ])
   })
 

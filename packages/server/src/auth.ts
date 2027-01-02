@@ -48,9 +48,9 @@ export function hashToken(token: string): string {
 export const SESSION_COOKIE_SECONDS = 400 * 24 * 60 * 60
 export const FILE_TICKET_TTL_SECONDS = 60 * 60
 
-export class Config extends Context.Service<Config, Info>()("@opencode/ServerAuthConfig") {
+export class Config extends Context.Service<Config, Info>()("@lm9opencode/ServerAuthConfig") {
   static configLayer(input: Pick<Info, "password">) {
-    return Layer.succeed(this, this.of({ ...input, username: "opencode" }))
+    return Layer.succeed(this, this.of({ ...input, username: "lm9-opencode" }))
   }
 
   static get layer() {
@@ -186,9 +186,9 @@ function verifySignature(token: string, mac: (timestamp: string) => string) {
   return timestamp
 }
 
-const SESSION_KEY = "opencode-session-v1"
-const FILE_TICKET_KEY = "opencode-machine-file-v1"
-const PRINCIPAL_FILE_TICKET_KEY = "opencode-machine-file-v2"
+const SESSION_KEY = "lm9-opencode-session-v1"
+const FILE_TICKET_KEY = "lm9-opencode-machine-file-v1"
+const PRINCIPAL_FILE_TICKET_KEY = "lm9-opencode-machine-file-v2"
 
 function sign(password: string, payload: string, label = SESSION_KEY) {
   const key = createHmac("sha256", password).update(label).digest()

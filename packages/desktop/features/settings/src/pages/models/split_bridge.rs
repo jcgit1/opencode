@@ -1,9 +1,9 @@
 //! Safe function-pointer hook table and `settings`-owned [`ModelsCoreOps`] vtable for
 //! `pages::models` on WebAssembly (`view`, `poll_impl`).
 //!
-//! Compiled strictly under `target_arch = "wasm32"` because `opencode-feature-settings` has no
+//! Compiled strictly under `target_arch = "wasm32"` because `lm9-opencode-feature-settings` has no
 //! `build.rs` check-cfg for split web builds. Native builds bypass this module completely.
-//! `opencode-desktop` installs [`ModelsCoreOps`] and calls [`install_for`] together before Frame 0
+//! `lm9-opencode-desktop` installs [`ModelsCoreOps`] and calls [`install_for`] together before Frame 0
 //! on unsplit web builds, and inside the `settings` split loader (`load_settings_module`) on split
 //! builds; entry points fall back to empty/no-op behavior until installed.
 
@@ -12,9 +12,9 @@
 use std::any::Any;
 use std::cell::Cell;
 
-use opencode_kit::model::Model;
-use opencode_ui::palette::Pal;
-use opencode_ui::popup::{Menu, PopupHost};
+use lm9_opencode_kit::model::Model;
+use lm9_opencode_ui::palette::Pal;
+use lm9_opencode_ui::popup::{Menu, PopupHost};
 use rune::{El, TextEdit, Tx, el};
 
 use super::ConsoleIds;
@@ -233,8 +233,8 @@ pub(super) fn advance_poll(s: &mut dyn SettingsHost, tx: &mut Tx) -> bool {
 mod core_ops {
     use std::any::Any;
 
-    use opencode_ui::palette::Pal;
-    use opencode_ui::popup::{self, Menu, PopupHost};
+    use lm9_opencode_ui::palette::Pal;
+    use lm9_opencode_ui::popup::{self, Menu, PopupHost};
     use rune::{El, Tx, el};
 
     use super::{DotsMenuOpenFn, MenuPickFn, ModelsCoreOps};

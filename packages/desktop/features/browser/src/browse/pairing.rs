@@ -2,7 +2,7 @@
 //! default-browser detection, and background `browse install --agent none --no-modify-path` runner.
 //!
 //! Banner ordering (strictly at most one user banner at a time):
-//! 1. OpenCode Browse pairing banner (native Rust `bars.rs`) — shown FIRST when eligible (native,
+//! 1. LM9 OpenCode Browse pairing banner (native Rust `bars.rs`) — shown FIRST when eligible (native,
 //!    not dismissed/connected, no external browser paired, OS default browser is not Safari).
 //!    While `browse` is discovering/installing/checking/showing/pairing, `BannerGate::Browse`
 //!    suppresses the cookie-import banner in `plugins/browser/tabs.js` so it never flashes or

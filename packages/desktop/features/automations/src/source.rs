@@ -1,13 +1,13 @@
 //! Multi-server Automations polling, /automation capability check, and pause/resume/edit/delete
-//! mutations (packages/app/src/automations/source.ts, model.ts, opencode#66393).
+//! mutations (packages/app/src/automations/source.ts, model.ts, lm9-opencode#66393).
 
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 
-use opencode_kit::client::{AutomationEndpoint, Server};
-use opencode_kit::model::AutomationInfo;
-use opencode_kit::servers::ServerKey;
+use lm9_opencode_kit::client::{AutomationEndpoint, Server};
+use lm9_opencode_kit::model::AutomationInfo;
+use lm9_opencode_kit::servers::ServerKey;
 use rune::{Tx, WakeKey};
 
 mod entries;
@@ -97,9 +97,9 @@ pub(super) fn spawn_bg(
     results: Arc<Mutex<Vec<BgResult>>>,
     has_results: Arc<AtomicBool>,
     waker: Option<rune::Waker>,
-    run: opencode_kit::async_task::BoxFuture<'static, BgResult>,
+    run: lm9_opencode_kit::async_task::BoxFuture<'static, BgResult>,
 ) -> bool {
-    opencode_kit::async_task::spawn_async(name, async move {
+    lm9_opencode_kit::async_task::spawn_async(name, async move {
         let msg = run.await;
         if let Ok(mut q) = results.lock() { q.push(msg); }
         has_results.store(true, Ordering::Release);
@@ -287,7 +287,7 @@ pub fn poll(s: &mut dyn AutomationsHost, now: f64, tx: &mut Tx) -> bool {
         open,
         active,
         inputs: s.poll_inputs(open),
-        locale: opencode_i18n::I18N.locale_untracked(),
+        locale: lm9_opencode_i18n::I18N.locale_untracked(),
     };
     let stamp = stamp_now(s);
     let (refresh_selection, check_sessions, fixture_mode, revalidate, check_unseen_server) = {
@@ -379,7 +379,7 @@ pub fn poll(s: &mut dyn AutomationsHost, now: f64, tx: &mut Tx) -> bool {
     }
     let listed = listed.unwrap_or_else(|| s.listed_servers());
     // Poll only while Automations is open in a visible window; poll faster while a run is in
-    // progress so its output appears soon after it finishes (`opencode#68521`).
+    // progress so its output appears soon after it finishes (`lm9-opencode#68521`).
     let refresh_window = |srv: &ServerState| -> Option<(f64, f64)> {
         if !active {
             return None;

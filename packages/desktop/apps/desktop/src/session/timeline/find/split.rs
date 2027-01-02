@@ -1,4 +1,4 @@
-//! Lazy WebAssembly code-splitting boundary (`#[rune::split("find")]`) for `opencode-feature-find`.
+//! Lazy WebAssembly code-splitting boundary (`#[rune::split("find")]`) for `lm9-opencode-feature-find`.
 //!
 //! `FIND: Slot<Find>` remains eagerly registered in `main.wasm` at `State::Closed` so existing
 //! direct `StateSlots` readers and per-row highlight accessors stay untouched and `O(1)` while
@@ -10,14 +10,14 @@
 #[cfg(not(all(target_arch = "wasm32", rune_wasm_split)))]
 use std::sync::OnceLock;
 
-use opencode_feature_find::Find;
+use lm9_opencode_feature_find::Find;
 #[cfg(all(target_arch = "wasm32", rune_wasm_split))]
-use opencode_i18n::t;
-use opencode_kernel::Slot;
+use lm9_opencode_i18n::t;
+use lm9_opencode_kernel::Slot;
 #[cfg(all(target_arch = "wasm32", rune_wasm_split))]
-use opencode_ui::focus::FocusExt;
+use lm9_opencode_ui::focus::FocusExt;
 #[cfg(all(target_arch = "wasm32", rune_wasm_split))]
-use opencode_ui::style::UI_SMALL;
+use lm9_opencode_ui::style::UI_SMALL;
 use rune::split::{SplitSlot, slot};
 use rune::{Cx, El, KeyEvent, Tx, Waker};
 #[cfg(all(target_arch = "wasm32", rune_wasm_split))]
@@ -72,7 +72,7 @@ pub(crate) struct FindModule {
     bar: fn(&App, &Pal) -> Option<El>,
     preview_overlay: fn(&App, &Pal) -> Option<El>,
     #[cfg(all(target_arch = "wasm32", rune_wasm_split))]
-    pub(super) markdown_find: opencode_feature_files::markdown::split_bridge::MarkdownFindFn,
+    pub(super) markdown_find: lm9_opencode_feature_files::markdown::split_bridge::MarkdownFindFn,
 }
 
 /// Per-window loader slot and pending Find open stored in [`FIND_SPLIT`].
@@ -125,21 +125,21 @@ pub(crate) async fn load_find_module() -> FindModule {
 fn build_module() -> FindModule {
     FindModule {
         init_state: init_state_impl,
-        is_focused: |s| opencode_feature_find::is_focused(s),
+        is_focused: |s| lm9_opencode_feature_find::is_focused(s),
         is_open: |s| s.kernel.slots.get(&FIND).is_open(),
-        open: |s, tx| opencode_feature_find::open(s, tx),
-        open_at: |s, query, message, tx| opencode_feature_find::open_at(s, query, message, tx),
+        open: |s, tx| lm9_opencode_feature_find::open(s, tx),
+        open_at: |s, query, message, tx| lm9_opencode_feature_find::open_at(s, query, message, tx),
         #[cfg(not(target_arch = "wasm32"))]
-        open_from_menu: |s, tx| opencode_feature_find::open_from_menu(s, tx),
-        close: |s, tx| opencode_feature_find::close(s, tx),
-        step: |s, delta, tx| opencode_feature_find::step(s, delta, tx),
-        poll: |s, tx| opencode_feature_find::poll(s, tx),
-        shortcut: |s, ev, tx| opencode_feature_find::shortcut(s, ev, tx),
+        open_from_menu: |s, tx| lm9_opencode_feature_find::open_from_menu(s, tx),
+        close: |s, tx| lm9_opencode_feature_find::close(s, tx),
+        step: |s, delta, tx| lm9_opencode_feature_find::step(s, delta, tx),
+        poll: |s, tx| lm9_opencode_feature_find::poll(s, tx),
+        shortcut: |s, ev, tx| lm9_opencode_feature_find::shortcut(s, ev, tx),
         dismiss_key: |s, ev, tx| {
-            opencode_feature_find::dismiss_key(s, ev, tx);
+            lm9_opencode_feature_find::dismiss_key(s, ev, tx);
         },
-        bar: opencode_feature_find::bar::<App>,
-        preview_overlay: opencode_feature_find::preview_overlay::<App>,
+        bar: lm9_opencode_feature_find::bar::<App>,
+        preview_overlay: lm9_opencode_feature_find::preview_overlay::<App>,
         #[cfg(all(target_arch = "wasm32", rune_wasm_split))]
         markdown_find: rune_kit::markdown::find_with,
     }
@@ -150,7 +150,7 @@ fn init_state_impl(s: &mut App, waker: Option<Waker>) {
         s.kernel.slots.insert(&FIND, Find::default());
     }
     if let Some(w) = waker {
-        opencode_feature_find::setup(s, w);
+        lm9_opencode_feature_find::setup(s, w);
     }
 }
 

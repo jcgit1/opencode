@@ -1,32 +1,32 @@
 import { expect, test } from "bun:test"
 import { Schema } from "effect"
-import { Agent } from "@opencode/core/agent"
-import { Session } from "@opencode/core/session"
-import { SessionStore } from "@opencode/core/session/store"
-import { Location } from "@opencode/schema/location"
-import { Model } from "@opencode/schema/model"
-import { Provider } from "@opencode/schema/provider"
-import { Project } from "@opencode/schema/project"
-import { Worktree } from "@opencode/schema/worktree"
-import { Prompt } from "@opencode/schema/prompt"
-import { SessionInbox } from "@opencode/schema/session-inbox"
-import { SessionMessage } from "@opencode/schema/session-message"
-import { Workspace } from "@opencode/schema/workspace"
-import { Command } from "@opencode/schema/command"
-import { Connection } from "@opencode/schema/connection"
-import { Credential } from "@opencode/schema/credential"
-import { FileSystem } from "@opencode/schema/filesystem"
-import { Integration } from "@opencode/schema/integration"
-import { LLM } from "@opencode/schema/llm"
-import { Permission } from "@opencode/schema/permission"
-import { Pty } from "@opencode/schema/pty"
-import { Reference } from "@opencode/schema/reference"
-import { Skill } from "@opencode/schema/skill"
-import { AbsolutePath, optional, statics } from "@opencode/schema/schema"
+import { Agent } from "@lm9opencode/core/agent"
+import { Session } from "@lm9opencode/core/session"
+import { SessionStore } from "@lm9opencode/core/session/store"
+import { Location } from "@lm9opencode/schema/location"
+import { Model } from "@lm9opencode/schema/model"
+import { Provider } from "@lm9opencode/schema/provider"
+import { Project } from "@lm9opencode/schema/project"
+import { Worktree } from "@lm9opencode/schema/worktree"
+import { Prompt } from "@lm9opencode/schema/prompt"
+import { SessionInbox } from "@lm9opencode/schema/session-inbox"
+import { SessionMessage } from "@lm9opencode/schema/session-message"
+import { Workspace } from "@lm9opencode/schema/workspace"
+import { Command } from "@lm9opencode/schema/command"
+import { Connection } from "@lm9opencode/schema/connection"
+import { Credential } from "@lm9opencode/schema/credential"
+import { FileSystem } from "@lm9opencode/schema/filesystem"
+import { Integration } from "@lm9opencode/schema/integration"
+import { LLM } from "@lm9opencode/schema/llm"
+import { Permission } from "@lm9opencode/schema/permission"
+import { Pty } from "@lm9opencode/schema/pty"
+import { Reference } from "@lm9opencode/schema/reference"
+import { Skill } from "@lm9opencode/schema/skill"
+import { AbsolutePath, optional, statics } from "@lm9opencode/schema/schema"
 
 test("Core reuses the canonical shared schemas", async () => {
-  const schemaAgent = await import("@opencode/schema/agent")
-  const schemaSession = await import("@opencode/schema/session")
+  const schemaAgent = await import("@lm9opencode/schema/agent")
+  const schemaSession = await import("@lm9opencode/schema/session")
   const [
     coreCommand,
     coreConnection,
@@ -48,25 +48,25 @@ test("Core reuses the canonical shared schemas", async () => {
     coreSchema,
     coreWorkspace,
   ] = await Promise.all([
-    import("@opencode/core/command"),
-    import("@opencode/core/integration/connection"),
-    import("@opencode/core/credential"),
-    import("@opencode/core/filesystem"),
-    import("@opencode/core/integration"),
-    import("@opencode/core/location"),
-    import("@opencode/ai/effect"),
-    import("@opencode/core/model"),
-    import("@opencode/core/permission"),
-    import("@opencode/core/worktree"),
-    import("@opencode/core/pty"),
-    import("@opencode/core/project/schema"),
-    import("@opencode/core/provider"),
-    import("@opencode/core/reference"),
-    import("@opencode/core/session/inbox"),
-    import("@opencode/core/session/message"),
-    import("@opencode/core/skill"),
-    import("@opencode/core/schema"),
-    import("@opencode/core/workspace"),
+    import("@lm9opencode/core/command"),
+    import("@lm9opencode/core/integration/connection"),
+    import("@lm9opencode/core/credential"),
+    import("@lm9opencode/core/filesystem"),
+    import("@lm9opencode/core/integration"),
+    import("@lm9opencode/core/location"),
+    import("@lm9opencode/ai/effect"),
+    import("@lm9opencode/core/model"),
+    import("@lm9opencode/core/permission"),
+    import("@lm9opencode/core/worktree"),
+    import("@lm9opencode/core/pty"),
+    import("@lm9opencode/core/project/schema"),
+    import("@lm9opencode/core/provider"),
+    import("@lm9opencode/core/reference"),
+    import("@lm9opencode/core/session/inbox"),
+    import("@lm9opencode/core/session/message"),
+    import("@lm9opencode/core/skill"),
+    import("@lm9opencode/core/schema"),
+    import("@lm9opencode/core/workspace"),
   ])
 
   const schemas = [
@@ -160,7 +160,7 @@ test("Core reuses the canonical shared schemas", async () => {
     [coreWorkspace.ID, Workspace.ID],
   ]
   for (const [core, shared] of schemas) expect(core).toBe(shared)
-  // @opencode/ai is standalone and does not depend on @opencode/schema, so compare literals instead of identity.
+  // @lm9opencode/ai is standalone and does not depend on @lm9opencode/schema, so compare literals instead of identity.
   expect(coreAI.FinishReason.literals).toEqual(LLM.FinishReason.literals)
 
   expect(coreModel.Info.default(coreProvider.ID.make("test"), coreModel.ID.make("model"))).toEqual(

@@ -149,7 +149,7 @@ impl BrowserHost {
         let sock = self.engine_socket().ok();
         let profile = profile::for_spawn(self.profile_dir.as_deref());
         let tabs = opened.load(Ordering::Relaxed);
-        rune::task::spawn_after("opencode-browser-hold", hold, move || {
+        rune::task::spawn_after("lm9-opencode-browser-hold", hold, move || {
             if prepared.load(Ordering::Relaxed) == call && opened.load(Ordering::Relaxed) == tabs {
                 // Hold `mux_binding -> shared` (matching `MuxSession::attach_client`) so a
                 // concurrent reconnect or relaunch preserve cannot swap the binding between
@@ -296,7 +296,7 @@ impl BrowserHost {
             cpu_slots: self.cpu_slots.clone(),
         };
         let prefetch = self.prefetch.clone();
-        let spawned = std::thread::Builder::new().name("opencode-browser-connect".into()).spawn(move || {
+        let spawned = std::thread::Builder::new().name("lm9-opencode-browser-connect".into()).spawn(move || {
             if !link.current() {
                 return;
             }

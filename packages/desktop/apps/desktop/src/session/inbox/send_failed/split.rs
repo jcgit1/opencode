@@ -1,5 +1,5 @@
 //! Unloaded `wasm32` (`rune_wasm_split`) handlers, server-scoped origins, and wake-timer recovery
-//! for `opencode-feature-inbox`.
+//! for `lm9-opencode-feature-inbox`.
 //!
 //! Compiled strictly under `all(target_arch = "wasm32", rune_wasm_split)` so `main.wasm` can keep
 //! `s.inboxes` synchronized, probe persisted outbox metadata read-only, persist pending sends
@@ -11,19 +11,19 @@ use std::collections::VecDeque;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 
-use opencode_feature_inbox::queue::{Removed, machine};
-use opencode_feature_inbox::send_failed::outbox::{allocate_seq_between, record_first_after};
-use opencode_feature_inbox::send_failed::store::next_seq;
-use opencode_feature_inbox::send_failed::{Phase, SendFailedHost, Sent, reason};
-use opencode_i18n::t;
-use opencode_kit::client::{Prompt, Write};
-use opencode_kit::model::{self, Delivery, InboxChange, InboxItem, Message};
-use opencode_kit::servers::ServerKey;
-use opencode_kit::wire_error::WireError;
-use opencode_runtime::ContextFile;
-use opencode_runtime::machines::send_failed::Operation;
-use opencode_ui::palette::Pal;
-use opencode_ui::prompt_history::Entry;
+use lm9_opencode_feature_inbox::queue::{Removed, machine};
+use lm9_opencode_feature_inbox::send_failed::outbox::{allocate_seq_between, record_first_after};
+use lm9_opencode_feature_inbox::send_failed::store::next_seq;
+use lm9_opencode_feature_inbox::send_failed::{Phase, SendFailedHost, Sent, reason};
+use lm9_opencode_i18n::t;
+use lm9_opencode_kit::client::{Prompt, Write};
+use lm9_opencode_kit::model::{self, Delivery, InboxChange, InboxItem, Message};
+use lm9_opencode_kit::servers::ServerKey;
+use lm9_opencode_kit::wire_error::WireError;
+use lm9_opencode_runtime::ContextFile;
+use lm9_opencode_runtime::machines::send_failed::Operation;
+use lm9_opencode_ui::palette::Pal;
+use lm9_opencode_ui::prompt_history::Entry;
 use rune::{El, Key, KeyEvent, Tracked, Tx};
 
 use crate::jobs::Apply;
@@ -344,7 +344,7 @@ fn queue_send(s: &mut App, sent: Sent, write: Write, admitted: bool, first: bool
             && Entry::of(Tracked::untracked(&s.composer)) == sent.draft
             && let Some(key) = SendFailedHost::active_draft_document(s)
         {
-            vec![(key.clone(), opencode_platform::storage::hand_off_doc(&key))]
+            vec![(key.clone(), lm9_opencode_platform::storage::hand_off_doc(&key))]
         } else {
             Vec::new()
         };

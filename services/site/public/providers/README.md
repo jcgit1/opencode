@@ -1,8 +1,8 @@
 # Provider marks
 
-Monochrome marks (`fill="currentColor"`) for model providers OpenCode works with, from models.dev
-(`https://models.dev/logos/<provider-id>.svg`, the same marks models.dev and OpenCode's model
-picker use), downloaded on 2026-11-03. Every file name is a provider ID in OpenCode's bundled
+Monochrome marks (`fill="currentColor"`) for model providers LM9 OpenCode works with, from models.dev
+(`https://models.dev/logos/<provider-id>.svg`, the same marks models.dev and LM9 OpenCode's model
+picker use), downloaded on 2026-11-03. Every file name is a provider ID in LM9 OpenCode's bundled
 models.dev catalog (`packages/core/src/models-dev/snapshot.txt`), except `ollama.svg`, the mark of
 models.dev's `ollama-cloud`, used for local Ollama (`packages/core/src/plugin/provider/ollama.ts`).
 The site draws them as CSS masks, so they take the text colour. Marks belong to their owners.

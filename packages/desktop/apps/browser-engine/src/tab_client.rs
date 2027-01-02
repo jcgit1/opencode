@@ -81,7 +81,7 @@ pub(crate) fn ping_renderer_pid(frame: &Frame) {
     if frame.is_main() == 0 {
         return;
     }
-    if let Some(mut msg) = cef::process_message_create(Some(&"opencode.renderer_pid_ping".into())) {
+    if let Some(mut msg) = cef::process_message_create(Some(&"lm9-opencode.renderer_pid_ping".into())) {
         frame.send_process_message(sys::cef_process_id_t::PID_RENDERER.into(), Some(&mut msg));
     }
 }
@@ -166,7 +166,7 @@ pub fn browser_extra_info(print_gated: bool, host_clipboard: bool) -> Option<Dic
     }
     let dict = cef::dictionary_value_create()?;
     if print_gated {
-        dict.set_bool(Some(&CefString::from("opencode.print_gated")), 1);
+        dict.set_bool(Some(&CefString::from("lm9-opencode.print_gated")), 1);
     }
     if host_clipboard {
         dict.set_bool(
@@ -312,7 +312,7 @@ wrap_client! {
             let Some(frame) = frame else { return 0 };
             let Some(msg) = message else { return 0 };
             let msg_name = msg.name();
-            if crate::notification_gate::cef_string_eq_ascii(&msg_name, "opencode.renderer_pid") {
+            if crate::notification_gate::cef_string_eq_ascii(&msg_name, "lm9-opencode.renderer_pid") {
                 if frame.is_main() == 0 {
                     return 0;
                 }

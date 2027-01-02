@@ -9,9 +9,9 @@ import { watch, type WatchListener } from "node:fs"
  */
 export function safeWatch(target: string, listener: WatchListener<string>) {
   const disabled =
-    process.env.OPENCODE_FILEWATCHER_DISABLE ??
-    process.env.OPENCODE_DISABLE_FILEWATCHER ??
-    process.env.OPENCODE_EXPERIMENTAL_DISABLE_FILEWATCHER
+    process.env.LM9_OPENCODE_FILEWATCHER_DISABLE ??
+    process.env.LM9_OPENCODE_DISABLE_FILEWATCHER ??
+    process.env.LM9_OPENCODE_EXPERIMENTAL_DISABLE_FILEWATCHER
   if (disabled === "1" || disabled?.toLowerCase() === "true") return
   try {
     const watcher = watch(target, listener)

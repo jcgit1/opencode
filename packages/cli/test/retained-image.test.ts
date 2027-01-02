@@ -13,15 +13,15 @@ const windows = process.platform === "win32" ? it.live : it.live.skip
 windows("retain hard-links the running image for the scope and sweeps only links of exited processes", () =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem
-    const directory = yield* fs.makeTempDirectoryScoped({ prefix: "opencode-retained-" })
+    const directory = yield* fs.makeTempDirectoryScoped({ prefix: "lm9-opencode-retained-" })
     // pid 999999999 does not exist; pid 4 is System, alive but not openable (EPERM).
     const kept = [
-      "opencode-service-4-aa.exe",
-      `opencode-service-${process.pid}-bb.exe`,
-      `opencode-client-${process.pid}-dd.exe`,
+      "lm9-opencode-service-4-aa.exe",
+      `lm9-opencode-service-${process.pid}-bb.exe`,
+      `lm9-opencode-client-${process.pid}-dd.exe`,
       "unrelated.exe",
     ]
-    yield* Effect.forEach([...kept, "opencode-upgrade-999999999-cc.exe", "opencode-client-999999999-ee.exe"], (name) =>
+    yield* Effect.forEach([...kept, "lm9-opencode-upgrade-999999999-cc.exe", "lm9-opencode-client-999999999-ee.exe"], (name) =>
       fs.writeFileString(path.join(directory, name), name),
     )
     const image = statSync(realpathSync(process.execPath))
@@ -29,7 +29,7 @@ windows("retain hard-links the running image for the scope and sweeps only links
       Effect.gen(function* () {
         const link = yield* RetainedImage.retain(directory, "upgrade")
         if (!link) return yield* Effect.die("Expected a link")
-        expect(path.basename(link)).toMatch(new RegExp(`^opencode-upgrade-${process.pid}-[0-9a-f]{8}\\.exe$`))
+        expect(path.basename(link)).toMatch(new RegExp(`^lm9-opencode-upgrade-${process.pid}-[0-9a-f]{8}\\.exe$`))
         expect(statSync(link).ino).toBe(image.ino)
         expect(statSync(link).nlink).toBe(image.nlink + 1)
         expect((yield* fs.readDirectory(directory)).sort()).toEqual([...kept, path.basename(link)].sort())
@@ -43,7 +43,7 @@ windows("retain hard-links the running image for the scope and sweeps only links
 windows("retain tolerates a directory it cannot link into", () =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem
-    const root = yield* fs.makeTempDirectoryScoped({ prefix: "opencode-retained-" })
+    const root = yield* fs.makeTempDirectoryScoped({ prefix: "lm9-opencode-retained-" })
     const file = path.join(root, "not-a-directory")
     yield* fs.writeFileString(file, "")
     expect(yield* Effect.scoped(RetainedImage.retain(file, "service"))).toBeUndefined()
@@ -53,9 +53,9 @@ windows("retain tolerates a directory it cannot link into", () =>
 it.live("retain sweeps exited client links and keeps live ones", () =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem
-    const directory = yield* fs.makeTempDirectoryScoped({ prefix: "opencode-retained-" })
-    const kept = [`opencode-client-${process.pid}-aa.exe`, "unrelated.exe"]
-    yield* Effect.forEach([...kept, "opencode-client-999999999-bb.exe"], (name) =>
+    const directory = yield* fs.makeTempDirectoryScoped({ prefix: "lm9-opencode-retained-" })
+    const kept = [`lm9-opencode-client-${process.pid}-aa.exe`, "unrelated.exe"]
+    yield* Effect.forEach([...kept, "lm9-opencode-client-999999999-bb.exe"], (name) =>
       fs.writeFileString(path.join(directory, name), name),
     )
     yield* Effect.scoped(RetainedImage.retain(directory, "upgrade")).pipe(Effect.provide(Logger.layer([])))
@@ -66,16 +66,16 @@ it.live("retain sweeps exited client links and keeps live ones", () =>
 it.live("relocate moves only retained links out of a directory", () =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem
-    const root = yield* fs.makeTempDirectoryScoped({ prefix: "opencode-retained-" })
+    const root = yield* fs.makeTempDirectoryScoped({ prefix: "lm9-opencode-retained-" })
     const cache = path.join(root, "cache")
     const tmp = path.join(root, "tmp")
     yield* fs.makeDirectory(cache)
-    yield* fs.writeFileString(path.join(cache, "opencode-upgrade-1-ab.exe"), "link")
-    yield* fs.writeFileString(path.join(cache, "opencode-client-2-cd.exe"), "link")
+    yield* fs.writeFileString(path.join(cache, "lm9-opencode-upgrade-1-ab.exe"), "link")
+    yield* fs.writeFileString(path.join(cache, "lm9-opencode-client-2-cd.exe"), "link")
     yield* fs.writeFileString(path.join(cache, "models.json"), "{}")
     yield* RetainedImage.relocate(cache, tmp)
     expect(yield* fs.readDirectory(cache)).toEqual(["models.json"])
-    expect((yield* fs.readDirectory(tmp)).sort()).toEqual(["opencode-client-2-cd.exe", "opencode-upgrade-1-ab.exe"])
+    expect((yield* fs.readDirectory(tmp)).sort()).toEqual(["lm9-opencode-client-2-cd.exe", "lm9-opencode-upgrade-1-ab.exe"])
   }),
 )
 
@@ -84,10 +84,10 @@ it.live("installed accepts package-manager and curl binaries only", () =>
     const home =
       process.platform === "win32" ? path.join("C:", "Users", "someone") : path.join(path.sep, "Users", "someone")
     const cases = [
-      [path.join(home, ".bun", "install", "global", "node_modules", "@opencode", "cli", "bin", "opencode.exe"), true],
-      [path.join(home, ".opencode", "bin", "opencode.exe"), true],
-      [path.join(home, ".opencode", "bin", "opencode-server.exe"), true],
-      [path.join(home, ".opencode", "bin", "opencode-other.exe"), false],
+      [path.join(home, ".bun", "install", "global", "node_modules", "@lm9-opencode", "cli", "bin", "lm9-opencode.exe"), true],
+      [path.join(home, ".opencode", "bin", "lm9-opencode.exe"), true],
+      [path.join(home, ".opencode", "bin", "lm9-opencode-server.exe"), true],
+      [path.join(home, ".opencode", "bin", "lm9-opencode-other.exe"), false],
       [
         path.join(
           home,
@@ -97,11 +97,11 @@ it.live("installed accepts package-manager and curl binaries only", () =>
           "WinGet",
           "Packages",
           "Anomaly.OpenCode_Microsoft.Winget.Source_8wekyb3d8bbwe",
-          "opencode.exe",
+          "lm9-opencode.exe",
         ),
         true,
       ],
-      [path.join(home, "AppData", "Local", "Programs", "OpenCode", "resources", "opencode-cli.exe"), false],
+      [path.join(home, "AppData", "Local", "Programs", "LM9 OpenCode", "resources", "lm9-opencode-cli.exe"), false],
       [path.join(home, "node_modules", "bun", "bin", "bun.exe"), false],
     ] as const
     const original = process.execPath

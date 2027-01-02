@@ -4,7 +4,7 @@
 // animation clock, KNOBS the tuning panel. Those builds also get CONSOLE, the plugin console with
 // its command bar (Roblox Studio's Output).
 
-const plugin = require("@opencode/plugin");
+const plugin = require("@lm9opencode/plugin");
 
 let _consolePanel = null;
 function loadConsolePanel() {

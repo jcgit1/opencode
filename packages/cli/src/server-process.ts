@@ -1,14 +1,14 @@
 export * as ServerProcess from "./server-process"
 
 import { NodeServices } from "@effect/platform-node"
-import { Service } from "@opencode/client/effect/service"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Global } from "@opencode/util/global"
-import { OPENCODE_ARTIFACT, OPENCODE_CHANNEL, OPENCODE_VERSION } from "./version"
-import { AppProcess } from "@opencode/util/process"
+import { Service } from "@lm9opencode/client/effect/service"
+import { LayerNode } from "@lm9opencode/util/effect/layer-node"
+import { Global } from "@lm9opencode/util/global"
+import { LM9_OPENCODE_ARTIFACT, LM9_OPENCODE_CHANNEL, LM9_OPENCODE_VERSION } from "./version"
+import { AppProcess } from "@lm9opencode/util/process"
 import { randomBytes, randomUUID } from "node:crypto"
 import { Effect, Option, Redacted, Schema } from "effect"
-import { PersistentPty } from "@opencode/schema/persistent-pty"
+import { PersistentPty } from "@lm9opencode/schema/persistent-pty"
 import { HttpServer } from "effect/http"
 import { NetAddress } from "effect/net"
 import { Env } from "./env"
@@ -36,7 +36,7 @@ export const run = Effect.fnUntraced(function* (options: Options) {
       LayerNode.compile(LayerNode.group([Global.node, AppProcess.node]), {
         replacements: [
           Global.node.replace(
-            Global.layerWith(process.env.OPENCODE_CONFIG_DIR ? { config: process.env.OPENCODE_CONFIG_DIR } : {}),
+            Global.layerWith(process.env.LM9_OPENCODE_CONFIG_DIR ? { config: process.env.LM9_OPENCODE_CONFIG_DIR } : {}),
           ),
         ],
       }),
@@ -46,8 +46,8 @@ export const run = Effect.fnUntraced(function* (options: Options) {
 })
 
 const processEffect = Effect.fnUntraced(function* (options: Options) {
-  const inherited = process.env.OPENCODE_PTY_HANDOFF
-  delete process.env.OPENCODE_PTY_HANDOFF
+  const inherited = process.env.LM9_OPENCODE_PTY_HANDOFF
+  delete process.env.LM9_OPENCODE_PTY_HANDOFF
   const handoff =
     inherited === undefined
       ? undefined
@@ -82,12 +82,12 @@ const processEffect = Effect.fnUntraced(function* (options: Options) {
       // Keep a package-manager or curl install replaceable while the service runs; Desktop updates its own copy.
       if (options.mode === "service" && process.platform === "win32" && RetainedImage.installed(global.home))
         yield* RetainedImage.retain(global.cache, "service")
-      const { start } = yield* Effect.promise(() => import("@opencode/server/process"))
+      const { start } = yield* Effect.promise(() => import("@lm9opencode/server/process"))
       const environmentPassword = yield* Env.password
       // Keep the lease credential out of the environment inherited by tools.
       if (options.mode === "stdio") {
-        delete process.env.OPENCODE_PASSWORD
-        delete process.env.OPENCODE_SERVER_PASSWORD
+        delete process.env.LM9_OPENCODE_PASSWORD
+        delete process.env.LM9_OPENCODE_SERVER_PASSWORD
       }
       const password =
         options.mode === "service"
@@ -102,56 +102,56 @@ const processEffect = Effect.fnUntraced(function* (options: Options) {
       const launch = start(
         {
           app: {
-            name: process.env.OPENCODE_CLIENT ?? OPENCODE_ARTIFACT,
-            version: OPENCODE_VERSION,
-            channel: OPENCODE_CHANNEL,
+            name: process.env.LM9_OPENCODE_CLIENT ?? LM9_OPENCODE_ARTIFACT,
+            version: LM9_OPENCODE_VERSION,
+            channel: LM9_OPENCODE_CHANNEL,
           },
           hostname,
           port,
           cors: options.cors ?? config.cors,
           password,
           pty: { handoff },
-          simulation: truthy(process.env.OPENCODE_SIMULATE),
+          simulation: truthy(process.env.LM9_OPENCODE_SIMULATE),
           database: {
             path: databasePath(global.data),
           },
           models: {
-            url: process.env.OPENCODE_MODELS_URL,
-            file: process.env.OPENCODE_MODELS_PATH,
-            fetch: !truthy(process.env.OPENCODE_DISABLE_MODELS_FETCH),
+            url: process.env.LM9_OPENCODE_MODELS_URL,
+            file: process.env.LM9_OPENCODE_MODELS_PATH,
+            fetch: !truthy(process.env.LM9_OPENCODE_DISABLE_MODELS_FETCH),
           },
           config: {
-            directory: process.env.OPENCODE_CONFIG_DIR,
+            directory: process.env.LM9_OPENCODE_CONFIG_DIR,
             project: !truthy(
-              process.env.OPENCODE_CONFIG_PROJECT_DISABLE ?? process.env.OPENCODE_DISABLE_PROJECT_CONFIG,
+              process.env.LM9_OPENCODE_CONFIG_PROJECT_DISABLE ?? process.env.LM9_OPENCODE_DISABLE_PROJECT_CONFIG,
             ),
             // Config reads .claude only for skills; CLAUDE.md is gated under instructions.
             claude: !(
-              truthy(process.env.OPENCODE_DISABLE_CLAUDE_CODE) ||
-              truthy(process.env.OPENCODE_DISABLE_CLAUDE_CODE_SKILLS)
+              truthy(process.env.LM9_OPENCODE_DISABLE_CLAUDE_CODE) ||
+              truthy(process.env.LM9_OPENCODE_DISABLE_CLAUDE_CODE_SKILLS)
             ),
-            file: process.env.OPENCODE_CONFIG,
-            content: process.env.OPENCODE_CONFIG_CONTENT,
+            file: process.env.LM9_OPENCODE_CONFIG,
+            content: process.env.LM9_OPENCODE_CONFIG_CONTENT,
           },
           instructions: {
             claude: !(
-              truthy(process.env.OPENCODE_DISABLE_CLAUDE_CODE) ||
-              truthy(process.env.OPENCODE_DISABLE_CLAUDE_CODE_PROMPT)
+              truthy(process.env.LM9_OPENCODE_DISABLE_CLAUDE_CODE) ||
+              truthy(process.env.LM9_OPENCODE_DISABLE_CLAUDE_CODE_PROMPT)
             ),
           },
           windows: {
-            gitbash: process.env.OPENCODE_GIT_BASH_PATH,
+            gitbash: process.env.LM9_OPENCODE_GIT_BASH_PATH,
           },
           fs: {
             filewatcher: !truthy(
-              process.env.OPENCODE_FILEWATCHER_DISABLE ??
-                process.env.OPENCODE_DISABLE_FILEWATCHER ??
-                process.env.OPENCODE_EXPERIMENTAL_DISABLE_FILEWATCHER,
+              process.env.LM9_OPENCODE_FILEWATCHER_DISABLE ??
+                process.env.LM9_OPENCODE_DISABLE_FILEWATCHER ??
+                process.env.LM9_OPENCODE_EXPERIMENTAL_DISABLE_FILEWATCHER,
             ),
             fff:
-              process.env.OPENCODE_DISABLE_FFF === undefined
+              process.env.LM9_OPENCODE_DISABLE_FFF === undefined
                 ? process.platform !== "win32"
-                : !truthy(process.env.OPENCODE_DISABLE_FFF),
+                : !truthy(process.env.LM9_OPENCODE_DISABLE_FFF),
           },
         },
         registrationFile === undefined
@@ -160,8 +160,8 @@ const processEffect = Effect.fnUntraced(function* (options: Options) {
               onListen: (address, shutdown) =>
                 Effect.gen(function* () {
                   if (!config.password) yield* ServiceConfig.password(password)
-                  const registrationInterval = process.env.OPENCODE_TEST_HOME
-                    ? Number(process.env.OPENCODE_SERVICE_REGISTRATION_INTERVAL_MS)
+                  const registrationInterval = process.env.LM9_OPENCODE_TEST_HOME
+                    ? Number(process.env.LM9_OPENCODE_SERVICE_REGISTRATION_INTERVAL_MS)
                     : Number.NaN
                   return yield* ServiceRegistration.register({
                     address,
@@ -183,8 +183,8 @@ const processEffect = Effect.fnUntraced(function* (options: Options) {
         Effect.catch((error) => {
           if (findIncumbent === undefined || !addressInUse(error)) return Effect.fail(error)
           return Effect.gen(function* () {
-            const bindTimeout = process.env.OPENCODE_TEST_HOME
-              ? Number(process.env.OPENCODE_SERVICE_BIND_TIMEOUT_MS)
+            const bindTimeout = process.env.LM9_OPENCODE_TEST_HOME
+              ? Number(process.env.LM9_OPENCODE_SERVICE_BIND_TIMEOUT_MS)
               : Number.NaN
             const deadline = Date.now() + (Number.isFinite(bindTimeout) && bindTimeout > 0 ? bindTimeout : 15_000)
             while (Date.now() < deadline) {
@@ -205,7 +205,7 @@ const processEffect = Effect.fnUntraced(function* (options: Options) {
                   ? `Managed service port ${port} on ${hostname} is already in use by ${owner ?? "another process"}. ` +
                     PortOwner.remedy(owner)
                   : `Managed service port ${port} on ${hostname} is in a range Windows reserves (${range}). ` +
-                    "Configure another port with `opencode service set port <port>` and start the service again.",
+                    "Configure another port with `lm9-opencode service set port <port>` and start the service again.",
                 { cause: error },
               ),
             )

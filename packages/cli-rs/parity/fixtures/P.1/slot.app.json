@@ -11,7 +11,7 @@
  },
  "args": {},
  "env": {
-  "OPENCODE_PARITY_PLUGIN": "slot"
+  "LM9_OPENCODE_PARITY_PLUGIN": "slot"
  },
  "routes": [],
  "steps": [

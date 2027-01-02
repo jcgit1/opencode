@@ -6,16 +6,16 @@ pub mod owners;
 use std::hash::{Hash, Hasher};
 use std::rc::Rc;
 
-pub use opencode_plugin_runtime::js::encode_uri;
-use opencode_plugin_runtime::js::{
+pub use lm9_opencode_plugin_runtime::js::encode_uri;
+use lm9_opencode_plugin_runtime::js::{
     Resource, approx_fetched_bytes, evict_resources_lru, next_resource_tick, resource_value,
     split_items, version_hash,
 };
-use opencode_plugin_runtime::bindings::{
+use lm9_opencode_plugin_runtime::bindings::{
     Encoded, HostHandle, TypedCompleter, TypedVal, TypedVec,
     services::{server as server_binding, sessions as sessions_binding},
 };
-use opencode_plugin_spec as spec;
+use lm9_opencode_plugin_spec as spec;
 use rune::Tx;
 
 pub(crate) use super::session_peer::{live_server, resolve_server_key};
@@ -150,7 +150,7 @@ impl Stamp {
 
 #[derive(PartialEq, Eq)]
 pub(crate) struct UsageInputs {
-    server: opencode_kit::servers::ServerKey,
+    server: lm9_opencode_kit::servers::ServerKey,
     transcripts: Stamp,
     window: Stamp,
     revert: Option<String>,
@@ -162,10 +162,10 @@ pub(crate) enum CachedAt { Found(usize), Empty, Compacted(usize) }
 
 /// Resolved context usage lookup, distinguishing a post-compaction window from an empty one.
 #[derive(Clone, Copy)]
-pub(crate) enum UsageLookup<'a> { Measured(&'a opencode_kit::model::Assistant, opencode_kit::model::Tokens), Compacted, Empty }
+pub(crate) enum UsageLookup<'a> { Measured(&'a lm9_opencode_kit::model::Assistant, lm9_opencode_kit::model::Tokens), Compacted, Empty }
 
 impl CachedAt {
-    fn resolve(self, t: &opencode_kit::model::Transcript) -> UsageLookup<'_> {
+    fn resolve(self, t: &lm9_opencode_kit::model::Transcript) -> UsageLookup<'_> {
         match self {
             Self::Found(i) => session_view::usage::at(t, i).map_or(UsageLookup::Empty, |(a, k)| UsageLookup::Measured(a, k)),
             Self::Compacted(_) => UsageLookup::Compacted,
@@ -177,8 +177,8 @@ impl CachedAt {
 /// Each session's last step with token usage, and the inputs it was read from.
 pub(crate) type CachedUsage = (UsageInputs, CachedAt);
 
-fn scan_usage_range(t: &opencode_kit::model::Transcript, start: usize, end: usize, held: impl Fn(&str) -> bool) -> CachedAt {
-    use opencode_kit::model::{CompactionStatus, Message};
+fn scan_usage_range(t: &lm9_opencode_kit::model::Transcript, start: usize, end: usize, held: impl Fn(&str) -> bool) -> CachedAt {
+    use lm9_opencode_kit::model::{CompactionStatus, Message};
     for (offset, m) in t.messages[start..end].iter().enumerate().rev() {
         let i = start + offset;
         match m {
@@ -190,7 +190,7 @@ fn scan_usage_range(t: &opencode_kit::model::Transcript, start: usize, end: usiz
     CachedAt::Empty
 }
 
-fn scan_usage(t: &opencode_kit::model::Transcript, boundary: Option<&str>, held: impl Fn(&str) -> bool) -> CachedAt {
+fn scan_usage(t: &lm9_opencode_kit::model::Transcript, boundary: Option<&str>, held: impl Fn(&str) -> bool) -> CachedAt {
     let Some(end) = boundary.map_or(Some(t.messages.len()), |b| t.messages.iter().position(|m| m.id() == b && held(b))) else {
         return CachedAt::Empty;
     };
@@ -200,9 +200,9 @@ fn scan_usage(t: &opencode_kit::model::Transcript, boundary: Option<&str>, held:
 /// Session `info`'s step whose tokens fill the context window (`session_view::usage`).
 pub(crate) fn last_usage_for<'a>(
     app: &'a App,
-    info: &'a opencode_kit::model::SessionInfo,
-    t: Option<&'a opencode_kit::model::Transcript>,
-) -> Option<(&'a opencode_kit::model::Assistant, opencode_kit::model::Tokens)> {
+    info: &'a lm9_opencode_kit::model::SessionInfo,
+    t: Option<&'a lm9_opencode_kit::model::Transcript>,
+) -> Option<(&'a lm9_opencode_kit::model::Assistant, lm9_opencode_kit::model::Tokens)> {
     if let UsageLookup::Measured(a, k) = usage_lookup_for(app, info, t) { Some((a, k)) } else { None }
 }
 
@@ -210,8 +210,8 @@ pub(crate) fn last_usage_for<'a>(
 /// or whether a completed compaction cleared the window without a newer measured reply.
 pub(crate) fn usage_lookup_for<'a>(
     app: &'a App,
-    info: &'a opencode_kit::model::SessionInfo,
-    t: Option<&'a opencode_kit::model::Transcript>,
+    info: &'a lm9_opencode_kit::model::SessionInfo,
+    t: Option<&'a lm9_opencode_kit::model::Transcript>,
 ) -> UsageLookup<'a> {
     let Some(t) = t else { return UsageLookup::Empty };
     let id = info.id.as_str();
@@ -263,7 +263,7 @@ pub(crate) fn usage_lookup_for<'a>(
 /// Session `info`'s project ID as Desktop's `MountedSession.project` resolves it
 /// (`mounted-session.ts:297-301`, `session/model.ts:129-137`): a listed project matching the
 /// session (`project_for_session`), else a non-`"global"` raw `projectID`.
-pub(crate) fn session_project_id<'a>(app: &'a App, info: &'a opencode_kit::model::SessionInfo) -> Option<&'a str> {
+pub(crate) fn session_project_id<'a>(app: &'a App, info: &'a lm9_opencode_kit::model::SessionInfo) -> Option<&'a str> {
     app.project_for_session(info)
         .map(|p| p.id.as_str())
         .or_else(|| (!info.project.is_empty() && info.project != "global").then_some(info.project.as_str()))
@@ -271,13 +271,13 @@ pub(crate) fn session_project_id<'a>(app: &'a App, info: &'a opencode_kit::model
 
 /// Single reverse-scan summary of `t`'s last assistant reply failure:
 /// `(failed_non_aborted, http_status)`.
-pub(super) fn last_assistant_failure(t: Option<&opencode_kit::model::Transcript>) -> (bool, Option<u16>) {
+pub(super) fn last_assistant_failure(t: Option<&lm9_opencode_kit::model::Transcript>) -> (bool, Option<u16>) {
     let failure = t.and_then(|t| {
         t.messages
             .iter()
             .rev()
             .find_map(|m| match m {
-                opencode_kit::model::Message::Assistant(a) => Some(a),
+                lm9_opencode_kit::model::Message::Assistant(a) => Some(a),
                 _ => None,
             })
             .and_then(|a| a.failure())
@@ -289,7 +289,7 @@ pub(super) fn last_assistant_failure(t: Option<&opencode_kit::model::Transcript>
 }
 
 /// Whether `t`'s last assistant reply failed (HTTP or non-HTTP error, excluding user aborts).
-pub(super) fn has_assistant_failure(t: Option<&opencode_kit::model::Transcript>) -> bool {
+pub(super) fn has_assistant_failure(t: Option<&lm9_opencode_kit::model::Transcript>) -> bool {
     last_assistant_failure(t).0
 }
 
@@ -303,31 +303,31 @@ pub fn session_version(app: &App, id: &str) -> u64 {
 
 const BATCH_THRESHOLD: usize = 4;
 
-type LastUsage<'a> = Option<(&'a opencode_kit::model::Assistant, opencode_kit::model::Tokens)>;
+type LastUsage<'a> = Option<(&'a lm9_opencode_kit::model::Assistant, lm9_opencode_kit::model::Tokens)>;
 
-pub(super) struct SessionFields<'a> { pub(super) t: Option<&'a opencode_kit::model::Transcript>, pub(super) busy: bool, pub(super) status: &'static str, pub(super) err_status: Option<u16>, pub(super) proj_id: Option<&'a str>, pub(super) cost: f64 }
+pub(super) struct SessionFields<'a> { pub(super) t: Option<&'a lm9_opencode_kit::model::Transcript>, pub(super) busy: bool, pub(super) status: &'static str, pub(super) err_status: Option<u16>, pub(super) proj_id: Option<&'a str>, pub(super) cost: f64 }
 
-struct BuiltSession<'a> { info: &'a opencode_kit::model::SessionInfo, fields: SessionFields<'a>, last: LastUsage<'a>, version: u64, messages_version: u64 }
+struct BuiltSession<'a> { info: &'a lm9_opencode_kit::model::SessionInfo, fields: SessionFields<'a>, last: LastUsage<'a>, version: u64, messages_version: u64 }
 
-fn single_session_fields<'a>(app: &'a App, info: &'a opencode_kit::model::SessionInfo, t: Option<&'a opencode_kit::model::Transcript>, busy: bool) -> SessionFields<'a> {
+fn single_session_fields<'a>(app: &'a App, info: &'a lm9_opencode_kit::model::SessionInfo, t: Option<&'a lm9_opencode_kit::model::Transcript>, busy: bool) -> SessionFields<'a> {
     let (failed, err_status) = last_assistant_failure(t);
     SessionFields { t, busy, status: session_status_for(app, info, busy, failed), err_status, proj_id: session_project_id(app, info), cost: app.session_cost(info.id.as_str()) }
 }
 
 /// Fast path for bulk `Sessions.Changed` sweeps that already hold `info` and a precomputed
 /// `subtree_running` bit, avoiding repeated catalog lookups and ancestor walks per session.
-pub(super) fn session_version_for(app: &App, info: &opencode_kit::model::SessionInfo, busy: bool) -> u64 {
+pub(super) fn session_version_for(app: &App, info: &lm9_opencode_kit::model::SessionInfo, busy: bool) -> u64 {
     let t = rune::Tracked::untracked(&app.transcripts).get(info.id.as_str());
     session_version_with(app, info, &single_session_fields(app, info, t, busy))
 }
 
-pub(super) fn session_version_with(app: &App, info: &opencode_kit::model::SessionInfo, f: &SessionFields<'_>) -> u64 {
+pub(super) fn session_version_with(app: &App, info: &lm9_opencode_kit::model::SessionInfo, f: &SessionFields<'_>) -> u64 {
     version_pair(app, info, f, last_usage_for(app, info, f.t)).0
 }
 
-fn version_pair(app: &App, info: &opencode_kit::model::SessionInfo, f: &SessionFields<'_>, last: LastUsage<'_>) -> (u64, u64) {
+fn version_pair(app: &App, info: &lm9_opencode_kit::model::SessionInfo, f: &SessionFields<'_>, last: LastUsage<'_>) -> (u64, u64) {
     let id = info.id.as_str();
-    let messages = f.t.map(opencode_kit::model::Transcript::total_message_count);
+    let messages = f.t.map(lm9_opencode_kit::model::Transcript::total_message_count);
     let usage = last.map(|(_, k)| (k.input, k.output, k.reasoning, k.cache_read, k.cache_write));
     let model = info.model.as_deref();
     let mut h = std::hash::DefaultHasher::new();
@@ -345,14 +345,14 @@ fn version_pair(app: &App, info: &opencode_kit::model::SessionInfo, f: &SessionF
 
 pub(super) fn resolve_project_id_fast<'a>(
     app: &'a App,
-    info: &'a opencode_kit::model::SessionInfo,
-    proj_by_id: &rustc_hash::FxHashMap<&'a str, &'a opencode_kit::model::Project>,
+    info: &'a lm9_opencode_kit::model::SessionInfo,
+    proj_by_id: &rustc_hash::FxHashMap<&'a str, &'a lm9_opencode_kit::model::Project>,
     dir_cache: &mut rustc_hash::FxHashMap<(&'a str, &'a str), Option<&'a str>>,
 ) -> Option<&'a str> {
-    let trimmed = opencode_kit::path::trim(info.directory.trim());
+    let trimmed = lm9_opencode_kit::path::trim(info.directory.trim());
     let by_id = (!info.project.is_empty()).then(|| proj_by_id.get(info.project.as_str()).copied()).flatten();
-    let exact_ok = !trimmed.is_empty() && (info.project != "global" || !opencode_kit::path::is_scratch(info.directory.as_str()));
-    if exact_ok && let Some(p) = by_id && opencode_kit::path::same(opencode_kit::path::trim(&p.directory), trimmed) {
+    let exact_ok = !trimmed.is_empty() && (info.project != "global" || !lm9_opencode_kit::path::is_scratch(info.directory.as_str()));
+    if exact_ok && let Some(p) = by_id && lm9_opencode_kit::path::same(lm9_opencode_kit::path::trim(&p.directory), trimmed) {
         return Some(p.id.as_str());
     }
     *dir_cache.entry((info.project.as_str(), info.directory.as_str())).or_insert_with(|| {
@@ -367,9 +367,9 @@ pub(super) fn resolve_project_id_fast<'a>(
 /// only before the transcript is loaded).
 fn messages_version_for(
     app: &App,
-    info: &opencode_kit::model::SessionInfo,
-    t: Option<&opencode_kit::model::Transcript>,
-    last: Option<(&opencode_kit::model::Assistant, opencode_kit::model::Tokens)>,
+    info: &lm9_opencode_kit::model::SessionInfo,
+    t: Option<&lm9_opencode_kit::model::Transcript>,
+    last: Option<(&lm9_opencode_kit::model::Assistant, lm9_opencode_kit::model::Tokens)>,
     id: &str,
 ) -> u64 {
     let mut h = std::hash::DefaultHasher::new();
@@ -381,8 +381,8 @@ fn messages_version_for(
         if let Some(m) = t.messages.last() {
             m.id().hash(&mut h);
             match m {
-                opencode_kit::model::Message::Assistant(a) => a.completed.hash(&mut h),
-                opencode_kit::model::Message::Compaction(c) => std::mem::discriminant(&c.status).hash(&mut h),
+                lm9_opencode_kit::model::Message::Assistant(a) => a.completed.hash(&mut h),
+                lm9_opencode_kit::model::Message::Compaction(c) => std::mem::discriminant(&c.status).hash(&mut h),
                 _ => {}
             }
         }
@@ -399,13 +399,13 @@ fn messages_version_for(
     h.finish()
 }
 
-fn snapshot_stamp(ver: u64, active: &opencode_kit::servers::ServerKey) -> u64 {
+fn snapshot_stamp(ver: u64, active: &lm9_opencode_kit::servers::ServerKey) -> u64 {
     let mut h = std::hash::DefaultHasher::new();
     (ver, (!active.is_sidecar()).then_some(active.as_str())).hash(&mut h);
     h.finish()
 }
 
-fn push_active_sessions(ctx: &mut HostCtx<'_>, app: &App, active: &opencode_kit::servers::ServerKey, dir_filter: Option<&str>, items: &mut TypedVec<spec::Session>) -> JsResult<()> {
+fn push_active_sessions(ctx: &mut HostCtx<'_>, app: &App, active: &lm9_opencode_kit::servers::ServerKey, dir_filter: Option<&str>, items: &mut TypedVec<spec::Session>) -> JsResult<()> {
     let sessions = &*app.sessions;
     let use_batch = sessions.len() >= BATCH_THRESHOLD && (dir_filter.is_none() || sessions.iter().filter(|s| dir_filter == Some(s.directory.as_str())).nth(BATCH_THRESHOLD - 1).is_some());
     let mut index = use_batch.then(|| super::watch::SessionIndex::new(app));
@@ -420,7 +420,7 @@ fn push_active_sessions(ctx: &mut HostCtx<'_>, app: &App, active: &opencode_kit:
     Ok(())
 }
 
-fn session_value_info<'a>(ctx: &mut HostCtx<'_>, app: &'a App, active: &opencode_kit::servers::ServerKey, info: &'a opencode_kit::model::SessionInfo, index: Option<&mut super::watch::SessionIndex<'a>>) -> JsResult<TypedVal<Option<spec::Session>>> {
+fn session_value_info<'a>(ctx: &mut HostCtx<'_>, app: &'a App, active: &lm9_opencode_kit::servers::ServerKey, info: &'a lm9_opencode_kit::model::SessionInfo, index: Option<&mut super::watch::SessionIndex<'a>>) -> JsResult<TypedVal<Option<spec::Session>>> {
     let id = info.id.as_str();
     let t = rune::Tracked::untracked(&app.transcripts).get(id);
     let fields = match index {
@@ -443,13 +443,13 @@ pub(super) fn session_value(ctx: &mut HostCtx<'_>, app: &App, id: &str) -> JsRes
     }
 }
 
-fn server_id_str(key: &opencode_kit::servers::ServerKey) -> &str {
-    if key.is_sidecar() { opencode_kit::servers::ServerScope::LOCAL } else { key.as_str() }
+fn server_id_str(key: &lm9_opencode_kit::servers::ServerKey) -> &str {
+    if key.is_sidecar() { lm9_opencode_kit::servers::ServerScope::LOCAL } else { key.as_str() }
 }
 
 /// A server's key as plugins name it (`ServerInfo.key`): `local` for the app's own (its
 /// `ServerScope`), else its key.
-pub fn server_id(key: &opencode_kit::servers::ServerKey) -> String { server_id_str(key).to_owned() }
+pub fn server_id(key: &lm9_opencode_kit::servers::ServerKey) -> String { server_id_str(key).to_owned() }
 
 /// Tab `tab`'s session on a server the window isn't working with: its saved title and folder,
 /// busy while its mark says so.
@@ -528,7 +528,7 @@ fn server(ctx: &mut HostCtx<'_>, vmx: &Rc<Vmx>, obj: Val) -> JsResult<()> {
         let opts: spec::ServerResourceOptions = if opts_val.is_nullish() {
             Default::default()
         } else {
-            opencode_plugin_runtime::js::decode_data(&Data::from_val(ctx, opts_val))
+            lm9_opencode_plugin_runtime::js::decode_data(&Data::from_val(ctx, opts_val))
                 .map_err(|e| JsError::runtime(format!("ServerResourceOptions: {e}")))?
         };
         super::net::validate_server_path(&path).map_err(JsError::runtime)?;
@@ -540,7 +540,7 @@ fn server(ctx: &mut HostCtx<'_>, vmx: &Rc<Vmx>, obj: Val) -> JsResult<()> {
             let (target, path) = match explicit_server.as_deref() {
                 Some(srv) => (resolve_server_key(srv), path.strip_prefix("local:").map_or_else(|| path.clone(), str::to_owned)),
                 None => match path.strip_prefix("local:") {
-                    Some(local) => (opencode_kit::servers::ServerKey::sidecar(), local.to_owned()),
+                    Some(local) => (lm9_opencode_kit::servers::ServerKey::sidecar(), local.to_owned()),
                     None => (crate::servers::runtime::active(app).clone(), path.clone()),
                 },
             };
@@ -567,7 +567,7 @@ fn server(ctx: &mut HostCtx<'_>, vmx: &Rc<Vmx>, obj: Val) -> JsResult<()> {
                 let finish = move |answer: Result<Fetched, String>| -> crate::jobs::Apply {
                     Box::new(move |s: &mut App, tx: &mut Tx| land(s, &plugin, origin, &key, asked, answer, tx))
                 };
-                let fetch_from = move |srv: opencode_kit::client::Server| async move {
+                let fetch_from = move |srv: lm9_opencode_kit::client::Server| async move {
                     let srv = if resolve_local { super::fs_net_adapter::resolve_local_sidecar_blocking(Some(srv))? } else { srv };
                     // A server still loading its plugins answers `/api/skill` with 503 for a while.
                     srv.get_text_ready(&path)
@@ -665,7 +665,7 @@ impl server_binding::Service for ServerHost {
             if !self.window || active.is_sidecar() {
                 return Ok(own_server_version(app));
             }
-            Ok(opencode_servers::health::version(crate::servers::health::get(active).as_ref()).map(str::to_owned))
+            Ok(lm9_opencode_servers::health::version(crate::servers::health::get(active).as_ref()).map(str::to_owned))
         })
     }
 
@@ -719,8 +719,8 @@ fn own_server_version(app: &App) -> Option<String> {
         let trimmed = s.trim();
         (!trimmed.is_empty()).then(|| trimmed.to_owned())
     };
-    if let Some(ver) = opencode_servers::health::version(
-        crate::servers::health::get(&opencode_kit::servers::ServerKey::sidecar()).as_ref(),
+    if let Some(ver) = lm9_opencode_servers::health::version(
+        crate::servers::health::get(&lm9_opencode_kit::servers::ServerKey::sidecar()).as_ref(),
     )
     .and_then(non_empty)
     {
@@ -737,7 +737,7 @@ fn own_server_version(app: &App) -> Option<String> {
 }
 
 /// A cached read's key: its server's, then its path (`(ServerKey, path)`).
-fn resource_key(server: &opencode_kit::servers::ServerKey, path: &str) -> String {
+fn resource_key(server: &lm9_opencode_kit::servers::ServerKey, path: &str) -> String {
     format!("{server}\n{path}")
 }
 

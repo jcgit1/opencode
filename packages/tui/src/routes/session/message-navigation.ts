@@ -1,4 +1,4 @@
-import type { SessionMessageInfo } from "@opencode/client"
+import type { SessionMessageInfo } from "@lm9opencode/client"
 
 type MessageChild = {
   readonly id?: string

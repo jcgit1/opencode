@@ -243,10 +243,10 @@
       }
     }
   },
-  "opencode-go": {
-    "id": "opencode-go",
-    "name": "OpenCode Go",
-    "env": ["OPENCODE_API_KEY"],
+  "lm9-opencode-go": {
+    "id": "lm9-opencode-go",
+    "name": "LM9 OpenCode Go",
+    "env": ["LM9_OPENCODE_API_KEY"],
     "models": {
       "minimax-m3": {
         "id": "minimax-m3",

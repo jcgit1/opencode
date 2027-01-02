@@ -1,4 +1,4 @@
-//! Embeds the app (`OPENCODE_RUNE_SETUP_PAYLOAD`: the release `.tar.zst` or legacy `.zip` of
+//! Embeds the app (`LM9_OPENCODE_RUNE_SETUP_PAYLOAD`: the release `.tar.zst` or legacy `.zip` of
 //! the install folder, the same archive the updater downloads) and, on Windows, the setup's icon,
 //! version and manifest.
 //! Without a payload the setup builds, and says it has nothing to install.
@@ -17,13 +17,13 @@ const FNV_PRIME: u64 = 0x0100_0000_01b3;
 fn main() {
     println!("cargo:rerun-if-changed=build.rs");
     println!("cargo:rerun-if-changed=payload_catalog.rs");
-    for name in ["OPENCODE_RUNE_SETUP_PAYLOAD", "OPENCODE_RUNE_WINDOW_TITLE", "OPENCODE_RUNE_VERSION", "OPENCODE_RUNE_BUNDLE_ID", "OPENCODE_RUNE_BUILD_CHANNEL", "OPENCODE_RUNE_URL_SCHEME"] {
+    for name in ["LM9_OPENCODE_RUNE_SETUP_PAYLOAD", "LM9_OPENCODE_RUNE_WINDOW_TITLE", "LM9_OPENCODE_RUNE_VERSION", "LM9_OPENCODE_RUNE_BUNDLE_ID", "LM9_OPENCODE_RUNE_BUILD_CHANNEL", "LM9_OPENCODE_RUNE_URL_SCHEME"] {
         println!("cargo:rerun-if-env-changed={name}");
     }
     #[allow(clippy::disallowed_methods)]
     let env = |name: &str| std::env::var(name).ok().filter(|v| !v.is_empty());
     let out = PathBuf::from(env("OUT_DIR").unwrap_or_default()).join("payload.bin");
-    let payload = env("OPENCODE_RUNE_SETUP_PAYLOAD");
+    let payload = env("LM9_OPENCODE_RUNE_SETUP_PAYLOAD");
     if let Some(payload) = &payload {
         println!("cargo:rerun-if-changed={payload}");
     }
@@ -40,14 +40,14 @@ fn main() {
     // Both setup invocations know the exact archive without paging it in on the restart path.
     println!("cargo:rustc-env=SETUP_PAYLOAD_TAG={:016x}", tag ^ len);
     payload_catalog::embed(&out, len > 0);
-    let channel = env("OPENCODE_RUNE_BUILD_CHANNEL");
-    let title = env("OPENCODE_RUNE_WINDOW_TITLE").unwrap_or_else(|| win_install::default_name(channel.as_deref()).into());
-    let version = env("OPENCODE_RUNE_VERSION").or_else(|| env("CARGO_PKG_VERSION")).unwrap_or_default();
+    let channel = env("LM9_OPENCODE_RUNE_BUILD_CHANNEL");
+    let title = env("LM9_OPENCODE_RUNE_WINDOW_TITLE").unwrap_or_else(|| win_install::default_name(channel.as_deref()).into());
+    let version = env("LM9_OPENCODE_RUNE_VERSION").or_else(|| env("CARGO_PKG_VERSION")).unwrap_or_default();
     let dir = PathBuf::from(env("CARGO_MANIFEST_DIR").unwrap_or_default());
     let (icon, file_name) = if channel.as_deref() == Some("stable") {
-        ("../desktop/assets/icon-prod/icon.ico", "opencode-setup.exe")
+        ("../desktop/assets/icon-prod/icon.ico", "lm9-opencode-setup.exe")
     } else {
-        ("../desktop/assets/icon-dev/icon.ico", "opencode-dev-setup.exe")
+        ("../desktop/assets/icon-dev/icon.ico", "lm9-opencode-dev-setup.exe")
     };
     let icon = dir.join(icon);
     let manifest = dir.join("setup.manifest");
@@ -66,7 +66,7 @@ fn stage_payload(payload: Option<&str>, out: &Path, need_tag: bool) -> (u64, u64
         return (FNV_OFFSET_BASIS, 0);
     };
     let src = Path::new(path);
-    let label = format!("OPENCODE_RUNE_SETUP_PAYLOAD {path}");
+    let label = format!("LM9_OPENCODE_RUNE_SETUP_PAYLOAD {path}");
     let meta = {
         let file = File::open(src).unwrap_or_else(|e| panic!("{label}: {e}"));
         file.metadata().unwrap_or_else(|e| panic!("{label}: {e}"))

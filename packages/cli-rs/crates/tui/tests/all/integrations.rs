@@ -7,8 +7,8 @@ use std::rc::Rc;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use opencode_api::generated::IntegrationID;
-use opencode_tui::{Args, Deps, Route};
+use lm9_opencode_api::generated::IntegrationID;
+use lm9_opencode_tui::{Args, Deps, Route};
 use serde_json::{Value, json};
 
 const DIRECTORY: &str = "/tmp/opencode/app";
@@ -27,15 +27,15 @@ fn credential(id: &str, label: &str, status: Option<Value>) -> Value {
 fn integrations() -> Value {
     json!([
         {
-            "id": "opencode", "name": "OpenCode Console",
-            "methods": [{ "type": "oauth", "id": "device", "label": "Sign in with OpenCode" }],
+            "id": "lm9-opencode", "name": "LM9 OpenCode Console",
+            "methods": [{ "type": "oauth", "id": "device", "label": "Sign in with LM9 OpenCode" }],
             "connections": [credential("cred_work", "work", None), credential("cred_home", "home", None)],
         },
-        // Hidden: OpenCode Go is listed only once a Go key is saved.
+        // Hidden: LM9 OpenCode Go is listed only once a Go key is saved.
         {
-            "id": "opencode-go", "name": "OpenCode Go",
+            "id": "lm9-opencode-go", "name": "LM9 OpenCode Go",
             "methods": [{ "type": "key" }],
-            "connections": [{ "type": "env", "name": "OPENCODE_API_KEY" }],
+            "connections": [{ "type": "env", "name": "LM9_OPENCODE_API_KEY" }],
         },
         {
             "id": "openai", "name": "OpenAI",
@@ -182,7 +182,7 @@ struct Kit {
     usage_gate: Arc<Mutex<()>>,
     log: Log,
     opened: Rc<RefCell<Vec<String>>>,
-    _home: opencode_util::temp::TempDir,
+    _home: lm9_opencode_util::temp::TempDir,
 }
 
 deref_harness!(Kit);
@@ -197,7 +197,7 @@ impl Kit {
     }
 
     fn sized(integrations: Value, mode: &'static str, width: u16, height: u16) -> Self {
-        let home = opencode_util::temp::tempdir().unwrap();
+        let home = lm9_opencode_util::temp::tempdir().unwrap();
         let integrations = Arc::new(Mutex::new(integrations));
         let models = Arc::new(Mutex::new(json!([support::model("openai", "m", "Model M")])));
         let status = Arc::new(Mutex::new(pending()));
@@ -206,7 +206,7 @@ impl Kit {
         let log = fake.log();
         let deps = Deps {
             directory: DIRECTORY.into(),
-            config: support::config(support::decode(r#"{ "theme": { "name": "opencode", "mode": "dark" } }"#)),
+            config: support::config(support::decode(r#"{ "theme": { "name": "lm9-opencode", "mode": "dark" } }"#)),
             roots: support::roots(support::home_paths(home.path()), "test"),
             route: Route::Home,
             ..support::deps(Arc::new(fake))
@@ -340,10 +340,10 @@ fn search_matches_integrations_by_id_as_well_as_name() {
 }
 
 #[test]
-fn opencode_picker_matches_aliases_recommends_oauth_and_links_key_prompt() {
+fn lm9_opencode_picker_matches_aliases_recommends_oauth_and_links_key_prompt() {
     let mut list = integrations();
-    list[0] = json!({ "id": "opencode", "name": "OpenCode", "connections": [], "methods": [
-        { "type": "oauth", "id": "console", "label": "OpenCode account" },
+    list[0] = json!({ "id": "lm9-opencode", "name": "LM9 OpenCode", "connections": [], "methods": [
+        { "type": "oauth", "id": "console", "label": "LM9 OpenCode account" },
         { "type": "key", "label": "API key (service account)" },
     ] });
     let kit = Kit::with(list, "auto");
@@ -352,15 +352,15 @@ fn opencode_picker_matches_aliases_recommends_oauth_and_links_key_prompt() {
         kit.wait_for("Anthropic");
         kit.app.type_text(query);
         kit.wait_gone("Anthropic");
-        assert!(kit.app.text().contains("OpenCode"), "{query}");
+        assert!(kit.app.text().contains("LM9 OpenCode"), "{query}");
         kit.app.press("escape");
     }
     kit.connect();
     let has_rec = |s: &str, k: &str| s.lines().find(|l| l.contains(k)).unwrap().contains("Recommended");
-    assert!(!has_rec(&kit.app.text(), "OpenCode"));
+    assert!(!has_rec(&kit.app.text(), "LM9 OpenCode"));
     kit.app.press("return");
-    let methods = kit.wait_for("Connect OpenCode");
-    assert!(has_rec(&methods, "OpenCode account") && !has_rec(&methods, "API key"));
+    let methods = kit.wait_for("Connect LM9 OpenCode");
+    assert!(has_rec(&methods, "LM9 OpenCode account") && !has_rec(&methods, "API key"));
     kit.down(1);
     kit.app.press("return");
     kit.wait_for_all(&["Create a key at", "https://opencode.ai/console"]);
@@ -648,7 +648,7 @@ fn a_failed_status_check_cancels_the_sign_in_unless_its_integration_is_not_loade
             let path = format!("/api/integration/{id}/connect/{attempt}");
             let kit = Kit::with(list.clone(), "auto");
             *kit.status.lock().unwrap() = failed("IntegrationNotFoundError", expires);
-            opencode_tui::dialogs::integration::show_auto_connect(&kit.tui, &IntegrationID(id.into()), None);
+            lm9_opencode_tui::dialogs::integration::show_auto_connect(&kit.tui, &IntegrationID(id.into()), None);
             if expires == f64::MAX {
                 // The third check follows a second reply that still had no integration.
                 assert!(kit.poll_until(|| kit.reads(&path) >= 3), "{id}: the status was not checked again");
@@ -764,7 +764,7 @@ fn removing_the_last_account_disconnects() {
     kit.down(1);
     kit.app.press("ctrl+d");
     kit.app.press("ctrl+d");
-    kit.wait_for("Disconnected OpenCode Console");
+    kit.wait_for("Disconnected LM9 OpenCode Console");
     assert!(!kit.tui.dialogs.is_open());
     assert_eq!(kit.writes(), [write("DELETE", "/api/credential/cred_work", Value::Null)]);
 }
@@ -848,7 +848,7 @@ fn claude_agent_setup_shows_errors_and_replaces_credential_when_ready() {
     let connected: Rc<RefCell<Vec<Option<String>>>> = Rc::default();
     let reopen = || {
         let seen = connected.clone();
-        opencode_tui::dialogs::integration::show_auto_connect(
+        lm9_opencode_tui::dialogs::integration::show_auto_connect(
             &kit.tui,
             &IntegrationID("anthropic".into()),
             Some(Rc::new(move |_, id| seen.borrow_mut().push(id))),
@@ -862,7 +862,7 @@ fn claude_agent_setup_shows_errors_and_replaces_credential_when_ready() {
     assert!(setup.contains("copy command c") && !setup.contains("https://"), "{setup}");
     assert!(kit.writes().is_empty() && connected.borrow().is_empty());
 
-    let capture = opencode_tui::features::links::testing::capture();
+    let capture = lm9_opencode_tui::features::links::testing::capture();
     kit.app.press("c");
     kit.wait_for("Copied to clipboard");
     assert_eq!(*capture.0.copied.borrow(), ["claude auth login"]);
@@ -916,7 +916,7 @@ fn claude_agent_setup_times_out_and_accepts_a_late_result() {
         }]),
         "auto",
     );
-    opencode_tui::dialogs::integration::show_auto_connect(&kit.tui, &IntegrationID("claude-agent".into()), None);
+    lm9_opencode_tui::dialogs::integration::show_auto_connect(&kit.tui, &IntegrationID("claude-agent".into()), None);
     kit.wait_for("claude auth login");
 
     let mut deprecated = support::model("claude-agent", "old", "Old Claude");
@@ -954,7 +954,7 @@ fn connecting_says_who_signed_in_unless_named_after_the_integration() {
         [("alice@acme.test", "Connected Claude Agent as alice@acme.test"), ("Claude Agent", "Connected Claude Agent")]
     {
         let kit = Kit::new();
-        opencode_tui::dialogs::integration::show_auto_connect(&kit.tui, &IntegrationID("claude-agent".into()), None);
+        lm9_opencode_tui::dialogs::integration::show_auto_connect(&kit.tui, &IntegrationID("claude-agent".into()), None);
         kit.wait_for("Connect Claude Agent");
         kit.app.type_text("sk-test");
         kit.integrations.lock().unwrap()[4]["connections"] = json!([credential("cred_new", label, None)]);
@@ -965,12 +965,12 @@ fn connecting_says_who_signed_in_unless_named_after_the_integration() {
 }
 
 #[test]
-fn opencode_device_sign_in_sends_tui_client_id_only_when_declared() {
+fn lm9_opencode_device_sign_in_sends_tui_client_id_only_when_declared() {
     for (form, want) in [
         (
             json!([
                 { "key": "server", "type": "string", "format": "uri", "hidden": true, "default": "https://opencode.ai/console" },
-                { "key": "client_id", "type": "string", "hidden": true, "default": "opencode-cli" },
+                { "key": "client_id", "type": "string", "hidden": true, "default": "lm9-opencode-cli" },
             ]),
             json!({
                 "methodID": "device",
@@ -991,7 +991,7 @@ fn opencode_device_sign_in_sends_tui_client_id_only_when_declared() {
         list[0]["connections"] = json!([]);
         list[0]["methods"][0]["form"] = form;
         let kit = Kit::with(list.clone(), "auto");
-        opencode_tui::dialogs::integration::show_auto_connect(&kit.tui, &IntegrationID("opencode".into()), None);
+        lm9_opencode_tui::dialogs::integration::show_auto_connect(&kit.tui, &IntegrationID("lm9-opencode".into()), None);
         kit.wait_for("Waiting for authorization");
         assert_eq!(
             kit.writes(),
@@ -999,9 +999,9 @@ fn opencode_device_sign_in_sends_tui_client_id_only_when_declared() {
         );
 
         let upsell = Kit::with(list, "auto");
-        opencode_tui::dialogs::go_upsell::show(
+        lm9_opencode_tui::dialogs::go_upsell::show(
             &upsell.tui.local,
-            opencode_tui::dialogs::go_upsell::Offer { can_continue: Rc::new(|| true), on_subscribe: Rc::new(|| {}) },
+            lm9_opencode_tui::dialogs::go_upsell::Offer { can_continue: Rc::new(|| true), on_subscribe: Rc::new(|| {}) },
         );
         upsell.app.press("return");
         upsell.wait_for("Waiting for authorization");
@@ -1012,7 +1012,7 @@ fn opencode_device_sign_in_sends_tui_client_id_only_when_declared() {
 #[test]
 fn an_mcp_sign_in_goes_straight_to_its_method() {
     let kit = Kit::new();
-    opencode_tui::dialogs::integration::show_auto_connect(&kit.tui, &IntegrationID("mcp_notion".into()), None);
+    lm9_opencode_tui::dialogs::integration::show_auto_connect(&kit.tui, &IntegrationID("mcp_notion".into()), None);
     kit.wait_for("Waiting for authorization");
     assert_eq!(
         kit.writes(),
@@ -1036,7 +1036,7 @@ fn a_command_connect_shows_its_output_and_completes() {
         "status": "pending", "message": "Visit example.test and enter 1234\n",
         "time": { "created": 1, "expires": 2 },
     });
-    opencode_tui::dialogs::integration::show_auto_connect(&kit.tui, &IntegrationID("mcp_cli".into()), None);
+    lm9_opencode_tui::dialogs::integration::show_auto_connect(&kit.tui, &IntegrationID("mcp_cli".into()), None);
     kit.wait_for("Visit example.test and enter 1234");
     kit.wait_for("Waiting for command to finish");
     *kit.status.lock().unwrap() = json!({
@@ -1079,7 +1079,7 @@ fn form_steps_open_a_link_take_an_own_answer_and_a_multiselect() {
         "connections": [],
     }));
     let kit = Kit::with(list, "auto");
-    opencode_tui::dialogs::integration::show_auto_connect(&kit.tui, &IntegrationID("mcp_aws".into()), None);
+    lm9_opencode_tui::dialogs::integration::show_auto_connect(&kit.tui, &IntegrationID("mcp_aws".into()), None);
     kit.wait_for("Open link");
     assert!(!kit.app.text().contains("I finished"));
     kit.app.press("return");
@@ -1161,7 +1161,7 @@ fn a_google_ai_plan_sign_in_selects_helium_at_high_instead_of_the_picker() {
         ("POST", "/api/integration/google-ai-plan/connect/key") => (204, Value::Null),
         _ => support::base(seen, DIRECTORY),
     });
-    let home = opencode_util::temp::tempdir().unwrap();
+    let home = lm9_opencode_util::temp::tempdir().unwrap();
     let deps = Deps {
         directory: DIRECTORY.into(),
         roots: support::roots(support::home_paths(home.path()), "test"),
@@ -1194,7 +1194,7 @@ fn connecting_an_integration_lists_every_provider_it_serves() {
             list(
                 DIRECTORY,
                 json!([{
-                    "id": "opencode", "name": "OpenCode",
+                    "id": "lm9-opencode", "name": "LM9 OpenCode",
                     "methods": [{ "type": "key", "id": "key", "label": "API key" }],
                     "connections": [{ "type": "credential", "id": "cred_1", "label": "Personal", "method": "key" }],
                 }]),
@@ -1206,12 +1206,12 @@ fn connecting_an_integration_lists_every_provider_it_serves() {
                 DIRECTORY,
                 json!([
                     {
-                        "id": "opencode", "name": "Personal / OpenCode", "integrationID": "opencode",
-                        "activation": "enabled", "package": "opencode",
+                        "id": "lm9-opencode", "name": "Personal / LM9 OpenCode", "integrationID": "lm9-opencode",
+                        "activation": "enabled", "package": "lm9-opencode",
                     },
                     {
-                        "id": "opencode-go", "name": "OpenCode Go", "integrationID": "opencode",
-                        "activation": "enabled", "package": "opencode",
+                        "id": "lm9-opencode-go", "name": "LM9 OpenCode Go", "integrationID": "lm9-opencode",
+                        "activation": "enabled", "package": "lm9-opencode",
                     },
                     { "id": "ollama", "name": "Ollama", "activation": "enabled", "package": "openai-compatible" },
                 ]),
@@ -1222,8 +1222,8 @@ fn connecting_an_integration_lists_every_provider_it_serves() {
             list(
                 DIRECTORY,
                 json!([
-                    support::model("opencode", "zen", "Zen Model"),
-                    support::model("opencode-go", "go", "Go Model"),
+                    support::model("lm9-opencode", "zen", "Zen Model"),
+                    support::model("lm9-opencode-go", "go", "Go Model"),
                     support::model("ollama", "local", "Local Model"),
                 ]),
             ),
@@ -1231,7 +1231,7 @@ fn connecting_an_integration_lists_every_provider_it_serves() {
         ("POST", "/api/integration/opencode/connect/key") => (204, Value::Null),
         _ => support::base(seen, DIRECTORY),
     });
-    let home = opencode_util::temp::tempdir().unwrap();
+    let home = lm9_opencode_util::temp::tempdir().unwrap();
     let deps = Deps {
         directory: DIRECTORY.into(),
         roots: support::roots(support::home_paths(home.path()), "test"),

@@ -15,14 +15,14 @@ Lancez-la depuis le TUI avec une cible :
 /review src/auth.ts
 ```
 
-OpenCode soumet `Review src/auth.ts for bugs and missing tests.` comme prompt utilisateur.
+LM9 OpenCode soumet `Review src/auth.ts for bugs and missing tests.` comme prompt utilisateur.
 
 ## Markdown
 
-Placez les commandes globales dans `~/.config/opencode/commands/` et les commandes de projet dans `.opencode/commands/`.
+Placez les commandes globales dans `~/.config/lm9-opencode/commands/` et les commandes de projet dans `.opencode/commands/`.
 
 ```text
-~/.config/opencode/commands/review.md
+~/.config/lm9-opencode/commands/review.md
 .opencode/commands/review.md
 ```
 
@@ -48,9 +48,9 @@ Review $ARGUMENTS. Report bugs first.
 
 ## JSON
 
-Définissez des commandes sous `commands` dans n’importe quel [fichier de configuration](/config) JSON ou JSONC d’OpenCode. Chaque commande requiert un `template`.
+Définissez des commandes sous `commands` dans n’importe quel [fichier de configuration](/config) JSON ou JSONC d’LM9 OpenCode. Chaque commande requiert un `template`.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "commands": {
@@ -77,7 +77,7 @@ Le frontmatter Markdown et les entrées JSON acceptent les mêmes champs, sauf q
 
 Par exemple, cette commande JSON définit tous les champs facultatifs actuels :
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "commands": {
     "audit": {
@@ -119,11 +119,11 @@ Le paramètre le plus élevé capture l’argument correspondant et tout ce qui 
 Compare $1 with $2.
 ```
 
-Pour `/compare api stable branch`, OpenCode soumet `Compare api with stable branch.`
+Pour `/compare api stable branch`, LM9 OpenCode soumet `Compare api with stable branch.`
 
 ## Repli
 
-Lorsqu’un modèle n’a ni `$ARGUMENTS` ni espace réservé positionnel, OpenCode ajoute les arguments non vides après une ligne vide.
+Lorsqu’un modèle n’a ni `$ARGUMENTS` ni espace réservé positionnel, LM9 OpenCode ajoute les arguments non vides après une ligne vide.
 
 ```md title=".opencode/commands/explain.md"
 Explain this code clearly.
@@ -147,7 +147,7 @@ Review this diff:
 !`git diff --stat && git diff`
 ```
 
-OpenCode remplace d’abord les paramètres par leurs arguments, puis exécute chaque bloc avec le shell configuré, dans l’emplacement actif du projet, et insère la sortie combinée du bloc :
+LM9 OpenCode remplace d’abord les paramètres par leurs arguments, puis exécute chaque bloc avec le shell configuré, dans l’emplacement actif du projet, et insère la sortie combinée du bloc :
 
 ```md title=".opencode/commands/history.md"
 Summarize these commits:
@@ -158,7 +158,7 @@ Summarize these commits:
 Pour `/history 5`, le shell reçoit `git log --oneline -5`. Ne placez pas d’arguments non fiables dans les blocs shell.
 
 <Callout type="warning">
-  Les blocs shell s’exécutent lorsque OpenCode évalue la commande, en dehors du flux d’autorisation des outils de l’agent.
+  Les blocs shell s’exécutent lorsque LM9 OpenCode évalue la commande, en dehors du flux d’autorisation des outils de l’agent.
   N’utilisez que des commandes provenant de sources de confiance.
 </Callout>
 
@@ -170,7 +170,7 @@ Les modèles stockés ne développent pas `@path` ; cela reste du texte de prom
 Review @README.md.
 ```
 
-Pour joindre un fichier, ajoutez-le via la zone de saisie au moment d’invoquer la commande. OpenCode conserve ces pièces jointes de la zone de saisie lorsqu’il soumet le prompt développé.
+Pour joindre un fichier, ajoutez-le via la zone de saisie au moment d’invoquer la commande. LM9 OpenCode conserve ces pièces jointes de la zone de saisie lorsqu’il soumet le prompt développé.
 
 ## Exécution
 
@@ -217,7 +217,7 @@ subagent: true
 Audit $ARGUMENTS for bugs and missing tests.
 ```
 
-Le parent reste disponible et conserve son agent et son modèle. OpenCode renvoie le résultat ou l’échec de l’enfant au parent lorsque l’enfant se termine.
+Le parent reste disponible et conserve son agent et son modèle. LM9 OpenCode renvoie le résultat ou l’échec de l’enfant au parent lorsque l’enfant se termine.
 
 | Valeur | Comportement |
 | --- | --- |
@@ -239,14 +239,14 @@ Cet exemple s’exécute dans la session actuelle, car `subagent` est prioritair
 Les commandes Markdown et JSON partagent le même registre. Les commandes chargées en dernier remplacent celles du même nom.
 
 ```text
-~/.config/opencode/commands/review.md   # Lower priority
+~/.config/lm9-opencode/commands/review.md   # Lower priority
 .opencode/commands/review.md           # Replaces the global command
 ```
 
-Les sources de projet priment sur les sources globales, et les sources de projet plus proches priment sur les sources ancêtres. Une définition personnalisée peut aussi remplacer une commande intégrée antérieure. OpenCode recharge automatiquement les fichiers de commandes et les modifications de configuration.
+Les sources de projet priment sur les sources globales, et les sources de projet plus proches priment sur les sources ancêtres. Une définition personnalisée peut aussi remplacer une commande intégrée antérieure. LM9 OpenCode recharge automatiquement les fichiers de commandes et les modifications de configuration.
 
 ```md title=".opencode/commands/review.md"
 Review only the staged changes: !`git diff --cached`
 ```
 
-Enregistrer ce fichier met à jour `/review` sans redémarrer OpenCode.
+Enregistrer ce fichier met à jour `/review` sans redémarrer LM9 OpenCode.

@@ -9,10 +9,10 @@ import {
   Message,
   type ToolEntry,
   type Usage,
-} from "@opencode/ai/effect"
-import type { SessionCompactionResult } from "@opencode/plugin/effect/session"
-import type { SessionError } from "@opencode/schema/session-error"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
+} from "@lm9opencode/ai/effect"
+import type { SessionCompactionResult } from "@lm9opencode/plugin/effect/session"
+import type { SessionError } from "@lm9opencode/schema/session-error"
+import { makeLocationNode } from "@lm9opencode/util/effect/app-node"
 import { Cause, Clock, Context, DateTime, Effect, Exit, Fiber, Layer, Result, Scope, Stream } from "effect"
 import { Agent } from "../agent.js"
 import { Bus } from "../bus.js"
@@ -81,7 +81,7 @@ export interface Interface extends State.Transformable<Editor> {
   readonly cancel: (sessionID: SessionContext.Loaded["session"]["id"]) => Effect.Effect<void>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/SessionCompaction") {}
+export class Service extends Context.Service<Service, Interface>()("@lm9opencode/SessionCompaction") {}
 
 /**
  * A summary fills `text`, and references the messages it keeps verbatim with `metadata.keepID`; history

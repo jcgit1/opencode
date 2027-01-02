@@ -1,8 +1,8 @@
 // Lightweight deterministic Bun HTTP + SSE server implementing the minimal OpenCode v2 API for
-// `streaming.bench.ts` (and compatible with `launch.bench.ts`'s `OPENCODE_LAUNCH_FIXTURE` CLI).
+// `streaming.bench.ts` (and compatible with `launch.bench.ts`'s `LM9_OPENCODE_LAUNCH_FIXTURE` CLI).
 //
 // Never listens on port 4096 (the desktop app's default address). Enforces HTTP Basic auth
-// (`opencode:<OPENCODE_SERVER_PASSWORD>`) whenever `OPENCODE_SERVER_PASSWORD` is set.
+// (`opencode:<LM9_OPENCODE_SERVER_PASSWORD>`) whenever `LM9_OPENCODE_SERVER_PASSWORD` is set.
 import { timingSafeEqual } from "node:crypto"
 import { tmpdir } from "node:os"
 
@@ -42,9 +42,9 @@ if (!isLoopbackHost(rawHost)) {
 }
 const host = rawHost === "[::1]" ? "::1" : rawHost
 const autostart = hasFlag("--autostart")
-const password = process.env.OPENCODE_SERVER_PASSWORD ?? ""
+const password = process.env.LM9_OPENCODE_SERVER_PASSWORD ?? ""
 const expectedAuthBuf = password
-  ? Buffer.from(`Basic ${Buffer.from(`opencode:${password}`).toString("base64")}`, "utf8")
+  ? Buffer.from(`Basic ${Buffer.from(`lm9-opencode:${password}`).toString("base64")}`, "utf8")
   : null
 const urlHost = host.includes(":") ? `[${host}]` : host
 const baseUrl = `http://${urlHost}:${port}`
@@ -358,7 +358,7 @@ const server = Bun.serve({
     if (!isAuthorized(req, pathname)) {
       return new Response("Unauthorized", {
         status: 401,
-        headers: { "www-authenticate": 'Basic realm="opencode"' },
+        headers: { "www-authenticate": 'Basic realm="lm9-opencode"' },
       })
     }
 

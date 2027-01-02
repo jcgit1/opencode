@@ -1,5 +1,5 @@
-import type { ModelInfo, SessionMessageAssistant } from "@opencode/client"
-import { GoRefusal } from "@opencode/schema/go-refusal"
+import type { ModelInfo, SessionMessageAssistant } from "@lm9opencode/client"
+import { GoRefusal } from "@lm9opencode/schema/go-refusal"
 import { TextAttributes } from "@opentui/core"
 import { createEffect, createMemo, createSignal, For, Match, onCleanup, onMount, Show, Switch } from "solid-js"
 import { useData } from "../context/data"
@@ -58,7 +58,7 @@ export function useUsageLimits() {
     go: () => info()?.go,
     served: (providerID: string) => servedByConsole(providers().get(providerID)),
     /** Whether OpenCode Console serves the provider, Go included. */
-    fromConsole: (providerID: string) => providers().get(providerID)?.integrationID === "opencode",
+    fromConsole: (providerID: string) => providers().get(providerID)?.integrationID === "lm9-opencode",
     /** A paid model OpenCode Console serves without any limit on it. */
     unlimited: (model: ModelInfo) =>
       Boolean(info()) &&
@@ -134,7 +134,7 @@ export function DialogUsage() {
               ...go().map((row) => ({
                 title: row.title,
                 value: row.value,
-                category: "OpenCode Go",
+                category: "LM9 OpenCode Go",
                 description: `resets ${formatReset(row.meter.resetsAt)}`,
                 footer: `${Math.round(row.meter.percent)}% used`,
                 footerColor: row.meter.limited ? theme.text.feedback.error.base : undefined,
@@ -166,7 +166,7 @@ export function DialogUsage() {
           footer={{ actions: { primary: [{ title: "sign in", key: "enter", onTrigger: connect }] } }}
         >
           <text fg={theme.text.muted} wrapMode="word">
-            Sign in to OpenCode Console with /connect to see your workspace's usage limits.
+            Sign in to LM9 OpenCode Console with /connect to see your workspace's usage limits.
           </text>
         </DialogLayout>
       </Match>
@@ -318,7 +318,7 @@ export function useLimitNotice(message: () => SessionMessageAssistant) {
     if (go) return { ...go, key: shortcut() ?? "/models" }
     if (error.type === "provider.go-limit")
       return {
-        title: `OpenCode Go ${[goWindowName(goLimitName(error)), "usage limit reached"].filter(Boolean).join(" ")}`,
+        title: `LM9 OpenCode Go ${[goWindowName(goLimitName(error)), "usage limit reached"].filter(Boolean).join(" ")}`,
         body: `${resets}Switch to a free model with`,
         key: shortcut() ?? "/models",
         link: { label: "Or turn on Use balance on your Go page to keep going now:", href: goLimitLink(error) },
@@ -334,9 +334,9 @@ export function useLimitNotice(message: () => SessionMessageAssistant) {
     if (error.status === 402 && limits.served(value.model.providerID))
       return {
         title: `${limits.info()?.workspace.name ?? "Your workspace"} is out of balance`,
-        body: "Paid models are paused until an admin adds balance in OpenCode Console. Switch to a free model with",
+        body: "Paid models are paused until an admin adds balance in LM9 OpenCode Console. Switch to a free model with",
         key: shortcut() ?? "/models",
-        link: { label: "Add balance in OpenCode Console:", href: "https://opencode.ai/console" },
+        link: { label: "Add balance in LM9 OpenCode Console:", href: "https://opencode.ai/console" },
       }
     return undefined
   })
@@ -351,7 +351,7 @@ function goNotice(error: NonNullable<SessionMessageAssistant["error"]>, resets: 
   // Console's free limit says the workspace has Go while this client is still on a free model: the fix is to pick a
   // Go model, not a step in Console's metadata.
   if (error.type === "provider.go-active")
-    return { title: "Free usage limit reached", body: "Switch to an OpenCode Go model with" }
+    return { title: "Free usage limit reached", body: "Switch to an LM9 OpenCode Go model with" }
   // Any provider can answer 402 with a body, so only OpenCode Console's own gets Go's wording.
   const funding = error.status === 402 && fromConsole
   if (!funding && error.type !== "provider.go-limit" && error.type !== "provider.go-access") return
@@ -365,7 +365,7 @@ function goNotice(error: NonNullable<SessionMessageAssistant["error"]>, resets: 
   const admin = (text: string) => (links.length > 0 ? "" : `${text} `)
   if (funding) {
     if (refusal.source === undefined || (links.length === 0 && refusal.workspace === undefined)) return
-    const title = refusal.source === "go_balance" ? "OpenCode Go limit used up" : "Your balance is empty"
+    const title = refusal.source === "go_balance" ? "LM9 OpenCode Go limit used up" : "Your balance is empty"
     const empty = refusal.source === "go_balance" ? "Your balance has run out. " : ""
     return {
       title,
@@ -374,7 +374,7 @@ function goNotice(error: NonNullable<SessionMessageAssistant["error"]>, resets: 
     }
   }
   if (error.type === "provider.go-limit") {
-    const title = `OpenCode ${plan} ${[goWindowName(refusal.limitName), "limit reached"].filter(Boolean).join(" ")}`
+    const title = `LM9 OpenCode ${plan} ${[goWindowName(refusal.limitName), "limit reached"].filter(Boolean).join(" ")}`
     if (links.length === 0 && refusal.workspace === undefined) return
     return {
       title,
@@ -385,17 +385,17 @@ function goNotice(error: NonNullable<SessionMessageAssistant["error"]>, resets: 
   if (links.length === 0) return
   const body = (text: string) => ({ body: `${text} Switch to a free model with`, links })
   if (refusal.reason === "ended")
-    return { title: `OpenCode ${plan} has ended`, ...body("Your sessions and settings are unchanged.") }
+    return { title: `LM9 OpenCode ${plan} has ended`, ...body("Your sessions and settings are unchanged.") }
   if (refusal.reason === "paused")
     return refusal.resumesAt === undefined
-      ? { title: `OpenCode ${plan} is paused`, ...body("It resumes on its own at the end of the pause.") }
+      ? { title: `LM9 OpenCode ${plan} is paused`, ...body("It resumes on its own at the end of the pause.") }
       : {
-          title: `OpenCode ${plan} is paused until ${formatDay(refusal.resumesAt)}`,
+          title: `LM9 OpenCode ${plan} is paused until ${formatDay(refusal.resumesAt)}`,
           ...body("It resumes on its own then."),
         }
   if (refusal.reason === "lapsed")
     return {
-      title: `OpenCode ${plan} is waiting for its renewal`,
+      title: `LM9 OpenCode ${plan} is waiting for its renewal`,
       ...body(
         refusal.action?.kind === "pay"
           ? `${plan} comes back as soon as next month is paid.`

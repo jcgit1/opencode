@@ -6,7 +6,7 @@ headings normally are. Use « » only when quoting prose; keep straight quotes i
 
 ## Keep in English
 
-- Products: OpenCode, Zen, Go, Go Plus, Go Teams, OpenCode Models, OpenCode Console, Console, Desktop, Anomaly.
+- Products: LM9 OpenCode, Zen, Go, Go Plus, Go Teams, LM9 OpenCode Models, LM9 OpenCode Console, Console, Desktop, Anomaly.
 - Provider, model, company, app, tool and package names.
 - Acronyms: MCP, LSP, SDK, CLI, API, TUI, JSON, ZDR, SSO, SCIM, OIDC, SAML, ACP, RPC, GUI, HTTP, URL, IDE, LLM, PTY.
 - `harness` (and `Harnesses` as the Console docs page name), `skill`/`skills`, `token`/`tokens`, `prompt`, `endpoint`,

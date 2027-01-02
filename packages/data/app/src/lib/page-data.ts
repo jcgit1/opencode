@@ -7,8 +7,8 @@ import {
   type MarketDay,
   type NewModelCandidate,
   type TokenCostEntry,
-} from "@opencode/data-core/domain/home"
-import { HY4_FLASH_SPLIT, STEALTH_MODELS, statModel } from "@opencode/data-core/domain/model-normalization"
+} from "@lm9opencode/data-core/domain/home"
+import { HY4_FLASH_SPLIT, STEALTH_MODELS, statModel } from "@lm9opencode/data-core/domain/model-normalization"
 import { runStatsEffect } from "../stats-runtime"
 import {
   catalogSlug,

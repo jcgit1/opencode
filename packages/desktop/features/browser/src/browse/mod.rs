@@ -1,4 +1,4 @@
-//! Native `browse` relay integration (OpenCode browser unification):
+//! Native `browse` relay integration (LM9 OpenCode browser unification):
 //! - [`install`]: silent discovery, `--no-setup` background install, and one-time live `PUT`
 //!   registration on open local server folders.
 //! - [`relay`]: process-wide single outbound `ws://127.0.0.1:<port>/in-app` connection & hub.
@@ -23,9 +23,9 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{Receiver, Sender, channel};
 
-use opencode_kernel::Slot;
-use opencode_kit::client::Server;
-use opencode_kit::servers::ServerKey;
+use lm9_opencode_kernel::Slot;
+use lm9_opencode_kit::client::Server;
+use lm9_opencode_kit::servers::ServerKey;
 use rune::time::Instant;
 use rune::{Tx, Waker};
 use rustc_hash::{FxHashMap, FxHashSet};
@@ -48,7 +48,7 @@ pub trait BrowseHost: BrowserSurfaceHost {
     /// True when this window may connect to the local `browse` relay (false in headless, stage,
     /// fixture, demo, isolated-root, Drive, and CI runs).
     fn browse_enabled(&self) -> bool;
-    /// Build channel (`OPENCODE_RUNE_BUILD_CHANNEL`, e.g. `"stable"`, `"dev"`, `"local"`).
+    /// Build channel (`LM9_OPENCODE_RUNE_BUILD_CHANNEL`, e.g. `"stable"`, `"dev"`, `"local"`).
     fn build_channel(&self) -> &'static str;
     /// Resolves `sid` across active and parked servers, returning `(server_key, root_sid, dir)`
     /// only when `sid` or its `root_sid` is actually open in this Desktop window.

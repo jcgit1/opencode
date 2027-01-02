@@ -15,24 +15,24 @@ Eseguilo dalla TUI con un target:
 /review src/auth.ts
 ```
 
-OpenCode invia `Review src/auth.ts for bugs and missing tests.` come prompt utente.
+LM9 OpenCode invia `Review src/auth.ts for bugs and missing tests.` come prompt utente.
 
 ## Markdown
 
-Metti i comandi globali in `~/.config/opencode/commands/` e quelli di progetto in `.opencode/commands/`.
+Metti i comandi globali in `~/.config/lm9-opencode/commands/` e quelli di progetto in `.opencode/commands/`.
 
 ```text
-~/.config/opencode/commands/review.md
+~/.config/lm9-opencode/commands/review.md
 .opencode/commands/review.md
 ```
 
-OpenCode cerca solo file `.md`. I nomi dei comandi ricavati da percorsi annidati usano `/` come separatore:
+LM9 OpenCode cerca solo file `.md`. I nomi dei comandi ricavati da percorsi annidati usano `/` come separatore:
 
 ```md title=".opencode/commands/team/review.md"
 Review $ARGUMENTS using the team's checklist.
 ```
 
-Esegui il comando annidato con `/team/review src/auth.ts`. OpenCode cerca anche nella vecchia directory al singolare `command/`, ma usa `commands/` per i nuovi file.
+Esegui il comando annidato con `/team/review src/auth.ts`. LM9 OpenCode cerca anche nella vecchia directory al singolare `command/`, ma usa `commands/` per i nuovi file.
 
 Aggiungi frontmatter YAML quando il comando ha bisogno di metadati. Il corpo Markdown ripulito è sempre il template del prompt.
 
@@ -48,10 +48,10 @@ Review $ARGUMENTS. Report bugs first.
 
 ## JSON
 
-Definisci i comandi sotto `commands` in qualsiasi [file di configurazione](/config) JSON o JSONC di OpenCode. Ogni comando richiede un
+Definisci i comandi sotto `commands` in qualsiasi [file di configurazione](/config) JSON o JSONC di LM9 OpenCode. Ogni comando richiede un
 `template`.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "commands": {
@@ -78,7 +78,7 @@ Il frontmatter Markdown e le voci JSON accettano gli stessi campi, tranne che il
 
 Ad esempio, questo comando JSON imposta ogni campo facoltativo attuale:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "commands": {
     "audit": {
@@ -120,11 +120,11 @@ Il segnaposto con il numero più alto consuma il suo argomento e tutto ciò che 
 Compare $1 with $2.
 ```
 
-Per `/compare api stable branch`, OpenCode invia `Compare api with stable branch.`
+Per `/compare api stable branch`, LM9 OpenCode invia `Compare api with stable branch.`
 
 ## Ripiego
 
-Quando un template non ha `$ARGUMENTS` né un segnaposto posizionale, OpenCode aggiunge gli argomenti non vuoti dopo una riga vuota.
+Quando un template non ha `$ARGUMENTS` né un segnaposto posizionale, LM9 OpenCode aggiunge gli argomenti non vuoti dopo una riga vuota.
 
 ```md title=".opencode/commands/explain.md"
 Explain this code clearly.
@@ -148,7 +148,7 @@ Review this diff:
 !`git diff --stat && git diff`
 ```
 
-OpenCode esegue ogni blocco con la shell configurata nella posizione del progetto attivo e inserisce il suo output combinato.
+LM9 OpenCode esegue ogni blocco con la shell configurata nella posizione del progetto attivo e inserisce il suo output combinato.
 I segnaposto degli argomenti vengono espansi prima:
 
 ```md title=".opencode/commands/history.md"
@@ -160,7 +160,7 @@ Summarize these commits:
 Per `/history 5`, la shell riceve `git log --oneline -5`. Non inserire argomenti non attendibili dentro i blocchi shell.
 
 <Callout type="warning">
-  I blocchi shell vengono eseguiti quando OpenCode valuta il comando, fuori dal flusso dei permessi degli strumenti dell'agente. Usa solo comandi da
+  I blocchi shell vengono eseguiti quando LM9 OpenCode valuta il comando, fuori dal flusso dei permessi degli strumenti dell'agente. Usa solo comandi da
   fonti di cui ti fidi.
 </Callout>
 
@@ -172,7 +172,7 @@ I template archiviati non espandono `@path`; resta testo normale del prompt.
 Review @README.md.
 ```
 
-Per allegare un file, aggiungilo tramite l'area di composizione quando invochi il comando. OpenCode conserva quegli allegati dell'area di composizione
+Per allegare un file, aggiungilo tramite l'area di composizione quando invochi il comando. LM9 OpenCode conserva quegli allegati dell'area di composizione
 quando invia il prompt espanso.
 
 ## Esecuzione
@@ -221,7 +221,7 @@ subagent: true
 Audit $ARGUMENTS for bugs and missing tests.
 ```
 
-La sessione padre resta disponibile e conserva il suo agente e il suo modello. Quando la sessione figlia termina, OpenCode invia alla sessione padre il risultato o l'errore.
+La sessione padre resta disponibile e conserva il suo agente e il suo modello. Quando la sessione figlia termina, LM9 OpenCode invia alla sessione padre il risultato o l'errore.
 
 | Valore | Comportamento |
 | --- | --- |
@@ -243,15 +243,15 @@ Questo esempio viene eseguito nella sessione corrente perché `subagent` ha la p
 I comandi Markdown e JSON condividono un unico registro. Le fonti successive sostituiscono i comandi precedenti con lo stesso nome.
 
 ```text
-~/.config/opencode/commands/review.md   # Lower priority
+~/.config/lm9-opencode/commands/review.md   # Lower priority
 .opencode/commands/review.md           # Replaces the global command
 ```
 
 Le fonti di progetto hanno la precedenza su quelle globali. Nel progetto, le fonti più vicine prevalgono su quelle delle directory superiori.
-Una definizione personalizzata può anche sostituire un comando integrato precedente. OpenCode ricarica automaticamente i file dei comandi e le modifiche alla configurazione.
+Una definizione personalizzata può anche sostituire un comando integrato precedente. LM9 OpenCode ricarica automaticamente i file dei comandi e le modifiche alla configurazione.
 
 ```md title=".opencode/commands/review.md"
 Review only the staged changes: !`git diff --cached`
 ```
 
-Salvare questo file aggiorna `/review` senza riavviare OpenCode.
+Salvare questo file aggiorna `/review` senza riavviare LM9 OpenCode.

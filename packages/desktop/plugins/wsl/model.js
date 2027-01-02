@@ -360,7 +360,7 @@ model.plan = function plan(state, view, busy, selected, addable) {
             if (!hasOwn(state.distroProbes, i.name) || !state.distroProbes[i.name]) {
                 pending.push(`distro:${i.name}`);
             } else if (ready(state, i.name) && (!hasOwn(state.opencodeChecks, i.name) || !state.opencodeChecks[i.name])) {
-                pending.push(`opencode:${i.name}`);
+                pending.push(`lm9-opencode:${i.name}`);
             }
         }
     }

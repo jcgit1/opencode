@@ -1,6 +1,6 @@
 ---
 title: TUI
-description: OpenCode 터미널 사용자 인터페이스 사용.
+description: LM9 OpenCode 터미널 사용자 인터페이스 사용.
 ---
 
 import { Tabs, TabItem } from "@astrojs/starlight/components"
@@ -10,13 +10,13 @@ OpenCode는 LLM과 함께 프로젝트 작업을 하기 위한 대화형 터미�
 OpenCode를 실행하면 현재 디렉토리에서 TUI가 시작됩니다.
 
 ```bash
-opencode
+lm9-opencode
 ```
 
 또는 특정 작업 디렉토리에 대해 시작할 수 있습니다.
 
 ```bash
-opencode /path/to/project
+lm9-opencode /path/to/project
 ```
 
 TUI에 들어가면 메시지를 입력하여 프롬프트할 수 있습니다.
@@ -57,7 +57,7 @@ How is auth handled in @packages/functions/src/api/index.ts?
 
 ## 명령
 
-OpenCode TUI를 사용할 때 `/` 뒤에 명령 이름을 입력하여 작업을 빠르게 실행할 수 있습니다. 예를 들어:
+LM9 OpenCode TUI를 사용할 때 `/` 뒤에 명령 이름을 입력하여 작업을 빠르게 실행할 수 있습니다. 예를 들어:
 
 ```bash frame="none"
 /help
@@ -322,7 +322,7 @@ VS Code와 같은 일부 편집기는 `--wait` 플래그와 함께 시작해야 
 ```json title="tui.json"
 {
   "$schema": "https://opencode.ai/tui.json",
-  "theme": "opencode",
+  "theme": "lm9-opencode",
   "leader_timeout": 2000,
   "keybinds": {
     "leader": "ctrl+x",
@@ -339,7 +339,7 @@ VS Code와 같은 일부 편집기는 `--wait` 플래그와 함께 시작해야 
     "notifications": true,
     "sound": true,
     "volume": 0.4,
-    "sound_pack": "opencode.default",
+    "sound_pack": "lm9-opencode.default",
     "sounds": {
       "error": "./sounds/error.mp3"
     }
@@ -347,7 +347,7 @@ VS Code와 같은 일부 편집기는 `--wait` 플래그와 함께 시작해야 
 }
 ```
 
-이는 서버/런타임 동작을 구성하는 `opencode.json`과는 별개입니다.
+이는 서버/런타임 동작을 구성하는 `lm9-opencode.json`과는 별개입니다.
 
 `keybinds`는 내장 기본값과 병합되므로 변경하려는 단축키만 설정하면 됩니다.
 
@@ -362,7 +362,7 @@ VS Code와 같은 일부 편집기는 `--wait` 플래그와 함께 시작해야 
 - `mouse` - TUI에서 마우스 캡처를 활성화하거나 비활성화합니다(기본값: `true`). 비활성화하면 터미널의 기본 마우스 선택/스크롤 동작이 유지됩니다.
 - `attention` - TUI 데스크톱 알림과 사운드를 구성합니다. 기본적으로 비활성화되어 있습니다.
 
-`OPENCODE_TUI_CONFIG`를 사용하여 사용자 정의 TUI 설정 경로를 로드할 수 있습니다.
+`LM9_OPENCODE_TUI_CONFIG`를 사용하여 사용자 정의 TUI 설정 경로를 로드할 수 있습니다.
 
 ### Attention
 

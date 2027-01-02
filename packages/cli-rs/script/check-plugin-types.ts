@@ -12,7 +12,7 @@ import { tmpdir } from "node:os"
 import path from "node:path"
 
 const root = path.resolve(import.meta.dir, "..")
-const stub = path.join(root, "crates", "plugin", "src", "script", "opencode-plugin.d.ts")
+const stub = path.join(root, "crates", "plugin", "src", "script", "lm9-opencode-plugin.d.ts")
 
 const compilerOptions = {
   strict: true,
@@ -33,7 +33,7 @@ let failed = false
 try {
   const tsc = await findTsc()
   const version = tscVersion(tsc)
-  work = await mkdtemp(path.join(tmpdir(), "opencode-plugin-types-"))
+  work = await mkdtemp(path.join(tmpdir(), "lm9-opencode-plugin-types-"))
   const globals = writeGlobals(work)
   const config = path.join(work, "tsconfig.json")
 
@@ -82,9 +82,9 @@ function writeGlobals(dir: string) {
       "--locked",
       "-q",
       "-p",
-      "opencode-cli",
+      "lm9-opencode-cli",
       "--bin",
-      "opencode-native",
+      "lm9-opencode-native",
       "--",
       "plugin",
       "types",
@@ -94,7 +94,7 @@ function writeGlobals(dir: string) {
   )
   if (proc.exitCode !== 0) {
     throw new Error(
-      `opencode-native plugin types failed:\n${(proc.stdout.toString() + proc.stderr.toString()).trimEnd()}`,
+      `lm9-opencode-native plugin types failed:\n${(proc.stdout.toString() + proc.stderr.toString()).trimEnd()}`,
     )
   }
   return path.join(dir, "psychoscript.d.ts")

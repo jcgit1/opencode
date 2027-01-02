@@ -1,6 +1,6 @@
 ---
 title: "控制台供應商"
-description: "將你自己的模型供應商帳號連接到 OpenCode 控制台工作區，並選擇成員可以使用哪些模型。"
+description: "將你自己的模型供應商帳號連接到 LM9 OpenCode 控制台工作區，並選擇成員可以使用哪些模型。"
 ---
 
 連接你已在付費的供應商帳號，例如 Anthropic、OpenAI 或 AWS Bedrock，並將其模型
@@ -8,7 +8,7 @@ description: "將你自己的模型供應商帳號連接到 OpenCode 控制台�
 使用模型時永遠不會看到供應商金鑰。同一個閘道也可供你自己的工具透過
 [供應商 API](/console/api/providers)使用。
 
-擁有者與管理員從 **Providers** 分頁管理供應商。成員在執行 `/connect` 後，會在 OpenCode 中取得已啟用的模型。
+擁有者與管理員從 **Providers** 分頁管理供應商。成員在執行 `/connect` 後，會在 LM9 OpenCode 中取得已啟用的模型。
 
 ## 連接供應商
 
@@ -82,7 +82,7 @@ description: "將你自己的模型供應商帳號連接到 OpenCode 控制台�
 點選 **Add Model** 新增目錄未包含的模型，並提供其 **Display name** 與 **Model ID**。使用
 現有模型上的 **⋯ › Duplicate...**，從其設定開始。
 
-## OpenCode 模型
+## LM9 OpenCode 模型
 
 **Models** 分頁管理控制台提供的[模型](/console/models)，這些模型從工作區額度付費。它的
 運作方式與供應商頁面相同：
@@ -93,7 +93,7 @@ description: "將你自己的模型供應商帳號連接到 OpenCode 控制台�
 
 從 **⋯ › Disable** 停用整個供應商，即可只使用你自己的供應商。
 
-## 在 OpenCode 中使用
+## 在 LM9 OpenCode 中使用
 
 成員執行 `/connect` 並選擇工作區。每個已啟用的供應商會顯示為工作區名稱後接
 供應商名稱，`/models` 會列出其已啟用的模型。
@@ -102,7 +102,7 @@ description: "將你自己的模型供應商帳號連接到 OpenCode 控制台�
 Acme Inc. / Anthropic
 ```
 
-在 **Settings › General** 中開啟 **Managed providers only**，即可為所有人將 OpenCode 限制為
+在 **Settings › General** 中開啟 **Managed providers only**，即可為所有人將 LM9 OpenCode 限制為
 工作區的供應商。
 
 ## 傳送身分
@@ -130,7 +130,7 @@ x-opencode-actor: eyJhbGciOiJFUzI1NiIsInR5cCI6Im9wZW5jb2RlLWFjdG9yK2p3dCIsImtpZC
 | 欄位 | 值 |
 | --- | --- |
 | `alg` | `ES256` |
-| `typ` | `opencode-actor+jwt` |
+| `typ` | `lm9-opencode-actor+jwt` |
 | `iss` | `https://opencode.ai/inference` |
 | `aud` | 供應商的基礎 URL，不含結尾斜線 |
 | `iat`、`exp` | `exp` 為 `iat` 之後 120 秒 |
@@ -179,7 +179,7 @@ export async function sender(request: Request) {
     issuer: "https://opencode.ai/inference",
     audience: "https://llm.example.com/v1",
     algorithms: ["ES256"],
-    typ: "opencode-actor+jwt",
+    typ: "lm9-opencode-actor+jwt",
     maxTokenAge: "120s",
     clockTolerance: "5s",
   })
@@ -207,4 +207,4 @@ export async function sender(request: Request) {
 供應商會向你收取 token 費用；控制台不會為此扣抵額度。控制台仍會使用模型的定價記錄每個請求
 及其成本，因此用量報告與[預算](/console/budgets)會包含它。
 
-若要從你自己的工具而非 OpenCode 呼叫供應商，請使用[供應商 API](/console/api/providers)。
+若要從你自己的工具而非 LM9 OpenCode 呼叫供應商，請使用[供應商 API](/console/api/providers)。

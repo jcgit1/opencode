@@ -3,18 +3,18 @@
 # non-revoked releases from opencode.ai/update. Runs in an unprivileged job (no secrets / id-token).
 . "$(dirname "$0")/lib.sh"
 
-: "${OPENCODE_VERSION:?OPENCODE_VERSION required}"
-: "${OPENCODE_CHANNEL:?OPENCODE_CHANNEL required}"
+: "${LM9_OPENCODE_VERSION:?LM9_OPENCODE_VERSION required}"
+: "${LM9_OPENCODE_CHANNEL:?LM9_OPENCODE_CHANNEL required}"
 
-case "$OPENCODE_CHANNEL" in
+case "$LM9_OPENCODE_CHANNEL" in
   latest) wire_channel=latest ;;
   dev|pr) wire_channel=dev ;;
-  *) die "Unsupported OPENCODE_CHANNEL '$OPENCODE_CHANNEL'" ;;
+  *) die "Unsupported LM9_OPENCODE_CHANNEL '$LM9_OPENCODE_CHANNEL'" ;;
 esac
 
 update_base="https://opencode.ai/update"
-if dry_run && [[ "${OPENCODE_UPDATE_BASE_URL:-}" =~ ^http://127\.0\.0\.1:[0-9]+$ ]]; then
-  update_base="$OPENCODE_UPDATE_BASE_URL"
+if dry_run && [[ "${LM9_OPENCODE_UPDATE_BASE_URL:-}" =~ ^http://127\.0\.0\.1:[0-9]+$ ]]; then
+  update_base="$LM9_OPENCODE_UPDATE_BASE_URL"
 fi
 feed_url="$update_base/api/$wire_channel/desktop/opencode"
 work=$(mktemp -d)
@@ -64,7 +64,7 @@ trap 'on_signal 143' TERM
 trap 'on_signal 130' INT
 
 if [ "${1:-}" = --preflight ]; then
-  feed_kind=$(read_desktop_feed "$feed_url" "$work/feed.json" "$wire_channel" "$OPENCODE_VERSION")
+  feed_kind=$(read_desktop_feed "$feed_url" "$work/feed.json" "$wire_channel" "$LM9_OPENCODE_VERSION")
   echo "ok - pre-publish desktop feed verified (kind=$feed_kind)" >&2
   exit 0
 fi
@@ -131,7 +131,7 @@ verify_tree() {
 }
 
 feed_json="$work/feed.json"
-feed_kind=$(read_desktop_feed "$feed_url" "$feed_json" "$wire_channel" "$OPENCODE_VERSION")
+feed_kind=$(read_desktop_feed "$feed_url" "$feed_json" "$wire_channel" "$LM9_OPENCODE_VERSION")
 if [ "$feed_kind" != rune ]; then
   echo "deltas: no prior Rune targets on $feed_url (feed=$feed_kind); skipping delta generation" >&2
   exit 0
@@ -144,7 +144,7 @@ run_bounded() {
   if command -v timeout > /dev/null 2>&1; then timeout --foreground --kill-after=15s "$sec" "$@"; else "$@"; fi
 }
 
-priors=$(jq -c --arg cur "$OPENCODE_VERSION" --argjson k "$history_k" '
+priors=$(jq -c --arg cur "$LM9_OPENCODE_VERSION" --argjson k "$history_k" '
   ([(.metadata.revoked_versions // []), (.metadata.revokedVersions // []), (.revoked_versions // []), (.revokedVersions // [])] | add) as $rev
   | ([{version: .version, targets: .metadata.targets}]
      + ((.metadata.history // []) | if type == "array" then map(select(type == "object" and (.version | type == "string") and (.targets | type == "object"))) else [] end))
@@ -223,22 +223,22 @@ process_target() {
         137) reason="SIGKILL (timeout or OOM)" ;;
         *) reason="error" ;;
       esac
-      echo "::warning::deltas: diff failed for $key ($from_ver -> $OPENCODE_VERSION): rc=$rc ($reason, elapsed=${elapsed}s); skipping" >&2; rm -rf "$patch" "$tdir/old"; continue
+      echo "::warning::deltas: diff failed for $key ($from_ver -> $LM9_OPENCODE_VERSION): rc=$rc ($reason, elapsed=${elapsed}s); skipping" >&2; rm -rf "$patch" "$tdir/old"; continue
     fi
     psize=$(size "$patch")
     psha=$(sha256 "$patch" | cut -c1-64)
     if [ "$psize" -le 0 ] || [ $((psize * 100)) -ge $((to_size * max_percent)) ] || [ "$psha" = "$to_sha" ] || [ "$psha" = "$from_sha" ]; then
-      echo "deltas: discarding $key ($from_ver -> $OPENCODE_VERSION): size=$psize/$to_size (diff=${elapsed}s)" >&2; rm -rf "$patch" "$tdir/old"; continue
+      echo "deltas: discarding $key ($from_ver -> $LM9_OPENCODE_VERSION): size=$psize/$to_size (diff=${elapsed}s)" >&2; rm -rf "$patch" "$tdir/old"; continue
     fi
     rem=$((deadline - $(date +%s)))
     step_cap=$((rem < 120 ? (rem > 10 ? rem : 10) : 120))
     if ! run_bounded "$step_cap" "$delta_bin" apply "$old_root" "$patch" "$verify_dir" --expect-from-sha256 "$from_sha" --expect-to-sha256 "$to_sha" \
         || ! verify_tree "$new_root" "$verify_dir"; then
-      echo "::warning::deltas: self-verify failed for $key ($from_ver -> $OPENCODE_VERSION, diff=${elapsed}s); discarding" >&2; rm -rf "$patch" "$verify_dir" "$tdir/old"; continue
+      echo "::warning::deltas: self-verify failed for $key ($from_ver -> $LM9_OPENCODE_VERSION, diff=${elapsed}s); discarding" >&2; rm -rf "$patch" "$verify_dir" "$tdir/old"; continue
     fi
     rm -rf "$verify_dir" "$tdir/old"
 
-    fname="opencode-desktop-${key%-zst}-${from_sha:0:12}-to-${to_sha:0:12}.ocpatch"
+    fname="lm9-opencode-desktop-${key%-zst}-${from_sha:0:12}-to-${to_sha:0:12}.ocpatch"
     cp -f "$patch" "$out_dir/$fname.tmp"
     mv -f "$out_dir/$fname.tmp" "$out_dir/$fname"
     rm -f "$patch"

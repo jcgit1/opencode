@@ -1,16 +1,16 @@
 ---
 title: "控制台模型"
-description: "经过精选的编程模型、按量付费价格，以及通过 OpenCode 控制台提供的 API 访问。"
+description: "经过精选的编程模型、按量付费价格，以及通过 LM9 OpenCode 控制台提供的 API 访问。"
 ---
 
-OpenCode 控制台提供一份经过 OpenCode 团队测试和验证的模型列表。登录、充值额度并获取 API 密钥，即可在 OpenCode 或其他编程 agent 中使用这些模型。
+LM9 OpenCode 控制台提供一份经过 LM9 OpenCode 团队测试和验证的模型列表。登录、充值额度并获取 API 密钥，即可在 LM9 OpenCode 或其他编程 agent 中使用这些模型。
 
-控制台在 OpenCode 中的用法与其他提供商相同。它**完全是可选的**，你也可以改用任何其他提供商。如果想要包含用量的订阅，请参阅 [OpenCode Go](/console/go)。
+控制台在 LM9 OpenCode 中的用法与其他提供商相同。它**完全是可选的**，你也可以改用任何其他提供商。如果想要包含用量的订阅，请参阅 [LM9 OpenCode Go](/console/go)。
 
 ## 工作原理
 
 1. 登录 [控制台](https://opencode.ai/console)，添加账单信息和额度，然后复制你的 API 密钥。
-2. 在 TUI 中运行 `/connect`，选择 OpenCode 按量付费提供商，然后粘贴 API 密钥。
+2. 在 TUI 中运行 `/connect`，选择 LM9 OpenCode 按量付费提供商，然后粘贴 API 密钥。
 
    ```text
    /connect
@@ -26,7 +26,7 @@ OpenCode 控制台提供一份经过 OpenCode 团队测试和验证的模型列�
 
 ## 端点
 
-你也可以通过以下 API 端点直接访问这些模型。免费层级对话模型只能在 OpenCode 中使用；其他客户端请使用付费模型或 [Go](/console/go)。
+你也可以通过以下 API 端点直接访问这些模型。免费层级对话模型只能在 LM9 OpenCode 中使用；其他客户端请使用付费模型或 [Go](/console/go)。
 
 每个模型都以其原生 API 列出，但所有文本模型也能通过控制台转换的其他 API 使用。完整列表请参阅[基础 URL](/console/harnesses#base-urls)。
 
@@ -150,9 +150,9 @@ OpenCode 控制台提供一份经过 OpenCode 团队测试和验证的模型列�
 
 </div>
 
-这些 AI SDK 包适用于直接调用端点的应用。要在 OpenCode 中选择[模型](/models)，请使用 `opencode/<model-id>` 格式：
+这些 AI SDK 包适用于直接调用端点的应用。要在 LM9 OpenCode 中选择[模型](/models)，请使用 `opencode/<model-id>` 格式：
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "opencode/gpt-6.1-sol",
@@ -177,7 +177,7 @@ Jev 是 TypeSafe AI 的 System One 模型，用于快速做出结构化决策。
 
 ```bash
 curl https://opencode.ai/inference/systemone/v1/systemone \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "jev-1.14",
@@ -195,7 +195,7 @@ curl https://opencode.ai/inference/systemone/v1/systemone \
 
 ```bash
 curl https://opencode.ai/inference/systemone/v1/systemone \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "jev-1.14",
@@ -227,7 +227,7 @@ curl https://opencode.ai/inference/systemone/v1/systemone \
 
 ```bash
 curl https://opencode.ai/inference/systemone/v1/systemone \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gemini-decision-1",
@@ -243,11 +243,11 @@ curl https://opencode.ai/inference/systemone/v1/systemone \
 
 ### 图片模型
 
-`gpt-image-2.5-sunburst`、`gemini-nano-banana-2.1` 和 `grok-imagine-image-2.0` 可以生成和编辑图片。它们不是对话模型，因此不会出现在 `/models` 或模型端点中，`opencode/<model-id>` 也无法选择它们。请使用控制台密钥在它们的原生 API 上调用，或者通过设置 `experimental.image_generate.model`（例如 `opencode/gpt-image-2.5-sunburst`），让 OpenCode 的 [`generate_image`](/tools#image-generate) 工具使用图片模型。
+`gpt-image-2.5-sunburst`、`gemini-nano-banana-2.1` 和 `grok-imagine-image-2.0` 可以生成和编辑图片。它们不是对话模型，因此不会出现在 `/models` 或模型端点中，`opencode/<model-id>` 也无法选择它们。请使用控制台密钥在它们的原生 API 上调用，或者通过设置 `experimental.image_generate.model`（例如 `opencode/gpt-image-2.5-sunburst`），让 LM9 OpenCode 的 [`generate_image`](/tools#image-generate) 工具使用图片模型。
 
 ```bash
 curl https://opencode.ai/inference/openai/v1/images/generations \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gpt-image-2.5-sunburst",
@@ -260,11 +260,11 @@ Google 使用其原生的 `contents` 和 `generationConfig`，xAI 使用其原�
 
 ### 嵌入模型
 
-`text-embedding-3-small`、`qwen3-embedding-8b` 以及上表中的其他嵌入模型会把文本转换为向量。OpenCode 不会用它们做对话，因此它们永远不会出现在 `/models` 中，免费层级也不包含它们。[Go](/console/go#embedding-models) 包含其中的一部分。请使用控制台密钥在 OpenAI 的 Embeddings API 上调用它们。
+`text-embedding-3-small`、`qwen3-embedding-8b` 以及上表中的其他嵌入模型会把文本转换为向量。LM9 OpenCode 不会用它们做对话，因此它们永远不会出现在 `/models` 中，免费层级也不包含它们。[Go](/console/go#embedding-models) 包含其中的一部分。请使用控制台密钥在 OpenAI 的 Embeddings API 上调用它们。
 
 ```bash
 curl https://opencode.ai/inference/openai/v1/embeddings \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "text-embedding-3-small",
@@ -410,7 +410,7 @@ curl https://opencode.ai/inference/openai/v1/embeddings \
 
 **DeepSeek V4.1 Flash 1214 Fast：** 此快速版本为临时提供，仅限时可用。
 
-你可能会在用量历史中看到 [低成本模型](/models)，例如 Haiku、Nano 或 Flash。OpenCode 使用这些模型生成会话标题。
+你可能会在用量历史中看到 [低成本模型](/models)，例如 Haiku、Nano 或 Flash。LM9 OpenCode 使用这些模型生成会话标题。
 
 <Callout>
   每次充值额度会收取 4.6% + $0.31 的手续费以覆盖支付成本；除此之外我们不收取任何费用。
@@ -445,20 +445,20 @@ curl https://opencode.ai/inference/openai/v1/embeddings \
 
 ### 免费模型
 
-- DeepSeek V4.1 Flash 1214 Free 限时在 OpenCode 上免费。其提供商遵循零留存政策，不使用你的数据训练模型。
-- MiMo-V2.6-Flash Free 限时在 OpenCode 上提供。团队会利用这段时间收集反馈。
-- Nemotron 3.5 Lightning Free 限时在 OpenCode 上提供。团队会利用这段时间收集反馈并改进模型。
-- Nemotron 3.5 Super VL Free 限时在 OpenCode 上提供。团队会利用这段时间收集反馈并改进模型。
-- Crux-Alpha Free 是一款隐身模型，限时在 OpenCode 上免费提供。团队会利用这段时间收集反馈并改进模型，你的数据可能会用于训练。
-- Big Pickle 是一款隐身模型，限时在 OpenCode 上免费。团队会利用这段时间收集反馈并改进模型。
-- Tidepool Alpha Free 是一款隐身模型，限时在 OpenCode 上免费。团队会利用这段时间收集反馈并改进模型。
-- Iceman Free 是一款隐身模型，限时在 OpenCode 上免费。团队会利用这段时间收集反馈并改进模型。
-- Beam Free 限时在 OpenCode 上免费。其提供商不会使用你的数据训练模型，并出于安全原因保留 30 天。该模型不在以下国家或地区提供：安哥拉、白俄罗斯、柬埔寨、中国（包括香港和澳门）、古巴、刚果民主共和国、赤道几内亚、伊朗、伊拉克、老挝、利比亚、尼日利亚、朝鲜、俄罗斯、叙利亚、土库曼斯坦、乌兹别克斯坦、委内瑞拉，以及乌克兰的克里米亚、顿涅茨克和卢甘斯克地区。
-- Flint 1.1 Free 限时在 OpenCode 上免费。团队会利用这段时间收集反馈并改进模型。
-- Hy4.1 flash Free 限时在 OpenCode 上免费。其提供商遵循零留存政策，不使用你的数据训练模型。
-- Jev 1.13 Free 限时在 OpenCode 上提供。
+- DeepSeek V4.1 Flash 1214 Free 限时在 LM9 OpenCode 上免费。其提供商遵循零留存政策，不使用你的数据训练模型。
+- MiMo-V2.6-Flash Free 限时在 LM9 OpenCode 上提供。团队会利用这段时间收集反馈。
+- Nemotron 3.5 Lightning Free 限时在 LM9 OpenCode 上提供。团队会利用这段时间收集反馈并改进模型。
+- Nemotron 3.5 Super VL Free 限时在 LM9 OpenCode 上提供。团队会利用这段时间收集反馈并改进模型。
+- Crux-Alpha Free 是一款隐身模型，限时在 LM9 OpenCode 上免费提供。团队会利用这段时间收集反馈并改进模型，你的数据可能会用于训练。
+- Big Pickle 是一款隐身模型，限时在 LM9 OpenCode 上免费。团队会利用这段时间收集反馈并改进模型。
+- Tidepool Alpha Free 是一款隐身模型，限时在 LM9 OpenCode 上免费。团队会利用这段时间收集反馈并改进模型。
+- Iceman Free 是一款隐身模型，限时在 LM9 OpenCode 上免费。团队会利用这段时间收集反馈并改进模型。
+- Beam Free 限时在 LM9 OpenCode 上免费。其提供商不会使用你的数据训练模型，并出于安全原因保留 30 天。该模型不在以下国家或地区提供：安哥拉、白俄罗斯、柬埔寨、中国（包括香港和澳门）、古巴、刚果民主共和国、赤道几内亚、伊朗、伊拉克、老挝、利比亚、尼日利亚、朝鲜、俄罗斯、叙利亚、土库曼斯坦、乌兹别克斯坦、委内瑞拉，以及乌克兰的克里米亚、顿涅茨克和卢甘斯克地区。
+- Flint 1.1 Free 限时在 LM9 OpenCode 上免费。团队会利用这段时间收集反馈并改进模型。
+- Hy4.1 flash Free 限时在 LM9 OpenCode 上免费。其提供商遵循零留存政策，不使用你的数据训练模型。
+- Jev 1.13 Free 限时在 LM9 OpenCode 上提供。
 
-要在 OpenCode 中隐藏免费模型，请设置 `OPENCODE_DISABLE_FREE_MODELS=1`。请参阅[免费模型](/models#free-models)。
+要在 LM9 OpenCode 中隐藏免费模型，请设置 `LM9_OPENCODE_DISABLE_FREE_MODELS=1`。请参阅[免费模型](/models#free-models)。
 
 如有任何问题，请[联系我们](mailto:help@anoma.ly)。
 
@@ -529,7 +529,7 @@ curl https://opencode.ai/inference/openai/v1/embeddings \
 
 可用的模型很多，但真正适合作为编程 agent 的只有少数几个。不同提供商在配置、性能和质量上也各不相同，因此通过 OpenRouter 这类网关访问的模型，表现可能有所不同。
 
-<Callout type="tip">我们测试了一组与 OpenCode 配合良好的精选模型和提供商。</Callout>
+<Callout type="tip">我们测试了一组与 LM9 OpenCode 配合良好的精选模型和提供商。</Callout>
 
 为了建立这份目录，我们：
 
@@ -546,4 +546,4 @@ curl https://opencode.ai/inference/openai/v1/embeddings \
 1. 为编程 agent **基准测试**出最好的模型和提供商。
 2. 提供**最高质量**的选项，不降低性能，也不路由到更便宜的提供商。
 3. 按成本价销售，把**降价**回馈给你，只加收覆盖支付手续费的部分。
-4. **不锁定**：可以在任何编程 agent 中使用控制台，也可以在 OpenCode 中使用其他提供商。
+4. **不锁定**：可以在任何编程 agent 中使用控制台，也可以在 LM9 OpenCode 中使用其他提供商。

@@ -431,7 +431,7 @@
 {"path":"openai-transcription/returns-whisper-word-timestamps.json","protocol":"unsupported:transcription","interaction":0,"chunks":[1,7,64,4096]}
 {"path":"openai-transcription/streams-text-deltas.json","protocol":"unsupported:transcription","interaction":0,"chunks":[1,7,64,4096]}
 {"path":"openai-transcription/transcribes-with-a-language-hint.json","protocol":"unsupported:transcription","interaction":0,"chunks":[1,7,64,4096]}
-{"path":"opencode-decision/decides-choice-score-and-predicate-questions.json","protocol":"unsupported:decisions","interaction":0,"chunks":[1,7,64,4096]}
+{"path":"lm9-opencode-decision/decides-choice-score-and-predicate-questions.json","protocol":"unsupported:decisions","interaction":0,"chunks":[1,7,64,4096]}
 {"path":"opencode/answers-over-chat-completions.json","protocol":"OpenAiChat","interaction":0,"chunks":[1,7,64,4096]}
 {"path":"opencode/answers-over-generate-content.json","protocol":"Google","interaction":0,"chunks":[1,7,64,4096]}
 {"path":"opencode/answers-over-interactions.json","protocol":"unsupported:google-interactions","interaction":0,"chunks":[1,7,64,4096]}

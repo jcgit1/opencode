@@ -1,27 +1,27 @@
 ---
 title: "SDK'ya genel bakış"
-description: "OpenCode'u @opencode/sdk ile uygulamanızın içinde barındırın; API'yi HTTP dinleyicisi olmadan bellekte sunar."
+description: "LM9 OpenCode'u @lm9opencode/sdk ile uygulamanızın içinde barındırın; API'yi HTTP dinleyicisi olmadan bellekte sunar."
 ---
 
-`@opencode/sdk`, OpenCode'u doğrudan uygulamanızın içinde barındırır. [Ağ istemcisinden](/build/client) farklı olarak
-OpenCode sunucusunu uygulama içinde kurar ve API çağrılarını bellekteki HTTP yönlendiricisi üzerinden işler. HTTP bağlantılarını dinleyen bir port açmaz; istemci ile sunucu arasında ağ iletişimi gerekmez.
+`@lm9opencode/sdk`, LM9 OpenCode'u doğrudan uygulamanızın içinde barındırır. [Ağ istemcisinden](/build/client) farklı olarak
+LM9 OpenCode sunucusunu uygulama içinde kurar ve API çağrılarını bellekteki HTTP yönlendiricisi üzerinden işler. HTTP bağlantılarını dinleyen bir port açmaz; istemci ile sunucu arasında ağ iletişimi gerekmez.
 
 Cloudflare Durable Objects için [Cloudflare rehberine](/build/sdk/cloudflare) bakın.
 
 SDK'yı kurun:
 
 ```sh
-bun add @opencode/sdk
+bun add @lm9opencode/sdk
 ```
 
 ## Gömülü sunucu oluşturma
 
-`OpenCode.create()`, yaşam döngüsünden çağıran kodun sorumlu olduğu bir gömülü sunucu döndürür. Yönlendiriciyi, Location hizmetlerini, fiber'ları ve kapsama bağlı eklenti kayıtlarını serbest bırakmak için `await using` kullanın:
+`LM9 OpenCode.create()`, yaşam döngüsünden çağıran kodun sorumlu olduğu bir gömülü sunucu döndürür. Yönlendiriciyi, Location hizmetlerini, fiber'ları ve kapsama bağlı eklenti kayıtlarını serbest bırakmak için `await using` kullanın:
 
 ```ts
-import { OpenCode } from "@opencode/sdk"
+import { LM9 OpenCode } from "@lm9opencode/sdk"
 
-await using opencode = await OpenCode.create()
+await using lm9-opencode = await LM9 OpenCode.create()
 const session = await opencode.sessions.create({
   location: { directory: "/workspace" },
 })
@@ -34,7 +34,7 @@ await opencode.sessions.prompt({
 
 Kaynakları açıkça yönetme özelliği kullanılamıyorsa `await opencode.close()` çağrısını doğrudan yapın.
 
-Gömülü sunucu, `@opencode/client` ile aynı Promise değerlerini, tanımlı hataları, istek seçeneklerini ve `AsyncIterable` akışlarını kullanır. Üretilen istemcinin tamamını sunar ve oturum ile olay gruplarına kolayca erişmek için `sessions` ve `events` takma adlarını ekler.
+Gömülü sunucu, `@lm9opencode/client` ile aynı Promise değerlerini, tanımlı hataları, istek seçeneklerini ve `AsyncIterable` akışlarını kullanır. Üretilen istemcinin tamamını sunar ve oturum ile olay gruplarına kolayca erişmek için `sessions` ve `events` takma adlarını ekler.
 
 ## Worktree'ler
 
@@ -65,11 +65,11 @@ bırakın.
 
 ## Özelleştirme
 
-OpenCode örneğinizi eklenti kaydederek özelleştirin. Gömülü sunucu başlatılırken agent'ları, modelleri, araçları ve diğer davranışları özelleştirmek için eklentileri `OpenCode.create()` çağrısına iletin:
+LM9 OpenCode örneğinizi eklenti kaydederek özelleştirin. Gömülü sunucu başlatılırken agent'ları, modelleri, araçları ve diğer davranışları özelleştirmek için eklentileri `LM9 OpenCode.create()` çağrısına iletin:
 
 ```ts
-import { Plugin } from "@opencode/plugin"
-import { OpenCode } from "@opencode/sdk"
+import { Plugin } from "@lm9opencode/plugin"
+import { LM9 OpenCode } from "@lm9opencode/sdk"
 
 const plugin = Plugin.define({
   id: "customize-agent",
@@ -82,7 +82,7 @@ const plugin = Plugin.define({
   },
 })
 
-await using opencode = await OpenCode.create({ plugins: [plugin] })
+await using lm9-opencode = await LM9 OpenCode.create({ plugins: [plugin] })
 ```
 
 Başlangıçtan sonra başka bir eklenti kaydetmek için `await opencode.plugin(plugin)` çağırın.

@@ -1,7 +1,7 @@
 //! Rename a session or generate its title.
 
-use opencode_api::generated::SessionUpdateInput;
-use opencode_tui_ui::prompt::{PromptProps, prompt};
+use lm9_opencode_api::generated::SessionUpdateInput;
+use lm9_opencode_tui_ui::prompt::{PromptProps, prompt};
 
 use crate::prelude::*;
 

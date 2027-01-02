@@ -1,4 +1,4 @@
-import { OpenCode, type OpenCodeEvent } from "@opencode/client"
+import { LM9OpenCode, type OpenCodeEvent } from "@lm9opencode/client"
 
 export const worktree = "/tmp/opencode"
 export const directory = `${worktree}/packages/tui`
@@ -187,5 +187,5 @@ export function createFetch(override?: FetchHandler, events?: ReturnType<typeof 
 }
 
 export function createApi(fetch: typeof globalThis.fetch) {
-  return OpenCode.make({ baseUrl: "http://test", fetch })
+  return LM9OpenCode.make({ baseUrl: "http://test", fetch })
 }

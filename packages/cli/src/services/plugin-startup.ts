@@ -1,4 +1,4 @@
-import type { OpenCodeClient } from "@opencode/client"
+import type { OpenCodeClient } from "@lm9opencode/client"
 import { EOL } from "node:os"
 import { Duration, Effect, Schedule, Schema } from "effect"
 

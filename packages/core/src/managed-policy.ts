@@ -1,9 +1,9 @@
 export * as ManagedPolicy from "./managed-policy.js"
 
-import { Document, type Entry } from "@opencode/schema/config"
+import { Document, type Entry } from "@lm9opencode/schema/config"
 import { ConfigIntegration } from "./config/integration.js"
 import { Wildcard } from "./util/wildcard.js"
-import { ConfigPolicy } from "@opencode/schema/config/policy"
+import { ConfigPolicy } from "@lm9opencode/schema/config/policy"
 import type { Credential } from "./credential.js"
 import { type EvaluateOptions, candidates, ignoresCase } from "./permission/policy.js"
 

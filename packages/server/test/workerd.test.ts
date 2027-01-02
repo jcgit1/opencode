@@ -2,32 +2,32 @@ import { expect } from "bun:test"
 import { Clock, Context, Deferred, Effect, Layer, Option, Result, Schema, Sink, Stream } from "effect"
 import { ChildProcessSpawner } from "effect/process"
 import { TestClock } from "effect/testing"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Environment, makeFiles, makeMemoryDriver } from "@opencode/core/environment/index"
-import { FileSystem } from "@opencode/core/filesystem"
-import { Database } from "@opencode/core/database/database"
-import { Location } from "@opencode/core/location"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
-import { Image } from "@opencode/core/image"
-import { Identity } from "@opencode/core/machine/identity"
-import { Machine } from "@opencode/core/machine/index"
-import { Join } from "@opencode/core/machine/join"
-import { Link } from "@opencode/core/machine/link"
-import { Machines } from "@opencode/core/machine/machines"
-import { Noise } from "@opencode/core/machine/noise"
-import { Project } from "@opencode/core/project"
-import { Pty } from "@opencode/core/pty"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { AbsolutePath, RelativePath } from "@opencode/core/schema"
-import { Snapshot } from "@opencode/core/snapshot"
-import { Vcs } from "@opencode/core/vcs"
-import { Workspace } from "@opencode/core/workspace"
-import { Worktree } from "@opencode/core/worktree"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { WorkspaceDriver } from "@opencode/core/workspace/driver"
-import { bytesToBase64 } from "@opencode/util/base64"
-import { PluginUpdate } from "@opencode/core/plugin/update"
-import { Npm } from "@opencode/util/npm"
+import { AppNodeBuilder } from "@lm9opencode/core/effect/app-node-builder"
+import { Environment, makeFiles, makeMemoryDriver } from "@lm9opencode/core/environment/index"
+import { FileSystem } from "@lm9opencode/core/filesystem"
+import { Database } from "@lm9opencode/core/database/database"
+import { Location } from "@lm9opencode/core/location"
+import { LocationServiceMap } from "@lm9opencode/core/location-service-map"
+import { Image } from "@lm9opencode/core/image"
+import { Identity } from "@lm9opencode/core/machine/identity"
+import { Machine } from "@lm9opencode/core/machine/index"
+import { Join } from "@lm9opencode/core/machine/join"
+import { Link } from "@lm9opencode/core/machine/link"
+import { Machines } from "@lm9opencode/core/machine/machines"
+import { Noise } from "@lm9opencode/core/machine/noise"
+import { Project } from "@lm9opencode/core/project"
+import { Pty } from "@lm9opencode/core/pty"
+import { ProjectTable } from "@lm9opencode/core/project/sql"
+import { AbsolutePath, RelativePath } from "@lm9opencode/core/schema"
+import { Snapshot } from "@lm9opencode/core/snapshot"
+import { Vcs } from "@lm9opencode/core/vcs"
+import { Workspace } from "@lm9opencode/core/workspace"
+import { Worktree } from "@lm9opencode/core/worktree"
+import { LayerNode } from "@lm9opencode/util/effect/layer-node"
+import { WorkspaceDriver } from "@lm9opencode/core/workspace/driver"
+import { bytesToBase64 } from "@lm9opencode/util/base64"
+import { PluginUpdate } from "@lm9opencode/core/plugin/update"
+import { Npm } from "@lm9opencode/util/npm"
 import { makeDurableObjectStorage } from "../../core/test/fixture/durable-object-storage"
 import { location } from "../../core/test/fixture/location"
 import { trackSleeps } from "../../core/test/lib/clock"
@@ -53,7 +53,7 @@ it.live("boots the workerd profile over durable object storage", () =>
     const status = yield* Effect.promise(() =>
       handler(
         new Request("http://opencode.local/api/info", {
-          headers: { authorization: `Basic ${btoa("opencode:secret")}` },
+          headers: { authorization: `Basic ${btoa("lm9-opencode:secret")}` },
         }),
       ),
     )
@@ -75,7 +75,7 @@ it.live("answers 503 for filesystem and pty routes on a bare workerd location", 
       app: { version: "workerd-test" },
       config: { content: "{}" },
     })
-    const authorization = `Basic ${btoa("opencode:secret")}`
+    const authorization = `Basic ${btoa("lm9-opencode:secret")}`
     const request = (method: string, path: string, body?: string, contentType = "application/json") =>
       Effect.promise(() =>
         handler(
@@ -410,7 +410,7 @@ it.effect("leaves zero pending idle timers after booting ServerWorkerd", () =>
       const response = yield* Effect.promise(() =>
         handler(
           new Request("http://opencode.local/api/info", {
-            headers: { authorization: `Basic ${btoa("opencode:secret")}` },
+            headers: { authorization: `Basic ${btoa("lm9-opencode:secret")}` },
           }),
         ),
       )
@@ -566,7 +566,7 @@ it.effect(
       }).pipe(Effect.provideService(Clock.Clock, offSleeps.clock))
 
       // Wake with {env:...} substitution in inline config: evaluated at layer build time, not route construction time.
-      const envKey = "OPENCODE_WORKERD_MACHINES_TEST"
+      const envKey = "LM9_OPENCODE_WORKERD_MACHINES_TEST"
       const withEnv = (value: string) =>
         Effect.acquireRelease(
           Effect.sync(() => {

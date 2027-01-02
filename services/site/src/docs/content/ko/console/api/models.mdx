@@ -4,16 +4,16 @@ description: "워크스페이스에서 사용할 수 있는 모델의 한도, �
 ---
 
 모델 목록에는 두 종류가 있습니다. [Console 목록](#console-model-list)은 워크스페이스에서 사용할 수 있는 모든 모델과
-제공자를 반환합니다. 직접 연결한 제공자도 포함됩니다. [추론 목록](#inference-model-lists)은 공개 OpenCode Models 및 Go 카탈로그를 OpenAI
+제공자를 반환합니다. 직접 연결한 제공자도 포함됩니다. [추론 목록](#inference-model-lists)은 공개 LM9 OpenCode Models 및 Go 카탈로그를 OpenAI
 목록 형식으로 반환합니다.
 
 | 목록                                                | 반환 내용                                                                                        | 키      |
 | --------------------------------------------------- | ---------------------------------------------------------------------------------------------- | -------- |
 | [`/console/api/v1/models`](#console-model-list)     | 호출자가 사용할 수 있는 모든 제공자와 모델. 워크스페이스의 수정이 적용됩니다.               | 필수 |
-| [`/inference/v1/models`](#inference-model-lists)    | OpenCode Models. 키가 없으면 모든 공개 모델, 있으면 그 워크스페이스가 사용할 수 있는 모델. | 선택 |
+| [`/inference/v1/models`](#inference-model-lists)    | LM9 OpenCode Models. 키가 없으면 모든 공개 모델, 있으면 그 워크스페이스가 사용할 수 있는 모델. | 선택 |
 | [`/inference/go/v1/models`](#inference-model-lists) | [Go](/console/go) 모델. 같은 형태입니다.                                                  | 선택 |
 
-클라이언트가 OpenCode와 같은 모델을 제공해야 한다면 Console 목록을 사용하세요. 연결한 제공자도 포함됩니다. OpenCode
+클라이언트가 OpenCode와 같은 모델을 제공해야 한다면 Console 목록을 사용하세요. 연결한 제공자도 포함됩니다. LM9 OpenCode
 Models나 Go만 필요하거나, 아직 키가 없어 공개 카탈로그가 필요할 때는 추론 목록을 사용하세요.
 
 ## Console 모델 목록
@@ -26,7 +26,7 @@ curl --fail-with-body "https://opencode.ai/console/api/v1/models" \
   --header "Authorization: Bearer oc_sk_..."
 ```
 
-워크스페이스 멤버라면 누구나 호출할 수 있습니다. 브라우저 세션, OpenCode 로그인, [개인 API 키](/console/api#personal-api-keys), 또는 **Models › Read** 권한이 있는 [서비스 계정 키](/console/api#service-accounts)를 사용합니다. Console이 생성하는 OpenCode 구성과 같은 규칙을 사용하므로 목록은 OpenCode의 `/models`에 표시되는 것과 일치합니다. 응답은 절대 캐시되지 않습니다(`Cache-Control: private, no-store`).
+워크스페이스 멤버라면 누구나 호출할 수 있습니다. 브라우저 세션, LM9 OpenCode 로그인, [개인 API 키](/console/api#personal-api-keys), 또는 **Models › Read** 권한이 있는 [서비스 계정 키](/console/api#service-accounts)를 사용합니다. Console이 생성하는 LM9 OpenCode 구성과 같은 규칙을 사용하므로 목록은 OpenCode의 `/models`에 표시되는 것과 일치합니다. 응답은 절대 캐시되지 않습니다(`Cache-Control: private, no-store`).
 
 ### 제공자
 
@@ -34,8 +34,8 @@ curl --fail-with-body "https://opencode.ai/console/api/v1/models" \
 
 | 제공자 ID                 | 제공자                                                                                                                         |
 | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `opencode`                  | [OpenCode Models](/console/models). 워크스페이스 크레딧으로 결제합니다.                                                                 |
-| `opencode-go`               | [Go](/console/go) 모델. Go 구독이 있을 때만 있습니다.                                                                   |
+| `lm9-opencode`                  | [LM9 OpenCode Models](/console/models). 워크스페이스 크레딧으로 결제합니다.                                                                 |
+| `lm9-opencode-go`               | [Go](/console/go) 모델. Go 구독이 있을 때만 있습니다.                                                                   |
 | `console-<connection slug>` | 워크스페이스가 추가한 [연결](/console/providers). 예: `console-openai`, `console-anthropic`, `console-aws-bedrock`. |
 
 각 제공자에는 `id`, `name`, `models`가 있습니다. `name`은 OpenCode가 표시하는 이름이며, 보통 워크스페이스 이름 뒤에
@@ -47,9 +47,9 @@ curl --fail-with-body "https://opencode.ai/console/api/v1/models" \
 
 ```json
 {
-  "opencode": {
-    "id": "opencode",
-    "name": "Acme Inc. / OpenCode",
+  "lm9-opencode": {
+    "id": "lm9-opencode",
+    "name": "Acme Inc. / LM9 OpenCode",
     "models": {
       "claude-sonnet-5-5": {
         "type": "chat",
@@ -91,7 +91,7 @@ curl --fail-with-body "https://opencode.ai/console/api/v1/models" \
             "base_url": "https://opencode.ai/inference/anthropic/v1",
             "sdk": {
               "aisdk": "@ai-sdk/anthropic",
-              "opencodeai": "@opencode/ai/providers/anthropic"
+              "opencodeai": "@lm9opencode/ai/providers/anthropic"
             }
           }
         }
@@ -140,7 +140,7 @@ OpenAI Responses는 `responses`, Anthropic Messages는 `messages`, Gemini는 `ge
     "base_url": "https://opencode.ai/inference/custom/conn_...",
     "sdk": {
       "aisdk": "@ai-sdk/openai",
-      "opencodeai": "@opencode/ai/providers/openai/responses"
+      "opencodeai": "@lm9opencode/ai/providers/openai/responses"
     }
   }
 }
@@ -165,7 +165,7 @@ curl https://opencode.ai/inference/v1/models
       "id": "claude-sonnet-5-5",
       "object": "model",
       "created": 1795006281,
-      "owned_by": "opencode",
+      "owned_by": "lm9-opencode",
       "name": "Claude Sonnet 5.5",
       "type": "chat",
       "limit": { "context": 1000000, "output": 128000 },

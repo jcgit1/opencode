@@ -1,5 +1,5 @@
 {
-  description = "OpenCode development flake";
+  description = "LM9 OpenCode development flake";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
@@ -42,11 +42,11 @@
             };
           in
           rec {
-            opencode = final.callPackage ./nix/opencode.nix {
+            lm9-opencode = final.callPackage ./nix/opencode.nix {
               inherit node_modules;
             };
-            opencode-desktop = final.callPackage ./nix/desktop.nix {
-              inherit opencode rev;
+            lm9-opencode-desktop = final.callPackage ./nix/desktop.nix {
+              inherit lm9-opencode rev;
             };
           };
       };
@@ -59,14 +59,14 @@
           };
         in
         rec {
-          default = opencode;
-          opencode = pkgs.callPackage ./nix/opencode.nix {
+          default = lm9-opencode;
+          lm9-opencode = pkgs.callPackage ./nix/opencode.nix {
             inherit node_modules;
           };
           desktop = pkgs.callPackage ./nix/desktop.nix {
-            inherit opencode rev;
+            inherit lm9-opencode rev;
           };
-          opencode-desktop = desktop;
+          lm9-opencode-desktop = desktop;
           # Updater derivation with fakeHash - build fails and reveals correct hash.
           # Desktop FOD updaters live under desktop.passthru.updaters so packages.<system> stays flat.
           node_modules_updater = node_modules.override {

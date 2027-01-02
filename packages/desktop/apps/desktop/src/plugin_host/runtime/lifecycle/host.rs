@@ -15,17 +15,17 @@ use std::rc::Rc;
 use std::sync::Arc;
 use std::time::Duration;
 
-use opencode_kit::model::Message;
-use opencode_plugin_runtime::audio::CaptureLevel;
-use opencode_plugin_runtime::catalogs::Catalogs;
-use opencode_plugin_runtime::dormant::Record;
-use opencode_plugin_runtime::hot::Prepared;
+use lm9_opencode_kit::model::Message;
+use lm9_opencode_plugin_runtime::audio::CaptureLevel;
+use lm9_opencode_plugin_runtime::catalogs::Catalogs;
+use lm9_opencode_plugin_runtime::dormant::Record;
+use lm9_opencode_plugin_runtime::hot::Prepared;
 #[cfg(not(target_arch = "wasm32"))]
-use opencode_plugin_runtime::machines::{HotEffect, HotEvent};
-use opencode_plugin_runtime::machines::{LifeEffect, LifeEvent, LiveVm};
-use opencode_plugin_runtime::sources::{Found, Origin, Tier};
-use opencode_plugin_runtime::websocket::WsPayload;
-use opencode_plugin_spec::{DisposeReason, Manifest};
+use lm9_opencode_plugin_runtime::machines::{HotEffect, HotEvent};
+use lm9_opencode_plugin_runtime::machines::{LifeEffect, LifeEvent, LiveVm};
+use lm9_opencode_plugin_runtime::sources::{Found, Origin, Tier};
+use lm9_opencode_plugin_runtime::websocket::WsPayload;
+use lm9_opencode_plugin_spec::{DisposeReason, Manifest};
 use rune::Tx;
 use rune_psychoscript::bridge::{HostCtx, Val};
 use rune_psychoscript::{Compiled, Data, JsVal, Reload, Sources};

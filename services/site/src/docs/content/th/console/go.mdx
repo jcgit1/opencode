@@ -3,7 +3,7 @@ title: "Go"
 description: "ใช้โมเดลเขียนโค้ดแบบเปิดได้อย่างเสถียรด้วยสามแพ็กเกจสำหรับผู้ใช้คนเดียวหรือทั้งทีม"
 ---
 
-OpenCode Go ให้คุณใช้โมเดลเขียนโค้ดแบบเปิดยอดนิยมได้อย่างเสถียร โดยมีแพ็กเกจให้เลือกสามแบบ
+LM9 OpenCode Go ให้คุณใช้โมเดลเขียนโค้ดแบบเปิดยอดนิยมได้อย่างเสถียร โดยมีแพ็กเกจให้เลือกสามแบบ
 
 | แพ็กเกจ      | ราคา                 | ปริมาณการใช้งานที่รวมอยู่                                      |
 | ------------ | -------------------- | -------------------------------------------------------------- |
@@ -14,14 +14,14 @@ OpenCode Go ให้คุณใช้โมเดลเขียนโค้�
 Go และ Go Plus ยังมีรอบสัญญา 3, 6 และ 12 เดือน ซึ่งประหยัดกว่าเดิมสูงสุด 10% ต่อเดือน ดู
 [รอบการเรียกเก็บเงิน](#billing-cycles)
 
-Go ทำงานเหมือนผู้ให้บริการรายอื่นใน OpenCode บริการนี้เป็น**ทางเลือกโดยสมบูรณ์** คุณใช้ OpenCode ได้โดยไม่ต้องสมัคร
+Go ทำงานเหมือนผู้ให้บริการรายอื่นใน LM9 OpenCode บริการนี้เป็น**ทางเลือกโดยสมบูรณ์** คุณใช้ LM9 OpenCode ได้โดยไม่ต้องสมัคร
 
 บริการนี้ออกแบบสำหรับผู้ใช้ต่างประเทศเป็นหลักและให้การเข้าถึงทั่วโลกที่เสถียร
 
 ## วิธีการทำงาน
 
 1. ลงชื่อเข้าใช้ [OpenCode Console](https://opencode.ai/console) สมัคร Go, Go Plus หรือ Go Teams แล้วเพิ่มรายละเอียดการเรียกเก็บเงิน
-2. รัน `/connect` ใน TUI เลือก **OpenCode** แล้วลงชื่อเข้าใช้ด้วยบัญชี OpenCode ของคุณ
+2. รัน `/connect` ใน TUI เลือก **LM9 OpenCode** แล้วลงชื่อเข้าใช้ด้วยบัญชี LM9 OpenCode ของคุณ
 
    ```text
    /connect
@@ -106,19 +106,19 @@ OpenCode Go ออกแบบมาสำหรับ [OpenCode](https://openco
 
 ### ไคลเอนต์ที่ตรวจสอบแล้ว
 
-นอกจาก OpenCode ไคลเอนต์ต่อไปนี้ได้รับการตรวจสอบว่าทำงานได้ถูกต้อง
-กับ OpenCode Go แม้เราไม่รับประกันว่าจะทำงานต่อไปในอนาคต
+นอกจาก LM9 OpenCode ไคลเอนต์ต่อไปนี้ได้รับการตรวจสอบว่าทำงานได้ถูกต้อง
+กับ LM9 OpenCode Go แม้เราไม่รับประกันว่าจะทำงานต่อไปในอนาคต
 
 | ไคลเอนต์          | การรองรับเซสชัน                                                                                                                                                                                                          |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Hermes**        | อัปเดตเป็น **v0.21.6 หรือใหม่กว่า** ซึ่งส่งเฮดเดอร์ในคำขอหลักและคำขอเสริมของ OpenCode ([PR #101864](https://github.com/NousResearch/hermes-agent/pull/101864))                                                           |
+| **Hermes**        | อัปเดตเป็น **v0.21.6 หรือใหม่กว่า** ซึ่งส่งเฮดเดอร์ในคำขอหลักและคำขอเสริมของ LM9 OpenCode ([PR #101864](https://github.com/NousResearch/hermes-agent/pull/101864))                                                           |
 | **Claude Code**   | Go รู้จักเฮดเดอร์เซสชันแบบเนทีฟของไคลเอนต์นี้ ไม่ต้องใช้ตัวห่อเฮดเดอร์กำหนดเอง                                                                                                                                           |
 | **Codex**         | Go รู้จักเฮดเดอร์เซสชันแบบเนทีฟ บางเวอร์ชันและการตั้งค่าพร็อกซียังไม่ส่ง ควรคงเฮดเดอร์เซสชันไว้เมื่อส่งต่อคำขอ                                                                                                           |
 | **ZCode**         | Go รู้จักเฮดเดอร์เซสชันแบบเนทีฟ [คำขอของเราสำหรับ `x-opencode-session`](https://github.com/zai-org/feedback/issues/492) ยังเปิดอยู่ แต่ไม่จำเป็นต้องส่งเฮดเดอร์นั้นโดยเฉพาะอีกต่อไป                                      |
-| **Pi**            | บิลด์ปัจจุบันส่งข้อมูลเซสชันสำหรับ OpenCode อัปเดตการติดตั้งเก่า                                                                                                                                                         |
+| **Pi**            | บิลด์ปัจจุบันส่งข้อมูลเซสชันสำหรับ LM9 OpenCode อัปเดตการติดตั้งเก่า                                                                                                                                                         |
 | **jcode**         | อัปเดตเป็น **v0.81.6 หรือใหม่กว่า** ซึ่งมีการแก้ไข[เฮดเดอร์เซสชัน](https://github.com/1jehuang/jcode/issues/1167)                                                                                                        |
 | **OpenClaw**      | บิลด์ปัจจุบันส่ง `x-opencode-session` ในคำขอ Go การลงชื่อเข้าใช้ผ่านเบราว์เซอร์ต้องใช้ **2026.11.7 หรือใหม่กว่า**                                                                                                        |
-| **Kilo Code CLI** | บิลด์ที่มี [PR #13752](https://github.com/Kilo-Org/kilocode/pull/13752) คืนเฮดเดอร์เซสชันของ OpenCode การแก้ไขนี้ครอบคลุม CLI ไม่ใช่ส่วนขยาย VS Code ดู[ปัญหา #13723](https://github.com/Kilo-Org/kilocode/issues/13723) |
+| **Kilo Code CLI** | บิลด์ที่มี [PR #13752](https://github.com/Kilo-Org/kilocode/pull/13752) คืนเฮดเดอร์เซสชันของ LM9 OpenCode การแก้ไขนี้ครอบคลุม CLI ไม่ใช่ส่วนขยาย VS Code ดู[ปัญหา #13723](https://github.com/Kilo-Org/kilocode/issues/13723) |
 | **MiMo Code**     | อัปเดตเป็น **v0.1.16 ขึ้นไป** เพื่อให้ไคลเอนต์ส่ง `x-opencode-session` ในคำขอไปยัง Go ([PR #2655](https://github.com/XiaomiMiMo/MiMo-Code/pull/2655))                                                                    |
 
 ### ไคลเอนต์ที่พบปัญหา
@@ -193,13 +193,13 @@ Go Teams เปิด **Extra Usage** ไว้โดยค่าเริ่ม
 ข้อความทุกตัวยังใช้ผ่าน API อื่นได้ ซึ่ง Console จะแปลรูปแบบให้ ดู
 [Base URL](/console/harnesses#base-urls) สำหรับชุดทั้งหมด
 
-แพ็กเกจ AI SDK เหล่านี้สำหรับแอปที่เรียก Go โดยตรง หากต้องการใช้ Go ใน OpenCode ให้เชื่อมต่อด้วย `/connect` และตั้ง
-[โมเดล](/models)ในรูปแบบ `opencode-go/<model-id>`
+แพ็กเกจ AI SDK เหล่านี้สำหรับแอปที่เรียก Go โดยตรง หากต้องการใช้ Go ใน LM9 OpenCode ให้เชื่อมต่อด้วย `/connect` และตั้ง
+[โมเดล](/models)ในรูปแบบ `lm9-opencode-go/<model-id>`
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "opencode-go/kimi-k3",
+  "model": "lm9-opencode-go/kimi-k3",
 }
 ```
 
@@ -221,7 +221,7 @@ curl https://opencode.ai/inference/go/v1/models
 
 ```bash
 curl https://opencode.ai/inference/go/systemone/v1/systemone \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "jev-1.14",
@@ -255,7 +255,7 @@ curl https://opencode.ai/inference/go/systemone/v1/systemone \
 
 ```bash
 curl https://opencode.ai/inference/go/openai/v1/embeddings \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "text-embedding-3-small",
@@ -307,7 +307,7 @@ Teams คือคีย์ API ส่วนตัวของสมาชิก
 เหตุผล เช่น เมื่อเวิร์กสเปซไม่มีการสมัครสมาชิก Go ที่ใช้งานอยู่
 
 ```json
-{ "type": "error", "error": { "type": "EntitlementError", "message": "OpenCode Go subscription required." } }
+{ "type": "error", "error": { "type": "EntitlementError", "message": "LM9 OpenCode Go subscription required." } }
 ```
 
 ## ความเป็นส่วนตัว
@@ -361,7 +361,7 @@ Teams คือคีย์ API ส่วนตัวของสมาชิก
 
 แต่การหาแหล่งที่ให้บริการได้เสถียรและตอบสนองเร็วอาจไม่ง่าย เพราะผู้ให้บริการแต่ละรายมีคุณภาพและความพร้อมใช้งานต่างกัน
 
-<Callout type="tip">เราคัดเลือกและทดสอบโมเดลกับผู้ให้บริการที่ทำงานร่วมกับ OpenCode ได้ดี</Callout>
+<Callout type="tip">เราคัดเลือกและทดสอบโมเดลกับผู้ให้บริการที่ทำงานร่วมกับ LM9 OpenCode ได้ดี</Callout>
 
 เพื่อแก้ปัญหานี้ เราทำหลายอย่าง
 
@@ -374,9 +374,9 @@ Teams เพื่อครอบคลุมทั้งทีม
 
 ## เป้าหมาย
 
-เราสร้าง OpenCode Go เพื่อ
+เราสร้าง LM9 OpenCode Go เพื่อ
 
 1. ทำให้การเขียนโค้ดด้วย AI **เข้าถึงได้**สำหรับผู้คนมากขึ้น ด้วยการสมัครสมาชิกราคาต่ำ
 2. ให้ใช้โมเดลเขียนโค้ดแบบเปิดที่ดีที่สุดได้อย่าง**เสถียร**
 3. คัดสรรโมเดลที่**ผ่านการทดสอบและทำเบนช์มาร์ก**สำหรับการใช้งานเอเจนต์เขียนโค้ด
-4. **ไม่ผูกมัด** ด้วยการให้คุณใช้ผู้ให้บริการรายอื่นกับ OpenCode ได้เช่นกัน
+4. **ไม่ผูกมัด** ด้วยการให้คุณใช้ผู้ให้บริการรายอื่นกับ LM9 OpenCode ได้เช่นกัน

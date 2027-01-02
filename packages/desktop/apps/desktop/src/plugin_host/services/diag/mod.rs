@@ -13,8 +13,8 @@ use std::collections::BTreeMap;
 use std::hash::{Hash, Hasher};
 use std::rc::Rc;
 
-use opencode_plugin_runtime::bindings::{Encoded, TypedCompleter, services::diagnostics as binding};
-use opencode_plugin_spec as spec;
+use lm9_opencode_plugin_runtime::bindings::{Encoded, TypedCompleter, services::diagnostics as binding};
+use lm9_opencode_plugin_spec as spec;
 use serde_json::Value as Json;
 
 use super::{
@@ -45,7 +45,7 @@ pub(crate) fn memory_log_active() -> bool {
 pub fn debug_build() -> bool {
     matches!(
         super::app::channel(),
-        opencode_plugin_spec::Channel::Local | opencode_plugin_spec::Channel::Beta
+        lm9_opencode_plugin_spec::Channel::Local | lm9_opencode_plugin_spec::Channel::Beta
     )
 }
 
@@ -295,9 +295,9 @@ pub fn get(app: &App, name: &str) -> Data {
         "memoryLog" => word(memory::log_word()),
         #[cfg(target_arch = "wasm32")]
         "memoryLog" => word("off"),
-        "direction" => word(match opencode_i18n::direction() {
-            opencode_i18n::Direction::Ltr => "ltr",
-            opencode_i18n::Direction::Rtl => "rtl",
+        "direction" => word(match lm9_opencode_i18n::direction() {
+            lm9_opencode_i18n::Direction::Ltr => "ltr",
+            lm9_opencode_i18n::Direction::Rtl => "rtl",
         }),
         "forceFocus" => Data::Bool(app.plugins.force_focus),
         _ => Data::Nil,
@@ -315,10 +315,10 @@ pub fn apply(app: &mut App, name: &str, value: Data, tx: &mut rune::Tx) {
             crate::knobs::toggle(app, tx);
         }
         ("components", _) => tx.open_playground(),
-        ("direction", Data::String(d)) => opencode_i18n::set_direction(if d == "rtl" {
-            opencode_i18n::Direction::Rtl
+        ("direction", Data::String(d)) => lm9_opencode_i18n::set_direction(if d == "rtl" {
+            lm9_opencode_i18n::Direction::Rtl
         } else {
-            opencode_i18n::Direction::Ltr
+            lm9_opencode_i18n::Direction::Ltr
         }),
         ("forceFocus", Data::Bool(on)) => app.plugins.force_focus = on,
         _ => {}

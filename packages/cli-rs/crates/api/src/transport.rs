@@ -654,7 +654,7 @@ mod tests {
             "AiBBE/eSw/M+vgYsbHsHuVDPqOgXO+GBbaatTPpMl+oPXQ==\n",
             "-----END CERTIFICATE-----\n",
         );
-        let dir = opencode_util::temp::tempdir().unwrap();
+        let dir = lm9_opencode_util::temp::tempdir().unwrap();
         let file = dir.path().join("extra.pem");
         assert!(extra_ca_certs(&file).is_empty());
         let pem = format!(

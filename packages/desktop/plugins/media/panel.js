@@ -1,4 +1,4 @@
-const ui = require("@opencode/ui");
+const ui = require("@lm9opencode/ui");
 
 const icons = { image: "photo", video: "outline-video", audio: "waveform", document: "file-document" };
 const thumbnailSize = 384;

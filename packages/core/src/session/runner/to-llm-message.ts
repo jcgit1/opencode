@@ -8,10 +8,10 @@ import {
   type MediaPart,
   type NativeMetadata,
   TextPart,
-} from "@opencode/ai/effect"
-import type { Credential } from "@opencode/schema/credential"
-import type { Model } from "@opencode/schema/model"
-import { getFilename } from "@opencode/util/path"
+} from "@lm9opencode/ai/effect"
+import type { Credential } from "@lm9opencode/schema/credential"
+import type { Model } from "@lm9opencode/schema/model"
+import { getFilename } from "@lm9opencode/util/path"
 import { Option, Schema } from "effect"
 import { extension } from "mime-types"
 import path from "path"
@@ -22,7 +22,7 @@ import { SessionCompactionBackground } from "../compaction-background.js"
 import { SessionCompactionSubagents } from "../compaction-subagents.js"
 import { SessionHistory } from "../history.js"
 import { SessionRecentText } from "../recent-text.js"
-import type { FileAttachment, Prompt } from "@opencode/schema/prompt"
+import type { FileAttachment, Prompt } from "@lm9opencode/schema/prompt"
 
 /** Escapes closing checkpoint tags, in any case or spacing, so stored text cannot end the checkpoint's wrappers early. */
 const escapeCheckpoint = (text: string) =>
@@ -464,7 +464,7 @@ function toLLMMessage(
   }
 }
 
-/** Translate projected Session history into canonical @opencode/ai context. */
+/** Translate projected Session history into canonical @lm9opencode/ai context. */
 export const toLLMMessages = (
   messages: readonly SessionMessage.Info[],
   model: Model.Ref,

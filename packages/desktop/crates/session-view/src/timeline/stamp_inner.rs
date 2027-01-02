@@ -4,7 +4,7 @@
 use std::hash::{DefaultHasher, Hash, Hasher};
 use std::rc::Rc;
 
-use opencode_kit::model::{self, Message, ProseText, Transcript};
+use lm9_opencode_kit::model::{self, Message, ProseText, Transcript};
 
 use super::super::group_hash::plan::Dependencies;
 use super::super::group_hash::{BaseStamp, LookStamp};
@@ -55,8 +55,8 @@ pub(super) fn build_row_ctx(
         p.dark,
         p.forced,
         p.readable,
-        opencode_ui::readability::stamp(),
-        opencode_i18n::locale().id(),
+        lm9_opencode_ui::readability::stamp(),
+        lm9_opencode_i18n::locale().id(),
         [
             crate::style::hover_none(),
             inp.settled_software,
@@ -702,7 +702,7 @@ const _: Option<&dyn SigHashOps> = None;
 
 #[inline(never)]
 pub(super) fn user_mentions_hash(s: &dyn SigHashOps, id: &str, text: &ProseText) -> u64 {
-    let mentions = opencode_kit::mention::user_mentions(id);
+    let mentions = lm9_opencode_kit::mention::user_mentions(id);
     let has_ses = text.len() <= crate::user_markdown::MAX_USER_MARKDOWN_BYTES && text.may_have_session_id();
     if mentions.is_empty() && !has_ses {
         return 0;
@@ -726,17 +726,17 @@ pub(super) fn user_mentions_hash(s: &dyn SigHashOps, id: &str, text: &ProseText)
                 (info, title)
             };
             let mut has_md_ses = false;
-            for (r, sid) in opencode_kit::mention::session_tokens(body) {
+            for (r, sid) in lm9_opencode_kit::mention::session_tokens(body) {
                 let (_, title) = resolve(sid);
                 (0u8, r.start, r.end, sid, title).hash(&mut h);
             }
-            for (r, sid) in opencode_kit::mention::find_session_ids(body) {
+            for (r, sid) in lm9_opencode_kit::mention::find_session_ids(body) {
                 has_md_ses = true;
                 let (info, title) = resolve(sid);
                 (1u8, r.start, r.end, sid, title, info.as_ref().map(|i| (i.parent.as_deref(), i.busy, i.updated)))
                     .hash(&mut h);
             }
-            for (r, sid) in opencode_kit::mention::plain_session_ids(body) {
+            for (r, sid) in lm9_opencode_kit::mention::plain_session_ids(body) {
                 let (_, title) = resolve(sid);
                 (2u8, r.start, r.end, sid, title).hash(&mut h);
             }

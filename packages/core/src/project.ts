@@ -9,14 +9,14 @@ import { Bus } from "./bus.js"
 import { Database } from "./database/database.js"
 import { EnvironmentHost } from "./environment/host.js"
 import { WorkspaceConnector } from "./environment/workspace-connector.js"
-import { Workspace } from "@opencode/schema/workspace"
-import { Worktree } from "@opencode/schema/worktree"
-import { FSUtil } from "@opencode/util/fs-util"
+import { Workspace } from "@lm9opencode/schema/workspace"
+import { Worktree } from "@lm9opencode/schema/worktree"
+import { FSUtil } from "@lm9opencode/util/fs-util"
 import { Git } from "./git.js"
-import { AppProcess, collectStream } from "@opencode/util/process"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
-import { Global } from "@opencode/util/global"
-import { Hash } from "@opencode/util/hash"
+import { AppProcess, collectStream } from "@lm9opencode/util/process"
+import { makeGlobalNode } from "@lm9opencode/util/effect/app-node"
+import { Global } from "@lm9opencode/util/global"
+import { Hash } from "@lm9opencode/util/hash"
 import { ProjectSchema } from "./project/schema.js"
 import { ProjectTable, upsertProject, visibleProject } from "./project/sql.js"
 import { KV } from "./kv.js"
@@ -140,7 +140,7 @@ export interface Options {
   readonly now?: () => number
 }
 
-const Now = Context.Reference<() => number>("@opencode/Project/Now", { defaultValue: () => Date.now })
+const Now = Context.Reference<() => number>("@lm9opencode/Project/Now", { defaultValue: () => Date.now })
 
 export interface ListInput {
   /** Includes archived Projects when true. */
@@ -172,7 +172,7 @@ export interface Interface {
   readonly sweep: () => Effect.Effect<void>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Project") {}
+export class Service extends Context.Service<Service, Interface>()("@lm9opencode/Project") {}
 
 function fromRow(row: typeof ProjectTable.$inferSelect): Info {
   const icon =
@@ -551,7 +551,7 @@ const layer = Layer.effect(
       })
 
     const cached = Effect.fnUntraced(function* (dir: string) {
-      return yield* fs.readFileString(path.join(dir, "opencode")).pipe(
+      return yield* fs.readFileString(path.join(dir, "lm9-opencode")).pipe(
         Effect.map(cachedID),
         Effect.orElseSucceed(() => undefined),
       )

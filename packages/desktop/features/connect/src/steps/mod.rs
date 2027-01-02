@@ -10,13 +10,13 @@ pub mod models;
 
 use std::borrow::Cow;
 
-use opencode_ui::focus::FocusExt;
+use lm9_opencode_ui::focus::FocusExt;
 use rune::{El, TextStyle, Tx, col, icon, row, text};
 use rune_kit::ButtonVariant;
 use rune_theme_opencode::icons as ic;
-use opencode_kit::integration::MethodKind;
-use opencode_kit::model::Model;
-use opencode_ui::palette::{Pal, kit};
+use lm9_opencode_kit::integration::MethodKind;
+use lm9_opencode_kit::model::Model;
+use lm9_opencode_ui::palette::{Pal, kit};
 
 use crate::catalog::{self, ProviderInfo};
 use crate::dialog::{self, Body, CONSOLE, Dialog, Event, Frame, Step};
@@ -24,7 +24,7 @@ use crate::form::{Choice, Kind as FormKind};
 use crate::machine::{self as conn, Event as Input, Screen, State as Conn};
 use crate::ui::{self, BODY, BODY_MED};
 use crate::ConnectHost;
-/// `ConsoleStart` heading (`providers/connect/dialog.tsx:1000`, `opencode#66850`): `text-[15px] font-[530] leading-5 tracking-[-0.13px]`.
+/// `ConsoleStart` heading (`providers/connect/dialog.tsx:1000`, `lm9-opencode#66850`): `text-[15px] font-[530] leading-5 tracking-[-0.13px]`.
 const START_TITLE: TextStyle = TextStyle::new(15.0, 530.0).lh(20.0).tracking(-0.13);
 /// Secondary line inside a `ConsoleStart` option row.
 const OPTION_NOTE: TextStyle = TextStyle::new(12.0, 440.0).lh(18.0);
@@ -156,8 +156,8 @@ pub fn body<H: ConnectHost + 'static>(s: &H, p: &Pal, frame: Frame) -> El {
         Body::Browser { copied } => auth::browser(s, p, copied),
         Body::ConsoleStart { sign_in, api_key } => console_start::<H>(p, sign_in, api_key),
         Body::ConsoleKey { sign_in } => auth::console_key(s, p, sign_in),
-        Body::Screen(Screen::Busy) => col().px(8.0).child(ui::status_row(p, "connect-busy", opencode_i18n::t!("provider.connect.status.inProgress"))),
-        Body::Screen(Screen::EnvironmentOnly) => col().px(8.0).child(text(opencode_i18n::t!("dialog.provider.environmentOnly")).font(BODY).color(p.muted)),
+        Body::Screen(Screen::Busy) => col().px(8.0).child(ui::status_row(p, "connect-busy", lm9_opencode_i18n::t!("provider.connect.status.inProgress"))),
+        Body::Screen(Screen::EnvironmentOnly) => col().px(8.0).child(text(lm9_opencode_i18n::t!("dialog.provider.environmentOnly")).font(BODY).color(p.muted)),
         Body::Screen(Screen::Methods) => methods(s, p),
         Body::Screen(Screen::Form) => form::view(s, p),
         Body::Screen(Screen::Failed) => col().px(8.0).child(failed(s, p, console)),
@@ -168,7 +168,7 @@ pub fn body<H: ConnectHost + 'static>(s: &H, p: &Pal, frame: Frame) -> El {
         Body::Picker => col(),
     };
     let (viewport, body_el) = body_scroll_parts(console, frame, is_methods, content);
-    let inner = opencode_ui::scroller::scroller("connect-content").build::<H>(p, viewport, body_el);
+    let inner = lm9_opencode_ui::scroller::scroller("connect-content").build::<H>(p, viewport, body_el);
     body_outer(console, frame, inner)
 }
 
@@ -221,7 +221,7 @@ fn methods_frame(p: &Pal, description: String, rows: Vec<El>) -> El {
 
 fn methods<H: ConnectHost + 'static>(s: &H, p: &Pal) -> El {
     let list = conn::catalog(current(s)).map(|c| c.methods.clone()).unwrap_or_default();
-    let description = opencode_i18n::t!("provider.connect.methods.description", provider = crate::provider_name(s, &provider_id(s)));
+    let description = lm9_opencode_i18n::t!("provider.connect.methods.description", provider = crate::provider_name(s, &provider_id(s)));
     let rows = list.into_iter().enumerate().map(|(at, m)| {
         method_row_face(p, at, m.title(), m.kind).on_press(move |s: &mut H, tx: &mut Tx| input(s, Input::MethodSelected(at), tx))
     }).collect();
@@ -235,9 +235,9 @@ fn failed<H: ConnectHost + 'static>(s: &H, p: &Pal, console: bool) -> El {
         _ => String::new(),
     };
     let retry_label = if console {
-        opencode_i18n::t!("provider.connect.console.retry")
+        lm9_opencode_i18n::t!("provider.connect.console.retry")
     } else {
-        opencode_i18n::t!("common.retry")
+        lm9_opencode_i18n::t!("common.retry")
     };
     let retry = ui::button(retry_label, ButtonVariant::Submit)
         .on_press(|s: &mut H, tx: &mut Tx| input(s, Input::Retry, tx))
@@ -248,7 +248,7 @@ fn failed<H: ConnectHost + 'static>(s: &H, p: &Pal, console: bool) -> El {
 
 #[inline(never)]
 fn build_failed_layout(p: &Pal, console: bool, error: String, retry: El) -> El {
-    let words = if console { error } else { opencode_i18n::t!("provider.connect.status.failed", error = error) };
+    let words = if console { error } else { lm9_opencode_i18n::t!("provider.connect.status.failed", error = error) };
     col()
         .key("connect-failed")
         .gap(20.0)
@@ -264,7 +264,7 @@ fn build_failed_layout(p: &Pal, console: bool, error: String, retry: El) -> El {
 
 #[inline(never)]
 fn console_option_row(p: &Pal, key: &'static str, glyph: &'static rune::Icon, title: &'static str, note: &'static str, recommended: bool) -> El {
-    let badge = recommended.then(|| ui::badge(p, opencode_i18n::t!("dialog.provider.tag.recommended")));
+    let badge = recommended.then(|| ui::badge(p, lm9_opencode_i18n::t!("dialog.provider.tag.recommended")));
     row()
         .key(key)
         .role("button")
@@ -305,21 +305,21 @@ fn build_console_start_layout(p: &Pal, sign_in_row: El, api_key_row: Option<El>)
             col()
                 .w_full()
                 .gap(4.0)
-                .child(text(opencode_i18n::t!("rune.connect.console.start.title")).font(START_TITLE).color(p.text))
-                .child(step_text(p, opencode_i18n::t!("rune.connect.console.start.description").into())),
+                .child(text(lm9_opencode_i18n::t!("rune.connect.console.start.title")).font(START_TITLE).color(p.text))
+                .child(step_text(p, lm9_opencode_i18n::t!("rune.connect.console.start.description").into())),
         )
         .child(options)
 }
 
-/// OpenCode Console's first screen: brief context followed by a structured choice between
+/// LM9 OpenCode Console's first screen: brief context followed by a structured choice between
 /// browser account sign-in and pasting an API key.
 fn console_start<H: ConnectHost + 'static>(p: &Pal, sign_in: usize, api_key: Option<usize>) -> El {
     let sign_in_row = console_option_row(
         p,
         "console-sign-in",
         &ic::GLOBE,
-        opencode_i18n::t!("rune.connect.console.start.account"),
-        opencode_i18n::t!("rune.connect.console.start.accountDescription"),
+        lm9_opencode_i18n::t!("rune.connect.console.start.account"),
+        lm9_opencode_i18n::t!("rune.connect.console.start.accountDescription"),
         api_key.is_some(),
     )
     .on_press(move |s: &mut H, tx: &mut Tx| input(s, Input::MethodSelected(sign_in), tx));
@@ -328,8 +328,8 @@ fn console_start<H: ConnectHost + 'static>(p: &Pal, sign_in: usize, api_key: Opt
             p,
             "console-api-key",
             &ic::LOCK,
-            opencode_i18n::t!("provider.connect.method.apiKey"),
-            opencode_i18n::t!("rune.connect.console.start.apiKeyDescription"),
+            lm9_opencode_i18n::t!("provider.connect.method.apiKey"),
+            lm9_opencode_i18n::t!("rune.connect.console.start.apiKeyDescription"),
             false,
         )
         .on_press(move |s: &mut H, tx: &mut Tx| input(s, Input::MethodSelected(idx), tx))
@@ -340,11 +340,11 @@ fn console_start<H: ConnectHost + 'static>(p: &Pal, sign_in: usize, api_key: Opt
 
 fn no_models<H: ConnectHost + 'static>(p: &Pal, pending: bool, refreshing: bool) -> El {
     let open_again = (!pending).then(|| {
-        ui::button(opencode_i18n::t!("provider.connect.console.openAgain"), ButtonVariant::Ghost)
+        ui::button(lm9_opencode_i18n::t!("provider.connect.console.openAgain"), ButtonVariant::Ghost)
             .on_press(|s: &mut H, tx: &mut Tx| open_url(s, CONSOLE_NO_MODELS_URL, tx))
             .build(&kit(p))
     });
-    let refresh = ui::button(opencode_i18n::t!("provider.connect.console.refresh"), ButtonVariant::Submit)
+    let refresh = ui::button(lm9_opencode_i18n::t!("provider.connect.console.refresh"), ButtonVariant::Submit)
         .disabled(refreshing)
         .on_press(|s: &mut H, tx: &mut Tx| input(s, Input::Refresh, tx))
         .build(&kit(p))
@@ -355,9 +355,9 @@ fn no_models<H: ConnectHost + 'static>(p: &Pal, pending: bool, refreshing: bool)
 #[inline(never)]
 fn build_no_models_layout(p: &Pal, pending: bool, open_again: Option<El>, refresh: El) -> El {
     let about = if pending {
-        opencode_i18n::t!("provider.connect.console.modelsLoading")
+        lm9_opencode_i18n::t!("provider.connect.console.modelsLoading")
     } else {
-        opencode_i18n::t!("provider.connect.console.noModels")
+        lm9_opencode_i18n::t!("provider.connect.console.noModels")
     };
     let actions = ui::step_actions().children(open_again).child(refresh);
     col()
@@ -373,7 +373,7 @@ fn build_no_models_layout(p: &Pal, pending: bool, open_again: Option<El>, refres
                         .gap(8.0)
                         .center_y()
                         .child(icon(&ic::CIRCLE_CHECK, 16.0).color(p.text))
-                        .child(text(opencode_i18n::t!("provider.connect.console.connected")).font(BODY_MED).color(p.text)),
+                        .child(text(lm9_opencode_i18n::t!("provider.connect.console.connected")).font(BODY_MED).color(p.text)),
                 )
                 .child(step_text(p, about.into())),
         )
@@ -387,7 +387,7 @@ fn claude_setup_info(s: &dyn ConnectHost, timed_out: bool) -> (Option<String>, b
     let words = problem
         .as_ref()
         .map(|st| st.message.clone())
-        .or_else(|| timed_out.then(|| opencode_i18n::t!("provider.connect.claudeAgent.timeout").to_owned()));
+        .or_else(|| timed_out.then(|| lm9_opencode_i18n::t!("provider.connect.claudeAgent.timeout").to_owned()));
     let again = crate::accounts_of(s, dialog::CLAUDE).count > 0;
     let url = problem.and_then(|st| st.url).unwrap_or_else(|| "https://code.claude.com/docs/en/setup".into());
     (words, again, url)
@@ -396,7 +396,7 @@ fn claude_setup_info(s: &dyn ConnectHost, timed_out: bool) -> (Option<String>, b
 #[inline(never)]
 fn build_claude_layout(p: &Pal, words: Option<String>, cmd_field: El, install: El, primary: El) -> El {
     let mut e = col().key("claude-agent-setup").px(8.0).gap(20.0)
-        .child(step_text(p, opencode_i18n::t!("provider.connect.claudeAgent.description").into()));
+        .child(step_text(p, lm9_opencode_i18n::t!("provider.connect.claudeAgent.description").into()));
     if let Some(w) = words {
         e = e.child(
             row().gap(8.0)
@@ -410,20 +410,20 @@ fn build_claude_layout(p: &Pal, words: Option<String>, cmd_field: El, install: E
 fn claude<H: ConnectHost + 'static>(s: &H, p: &Pal, checking: bool, can_check: bool, timed_out: bool) -> El {
     let (words, again, url) = claude_setup_info(s, timed_out);
     let cmd_field = auth::copy_field::<H>(
-        p, "claude-command", None, Some(opencode_i18n::t!("provider.connect.claudeAgent.signIn.command")), None, "claude auth login".into(),
+        p, "claude-command", None, Some(lm9_opencode_i18n::t!("provider.connect.claudeAgent.signIn.command")), None, "claude auth login".into(),
     );
-    let install = ui::button(opencode_i18n::t!("provider.connect.claudeAgent.install"), ButtonVariant::Ghost)
+    let install = ui::button(lm9_opencode_i18n::t!("provider.connect.claudeAgent.install"), ButtonVariant::Ghost)
         .on_press(move |s: &mut H, tx: &mut Tx| open_url(s, &url, tx))
         .build(&kit(p));
     let primary = if checking {
-        auth::wait_button(p, opencode_i18n::t!("provider.connect.claudeAgent.checking")).key("claude-checking")
+        auth::wait_button(p, lm9_opencode_i18n::t!("provider.connect.claudeAgent.checking")).key("claude-checking")
     } else {
         let submit_label = if again {
-            opencode_i18n::t!("provider.connect.claudeAgent.checkAgain")
+            lm9_opencode_i18n::t!("provider.connect.claudeAgent.checkAgain")
         } else {
-            opencode_i18n::t!("provider.connect.claudeAgent.connect")
+            lm9_opencode_i18n::t!("provider.connect.claudeAgent.connect")
         };
-        opencode_ui::widgets::not_allowed(
+        lm9_opencode_ui::widgets::not_allowed(
             ui::button(submit_label, ButtonVariant::Submit)
                 .disabled(!can_check)
                 .on_press(|s: &mut H, tx: &mut Tx| trigger_claude_check(s, tx))

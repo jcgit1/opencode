@@ -12,15 +12,15 @@ built-ins (`-<id>`, `<id>`, `*`, `<prefix>.*`) exactly as TS does. The loader (`
 `.dll`) is listed `Skipped`: "opencode-native does not load native plugin libraries". Any other directory target is a TypeScript plugin. By default it
 runs on the JS host, a Bun process the client starts (`docs/plugin-abi.md`, "The JS
 host"), through the V2 compatibility layer (P8), which gives a V2 `{ id, setup }` module the context
-and the modules TS gives it. Bun is looked for only when the first TypeScript plugin needs it (`OPENCODE_BUN`, the
+and the modules TS gives it. Bun is looked for only when the first TypeScript plugin needs it (`LM9_OPENCODE_BUN`, the
 local server's opencode binary run as its own Bun, the opencode bundled beside the client, or `bun` on the path), so a client with none runs no process for
 it. Otherwise the registry lists it with status `Skipped`, its slot claims, commands and routes absent:
-- `OPENCODE_PLUGIN_JS` set to `0`, `false` or `off` (any case) turns the JS host off: "TypeScript TUI plugins run on
-  the JS host, which OPENCODE_PLUGIN_JS turns off: unset it to turn the JS host back on";
+- `LM9_OPENCODE_PLUGIN_JS` set to `0`, `false` or `off` (any case) turns the JS host off: "TypeScript TUI plugins run on
+  the JS host, which LM9_OPENCODE_PLUGIN_JS turns off: unset it to turn the JS host back on";
 - a build without the cargo feature `ts` (on by default, ts-feature) has no JS host: "this build of opencode-native has
   no TypeScript plugin support (built without the ts feature)";
 - with no Bun found: "TypeScript TUI plugins run on the JS host, which needs Bun: neither the server's opencode nor bun
-  on the path runs it; install Bun 1.4 or newer, or set OPENCODE_BUN to its absolute path".
+  on the path runs it; install Bun 1.4 or newer, or set LM9_OPENCODE_BUN to its absolute path".
 
 `scenarios/F16/ts-plugin-loads.pty.ts` drives the default: a plugin in the global `plugins` directory loads in both
 clients, with no variable set.
@@ -67,9 +67,9 @@ cannot load (`context.tsx:362-363`).
 
 Unlike TS, which asks for no approval at all, a server part loads without approval only when the user's own
 configuration names it. `GET /api/plugin` carries no provenance, and a project's
-`opencode.json` can name a package (a `.tgz`, a git spec) with no server export, so the server runs none of its code.
-So the client reads the user's layers itself. They are the `plugins` entries of the global opencode config (`opencode.json`,
-then `opencode.jsonc`, in the global config directory, in the order TS's `loadDirectory` reads them), then those of
+`lm9-opencode.json` can name a package (a `.tgz`, a git spec) with no server export, so the server runs none of its code.
+So the client reads the user's layers itself. They are the `plugins` entries of the global opencode config (`lm9-opencode.json`,
+then `lm9-opencode.jsonc`, in the global config directory, in the order TS's `loadDirectory` reads them), then those of
 `cli.json`. Each is a string or the `package` of `{ package, options }`. The entries fold in order, as TS's server folds
 its operations (`core/src/plugin/supervisor.ts` `resolve`):
 - a plugin directly under a global `plugin` or `plugins` directory starts named, as discovery adds it before any
@@ -84,8 +84,8 @@ removal by spec or path too can only withdraw a vouch, so the client errs toward
 refolds them at once.
 - **Package:** it is named by an entry that is its spec exactly as written, which is the text TS's server reports as
   `source.target` (`core/src/config/plugin/source.ts` `parse`, `plugin/module.ts` `source`). The same package at
-  another version, or one named only by the project's configuration (`opencode.json`, `.opencode/opencode.json`),
-  waits for approval. A managed, explicit (`OPENCODE_CONFIG`) or `OPENCODE_CONFIG_CONTENT` layer vouches for
+  another version, or one named only by the project's configuration (`lm9-opencode.json`, `.opencode/lm9-opencode.json`),
+  waits for approval. A managed, explicit (`LM9_OPENCODE_CONFIG`) or `LM9_OPENCODE_CONFIG_CONTENT` layer vouches for
   nothing.
 - **`cli.json`'s version of a package wins.** A server part for a package that a `cli.json` entry names, by its npm
   name or, for a git spec, by its installed name, is left out at whatever version. TS folds
@@ -125,7 +125,7 @@ plugin list, so the server plugins' TUI parts are in the same notice; one found 
 directory, a new server plugin) is told then, once. `/plugins` lists each as a TUI row `skipped`, named by the `name` of
 its directory's `package.json` where there is one, else by its target, with the reason as its error; the log has
 `plugin <target> skipped: <reason>` once for each. `scenarios/F16/ts-plugins-skipped.pty.ts` drives it: a server plugin
-whose TUI part TS loads and Rust, with `OPENCODE_PLUGIN_JS=0`, lists as skipped, with the notice.
+whose TUI part TS loads and Rust, with `LM9_OPENCODE_PLUGIN_JS=0`, lists as skipped, with the notice.
 
 What runs on the JS host differs from TS as `F16-v2-compat-layer` says, and one found in a project's
 `.opencode/plugins` waits for the user's approval first (`F16-project-plugin-approval`). It is a second timing tier: a

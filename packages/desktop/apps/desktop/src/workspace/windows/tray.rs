@@ -2,8 +2,8 @@
 //! registers one at startup, because tray hosts show a blank placeholder until the app
 //! claims the icon. Releasing the slot removes it.
 
-use opencode_i18n::t;
-use opencode_kernel::Slot;
+use lm9_opencode_i18n::t;
+use lm9_opencode_kernel::Slot;
 use rune::{AppHandle, Tray, TrayError, TrayEvent, TrayIcon, TrayItem, TraySpec};
 
 use crate::App;
@@ -14,7 +14,7 @@ pub(super) fn create(app: AppHandle<App>) -> Result<Tray, TrayError> {
     let product = crate::launch::product();
     // The tray icon is compiled in from the dev/prod asset set; rebuild after
     // changing those PNGs (rustc caches the embedded bytes per content hash).
-    let png: &[u8] = if matches!(option_env!("OPENCODE_RUNE_BUILD_CHANNEL"), Some("stable")) {
+    let png: &[u8] = if matches!(option_env!("LM9_OPENCODE_RUNE_BUILD_CHANNEL"), Some("stable")) {
         include_bytes!("../../../assets/icon-prod/32x32.png")
     } else {
         include_bytes!("../../../assets/icon-dev/32x32.png")

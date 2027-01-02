@@ -609,9 +609,9 @@ impl BrowserHost {
             let set = |k| crate::installer::dev_override(k).is_some();
             crate::source::configured()
                 || crate::source::has_trust()
-                || set("OPENCODE_BROWSER_ENGINE_BIN")
-                || set("OPENCODE_BROWSER_ENGINE_APP")
-                || set("OPENCODE_BROWSER_SOCKET")
+                || set("LM9_OPENCODE_BROWSER_ENGINE_BIN")
+                || set("LM9_OPENCODE_BROWSER_ENGINE_APP")
+                || set("LM9_OPENCODE_BROWSER_SOCKET")
         }
         #[cfg(not(feature = "engine"))]
         {

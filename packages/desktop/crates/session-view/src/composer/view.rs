@@ -14,13 +14,13 @@ use crate::palette::{Elevate as _, Pal};
 use crate::user_parts::composer_pill_style;
 
 fn prompt_enter_key_hint() -> rune::EnterKeyHint {
-    if opencode_ui::style::touch_controls() {
+    if lm9_opencode_ui::style::touch_controls() {
         return rune::EnterKeyHint::Enter;
     }
     let enter = rune::KeyEvent { key: rune::Key::Enter, mods: rune::Mods::default() };
-    let submits = opencode_ui::keymap::Bind::PROMPT
+    let submits = lm9_opencode_ui::keymap::Bind::PROMPT
         .into_iter()
-        .any(|b| b != opencode_ui::keymap::Bind::Newline && b.keybind().matches(&enter));
+        .any(|b| b != lm9_opencode_ui::keymap::Bind::Newline && b.keybind().matches(&enter));
     if submits { rune::EnterKeyHint::Send } else { rune::EnterKeyHint::Enter }
 }
 
@@ -53,8 +53,8 @@ fn apply_card_surface_in(
     if has_face && face_bare {
         return box_el;
     }
-    if opencode_ui::glass::is_active() {
-        return opencode_ui::glass::apply(box_el, opencode_ui::glass::GlassTier::Composer).clip_soft(0.0);
+    if lm9_opencode_ui::glass::is_active() {
+        return lm9_opencode_ui::glass::apply(box_el, lm9_opencode_ui::glass::GlassTier::Composer).clip_soft(0.0);
     }
     let underlay = if border_underlay {
         box_el.box_shadow(Pal::ring_out(p.bg_base))
@@ -75,9 +75,9 @@ fn submit_button_face(p: &Pal, stop: bool, shell: bool, live: bool) -> El {
         (false, false) => icon(&ic::ARROW_UP, 16.0).key("send-glyph"),
     };
     let label = if stop {
-        opencode_i18n::t!("ui.promptInput.stop")
+        lm9_opencode_i18n::t!("ui.promptInput.stop")
     } else {
-        opencode_i18n::t!("ui.promptInput.send")
+        lm9_opencode_i18n::t!("ui.promptInput.send")
     };
     let b = submit_button(p, live).label_static(label).child(
         glyph
@@ -89,7 +89,7 @@ fn submit_button_face(p: &Pal, stop: bool, shell: bool, live: bool) -> El {
     if live {
         let mut b = if shell { b.tab_index(-1) } else { b }.help(label);
         if !stop {
-            let keys = opencode_ui::keymap::Bind::Submit.keycaps();
+            let keys = lm9_opencode_ui::keymap::Bind::Submit.keycaps();
             if !keys.is_empty() {
                 b = b.help_keys(keys);
             }
@@ -115,7 +115,7 @@ struct ComposerBoxSpec<'a> {
 fn attach_flight(node: El, flight: &str, key: String, crop: bool) -> El {
     let node = if crop { node.matched(key).matched_crop() } else { node.matched(key) };
     let node = if flight.starts_with("focus-composer-flight:") { node } else { node.matched_in_place() };
-    node.matched_motion(opencode_ui::roll::SLIDE)
+    node.matched_motion(lm9_opencode_ui::roll::SLIDE)
 }
 
 #[inline(never)]
@@ -129,7 +129,7 @@ fn composer_box_shell(p: &Pal, spec: ComposerBoxSpec<'_>) -> El {
         .key(key)
         // Named via zero-alloc `label_static` so ARIA and Windows UIA expose this as a Form landmark.
         .role("form")
-        .label_static(opencode_i18n::t!("ui.promptInput.label"))
+        .label_static(lm9_opencode_i18n::t!("ui.promptInput.label"))
         .w_full()
         .max_w(crate::style::dock_w())
         .shrink()
@@ -195,7 +195,7 @@ struct PromptFieldSpec<'a> {
 fn prompt_field_face(p: &Pal, spec: PromptFieldSpec<'_>) -> El {
     let mut prompt = prompt_dir(crate::style::field(spec.edit, spec.prompt_font), spec.shell)
         .key("prompt")
-        .label_static(opencode_i18n::t!("ui.promptInput.label"))
+        .label_static(lm9_opencode_i18n::t!("ui.promptInput.label"))
         .landmark_entry();
     if spec.assistive {
         if !spec.shell && let Some(listbox) = spec.active_popup {
@@ -251,7 +251,7 @@ fn prompt_pad_frame(
             .max_w(320.0)
             .px(4.0)
             .radius(4.0)
-            .fill(if opencode_ui::glass::is_active() { composer_fill(p) } else { composer_fill(p).alpha(0.92) })
+            .fill(if lm9_opencode_ui::glass::is_active() { composer_fill(p) } else { composer_fill(p).alpha(0.92) })
             .child(
                 rune::text(gt)
                     .font(TextStyle::new(12.0, 440.0).lh(18.0))
@@ -404,7 +404,7 @@ pub fn request_dock<S: ComposerHost>(s: &S, p: &Pal) -> Option<El> {
     let box_el = col()
         .key("composer")
         .role("form")
-        .label_static(opencode_i18n::t!("ui.promptInput.label"))
+        .label_static(lm9_opencode_i18n::t!("ui.promptInput.label"))
         .w_full()
         .max_w(crate::style::dock_w())
         .corners([RADIUS; 4]);
@@ -492,7 +492,7 @@ fn finish_prompt_pad<S: ComposerHost>(s: &S, p: &Pal, prep: PromptPadPrep<'_>) -
 }
 
 fn catalog_pills<S: ComposerHost>(s: &S, p: &Pal, edit: &TextEdit, mut prompt: El) -> El {
-    use opencode_kit::mention::CatalogRef;
+    use lm9_opencode_kit::mention::CatalogRef;
     if !edit.pills().any(|(_, id)| id.starts_with("catalog:")) {
         return prompt;
     }

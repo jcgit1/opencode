@@ -5,10 +5,10 @@ import path from "path"
 import { Cause, Context, Deferred, Effect, Exit, Layer, Option, PlatformError, Schedule, Schema } from "effect"
 import { ChildProcess } from "effect/process"
 import { AbsolutePath, RelativePath } from "./schema.js"
-import { FSUtil } from "@opencode/util/fs-util"
-import { AppProcess } from "@opencode/util/process"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
-import { FileDiff } from "@opencode/schema/file-diff"
+import { FSUtil } from "@lm9opencode/util/fs-util"
+import { AppProcess } from "@lm9opencode/util/process"
+import { makeGlobalNode } from "@lm9opencode/util/effect/app-node"
+import { FileDiff } from "@lm9opencode/schema/file-diff"
 import { KeyedMutex } from "./effect/keyed-mutex.js"
 import { VcsPatch } from "./vcs/patch.js"
 import { gitExecutable } from "./util/git-executable.js"
@@ -21,7 +21,7 @@ export class Repository extends Schema.Class<Repository>("Git.Repository")({
 
 // Included from $GIT_DIR/config via include.path (git >= 1.7.10); OpenCode owns
 // this file entirely, so updates are plain rewrites with no config parsing.
-const snapshotConfigFile = "opencode.gitconfig"
+const snapshotConfigFile = "lm9-opencode.gitconfig"
 const snapshotConfigInclude = `[include]
 	path = ${snapshotConfigFile}
 `
@@ -197,7 +197,7 @@ export interface Interface {
   }
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Git") {}
+export class Service extends Context.Service<Service, Interface>()("@lm9opencode/Git") {}
 
 const layer = Layer.effect(
   Service,
@@ -263,7 +263,7 @@ const layer = Layer.effect(
         path.join(gitDir, "config.worktree"),
         path.join(commonDir, "packed-refs"),
         path.join(commonDir, "reftable", "tables.list"),
-        path.join(commonDir, "opencode"),
+        path.join(commonDir, "lm9-opencode"),
         ...(ref ? [path.join(commonDir, ref), path.join(gitDir, ref)] : []),
         process.env.GIT_CONFIG_GLOBAL || path.join(home, ".gitconfig"),
         path.join(process.env.XDG_CONFIG_HOME || path.join(home, ".config"), "git", "config"),
@@ -1452,7 +1452,7 @@ const layer = Layer.effect(
 
     // Cross-process exclusion: concurrent packing would stay lossless but duplicate work and objects.
     const withPackLock = <A, E, R>(repository: Repository, effect: Effect.Effect<A, E, R>) => {
-      const file = path.join(repository.gitDirectory, "opencode-pack.lock")
+      const file = path.join(repository.gitDirectory, "lm9-opencode-pack.lock")
       return Effect.gen(function* () {
         const stale = yield* fs.stat(file).pipe(
           Effect.map((info) => (Option.getOrUndefined(info.mtime)?.getTime() ?? 0) < Date.now() - 60 * 60 * 1000),

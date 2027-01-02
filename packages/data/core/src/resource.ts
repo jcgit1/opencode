@@ -21,7 +21,7 @@ export const Resource = {
     },
   },
   DataDatabase: {
-    database: "opencode-stats",
+    database: "lm9-opencode-stats",
     port: 3306,
     get host() {
       return required("DATA_DATABASE_HOST")

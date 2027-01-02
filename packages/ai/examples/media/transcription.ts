@@ -1,9 +1,9 @@
 import { fileURLToPath } from "node:url"
 // #region docs
-import { ai } from "@opencode/ai"
-import { openai } from "@opencode/ai/providers"
+import { ai } from "@lm9opencode/ai"
+import { openai } from "@lm9opencode/ai/providers"
 // #endregion
-import { AI } from "@opencode/ai"
+import { AI } from "@lm9opencode/ai"
 
 export async function main(fetch?: typeof globalThis.fetch) {
   const client = fetch ? AI.make({ fetch }) : ai

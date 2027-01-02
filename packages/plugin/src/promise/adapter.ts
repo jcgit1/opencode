@@ -1,8 +1,8 @@
-import { Session } from "@opencode/schema/session"
-import { Tool } from "@opencode/schema/tool"
-import type { Rpc } from "@opencode/schema/rpc"
-import type { OpenCodeEvent } from "@opencode/client"
-import type { RpcCallOptions, RpcEventPayload, SelectedEvent, SubscribeOptions } from "@opencode/client/promise/api"
+import { Session } from "@lm9opencode/schema/session"
+import { Tool } from "@lm9opencode/schema/tool"
+import type { Rpc } from "@lm9opencode/schema/rpc"
+import type { OpenCodeEvent } from "@lm9opencode/client"
+import type { RpcCallOptions, RpcEventPayload, SelectedEvent, SubscribeOptions } from "@lm9opencode/client/promise/api"
 import { Effect, Schema, SchemaAST, Scope, Stream } from "effect"
 import type { Context } from "effect"
 import { HttpApiEndpoint, HttpApiSchema } from "effect/http-api"
@@ -225,9 +225,9 @@ export function fromPromise(plugin: Plugin) {
       Effect.gen(function* () {
         const [{ ClientApi }, { OpenCodeEvent }, { SessionNotFoundError }] = yield* Effect.promise(() =>
           Promise.all([
-            import("@opencode/protocol/client"),
-            import("@opencode/protocol/groups/event"),
-            import("@opencode/protocol/errors"),
+            import("@lm9opencode/protocol/client"),
+            import("@lm9opencode/protocol/groups/event"),
+            import("@lm9opencode/protocol/errors"),
           ]),
         )
         const encodeOpenCodeEvent = Schema.encodeUnknownEffect(OpenCodeEvent)

@@ -1,24 +1,24 @@
 import { describe, expect, test } from "bun:test"
 import path from "node:path"
-import { Document, Event, Info, type Entry } from "@opencode/schema/config"
-import { ConfigPolicy } from "@opencode/schema/config/policy"
-import { Permission } from "@opencode/core/permission"
-import { Config } from "@opencode/core/config"
-import { Environment, makeMemoryDriver } from "@opencode/core/environment/index"
-import { Integration } from "@opencode/core/integration"
-import { Machines } from "@opencode/core/machine/machines"
-import { Workspace } from "@opencode/core/workspace"
-import { ConfigPolicyPlugin } from "@opencode/core/config/plugin/policy"
-import { ManagedPolicy } from "@opencode/core/managed-policy"
-import { Bus } from "@opencode/core/bus"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHost } from "@opencode/core/plugin/host"
-import { Provider } from "@opencode/core/provider"
-import { Credential } from "@opencode/core/credential"
-import { ConfigIntegration } from "@opencode/core/config/integration"
-import { WebSearch } from "@opencode/core/websearch"
-import { WebSearchExa } from "@opencode/core/plugin/websearch/exa"
-import { WebSearchTinyFish } from "@opencode/core/plugin/websearch/tinyfish"
+import { Document, Event, Info, type Entry } from "@lm9opencode/schema/config"
+import { ConfigPolicy } from "@lm9opencode/schema/config/policy"
+import { Permission } from "@lm9opencode/core/permission"
+import { Config } from "@lm9opencode/core/config"
+import { Environment, makeMemoryDriver } from "@lm9opencode/core/environment/index"
+import { Integration } from "@lm9opencode/core/integration"
+import { Machines } from "@lm9opencode/core/machine/machines"
+import { Workspace } from "@lm9opencode/core/workspace"
+import { ConfigPolicyPlugin } from "@lm9opencode/core/config/plugin/policy"
+import { ManagedPolicy } from "@lm9opencode/core/managed-policy"
+import { Bus } from "@lm9opencode/core/bus"
+import { Plugin } from "@lm9opencode/core/plugin"
+import { PluginHost } from "@lm9opencode/core/plugin/host"
+import { Provider } from "@lm9opencode/core/provider"
+import { Credential } from "@lm9opencode/core/credential"
+import { ConfigIntegration } from "@lm9opencode/core/config/integration"
+import { WebSearch } from "@lm9opencode/core/websearch"
+import { WebSearchExa } from "@lm9opencode/core/plugin/websearch/exa"
+import { WebSearchTinyFish } from "@lm9opencode/core/plugin/websearch/tinyfish"
 import { Effect, Schema } from "effect"
 import { FetchHttpClient } from "effect/http"
 import { waitUntil } from "../lib/eventually"
@@ -53,9 +53,9 @@ const orgID = "org_01M3CAP8H43Z49CER6NT0Y3ZF1"
 const lockdown = () =>
   document(
     integration("integration.connect", "deny", "*"),
-    integration("integration.connect", "allow", "opencode"),
+    integration("integration.connect", "allow", "lm9-opencode"),
     integration("integration.use", "deny", "*"),
-    integration("integration.use", "allow", `opencode#${orgID}`),
+    integration("integration.use", "allow", `lm9-opencode#${orgID}`),
   )
 
 const consoleCredential = (org: string) =>
@@ -296,7 +296,7 @@ describe("ConfigPolicyPlugin.Plugin", () => {
         catalog.update(Provider.ID.opencode, () => {})
       })
       yield* addPlugin([
-        organizationPolicy([provider("deny", "*"), provider("allow", "opencode")]),
+        organizationPolicy([provider("deny", "*"), provider("allow", "lm9-opencode")]),
         document(provider("allow", "anthropic")),
       ])
 
@@ -338,7 +338,7 @@ describe("ConfigPolicyPlugin.Plugin", () => {
       const bus = yield* Bus.Service
       const test = yield* Config.Test
       const host = yield* PluginHost.make(yield* Plugin.Service, "test")
-      const opencode = Integration.ID.make("opencode")
+      const opencode = Integration.ID.make("lm9-opencode")
       yield* catalog.transform((catalog) => catalog.update(Provider.ID.openai, () => {}))
       yield* ConfigPolicyPlugin.Plugin.effect(host)
       expect(yield* catalog.get(Provider.ID.openai)).toBeDefined()
@@ -375,17 +375,17 @@ describe("integration policy", () => {
         catalog.update(Provider.ID.anthropic, (provider) => {
           provider.activation = "enabled"
         })
-        // A provider authored in opencode.json.
+        // A provider authored in lm9-opencode.json.
         catalog.update(Provider.ID.make("my-llm"), (provider) => {
           provider.activation = "enabled"
         })
         // A provider the Console organization supplies.
         catalog.update(Provider.ID.make("acme-gateway"), (provider) => {
-          provider.integrationID = Integration.ID.make("opencode")
+          provider.integrationID = Integration.ID.make("lm9-opencode")
         })
       })
       yield* websearch.transform((editor) => {
-        editor.add(search("opencode"))
+        editor.add(search("lm9-opencode"))
         editor.add(search("exa"))
       })
       yield* ConfigPolicyPlugin.Plugin.effect(host)
@@ -400,16 +400,16 @@ describe("integration policy", () => {
 
       // A personal Console account is a different account of the same integration.
       const personal = yield* credentials.create({
-        integrationID: Integration.ID.make("opencode"),
+        integrationID: Integration.ID.make("lm9-opencode"),
         value: consoleCredential("org_personal"),
       })
       expect(yield* available()).toEqual([])
 
       // Only the required organization's connection works, and with it everything that organization supplies.
-      yield* credentials.create({ integrationID: Integration.ID.make("opencode"), value: consoleCredential(orgID) })
+      yield* credentials.create({ integrationID: Integration.ID.make("lm9-opencode"), value: consoleCredential(orgID) })
       yield* waitUntil(available().pipe(Effect.map((ids) => ids.length > 0)))
-      expect(yield* available()).toEqual(["acme-gateway", "opencode"])
-      expect(yield* searches()).toEqual(["opencode"])
+      expect(yield* available()).toEqual(["acme-gateway", "lm9-opencode"])
+      expect(yield* searches()).toEqual(["lm9-opencode"])
 
       // Switching back to the personal account revokes it again.
       yield* credentials.activate(personal.id)
@@ -423,7 +423,7 @@ describe("integration policy", () => {
       const catalog = yield* Provider.Service
       const credentials = yield* Credential.Service
       yield* credentials.create({
-        integrationID: Integration.ID.make("opencode"),
+        integrationID: Integration.ID.make("lm9-opencode"),
         value: consoleCredential("org_other"),
       })
       yield* catalog.transform((catalog) => {
@@ -434,7 +434,7 @@ describe("integration policy", () => {
         document(
           integration("integration.use", "deny", "*"),
           integration("integration.use", "allow", "anthropic"),
-          integration("integration.use", "allow", "opencode"),
+          integration("integration.use", "allow", "lm9-opencode"),
         ),
       ])
       expect(yield* catalog.get(Provider.ID.anthropic)).toBeDefined()
@@ -465,13 +465,13 @@ describe("integration policy", () => {
             type: "document",
             integrationID: origin,
             info: decode({
-              providers: { "acme-gateway": { package: "@opencode/ai/providers/openai-compatible", models: {} } },
+              providers: { "acme-gateway": { package: "@lm9opencode/ai/providers/openai-compatible", models: {} } },
             }),
           }),
           new Document({
             type: "document",
             info: decode({
-              providers: { "my-llm": { package: "@opencode/ai/providers/openai-compatible", models: {} } },
+              providers: { "my-llm": { package: "@lm9opencode/ai/providers/openai-compatible", models: {} } },
             }),
           }),
         ])

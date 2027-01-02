@@ -3,23 +3,23 @@ title: "Hermes"
 description: "ใช้โมเดลของ Console และ Go จาก Hermes Agent"
 ---
 
-[Hermes Agent](https://hermes-agent.nousresearch.com) มีผู้ให้บริการ OpenCode สำหรับแบบจ่ายตามการใช้งานและ Go ในตัว จะเลือก
-API ที่ถูกต้องสำหรับโมเดลแบบเสียค่าใช้จ่ายหรือ Go แต่ละตัว โมเดลแชตระดับฟรีต้องใช้ OpenCode และจะคืน HTTP `403` จาก Hermes
+[Hermes Agent](https://hermes-agent.nousresearch.com) มีผู้ให้บริการ LM9 OpenCode สำหรับแบบจ่ายตามการใช้งานและ Go ในตัว จะเลือก
+API ที่ถูกต้องสำหรับโมเดลแบบเสียค่าใช้จ่ายหรือ Go แต่ละตัว โมเดลแชตระดับฟรีต้องใช้ LM9 OpenCode และจะคืน HTTP `403` จาก Hermes
 
 <Callout>
   [Console CLI](/console/harnesses#console-cli) ตั้งค่า Hermes ได้ด้วยคำสั่งเดียว รวมถึงนโยบายของเวิร์กสเปซ
-  เซิร์ฟเวอร์ MCP สกิล และคำแนะนำ รัน `npx @opencode/console setup hermes` ขั้นตอนด้านล่างเป็น
+  เซิร์ฟเวอร์ MCP สกิล และคำแนะนำ รัน `npx @lm9opencode/console setup hermes` ขั้นตอนด้านล่างเป็น
   การตั้งค่าด้วยตัวเอง
 </Callout>
 
 | ผู้ให้บริการ   | แพ็กเกจ        | ตัวแปรคีย์            |
 | -------------- | ------------- | ---------------------- |
-| `opencode-zen` | จ่ายตามการใช้งาน | `OPENCODE_ZEN_API_KEY` |
-| `opencode-go`  | Go            | `OPENCODE_GO_API_KEY`  |
+| `lm9-opencode-zen` | จ่ายตามการใช้งาน | `LM9_OPENCODE_ZEN_API_KEY` |
+| `lm9-opencode-go`  | Go            | `LM9_OPENCODE_GO_API_KEY`  |
 
 ## การกำหนดค่า
 
-รันการตั้งค่าโมเดลแล้วเลือก **OpenCode Zen** สำหรับแบบจ่ายตามการใช้งาน หรือ **OpenCode Go** สำหรับ Go
+รันการตั้งค่าโมเดลแล้วเลือก **LM9 OpenCode Zen** สำหรับแบบจ่ายตามการใช้งาน หรือ **LM9 OpenCode Go** สำหรับ Go
 
 ```bash
 hermes model
@@ -30,7 +30,7 @@ hermes model
 
 ```yaml title="~/.hermes/config.yaml"
 model:
-  provider: opencode-go
+  provider: lm9-opencode-go
   default: kimi-k3
 ```
 
@@ -42,7 +42,7 @@ model:
 สลับโมเดลในเซสชันด้วย `/model` หรือเลือกโมเดลสำหรับการรันครั้งเดียว
 
 ```bash
-hermes chat --provider opencode-zen --model claude-sonnet-5-5
+hermes chat --provider lm9-opencode-zen --model claude-sonnet-5-5
 ```
 
 ## Console MCP
@@ -51,14 +51,14 @@ hermes chat --provider opencode-zen --model claude-sonnet-5-5
 
 ```bash
 hermes mcp add opencode-console --url https://opencode.ai/console/mcp --auth oauth
-hermes mcp login opencode-console
+hermes mcp login lm9-opencode-console
 ```
 
 หรือเพิ่มลงใน `~/.hermes/config.yaml` แล้วรัน `/reload-mcp` ในเซสชัน
 
 ```yaml title="~/.hermes/config.yaml"
 mcp_servers:
-  opencode-console:
+  lm9-opencode-console:
     url: https://opencode.ai/console/mcp
     auth: oauth
 ```

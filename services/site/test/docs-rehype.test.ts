@@ -27,17 +27,17 @@ async function fence(lang: string, text: string, meta?: string) {
 
 describe("docs code frames", () => {
   test("a shell session copies its commands, without the prompts or the output", async () => {
-    const frame = await fence("bash", "$ opencode pair\nPairing code: 123456\n$ opencode service status")
+    const frame = await fence("bash", "$ lm9-opencode pair\nPairing code: 123456\n$ lm9-opencode service status")
     expect(frame.name).toBe("CodeFrame")
     expect(attributes(frame)).toMatchObject({
       variant: "terminal",
       kind: "terminal",
-      copy: "$ opencode pair\n$ opencode service status",
+      copy: "$ lm9-opencode pair\n$ lm9-opencode service status",
     })
     // Named "Terminal" in the page's language (document.tsx).
     expect(attributes(frame).label).toBeUndefined()
     const pre = frame.children[0] as Element
-    expect(toText(pre, { whitespace: "pre" })).toBe("$ opencode pair\nPairing code: 123456\n$ opencode service status")
+    expect(toText(pre, { whitespace: "pre" })).toBe("$ lm9-opencode pair\nPairing code: 123456\n$ lm9-opencode service status")
     const tokens = (pre.children[0] as Element).children.flatMap((node) =>
       node.type === "element" ? [node.properties.dataToken] : [],
     )
@@ -45,10 +45,10 @@ describe("docs code frames", () => {
   })
 
   test("a titled block names its file, with the file's icon, and other titles stay plain labels", async () => {
-    expect(attributes(await fence("jsonc", "{}", 'title="opencode.jsonc"'))).toMatchObject({
+    expect(attributes(await fence("jsonc", "{}", 'title="lm9-opencode.jsonc"'))).toMatchObject({
       variant: "codeTitle",
       kind: "file",
-      label: "opencode.jsonc",
+      label: "lm9-opencode.jsonc",
       copy: "{}",
     })
     expect(attributes(await fence("json", "{}", 'title="theme.json (excerpt)"'))).toMatchObject({

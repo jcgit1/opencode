@@ -22,16 +22,16 @@ pub(crate) use net_trust::sidecar::{debug_env_os as dev_override, is_reparse_or_
 pub const OFFICE_ENGINE_REVISION: u32 = 15;
 
 pub const ENGINE_BUNDLE_NAME: &str = if cfg!(target_os = "macos") {
-    "OpenCode Office Engine.app"
+    "LM9 OpenCode Office Engine.app"
 } else {
-    "OpenCode Office Engine"
+    "LM9 OpenCode Office Engine"
 };
 pub const ENGINE_BIN_REL: &str = if cfg!(target_os = "macos") {
     "Contents/MacOS/opencode-office-engine"
 } else if cfg!(windows) {
-    "opencode-office-engine.exe"
+    "lm9-opencode-office-engine.exe"
 } else {
-    "opencode-office-engine"
+    "lm9-opencode-office-engine"
 };
 
 #[cfg(not(target_arch = "wasm32"))]
@@ -137,7 +137,7 @@ impl std::fmt::Display for Fault {
             Self::NotPublished => write!(f, "This build has no Office viewer engine download for its platform."),
             Self::Incompatible { expected, served } => write!(
                 f,
-                "No compatible Office viewer engine is available for this build (needs revision {expected}, manifest serves {served}). Update OpenCode to use the Office viewer."
+                "No compatible Office viewer engine is available for this build (needs revision {expected}, manifest serves {served}). Update LM9 OpenCode to use the Office viewer."
             ),
             Self::Unreachable { host, why } => write!(f, "Couldn't reach {host} ({why:?}). Check your connection and try again."),
             Self::Blocked { host, status } | Self::Server { host, status } => write!(f, "{host} answered HTTP {status}."),
@@ -150,7 +150,7 @@ impl std::fmt::Display for Fault {
             Self::Untrusted(Distrust::Rule) => write!(f, "The Office engine archive isn't trusted by this build."),
             Self::DiskFull => write!(f, "The disk is full."),
             Self::NoMemory => write!(f, "Not enough memory to install the Office viewer engine."),
-            Self::Busy => write!(f, "Another OpenCode window is installing the Office viewer engine. Try again in a moment."),
+            Self::Busy => write!(f, "Another LM9 OpenCode window is installing the Office viewer engine. Try again in a moment."),
             Self::Write(why) => write!(f, "Couldn't write the Office engine files: {why}"),
             Self::Dirs(what) => write!(f, "{what}"),
             Self::Launch(why) => write!(f, "Couldn't start the Office engine: {why}"),
@@ -171,11 +171,11 @@ pub struct Installed {
     pub bin: PathBuf,
 }
 
-/// Finds the office engine to start: debug `OPENCODE_OFFICE_ENGINE_BIN` override first, then
+/// Finds the office engine to start: debug `LM9_OPENCODE_OFFICE_ENGINE_BIN` override first, then
 /// the newest complete trusted version in `<state>/office-engine/` matching `OFFICE_ENGINE_REVISION`.
 #[cfg(not(target_arch = "wasm32"))]
 pub fn installed() -> Option<Installed> {
-    if let Some(bin) = dev_override("OPENCODE_OFFICE_ENGINE_BIN").map(PathBuf::from).filter(|p| p.is_file()) {
+    if let Some(bin) = dev_override("LM9_OPENCODE_OFFICE_ENGINE_BIN").map(PathBuf::from).filter(|p| p.is_file()) {
         return Some(Installed { version: None, bin });
     }
     let root = try_engines_root()?;

@@ -5,7 +5,7 @@
 
 use std::sync::Weak;
 
-use opencode_kit::servers::ServerKey;
+use lm9_opencode_kit::servers::ServerKey;
 use rune::{Tracked, Tx};
 use session_view::ChangedFile;
 

@@ -1,12 +1,12 @@
-//! Desktop host adapter for `opencode-feature-composer-input::slash`
+//! Desktop host adapter for `lm9-opencode-feature-composer-input::slash`
 //! (`features/composer-input`).
 
-pub use opencode_feature_composer_input::slash::{
+pub use lm9_opencode_feature_composer_input::slash::{
     BuiltinSlashCommand, Command, CommandRead, Item, Slash, SlashHost, commands, parse_slash,
 };
 
-use opencode_kit::client::Server;
-use opencode_kit::model::{SessionInfo, Transcript};
+use lm9_opencode_kit::client::Server;
+use lm9_opencode_kit::model::{SessionInfo, Transcript};
 use rune::{Cx, El, TextEdit, Tx};
 use session_view::palette::Pal;
 
@@ -152,7 +152,7 @@ impl SlashHost for App {
         &mut self.composer
     }
 
-    fn slash_server_key(&self) -> opencode_kit::servers::ServerKey {
+    fn slash_server_key(&self) -> lm9_opencode_kit::servers::ServerKey {
         crate::servers::runtime::active(self).clone()
     }
 
@@ -205,7 +205,7 @@ impl SlashHost for App {
                 (sid, Some(id.as_str()), id.as_str())
             }
             crate::Route::Draft(id) => (None, None, id.as_str()),
-            _ => (None, None, opencode_pickers::DRAFT),
+            _ => (None, None, lm9_opencode_pickers::DRAFT),
         };
         let active_dir = self.composer_directory();
         let picked_model = self.composer_ext.pickers.selections.get(scope).map(|s| &s.model);
@@ -235,7 +235,7 @@ impl SlashHost for App {
         (
             crate::keymap::overrides::version(),
             contrib_epoch,
-            opencode_i18n::locale().id(),
+            lm9_opencode_i18n::locale().id(),
             session_id,
             active_server,
             active_dir.as_str(),
@@ -337,7 +337,7 @@ impl SlashHost for App {
 }
 
 impl App {
-    /// Runs `/btw` with pending composer quotes formatted via [`opencode_kit::quote::model_text`]
+    /// Runs `/btw` with pending composer quotes formatted via [`lm9_opencode_kit::quote::model_text`]
     /// (including an unsaved open quote-comment draft, and leaving in-flight sends, file review
     /// comments, and plugin notes untouched), removing consumed quotes only when dispatch succeeds.
     fn run_btw_slash(&mut self, args: &str, tx: &mut Tx) {
@@ -377,7 +377,7 @@ impl App {
             crate::plugin_host::run_slash(self, "btw.ask", args, tx);
             return;
         }
-        let input = opencode_kit::quote::model_text(body, &quotes);
+        let input = lm9_opencode_kit::quote::model_text(body, &quotes);
         crate::plugin_host::run_slash_then(self, "btw.ask", &input, Some(args), tx, move |app| {
             let slot = app.kernel.slots.get_mut(&crate::quote::QUOTE);
             for key in keys {
@@ -474,7 +474,7 @@ impl App {
                     return true;
                 }
                 CommandRead::Pending | CommandRead::Failed => {
-                    crate::status_toast::fail(self, opencode_i18n::t!("rune.send.failed"), opencode_i18n::t!("common.requestFailed"));
+                    crate::status_toast::fail(self, lm9_opencode_i18n::t!("rune.send.failed"), lm9_opencode_i18n::t!("common.requestFailed"));
                     return true;
                 }
             }

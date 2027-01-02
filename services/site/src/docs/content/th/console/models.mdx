@@ -1,18 +1,18 @@
 ---
 title: "โมเดลของ Console"
-description: "โมเดลเขียนโค้ดที่คัดสรร ราคาแบบจ่ายตามการใช้งาน และการเข้าถึง API ผ่าน OpenCode Console"
+description: "โมเดลเขียนโค้ดที่คัดสรร ราคาแบบจ่ายตามการใช้งาน และการเข้าถึง API ผ่าน LM9 OpenCode Console"
 ---
 
-OpenCode Console มีรายการโมเดลที่ทดสอบและตรวจสอบโดยทีม OpenCode ลงชื่อเข้าใช้ เพิ่มเครดิต และรับ
-คีย์ API เพื่อใช้กับ OpenCode หรือเอเจนต์เขียนโค้ดอื่น
+LM9 OpenCode Console มีรายการโมเดลที่ทดสอบและตรวจสอบโดยทีม LM9 OpenCode ลงชื่อเข้าใช้ เพิ่มเครดิต และรับ
+คีย์ API เพื่อใช้กับ LM9 OpenCode หรือเอเจนต์เขียนโค้ดอื่น
 
-Console ทำงานเหมือนผู้ให้บริการรายอื่นใน OpenCode เป็นบริการ**ทางเลือกโดยสมบูรณ์** และคุณใช้ผู้ให้บริการรายอื่น
-แทนได้ หากต้องการการสมัครสมาชิกที่มีการใช้งานรวมอยู่ ดู [OpenCode Go](/console/go)
+Console ทำงานเหมือนผู้ให้บริการรายอื่นใน LM9 OpenCode เป็นบริการ**ทางเลือกโดยสมบูรณ์** และคุณใช้ผู้ให้บริการรายอื่น
+แทนได้ หากต้องการการสมัครสมาชิกที่มีการใช้งานรวมอยู่ ดู [LM9 OpenCode Go](/console/go)
 
 ## วิธีการทำงาน
 
 1. ลงชื่อเข้าใช้ [console](https://opencode.ai/console) เพิ่มรายละเอียดการเรียกเก็บเงินและเครดิต แล้วคัดลอกคีย์ API
-2. รัน `/connect` ใน TUI เลือกผู้ให้บริการแบบจ่ายตามการใช้งานของ OpenCode แล้ววางคีย์ API
+2. รัน `/connect` ใน TUI เลือกผู้ให้บริการแบบจ่ายตามการใช้งานของ LM9 OpenCode แล้ววางคีย์ API
 
    ```text
    /connect
@@ -28,7 +28,7 @@ Console ทำงานเหมือนผู้ให้บริการร
 
 ## เอนด์พอยต์
 
-คุณยังเข้าถึงโมเดลโดยตรงผ่านเอนด์พอยต์ API ต่อไปนี้ได้ โมเดลแชตระดับฟรีต้องใช้ OpenCode
+คุณยังเข้าถึงโมเดลโดยตรงผ่านเอนด์พอยต์ API ต่อไปนี้ได้ โมเดลแชตระดับฟรีต้องใช้ LM9 OpenCode
 ให้ใช้โมเดลแบบเสียค่าใช้จ่ายหรือ [Go](/console/go) จากไคลเอนต์อื่น
 
 แต่ละโมเดลแสดงพร้อม API เนทีฟ แต่โมเดลข้อความทุกตัวยังใช้ผ่าน API อื่นได้ ซึ่ง Console
@@ -154,10 +154,10 @@ Console ทำงานเหมือนผู้ให้บริการร
 
 </div>
 
-แพ็กเกจ AI SDK เหล่านี้สำหรับแอปที่เรียกเอนด์พอยต์โดยตรง หากต้องการเลือก[โมเดล](/models)ใน OpenCode
+แพ็กเกจ AI SDK เหล่านี้สำหรับแอปที่เรียกเอนด์พอยต์โดยตรง หากต้องการเลือก[โมเดล](/models)ใน LM9 OpenCode
 ให้ใช้รูปแบบ `opencode/<model-id>`
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "opencode/gpt-6.1-sol",
@@ -183,7 +183,7 @@ Jev เป็นโมเดล System One จาก TypeSafe AI สำหรั
 
 ```bash
 curl https://opencode.ai/inference/systemone/v1/systemone \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "jev-1.14",
@@ -201,7 +201,7 @@ curl https://opencode.ai/inference/systemone/v1/systemone \
 
 ```bash
 curl https://opencode.ai/inference/systemone/v1/systemone \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "jev-1.14",
@@ -233,7 +233,7 @@ curl https://opencode.ai/inference/systemone/v1/systemone \
 
 ```bash
 curl https://opencode.ai/inference/systemone/v1/systemone \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gemini-decision-1",
@@ -251,12 +251,12 @@ curl https://opencode.ai/inference/systemone/v1/systemone \
 
 `gpt-image-2.5-sunburst`, `gemini-nano-banana-2.1` และ `grok-imagine-image-2.0` สร้างและแก้ไขภาพ ไม่ใช่โมเดลแชต จึงไม่ปรากฏใน `/models` หรือเอนด์พอยต์ models
 และ `opencode/<model-id>` ไม่เลือกโมเดลเหล่านี้ เรียกผ่าน API เนทีฟด้วยคีย์ของ Console หรือให้เครื่องมือ
-[`generate_image`](/tools#image-generate) ของ OpenCode ใช้โมเดลสร้างภาพโดยตั้ง
+[`generate_image`](/tools#image-generate) ของ LM9 OpenCode ใช้โมเดลสร้างภาพโดยตั้ง
 `experimental.image_generate.model` เช่น `opencode/gpt-image-2.5-sunburst`
 
 ```bash
 curl https://opencode.ai/inference/openai/v1/images/generations \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gpt-image-2.5-sunburst",
@@ -271,12 +271,12 @@ Google รับ `contents` และ `generationConfig` แบบเนที�
 ### โมเดล embedding
 
 `text-embedding-3-small`, `qwen3-embedding-8b` และโมเดล embedding อื่นๆ ในตารางด้านบนเปลี่ยนข้อความ
-เป็นเวกเตอร์ OpenCode ไม่ได้ใช้โมเดลเหล่านี้สำหรับแชต จึงไม่ปรากฏใน `/models` และระดับฟรีไม่รวมโมเดลเหล่านี้
+เป็นเวกเตอร์ LM9 OpenCode ไม่ได้ใช้โมเดลเหล่านี้สำหรับแชต จึงไม่ปรากฏใน `/models` และระดับฟรีไม่รวมโมเดลเหล่านี้
 [Go](/console/go#embedding-models) รวมบางตัวไว้ เรียกผ่าน Embeddings API ของ OpenAI ด้วยคีย์ของ Console
 
 ```bash
 curl https://opencode.ai/inference/openai/v1/embeddings \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "text-embedding-3-small",
@@ -424,7 +424,7 @@ Console คิดค่าบริการตามการใช้งาน
 
 **DeepSeek V4.1 Flash 1214 Fast:** เวอร์ชันความเร็วสูงนี้เป็นแบบชั่วคราวและให้ใช้งานในระยะเวลาจำกัดเท่านั้น
 
-คุณอาจเห็น[โมเดลราคาประหยัด](/models) เช่น Haiku, Nano หรือ Flash ในประวัติการใช้งาน OpenCode ใช้โมเดลเหล่านี้
+คุณอาจเห็น[โมเดลราคาประหยัด](/models) เช่น Haiku, Nano หรือ Flash ในประวัติการใช้งาน LM9 OpenCode ใช้โมเดลเหล่านี้
 สร้างชื่อเซสชัน
 
 <Callout>
@@ -460,20 +460,20 @@ Console คิดค่าบริการตามการใช้งาน
 
 ### โมเดลฟรี
 
-- DeepSeek V4.1 Flash 1214 Free ฟรีบน OpenCode ในระยะเวลาจำกัด ผู้ให้บริการปฏิบัติตามนโยบายไม่เก็บรักษาข้อมูลและไม่ใช้ข้อมูลของคุณฝึกโมเดล
-- MiMo-V2.6-Flash Free ใช้งานได้บน OpenCode ในระยะเวลาจำกัด ทีมงานใช้ช่วงนี้เก็บความคิดเห็น
-- Nemotron 3.5 Lightning Free ใช้งานได้บน OpenCode ในระยะเวลาจำกัด ทีมงานใช้ช่วงนี้เก็บความคิดเห็นและปรับปรุงโมเดล
-- Nemotron 3.5 Super VL Free ใช้งานได้บน OpenCode ในระยะเวลาจำกัด ทีมงานใช้ช่วงนี้เก็บความคิดเห็นและปรับปรุงโมเดล
-- Crux-Alpha Free เป็นโมเดลลับที่ฟรีบน OpenCode ในระยะเวลาจำกัด ทีมงานใช้ช่วงนี้เก็บความคิดเห็นและปรับปรุงโมเดล และข้อมูลของคุณอาจถูกใช้สำหรับการฝึกโมเดล
-- Big Pickle เป็นโมเดลลับที่ฟรีบน OpenCode ในระยะเวลาจำกัด ทีมงานใช้ช่วงนี้เก็บความคิดเห็นและปรับปรุงโมเดล
-- Tidepool Alpha Free เป็นโมเดลลับที่ฟรีบน OpenCode ในระยะเวลาจำกัด ทีมงานใช้ช่วงนี้เก็บความคิดเห็นและปรับปรุงโมเดล
-- Iceman Free เป็นโมเดลลับที่ฟรีบน OpenCode ในระยะเวลาจำกัด ทีมงานใช้ช่วงนี้เก็บความคิดเห็นและปรับปรุงโมเดล
-- Beam Free ฟรีบน OpenCode ในระยะเวลาจำกัด ผู้ให้บริการไม่ใช้ข้อมูลของคุณฝึกโมเดลและเก็บรักษาไว้ 30 วันด้วยเหตุผลด้านความปลอดภัย ไม่มีให้ใช้ในแองโกลา เบลารุส กัมพูชา จีน (รวมฮ่องกงและมาเก๊า) คิวบา สาธารณรัฐประชาธิปไตยคองโก อิเควทอเรียลกินี อิหร่าน อิรัก ลาว ลิเบีย ไนจีเรีย เกาหลีเหนือ รัสเซีย ซีเรีย เติร์กเมนิสถาน อุซเบกิสถาน เวเนซุเอลา หรือไครเมีย โดเนตสค์ และลูฮันสค์ของยูเครน
-- Flint 1.1 Free ฟรีบน OpenCode ในระยะเวลาจำกัด ทีมงานใช้ช่วงนี้เก็บความคิดเห็นและปรับปรุงโมเดล
-- Hy4.1 flash Free ฟรีบน OpenCode ในระยะเวลาจำกัด ผู้ให้บริการปฏิบัติตามนโยบายไม่เก็บรักษาข้อมูลและไม่ใช้ข้อมูลของคุณฝึกโมเดล
-- Jev 1.13 Free ใช้งานได้บน OpenCode ในระยะเวลาจำกัด
+- DeepSeek V4.1 Flash 1214 Free ฟรีบน LM9 OpenCode ในระยะเวลาจำกัด ผู้ให้บริการปฏิบัติตามนโยบายไม่เก็บรักษาข้อมูลและไม่ใช้ข้อมูลของคุณฝึกโมเดล
+- MiMo-V2.6-Flash Free ใช้งานได้บน LM9 OpenCode ในระยะเวลาจำกัด ทีมงานใช้ช่วงนี้เก็บความคิดเห็น
+- Nemotron 3.5 Lightning Free ใช้งานได้บน LM9 OpenCode ในระยะเวลาจำกัด ทีมงานใช้ช่วงนี้เก็บความคิดเห็นและปรับปรุงโมเดล
+- Nemotron 3.5 Super VL Free ใช้งานได้บน LM9 OpenCode ในระยะเวลาจำกัด ทีมงานใช้ช่วงนี้เก็บความคิดเห็นและปรับปรุงโมเดล
+- Crux-Alpha Free เป็นโมเดลลับที่ฟรีบน LM9 OpenCode ในระยะเวลาจำกัด ทีมงานใช้ช่วงนี้เก็บความคิดเห็นและปรับปรุงโมเดล และข้อมูลของคุณอาจถูกใช้สำหรับการฝึกโมเดล
+- Big Pickle เป็นโมเดลลับที่ฟรีบน LM9 OpenCode ในระยะเวลาจำกัด ทีมงานใช้ช่วงนี้เก็บความคิดเห็นและปรับปรุงโมเดล
+- Tidepool Alpha Free เป็นโมเดลลับที่ฟรีบน LM9 OpenCode ในระยะเวลาจำกัด ทีมงานใช้ช่วงนี้เก็บความคิดเห็นและปรับปรุงโมเดล
+- Iceman Free เป็นโมเดลลับที่ฟรีบน LM9 OpenCode ในระยะเวลาจำกัด ทีมงานใช้ช่วงนี้เก็บความคิดเห็นและปรับปรุงโมเดล
+- Beam Free ฟรีบน LM9 OpenCode ในระยะเวลาจำกัด ผู้ให้บริการไม่ใช้ข้อมูลของคุณฝึกโมเดลและเก็บรักษาไว้ 30 วันด้วยเหตุผลด้านความปลอดภัย ไม่มีให้ใช้ในแองโกลา เบลารุส กัมพูชา จีน (รวมฮ่องกงและมาเก๊า) คิวบา สาธารณรัฐประชาธิปไตยคองโก อิเควทอเรียลกินี อิหร่าน อิรัก ลาว ลิเบีย ไนจีเรีย เกาหลีเหนือ รัสเซีย ซีเรีย เติร์กเมนิสถาน อุซเบกิสถาน เวเนซุเอลา หรือไครเมีย โดเนตสค์ และลูฮันสค์ของยูเครน
+- Flint 1.1 Free ฟรีบน LM9 OpenCode ในระยะเวลาจำกัด ทีมงานใช้ช่วงนี้เก็บความคิดเห็นและปรับปรุงโมเดล
+- Hy4.1 flash Free ฟรีบน LM9 OpenCode ในระยะเวลาจำกัด ผู้ให้บริการปฏิบัติตามนโยบายไม่เก็บรักษาข้อมูลและไม่ใช้ข้อมูลของคุณฝึกโมเดล
+- Jev 1.13 Free ใช้งานได้บน LM9 OpenCode ในระยะเวลาจำกัด
 
-หากต้องการซ่อนโมเดลฟรีใน OpenCode ให้ตั้ง `OPENCODE_DISABLE_FREE_MODELS=1` ดู[โมเดลฟรี](/models#free-models)
+หากต้องการซ่อนโมเดลฟรีใน LM9 OpenCode ให้ตั้ง `LM9_OPENCODE_DISABLE_FREE_MODELS=1` ดู[โมเดลฟรี](/models#free-models)
 
 [ติดต่อเรา](mailto:help@anoma.ly)หากมีคำถาม
 
@@ -548,7 +548,7 @@ Console คิดค่าบริการตามการใช้งาน
 มีโมเดลให้เลือกมากมาย แต่มีเพียงไม่กี่ตัวที่ทำงานได้ดีในฐานะเอเจนต์เขียนโค้ด ผู้ให้บริการยังแตกต่างกันในด้าน
 การกำหนดค่า ประสิทธิภาพ และคุณภาพ โมเดลที่เข้าถึงผ่านเกตเวย์อย่าง OpenRouter จึงอาจทำงานต่างออกไป
 
-<Callout type="tip">เราทดสอบโมเดลและผู้ให้บริการกลุ่มคัดสรรที่ทำงานร่วมกับ OpenCode ได้ดี</Callout>
+<Callout type="tip">เราทดสอบโมเดลและผู้ให้บริการกลุ่มคัดสรรที่ทำงานร่วมกับ LM9 OpenCode ได้ดี</Callout>
 
 เพื่อสร้างแคตตาล็อกนี้ เรา
 
@@ -565,4 +565,4 @@ Console คือเกตเวย์ AI ที่ให้คุณเข้�
 1. **ทำเบนช์มาร์ก**โมเดลและผู้ให้บริการที่ดีที่สุดสำหรับเอเจนต์เขียนโค้ด
 2. มอบตัวเลือก**คุณภาพสูงสุด**โดยไม่ลดประสิทธิภาพหรือเปลี่ยนเส้นทางไปยังผู้ให้บริการที่ถูกกว่า
 3. ส่งต่อ**ราคาที่ลดลง**ให้คุณโดยคิดตามต้นทุน และบวกเพิ่มเพียงค่าธรรมเนียมการชำระเงิน
-4. **ไม่ผูกมัด**: ใช้ Console กับเอเจนต์เขียนโค้ดใดก็ได้ หรือใช้ผู้ให้บริการรายอื่นกับ OpenCode
+4. **ไม่ผูกมัด**: ใช้ Console กับเอเจนต์เขียนโค้ดใดก็ได้ หรือใช้ผู้ให้บริการรายอื่นกับ LM9 OpenCode

@@ -1,10 +1,10 @@
 //! Delete automation confirmation dialog (packages/app/src/automations/route.tsx:confirmDelete).
 
-use opencode_i18n::t;
-use opencode_kit::servers::ServerKey;
-use opencode_ui::dialog::TITLE;
-use opencode_ui::palette::{Pal, kit};
-use opencode_ui::widgets::{
+use lm9_opencode_i18n::t;
+use lm9_opencode_kit::servers::ServerKey;
+use lm9_opencode_ui::dialog::TITLE;
+use lm9_opencode_ui::palette::{Pal, kit};
+use lm9_opencode_ui::widgets::{
     BODY, DialogKind, DialogSize, Fit, button, danger_surface, dialog_card, dialog_window,
     sized_modal,
 };

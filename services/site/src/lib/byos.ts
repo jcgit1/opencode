@@ -15,7 +15,7 @@ export const byos = {
   title: "Bring your own subscription",
   id: "bring-your-own-subs",
   headline: "Use the subscriptions you already have.",
-  line: "Log in with ChatGPT Plus or Pro or GitHub Copilot. Or use an OpenCode subscription.",
+  line: "Log in with ChatGPT Plus or Pro or GitHub Copilot. Or use an LM9 OpenCode subscription.",
   yours: {
     label: "Your subscription",
     items: [
@@ -24,9 +24,9 @@ export const byos = {
     ],
   },
   // "OpenCode subscription" (and "OpenCode Go") in the line link to the Console's subscriptions page.
-  planLinks: ["OpenCode subscription", "OpenCode Go"],
+  planLinks: ["LM9 OpenCode subscription", "LM9 OpenCode Go"],
   plansHref: "/console/go",
-  ours: { label: "OpenCode plans" },
+  ours: { label: "LM9 OpenCode plans" },
   // The makers of the models in OpenCode Models and Go.
   providers: [
     { name: "OpenAI", id: "openai" },

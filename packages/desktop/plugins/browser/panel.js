@@ -4,7 +4,7 @@
 // activation delay, failure notice, Find in page bar, Device toolbar), and page / home /
 // plain-language failure page.
 
-const ui = require("@opencode/ui");
+const ui = require("@lm9opencode/ui");
 const address = require("./address");
 const hostDisplay = require("./host_display");
 

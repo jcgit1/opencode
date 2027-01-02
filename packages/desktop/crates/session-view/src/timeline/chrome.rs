@@ -3,7 +3,7 @@
 
 use std::ops::Range;
 
-use opencode_kit::model::{self, Inbox, Message, Part, Transcript};
+use lm9_opencode_kit::model::{self, Inbox, Message, Part, Transcript};
 use rune::{El, KeyboardDismissMode, ScrollSpec, col, el, row, text};
 
 use super::{
@@ -53,7 +53,7 @@ pub(super) fn timeline_stack_base(
     let base = if primary {
         col().key("timeline")
     } else {
-        opencode_ui::virtual_key::with_prefixed_key("timeline-", id, |k| col().key(k))
+        lm9_opencode_ui::virtual_key::with_prefixed_key("timeline-", id, |k| col().key(k))
     };
     let base = base
         .w_full()
@@ -83,8 +83,8 @@ pub(super) fn timeline_stack_base(
         // when `scope_memory` has no prior remembered focus in the region.
         // On `wasm32` keep `tab_index(-1)` so Tab skips it for pointer users while F6 and browse
         // mode still reach it; `focus_inset` paints only under keyboard focus modality.
-        let fallback = opencode_i18n::t!("settings.timeline.title");
-        let untitled = opencode_i18n::t!("rune.session.untitled");
+        let fallback = lm9_opencode_i18n::t!("settings.timeline.title");
+        let untitled = lm9_opencode_i18n::t!("rune.session.untitled");
         let base = if inside_root_document {
             base.label_static(fallback)
         } else {
@@ -167,7 +167,7 @@ pub(super) fn partial_output_card(p: &Pal, preview: El, copy_btn: El) -> El {
         .gap(4.0)
         .fill(p.bg_base)
         .child(
-            text(opencode_i18n::t!("plugin.file.view.preview"))
+            text(lm9_opencode_i18n::t!("plugin.file.view.preview"))
                 .font(crate::style::UI_MED)
                 .color(p.text),
         )
@@ -185,7 +185,7 @@ pub(super) fn loading_retry_face(p: &Pal) -> El {
         .key("loading-retry")
         .role("button")
         .focusable(true)
-        .label_static(opencode_i18n::t!("common.retry"))
+        .label_static(lm9_opencode_i18n::t!("common.retry"))
         .px(8.0)
         .min_h(28.0)
         .center()
@@ -193,7 +193,7 @@ pub(super) fn loading_retry_face(p: &Pal) -> El {
         .hover(p.hover)
         .fill(p.layer2)
         .child(
-            text(opencode_i18n::t!("common.retry"))
+            text(lm9_opencode_i18n::t!("common.retry"))
                 .font(UI)
                 .color(p.text),
         )
@@ -248,14 +248,14 @@ pub(super) fn timeline_viewport_shell(
         })
         // It scrolls with the keys once a click focuses it but is no Tab stop, as Desktop's
         // `ScrollView` (`tabIndex={-1}` and its own `onKeyDown`, `scroll-view.tsx`,
-        // opencode#65758), with no ring: the rows inside show focus (opencode#65690). Under
+        // lm9-opencode#65758), with no ring: the rows inside show focus (lm9-opencode#65690). Under
         // assistive tech, keep the viewport out of keyboard focus so UIA does not expose a
         // focusable pane directly above the focusable `Document:timeline` child (rune#11121);
         // wheel, programmatic scrolling, and bubbled `on_key` stay active.
         .focusable(!assistive)
         .tab_index(-1)
         .no_focus_ring();
-    let view = if assistive { view } else { view.label_static(opencode_i18n::t!("settings.timeline.title")) };
+    let view = if assistive { view } else { view.label_static(lm9_opencode_i18n::t!("settings.timeline.title")) };
     view
         // Either a legacy inline header or the non-sticky `HEADER_H` spacer preserving scroll
         // coordinates while the stationary overlay header sits outside `scroll-{id}` (`rune#6503`).
@@ -746,7 +746,7 @@ pub(super) struct LoadingHooks<'a> {
 #[inline(never)]
 pub(super) fn append_loading_state(p: &Pal, mut stack: El, h: &LoadingHooks<'_>) -> El {
     if let Some(head) = (h.partial_output)() {
-        let copy_label = [opencode_i18n::t!("ui.message.copy"), " · ", opencode_i18n::t!("plugin.file.view.preview")].concat();
+        let copy_label = [lm9_opencode_i18n::t!("ui.message.copy"), " · ", lm9_opencode_i18n::t!("plugin.file.view.preview")].concat();
         let copy_btn = (h.attach_copy)(copy_preview_button_face(p, copy_label));
         stack = stack.child(partial_output_card(p, (h.preview_words)(head), copy_btn));
     }

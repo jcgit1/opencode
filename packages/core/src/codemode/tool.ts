@@ -1,8 +1,8 @@
 export * as CodeModeTool from "./tool.js"
 
 import { isDeepStrictEqual } from "node:util"
-import { ToolFailure, type ToolDefinition } from "@opencode/ai/effect"
-import { CodeMode, Namespace, Tool } from "@opencode/codemode"
+import { ToolFailure, type ToolDefinition } from "@lm9opencode/ai/effect"
+import { CodeMode, Namespace, Tool } from "@lm9opencode/codemode"
 import type {
   Content,
   Context as ToolContext,
@@ -11,9 +11,9 @@ import type {
   Metadata,
   Namespace as ToolNamespace,
   Result,
-} from "@opencode/schema/tool"
-import { Identifier } from "@opencode/schema/identifier"
-import { TextBoundary } from "@opencode/util/text-boundary"
+} from "@lm9opencode/schema/tool"
+import { Identifier } from "@lm9opencode/schema/identifier"
+import { TextBoundary } from "@lm9opencode/util/text-boundary"
 import {
   CallID,
   durable as durableExecute,
@@ -21,7 +21,7 @@ import {
   durablePhases,
   Error as ToolError,
   isIdempotent,
-} from "@opencode/schema/tool"
+} from "@lm9opencode/schema/tool"
 import {
   Cause,
   Clock,
@@ -150,16 +150,16 @@ class Run extends Context.Service<
     readonly hooks: CodeMode.Hooks
     readonly offers: (id: string) => boolean
   }
->()("@opencode/CodeModeTool/Run") {}
+>()("@lm9opencode/CodeModeTool/Run") {}
 
 /** The `execute` call a script's tool calls run under. */
-export const Parent = Context.Reference<CallID | undefined>("@opencode/CodeModeTool/Parent", {
+export const Parent = Context.Reference<CallID | undefined>("@lm9opencode/CodeModeTool/Parent", {
   defaultValue: () => undefined,
 })
 
 /** Per-execution override for offered direct tools (e.g. post-hook `input.definitions`). */
 export const DirectOffers = Context.Reference<((id: string) => boolean) | undefined>(
-  "@opencode/CodeModeTool/DirectOffers",
+  "@lm9opencode/CodeModeTool/DirectOffers",
   { defaultValue: () => undefined },
 )
 
@@ -211,7 +211,7 @@ export const services: Effect.Effect<Context.Context<Services>, never, Services>
   return Option.isSome(environment) ? Context.add(picked, Environment.Service, environment.value) : picked
 })
 
-/** What `opencode://` fetch acts through: this process's OpenCode API and the session's Location. */
+/** What `lm9-opencode://` fetch acts through: this process's OpenCode API and the session's Location. */
 export type Api = CodeModeApi.Service | Location.Service
 
 export type Inventory = {
@@ -254,7 +254,7 @@ const executionServices = (
   Effect.map(Effect.abortSignal, (signal) =>
     Context.add(
       Context.merge(
-        // Plain Code Mode still exposes opencode:// fetch, which checks external_directory via FileAccess.
+        // Plain Code Mode still exposes lm9-opencode:// fetch, which checks external_directory via FileAccess.
         mode.full
           ? (services ?? Context.empty())
           : services && api
@@ -428,7 +428,7 @@ const RUN_STATE_FORMAT = "run-state/1"
 
 const lost = (runID: string) =>
   new ToolError({
-    message: `Script ${runID} was lost: its saved state is gone or can't be resumed by this OpenCode build.`,
+    message: `Script ${runID} was lost: its saved state is gone or can't be resumed by this LM9 OpenCode build.`,
   })
 
 /** A saved run this build can resume. */
@@ -716,7 +716,7 @@ export const create = (options: {
   readonly permission: Permission.Interface
   /** The session's services, which full Code Mode's `file` global acts through. */
   readonly services?: Context.Context<Services>
-  /** What `opencode://` fetch sends requests through. Without it, `opencode://` fails as unavailable. */
+  /** What `lm9-opencode://` fetch sends requests through. Without it, `lm9-opencode://` fails as unavailable. */
   readonly api?: Context.Context<Api>
   /** What runs agent() and llm() with `mode.agents`. */
   readonly agents?: CodeModeAgents.Interface

@@ -106,7 +106,7 @@ export function Film(props: {
       style={{ width: `${outer}px`, height: `${full}px` }}
     >
       <div data-slot="film-bar">
-        <span>OpenCode Font — The film</span>
+        <span>LM9 OpenCode Font — The film</span>
         <span>
           {props.poster
             ? "Pl. 00 · The film"
@@ -349,7 +349,7 @@ function PenHead(props: { x: number; y: number }) {
 
 function GridScene(props: { c: Ctx }) {
   const c = props.c
-  const word = placeRows(wordRows("opencode", c, 4), c, 0.86)
+  const word = placeRows(wordRows("lm9-opencode", c, 4), c, 0.86)
   const m = word.m
   const lock = c.at("grid", 1)
   const verticals = Array.from({ length: Math.ceil(c.W / m) + 1 }, (_, k) => word.ox + (k - Math.ceil(word.ox / m)) * m)
@@ -1555,7 +1555,7 @@ function TerminalScene(props: { c: Ctx }) {
       }),
     ),
   )
-  const word = layout("opencode")
+  const word = layout("lm9-opencode")
   // Notes stack upward from above line 0 (which holds the d's ascender), so none touches a glyph. The
   // o's bracket sits in line 0's empty cells just above the o.
   const above = oy + 2 * m - 18
@@ -1746,7 +1746,7 @@ function VariantsScene(props: { c: Ctx }) {
 
 function YoursScene(props: { c: Ctx }) {
   const c = props.c
-  const word = placeRows(["opencode"], c, c.tall ? 0.86 : 0.6)
+  const word = placeRows(["lm9-opencode"], c, c.tall ? 0.86 : 0.6)
   // Just the word; the film fades to black under "yours alone" (see Film).
   return (
     <Stage tone="dark" c={c}>
@@ -1760,12 +1760,12 @@ function YoursScene(props: { c: Ctx }) {
 /* ───────────────────────── Poster ───────────────────────── */
 
 /**
- * The plate's start screen: "opencode" on its module grid, without the grid's tolerance line.
+ * The plate's start screen: "lm9-opencode" on its module grid, without the grid's tolerance line.
  * Inverted is white on black, the shade as white at the shade's opacity; light is the grid frame.
  */
 function PosterScene(props: { tone: "inverted" | "light"; c: Ctx }) {
   const c = props.c
-  const word = placeRows(wordRows("opencode", c, 4), c, 0.86)
+  const word = placeRows(wordRows("lm9-opencode", c, 4), c, 0.86)
   const m = word.m
   const verticals = Array.from({ length: Math.ceil(c.W / m) + 1 }, (_, k) => word.ox + (k - Math.ceil(word.ox / m)) * m)
   const horizontals = Array.from(

@@ -1,19 +1,19 @@
 //! Discovery and live reloading of user and project custom `desktop-theme.json` files on native
-//! Desktop (`~/.config/opencode/themes/*.json` or `$OPENCODE_CONFIG_DIR/themes/*.json`, plus
+//! Desktop (`~/.config/opencode/themes/*.json` or `$LM9_OPENCODE_CONFIG_DIR/themes/*.json`, plus
 //! `<active_project>/.opencode/themes/*.json`, with project themes overriding user themes by id).
 //!
-//! Because `opencode_ui::themes` holds one process-wide catalog and `warm_launch_theme` runs
+//! Because `lm9_opencode_ui::themes` holds one process-wide catalog and `warm_launch_theme` runs
 //! before any window exists, discovery lifecycle lives in a single process-wide explicit `State`
 //! machine (`Unloaded` -> `Warming` -> `Warmed` / `Syncing` / `Scanning` -> `Ready`) whose `step`
 //! returns every scan and catalog update as an `Effect`. Each window tracks only its last observed
-//! project directory in [`CUSTOM_THEMES`] (`opencode_kernel::StateSlots`, zero `App` fields) so
+//! project directory in [`CUSTOM_THEMES`] (`lm9_opencode_kernel::StateSlots`, zero `App` fields) so
 //! steady-state polls only emit `ProjectObserved` on directory changes without ping-ponging across
 //! windows or invalidating reactive view regions. On `wasm32` this module is a compile-clean no-op
 //! with zero filesystem or clock access.
 
 #![forbid(unsafe_code)]
 
-use opencode_kernel::Slot;
+use lm9_opencode_kernel::Slot;
 use rune::Tx;
 
 use super::host::AppearanceHost;
@@ -84,7 +84,7 @@ mod native {
     use std::sync::atomic::{AtomicBool, Ordering};
     use std::sync::{Mutex, PoisonError, mpsc};
 
-    use opencode_ui::themes::ThemeEntry;
+    use lm9_opencode_ui::themes::ThemeEntry;
     use rune::Tx;
     use serde_json::{Map, Value};
 
@@ -94,7 +94,7 @@ mod native {
     const MAX_THEME_FILE_BYTES: u64 = 512 * 1024;
 
     /// Process-wide custom-theme discovery state shared between the pre-window `theme-warm`
-    /// thread and live windows (matching `opencode_ui::themes`'s process-wide catalog).
+    /// thread and live windows (matching `lm9_opencode_ui::themes`'s process-wide catalog).
     static STATE: Mutex<State> = Mutex::new(State::Unloaded);
 
     /// Lock-free mirror of `matches!(STATE, State::Scanning { .. })`, updated under `STATE` in
@@ -325,11 +325,11 @@ mod native {
         id: Option<String>,
         #[serde(default)]
         name: Option<String>,
-        light: opencode_plugin_spec::ThemeVariant,
-        dark: opencode_plugin_spec::ThemeVariant,
+        light: lm9_opencode_plugin_spec::ThemeVariant,
+        dark: lm9_opencode_plugin_spec::ThemeVariant,
     }
 
-    fn variant_has_data(v: &opencode_plugin_spec::ThemeVariant) -> bool {
+    fn variant_has_data(v: &lm9_opencode_plugin_spec::ThemeVariant) -> bool {
         v.seeds.is_some()
             || v.palette.is_some()
             || v.overrides.as_ref().is_some_and(|m| !m.is_empty())
@@ -339,22 +339,22 @@ mod native {
     fn valid_custom_id(id: &str) -> bool {
         !id.is_empty()
             && id.len() <= 128
-            && id != opencode_ui::themes::CONTRAST
+            && id != lm9_opencode_ui::themes::CONTRAST
             && !id.contains(':')
             && !id.chars().any(char::is_control)
     }
 
-    /// Resolves the global OpenCode themes folder matching CLI config discovery
-    /// (`OPENCODE_CONFIG_DIR/themes`, else `<XDG_CONFIG_HOME || <home>/.config>/opencode/themes`).
+    /// Resolves the global LM9 OpenCode themes folder matching CLI config discovery
+    /// (`LM9_OPENCODE_CONFIG_DIR/themes`, else `<XDG_CONFIG_HOME || <home>/.config>/opencode/themes`).
     fn user_themes_dir() -> Option<PathBuf> {
-        if let Some(custom) = std::env::var_os("OPENCODE_CONFIG_DIR").filter(|v| !v.is_empty()) {
+        if let Some(custom) = std::env::var_os("LM9_OPENCODE_CONFIG_DIR").filter(|v| !v.is_empty()) {
             return Some(PathBuf::from(custom).join("themes"));
         }
         let base = std::env::var_os("XDG_CONFIG_HOME")
             .filter(|v| !v.is_empty())
             .map(PathBuf::from)
             .or_else(|| rune::dirs::home_from(|k| std::env::var_os(k)).map(|home| home.join(".config")))?;
-        Some(base.join("opencode").join("themes"))
+        Some(base.join("lm9-opencode").join("themes"))
     }
 
     fn parse_theme_file(path: &Path) -> Option<ThemeEntry> {
@@ -385,8 +385,8 @@ mod native {
             .map(str::trim)
             .filter(|s| !s.is_empty())
             .map_or_else(|| id.clone(), str::to_owned);
-        let light = opencode_plugin_runtime::theme::resolve_theme_variant(&doc.light, false);
-        let dark = opencode_plugin_runtime::theme::resolve_theme_variant(&doc.dark, true);
+        let light = lm9_opencode_plugin_runtime::theme::resolve_theme_variant(&doc.light, false);
+        let dark = lm9_opencode_plugin_runtime::theme::resolve_theme_variant(&doc.dark, true);
         Some((id, name, [light, dark]))
     }
 
@@ -475,7 +475,7 @@ mod native {
             Effect::Apply { entries, follow_up } => {
                 // Reconcile the process-wide catalog while holding `STATE` so an earlier
                 // `theme-warm` scan cannot overwrite a newer scan's catalog after unlocking.
-                let changed = opencode_ui::themes::sync_custom_themes(entries);
+                let changed = lm9_opencode_ui::themes::sync_custom_themes(entries);
                 let next = follow_up.map_or(UnlockedEffect::None, UnlockedEffect::Spawn);
                 (changed, next)
             }
@@ -508,7 +508,7 @@ mod native {
         if let EffectTarget::Host(host, tx) = target
             && changed
         {
-            opencode_ui::themes::set_active(host.effective_theme_id());
+            lm9_opencode_ui::themes::set_active(host.effective_theme_id());
             if let Some(tx) = tx {
                 tx.instant();
             }

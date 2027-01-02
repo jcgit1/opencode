@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test"
 import path from "node:path"
-import { Global } from "@opencode/util/global"
-import { OPENCODE_VERSION } from "../src/version"
+import { Global } from "@lm9opencode/util/global"
+import { LM9_OPENCODE_VERSION } from "../src/version"
 import { renderHelp } from "./fixture/help"
-import type { FormFields } from "@opencode/client"
+import type { FormFields } from "@lm9opencode/client"
 
 const consoleForm = [
   { type: "string", key: "server", hidden: true, format: "uri", default: "https://opencode.ai/console" },
@@ -29,15 +29,15 @@ describe.concurrent("auth command", () => {
     expect(auth.stdout).toContain("Switch the active account for an integration")
     expect(auth.stdout).not.toMatch(/^  connect\s/m)
     expect(list.exitCode).toBe(0)
-    expect(list.stdout).toContain("opencode auth list [flags]")
+    expect(list.stdout).toContain("lm9-opencode auth list [flags]")
     expect(list.stdout).toContain("--format")
     expect(login.exitCode).toBe(0)
-    expect(login.stdout).toContain("opencode auth login [flags] [<target>]")
+    expect(login.stdout).toContain("lm9-opencode auth login [flags] [<target>]")
     expect(login.stdout).toContain("Integration ID, name, or well-known provider URL")
     expect(login.stdout).toContain("--method")
     expect(login.stdout).toContain("--answer")
     expect(logout.exitCode).toBe(0)
-    expect(logout.stdout).toContain("opencode auth logout [flags] [<target>] [<credential>]")
+    expect(logout.stdout).toContain("lm9-opencode auth logout [flags] [<target>] [<credential>]")
   })
 
   test("lists stored and environment connections", async () => {
@@ -77,15 +77,15 @@ describe.concurrent("auth command", () => {
     expect(requests.indexOf("/api/model/default")).toBeLessThan(requests.indexOf("/api/integration"))
   })
 
-  test("lists OpenCode Go before Zen and preserves the remaining integration order", async () => {
+  test("lists LM9 OpenCode Go before Zen and preserves the remaining integration order", async () => {
     using server = authServer((request, url) => {
       if (url.pathname === "/api/integration") {
         return Response.json(
           located(
             [
-              { id: "opencode", name: "OpenCode Zen" },
+              { id: "lm9-opencode", name: "LM9 OpenCode Zen" },
               { id: "anthropic", name: "Anthropic" },
-              { id: "opencode-go", name: "OpenCode Go" },
+              { id: "lm9-opencode-go", name: "LM9 OpenCode Go" },
             ].map((integration) => ({
               ...integration,
               methods: [],
@@ -104,7 +104,7 @@ describe.concurrent("auth command", () => {
         .trim()
         .split("\n")
         .map((line) => line.split(/\s{2,}/)[0]),
-    ).toEqual(["OpenCode Go", "OpenCode Zen", "Anthropic"])
+    ).toEqual(["LM9 OpenCode Go", "LM9 OpenCode Zen", "Anthropic"])
   })
 
   test("runs command authentication without interactive input", async () => {
@@ -157,7 +157,7 @@ describe.concurrent("auth command", () => {
   test.each([
     { id: "openai", method: "browser", form: undefined, args: [], answer: undefined },
     {
-      id: "opencode",
+      id: "lm9-opencode",
       method: "device",
       form: consoleForm,
       args: ["--answer", "server=https://staging.example.com/console"],
@@ -312,7 +312,7 @@ describe.concurrent("auth command", () => {
         const loaded = steps.includes("plugins: none")
         steps.push(loaded ? "plugins: loaded" : "plugins: none")
         const plugin = {
-          id: "opencode.models.dev",
+          id: "lm9-opencode.models.dev",
           source: { type: "builtin" },
           features: {},
           state: { status: "active" },
@@ -352,9 +352,9 @@ describe.concurrent("auth command", () => {
         return Response.json(
           located([
             {
-              id: "opencode",
-              name: "OpenCode",
-              methods: [{ id: "device", type: "oauth", label: "OpenCode account" }],
+              id: "lm9-opencode",
+              name: "LM9 OpenCode",
+              methods: [{ id: "device", type: "oauth", label: "LM9 OpenCode account" }],
               connections: [],
             },
           ]),
@@ -365,7 +365,7 @@ describe.concurrent("auth command", () => {
           located({
             attemptID: "con_oc",
             url: "https://example.com/authorize",
-            instructions: "Authorize OpenCode",
+            instructions: "Authorize LM9 OpenCode",
             mode: "auto",
             time: { created: 1, expires: 2 },
           }),
@@ -380,9 +380,9 @@ describe.concurrent("auth command", () => {
       if (url.pathname === "/api/integration/opencode" && request.method === "GET") {
         return Response.json(
           located({
-            id: "opencode",
-            name: "OpenCode",
-            methods: [{ id: "device", type: "oauth", label: "OpenCode account" }],
+            id: "lm9-opencode",
+            name: "LM9 OpenCode",
+            methods: [{ id: "device", type: "oauth", label: "LM9 OpenCode account" }],
             connections: [{ type: "credential", method: "oauth", id: "cred_acme", label: "Acme" }],
           }),
         )
@@ -392,7 +392,7 @@ describe.concurrent("auth command", () => {
 
     const result = await cli(["auth", "login", "console", "--server", server.url.toString()])
     expect({ exitCode: result.exitCode, stderr: result.stderr }).toEqual({ exitCode: 0, stderr: "" })
-    expect(result.stdout).toContain("Connected to OpenCode (Acme)")
+    expect(result.stdout).toContain("Connected to LM9 OpenCode (Acme)")
   })
 
   test("prints the activated account label when switching accounts", async () => {
@@ -402,8 +402,8 @@ describe.concurrent("auth command", () => {
         return Response.json(
           located([
             {
-              id: "opencode",
-              name: "OpenCode",
+              id: "lm9-opencode",
+              name: "LM9 OpenCode",
               methods: [],
               connections: [
                 { type: "credential", method: "oauth", id: "cred_personal", label: "Personal" },
@@ -420,9 +420,9 @@ describe.concurrent("auth command", () => {
       return new Response("Not found", { status: 404 })
     })
 
-    const result = await cli(["auth", "switch", "opencode", "cred_work", "--server", server.url.toString()])
+    const result = await cli(["auth", "switch", "lm9-opencode", "cred_work", "--server", server.url.toString()])
     expect({ exitCode: result.exitCode, stderr: result.stderr }).toEqual({ exitCode: 0, stderr: "" })
-    expect(result.stdout).toContain("Switched OpenCode to Acme")
+    expect(result.stdout).toContain("Switched LM9 OpenCode to Acme")
     expect(activated).toEqual(["cred_work"])
   })
 
@@ -460,7 +460,7 @@ function authServer(fetch: (request: Request, url: URL) => Response | Promise<Re
 }
 
 function status() {
-  return Response.json({ version: OPENCODE_VERSION, pid: process.pid, urls: [], paths: { tmp: "/tmp/opencode" } })
+  return Response.json({ version: LM9_OPENCODE_VERSION, pid: process.pid, urls: [], paths: { tmp: "/tmp/opencode" } })
 }
 
 function located<T>(data: T) {

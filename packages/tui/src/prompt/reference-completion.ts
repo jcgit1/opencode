@@ -1,5 +1,5 @@
 import path from "node:path"
-import { isFileNotFoundError, type FileSystemEntry, type OpenCodeClient } from "@opencode/client"
+import { isFileNotFoundError, type FileSystemEntry, type OpenCodeClient } from "@lm9opencode/client"
 import { parseFileLineRange } from "./parse"
 
 export type ReferenceEntry = {

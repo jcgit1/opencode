@@ -1,13 +1,13 @@
 ---
 title: "References"
-description: "Give OpenCode named access to local directories and Git repositories outside the current project, then attach them to prompts."
+description: "Give LM9 OpenCode named access to local directories and Git repositories outside the current project, then attach them to prompts."
 ---
 
-References give OpenCode named access to directories outside the current
-project. Add one in `opencode.json` or `opencode.jsonc`, then attach its alias in
+References give LM9 OpenCode named access to directories outside the current
+project. Add one in `lm9-opencode.json` or `lm9-opencode.jsonc`, then attach its alias in
 your client when you need it.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "references": {
@@ -104,7 +104,7 @@ Use the string shorthand to follow the remote's default branch:
 }
 ```
 
-Without `branch`, OpenCode checks out and refreshes the remote's default branch.
+Without `branch`, LM9 OpenCode checks out and refreshes the remote's default branch.
 Branch names may contain letters, numbers, `/`, `_`, `.`, and `-`, but cannot
 start with `-` or contain `..`.
 
@@ -121,7 +121,7 @@ start with `-` or contain `..`.
 
 ## Storage
 
-OpenCode normalizes each remote and stores one checkout per remote and branch
+LM9 OpenCode normalizes each remote and stores one checkout per remote and branch
 under its global data directory. Without an explicit branch, the path uses this
 shape:
 
@@ -132,13 +132,13 @@ opencode/repos/<host>/<repository-path>
 On a typical Linux installation, `Effect-TS/effect` is stored at:
 
 ```text
-~/.local/share/opencode/repos/github.com/Effect-TS/effect
+~/.local/share/lm9-opencode/repos/github.com/Effect-TS/effect
 ```
 
 An explicit branch adds an encoded `@<branch>` suffix:
 
 ```text
-~/.local/share/opencode/repos/github.com/Effect-TS/effect@main
+~/.local/share/lm9-opencode/repos/github.com/Effect-TS/effect@main
 ```
 
 ## Refresh

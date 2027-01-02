@@ -1,21 +1,21 @@
 [package]
-name = "opencode-browser-engine"
+name = "lm9-opencode-browser-engine"
 version = "0.1.0"
 edition = "2024"
 license = "MIT"
 publish = false
 
 [lib]
-name = "opencode_browser_engine"
+name = "lm9_opencode_browser_engine"
 path = "src/lib.rs"
 crate-type = ["rlib", "cdylib"]
 
 [[bin]]
-name = "opencode-browser-engine"
+name = "lm9-opencode-browser-engine"
 path = "src/main.rs"
 
 [[bin]]
-name = "opencode-browser-engine-helper"
+name = "lm9-opencode-browser-engine-helper"
 path = "src/bin/opencode_browser_engine_helper.rs"
 
 [dependencies]

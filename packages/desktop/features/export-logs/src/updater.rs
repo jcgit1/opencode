@@ -70,7 +70,7 @@ pub(super) fn build_updater_json(
     });
     // Explicitly omit feed URLs, `rolloutBucket`, raw `(dev, ino)` receipts, and raw error text.
     json!({
-        "schema": "opencode.export.updater.v1",
+        "schema": "lm9-opencode.export.updater.v1",
         "capturedAt": iso,
         "channel": worker.build.channel,
         "version": worker.build.version,

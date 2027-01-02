@@ -1,9 +1,9 @@
 import fs from "node:fs/promises"
 import path from "node:path"
 import { expect } from "bun:test"
-import { Voice } from "@opencode/core/voice"
-import { makeGlobalNode, makeLocationNode } from "@opencode/util/effect/app-node"
-import { httpClient } from "@opencode/util/effect/app-node-platform"
+import { Voice } from "@lm9opencode/core/voice"
+import { makeGlobalNode, makeLocationNode } from "@lm9opencode/util/effect/app-node"
+import { httpClient } from "@lm9opencode/util/effect/app-node-platform"
 import { Effect, Layer } from "effect"
 import { HttpClient, HttpClientResponse } from "effect/http"
 import { tmpdir } from "../../core/test/fixture/tmpdir"
@@ -76,7 +76,7 @@ const voice = makeLocationNode({
 
 it.live("routes experimental voice models and session endpoints", () =>
   Effect.gen(function* () {
-    const tmp = yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("opencode-voice-endpoint-")))
+    const tmp = yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("lm9-opencode-voice-endpoint-")))
     const global = path.join(tmp.path, "global")
     yield* Effect.promise(() => fs.mkdir(global))
     const handler = yield* ServerFetch.make(
@@ -241,21 +241,21 @@ const mockConsoleHttp = (consoleConfig: unknown) =>
 
 it.live("discovers private realtime models from Console config with empty user overrides and from project config via directory header", () =>
   Effect.gen(function* () {
-    const prevOpencode = process.env.OPENCODE_API_KEY
+    const prevOpencode = process.env.LM9_OPENCODE_API_KEY
     const prevOpenai = process.env.OPENAI_API_KEY
-    process.env.OPENCODE_API_KEY = "test-opencode-key"
+    process.env.LM9_OPENCODE_API_KEY = "test-opencode-key"
     process.env.OPENAI_API_KEY = "test-openai-key"
     yield* Effect.addFinalizer(() =>
       Effect.sync(() => {
-        if (prevOpencode === undefined) delete process.env.OPENCODE_API_KEY
-        else process.env.OPENCODE_API_KEY = prevOpencode
+        if (prevOpencode === undefined) delete process.env.LM9_OPENCODE_API_KEY
+        else process.env.LM9_OPENCODE_API_KEY = prevOpencode
         if (prevOpenai === undefined) delete process.env.OPENAI_API_KEY
         else process.env.OPENAI_API_KEY = prevOpenai
       }),
     )
 
     // 1. Console /api/v2/config supplies realtime metadata; user global config and project overrides are both empty.
-    const tmpConsole = yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("opencode-voice-console-")))
+    const tmpConsole = yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("lm9-opencode-voice-console-")))
     const emptyGlobalConsole = path.join(tmpConsole.path, "global")
     yield* Effect.promise(() => fs.mkdir(emptyGlobalConsole, { recursive: true }))
     const consoleHandler = yield* ServerFetch.make(
@@ -274,19 +274,19 @@ it.live("discovers private realtime models from Console config with empty user o
         model: "opencode/jeff-live",
         name: "Jeff Live",
         engine: "openai-live",
-        provider: "opencode",
+        provider: "lm9-opencode",
         transports: ["webrtc"],
         available: true,
       },
     })
 
-    // 2. Console and global config have no realtime models; project .opencode/opencode.json defines one.
-    const tmpProject = yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("opencode-voice-project-")))
+    // 2. Console and global config have no realtime models; project .opencode/lm9-opencode.json defines one.
+    const tmpProject = yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("lm9-opencode-voice-project-")))
     const emptyGlobal = path.join(tmpProject.path, "global")
     const workspace = path.join(tmpProject.path, "workspace")
     yield* Effect.promise(() => fs.mkdir(emptyGlobal, { recursive: true }))
     yield* Effect.promise(() => fs.mkdir(path.join(workspace, ".opencode"), { recursive: true }))
-    yield* Effect.promise(() => fs.writeFile(path.join(workspace, ".opencode", "opencode.json"), liveModelConfig))
+    yield* Effect.promise(() => fs.writeFile(path.join(workspace, ".opencode", "lm9-opencode.json"), liveModelConfig))
     const projectHandler = yield* ServerFetch.make(
       {
         database: { path: ":memory:" },
@@ -305,7 +305,7 @@ it.live("discovers private realtime models from Console config with empty user o
         model: "opencode/jeff-live",
         name: "Jeff Live",
         engine: "openai-live",
-        provider: "opencode",
+        provider: "lm9-opencode",
         transports: ["webrtc"],
         available: true,
       },

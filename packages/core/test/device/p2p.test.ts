@@ -2,8 +2,8 @@ import { describe, expect, test } from "bun:test"
 import http from "node:http"
 import { randomBytes } from "node:crypto"
 import { Effect } from "effect"
-import { Identity } from "@opencode/core/machine/identity"
-import { P2p } from "@opencode/core/machine/p2p"
+import { Identity } from "@lm9opencode/core/machine/identity"
+import { P2p } from "@lm9opencode/core/machine/p2p"
 import loadBinding, {
   CloseReason,
   MAX_FRAME_BYTES,
@@ -17,12 +17,12 @@ import loadBinding, {
   type PeerConn,
   type PeerEndpoint,
   type PeerStream,
-} from "@opencode/core/machine/p2p-binding"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { KV } from "@opencode/core/kv"
-import { Database } from "@opencode/core/database/database"
-import { Global } from "@opencode/util/global"
-import { LayerNode } from "@opencode/util/effect/layer-node"
+} from "@lm9opencode/core/machine/p2p-binding"
+import { AppNodeBuilder } from "@lm9opencode/core/effect/app-node-builder"
+import { KV } from "@lm9opencode/core/kv"
+import { Database } from "@lm9opencode/core/database/database"
+import { Global } from "@lm9opencode/util/global"
+import { LayerNode } from "@lm9opencode/util/effect/layer-node"
 import { tmpdirScoped } from "../fixture/tmpdir"
 import { it } from "../lib/effect"
 
@@ -243,7 +243,7 @@ function makeMockBinding(state: {
       },
     },
     pair: {
-      PAIR_ALPN: "opencode-pair/1",
+      PAIR_ALPN: "lm9-opencode-pair/1",
       encodePairCode: () => "alpha-beta-gamma-delta",
       parsePairCode: (s) => s.trim().toLowerCase(),
       hashPairCode: () => new Uint8Array(32),
@@ -382,9 +382,9 @@ describe("peerStreamToDuplex HTTP integration", () => {
     server.emit("connection", duplex)
 
     const rawRequests = [
-      "GET /ping HTTP/1.1\r\nHost: opencode\r\nConnection: keep-alive\r\n\r\n",
-      "POST /echo HTTP/1.1\r\nHost: opencode\r\nContent-Length: 11\r\nConnection: keep-alive\r\n\r\nhello world",
-      "GET /large HTTP/1.1\r\nHost: opencode\r\nConnection: close\r\n\r\n",
+      "GET /ping HTTP/1.1\r\nHost: lm9-opencode\r\nConnection: keep-alive\r\n\r\n",
+      "POST /echo HTTP/1.1\r\nHost: lm9-opencode\r\nContent-Length: 11\r\nConnection: keep-alive\r\n\r\nhello world",
+      "GET /large HTTP/1.1\r\nHost: lm9-opencode\r\nConnection: close\r\n\r\n",
     ].join("")
 
     await clientStream.write(new TextEncoder().encode(rawRequests))
@@ -430,7 +430,7 @@ describe("peerStreamToDuplex HTTP integration", () => {
     server.emit("connection", duplex)
 
     await clientStream.write(
-      new TextEncoder().encode("GET /half HTTP/1.1\r\nHost: opencode\r\nConnection: close\r\n\r\n"),
+      new TextEncoder().encode("GET /half HTTP/1.1\r\nHost: lm9-opencode\r\nConnection: close\r\n\r\n"),
     )
     clientStream.close()
 
@@ -466,7 +466,7 @@ describe("P2p.carrier MAX_FRAME_BYTES enforcement", () => {
 })
 
 describe("P2p.listen dispatch, authorization, pairing, revocation, and policy", () => {
-  it.effect("dispatches opencode-pair/1, opencode-link/1, opencode-http/1, enforces roles & boot readiness, and aborts on revoke/policy/shutdown", () =>
+  it.effect("dispatches lm9-opencode-pair/1, lm9-opencode-link/1, lm9-opencode-http/1, enforces roles & boot readiness, and aborts on revoke/policy/shutdown", () =>
     Effect.gen(function* () {
       const dir = yield* tmpdirScoped()
       yield* Effect.gen(function* () {
@@ -576,7 +576,7 @@ describe("P2p.listen dispatch, authorization, pairing, revocation, and policy", 
         expect(handle).toBeDefined()
         const onAuthorize = mockState.bindOptions!.onAuthorize!
         const onConnection = mockState.bindOptions!.onConnection!
-        expect(mockState.bindOptions!.acceptPool).toBe("opencode")
+        expect(mockState.bindOptions!.acceptPool).toBe("lm9-opencode")
 
         const auth = (k: Uint8Array, p: string | undefined) =>
           Effect.promise(() => Promise.resolve(onAuthorize(k, p)))
@@ -646,7 +646,7 @@ describe("P2p.listen dispatch, authorization, pairing, revocation, and policy", 
           httpConn.pushInboundStream(httpServerStream)
           onConnection(httpConn)
           await httpClientStream.write(
-            new TextEncoder().encode("GET /whoami HTTP/1.1\r\nHost: opencode\r\nConnection: keep-alive\r\n\r\n"),
+            new TextEncoder().encode("GET /whoami HTTP/1.1\r\nHost: lm9-opencode\r\nConnection: keep-alive\r\n\r\n"),
           )
           let text = ""
           while (!text.includes("dev_client1")) {

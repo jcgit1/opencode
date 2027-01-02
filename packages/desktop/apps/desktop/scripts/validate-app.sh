@@ -1,5 +1,5 @@
 #!/bin/sh
-# Checks a signed OpenCode.app / OpenCode Dev.app: its Info.plist, --version output, Developer ID
+# Checks a signed LM9 OpenCode.app / LM9 OpenCode Dev.app: its Info.plist, --version output, Developer ID
 # signature, URL scheme, local-network usage text, stable's icon assets, signing team, hardened
 # runtime, and entitlements.
 #   apps/desktop/scripts/validate-app.sh "<App.app>" <version> <channel>
@@ -11,44 +11,44 @@ version=$2
 channel=$3
 case "$channel" in
   stable)
-    default_name=OpenCode
-    default_exe=OpenCode
+    default_name=LM9 OpenCode
+    default_exe=LM9 OpenCode
     default_id=ai.opencode.desktop
-    default_scheme=opencode
+    default_scheme=lm9-opencode
     default_squirrel=1
     default_legacy_trampoline=0
     ;;
   dev)
-    default_name="OpenCode Dev"
-    default_exe="OpenCode Dev"
+    default_name="LM9 OpenCode Dev"
+    default_exe="LM9 OpenCode Dev"
     default_id=ai.opencode.desktop.dev
-    default_scheme=opencode
+    default_scheme=lm9-opencode
     default_squirrel=1
     default_legacy_trampoline=1
     ;;
   beta)
-    default_name="OpenCode (Rune) Beta"
-    default_exe=opencode-desktop
+    default_name="LM9 OpenCode (Rune) Beta"
+    default_exe=lm9-opencode-desktop
     default_id=anomaly.opencode-rune.beta
-    default_scheme=opencode-rune-beta
+    default_scheme=lm9-opencode-rune-beta
     default_squirrel=0
     default_legacy_trampoline=0
     ;;
   *)
-    default_name="OpenCode Dev"
-    default_exe=opencode-desktop
+    default_name="LM9 OpenCode Dev"
+    default_exe=lm9-opencode-desktop
     default_id=ai.opencode.desktop.local
-    default_scheme=opencode-local
+    default_scheme=lm9-opencode-local
     default_squirrel=0
     default_legacy_trampoline=0
     ;;
 esac
-expected_name=${OPENCODE_RUNE_APP_NAME:-$default_name}
-expected_exe=${OPENCODE_RUNE_EXECUTABLE:-$default_exe}
-expected_id=${OPENCODE_RUNE_BUNDLE_ID:-$default_id}
-expected_scheme=${OPENCODE_RUNE_URL_SCHEME:-$default_scheme}
-expect_squirrel=${OPENCODE_RUNE_SQUIRREL_BRIDGE:-$default_squirrel}
-expect_legacy_trampoline=${OPENCODE_RUNE_LEGACY_MACOS_TRAMPOLINE:-$default_legacy_trampoline}
+expected_name=${LM9_OPENCODE_RUNE_APP_NAME:-$default_name}
+expected_exe=${LM9_OPENCODE_RUNE_EXECUTABLE:-$default_exe}
+expected_id=${LM9_OPENCODE_RUNE_BUNDLE_ID:-$default_id}
+expected_scheme=${LM9_OPENCODE_RUNE_URL_SCHEME:-$default_scheme}
+expect_squirrel=${LM9_OPENCODE_RUNE_SQUIRREL_BRIDGE:-$default_squirrel}
+expect_legacy_trampoline=${LM9_OPENCODE_RUNE_LEGACY_MACOS_TRAMPOLINE:-$default_legacy_trampoline}
 team_id=${SEER_TEAM_ID:?Set SEER_TEAM_ID to the Apple Developer signing team}
 plist="$bundle/Contents/Info.plist"
 
@@ -71,14 +71,14 @@ plist_value NSMicrophoneUsageDescription > /dev/null || fail "no microphone usag
 [ -n "$(plist_value NSLocalNetworkUsageDescription 2>/dev/null)" ] || fail "no local network usage description"
 plist_value CFBundleURLTypes:0:CFBundleURLSchemes 2>/dev/null | sed 's/^[[:space:]]*//;s/[[:space:]]*$//' | grep -Fxq "$expected_scheme" || fail "URL schemes do not include $expected_scheme"
 # Stable's Liquid Glass icon (build-app.sh), unless the build was given another icon.
-if [ "$channel" = stable ] && [ -z "${OPENCODE_RUNE_ICON:-}" ]; then
+if [ "$channel" = stable ] && [ -z "${LM9_OPENCODE_RUNE_ICON:-}" ]; then
   [ -n "$(plist_value CFBundleIconName 2>/dev/null)" ] || fail "no icon name"
   [ -s "$bundle/Contents/Resources/Assets.car" ] || fail "Assets.car is missing or empty"
 fi
 exe="$bundle/Contents/MacOS/$expected_exe"
 [ -x "$exe" ] || fail "packaged executable is missing"
 [ "$(lipo -archs "$exe")" = "$(uname -m)" ] || fail "packaged executable does not match the native verify runner"
-[ "$("$exe" --version)" = "opencode-rune $version ($channel)" ] || fail "$expected_exe --version is not $version ($channel)"
+[ "$("$exe" --version)" = "lm9-opencode-rune $version ($channel)" ] || fail "$expected_exe --version is not $version ($channel)"
 
 codesign --verify --deep --strict --verbose=2 "$bundle"
 # Every library of the bundle: the hardened runtime loads one only with the app's own team's signature.
@@ -119,22 +119,22 @@ if [ -d "$squirrel_fw" ]; then
   [ "$probe_rc" -eq 1 ] || fail "Squirrel.framework ShipIt untrusted-path probe exited $probe_rc (expected 1)"
 fi
 legacy_exe="$bundle/Contents/MacOS/opencode-desktop"
-if [ "$expect_legacy_trampoline" = 1 ] && [ "$expected_exe" != opencode-desktop ]; then
-  [ -f "$legacy_exe" ] && [ ! -L "$legacy_exe" ] && [ -x "$legacy_exe" ] || fail "legacy opencode-desktop trampoline is missing or a symlink"
-  [ "$(lipo -archs "$legacy_exe")" = "$(uname -m)" ] || fail "legacy opencode-desktop trampoline does not match the native verify runner"
+if [ "$expect_legacy_trampoline" = 1 ] && [ "$expected_exe" != lm9-opencode-desktop ]; then
+  [ -f "$legacy_exe" ] && [ ! -L "$legacy_exe" ] && [ -x "$legacy_exe" ] || fail "legacy lm9-opencode-desktop trampoline is missing or a symlink"
+  [ "$(lipo -archs "$legacy_exe")" = "$(uname -m)" ] || fail "legacy lm9-opencode-desktop trampoline does not match the native verify runner"
   legacy_sig=$(codesign -d --verbose=4 "$legacy_exe" 2>&1)
-  printf '%s\n' "$legacy_sig" | grep -Fq "TeamIdentifier=$team_id" || fail "legacy opencode-desktop trampoline is not signed by the app's team"
-  printf '%s\n' "$legacy_sig" | grep -Fq 'Authority=Developer ID Application:' || fail "legacy opencode-desktop trampoline is not signed for Developer ID distribution"
-  printf '%s\n' "$legacy_sig" | grep -Eq 'flags=.*runtime' || fail "legacy opencode-desktop trampoline is not signed with the hardened runtime"
-  [ "$("$legacy_exe" --version)" = "opencode-rune $version ($channel)" ] || fail "legacy opencode-desktop trampoline --version did not forward to $expected_exe"
+  printf '%s\n' "$legacy_sig" | grep -Fq "TeamIdentifier=$team_id" || fail "legacy lm9-opencode-desktop trampoline is not signed by the app's team"
+  printf '%s\n' "$legacy_sig" | grep -Fq 'Authority=Developer ID Application:' || fail "legacy lm9-opencode-desktop trampoline is not signed for Developer ID distribution"
+  printf '%s\n' "$legacy_sig" | grep -Eq 'flags=.*runtime' || fail "legacy lm9-opencode-desktop trampoline is not signed with the hardened runtime"
+  [ "$("$legacy_exe" --version)" = "lm9-opencode-rune $version ($channel)" ] || fail "legacy lm9-opencode-desktop trampoline --version did not forward to $expected_exe"
 fi
-# Bundled opencode-cli, when this build ships one: arch matches and signed by the app's team.
+# Bundled lm9-opencode-cli, when this build ships one: arch matches and signed by the app's team.
 cli="$bundle/Contents/Resources/opencode-cli"
 if [ -e "$cli" ]; then
-  [ -x "$cli" ] || fail "bundled opencode-cli is not executable"
-  [ "$(lipo -archs "$cli")" = "$(uname -m)" ] || fail "bundled opencode-cli does not match the native verify runner"
-  codesign -d --verbose=4 "$cli" 2>&1 | grep -Fq "TeamIdentifier=$team_id" || fail "bundled opencode-cli is not signed by the app's team"
-  [ -s "$bundle/Contents/Resources/opencode-cli.version" ] || fail "bundled opencode-cli.version is missing or empty"
+  [ -x "$cli" ] || fail "bundled lm9-opencode-cli is not executable"
+  [ "$(lipo -archs "$cli")" = "$(uname -m)" ] || fail "bundled lm9-opencode-cli does not match the native verify runner"
+  codesign -d --verbose=4 "$cli" 2>&1 | grep -Fq "TeamIdentifier=$team_id" || fail "bundled lm9-opencode-cli is not signed by the app's team"
+  [ -s "$bundle/Contents/Resources/opencode-cli.version" ] || fail "bundled lm9-opencode-cli.version is missing or empty"
 fi
 signature=$(codesign -d --verbose=4 "$bundle" 2>&1)
 printf '%s\n' "$signature" | grep -Fq "Identifier=$expected_id" || fail "code signature has the wrong identifier"

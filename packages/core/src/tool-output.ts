@@ -4,10 +4,10 @@ import path from "path"
 import { isUtf8 } from "node:buffer"
 import type { Tool } from "./tool.js"
 import { Context, Duration, Effect, Layer, Queue } from "effect"
-import { makeGlobalNode, makeLocationNode } from "@opencode/util/effect/app-node"
-import { FSUtil } from "@opencode/util/fs-util"
-import { Global } from "@opencode/util/global"
-import { Identifier } from "@opencode/schema/identifier"
+import { makeGlobalNode, makeLocationNode } from "@lm9opencode/util/effect/app-node"
+import { FSUtil } from "@lm9opencode/util/fs-util"
+import { Global } from "@lm9opencode/util/global"
+import { Identifier } from "@lm9opencode/schema/identifier"
 import { FileRetention } from "./file-retention.js"
 import { State } from "./state.js"
 
@@ -36,7 +36,7 @@ export interface Interface extends State.Transformable<Editor> {
   readonly cleanup: () => Effect.Effect<void>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/ToolOutput") {}
+export class Service extends Context.Service<Service, Interface>()("@lm9opencode/ToolOutput") {}
 
 export const textOf = (content: ReadonlyArray<Tool.Content>) =>
   content.flatMap((part) => (part.type === "text" ? [part.text] : [])).join("\n")
@@ -46,7 +46,7 @@ export const truncateText = Effect.fnUntraced(function* (output: Interface, text
   return textOf(bounded.content)
 })
 
-class Cleanup extends Context.Service<Cleanup, { readonly wake: () => void }>()("@opencode/ToolOutputCleanup") {}
+class Cleanup extends Context.Service<Cleanup, { readonly wake: () => void }>()("@lm9opencode/ToolOutputCleanup") {}
 
 const listToolOutputs = (fs: FSUtil.Interface, directory: string) =>
   fs.readDirectory(directory).pipe(

@@ -8,10 +8,10 @@ import manifest from "../package.json" with { type: "json" }
  * - `./effect`: the Effect runtime entry point itself
  * - `./experimental`: Effect-only experimental APIs (`Extraction.generate`, `Realtime.connect`)
  *
- * Every other entry point in `package.json#exports` — `@opencode/ai`, `@opencode/ai/apis`, `@opencode/ai/providers`,
- * `@opencode/ai/providers/*`, and any future export — is checked with zero allowlist. Shared entry points
+ * Every other entry point in `package.json#exports` — `@lm9opencode/ai`, `@lm9opencode/ai/apis`, `@lm9opencode/ai/providers`,
+ * `@lm9opencode/ai/providers/*`, and any future export — is checked with zero allowlist. Shared entry points
  * (`/apis`, `/providers`, `/providers/*`) keep their public surface Effect-free; Effect-only extensions live on
- * `@opencode/ai/effect`.
+ * `@lm9opencode/ai/effect`.
  */
 export const EFFECT_ONLY_ENTRIES = new Set(["./effect", "./experimental"])
 
@@ -362,7 +362,7 @@ export function createProgramScanner(program: ts.Program, root: string) {
     }
 
     for (const [subpath, srcPath] of entries) {
-      const pkgPath = subpath === "." ? "@opencode/ai" : `@opencode/ai/${subpath.slice(2)}`
+      const pkgPath = subpath === "." ? "@lm9opencode/ai" : `@lm9opencode/ai/${subpath.slice(2)}`
       const absPath = path.resolve(root, srcPath)
       const sf = program.getSourceFile(absPath)
       if (!sf) throw new Error(`Missing source file for ${pkgPath}: ${absPath}`)

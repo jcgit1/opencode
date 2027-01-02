@@ -22,7 +22,7 @@ curl -X POST "https://opencode.ai/inference/openai/v1/chat/completions" \
 
 Zastąp `<token>` [osobistym kluczem API](/console/api#personal-api-keys) lub
 [kluczem konta usługowego](/console/api#service-accounts) utworzonym w [Console](https://opencode.ai/console). Płatne
-modele wymagają nagłówka. Modele czatu z darmowego planu są dostępne tylko w OpenCode; inne klienty otrzymują HTTP
+modele wymagają nagłówka. Modele czatu z darmowego planu są dostępne tylko w LM9 OpenCode; inne klienty otrzymują HTTP
 `403`, nawet z kluczem API. W innych klientach używaj modeli płatnych lub subskrypcji [Go](/console/go).
 
 ```text
@@ -164,7 +164,7 @@ Responses, w zdarzeniu `message_delta` dla Messages i w ostatnim fragmencie dla 
   "prompt_tokens": 1200,
   "completion_tokens": 300,
   "cost": 0.00412,
-  "opencode": {
+  "lm9-opencode": {
     "billing_source": "balance",
     "list_cost": 0.00412,
     "tokens": { "input": 1200, "output": 300, "reasoning": 120, "cache_read": 8000, "cache_write_5m": 0, "cache_write_1h": 0 }
@@ -177,7 +177,7 @@ Responses, w zdarzeniu `message_delta` dla Messages i w ostatnim fragmencie dla 
 | `cost`                    | Dolary amerykańskie pobrane z Twojego salda. `0` dla darmowych modeli i użycia [Go](/console/go) w ramach limitów. Z własnym kluczem dostawcy — szacunek opłaty dostawcy, chyba że podaje on własną; brak, gdy model nie ma ceny. |
 | `opencode.billing_source` | `free`, `balance`, `go`, `go-plus` lub `byok` (własny klucz dostawcy).                                                       |
 | `opencode.list_cost`      | Dolary amerykańskie według ceny modelu, z uwzględnieniem godzin szczytu i cennika długiego kontekstu.                        |
-| `opencode.estimated`      | `true`, gdy `cost` jest szacunkiem według ceny modelu, a nie kwotą pobraną przez OpenCode. Ustawiane tylko z własnym kluczem dostawcy. |
+| `opencode.estimated`      | `true`, gdy `cost` jest szacunkiem według ceny modelu, a nie kwotą pobraną przez LM9 OpenCode. Ustawiane tylko z własnym kluczem dostawcy. |
 | `opencode.allowance`      | Tylko Go: ile żądanie zaliczono do [limitów użycia](/console/go#usage-limits), w dolarach miesięcznego limitu planu.          |
 | `opencode.tokens`         | Tokeny, za które naliczono opłatę. `input` nie obejmuje odczytów i zapisów cache; `output` obejmuje `reasoning`.             |
 

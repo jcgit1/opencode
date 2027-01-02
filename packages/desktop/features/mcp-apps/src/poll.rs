@@ -7,7 +7,7 @@ use std::sync::Arc;
 use std::sync::atomic::Ordering;
 
 use browser_pane::PermissionDecision;
-use opencode_kit::servers::ServerKey;
+use lm9_opencode_kit::servers::ServerKey;
 use rune::Tx;
 use rune::time::Instant;
 use serde_json::{Map, Value};
@@ -238,7 +238,7 @@ fn drain_loads(
         };
         let document = reply.result.and_then(|content| {
             build_document(&content, &uri)?
-                .ok_or_else(|| opencode_i18n::t!("rune.mcpApp.unsupported").to_owned())
+                .ok_or_else(|| lm9_opencode_i18n::t!("rune.mcpApp.unsupported").to_owned())
         });
         // A loaded document also settles the session's other views still waiting for it.
         let waiting: Vec<(ViewKey, u64, bool)> = host

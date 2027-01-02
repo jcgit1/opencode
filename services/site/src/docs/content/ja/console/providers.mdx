@@ -1,11 +1,11 @@
 ---
 title: "Console のプロバイダー"
-description: "自分のモデルプロバイダーアカウントを OpenCode Console のワークスペースに接続し、メンバーが使用できるモデルを選択します。"
+description: "自分のモデルプロバイダーアカウントを LM9 OpenCode Console のワークスペースに接続し、メンバーが使用できるモデルを選択します。"
 ---
 
 すでに支払っているプロバイダーアカウント（Anthropic、OpenAI、AWS Bedrock など）を接続し、そのモデルをワークスペースの全員と共有できます。Console が認証情報を保存し、各プロバイダーをゲートウェイ経由で提供するため、メンバーはプロバイダーキーを見ることなくモデルを使用できます。同じゲートウェイは、[プロバイダー API](/console/api/providers) を通じて自分のツールからも利用できます。
 
-オーナーと管理者は **Providers** タブでプロバイダーを管理します。メンバーは `/connect` を実行すると、有効なモデルを OpenCode で利用できるようになります。
+オーナーと管理者は **Providers** タブでプロバイダーを管理します。メンバーは `/connect` を実行すると、有効なモデルを LM9 OpenCode で利用できるようになります。
 
 ## プロバイダーを接続する
 
@@ -74,7 +74,7 @@ description: "自分のモデルプロバイダーアカウントを OpenCode Co
 
 **Add Model** をクリックすると、カタログにないモデルを **Display name** と **Model ID** を指定して追加できます。既存のモデルで **⋯ › Duplicate...** を使うと、その設定を引き継いで作成できます。
 
-## OpenCode のモデル
+## LM9 OpenCode のモデル
 
 **Models** タブでは、Console が提供する[モデル](/console/models)を管理します。これらのモデルはワークスペースのクレジットから支払われます。プロバイダーページと同様に操作できます。
 
@@ -84,7 +84,7 @@ description: "自分のモデルプロバイダーアカウントを OpenCode Co
 
 自分のプロバイダーだけを使う場合は、**⋯ › Disable** からプロバイダー全体を無効にします。
 
-## OpenCode での使用
+## LM9 OpenCode での使用
 
 メンバーは `/connect` を実行してワークスペースを選択します。有効なプロバイダーはワークスペース名に続けてプロバイダー名が表示され、`/models` にはそのプロバイダーで有効なモデルが一覧表示されます。
 
@@ -92,7 +92,7 @@ description: "自分のモデルプロバイダーアカウントを OpenCode Co
 Acme Inc. / Anthropic
 ```
 
-**Settings › General** で **Managed providers only** をオンにすると、全員の OpenCode をワークスペースのプロバイダーだけに制限できます。
+**Settings › General** で **Managed providers only** をオンにすると、全員の LM9 OpenCode をワークスペースのプロバイダーだけに制限できます。
 
 ## ID を送信する
 
@@ -114,7 +114,7 @@ x-opencode-actor: eyJhbGciOiJFUzI1NiIsInR5cCI6Im9wZW5jb2RlLWFjdG9yK2p3dCIsImtpZC
 | フィールド   | 値                                       |
 | ------------ | ---------------------------------------- |
 | `alg`        | `ES256`                                  |
-| `typ`        | `opencode-actor+jwt`                     |
+| `typ`        | `lm9-opencode-actor+jwt`                     |
 | `iss`        | `https://opencode.ai/inference`          |
 | `aud`        | プロバイダーのベース URL（末尾のスラッシュなし） |
 | `iat`, `exp` | `exp` は `iat` の 120 秒後               |
@@ -161,7 +161,7 @@ export async function sender(request: Request) {
     issuer: "https://opencode.ai/inference",
     audience: "https://llm.example.com/v1",
     algorithms: ["ES256"],
-    typ: "opencode-actor+jwt",
+    typ: "lm9-opencode-actor+jwt",
     maxTokenAge: "120s",
     clockTolerance: "5s",
   })
@@ -185,4 +185,4 @@ export async function sender(request: Request) {
 
 トークンの料金はプロバイダーから請求され、Console はクレジットを消費しません。それでも Console は各リクエストとそのコストをモデルの料金で記録するため、使用量レポートと[予算](/console/budgets)に含まれます。
 
-OpenCode ではなく自分のツールからプロバイダーを呼び出すには、[プロバイダー API](/console/api/providers) を使用します。
+LM9 OpenCode ではなく自分のツールからプロバイダーを呼び出すには、[プロバイダー API](/console/api/providers) を使用します。

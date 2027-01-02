@@ -13,7 +13,7 @@
 //! process when `-Zshare-generics=yes` is injected, never for build-script compiler probes or
 //! `--print` / `--version` queries.
 //!
-//! Opt-out: `OPENCODE_RUNE_SHARE_GENERICS=0`. Also passes through when
+//! Opt-out: `LM9_OPENCODE_RUNE_SHARE_GENERICS=0`. Also passes through when
 //! `RUSTC_WORKSPACE_WRAPPER` or `CARGO_BUILD_RUSTC_WORKSPACE_WRAPPER` is non-empty.
 
 #![forbid(unsafe_code)]
@@ -214,7 +214,7 @@ fn main() {
         process::exit(2);
     };
     let args: Vec<OsString> = args_iter.collect();
-    let disabled = env::var_os("OPENCODE_RUNE_SHARE_GENERICS").as_deref() == Some(OsStr::new("0"))
+    let disabled = env::var_os("LM9_OPENCODE_RUNE_SHARE_GENERICS").as_deref() == Some(OsStr::new("0"))
         || env_non_empty("RUSTC_WORKSPACE_WRAPPER")
         || env_non_empty("CARGO_BUILD_RUSTC_WORKSPACE_WRAPPER");
     let should_inject = !disabled && inspect_args(&args);

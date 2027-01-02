@@ -25,7 +25,7 @@ pub(super) struct ListMarker<'a> {
 
 #[inline]
 pub(super) fn table_margin() -> [f32; 2] {
-    if opencode_ui::readability::table_look() == opencode_ui::readability::TableLook::LegacyTray {
+    if lm9_opencode_ui::readability::table_look() == lm9_opencode_ui::readability::TableLook::LegacyTray {
         [12.0, 16.0]
     } else {
         [16.0, 16.0]

@@ -3,10 +3,10 @@ export * as BrowsePlugin from "./browse.js"
 import { spawn } from "node:child_process"
 import { accessSync, constants, realpathSync, statSync } from "node:fs"
 import path from "node:path"
-import { define } from "@opencode/plugin/effect/plugin"
-import type { Document } from "@opencode/schema/config"
-import type { TimeoutConfig } from "@opencode/schema/mcp"
-import { Global } from "@opencode/util/global"
+import { define } from "@lm9opencode/plugin/effect/plugin"
+import type { Document } from "@lm9opencode/schema/config"
+import type { TimeoutConfig } from "@lm9opencode/schema/mcp"
+import { Global } from "@lm9opencode/util/global"
 import { Effect, Option, Queue, Result, Stream } from "effect"
 import { Config } from "../config.js"
 import { ConfigEntryObserver } from "../config/plugin/entry-observer.js"
@@ -29,7 +29,7 @@ type Cached =
 
 /**
  * Finds an installed `browse` executable in the same order `browse` itself installs it:
- * `$OPENCODE_BROWSER_HOME/bin`, absolute `$XDG_BIN_HOME`, `~/.local/bin`, then `PATH`.
+ * `$LM9_OPENCODE_BROWSER_HOME/bin`, absolute `$XDG_BIN_HOME`, `~/.local/bin`, then `PATH`.
  */
 export async function discover(input: Lookup): Promise<string | undefined> {
   const env = input.env ?? process.env
@@ -45,7 +45,7 @@ export async function discover(input: Lookup): Promise<string | undefined> {
 }
 
 export const Plugin = define({
-  id: "opencode.browse",
+  id: "lm9-opencode.browse",
   effect: Effect.fn("BrowsePlugin")(function* (ctx) {
     const environment = yield* Effect.serviceOption(Environment.Service)
     if (Option.isSome(environment) && !environment.value.local) return
@@ -86,9 +86,9 @@ export const Plugin = define({
         return
       }
       if (resolved.status === "missing") return
-      const env: Record<string, string> = { OPENCODE_BROWSER_RUNTIME: "auto-update" }
-      const port = process.env.OPENCODE_BROWSER_PORT
-      if (port) env.OPENCODE_BROWSER_PORT = port
+      const env: Record<string, string> = { LM9_OPENCODE_BROWSER_RUNTIME: "auto-update" }
+      const port = process.env.LM9_OPENCODE_BROWSER_PORT
+      if (port) env.LM9_OPENCODE_BROWSER_PORT = port
       editor.set(NAME, {
         type: "local",
         command: [resolved.bin, "mcp"],
@@ -105,7 +105,7 @@ function candidates(input: Lookup): string[] {
   const env = input.env ?? process.env
   const executable = process.platform === "win32" ? "browse.exe" : "browse"
   const list: string[] = []
-  if (env.OPENCODE_BROWSER_HOME) list.push(path.resolve(env.OPENCODE_BROWSER_HOME, "bin", executable))
+  if (env.LM9_OPENCODE_BROWSER_HOME) list.push(path.resolve(env.LM9_OPENCODE_BROWSER_HOME, "bin", executable))
   if (env.XDG_BIN_HOME && path.isAbsolute(env.XDG_BIN_HOME)) list.push(path.join(env.XDG_BIN_HOME, executable))
   if (input.home) list.push(path.join(input.home, ".local", "bin", executable))
   list.push(...pathCandidates(env))
@@ -173,7 +173,7 @@ function probe(file: string, key: string, env: NodeJS.ProcessEnv): Promise<boole
   const shim = process.platform === "win32" && /\.(?:cmd|bat)$/i.test(file)
   const pending = new Promise<"valid" | "invalid" | "timeout">((resolve) => {
     const child = spawn(shim ? `"${file}"` : file, ["--version"], {
-      env: { ...env, OPENCODE_BROWSER_AUTOSTART: "0" },
+      env: { ...env, LM9_OPENCODE_BROWSER_AUTOSTART: "0" },
       stdio: ["ignore", "pipe", "ignore"],
       windowsHide: true,
       shell: shim,

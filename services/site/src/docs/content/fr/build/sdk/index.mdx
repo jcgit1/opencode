@@ -1,26 +1,26 @@
 ---
 title: Présentation du SDK
-description: Hébergez OpenCode dans votre application avec @opencode/sdk, qui rend l’API accessible en mémoire sans ouvrir de port HTTP.
+description: Hébergez LM9 OpenCode dans votre application avec @lm9opencode/sdk, qui rend l’API accessible en mémoire sans ouvrir de port HTTP.
 ---
 
-`@opencode/sdk` héberge OpenCode directement dans votre application. Contrairement au [client réseau](/build/client), il assemble le serveur OpenCode et achemine les appels d’API dans son routeur HTTP en mémoire. Il n’ouvre pas de port HTTP et les appels entre le client et le serveur ne passent pas par le réseau.
+`@lm9opencode/sdk` héberge LM9 OpenCode directement dans votre application. Contrairement au [client réseau](/build/client), il assemble le serveur LM9 OpenCode et achemine les appels d’API dans son routeur HTTP en mémoire. Il n’ouvre pas de port HTTP et les appels entre le client et le serveur ne passent pas par le réseau.
 
 Pour Cloudflare Durable Objects, consultez le [guide Cloudflare](/build/sdk/cloudflare).
 
 Installez le SDK :
 
 ```sh
-bun add @opencode/sdk
+bun add @lm9opencode/sdk
 ```
 
 ## Créer un hôte
 
-`OpenCode.create()` renvoie un hôte dont vous gérez explicitement le cycle de vie. Utilisez `await using` pour libérer son routeur, les services de Location, ses fibres et les enregistrements de plugins rattachés à cet hôte :
+`LM9 OpenCode.create()` renvoie un hôte dont vous gérez explicitement le cycle de vie. Utilisez `await using` pour libérer son routeur, les services de Location, ses fibres et les enregistrements de plugins rattachés à cet hôte :
 
 ```ts
-import { OpenCode } from "@opencode/sdk"
+import { LM9 OpenCode } from "@lm9opencode/sdk"
 
-await using opencode = await OpenCode.create()
+await using lm9-opencode = await LM9 OpenCode.create()
 const session = await opencode.sessions.create({
   location: { directory: "/workspace" },
 })
@@ -33,7 +33,7 @@ await opencode.sessions.prompt({
 
 Appelez explicitement `await opencode.close()` lorsque la gestion explicite des ressources n’est pas disponible.
 
-L’hôte embarqué utilise les mêmes valeurs Promise, erreurs déclarées, options de requête et flux `AsyncIterable` que `@opencode/client`. Il expose le client généré complet et ajoute les alias pratiques `sessions` et `events` pour les groupes de sessions et d’événements.
+L’hôte embarqué utilise les mêmes valeurs Promise, erreurs déclarées, options de requête et flux `AsyncIterable` que `@lm9opencode/client`. Il expose le client généré complet et ajoute les alias pratiques `sessions` et `events` pour les groupes de sessions et d’événements.
 
 ## Worktrees
 
@@ -60,11 +60,11 @@ Passez un `AbortSignal` via les options de requête générées, ou quittez l’
 
 ## Personnalisation
 
-Personnalisez votre instance OpenCode en enregistrant des plugins. Passez des plugins à `OpenCode.create()` pour personnaliser les agents, modèles, outils et autres comportements au démarrage de l’hôte embarqué :
+Personnalisez votre instance LM9 OpenCode en enregistrant des plugins. Passez des plugins à `LM9 OpenCode.create()` pour personnaliser les agents, modèles, outils et autres comportements au démarrage de l’hôte embarqué :
 
 ```ts
-import { Plugin } from "@opencode/plugin"
-import { OpenCode } from "@opencode/sdk"
+import { Plugin } from "@lm9opencode/plugin"
+import { LM9 OpenCode } from "@lm9opencode/sdk"
 
 const plugin = Plugin.define({
   id: "customize-agent",
@@ -77,7 +77,7 @@ const plugin = Plugin.define({
   },
 })
 
-await using opencode = await OpenCode.create({ plugins: [plugin] })
+await using lm9-opencode = await LM9 OpenCode.create({ plugins: [plugin] })
 ```
 
 Appelez `await opencode.plugin(plugin)` pour enregistrer un autre plugin après le démarrage.

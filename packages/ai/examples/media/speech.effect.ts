@@ -1,6 +1,6 @@
 import { Effect, Stream } from "effect"
-import { AI, ai } from "@opencode/ai/effect"
-import { deepgram } from "@opencode/ai/providers"
+import { AI, ai } from "@lm9opencode/ai/effect"
+import { deepgram } from "@lm9opencode/ai/providers"
 
 const model = deepgram().speech("aura-2-thalia-en")
 

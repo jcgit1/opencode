@@ -1,5 +1,5 @@
 //! Shared host-bridge wiring for `turn_notices` (`session_view::compaction`) and `status_toasts`
-//! (`opencode_ui::toast::split`) inside the split `wasm32` `composer_guards` chunk.
+//! (`lm9_opencode_ui::toast::split`) inside the split `wasm32` `composer_guards` chunk.
 //!
 //! The toast hook installer is intentionally not referenced here: `load_composer_guards_module`
 //! (`#[rune::split("composer_guards")]`) captures the chunk-resident installer via
@@ -11,7 +11,7 @@ use std::any::Any;
 use std::cell::RefCell;
 use std::sync::{Arc, OnceLock};
 
-use opencode_ui::toast;
+use lm9_opencode_ui::toast;
 use rune::{Tracked, Tx, Waker};
 use session_view::compaction::{self, TurnNoticesLoadState};
 

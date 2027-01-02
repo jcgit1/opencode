@@ -1,36 +1,36 @@
-import type { FileSystem } from "@opencode/core/filesystem"
+import type { FileSystem } from "@lm9opencode/core/filesystem"
 import { describe, expect } from "bun:test"
 import path from "path"
 import { chmod, mkdir, readdir, rm, symlink } from "fs/promises"
 import { Cause, Context, Deferred, Duration, Effect, Exit, Fiber, Layer, LayerMap, Queue } from "effect"
-import { Worktree } from "@opencode/schema/worktree"
-import { Workspace } from "@opencode/schema/workspace"
+import { Worktree } from "@lm9opencode/schema/worktree"
+import { Workspace } from "@lm9opencode/schema/workspace"
 import { asc } from "drizzle-orm"
-import { Automation } from "@opencode/schema/automation"
-import { AutomationTable } from "@opencode/core/automation/sql"
-import { Bus } from "@opencode/core/bus"
-import { Config } from "@opencode/core/config"
-import { Database } from "@opencode/core/database/database"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Instance } from "@opencode/core/instance"
-import { Location } from "@opencode/core/location"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
+import { Automation } from "@lm9opencode/schema/automation"
+import { AutomationTable } from "@lm9opencode/core/automation/sql"
+import { Bus } from "@lm9opencode/core/bus"
+import { Config } from "@lm9opencode/core/config"
+import { Database } from "@lm9opencode/core/database/database"
+import { AppNodeBuilder } from "@lm9opencode/core/effect/app-node-builder"
+import { Instance } from "@lm9opencode/core/instance"
+import { Location } from "@lm9opencode/core/location"
+import { LocationServiceMap } from "@lm9opencode/core/location-service-map"
 import { makeLocationServiceMap } from "./fixture/location-service-map"
-import type { LocationServices } from "@opencode/core/location-services"
-import { Project } from "@opencode/core/project"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Session } from "@opencode/core/session"
-import { SessionEvent } from "@opencode/core/session/event"
-import { SessionExecution } from "@opencode/core/session/execution"
-import { SessionMessage } from "@opencode/core/session/message"
-import { SessionModelTransport } from "@opencode/core/session/model-transport"
-import { SessionMove } from "@opencode/core/session/move"
-import { SessionProjector } from "@opencode/core/session/projector"
-import { SessionRunner } from "@opencode/core/session/runner/index"
-import { SessionStore } from "@opencode/core/session/store"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
-import { Global } from "@opencode/util/global"
+import type { LocationServices } from "@lm9opencode/core/location-services"
+import { Project } from "@lm9opencode/core/project"
+import { AbsolutePath } from "@lm9opencode/core/schema"
+import { Session } from "@lm9opencode/core/session"
+import { SessionEvent } from "@lm9opencode/core/session/event"
+import { SessionExecution } from "@lm9opencode/core/session/execution"
+import { SessionMessage } from "@lm9opencode/core/session/message"
+import { SessionModelTransport } from "@lm9opencode/core/session/model-transport"
+import { SessionMove } from "@lm9opencode/core/session/move"
+import { SessionProjector } from "@lm9opencode/core/session/projector"
+import { SessionRunner } from "@lm9opencode/core/session/runner/index"
+import { SessionStore } from "@lm9opencode/core/session/store"
+import { LayerNode } from "@lm9opencode/util/effect/layer-node"
+import { makeGlobalNode } from "@lm9opencode/util/effect/app-node"
+import { Global } from "@lm9opencode/util/global"
 import { tempGlobalLayer } from "./fixture/global"
 import { offlineModels } from "./fixture/models"
 import { tmpdirScoped } from "./fixture/tmpdir"
@@ -239,7 +239,7 @@ describe("Session.move", () => {
           yield* Effect.promise(() => Promise.all([mkdir(source), mkdir(destination)]))
           if (broken)
             yield* Effect.promise(() =>
-              Bun.write(path.join(source, "opencode.json"), JSON.stringify({ instructions: ["{file:.}"] })),
+              Bun.write(path.join(source, "lm9-opencode.json"), JSON.stringify({ instructions: ["{file:.}"] })),
             )
           const session = yield* Session.Service
           const execution = yield* SessionExecution.Service
@@ -316,7 +316,7 @@ describe("Session.move", () => {
           const destination = AbsolutePath.make(path.join(tmp.path, "destination"))
           yield* Effect.promise(() => Promise.all([mkdir(source.directory), mkdir(destination)]))
           const config = JSON.stringify({ instructions: ["{file:.}"] })
-          if (!broken) yield* Effect.promise(() => Bun.write(path.join(source.directory, "opencode.json"), config))
+          if (!broken) yield* Effect.promise(() => Bun.write(path.join(source.directory, "lm9-opencode.json"), config))
           const selectedID = Session.ID.create()
           const replacements: LayerNode.Replacements = [
             Global.node.replace(tempGlobalLayer),

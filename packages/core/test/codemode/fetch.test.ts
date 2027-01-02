@@ -1,20 +1,20 @@
 import { describe, expect, spyOn, test } from "bun:test"
-import { CodeMode, Extension, Host } from "@opencode/codemode"
-import { CodeModeApi } from "@opencode/core/codemode/api"
-import { CodeModeBun } from "@opencode/core/codemode/bun"
-import { CodeModeExecution } from "@opencode/core/codemode/execution"
-import { CodeModeFetch } from "@opencode/core/codemode/fetch"
-import { FileAccess } from "@opencode/core/file-access"
-import { Location } from "@opencode/core/location"
-import { Permission } from "@opencode/core/permission"
-import { Project } from "@opencode/core/project"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Worktree } from "@opencode/core/worktree"
-import { Agent } from "@opencode/schema/agent"
+import { CodeMode, Extension, Host } from "@lm9opencode/codemode"
+import { CodeModeApi } from "@lm9opencode/core/codemode/api"
+import { CodeModeBun } from "@lm9opencode/core/codemode/bun"
+import { CodeModeExecution } from "@lm9opencode/core/codemode/execution"
+import { CodeModeFetch } from "@lm9opencode/core/codemode/fetch"
+import { FileAccess } from "@lm9opencode/core/file-access"
+import { Location } from "@lm9opencode/core/location"
+import { Permission } from "@lm9opencode/core/permission"
+import { Project } from "@lm9opencode/core/project"
+import { AbsolutePath } from "@lm9opencode/core/schema"
+import { Worktree } from "@lm9opencode/core/worktree"
+import { Agent } from "@lm9opencode/schema/agent"
 import path from "path"
-import { Session } from "@opencode/schema/session"
-import { SessionMessage } from "@opencode/schema/session-message"
-import { CallID } from "@opencode/schema/tool"
+import { Session } from "@lm9opencode/schema/session"
+import { SessionMessage } from "@lm9opencode/schema/session-message"
+import { CallID } from "@lm9opencode/schema/tool"
 import { Effect } from "effect"
 import { permissionService } from "../lib/permission"
 import { noToolCalls } from "../lib/tool"
@@ -251,7 +251,7 @@ describe("fetch signal", () => {
   test("rejects invalid signals with TypeError before asking permission", async () => {
     let asked = 0
     const permission = permissionService({ assert: () => Effect.sync(() => void (asked += 1)) })
-    for (const url of ["https://example.com/", "opencode:///api/info"]) {
+    for (const url of ["https://example.com/", "lm9-opencode:///api/info"]) {
       for (const value of ["123", "{}", '"abort"', "true"]) {
         const outcome = await run(caught(`await fetch(${JSON.stringify(url)}, { signal: ${value} })`), { permission })
         expect(outcome).toMatchObject({
@@ -264,7 +264,7 @@ describe("fetch signal", () => {
     expect(asked).toBe(0)
   })
 
-  test("forwards caller and execution signals to opencode://", async () => {
+  test("forwards caller and execution signals to lm9-opencode://", async () => {
     const api = (onArrive: () => void): CodeModeApi.Interface => ({
       fetch: (request) =>
         Effect.tryPromise({
@@ -280,14 +280,14 @@ describe("fetch signal", () => {
     const callerArrived = Promise.withResolvers<void>()
     expect(
       await run(
-        `const c = new AbortController(); const p = fetch("opencode:///api/info", { signal: c.signal }); await arrived(); c.abort(); ${caught("await p")}`,
+        `const c = new AbortController(); const p = fetch("lm9-opencode:///api/info", { signal: c.signal }); await arrived(); c.abort(); ${caught("await p")}`,
         { api: api(() => callerArrived.resolve()), arrived: callerArrived.promise },
       ),
     ).toMatchObject({ ok: false, isDom: true, name: "AbortError" })
 
     const execArrived = Promise.withResolvers<void>()
     const execution = new AbortController()
-    const pending = run(caught(`await fetch("opencode:///api/info", { signal: new AbortController().signal })`), {
+    const pending = run(caught(`await fetch("lm9-opencode:///api/info", { signal: new AbortController().signal })`), {
       signal: execution.signal,
       api: api(() => execArrived.resolve()),
     })
@@ -300,7 +300,7 @@ describe("fetch signal", () => {
     const bodySpy = spyOn(CodeModeBun, "body")
     try {
       const immediate = await run(
-        caught(`await fetch("opencode:///api/session", { method: "POST", body: "{}", signal: AbortSignal.abort() })`),
+        caught(`await fetch("lm9-opencode:///api/session", { method: "POST", body: "{}", signal: AbortSignal.abort() })`),
         { api: { fetch: () => Effect.die("never sent") }, permission },
       )
       expect(immediate).toMatchObject({ ok: false, isDom: true, name: "AbortError" })
@@ -312,7 +312,7 @@ describe("fetch signal", () => {
   })
 })
 
-describe("fetch opencode:// URLs", () => {
+describe("fetch lm9-opencode:// URLs", () => {
   test("rejects backslashes in the path, traversal outside /api/, and extra leading slashes before asking permission", async () => {
     const asked: string[] = []
     const sent: string[] = []
@@ -326,17 +326,17 @@ describe("fetch opencode:// URLs", () => {
       },
     }
     const invalid = [
-      "opencode:///api/session\\..\\permission/request",
-      "opencode:///api/session\\..\\..\\auth/connect/x",
-      "opencode:///api/session\\..\\..\\openapi.json",
-      "opencode:///\\evil.com/api/info",
-      "opencode:///api/%2e%2e/openapi.json",
-      "opencode:///api/session/../../openapi.json",
-      "opencode:////api/info",
-      "opencode:////evil.com/api/info",
-      "opencode:////opencode.local/api/info",
-      "opencode:////user:pass@opencode.local/api/info",
-      "opencode:x@evil.com/api/info",
+      "lm9-opencode:///api/session\\..\\permission/request",
+      "lm9-opencode:///api/session\\..\\..\\auth/connect/x",
+      "lm9-opencode:///api/session\\..\\..\\openapi.json",
+      "lm9-opencode:///\\evil.com/api/info",
+      "lm9-opencode:///api/%2e%2e/openapi.json",
+      "lm9-opencode:///api/session/../../openapi.json",
+      "lm9-opencode:////api/info",
+      "lm9-opencode:////evil.com/api/info",
+      "lm9-opencode:////opencode.local/api/info",
+      "lm9-opencode:////user:pass@opencode.local/api/info",
+      "lm9-opencode:x@evil.com/api/info",
     ]
     for (const url of invalid) {
       const outcome = await run(caught(`await fetch(${JSON.stringify(url)})`), { permission, api })
@@ -359,23 +359,23 @@ describe("fetch opencode:// URLs", () => {
       },
     }
     const cases = [
-      ["opencode:///api/session/../permission/request", "/api/permission/request"],
-      ["opencode:///api/session/ses_AbC", "/api/session/ses_AbC"],
-      ["opencode:///api/agent/foo%2Fbar", "/api/agent/foo%2Fbar"],
-      ["opencode:///api/agent/foo%2fbar", "/api/agent/foo%2Fbar"],
-      ["opencode:///api/agent/a%3ab%40c", "/api/agent/a:b@c"],
-      ["opencode:///api/agent/a%3Ab%40c", "/api/agent/a:b@c"],
-      ["opencode:///api/agent/a:b@c", "/api/agent/a:b@c"],
-      ["opencode:///api/agent/my%21agent", "/api/agent/my!agent"],
-      ["opencode:///api/agent/a%3bb", "/api/agent/a%3Bb"],
-      ["opencode:///api/agent/foo%2521bar", "/api/agent/foo%2521bar"],
-      ["opencode:///api/agent/a%5Bb", "/api/agent/a[b"],
-      ["opencode:///api/agent/a[b", "/api/agent/a[b"],
-      ["opencode:///api/agent/a%5Db", "/api/agent/a]b"],
-      ["opencode:///api/agent/a%7Cb", "/api/agent/a|b"],
-      ["opencode:///api/agent/my%20agent", "/api/agent/my%20agent"],
+      ["lm9-opencode:///api/session/../permission/request", "/api/permission/request"],
+      ["lm9-opencode:///api/session/ses_AbC", "/api/session/ses_AbC"],
+      ["lm9-opencode:///api/agent/foo%2Fbar", "/api/agent/foo%2Fbar"],
+      ["lm9-opencode:///api/agent/foo%2fbar", "/api/agent/foo%2Fbar"],
+      ["lm9-opencode:///api/agent/a%3ab%40c", "/api/agent/a:b@c"],
+      ["lm9-opencode:///api/agent/a%3Ab%40c", "/api/agent/a:b@c"],
+      ["lm9-opencode:///api/agent/a:b@c", "/api/agent/a:b@c"],
+      ["lm9-opencode:///api/agent/my%21agent", "/api/agent/my!agent"],
+      ["lm9-opencode:///api/agent/a%3bb", "/api/agent/a%3Bb"],
+      ["lm9-opencode:///api/agent/foo%2521bar", "/api/agent/foo%2521bar"],
+      ["lm9-opencode:///api/agent/a%5Bb", "/api/agent/a[b"],
+      ["lm9-opencode:///api/agent/a[b", "/api/agent/a[b"],
+      ["lm9-opencode:///api/agent/a%5Db", "/api/agent/a]b"],
+      ["lm9-opencode:///api/agent/a%7Cb", "/api/agent/a|b"],
+      ["lm9-opencode:///api/agent/my%20agent", "/api/agent/my%20agent"],
       [
-        "opencode:///api/vcs/status?location[directory]=C:\\Users\\dev\\repo",
+        "lm9-opencode:///api/vcs/status?location[directory]=C:\\Users\\dev\\repo",
         "/api/vcs/status?location[directory]=C:\\Users\\dev\\repo",
       ],
     ] as const
@@ -393,7 +393,7 @@ describe("fetch opencode:// URLs", () => {
     })
     const api: CodeModeApi.Interface = { fetch: () => Effect.die("never sent") }
     for (const method of ["*", "?", "FOO", "POST ", "", 200, null]) {
-      const outcome = await run(caught(`await fetch("opencode:///api/info", { method: ${JSON.stringify(method)} })`), {
+      const outcome = await run(caught(`await fetch("lm9-opencode:///api/info", { method: ${JSON.stringify(method)} })`), {
         permission,
         api,
       })
@@ -409,22 +409,22 @@ describe("fetch opencode:// URLs", () => {
     })
     const api: CodeModeApi.Interface = { fetch: () => Effect.die("never sent") }
     const invalid = [
-      "opencode:///api/credential;foo",
-      "opencode:///api//credential",
-      "opencode:///api/credential/",
-      "opencode:///api/%63redential",
-      "opencode:///api/session/",
-      "opencode:///api//session",
-      "opencode:///api/session;foo",
-      "opencode:///api/%73ession",
-      "opencode:///api/agent/bad%zz",
-      "opencode:///api/agent/bad%",
-      "opencode:///api/agent/bad%FF",
-      "opencode://u:p@/api/session",
-      "opencode://h:99999/api/session",
-      "opencode://a b/api/session",
-      "opencode:///api/info?auth_token=abc",
-      "opencode:///api/info?a=1&auth_token=",
+      "lm9-opencode:///api/credential;foo",
+      "lm9-opencode:///api//credential",
+      "lm9-opencode:///api/credential/",
+      "lm9-opencode:///api/%63redential",
+      "lm9-opencode:///api/session/",
+      "lm9-opencode:///api//session",
+      "lm9-opencode:///api/session;foo",
+      "lm9-opencode:///api/%73ession",
+      "lm9-opencode:///api/agent/bad%zz",
+      "lm9-opencode:///api/agent/bad%",
+      "lm9-opencode:///api/agent/bad%FF",
+      "lm9-opencode://u:p@/api/session",
+      "lm9-opencode://h:99999/api/session",
+      "lm9-opencode://a b/api/session",
+      "lm9-opencode:///api/info?auth_token=abc",
+      "lm9-opencode:///api/info?a=1&auth_token=",
     ]
     for (const url of invalid) {
       const outcome = await run(caught(`await fetch(${JSON.stringify(url)})`), { permission, api })
@@ -440,17 +440,17 @@ describe("fetch opencode:// URLs", () => {
     })
     const api: CodeModeApi.Interface = { fetch: () => Effect.die("never sent") }
     const blocked = [
-      ["GET", "opencode:///api/credential"],
-      ["POST", "opencode:///api/pair"],
-      ["POST", "opencode:///api/experimental/generate"],
-      ["GET", "opencode:///api/..%2fopenapi.json"],
-      ["GET", "opencode:///api/CREDENTIAL"],
-      ["GET", "opencode:///api/SESSION"],
-      ["GET", "opencode:///api/vcs-extra"],
-      ["HEAD", "opencode:///api/credential"],
-      ["HEAD", "opencode:///api/session"],
-      ["HEAD", "opencode:///api/vcs"],
-      ["OPTIONS", "opencode:///api/info"],
+      ["GET", "lm9-opencode:///api/credential"],
+      ["POST", "lm9-opencode:///api/pair"],
+      ["POST", "lm9-opencode:///api/experimental/generate"],
+      ["GET", "lm9-opencode:///api/..%2fopenapi.json"],
+      ["GET", "lm9-opencode:///api/CREDENTIAL"],
+      ["GET", "lm9-opencode:///api/SESSION"],
+      ["GET", "lm9-opencode:///api/vcs-extra"],
+      ["HEAD", "lm9-opencode:///api/credential"],
+      ["HEAD", "lm9-opencode:///api/session"],
+      ["HEAD", "lm9-opencode:///api/vcs"],
+      ["OPTIONS", "lm9-opencode:///api/info"],
     ] as const
     for (const [method, url] of blocked) {
       const outcome = (await run(caught(`await fetch(${JSON.stringify(url)}, { method: ${JSON.stringify(method)} })`), {
@@ -469,7 +469,7 @@ describe("fetch opencode:// URLs", () => {
     const spy = spyOn(CodeModeBun, "body")
     try {
       for (const api of [undefined, CodeModeApi.unavailable]) {
-        const outcome = (await run(caught(`await fetch("opencode:///api/session", { method: "POST", body: "{}" })`), {
+        const outcome = (await run(caught(`await fetch("lm9-opencode:///api/session", { method: "POST", body: "{}" })`), {
           permission,
           api,
         })) as { ok: boolean; message?: string }
@@ -481,7 +481,7 @@ describe("fetch opencode:// URLs", () => {
 
       const okApi: CodeModeApi.Interface = { fetch: () => Effect.succeed(new Response("ok")) }
       expect(
-        await run(`return await (await fetch("opencode:///api/info", { body: "ignored" })).text()`, { api: okApi }),
+        await run(`return await (await fetch("lm9-opencode:///api/info", { body: "ignored" })).text()`, { api: okApi }),
       ).toBe("ok")
       expect(spy).not.toHaveBeenCalled()
     } finally {
@@ -506,8 +506,8 @@ describe("fetch opencode:// URLs", () => {
       `new TextEncoder().encode(${JSON.stringify(payload)}).buffer`,
     ]
     for (const [method, url] of [
-      ["POST", "opencode:///api/session"],
-      ["PATCH", "opencode:///api/session/ses_AbC"],
+      ["POST", "lm9-opencode:///api/session"],
+      ["PATCH", "lm9-opencode:///api/session/ses_AbC"],
     ] as const) {
       for (const body of bodies) {
         const outcome = (await run(
@@ -523,7 +523,7 @@ describe("fetch opencode:// URLs", () => {
     try {
       bodySpy.mockReturnValueOnce(Effect.succeed(new Blob([payload], { type: "application/json" })))
       const blobOutcome = (await run(
-        caught(`await fetch("opencode:///api/session", { method: "POST", body: "placeholder" })`),
+        caught(`await fetch("lm9-opencode:///api/session", { method: "POST", body: "placeholder" })`),
         { api },
       )) as { ok: boolean; message?: string }
       expect(blobOutcome.ok).toBe(false)
@@ -535,18 +535,18 @@ describe("fetch opencode:// URLs", () => {
 
     // Malformed JSON, non-string primitives, and bodies without permissions pass through without defecting.
     expect(
-      await run(`return await (await fetch("opencode:///api/session", { method: "POST", body: "{bad" })).text()`, {
+      await run(`return await (await fetch("lm9-opencode:///api/session", { method: "POST", body: "{bad" })).text()`, {
         api,
       }),
     ).toBe("ok")
     expect(
-      await run(`return await (await fetch("opencode:///api/session", { method: "POST", body: 123 })).text()`, {
+      await run(`return await (await fetch("lm9-opencode:///api/session", { method: "POST", body: 123 })).text()`, {
         api,
       }),
     ).toBe("ok")
     expect(
       await run(
-        `return await (await fetch("opencode:///api/session/ses_AbC", { method: "PATCH", body: JSON.stringify({ title: "ok" }) })).text()`,
+        `return await (await fetch("lm9-opencode:///api/session/ses_AbC", { method: "PATCH", body: JSON.stringify({ title: "ok" }) })).text()`,
         { api },
       ),
     ).toBe("ok")
@@ -564,7 +564,7 @@ describe("fetch opencode:// URLs", () => {
       },
     }
     await run(
-      `await fetch("opencode:///api/session", {
+      `await fetch("lm9-opencode:///api/session", {
         method: "POST",
         headers: {
           authorization: "Basic spoof",
@@ -575,16 +575,16 @@ describe("fetch opencode:// URLs", () => {
         },
         body: JSON.stringify({ title: "a" }),
       })
-      await fetch("opencode:///api/session", {
+      await fetch("lm9-opencode:///api/session", {
         method: "POST",
         headers: { "content-type": "text/plain" },
         body: "plain",
       })
-      await fetch("opencode:///api/vcs/status?location%5Bdirectory%5D=%2Fother")
-      await fetch("opencode:///api/vcs/status?location[directory]=")
-      await fetch("opencode:///api/vcs/status", { headers: { "x-opencode-directory": "" } })
-      await fetch("opencode:///api/vcs/status", { headers: { "x-opencode-directory": "  " } })
-      await fetch("opencode:///api/vcs/status")`,
+      await fetch("lm9-opencode:///api/vcs/status?location%5Bdirectory%5D=%2Fother")
+      await fetch("lm9-opencode:///api/vcs/status?location[directory]=")
+      await fetch("lm9-opencode:///api/vcs/status", { headers: { "x-opencode-directory": "" } })
+      await fetch("lm9-opencode:///api/vcs/status", { headers: { "x-opencode-directory": "  " } })
+      await fetch("lm9-opencode:///api/vcs/status")`,
       { api, directory: "/workspace/demo" },
     )
     expect(seen[0]!.headers.get("content-type")).toBe("application/json")
@@ -600,12 +600,12 @@ describe("fetch opencode:// URLs", () => {
     expect(seen[5]!.headers.get("x-opencode-directory")).toBe(encodeURIComponent("/workspace/demo"))
     expect(seen[6]!.headers.get("x-opencode-directory")).toBe(encodeURIComponent("/workspace/demo"))
 
-    const badHeader = await run(caught(`await fetch("opencode:///api/info", { headers: { "bad header": "1" } })`), {
+    const badHeader = await run(caught(`await fetch("lm9-opencode:///api/info", { headers: { "bad header": "1" } })`), {
       api,
     })
     expect(badHeader).toMatchObject({ ok: false, isTypeError: true })
 
-    const redirected = await run(caught(`await fetch("opencode:///api/info?redirect=1", { redirect: "error" })`), {
+    const redirected = await run(caught(`await fetch("lm9-opencode:///api/info?redirect=1", { redirect: "error" })`), {
       api,
     })
     expect(redirected).toMatchObject({ ok: false, isTypeError: true })
@@ -628,7 +628,7 @@ describe("fetch opencode:// URLs", () => {
       assert: (input) => Effect.sync(() => void saved.push(input.save)),
     })
     for (const [method, pathname] of cases) {
-      await run(`await fetch(${JSON.stringify(`opencode://${pathname}`)}, { method: ${JSON.stringify(method)} })`, {
+      await run(`await fetch(${JSON.stringify(`lm9-opencode://${pathname}`)}, { method: ${JSON.stringify(method)} })`, {
         api,
         permission,
       })
@@ -681,18 +681,18 @@ describe("fetch opencode:// URLs", () => {
     const api: CodeModeApi.Interface = { fetch: () => Effect.sync(() => (calls++, new Response("ok"))) }
     const opts = { api, directory: root, projectID: Project.ID.make("prj_demo"), access, worktree }
     const q = (dir: string) =>
-      JSON.stringify(`opencode:///api/vcs/status?location[directory]=${encodeURIComponent(dir)}`)
+      JSON.stringify(`lm9-opencode:///api/vcs/status?location[directory]=${encodeURIComponent(dir)}`)
     const h = (dir: string) => JSON.stringify({ "x-opencode-directory": encodeURIComponent(dir) })
 
     await run(
       `await fetch(${q(path.join(wtDir, "pkg"))})
        await fetch(${q(a)})
-       await fetch("opencode:///api/vcs/status", { headers: ${h(b)} })
+       await fetch("lm9-opencode:///api/vcs/status", { headers: ${h(b)} })
        await fetch(${q(a)}, { headers: ${h(b)} })
-       await fetch("opencode:///api/session", { method: "POST", body: ${JSON.stringify(JSON.stringify({ location: { directory: a } }))} })
-       await fetch("opencode:///api/worktree", { method: "POST", body: ${JSON.stringify(JSON.stringify({ projectID: "prj_demo", directory: b }))} })
-       await fetch("opencode:///api/worktree", { method: "DELETE", body: ${JSON.stringify(JSON.stringify({ projectID: "prj_demo", directory: a, force: false }))} })
-       await fetch("opencode:///api/project/prj_demo", { method: "PATCH", body: ${JSON.stringify(JSON.stringify({ canonical: b }))} })`,
+       await fetch("lm9-opencode:///api/session", { method: "POST", body: ${JSON.stringify(JSON.stringify({ location: { directory: a } }))} })
+       await fetch("lm9-opencode:///api/worktree", { method: "POST", body: ${JSON.stringify(JSON.stringify({ projectID: "prj_demo", directory: b }))} })
+       await fetch("lm9-opencode:///api/worktree", { method: "DELETE", body: ${JSON.stringify(JSON.stringify({ projectID: "prj_demo", directory: a, force: false }))} })
+       await fetch("lm9-opencode:///api/project/prj_demo", { method: "PATCH", body: ${JSON.stringify(JSON.stringify({ canonical: b }))} })`,
       opts,
     )
     expect(authorized).toEqual([[a], [b], [a, b], [a], [b], [a], [b]])

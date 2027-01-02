@@ -7,27 +7,27 @@ import { Duration, Effect, Fiber, Layer, PlatformError, Sink, Stream } from "eff
 import { ChildProcessSpawner } from "effect/process"
 import { ExitCode, makeHandle, ProcessId } from "effect/process/ChildProcessSpawner"
 import { TestClock } from "effect/testing"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { ArtifactTable } from "@opencode/core/artifact/sql"
-import { Bus } from "@opencode/core/bus"
-import { Artifact } from "@opencode/schema/artifact"
-import { PermissionSaved } from "@opencode/schema/permission-saved"
-import { Worktree } from "@opencode/schema/worktree"
-import { Database } from "@opencode/core/database/database"
-import { WorkspaceConnector } from "@opencode/core/environment/workspace-connector"
-import { Location } from "@opencode/core/location"
-import { PermissionTable } from "@opencode/core/permission/sql"
-import { Project } from "@opencode/core/project"
-import { ProjectSchema } from "@opencode/core/project/schema"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { AbsolutePath, RelativePath } from "@opencode/core/schema"
-import { Session } from "@opencode/core/session"
-import { SessionProjector } from "@opencode/core/session/projector"
-import { SessionTable } from "@opencode/core/session/sql"
-import { Workspace } from "@opencode/core/workspace"
-import { Global } from "@opencode/util/global"
-import { Hash } from "@opencode/util/hash"
+import { AppNodeBuilder } from "@lm9opencode/core/effect/app-node-builder"
+import { LayerNode } from "@lm9opencode/util/effect/layer-node"
+import { ArtifactTable } from "@lm9opencode/core/artifact/sql"
+import { Bus } from "@lm9opencode/core/bus"
+import { Artifact } from "@lm9opencode/schema/artifact"
+import { PermissionSaved } from "@lm9opencode/schema/permission-saved"
+import { Worktree } from "@lm9opencode/schema/worktree"
+import { Database } from "@lm9opencode/core/database/database"
+import { WorkspaceConnector } from "@lm9opencode/core/environment/workspace-connector"
+import { Location } from "@lm9opencode/core/location"
+import { PermissionTable } from "@lm9opencode/core/permission/sql"
+import { Project } from "@lm9opencode/core/project"
+import { ProjectSchema } from "@lm9opencode/core/project/schema"
+import { ProjectTable } from "@lm9opencode/core/project/sql"
+import { AbsolutePath, RelativePath } from "@lm9opencode/core/schema"
+import { Session } from "@lm9opencode/core/session"
+import { SessionProjector } from "@lm9opencode/core/session/projector"
+import { SessionTable } from "@lm9opencode/core/session/sql"
+import { Workspace } from "@lm9opencode/core/workspace"
+import { Global } from "@lm9opencode/util/global"
+import { Hash } from "@lm9opencode/util/hash"
 import { initGit } from "./fixture/git"
 import { countingSpawner } from "./fixture/spawn"
 import { tmpdirScoped } from "./fixture/tmpdir"
@@ -514,7 +514,7 @@ describe("Project.resolve", () => {
     Effect.gen(function* () {
       const tmp = yield* tmpdirScoped()
       yield* Effect.promise(() => initRepo(tmp.path, { commit: true }))
-      yield* Effect.promise(() => Bun.write(path.join(tmp.path, ".git", "opencode"), "\u0000".repeat(40)))
+      yield* Effect.promise(() => Bun.write(path.join(tmp.path, ".git", "lm9-opencode"), "\u0000".repeat(40)))
       const project = yield* Project.Service
 
       const result = yield* project.resolve(abs(tmp.path))
@@ -574,7 +574,7 @@ describe("Project.resolve", () => {
     Effect.gen(function* () {
       const tmp = yield* tmpdirScoped()
       yield* Effect.promise(() => initRepo(tmp.path, { commit: true, remote: "git@github.com:owner/repo.git" }))
-      yield* Effect.promise(() => Bun.write(path.join(tmp.path, ".git", "opencode"), "old-id"))
+      yield* Effect.promise(() => Bun.write(path.join(tmp.path, ".git", "lm9-opencode"), "old-id"))
       const project = yield* Project.Service
 
       const result = yield* project.resolve(abs(tmp.path))
@@ -592,7 +592,7 @@ describe("Project.resolve", () => {
 
       yield* project.resolve(abs(tmp.path))
 
-      expect(yield* Effect.promise(() => Bun.file(path.join(tmp.path, ".git", "opencode")).exists())).toBe(false)
+      expect(yield* Effect.promise(() => Bun.file(path.join(tmp.path, ".git", "lm9-opencode")).exists())).toBe(false)
     }),
   )
 
@@ -668,7 +668,7 @@ describe("Project.resolve", () => {
         Effect.promise(() => $`rm -rf ${worktree}`.quiet().nothrow()).pipe(Effect.ignore),
       )
       yield* Effect.promise(() => initRepo(tmp.path, { commit: true, remote: "git@github.com:owner/repo.git" }))
-      yield* Effect.promise(() => Bun.write(path.join(tmp.path, ".git", "opencode"), "old-id"))
+      yield* Effect.promise(() => Bun.write(path.join(tmp.path, ".git", "lm9-opencode"), "old-id"))
       yield* Effect.promise(() => $`git worktree add ${worktree} -b test-${Date.now()}`.cwd(tmp.path).quiet())
       const project = yield* Project.Service
       const db = (yield* Database.Service).db
@@ -1043,9 +1043,9 @@ describe("Project.resolve", () => {
       const unborn = yield* tmpdirScoped()
       yield* Effect.promise(async () => {
         await initRepo(both.path, { commit: true, remote: "git@github.com:Acme/App.git" })
-        await Bun.write(path.join(both.path, ".git", "opencode"), "v1-cached-id")
+        await Bun.write(path.join(both.path, ".git", "lm9-opencode"), "v1-cached-id")
         await initRepo(v1Only.path, { commit: true, remote: "git@github.com:Beta/App.git" })
-        await Bun.write(path.join(v1Only.path, ".git", "opencode"), "v1-only-id")
+        await Bun.write(path.join(v1Only.path, ".git", "lm9-opencode"), "v1-only-id")
         await initRepo(unborn.path)
       })
       const bothRoot = yield* real(both.path)

@@ -7,9 +7,9 @@
 //! goes and the next queued request (or the composer with its draft) takes its place
 //! (`permission-machine.ts`).
 
-use opencode_i18n::t;
-use opencode_kit::model::{Pending, PermissionAutomation, PermissionInput, capitalize};
-use opencode_ui::focus::split_half;
+use lm9_opencode_i18n::t;
+use lm9_opencode_kit::model::{Pending, PermissionAutomation, PermissionInput, capitalize};
+use lm9_opencode_ui::focus::split_half;
 use rune::{Direction, El, TextStyle, Transition, Tx, col, el, icon, row, text};
 use rune_theme_opencode::icons as ic;
 
@@ -116,22 +116,22 @@ pub fn step(state: &mut QueueState, event: QueueEvent<'_>) -> bool {
 /// Desktop has none for `shell` (its key is still `bash`), so a command shows the tool's name.
 pub fn description(action: &str) -> Option<&'static str> {
     Some(match action {
-        "read" => opencode_i18n::t!("settings.permissions.tool.read.description"),
-        "edit" => opencode_i18n::t!("settings.permissions.tool.edit.description"),
-        "glob" => opencode_i18n::t!("settings.permissions.tool.glob.description"),
-        "grep" => opencode_i18n::t!("settings.permissions.tool.grep.description"),
-        "list" => opencode_i18n::t!("settings.permissions.tool.list.description"),
-        "bash" => opencode_i18n::t!("settings.permissions.tool.bash.description"),
-        "task" => opencode_i18n::t!("settings.permissions.tool.task.description"),
-        "skill" => opencode_i18n::t!("settings.permissions.tool.skill.description"),
-        "lsp" => opencode_i18n::t!("settings.permissions.tool.lsp.description"),
-        "todowrite" => opencode_i18n::t!("settings.permissions.tool.todowrite.description"),
-        "webfetch" => opencode_i18n::t!("settings.permissions.tool.webfetch.description"),
-        "websearch" => opencode_i18n::t!("settings.permissions.tool.websearch.description"),
+        "read" => lm9_opencode_i18n::t!("settings.permissions.tool.read.description"),
+        "edit" => lm9_opencode_i18n::t!("settings.permissions.tool.edit.description"),
+        "glob" => lm9_opencode_i18n::t!("settings.permissions.tool.glob.description"),
+        "grep" => lm9_opencode_i18n::t!("settings.permissions.tool.grep.description"),
+        "list" => lm9_opencode_i18n::t!("settings.permissions.tool.list.description"),
+        "bash" => lm9_opencode_i18n::t!("settings.permissions.tool.bash.description"),
+        "task" => lm9_opencode_i18n::t!("settings.permissions.tool.task.description"),
+        "skill" => lm9_opencode_i18n::t!("settings.permissions.tool.skill.description"),
+        "lsp" => lm9_opencode_i18n::t!("settings.permissions.tool.lsp.description"),
+        "todowrite" => lm9_opencode_i18n::t!("settings.permissions.tool.todowrite.description"),
+        "webfetch" => lm9_opencode_i18n::t!("settings.permissions.tool.webfetch.description"),
+        "websearch" => lm9_opencode_i18n::t!("settings.permissions.tool.websearch.description"),
         "external_directory" => {
-            opencode_i18n::t!("settings.permissions.tool.external_directory.description")
+            lm9_opencode_i18n::t!("settings.permissions.tool.external_directory.description")
         }
-        "doom_loop" => opencode_i18n::t!("settings.permissions.tool.doom_loop.description"),
+        "doom_loop" => lm9_opencode_i18n::t!("settings.permissions.tool.doom_loop.description"),
         _ => return None,
     })
 }
@@ -295,7 +295,7 @@ fn permission_card_frame(
     fade: rune::Transition,
 ) -> El {
     let queue_counter = (total > 1)
-        .then(|| opencode_i18n::t!("rune.permission.queue", current = 1, total = total));
+        .then(|| lm9_opencode_i18n::t!("rune.permission.queue", current = 1, total = total));
     let heading = title.key("permission-title").shrink().min_w(0.0).wrap_anywhere();
     let mut prompt = row()
         .key("permission-prompt")
@@ -366,8 +366,8 @@ fn permission_card_frame(
         .children(header)
         .children(details)
         .child(footer);
-    if opencode_ui::glass::is_active() {
-        opencode_ui::glass::apply(card, opencode_ui::glass::GlassTier::Popover)
+    if lm9_opencode_ui::glass::is_active() {
+        lm9_opencode_ui::glass::apply(card, lm9_opencode_ui::glass::GlassTier::Popover)
     } else {
         card.fill(crate::composer::composer_fill(p))
             .box_shadow(Pal::ring_out(p.bg_base))
@@ -397,7 +397,7 @@ fn question(action: &str, count: usize) -> String {
         "edit" => t!("rune.permission.edit"),
         "external_directory" => t!("rune.permission.directory"),
         "webfetch" => t!("rune.permission.fetch"),
-        "opencode_api" => t!("rune.permission.api"),
+        "lm9_opencode_api" => t!("rune.permission.api"),
         "websearch" => t!("rune.permission.search"),
         "glob" => t!("rune.permission.glob"),
         "grep" => t!("rune.permission.grep"),
@@ -426,14 +426,14 @@ fn detail_row(p: &Pal, action: &str, index: usize, line: String, kind: Detail) -
         Detail::Summary => words.color(p.muted).dir(Direction::Auto),
         Detail::Text => words.dir(Direction::Auto),
         Detail::Argument => words.dir(Direction::Ltr),
-        Detail::Code => col().w_full().px(10.0).py(6.0).radius(6.0).fill(if opencode_ui::glass::is_active() { p.code_bg } else { p.bg_base })
+        Detail::Code => col().w_full().px(10.0).py(6.0).radius(6.0).fill(if lm9_opencode_ui::glass::is_active() { p.code_bg } else { p.bg_base })
             .box_shadow(Pal::ring_in(p.border))
             .child(words.font(CODE).dir(Direction::Ltr)),
         Detail::Target => {
             let glyph = match action {
                 "read" | "edit" => &ic::FILE_DOCUMENT,
                 "external_directory" | "list" => &ic::FOLDER,
-                "webfetch" | "opencode_api" => &ic::GLOBE,
+                "webfetch" | "lm9_opencode_api" => &ic::GLOBE,
                 "websearch" | "glob" | "grep" => &ic::MAGNIFYING_GLASS,
                 _ => return words.dir(Direction::Auto),
             };
@@ -577,7 +577,7 @@ fn build_permission_details(
 mod face_ops {
     use std::rc::Rc;
 
-    use opencode_kit::model::{AutomationTrigger, Pending};
+    use lm9_opencode_kit::model::{AutomationTrigger, Pending};
     use rune::{El, Tx};
     use rune_knobs::Knobs;
 
@@ -688,7 +688,7 @@ fn card_inner(
         s.build_scroller(p, "permission-script", vp, body)
     });
     let fade = || {
-        if s.reduced_motion() || opencode_ui::style::settled_software() {
+        if s.reduced_motion() || lm9_opencode_ui::style::settled_software() {
             Transition::none()
         } else {
             face_transition(s.knobs())

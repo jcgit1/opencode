@@ -10,7 +10,7 @@ import {
 import { compiled, project, type AnyTool, type ToolExecuteContext } from "./tool.js"
 
 /** The signal passed to a Promise call, which interrupts the call a moment after it aborts. */
-export const CallerSignal = Context.Reference<AbortSignal | undefined>("@opencode/ai/ToolRuntime/CallerSignal", {
+export const CallerSignal = Context.Reference<AbortSignal | undefined>("@lm9opencode/ai/ToolRuntime/CallerSignal", {
   defaultValue: () => undefined,
 })
 

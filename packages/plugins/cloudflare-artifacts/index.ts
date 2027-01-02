@@ -1,5 +1,5 @@
-import { Plugin, type Artifact } from "@opencode/plugin"
-import type { ArtifactProviderDefinition, ArtifactPublishInput } from "@opencode/plugin/promise/artifact"
+import { Plugin, type Artifact } from "@lm9opencode/plugin"
+import type { ArtifactProviderDefinition, ArtifactPublishInput } from "@lm9opencode/plugin/promise/artifact"
 
 export interface Options {
   readonly accountId: string
@@ -34,7 +34,7 @@ A folder without artifact.json is served as static files. For more, add an artif
 Deleting an artifact deletes its Worker only; its D1 databases, KV namespaces and R2 buckets stay in the account. A new Worker's URL can take a minute to answer.`
 
 export default Plugin.define({
-  id: "opencode.cloudflare-artifacts",
+  id: "lm9-opencode.cloudflare-artifacts",
   async setup(ctx) {
     const accountId = ctx.options.accountId ?? process.env.CLOUDFLARE_ACCOUNT_ID
     const apiToken = ctx.options.apiToken ?? process.env.CLOUDFLARE_API_TOKEN
@@ -47,7 +47,7 @@ export default Plugin.define({
 
 export function provider(options: Options): ArtifactProviderDefinition {
   const call = options.fetch ?? fetch
-  const prefix = options.prefix ?? "opencode"
+  const prefix = options.prefix ?? "lm9-opencode"
 
   const api = async <T>(signal: AbortSignal, method: string, path: string, body?: unknown): Promise<T> => {
     const form = body instanceof FormData

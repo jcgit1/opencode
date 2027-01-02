@@ -1,7 +1,7 @@
 //! Explicit side-column geometry hold across `Split <-> Expanded` flips and open/close slides,
 //! plus the corner-wedge mask and trailing toggle scrim rendered while sliding or resizing.
 
-use opencode_ui::palette::Pal;
+use lm9_opencode_ui::palette::Pal;
 use rune::{Anim, Curve, Easing, El, Transition, el};
 
 use crate::state::{OpenSnapshot, SideTransition};
@@ -265,7 +265,7 @@ pub(super) fn side_dim(
     let shown = col_open || sliding;
     let opacity = if col_open || (sliding && expanded) { 0.0 } else { 1.0 };
     let motion = if reduced || expanded || !shown {
-        opencode_ui::style::INSTANT
+        lm9_opencode_ui::style::INSTANT
     } else if col_open {
         OPEN_FADE
     } else {

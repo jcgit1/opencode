@@ -4,8 +4,8 @@ import { existsSync, readFileSync, realpathSync, statSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { Option, Schema } from "effect"
-import { containsDirectory } from "@opencode/util/path"
-import { importModule, resolveModule } from "@opencode/util/runtime-import"
+import { containsDirectory } from "@lm9opencode/util/path"
+import { importModule, resolveModule } from "@lm9opencode/util/runtime-import"
 
 export interface Target {
   readonly directory: string

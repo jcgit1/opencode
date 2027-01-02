@@ -1,20 +1,20 @@
 //! Zero-DOM streaming JSON decoder for `GET /api/command?location[directory]=…`, fixture
 //! `serde_json::Value` parsing, borrowed slot lookup keys, and heap byte accounting.
 //!
-//! Streams `(name, description)` directly from response bytes via `opencode_kit::json::from_slice`
+//! Streams `(name, description)` directly from response bytes via `lm9_opencode_kit::json::from_slice`
 //! while draining unread fields (`"template"`, `"hints"`, `"subtask"`, …) through
-//! `opencode_kit::json::lenient::StrictIgnored` so malformed JSON, out-of-range numbers, lone
+//! `lm9_opencode_kit::json::lenient::StrictIgnored` so malformed JSON, out-of-range numbers, lone
 //! UTF-16 surrogates, and last-duplicate-wins keys behave identically to `serde_json::Value`
 //! without building a DOM tree.
 
 use std::borrow::Borrow;
 use std::hash::{Hash, Hasher};
 
-use opencode_kit::json::__serde::de::{Deserialize, Deserializer, MapAccess, SeqAccess, Visitor};
-use opencode_kit::json::lenient::{
+use lm9_opencode_kit::json::__serde::de::{Deserialize, Deserializer, MapAccess, SeqAccess, Visitor};
+use lm9_opencode_kit::json::lenient::{
     KeyStr, StrictIgnored, StrictLenientString, lenient_arms, strict_drain_map, strict_drain_seq,
 };
-use opencode_kit::servers::ServerKey;
+use lm9_opencode_kit::servers::ServerKey;
 use rune::Chord;
 use serde_json::Value;
 
@@ -36,7 +36,7 @@ pub fn commands(v: &Value) -> Vec<Command> {
 /// Streams `(name, description)` entries from `/api/command` response bytes without allocating a
 /// `serde_json::Value` DOM or retaining `"template"` / `"hints"` payloads.
 pub(super) fn parse_commands_bytes(bytes: &[u8]) -> Result<Vec<Command>, String> {
-    opencode_kit::json::from_slice::<WireCommandsEnvelope>(bytes)
+    lm9_opencode_kit::json::from_slice::<WireCommandsEnvelope>(bytes)
         .map(|env| env.0)
         .map_err(|e| e.to_string())
 }
@@ -193,7 +193,7 @@ pub(super) fn commands_bytes(list: &[Command], cap: usize) -> usize {
         }))
 }
 
-pub(super) fn projection_bytes(list: &[Item], arena: &opencode_search::SearchArena) -> usize {
+pub(super) fn projection_bytes(list: &[Item], arena: &lm9_opencode_search::SearchArena) -> usize {
     let mut total = list
         .len()
         .saturating_mul(size_of::<Item>())

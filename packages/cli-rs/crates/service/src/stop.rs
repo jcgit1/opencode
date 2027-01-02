@@ -1,7 +1,7 @@
 //! Stops the registered service and waits for its process to exit.
 
-use opencode_api::transport::Transport;
-use opencode_local::registration::{self, Registration};
+use lm9_opencode_api::transport::Transport;
+use lm9_opencode_local::registration::{self, Registration};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::Duration;
@@ -40,7 +40,7 @@ pub enum Error {
     #[error("Server process {0} is still running")]
     StillRunning(u32),
     #[error(
-        "Process {pid} is not the OpenCode server registered in {}, so it was not stopped. Remove that file if the server is gone.",
+        "Process {pid} is not the LM9 OpenCode server registered in {}, so it was not stopped. Remove that file if the server is gone.",
         file.display()
     )]
     NotTheServer { pid: u32, file: PathBuf },
@@ -162,7 +162,7 @@ pub(crate) fn signal(pid: u32, signal: Signal) {
     #[cfg(windows)]
     {
         let _ = signal;
-        let _ = opencode_util::win::terminate(pid);
+        let _ = lm9_opencode_util::win::terminate(pid);
     }
 }
 
@@ -175,7 +175,7 @@ pub(crate) fn running(pid: u32) -> bool {
         .and_then(rustix::process::Pid::from_raw)
         .is_some_and(|pid| rustix::process::test_kill_process(pid).is_ok());
     #[cfg(windows)]
-    return opencode_util::win::process_alive(pid);
+    return lm9_opencode_util::win::process_alive(pid);
 }
 
 async fn stopped(pid: u32, poll: Poll) -> bool {
@@ -197,7 +197,7 @@ mod unix_tests {
     #[tokio::test]
     async fn replace_leaves_a_service_that_took_over_the_registration() {
         let mut newer = std::process::Command::new("sleep").arg("30").spawn().unwrap();
-        let file = std::env::temp_dir().join(format!("opencode-stop-replace-{}.json", std::process::id()));
+        let file = std::env::temp_dir().join(format!("lm9-opencode-stop-replace-{}.json", std::process::id()));
         let registration = |pid, version: &str| Registration {
             id: None,
             version: Some(version.into()),
@@ -206,7 +206,7 @@ mod unix_tests {
             password: None,
         };
         std::fs::write(&file, serde_json::to_string(&registration(newer.id(), "2.0.0")).unwrap()).unwrap();
-        let transport: Arc<dyn Transport> = Arc::new(opencode_api::transport::Reqwest::default());
+        let transport: Arc<dyn Transport> = Arc::new(lm9_opencode_api::transport::Reqwest::default());
         replace(transport, &file, &registration(1, "1.0.0"), Pty::Clear, Poll::default()).await.unwrap();
         assert!(newer.try_wait().unwrap().is_none() && file.exists());
         newer.kill().unwrap();
@@ -224,7 +224,7 @@ mod linux_tests {
     #[tokio::test]
     async fn a_registration_older_than_its_process_is_checked_with_the_service() {
         let mut child = std::process::Command::new("sleep").arg("30").spawn().unwrap();
-        let file = std::env::temp_dir().join(format!("opencode-stop-clock-{}.json", std::process::id()));
+        let file = std::env::temp_dir().join(format!("lm9-opencode-stop-clock-{}.json", std::process::id()));
         std::fs::write(&file, "{}").unwrap();
         let file_handle = std::fs::File::options().write(true).open(&file).unwrap();
         file_handle.set_modified(std::time::SystemTime::now() - Duration::from_secs(60)).unwrap();

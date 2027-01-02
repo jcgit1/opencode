@@ -10,7 +10,7 @@ Console предоставляет модели изображений чере�
 
 ```bash
 curl https://opencode.ai/inference/openai/v1/images/generations \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gpt-image-2.5-sunburst",
@@ -22,7 +22,7 @@ curl https://opencode.ai/inference/openai/v1/images/generations \
 ## Аутентификация
 
 Отправьте [личный API-ключ](/console/api#personal-api-keys) или [ключ сервисного аккаунта](/console/api#service-accounts)
-как токен Bearer. Модели изображений — платные OpenCode Models, оплата списывается с баланса рабочего пространства.
+как токен Bearer. Модели изображений — платные LM9 OpenCode Models, оплата списывается с баланса рабочего пространства.
 Подписка Go или бесплатный уровень их не покрывают.
 
 ```text
@@ -56,7 +56,7 @@ OpenAI и Google могут передавать ответ с изображе�
 
 ```bash
 curl -X POST "https://opencode.ai/inference/openai/v1/images/generations" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gpt-image-2.5-sunburst",
@@ -71,7 +71,7 @@ event: image_generation.partial_image
 data: {"type":"image_generation.partial_image","partial_image_index":0,"b64_json":"..."}
 
 event: image_generation.completed
-data: {"type":"image_generation.completed","b64_json":"...","output_format":"png","usage":{"input_tokens":20,"output_tokens":10,"total_tokens":30,"cost":1.00046,"opencode":{"billing_source":"balance","list_cost":1.00046,"tokens":{"input":20,"output":10,"reasoning":0,"cache_read":0,"cache_write_5m":0,"cache_write_1h":0}}}}
+data: {"type":"image_generation.completed","b64_json":"...","output_format":"png","usage":{"input_tokens":20,"output_tokens":10,"total_tokens":30,"cost":1.00046,"lm9-opencode":{"billing_source":"balance","list_cost":1.00046,"tokens":{"input":20,"output":10,"reasoning":0,"cache_read":0,"cache_write_5m":0,"cache_write_1h":0}}}}
 ```
 
 Редактирование вместо этого передаёт поток `image_edit.partial_image` и `image_edit.completed`.
@@ -81,7 +81,7 @@ data: {"type":"image_generation.completed","b64_json":"...","output_format":"png
 
 ```bash
 curl -X POST "https://opencode.ai/inference/google/v1beta/models/gemini-nano-banana-3:streamGenerateContent" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "contents": [{ "role": "user", "parts": [{ "text": "A paper-plane icon on a blue background" }] }],
@@ -92,7 +92,7 @@ curl -X POST "https://opencode.ai/inference/google/v1beta/models/gemini-nano-ban
 ```text
 data: {"candidates":[{"content":{"parts":[{"inlineData":{"mimeType":"image/png","data":"..."}}]}}]}
 data: {"candidates":[{"finishReason":"STOP","content":{"parts":[{"inlineData":{"mimeType":"image/png","data":"..."}}]}}]}
-data: {"usageMetadata":{"promptTokenCount":7,"candidatesTokenCount":1667,"totalTokenCount":1674,"candidatesTokensDetails":[{"modality":"IMAGE","tokenCount":1667}],"cost":0.0500205,"opencode":{"billing_source":"balance","list_cost":0.0500205,"tokens":{"input":7,"output":1667,"reasoning":0,"cache_read":0,"cache_write_5m":0,"cache_write_1h":0}}}}
+data: {"usageMetadata":{"promptTokenCount":7,"candidatesTokenCount":1667,"totalTokenCount":1674,"candidatesTokensDetails":[{"modality":"IMAGE","tokenCount":1667}],"cost":0.0500205,"lm9-opencode":{"billing_source":"balance","list_cost":0.0500205,"tokens":{"input":7,"output":1667,"reasoning":0,"cache_read":0,"cache_write_5m":0,"cache_write_1h":0}}}}
 ```
 
 Событие завершения или последний фрагмент Google также содержит поля оплаты, описанные в разделе [Оплата](#billing).
@@ -107,7 +107,7 @@ data: {"usageMetadata":{"promptTokenCount":7,"candidatesTokenCount":1667,"totalT
 
 ```bash
 curl -X POST "https://opencode.ai/inference/openai/v1/images/generations" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gpt-image-2.5-sunburst",
@@ -143,7 +143,7 @@ curl -X POST "https://opencode.ai/inference/openai/v1/images/generations" \
     "output_tokens": 4160,
     "total_tokens": 4172,
     "cost": 1.124896,
-    "opencode": {
+    "lm9-opencode": {
       "billing_source": "balance",
       "list_cost": 1.124896,
       "tokens": {
@@ -169,7 +169,7 @@ curl -X POST "https://opencode.ai/inference/openai/v1/images/generations" \
 
 ```bash
 curl -X POST "https://opencode.ai/inference/openai/v1/images/edits" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -F model=gpt-image-2.5-sunburst \
   -F "image[]=@living-room.png" \
   -F "mask=@window-mask.png" \
@@ -190,7 +190,7 @@ curl -X POST "https://opencode.ai/inference/openai/v1/images/edits" \
 
 ```bash
 curl -X POST "https://opencode.ai/inference/google/v1beta/models/gemini-nano-banana-3:generateContent" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "contents": [{ "role": "user", "parts": [{ "text": "A paper-plane icon on a blue background" }] }],
@@ -239,7 +239,7 @@ curl -X POST "https://opencode.ai/inference/google/v1beta/models/gemini-nano-ban
     "totalTokenCount": 1674,
     "candidatesTokensDetails": [{ "modality": "IMAGE", "tokenCount": 1667 }],
     "cost": 0.0500205,
-    "opencode": {
+    "lm9-opencode": {
       "billing_source": "balance",
       "list_cost": 0.0500205,
       "tokens": {
@@ -291,7 +291,7 @@ curl -X POST "https://opencode.ai/inference/google/v1beta/models/gemini-nano-ban
 
 ```bash
 curl -X POST "https://opencode.ai/inference/xai/v1/images/generations" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "grok-imagine-image-2.0",
@@ -323,7 +323,7 @@ curl -X POST "https://opencode.ai/inference/xai/v1/images/generations" \
   "usage": {
     "cost_in_usd_ticks": 800000000,
     "cost": 0.08,
-    "opencode": {
+    "lm9-opencode": {
       "billing_source": "balance",
       "list_cost": 0.08,
       "tokens": { "input": 0, "output": 0, "reasoning": 0, "cache_read": 0, "cache_write_5m": 0, "cache_write_1h": 0 }
@@ -334,7 +334,7 @@ curl -X POST "https://opencode.ai/inference/xai/v1/images/generations" \
 
 xAI может не вернуть изображение из-за модерации. Такая строка имеет `respect_moderation: false` и не содержит
 байтов. Оплачиваются только доставленные строки. `cost_in_usd_ticks` — это метаданные о списании, которые сообщает сам
-xAI, а не сумма, которую списывает Console; поля `cost` и `opencode` — это поля оплаты Console.
+xAI, а не сумма, которую списывает Console; поля `cost` и `lm9-opencode` — это поля оплаты Console.
 
 ### Редактирование изображения xAI
 
@@ -343,7 +343,7 @@ xAI, а не сумма, которую списывает Console; поля `co
 
 ```bash
 curl -X POST "https://opencode.ai/inference/xai/v1/images/edits" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "grok-imagine-image-2.0",
@@ -365,7 +365,7 @@ API изображений OpenRouter генерирует изображени�
 
 ```bash
 curl -X POST "https://opencode.ai/inference/openrouter/api/v1/images" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "seedream-5.5",
@@ -396,7 +396,7 @@ curl -X POST "https://opencode.ai/inference/openrouter/api/v1/images" \
     "completion_tokens": 4096,
     "total_tokens": 4108,
     "cost": 0.02,
-    "opencode": {
+    "lm9-opencode": {
       "billing_source": "balance",
       "list_cost": 0.02,
       "tokens": {
@@ -507,5 +507,5 @@ Google использует собственный формат ошибки.
 ## См. также
 
 - [API пакетной обработки](/console/api/batches#generate-images) генерирует изображения из промптов на моделях изображений, поддерживающих пакетную обработку, по пакетной цене.
-- [`generate_image`](/tools#image-generate) использует модель изображений из сессии OpenCode.
+- [`generate_image`](/tools#image-generate) использует модель изображений из сессии LM9 OpenCode.
 - [API видео](/console/api/videos) создаёт асинхронные задачи генерации видео.

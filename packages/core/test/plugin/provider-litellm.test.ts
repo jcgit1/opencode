@@ -1,18 +1,18 @@
-import { Bus } from "@opencode/core/bus"
-import { Config } from "@opencode/core/config"
-import { ConfigIdentityPlugin } from "@opencode/core/config/plugin/identity"
-import { ConfigProviderPlugin } from "@opencode/core/config/plugin/provider"
-import { Credential } from "@opencode/core/credential"
-import { Identity } from "@opencode/core/identity"
-import { Integration } from "@opencode/core/integration"
-import { Model } from "@opencode/core/model"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHost } from "@opencode/core/plugin/host"
-import { acceptsLiteLLMToken } from "@opencode/core/oauth/litellm"
-import { LiteLLMPlugin } from "@opencode/core/plugin/provider/litellm"
-import { Provider } from "@opencode/core/provider"
-import { Document, Event, Info } from "@opencode/schema/config"
-import { Money } from "@opencode/schema/money"
+import { Bus } from "@lm9opencode/core/bus"
+import { Config } from "@lm9opencode/core/config"
+import { ConfigIdentityPlugin } from "@lm9opencode/core/config/plugin/identity"
+import { ConfigProviderPlugin } from "@lm9opencode/core/config/plugin/provider"
+import { Credential } from "@lm9opencode/core/credential"
+import { Identity } from "@lm9opencode/core/identity"
+import { Integration } from "@lm9opencode/core/integration"
+import { Model } from "@lm9opencode/core/model"
+import { Plugin } from "@lm9opencode/core/plugin"
+import { PluginHost } from "@lm9opencode/core/plugin/host"
+import { acceptsLiteLLMToken } from "@lm9opencode/core/oauth/litellm"
+import { LiteLLMPlugin } from "@lm9opencode/core/plugin/provider/litellm"
+import { Provider } from "@lm9opencode/core/provider"
+import { Document, Event, Info } from "@lm9opencode/schema/config"
+import { Money } from "@lm9opencode/schema/money"
 import { describe, expect, test } from "bun:test"
 import { Clock, Effect, Schema } from "effect"
 import { TestClock } from "effect/testing"
@@ -155,7 +155,7 @@ const catalog = Effect.fn(function* () {
   const price = (value: number) => Money.USDPerMillionTokens.make(value)
   yield* host.provider.transform((editor) => {
     editor.add({
-      info: { ...Provider.Info.empty(Provider.ID.make("openai")), package: "@opencode/ai/providers/openai" },
+      info: { ...Provider.Info.empty(Provider.ID.make("openai")), package: "@lm9opencode/ai/providers/openai" },
       models: [
         model("openai", "gpt-4o", { name: "GPT-4o", limit: { context: 128_000, output: 16_384 } }),
         model("openai", "gpt-6-astra", {
@@ -173,7 +173,7 @@ const catalog = Effect.fn(function* () {
       ],
     })
     editor.add({
-      info: { ...Provider.Info.empty(Provider.ID.make("anthropic")), package: "@opencode/ai/providers/anthropic" },
+      info: { ...Provider.Info.empty(Provider.ID.make("anthropic")), package: "@lm9opencode/ai/providers/anthropic" },
       models: [
         model("anthropic", "claude-sonnet-4-5-20250929", {
           name: "Claude Sonnet 4.5",
@@ -311,7 +311,7 @@ describe("LiteLLMPlugin", () => {
         expect(litellm.state.requests[0]?.path).toBe("/v1/model/info")
         expect(yield* providers.get(providerID)).toMatchObject({
           name: "LiteLLM",
-          package: "@opencode/ai/providers/openai-compatible",
+          package: "@lm9opencode/ai/providers/openai-compatible",
           activation: "enabled",
           settings: { baseURL: `${litellm.origin}/v1`, provider: "litellm" },
         })
@@ -368,7 +368,7 @@ describe("LiteLLMPlugin", () => {
         litellm.state.info = { error: { message: "key not allowed to access route" } }
         yield* configure({
           litellm: {
-            package: "@opencode/ai/providers/openai-compatible",
+            package: "@lm9opencode/ai/providers/openai-compatible",
             settings: { baseURL: litellm.origin, apiKey: "sk-key" },
             models: { "claude-sonnet": {} },
           },
@@ -576,7 +576,7 @@ describe("LiteLLMPlugin", () => {
         const credentials = yield* Credential.Service
         const integrations = yield* Integration.Service
         const plugin = yield* Plugin.Service
-        const identity = { issuer: "https://sso.corp.test", client_id: "opencode" }
+        const identity = { issuer: "https://sso.corp.test", client_id: "lm9-opencode" }
         yield* config.setEntries([
           new Document({
             type: "document",

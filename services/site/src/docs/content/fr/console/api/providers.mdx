@@ -3,7 +3,7 @@ title: API des fournisseurs
 description: Appelez les fournisseurs connectés à votre espace de travail via la passerelle Console avec une clé Console.
 ---
 
-Chaque [fournisseur](/console/providers) connecté à votre espace de travail est accessible via la passerelle Console à une URL dédiée. OpenCode l’utilise automatiquement après `/connect` ; appelez-la directement pour utiliser les mêmes fournisseurs depuis vos propres outils. La Console ajoute le secret d’authentification du fournisseur avant de transmettre la requête, de sorte que ce secret ne quitte jamais l’espace de travail.
+Chaque [fournisseur](/console/providers) connecté à votre espace de travail est accessible via la passerelle Console à une URL dédiée. LM9 OpenCode l’utilise automatiquement après `/connect` ; appelez-la directement pour utiliser les mêmes fournisseurs depuis vos propres outils. La Console ajoute le secret d’authentification du fournisseur avant de transmettre la requête, de sorte que ce secret ne quitte jamais l’espace de travail.
 
 ```bash
 curl -X POST "https://opencode.ai/inference/custom/conn_.../chat/completions" \

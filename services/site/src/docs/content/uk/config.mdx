@@ -1,24 +1,24 @@
 ---
 title: "Конфігурація"
-description: "Налаштуйте OpenCode у opencode.json або opencode.jsonc, дізнайтеся, де зберігаються файли конфігурації, який у них пріоритет і як підставляти змінні."
+description: "Налаштуйте LM9 OpenCode у lm9-opencode.json або lm9-opencode.jsonc, дізнайтеся, де зберігаються файли конфігурації, який у них пріоритет і як підставляти змінні."
 ---
 
-Створіть `opencode.jsonc` у своєму проєкті, щоб налаштувати OpenCode. Додайте схему для перевірки в редакторі, а потім задайте лише потрібні вам параметри.
+Створіть `lm9-opencode.jsonc` у своєму проєкті, щоб налаштувати LM9 OpenCode. Додайте схему для перевірки в редакторі, а потім задайте лише потрібні вам параметри.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "anthropic/claude-sonnet-5-5",
 }
 ```
 
-Ви також можете попросити OpenCode оновити цей файл за вас.
+Ви також можете попросити LM9 OpenCode оновити цей файл за вас.
 
 ## Формат
 
-OpenCode підтримує JSON і JSONC. Використовуйте JSONC, якщо хочете коментарі або коми в кінці.
+LM9 OpenCode підтримує JSON і JSONC. Використовуйте JSONC, якщо хочете коментарі або коми в кінці.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   // Use this model by default.
@@ -32,29 +32,29 @@ OpenCode підтримує JSON і JSONC. Використовуйте JSONC, �
 
 | Платформа | Каталог                                 |
 | --------- | --------------------------------------- |
-| macOS     | `/Library/Application Support/opencode` |
-| Linux     | `/etc/opencode`                         |
-| Windows   | `%ProgramData%\opencode`                |
+| macOS     | `/Library/Application Support/lm9-opencode` |
+| Linux     | `/etc/lm9-opencode`                         |
+| Windows   | `%ProgramData%\lm9-opencode`                |
 
 Системний каталог працює так само, як глобальний. Крім
-`opencode.json(c)`, він завантажує `agents/`, `commands/`, `skills/` і `plugins/`
+`lm9-opencode.json(c)`, він завантажує `agents/`, `commands/`, `skills/` і `plugins/`
 для кожного користувача на машині:
 
 ```text
-/etc/opencode/
-├── opencode.json
+/etc/lm9-opencode/
+├── lm9-opencode.json
 ├── agents/review.md
 ├── commands/release.md
 └── skills/deploy/SKILL.md
 ```
 
-На macOS OpenCode також читає керовані налаштування, які інструменти MDM розгортають
-для домену `ai.opencode.managed`. Профіль окремого користувача має перевагу над
+На macOS LM9 OpenCode також читає керовані налаштування, які інструменти MDM розгортають
+для домену `ai.lm9opencode.managed`. Профіль окремого користувача має перевагу над
 профілем для всіх користувачів пристрою:
 
 ```text
-/Library/Managed Preferences/<user>/ai.opencode.managed.plist
-/Library/Managed Preferences/ai.opencode.managed.plist
+/Library/Managed Preferences/<user>/ai.lm9opencode.managed.plist
+/Library/Managed Preferences/ai.lm9opencode.managed.plist
 ```
 
 Керовані налаштування мають найвищий пріоритет, тому користувачі та проєкти не можуть
@@ -66,42 +66,42 @@ OpenCode підтримує JSON і JSONC. Використовуйте JSONC, �
 Розмістіть користувацькі налаштування для всіх проєктів у глобальній конфігурації:
 
 ```text
-~/.config/opencode/opencode.json(c)
+~/.config/lm9-opencode/lm9-opencode.json(c)
 ```
 
 Розмістіть налаштування проєкту в одному з цих файлів:
 
 ```text
-/home/user/projects/my-app/opencode.json(c)
-/home/user/projects/my-app/.opencode/opencode.json(c)
+/home/user/projects/my-app/lm9-opencode.json(c)
+/home/user/projects/my-app/.opencode/lm9-opencode.json(c)
 ```
 
-OpenCode шукає від поточного каталогу до кореня файлової системи. Спершу він
-об'єднує прямі файли `opencode.json(c)` від найдальшого каталогу до
+LM9 OpenCode шукає від поточного каталогу до кореня файлової системи. Спершу він
+об'єднує прямі файли `lm9-opencode.json(c)` від найдальшого каталогу до
 найближчого, потім у тому самому порядку об'єднує файли в каталогах `.opencode`.
 Тобто кожна знайдена конфігурація `.opencode` перевизначає кожну пряму конфігурацію.
 Використовуйте одну форму в усьому дереві каталогів, якщо вам не потрібна саме така поведінка.
 
-Наприклад, запустіть OpenCode з `/home/user/projects/acme/packages/web`:
+Наприклад, запустіть LM9 OpenCode з `/home/user/projects/acme/packages/web`:
 
 ```text
-/etc/opencode/opencode.json
-~/.config/opencode/opencode.json
+/etc/lm9-opencode/lm9-opencode.json
+~/.config/lm9-opencode/lm9-opencode.json
 
 /home/user/projects/acme/
-├── opencode.json
+├── lm9-opencode.json
 └── packages/
     └── web/
-        ├── opencode.json
+        ├── lm9-opencode.json
         └── src/
 ```
 
-OpenCode застосовує ці файли від найнижчого до найвищого пріоритету:
+LM9 OpenCode застосовує ці файли від найнижчого до найвищого пріоритету:
 
-1. `~/.config/opencode/opencode.json`
-2. `/home/user/projects/acme/opencode.json`
-3. `/home/user/projects/acme/packages/web/opencode.json`
-4. `/etc/opencode/opencode.json`
+1. `~/.config/lm9-opencode/lm9-opencode.json`
+2. `/home/user/projects/acme/lm9-opencode.json`
+3. `/home/user/projects/acme/packages/web/lm9-opencode.json`
+4. `/etc/lm9-opencode/lm9-opencode.json`
 
 Конфігурація пакета перевизначає відповідні налаштування з конфігурації репозиторію,
 а та — глобальну конфігурацію. Системна конфігурація перевизначає їх усі.
@@ -111,13 +111,13 @@ OpenCode застосовує ці файли від найнижчого до �
 
 ## Схема
 
-Повна схема конфігурації OpenCode доступна на
+Повна схема конфігурації LM9 OpenCode доступна на
 [opencode.ai/config.json](https://opencode.ai/config.json).
 
 Додайте поле `$schema` у файл конфігурації, щоб увімкнути перевірку та
 автодоповнення в редакторах, які підтримують JSON Schema:
 
-```json title="opencode.json"
+```json title="lm9-opencode.json"
 {
   "$schema": "https://opencode.ai/config.json"
 }
@@ -178,7 +178,7 @@ OpenCode застосовує ці файли від найнижчого до �
 
 ### Ім'я користувача
 
-Задайте ім'я користувача. OpenCode приймає це поле, але не показує його в
+Задайте ім'я користувача. LM9 OpenCode приймає це поле, але не показує його в
 розмовах.
 
 ```jsonc
@@ -317,7 +317,7 @@ OpenCode застосовує ці файли від найнижчого до �
 
 ### Пошук
 
-Виберіть, як OpenCode шукає в інтернеті. Використовуйте `"random"`, щоб автоматично вибрати доступного
+Виберіть, як LM9 OpenCode шукає в інтернеті. Використовуйте `"random"`, щоб автоматично вибрати доступного
 провайдера.
 
 ```jsonc
@@ -416,7 +416,7 @@ OpenCode застосовує ці файли від найнижчого до �
 
 ### Навички
 
-Додайте каталоги або URL-адреси, у яких OpenCode має шукати навички агентів.
+Додайте каталоги або URL-адреси, у яких LM9 OpenCode має шукати навички агентів.
 
 ```jsonc
 {
@@ -445,7 +445,7 @@ OpenCode застосовує ці файли від найнижчого до �
 
 ### Інструкції
 
-Оголосіть додаткові файли інструкцій, glob-шаблони або HTTP(S)-адреси. OpenCode завантажує
+Оголосіть додаткові файли інструкцій, glob-шаблони або HTTP(S)-адреси. LM9 OpenCode завантажує
 їх разом із знайденими файлами `AGENTS.md`.
 
 ```jsonc
@@ -480,7 +480,7 @@ OpenCode застосовує ці файли від найнижчого до �
 
 ### Робочі дерева
 
-Задайте батьківський каталог для нових локальних робочих дерев. OpenCode додає запитану або згенеровану назву робочого дерева.
+Задайте батьківський каталог для нових локальних робочих дерев. LM9 OpenCode додає запитану або згенеровану назву робочого дерева.
 
 ```jsonc
 {
@@ -520,7 +520,7 @@ Git — вбудоване типове значення. [Плагін](/build/
 ```jsonc
 {
   "plugins": [
-    "opencode-example-plugin",
+    "lm9-opencode-example-plugin",
     {
       "package": "./plugins/local",
       "options": {
@@ -569,10 +569,10 @@ Git — вбудоване типове значення. [Плагін](/build/
 
 Використовуйте `{env:VARIABLE_NAME}`, щоб підставити змінні середовища:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "{env:OPENCODE_MODEL}",
+  "model": "{env:LM9_OPENCODE_MODEL}",
   "providers": {
     "anthropic": {
       "settings": {
@@ -589,7 +589,7 @@ Git — вбудоване типове значення. [Плагін](/build/
 
 Використовуйте `{file:path/to/file}`, щоб підставити вміст файлу:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "providers": {
@@ -623,7 +623,7 @@ Git — вбудоване типове значення. [Плагін](/build/
 
 Усі експериментальні налаштування містяться під ключем `experimental`:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "experimental": {
@@ -647,7 +647,7 @@ Git — вбудоване типове значення. [Плагін](/build/
 ### Генерування зображень
 
 `image_generate` задає типову модель для інструмента [`generate_image`](/tools#image-generate) у форматі
-`providerID/modelID`, за потреби з `#variant`. Якщо ця модель недоступна або не може обробити запит, OpenCode
+`providerID/modelID`, за потреби з `#variant`. Якщо ця модель недоступна або не може обробити запит, LM9 OpenCode
 автоматично вибирає іншу модель зображень.
 
 ```jsonc
@@ -662,7 +662,7 @@ Git — вбудоване типове значення. [Плагін](/build/
 
 ### Тайм-аут простою Location
 
-`location_idle_timeout` визначає, як довго Location проєкту може бути без активності сесій, перш ніж OpenCode вивантажить
+`location_idle_timeout` визначає, як довго Location проєкту може бути без активності сесій, перш ніж LM9 OpenCode вивантажить
 її сервіси. Він приймає тривалість, наприклад `"2 hours"`, і типово дорівнює `"60 minutes"`. Активні сесії та фонові
 завдання утримують Location завантаженою. Встановіть `false`, щоб ніколи не вивантажувати неактивні Location. Конфігурація проєкту може перевизначити глобальне
 значення.

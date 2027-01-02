@@ -53,9 +53,9 @@ export function brandContent(t: Translate) {
     },
     naming: {
       title: "Naming",
-      body: "Write OpenCode as one word, with a capital O and a capital C. Do not write Opencode, Open Code, OpenCode AI or Open-Code.",
+      body: "Write LM9 OpenCode as one word, with a capital O and a capital C. Do not write Opencode, Open Code, LM9 OpenCode AI or Open-Code.",
       // Names between backticks show as code.
-      code: "Use the lowercase `opencode` only in code and package names, such as `opencode-figma` or `@acme/opencode-plugin`.",
+      code: "Use the lowercase `lm9-opencode` only in code and package names, such as `lm9-opencode-figma` or `@acme/opencode-plugin`.",
     },
     families: [
       {
@@ -63,18 +63,18 @@ export function brandContent(t: Translate) {
         body: "The logo on its own, for app icons, avatars and other small spaces. The square versions add padding for places that crop to a square.",
         kind: "logo",
         assets: [
-          { name: "Light", file: "opencode-logo-light", tone: "light", png: logoLightPng, svg: logoLightSvg },
-          { name: "Dark", file: "opencode-logo-dark", tone: "dark", png: logoDarkPng, svg: logoDarkSvg },
+          { name: "Light", file: "lm9-opencode-logo-light", tone: "light", png: logoLightPng, svg: logoLightSvg },
+          { name: "Dark", file: "lm9-opencode-logo-dark", tone: "dark", png: logoDarkPng, svg: logoDarkSvg },
           {
             name: "Square, light",
-            file: "opencode-logo-light-square",
+            file: "lm9-opencode-logo-light-square",
             tone: "light",
             png: logoLightSquarePng,
             svg: logoLightSquareSvg,
           },
           {
             name: "Square, dark",
-            file: "opencode-logo-dark-square",
+            file: "lm9-opencode-logo-dark-square",
             tone: "dark",
             png: logoDarkSquarePng,
             svg: logoDarkSquareSvg,
@@ -83,17 +83,17 @@ export function brandContent(t: Translate) {
       },
       {
         title: "Wordmark",
-        body: "The full name in the OpenCode letterforms. Use it wherever there is room to spell out the name.",
+        body: "The full name in the LM9 OpenCode letterforms. Use it wherever there is room to spell out the name.",
         kind: "wordmark",
         assets: [
           {
             name: "Light",
-            file: "opencode-wordmark-light",
+            file: "lm9-opencode-wordmark-light",
             tone: "light",
             png: wordmarkLightPng,
             svg: wordmarkLightSvg,
           },
-          { name: "Dark", file: "opencode-wordmark-dark", tone: "dark", png: wordmarkDarkPng, svg: wordmarkDarkSvg },
+          { name: "Dark", file: "lm9-opencode-wordmark-dark", tone: "dark", png: wordmarkDarkPng, svg: wordmarkDarkSvg },
         ],
       },
       {
@@ -103,14 +103,14 @@ export function brandContent(t: Translate) {
         assets: [
           {
             name: "Light",
-            file: "opencode-wordmark-simple-light",
+            file: "lm9-opencode-wordmark-simple-light",
             tone: "light",
             png: wordmarkSimpleLightPng,
             svg: wordmarkSimpleLightSvg,
           },
           {
             name: "Dark",
-            file: "opencode-wordmark-simple-dark",
+            file: "lm9-opencode-wordmark-simple-dark",
             tone: "dark",
             png: wordmarkSimpleDarkPng,
             svg: wordmarkSimpleDarkSvg,
@@ -125,14 +125,14 @@ export function brandContent(t: Translate) {
         {
           name: "Dark",
           tone: "light",
-          file: "opencode-avatar-dark",
+          file: "lm9-opencode-avatar-dark",
           png: avatarDark1024Png,
           kind: "avatar",
         },
         {
           name: "Light",
           tone: "dark",
-          file: "opencode-avatar-light",
+          file: "lm9-opencode-avatar-light",
           png: avatarLight1024Png,
           kind: "avatar",
         },
@@ -178,11 +178,11 @@ export function brandContent(t: Translate) {
                 tile(
                   "Dark",
                   "light",
-                  "opencode-logo-transparent-light",
+                  "lm9-opencode-logo-transparent-light",
                   logoTransparentLightPng,
                   logoTransparentLightSvg,
                 ),
-                tile("Light", "dark", "opencode-logo-transparent-dark", logoTransparentDarkPng, logoTransparentDarkSvg),
+                tile("Light", "dark", "lm9-opencode-logo-transparent-dark", logoTransparentDarkPng, logoTransparentDarkSvg),
               ],
             },
             {
@@ -191,14 +191,14 @@ export function brandContent(t: Translate) {
                 tile(
                   "Dark",
                   "light",
-                  "opencode-wordmark-transparent-light",
+                  "lm9-opencode-wordmark-transparent-light",
                   wordmarkTransparentLightPng,
                   wordmarkTransparentLightSvg,
                 ),
                 tile(
                   "Light",
                   "dark",
-                  "opencode-wordmark-transparent-dark",
+                  "lm9-opencode-wordmark-transparent-dark",
                   wordmarkTransparentDarkPng,
                   wordmarkTransparentDarkSvg,
                 ),
@@ -214,8 +214,8 @@ export function brandContent(t: Translate) {
             {
               title: "Wordmark",
               tiles: [
-                tile("Dark", "light", "opencode-wordmark-solid-light", wordmarkSolidLightPng, wordmarkSolidLightSvg),
-                tile("Light", "dark", "opencode-wordmark-solid-dark", wordmarkSolidDarkPng, wordmarkSolidDarkSvg),
+                tile("Dark", "light", "lm9-opencode-wordmark-solid-light", wordmarkSolidLightPng, wordmarkSolidLightSvg),
+                tile("Light", "dark", "lm9-opencode-wordmark-solid-dark", wordmarkSolidDarkPng, wordmarkSolidDarkSvg),
               ],
             },
           ],
@@ -301,23 +301,23 @@ export function brandContent(t: Translate) {
     },
     integrations: {
       title: "Integrations",
-      body: "Plugins, providers and tools that work with OpenCode, and projects built with it, can say so. Use a badge or a partner lockup, and name your project so it is clear that it is yours.",
+      body: "Plugins, providers and tools that work with LM9 OpenCode, and projects built with it, can say so. Use a badge or a partner lockup, and name your project so it is clear that it is yours.",
       badges: {
         body: "Put a badge in your README, docs or website and link it to opencode.ai. Pick the light or dark file for your background (the HTML switches by itself), and do not change the colors or the text.",
         sizes: "Every style comes in 20, 32 and 44px (Shields only in 20px), as SVG and as PNG at 2×.",
-        mono: "Each file also comes with OpenMono text. Add -mono before the extension, as in opencode-works-with-a-light-20-mono.svg, or -mono-caps for uppercase OpenMono.",
+        mono: "Each file also comes with OpenMono text. Add -mono before the extension, as in lm9-opencode-works-with-a-light-20-mono.svg, or -mono-caps for uppercase OpenMono.",
         groups: [
           {
             label: "works-with",
             title: "Works with",
-            alt: "Works with OpenCode",
-            body: "For plugins, providers and tools that run with OpenCode.",
+            alt: "Works with LM9 OpenCode",
+            body: "For plugins, providers and tools that run with LM9 OpenCode.",
           },
           {
             label: "built-with",
             title: "Built with",
-            alt: "Built with OpenCode",
-            body: "For projects made with OpenCode.",
+            alt: "Built with LM9 OpenCode",
+            body: "For projects made with LM9 OpenCode.",
           },
         ],
         // The styles David picked from the badge options (A, C, F, G); G is shields.io "flat", 20px only.
@@ -330,19 +330,19 @@ export function brandContent(t: Translate) {
       },
       lockup: {
         title: "Partner lockup",
-        body: "Put the OpenCode logo and the partner logo side by side, with a × between them. Leave 3 strokes of space on each side of the ×, size the partner logo to look as tall as the OpenCode logo, and keep clear space around the whole lockup.",
+        body: "Put the LM9 OpenCode logo and the partner logo side by side, with a × between them. Leave 3 strokes of space on each side of the ×, size the partner logo to look as tall as the LM9 OpenCode logo, and keep clear space around the whole lockup.",
         partners: [{ name: "GitHub", tones: ["light", "dark"] }],
       },
       naming: {
         title: "Naming your project",
         body: "Lead with your own name, so it is clear that the project is yours.",
         // Names between backticks show as code.
-        rule: "Write `Linear for OpenCode` or name the package `opencode-linear`. Do not write `OpenCode Linear` or `Linear by OpenCode`.",
+        rule: "Write `Linear for LM9 OpenCode` or name the package `lm9-opencode-linear`. Do not write `LM9 OpenCode Linear` or `Linear by LM9 OpenCode`.",
       },
     },
     trademarks: {
       title: "Trademarks",
-      body: "OpenCode and the OpenCode logo are trademarks of Anomaly. Do not use them to suggest that Anomaly endorses or sponsors you, in your product or company name, or on merchandise without permission.",
+      body: "LM9 OpenCode and the LM9 OpenCode logo are trademarks of Anomaly. Do not use them to suggest that Anomaly endorses or sponsors you, in your product or company name, or on merchandise without permission.",
       contact: { before: "For questions, email ", email: pressEmail, after: "." },
     },
   }
@@ -540,9 +540,9 @@ export function brandMarkdown(context: MarkdownContext) {
 // For agents only: the "Rules for agent" copy and /brand.md end with it, and the page doesn't show it.
 // The values are the shared interface scale in site.css (--grey-1 to --grey-11), kept in step by
 // script/check-greys.ts, and the type tokens there (--fs-*). Change them together.
-const brandAgentStyle = `## Making it look like OpenCode
+const brandAgentStyle = `## Making it look like LM9 OpenCode
 
-For agents that make a page, a slide, a document or an interface that should look like OpenCode. Partners who only use the logo can skip it.
+For agents that make a page, a slide, a document or an interface that should look like LM9 OpenCode. Partners who only use the logo can skip it.
 
 ### Color
 
@@ -588,6 +588,6 @@ Use one grey scale. Each step has one job, the same in light and dark. Use no ot
 
 ### Writing
 
-- Write OpenCode as one word with a capital O and C. Call it an "open source coding agent".
+- Write LM9 OpenCode as one word with a capital O and C. Call it an "open source coding agent".
 - Write statements, not rhetorical questions, and use no colons in headings, buttons or captions.
 - Write short, plain sentences.`

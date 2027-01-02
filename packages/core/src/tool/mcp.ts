@@ -1,11 +1,11 @@
 export * as McpTool from "./mcp.js"
 
-import { ToolFailure } from "@opencode/ai/effect"
-import { McpEvent } from "@opencode/schema/mcp-event"
+import { ToolFailure } from "@lm9opencode/ai/effect"
+import { McpEvent } from "@lm9opencode/schema/mcp-event"
 import { Context, Effect, Fiber, type JsonSchema, Layer, Option, PubSub, Schema, Semaphore, Stream } from "effect"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
-import { isRecord } from "@opencode/util/record"
-import type { Session } from "@opencode/schema/session"
+import { makeLocationNode } from "@lm9opencode/util/effect/app-node"
+import { isRecord } from "@lm9opencode/util/record"
+import type { Session } from "@lm9opencode/schema/session"
 import { extension } from "mime-types"
 import { isDeepStrictEqual } from "node:util"
 import { Bus } from "../bus.js"
@@ -62,7 +62,7 @@ export interface Interface {
   }) => Effect.Effect<Mcp.AppCallResult, AppRefusedError | SessionErrors.NotFoundError>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/McpTool") {}
+export class Service extends Context.Service<Service, Interface>()("@lm9opencode/McpTool") {}
 
 export const layer = Layer.effect(
   Service,

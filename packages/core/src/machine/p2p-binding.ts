@@ -8,7 +8,7 @@ import { createRequire } from "node:module"
 export const DEFAULT_RELAY_URL = "wss://p2p.anoma.ly/ws"
 export const DEFAULT_STUN_ADDR = "p2p.anoma.ly:3478"
 export const MAX_FRAME_BYTES = 65_497
-export const PAIR_ALPN = "opencode-pair/1"
+export const PAIR_ALPN = "lm9-opencode-pair/1"
 
 /** Close reason codes matching `p2p_conn.CloseReason` / `bp_conn_abort`. */
 export const CloseReason = {
@@ -154,7 +154,7 @@ export interface BindOptions {
   readonly maxConns?: number
   readonly rawDataChannel?: boolean
   readonly rxHighWaterBytes?: number
-  readonly acceptPool?: true | "opencode" | Record<string, unknown>
+  readonly acceptPool?: true | "lm9-opencode" | Record<string, unknown>
   readonly onAuthorize?: (
     peerKey: Uint8Array,
     protocol: string | undefined,

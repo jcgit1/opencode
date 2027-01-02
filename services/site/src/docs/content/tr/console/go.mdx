@@ -3,7 +3,7 @@ title: "Go"
 description: "Tek kişi veya tüm ekip için üç planla açık kodlama modellerine güvenilir erişim."
 ---
 
-OpenCode Go, popüler açık kodlama modellerine üç planla güvenilir erişim sunar:
+LM9 OpenCode Go, popüler açık kodlama modellerine üç planla güvenilir erişim sunar:
 
 | Plan         | Fiyat                   | Aboneliğe dahil kullanım                                                                  |
 | ------------ | ----------------------- | ----------------------------------------------------------------------------------------- |
@@ -14,7 +14,7 @@ OpenCode Go, popüler açık kodlama modellerine üç planla güvenilir erişim 
 Go ve Go Plus ayrıca 3, 6 ve 12 aylık dönemlerle de sunulur; aylık %10'a kadar daha ekonomiktir. Bkz.
 [Faturalandırma dönemleri](#billing-cycles).
 
-Go, OpenCode'daki diğer sağlayıcılar gibi çalışır. Abonelik **tamamen isteğe bağlıdır**. OpenCode'u abonelik olmadan da
+Go, LM9 OpenCode'daki diğer sağlayıcılar gibi çalışır. Abonelik **tamamen isteğe bağlıdır**. LM9 OpenCode'u abonelik olmadan da
 kullanabilirsiniz.
 
 Hizmet öncelikle uluslararası kullanıcılar için tasarlandı ve dünya genelinde istikrarlı erişim sunar.
@@ -23,7 +23,7 @@ Hizmet öncelikle uluslararası kullanıcılar için tasarlandı ve dünya genel
 
 1. [OpenCode Console'da](https://opencode.ai/console) oturum açın, Go, Go Plus veya Go Teams'e abone olun ve faturalandırma
    bilgilerinizi ekleyin.
-2. TUI'da `/connect` komutunu çalıştırın, **OpenCode** seçeneğini seçin ve OpenCode hesabınızla oturum açın.
+2. TUI'da `/connect` komutunu çalıştırın, **LM9 OpenCode** seçeneğini seçin ve LM9 OpenCode hesabınızla oturum açın.
 
    ```text
    /connect
@@ -108,19 +108,19 @@ bakın.
 
 ### Doğrulanmış istemciler
 
-OpenCode'un yanı sıra şu istemcilerin OpenCode Go ile düzgün çalıştığı doğrulanmıştır; ancak gelecekte çalışmaya devam
+LM9 OpenCode'un yanı sıra şu istemcilerin LM9 OpenCode Go ile düzgün çalıştığı doğrulanmıştır; ancak gelecekte çalışmaya devam
 edeceklerini garanti etmiyoruz.
 
 | İstemci           | Oturum desteği                                                                                                                                                                                                                                                            |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Hermes**        | Ana ve yardımcı OpenCode isteklerinde başlığı gönderen **v0.21.6 veya üstüne** güncelleyin ([PR #101864](https://github.com/NousResearch/hermes-agent/pull/101864)).                                                                                                      |
+| **Hermes**        | Ana ve yardımcı LM9 OpenCode isteklerinde başlığı gönderen **v0.21.6 veya üstüne** güncelleyin ([PR #101864](https://github.com/NousResearch/hermes-agent/pull/101864)).                                                                                                      |
 | **Claude Code**   | Go, istemcinin kendi oturum başlığını tanır. Başlık ekleyen özel bir sarmalayıcı gerekmez.                                                                                                                                                                                |
 | **Codex**         | Go, istemcinin kendi oturum başlığını tanır. Bazı sürümler ve proxy yapılandırmaları bu başlığı hâlâ atlıyor. İstekleri iletirken oturum başlığını koruyun.                                                                                                               |
 | **ZCode**         | Go, istemcinin kendi oturum başlığını tanır. [`x-opencode-session` talebimiz](https://github.com/zai-org/feedback/issues/492) hâlâ açık, ancak artık bu başlığı göndermek gerekmiyor.                                                                                     |
-| **Pi**            | Güncel derlemeler OpenCode için oturum bilgisi gönderir. Daha eski kurulumları güncelleyin.                                                                                                                                                                               |
+| **Pi**            | Güncel derlemeler LM9 OpenCode için oturum bilgisi gönderir. Daha eski kurulumları güncelleyin.                                                                                                                                                                               |
 | **jcode**         | [Oturum başlığı düzeltmesini](https://github.com/1jehuang/jcode/issues/1167) içeren **v0.81.6 veya üstüne** güncelleyin.                                                                                                                                                  |
 | **OpenClaw**      | Güncel derlemeler Go isteklerinde `x-opencode-session` gönderir. Tarayıcıda oturum açmak için **2026.11.7 veya daha yeni bir sürüm** gerekir.                                                                                                                             |
-| **Kilo Code CLI** | [PR #13752](https://github.com/Kilo-Org/kilocode/pull/13752) içeren derlemeler OpenCode oturum başlıklarını yeniden gönderir. Düzeltme yalnızca CLI için geçerlidir, VS Code uzantısını kapsamaz. Bkz. [issue #13723](https://github.com/Kilo-Org/kilocode/issues/13723). |
+| **Kilo Code CLI** | [PR #13752](https://github.com/Kilo-Org/kilocode/pull/13752) içeren derlemeler LM9 OpenCode oturum başlıklarını yeniden gönderir. Düzeltme yalnızca CLI için geçerlidir, VS Code uzantısını kapsamaz. Bkz. [issue #13723](https://github.com/Kilo-Org/kilocode/issues/13723). |
 | **MiMo Code**     | **v0.1.16 veya üstüne** güncelleyin. Bu sürümler Go isteklerinde `x-opencode-session` başlığını gönderir ([PR #2655](https://github.com/XiaomiMiMo/MiMo-Code/pull/2655)).                                                                                                 |
 
 ### Sorunlu olduğu bilinen istemciler
@@ -200,13 +200,13 @@ Go modellerine `https://opencode.ai/inference/go` adresindeki API üzerinden de 
 gösterilir. Console istekleri dönüştürdüğü için metin modelleri diğer API'lerle de çalışır. Adreslerin tamamı için
 [Base URL'ler](/console/harnesses#base-urls) bölümüne bakın.
 
-Bu AI SDK paketleri Go'yu doğrudan çağıran uygulamalar içindir. Go'yu OpenCode'da kullanmak için `/connect` ile bağlanın
-ve [modeli](/models) `opencode-go/<model-id>` biçimiyle ayarlayın:
+Bu AI SDK paketleri Go'yu doğrudan çağıran uygulamalar içindir. Go'yu LM9 OpenCode'da kullanmak için `/connect` ile bağlanın
+ve [modeli](/models) `lm9-opencode-go/<model-id>` biçimiyle ayarlayın:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "opencode-go/kimi-k3",
+  "model": "lm9-opencode-go/kimi-k3",
 }
 ```
 
@@ -228,7 +228,7 @@ Karar modelleri metin üretmek yerine bir `state` hakkında türü belirli sorul
 
 ```bash
 curl https://opencode.ai/inference/go/systemone/v1/systemone \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "jev-1.14",
@@ -261,7 +261,7 @@ Gömme modelleri metni vektörlere dönüştürür. Bu modelleri çağırmak iç
 
 ```bash
 curl https://opencode.ai/inference/go/openai/v1/embeddings \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "text-embedding-3-small",
@@ -314,7 +314,7 @@ Geçerli anahtarı olmayan isteklere HTTP `401` yanıtı verilir. Anahtar Go kap
 etkin bir Go aboneliği yoksa, nedenini açıklayan bir mesajla HTTP `403` yanıtı verilir.
 
 ```json
-{ "type": "error", "error": { "type": "EntitlementError", "message": "OpenCode Go subscription required." } }
+{ "type": "error", "error": { "type": "EntitlementError", "message": "LM9 OpenCode Go subscription required." } }
 ```
 
 ## Gizlilik
@@ -370,7 +370,7 @@ rekabetçi fiyatlarla sunabildiği için genellikle çok daha ucuzlar.
 Ancak bu modellere güvenilir ve düşük gecikmeli erişim sağlamak zor olabilir. Sağlayıcılar kalite ve erişilebilirlik açısından
 farklılık gösterir.
 
-<Callout type="tip">OpenCode ile iyi çalışan bir grup model ve sağlayıcıyı seçip test ettik.</Callout>
+<Callout type="tip">LM9 OpenCode ile iyi çalışan bir grup model ve sağlayıcıyı seçip test ettik.</Callout>
 
 Bunu düzeltmek için birkaç şey yaptık:
 
@@ -383,9 +383,9 @@ istiyorsanız Go Teams'i seçin.
 
 ## Hedefler
 
-OpenCode Go'yu şu amaçlarla oluşturduk:
+LM9 OpenCode Go'yu şu amaçlarla oluşturduk:
 
 1. Düşük maliyetli bir abonelikle AI ile kod yazmayı daha fazla kişi için **erişilebilir** kılmak.
 2. En iyi açık kodlama modellerine **güvenilir** erişim sağlamak.
 3. Kodlama agent'larıyla kullanılmak üzere **test edilmiş ve performansı ölçülmüş** modeller seçmek.
-4. OpenCode ile başka herhangi bir sağlayıcıyı da kullanmanıza izin vererek **bağımlılık yaratmamak**.
+4. LM9 OpenCode ile başka herhangi bir sağlayıcıyı da kullanmanıza izin vererek **bağımlılık yaratmamak**.

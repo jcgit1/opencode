@@ -19,7 +19,7 @@ use crate::handlers::CdpPending;
 use crate::output::Output;
 use crate::wire::EngineMsg;
 
-pub const UPLOADS_DIR: &str = "opencode-page-uploads";
+pub const UPLOADS_DIR: &str = "lm9-opencode-page-uploads";
 pub const UPLOADS_MARKER: &str = ".opencode-page-uploads";
 const MAX_UPLOAD_FILES: usize = 8;
 const MAX_UPLOAD_BYTES: u64 = 5 * 1024 * 1024;

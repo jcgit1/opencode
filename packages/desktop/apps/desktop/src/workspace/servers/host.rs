@@ -15,16 +15,16 @@ use std::path::PathBuf;
 use std::rc::Rc;
 use std::sync::Arc;
 
-use opencode_kit::client::Server as ClientServer;
-use opencode_kit::model::Project;
-use opencode_kit::servers::ServerKey;
-use opencode_kit::servers::link::Link;
-use opencode_plugin_runtime::server_sources::ServerRec;
-use opencode_runtime::TabStatus;
+use lm9_opencode_kit::client::Server as ClientServer;
+use lm9_opencode_kit::model::Project;
+use lm9_opencode_kit::servers::ServerKey;
+use lm9_opencode_kit::servers::link::Link;
+use lm9_opencode_plugin_runtime::server_sources::ServerRec;
+use lm9_opencode_runtime::TabStatus;
 #[cfg(not(target_arch = "wasm32"))]
-use opencode_servers::ServerConn;
+use lm9_opencode_servers::ServerConn;
 #[cfg(not(target_arch = "wasm32"))]
-use opencode_servers::health::ProbeResult;
+use lm9_opencode_servers::health::ProbeResult;
 use rune::{Tx, Waker};
 use serde_json::Value;
 
@@ -46,7 +46,7 @@ pub(crate) type CellVer = (u64, u64);
 pub(crate) type OpenTabCheck<'a> = dyn Fn(&ServerKey, &str) -> bool + 'a;
 
 /// Tri-state non-swapping readiness for a parked background server (mirrors
-/// `opencode_feature_tick_cadence::background::ParkedReadiness` without a cross-feature dep).
+/// `lm9_opencode_feature_tick_cadence::background::ParkedReadiness` without a cross-feature dep).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub(crate) enum Readiness {
     #[default]

@@ -1,6 +1,6 @@
 name: check-ai-blood
 
-# Checks packages/ai-blood, the pure Sans-I/O Blood port of @opencode/ai, directly
+# Checks packages/ai-blood, the pure Sans-I/O Blood port of @lm9opencode/ai, directly
 # against the in-tree packages/ai catalogs, conformance fixtures, and recordings.
 on:
   push:
@@ -231,7 +231,7 @@ jobs:
           python3 tools/check_noncore_parity.py --oracle-bin "$WORK/ai_replay" --recordings-dir "$REC_DIR" --index oracle/index.jsonl
           echo "::endgroup::"
 
-          echo "::group::Differential TS<->Blood cassette parity (@opencode/ai)"
+          echo "::group::Differential TS<->Blood cassette parity (@lm9opencode/ai)"
           bun tools/diff_cassettes.ts \
             --ai-dir "$AI_DIR" \
             --oracle "$WORK/oracle-out.jsonl" \

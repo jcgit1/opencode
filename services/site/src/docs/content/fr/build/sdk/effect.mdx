@@ -1,12 +1,12 @@
 ---
 title: SDK Effect
-description: Hébergez OpenCode dans un programme Effect avec @opencode/sdk/effect, le SDK embarqué natif Effect.
+description: Hébergez LM9 OpenCode dans un programme Effect avec @lm9opencode/sdk/effect, le SDK embarqué natif Effect.
 ---
 
-`@opencode/sdk/effect` est le SDK embarqué natif Effect. Les opérations renvoient des Effects et Streams typés, et la fermeture du Scope qui gère l’hôte libère le routeur, les services de Location, les fibres et les enregistrements de plugins.
+`@lm9opencode/sdk/effect` est le SDK embarqué natif Effect. Les opérations renvoient des Effects et Streams typés, et la fermeture du Scope qui gère l’hôte libère le routeur, les services de Location, les fibres et les enregistrements de plugins.
 
 ```sh
-bun add @opencode/sdk effect@4.0.1
+bun add @lm9opencode/sdk effect@4.0.1
 ```
 
 ## Créer un hôte
@@ -14,12 +14,12 @@ bun add @opencode/sdk effect@4.0.1
 Créez l’hôte dans `Effect.scoped`, puis utilisez ses groupes d’API générés ou l’alias `sessions`.
 
 ```ts
-import { AbsolutePath, Location, OpenCode } from "@opencode/sdk/effect"
+import { AbsolutePath, Location, LM9 OpenCode } from "@lm9opencode/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.scoped(
   Effect.gen(function* () {
-    const opencode = yield* OpenCode.create()
+    const lm9-opencode = yield* LM9 OpenCode.create()
     const session = yield* opencode.sessions.create({
       location: Location.Ref.make({ directory: AbsolutePath.make("/workspace") }),
     })
@@ -34,7 +34,7 @@ const program = Effect.scoped(
 const session = await Effect.runPromise(program)
 ```
 
-L’hôte embarqué utilise les mêmes valeurs de schéma, erreurs déclarées, options de requête et Streams que `@opencode/client/effect`.
+L’hôte embarqué utilise les mêmes valeurs de schéma, erreurs déclarées, options de requête et Streams que `@lm9opencode/client/effect`.
 
 ```ts
 const info = yield* opencode.server.info()
@@ -49,17 +49,17 @@ Les endpoints de streaming renvoient des valeurs `Stream` d’Effect. Pour les e
 import { Effect, Stream } from "effect"
 
 yield* opencode.events.subscribe().pipe(
-  Stream.runForEach((event) => Effect.logInfo("OpenCode event", { type: event.type })),
+  Stream.runForEach((event) => Effect.logInfo("LM9 OpenCode event", { type: event.type })),
   Effect.forkScoped,
 )
 ```
 
 ## Personnalisation
 
-Personnalisez votre instance OpenCode en enregistrant des plugins Effect. Utilisez l’hôte embarqué pour personnaliser les agents, modèles, outils et autres comportements :
+Personnalisez votre instance LM9 OpenCode en enregistrant des plugins Effect. Utilisez l’hôte embarqué pour personnaliser les agents, modèles, outils et autres comportements :
 
 ```ts
-import { Plugin } from "@opencode/plugin/effect"
+import { Plugin } from "@lm9opencode/plugin/effect"
 import { Effect } from "effect"
 
 const plugin = Plugin.define({
@@ -82,16 +82,16 @@ Consultez la [documentation complète des plugins Effect](/build/plugins/effect)
 
 ## Layer
 
-Utilisez `OpenCode.layer()` lorsque l’hôte embarqué doit être un service d’application.
+Utilisez `LM9 OpenCode.layer()` lorsque l’hôte embarqué doit être un service d’application.
 
 ```ts
-import { OpenCode } from "@opencode/sdk/effect"
+import { LM9 OpenCode } from "@lm9opencode/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.gen(function* () {
-  const opencode = yield* OpenCode.Service
+  const lm9-opencode = yield* LM9 OpenCode.Service
   return yield* opencode.server.info()
 })
 
-const health = await Effect.runPromise(program.pipe(Effect.provide(OpenCode.layer())))
+const health = await Effect.runPromise(program.pipe(Effect.provide(LM9 OpenCode.layer())))
 ```

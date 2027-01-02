@@ -3,7 +3,7 @@
 // rounded `clip: true` wrappers (only unrounded rectangular tile wrappers/insets set `clip: true`,
 // lowering to `clip_soft(0.0)`) so the panel flattens into a single main render pass.
 
-const ui = require("@opencode/ui");
+const ui = require("@lm9opencode/ui");
 const palette = require("./palette");
 const analyze = require("./analyze");
 const {

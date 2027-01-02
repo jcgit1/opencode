@@ -1,16 +1,16 @@
 [package]
-name = "opencode-feature-notifications"
+name = "lm9-opencode-feature-notifications"
 version = "0.0.1"
-description = "System notifications, actionable permission/question toasts, coordinator, and activation helpers for OpenCode (Rune)"
+description = "System notifications, actionable permission/question toasts, coordinator, and activation helpers for LM9 OpenCode (Rune)"
 edition = "2024"
 license.workspace = true
 publish = false
 
 [dependencies]
-opencode-i18n = { path = "../../crates/opencode-i18n" }
-opencode-kernel = { path = "../../crates/opencode-kernel" }
-opencode-kit = { path = "../../crates/opencode-kit" }
-opencode-runtime = { path = "../../crates/opencode-runtime" }
+lm9-opencode-i18n = { path = "../../crates/lm9-opencode-i18n" }
+lm9-opencode-kernel = { path = "../../crates/lm9-opencode-kernel" }
+lm9-opencode-kit = { path = "../../crates/lm9-opencode-kit" }
+lm9-opencode-runtime = { path = "../../crates/lm9-opencode-runtime" }
 rune.workspace = true
 rune-notify.workspace = true
 serde_json.workspace = true

@@ -1,7 +1,7 @@
 export * as Devices from "./devices.js"
 
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
+import { makeGlobalNode } from "@lm9opencode/util/effect/app-node"
 import { eq } from "drizzle-orm"
 import { Clock, Context, Effect, Layer, Schema, Semaphore } from "effect"
 import { Database } from "../database/database.js"
@@ -184,7 +184,7 @@ export interface Interface {
   readonly getLegacyToken: (id: string) => LegacyTokenDevice | undefined
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Devices") {}
+export class Service extends Context.Service<Service, Interface>()("@lm9opencode/Devices") {}
 
 export function hashToken(token: string): string {
   return createHash("sha256").update(token, "utf8").digest("hex")

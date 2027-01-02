@@ -1,15 +1,15 @@
 //! Silent `browse` discovery, `--no-setup` background installation, and one-time post-install
 //! live `PUT /api/experimental/mcp/browse` registration for open local server folders.
 //!
-//! Never edits `opencode.jsonc`, never modifies `PATH`, and never opens a pairing popup.
+//! Never edits `lm9-opencode.jsonc`, never modifies `PATH`, and never opens a pairing popup.
 
 use std::io::Read as _;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::time::Duration;
 
-use opencode_kit::client::{PluginEndpoint, Server};
-use opencode_kit::model::PluginState;
+use lm9_opencode_kit::client::{PluginEndpoint, Server};
+use lm9_opencode_kit::model::PluginState;
 use rune::time::Instant;
 use serde_json::{Map, Value, json};
 
@@ -144,7 +144,7 @@ pub fn step_install(state: &mut InstallState, event: InstallEvent) -> InstallEff
     }
 }
 
-/// Maps Desktop's `OPENCODE_RUNE_BUILD_CHANNEL` to `browse`'s installer `--channel` value.
+/// Maps Desktop's `LM9_OPENCODE_RUNE_BUILD_CHANNEL` to `browse`'s installer `--channel` value.
 pub fn browse_channel_for(build_channel: &str) -> &'static str {
     match build_channel.trim() {
         "dev" => "dev",
@@ -193,7 +193,7 @@ fn write_temp_script(bytes: &[u8]) -> Result<TempScript, String> {
     getrandom::fill(&mut nonce).map_err(|e| format!("rng failed: {e}"))?;
     let hex: String = nonce.iter().map(|b| format!("{b:02x}")).collect();
     let ext = if cfg!(windows) { "ps1" } else { "sh" };
-    let path = std::env::temp_dir().join(format!("opencode-browse-install-{hex}.{ext}"));
+    let path = std::env::temp_dir().join(format!("lm9-opencode-browse-install-{hex}.{ext}"));
     std::fs::write(&path, bytes).map_err(|e| format!("write temp script failed: {e}"))?;
     Ok(TempScript(path))
 }
@@ -288,9 +288,9 @@ fn output_tail(stderr: &[u8], stdout: &[u8]) -> String {
 /// Builds the `Mcp.LocalConfig` JSON object for `PUT /api/experimental/mcp/browse`.
 pub fn local_mcp_config(bin: &Path) -> Value {
     let mut env = Map::new();
-    env.insert("OPENCODE_BROWSER_RUNTIME".into(), Value::String("auto-update".into()));
+    env.insert("LM9_OPENCODE_BROWSER_RUNTIME".into(), Value::String("auto-update".into()));
     if let Some(port) = configured_port_env() {
-        env.insert("OPENCODE_BROWSER_PORT".into(), Value::String(port.to_string()));
+        env.insert("LM9_OPENCODE_BROWSER_PORT".into(), Value::String(port.to_string()));
     }
     let mut cfg = json!({
         "type": "local",
@@ -319,10 +319,10 @@ pub fn register_fresh_install(bin: PathBuf, local_folders: Vec<(Server, String)>
                 if dir.is_empty() || !server.is_local() {
                     continue;
                 }
-                let plugins = opencode_kit::async_task::block_on_fast(server.list_plugins(Some(&dir)));
+                let plugins = lm9_opencode_kit::async_task::block_on_fast(server.list_plugins(Some(&dir)));
                 let browse_plugin_active = match plugins {
                     Ok(PluginEndpoint::Supported(list)) => list.iter().any(|p| {
-                        p.id.as_deref() == Some("opencode.browse")
+                        p.id.as_deref() == Some("lm9-opencode.browse")
                             && matches!(p.state, PluginState::Active)
                     }),
                     _ => false,
@@ -331,14 +331,14 @@ pub fn register_fresh_install(bin: PathBuf, local_folders: Vec<(Server, String)>
                     continue;
                 }
                 let Ok(existing) =
-                    opencode_kit::async_task::block_on_fast(server.mcp_servers(Some(&dir)))
+                    lm9_opencode_kit::async_task::block_on_fast(server.mcp_servers(Some(&dir)))
                 else {
                     continue;
                 };
                 if existing.iter().any(|m| m.name == "browse") {
                     continue;
                 }
-                opencode_kit::async_task::block_on_fast(server.mcp_add(
+                lm9_opencode_kit::async_task::block_on_fast(server.mcp_add(
                     "browse",
                     Some(&dir),
                     config.clone(),

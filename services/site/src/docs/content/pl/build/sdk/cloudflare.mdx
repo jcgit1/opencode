@@ -1,24 +1,24 @@
 ---
 title: "Cloudflare"
-description: "Uruchamiaj OpenCode w Cloudflare Durable Object przez @opencode/sdk/workerd, na magazynie SQLite obiektu."
+description: "Uruchamiaj LM9 OpenCode w Cloudflare Durable Object przez @lm9opencode/sdk/workerd, na magazynie SQLite obiektu."
 ---
 
-Użyj `@opencode/sdk/workerd` w Cloudflare Durable Object. Ten profil korzysta z magazynu SQLite obiektu, zapisuje w nim
+Użyj `@lm9opencode/sdk/workerd` w Cloudflare Durable Object. Ten profil korzysta z magazynu SQLite obiektu, zapisuje w nim
 trwałe zdarzenia, aby móc wznowić działanie po usunięciu instancji z pamięci, i zastępuje niedostępne lokalne usługi
 systemu plików oraz zarządzania procesami.
 
 ```sh
-bun add @opencode/sdk
+bun add @lm9opencode/sdk
 ```
 
 Utrzymuj jeden host przez cały czas życia instancji Durable Object, zamiast tworzyć go dla każdego żądania.
 
 ```ts
-import { OpenCodeWorkerd } from "@opencode/sdk/workerd"
+import { OpenCodeWorkerd } from "@lm9opencode/sdk/workerd"
 import myPlugin from "./my-plugin"
 
 export class OpenCodeDO {
-  private readonly opencode: Promise<OpenCodeWorkerd.Interface>
+  private readonly lm9-opencode: Promise<OpenCodeWorkerd.Interface>
 
   constructor(state: DurableObjectState) {
     this.opencode = state.blockConcurrencyWhile(() =>
@@ -31,7 +31,7 @@ export class OpenCodeDO {
   }
 
   async fetch() {
-    const opencode = await this.opencode
+    const lm9-opencode = await this.opencode
     return Response.json(await opencode.server.info())
   }
 }
@@ -49,7 +49,7 @@ constructor(state: DurableObjectState) {
 }
 ```
 
-Wrangler używa warunku pakietu `workerd`, aby wybrać implementacje OpenCode zgodne z Workerd. Cloudflare może usunąć
+Wrangler używa warunku pakietu `workerd`, aby wybrać implementacje LM9 OpenCode zgodne z Workerd. Cloudflare może usunąć
 instancję Durable Object z pamięci bez zwolnienia jej zasobów, więc poprawne działanie nie zależy od wywołania `close()`.
 
 ```jsonc title="wrangler.jsonc"
@@ -60,8 +60,8 @@ instancję Durable Object z pamięci bez zwolnienia jej zasobów, więc poprawne
 
 ## Kierowanie żądań wychodzących
 
-Przekaż `fetch`, aby kierować wychodzące żądania HTTP OpenCode przez własny handler, na przykład Service Binding.
-Obejmuje to żądania dotyczące konfiguracji OpenCode Console, modeli, pobierania stron i wyszukiwania w internecie,
+Przekaż `fetch`, aby kierować wychodzące żądania HTTP LM9 OpenCode przez własny handler, na przykład Service Binding.
+Obejmuje to żądania dotyczące konfiguracji LM9 OpenCode Console, modeli, pobierania stron i wyszukiwania w internecie,
 źródła konfiguracji well-known oraz zdalnych serwerów MCP. Kod agenta w Code Mode nadal używa `globalThis.fetch`.
 
 ```ts
@@ -76,12 +76,12 @@ OpenCodeWorkerd.create({
 
 ## Dostosowywanie
 
-Dostosuj instancję OpenCode, rejestrując pluginy dołączone do Workera. Przekaż pluginy do `OpenCodeWorkerd.create()`,
+Dostosuj instancję LM9 OpenCode, rejestrując pluginy dołączone do Workera. Przekaż pluginy do `OpenCodeWorkerd.create()`,
 aby dostosować agentów, modele, narzędzia i inne zachowania:
 
 ```ts
-import { Plugin } from "@opencode/plugin"
-import { OpenCodeWorkerd } from "@opencode/sdk/workerd"
+import { Plugin } from "@lm9opencode/plugin"
+import { OpenCodeWorkerd } from "@lm9opencode/sdk/workerd"
 
 const plugin = Plugin.define({
   id: "customize-agent",

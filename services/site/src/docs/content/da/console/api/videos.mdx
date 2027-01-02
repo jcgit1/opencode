@@ -7,7 +7,7 @@ Videogenerering er et job. En oprettelsesanmodning returnerer et job-ID med det 
 poll, når udbyderen er færdig. Oprettelsesanmodninger returnerer aldrig videodata. [Billed-API](/console/api/images)
 svarer i stedet i én anmodning.
 
-Eksemplerne bruger betalte modeller fra OpenCode Models. Videojobs trækkes fra arbejdsområdets saldo. Model-JSON-værdierne
+Eksemplerne bruger betalte modeller fra LM9 OpenCode Models. Videojobs trækkes fra arbejdsområdets saldo. Model-JSON-værdierne
 i eksemplerne er illustrative. [Modelkataloget](/console/models#video-models) viser xAI-videomodellerne og deres priser.
 Den [aktuelle modelliste](/console/api/models#inference-model-lists) returnerer alle videomodeller og deres `api`-post.
 
@@ -61,7 +61,7 @@ xAIs Grok Imagine-API kører et job og rapporterer fremdriften, indtil jobbet n�
 
 ```bash
 curl -X POST "https://opencode.ai/inference/xai/v1/videos/generations" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "grok-imagine-video-1.5",
@@ -108,7 +108,7 @@ Grok Imagine Video 1.5 dokumenterer reference-to-video og lydreferencer. Lites k
 
 ```bash
 curl "https://opencode.ai/inference/xai/v1/videos/req-9f2c1a8b" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY"
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY"
 ```
 
 Pollen er selve jobbet, fladt og uden indpakning. Mens jobbet kører, rapporterer det en status og fremdrift.
@@ -131,7 +131,7 @@ Et færdigt job indeholder videoens URL og antallet af leverede sekunder. URL'en
   },
   "usage": {
     "cost": 0.84,
-    "opencode": {
+    "lm9-opencode": {
       "billing_source": "balance",
       "list_cost": 0.84,
       "tokens": {
@@ -175,7 +175,7 @@ OpenRouter kører Seedance- og Veo-jobs. En oprettelsesanmodning svarer med et I
 
 ```bash
 curl -X POST "https://opencode.ai/inference/openrouter/api/v1/videos" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "veo-3.1",
@@ -233,7 +233,7 @@ Frames og billedreferencer kan være inline-data eller en offentlig HTTPS-URL. V
 
 ```bash
 curl "https://opencode.ai/inference/openrouter/api/v1/videos/gen-vid-01HZX9Q2R7" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY"
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY"
 ```
 
 Et kørende job rapporterer sin status og kan rapportere fremdrift og en statusdetalje.
@@ -258,7 +258,7 @@ Et færdigt job rapporterer gatewayens content-URL'er i `unsigned_urls` og et ud
   "expires_at": 1787086400,
   "usage": {
     "cost": 3.2,
-    "opencode": {
+    "lm9-opencode": {
       "billing_source": "balance",
       "list_cost": 3.2,
       "tokens": {
@@ -275,11 +275,11 @@ Et færdigt job rapporterer gatewayens content-URL'er i `unsigned_urls` og et ud
 }
 ```
 
-`usage` rapporterer den fakturerede pris og den samme `opencode`-blok som xAI-eksemplet. Download et output med den samme nøgle. Content-stien returnerer `404`, indtil jobbets betaling er afregnet, så prøv igen, når pollen rapporterer `usage`.
+`usage` rapporterer den fakturerede pris og den samme `lm9-opencode`-blok som xAI-eksemplet. Download et output med den samme nøgle. Content-stien returnerer `404`, indtil jobbets betaling er afregnet, så prøv igen, når pollen rapporterer `usage`.
 
 ```bash
 curl -L "$CONTENT_URL" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -o clip.mp4
 ```
 
@@ -305,7 +305,7 @@ Gemini Omni bruger Interactions-API'et til opgaver. En oprettelsesanmodning star
 
 ```bash
 curl -X POST "https://opencode.ai/inference/google/v1beta/interactions" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gemini-omni-1.2-flash",
@@ -354,7 +354,7 @@ Gatewayen fremtvinger `background: true` og `store: true` og streamer aldrig et 
 
 ```bash
 curl "https://opencode.ai/inference/google/v1beta/interactions/v1_ChdhcDcyYXFYWkRKLXN6N0lQdktTNTRRYx" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY"
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY"
 ```
 
 En poll svarer med den native interaktion. En færdig interaktion indeholder sin video i et `model_output`-trin.
@@ -385,7 +385,7 @@ En poll svarer med den native interaktion. En færdig interaktion indeholder sin
     "total_thought_tokens": 1223,
     "output_tokens_by_modality": [{ "modality": "video", "tokens": 23168 }],
     "cost": 0.29,
-    "opencode": {
+    "lm9-opencode": {
       "billing_source": "balance",
       "list_cost": 0.29,
       "tokens": {
@@ -401,7 +401,7 @@ En poll svarer med den native interaktion. En færdig interaktion indeholder sin
 }
 ```
 
-En afregnet poll tilføjer `cost` og `opencode` til `usage`. `opencode.tokens` er nul for et videojob, og modellens egne tokenantal står ovenfor. Afkod `steps[].content[].data` fra base64, og behold `mime_type`.
+En afregnet poll tilføjer `cost` og `lm9-opencode` til `usage`. `opencode.tokens` er nul for et videojob, og modellens egne tokenantal står ovenfor. Afkod `steps[].content[].data` fra base64, og behold `mime_type`.
 
 ```ts
 import { writeFile } from "node:fs/promises"
@@ -435,7 +435,7 @@ Annullér en kørende interaktion med en POST. Svaret er et tomt objekt. En sene
 
 ```bash
 curl -X POST "https://opencode.ai/inference/google/v1beta/interactions/v1_ChdhcDcyYXFYWkRKLXN6N0lQdktTNTRRYx/cancel" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY"
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY"
 ```
 
 ```json
@@ -487,5 +487,5 @@ Et job, der fejler efter oprettelsen, er ikke en HTTP-fejl. Den senere poll retu
 
 - [Modelkataloget](/console/models#video-models) viser xAI-videomodellerne og deres priser.
 - [Aktuel modelliste](/console/api/models#inference-model-lists) returnerer alle videomodeller og deres `api`-post.
-- [Inferens-API](/console/api/inference) dækker autentificering og de fælles `cost`- og `opencode`-felter.
+- [Inferens-API](/console/api/inference) dækker autentificering og de fælles `cost`- og `lm9-opencode`-felter.
 - [Billed-API](/console/api/images) dækker synkrone billedanmodninger.

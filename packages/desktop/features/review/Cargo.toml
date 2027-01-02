@@ -1,18 +1,18 @@
 [package]
-name = "opencode-feature-review"
+name = "lm9-opencode-feature-review"
 version = "0.0.1"
-description = "Review changes engine, untracked folder loader, narrow Changes view, and shared file-panel chrome for OpenCode (Rune)"
+description = "Review changes engine, untracked folder loader, narrow Changes view, and shared file-panel chrome for LM9 OpenCode (Rune)"
 edition = "2024"
 license.workspace = true
 publish = false
 
 [dependencies]
-opencode-code-view = { path = "../../crates/opencode-code-view" }
-opencode-i18n = { path = "../../crates/opencode-i18n" }
-opencode-kernel = { path = "../../crates/opencode-kernel" }
-opencode-kit = { path = "../../crates/opencode-kit" }
-opencode-search = { path = "../../crates/opencode-search" }
-opencode-ui = { path = "../../crates/opencode-ui" }
+lm9-opencode-code-view = { path = "../../crates/lm9-opencode-code-view" }
+lm9-opencode-i18n = { path = "../../crates/lm9-opencode-i18n" }
+lm9-opencode-kernel = { path = "../../crates/lm9-opencode-kernel" }
+lm9-opencode-kit = { path = "../../crates/lm9-opencode-kit" }
+lm9-opencode-search = { path = "../../crates/lm9-opencode-search" }
+lm9-opencode-ui = { path = "../../crates/lm9-opencode-ui" }
 rune.workspace = true
 rune-kit.workspace = true
 rune-theme-opencode.workspace = true

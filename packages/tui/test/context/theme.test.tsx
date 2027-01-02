@@ -3,7 +3,7 @@ import { CliRenderEvents, RGBA, type TerminalColors } from "@opentui/core"
 import { testRender } from "@opentui/solid"
 import { expect, test } from "bun:test"
 import { onCleanup } from "solid-js"
-import { resolveThemeDocument } from "@opencode/theme/tui"
+import { resolveThemeDocument } from "@lm9opencode/theme/tui"
 import { ConfigProvider, useConfig, type Info } from "../../src/config"
 import { ThemeProvider, useTheme, useThemes } from "../../src/context/theme"
 import { getOpenCodeTheme, getOpenCodeClassicTheme } from "../../src/theme"
@@ -59,9 +59,9 @@ test("the system theme follows a palette reply that arrives after the query", as
   }
 })
 
-test("names the new theme opencode and the previous one opencode-classic", async () => {
+test("names the new theme lm9-opencode and the previous one lm9-opencode-classic", async () => {
   await using temporary = await tmpdir()
-  const settings: Info = { theme: { name: "opencode" } }
+  const settings: Info = { theme: { name: "lm9-opencode" } }
   let config!: ReturnType<typeof useConfig>
   let themes!: ReturnType<typeof useThemes>
   let theme!: ReturnType<typeof useTheme>
@@ -96,9 +96,9 @@ test("names the new theme opencode and the previous one opencode-classic", async
     const newTheme = resolveThemeDocument(getOpenCodeTheme(), "dark").background.base
     const classic = resolveThemeDocument(getOpenCodeClassicTheme(), "dark").background.base
     expect(theme.background.base.equals(newTheme)).toBeTrue()
-    expect(themes.set("opencode-classic")).toBeTrue()
+    expect(themes.set("lm9-opencode-classic")).toBeTrue()
     expect(theme.background.base.equals(classic)).toBeTrue()
-    expect(themes.set("opencode2")).toBeTrue()
+    expect(themes.set("lm9-opencode2")).toBeTrue()
     expect(theme.background.base.equals(newTheme)).toBeTrue()
 
     // The names do not depend on the new designs experiment.
@@ -106,13 +106,13 @@ test("names the new theme opencode and the previous one opencode-classic", async
       draft.experimental = { "new-designs": false }
     })
     expect(theme.background.base.equals(newTheme)).toBeTrue()
-    expect(themes.has("opencode-classic")).toBeTrue()
+    expect(themes.has("lm9-opencode-classic")).toBeTrue()
   } finally {
     app.renderer.destroy()
   }
 })
 
-test("removing theme or theme.name from config reverts to opencode", async () => {
+test("removing theme or theme.name from config reverts to lm9-opencode", async () => {
   await using temporary = await tmpdir()
   let settings: Info = { theme: { name: "gruvbox", mode: "light" } }
   let config!: ReturnType<typeof useConfig>
@@ -160,7 +160,7 @@ test("removing theme or theme.name from config reverts to opencode", async () =>
       delete draft.theme?.name
     })
     await app.renderOnce()
-    expect(themes.selected).toBe("opencode")
+    expect(themes.selected).toBe("lm9-opencode")
     expect(themes.mode()).toBe("light")
     expect(theme.background.base.equals(opencodeLight)).toBeTrue()
 
@@ -176,7 +176,7 @@ test("removing theme or theme.name from config reverts to opencode", async () =>
       delete draft.theme
     })
     await app.renderOnce()
-    expect(themes.selected).toBe("opencode")
+    expect(themes.selected).toBe("lm9-opencode")
     expect(theme.background.base.equals(opencodeLight)).toBeTrue()
   } finally {
     app.renderer.destroy()
@@ -187,7 +187,7 @@ test("mounting a second ThemeProvider does not unmount or overwrite the first", 
   await using firstDir = await tmpdir()
   await using secondDir = await tmpdir()
   const firstSettings: Info = { theme: { name: "gruvbox", mode: "light" } }
-  const secondSettings: Info = { theme: { name: "opencode", mode: "dark" } }
+  const secondSettings: Info = { theme: { name: "lm9-opencode", mode: "dark" } }
   const pending = Promise.withResolvers<Record<string, never>>()
   let firstThemes!: ReturnType<typeof useThemes>
   let cleanups = 0

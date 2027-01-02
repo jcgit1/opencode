@@ -1,6 +1,6 @@
 ---
 title: "Dostawcy w Console"
-description: "Podłącz własne konta dostawców modeli do obszaru roboczego OpenCode Console i wybierz, z których modeli mogą korzystać członkowie."
+description: "Podłącz własne konta dostawców modeli do obszaru roboczego LM9 OpenCode Console i wybierz, z których modeli mogą korzystać członkowie."
 ---
 
 Podłącz konta dostawców, za które już płacisz, takie jak Anthropic, OpenAI czy AWS Bedrock, i udostępnij ich modele
@@ -9,7 +9,7 @@ członkowie korzystają z modeli, nigdy nie widząc klucza dostawcy. Ta sama bra
 [API dostawców](/console/api/providers).
 
 Właściciele i administratorzy zarządzają dostawcami na karcie **Providers**. Członkowie otrzymują włączone modele
-w OpenCode po uruchomieniu `/connect`.
+w LM9 OpenCode po uruchomieniu `/connect`.
 
 ## Podłączanie dostawcy
 
@@ -84,7 +84,7 @@ ponad 200 tys. tokenów.
 Kliknij **Add Model**, aby dodać model spoza katalogu, podając jego **Display name** i **Model ID**. Użyj
 **⋯ › Duplicate...** przy istniejącym modelu, aby zacząć od jego ustawień.
 
-## Modele OpenCode
+## Modele LM9 OpenCode
 
 Karta **Models** zarządza [modelami](/console/models) udostępnianymi przez Console, opłacanymi ze środków obszaru
 roboczego. Działa jak strona dostawcy:
@@ -95,7 +95,7 @@ roboczego. Działa jak strona dostawcy:
 
 Wyłącz całego dostawcę przez **⋯ › Disable**, aby używać tylko własnych dostawców.
 
-## Użycie w OpenCode
+## Użycie w LM9 OpenCode
 
 Członkowie uruchamiają `/connect` i wybierają obszar roboczy. Każdy włączony dostawca pojawia się jako nazwa obszaru
 roboczego, po której następuje nazwa dostawcy, a `/models` wyświetla jego włączone modele.
@@ -104,7 +104,7 @@ roboczego, po której następuje nazwa dostawcy, a `/models` wyświetla jego wł
 Acme Inc. / Anthropic
 ```
 
-Włącz **Managed providers only** w **Settings › General**, aby ograniczyć OpenCode do dostawców obszaru roboczego
+Włącz **Managed providers only** w **Settings › General**, aby ograniczyć LM9 OpenCode do dostawców obszaru roboczego
 dla wszystkich.
 
 ## Przekazywanie tożsamości nadawcy
@@ -132,7 +132,7 @@ Nagłówek to JWT podpisywany przez Console dla każdego żądania.
 | Pole         | Wartość                                          |
 | ------------ | ------------------------------------------------ |
 | `alg`        | `ES256`                                          |
-| `typ`        | `opencode-actor+jwt`                             |
+| `typ`        | `lm9-opencode-actor+jwt`                             |
 | `iss`        | `https://opencode.ai/inference`                  |
 | `aud`        | Bazowy URL dostawcy bez końcowych ukośników      |
 | `iat`, `exp` | `exp` przypada 120 sekund po `iat`               |
@@ -181,7 +181,7 @@ export async function sender(request: Request) {
     issuer: "https://opencode.ai/inference",
     audience: "https://llm.example.com/v1",
     algorithms: ["ES256"],
-    typ: "opencode-actor+jwt",
+    typ: "lm9-opencode-actor+jwt",
     maxTokenAge: "120s",
     clockTolerance: "5s",
   })
@@ -208,4 +208,4 @@ Aby wymienić klucz, kliknij poświadczenie na stronie dostawcy i wpisz nowe.
 Dostawca rozlicza Cię za tokeny; Console nie pobiera za nie środków. Console nadal rejestruje każde żądanie i jego koszt
 według cennika modelu, więc raporty użycia i [budżety](/console/budgets) go uwzględniają.
 
-Aby wywoływać dostawcę z własnych narzędzi zamiast z OpenCode, użyj [API dostawców](/console/api/providers).
+Aby wywoływać dostawcę z własnych narzędzi zamiast z LM9 OpenCode, użyj [API dostawców](/console/api/providers).

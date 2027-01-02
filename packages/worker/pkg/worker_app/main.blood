@@ -1,4 +1,4 @@
-/// Entry point for pure-Blood `opencode-worker`.
+/// Entry point for pure-Blood `lm9-opencode-worker`.
 namespace worker_app
 
 priv fn read_stdin_line_prompt() -> Option<str> needs { std.sys.Stdio } {
@@ -51,7 +51,7 @@ pub fn main() fails { std.sys.IoError } {
                     let s = if json {
                         "{\"version\":\"${worker_proto.WORKER_VERSION}\",\"transport\":\"blood-p2p\",\"protocol\":4}\n"
                     } else {
-                        "opencode-worker ${worker_proto.WORKER_VERSION}\n"
+                        "lm9-opencode-worker ${worker_proto.WORKER_VERSION}\n"
                     }
                     std.sys.Stdio.write_out(std.bytes.of_str(s).view_of())?
                 }
@@ -69,7 +69,7 @@ pub fn main() fails { std.sys.IoError } {
                         _ => { std.sys.Stdio.eprintln("error: cannot resolve state directory"); return () }
                     }
                     match start_background(dir, no_udp, stun) {
-                        .Ok(pid) => std.sys.Stdio.eprintln("Started opencode-worker (pid ${pid})."),
+                        .Ok(pid) => std.sys.Stdio.eprintln("Started lm9-opencode-worker (pid ${pid})."),
                         .Err(msg) => std.sys.Stdio.eprintln("error: ${msg}"),
                     }
                 }
@@ -78,7 +78,7 @@ pub fn main() fails { std.sys.IoError } {
                         _ => { std.sys.Stdio.eprintln("error: cannot resolve state directory"); return () }
                     }
                     match stop_background(dir) {
-                        .Ok(pid) => std.sys.Stdio.eprintln("Stopped opencode-worker (pid ${pid})."),
+                        .Ok(pid) => std.sys.Stdio.eprintln("Stopped lm9-opencode-worker (pid ${pid})."),
                         .Err(msg) => std.sys.Stdio.eprintln("error: ${msg}"),
                     }
                 }
@@ -113,7 +113,7 @@ pub fn main() fails { std.sys.IoError } {
                     let .Some(ji) = join_in else { return () }
                     match ji {
                         .LegacyOcJoin => {
-                            std.sys.Stdio.eprintln("error: legacy ocjoin_ links are no longer used; run `opencode pair` for a four-word link")
+                            std.sys.Stdio.eprintln("error: legacy ocjoin_ links are no longer used; run `lm9-opencode pair` for a four-word link")
                         }
                         .Words { canonical } => {
                             let dir = try { worker_engine.resolve_state_dir(parsed.state)? } catch {
@@ -171,7 +171,7 @@ pub fn main() fails { std.sys.IoError } {
                         e => .Err(e)
                     }
                     let .Ok(.Some(saved)) = home_res else {
-                        std.sys.Stdio.eprintln("error: not paired yet; run `opencode-worker join <link>` first")
+                        std.sys.Stdio.eprintln("error: not paired yet; run `lm9-opencode-worker join <link>` first")
                         return ()
                     }
                     let seed = try { worker_engine.load_or_create_identity(dir)? } catch {
@@ -187,7 +187,7 @@ pub fn main() fails { std.sys.IoError } {
                         | worker_engine.StateError.Locked => Option.None
                     }
                     let .Some(lock) = move lock_opt else {
-                        std.sys.Stdio.eprintln("error: another opencode-worker is already running for ${dir}")
+                        std.sys.Stdio.eprintln("error: another lm9-opencode-worker is already running for ${dir}")
                         return ()
                     }
                     let my_pid = std.sys.Process.pid()

@@ -1,6 +1,6 @@
 // Popover menu rendering for the Goal plugin, loaded lazily when the user opens the pill.
 
-const ui = require("@opencode/ui");
+const ui = require("@lm9opencode/ui");
 
 // `goal.css`: the objective and reason in 13 pt body text, the status line in 12 pt.
 const BODY = Object.freeze({ size: 13, lineHeight: 20, tracking: -0.04, color: "text-chrome", dir: "auto", wrap: true });

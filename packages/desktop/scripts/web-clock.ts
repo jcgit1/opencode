@@ -9,7 +9,7 @@ import { existsSync, readFileSync } from "node:fs"
 import { dirname, join, relative, basename } from "node:path"
 
 const root = join(import.meta.dir, "..")
-const entry = process.argv[2] ?? "opencode-web"
+const entry = process.argv[2] ?? "lm9-opencode-web"
 const meta = JSON.parse(
   Bun.spawnSync(["cargo", "metadata", "--format-version", "1", "--filter-platform", "wasm32-unknown-unknown", "--manifest-path", join(root, "Cargo.toml")], { stderr: "inherit" }).stdout.toString(),
 )

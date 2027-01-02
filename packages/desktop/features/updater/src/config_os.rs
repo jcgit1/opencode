@@ -30,7 +30,7 @@ use crate::config::{
 use crate::store::OpenCodeUpdateStore;
 use crate::transport::NetTrustTransport;
 
-/// Thin `Platform` decorator preserving OpenCode's localized user-facing check/apply errors
+/// Thin `Platform` decorator preserving LM9 OpenCode's localized user-facing check/apply errors
 /// (`rune.updater.checkFailed` / `rune.updater.applyFailed`) while logging raw technical errors.
 struct LocalizedPlatform {
     inner: Arc<dyn Platform>,
@@ -45,8 +45,8 @@ impl Platform for LocalizedPlatform {
 
     fn check(&self) -> Result<Option<Target>, String> {
         self.inner.check().map_err(|why| {
-            opencode_kernel::diag_eprintln!("updater: check failed: {why}");
-            opencode_i18n::t!("rune.updater.checkFailed").into()
+            lm9_opencode_kernel::diag_eprintln!("updater: check failed: {why}");
+            lm9_opencode_i18n::t!("rune.updater.checkFailed").into()
         })
     }
 
@@ -81,7 +81,7 @@ impl Platform for LocalizedPlatform {
                 match win.hand_off_child(true) {
                     Ok(Some(_child)) => crate::host::mark_quit_install_handed_off(),
                     Ok(None) => {}
-                    Err(e) => opencode_kernel::diag_eprintln!("updater: couldn't install and relaunch on quit: {e}"),
+                    Err(e) => lm9_opencode_kernel::diag_eprintln!("updater: couldn't install and relaunch on quit: {e}"),
                 }
                 return;
             }
@@ -91,7 +91,7 @@ impl Platform for LocalizedPlatform {
                         crate::host::mark_quit_install_handed_off();
                     }
                 }
-                Err(e) => opencode_kernel::diag_eprintln!("updater: couldn't install and relaunch on quit: {e}"),
+                Err(e) => lm9_opencode_kernel::diag_eprintln!("updater: couldn't install and relaunch on quit: {e}"),
             }
             return;
         }
@@ -177,7 +177,7 @@ pub(crate) fn mac_warm_config() -> rune_update::macos::WarmConfig {
             "OpenMono-Italic.ttf".to_owned(),
         ],
         data_files: PREWARM_DATA_FILES.iter().map(|s| (*s).to_owned()).collect(),
-        disable_env_vars: vec!["OPENCODE_RUNE_IMAGE_PAGES".to_owned()],
+        disable_env_vars: vec!["LM9_OPENCODE_RUNE_IMAGE_PAGES".to_owned()],
     }
 }
 
@@ -191,7 +191,7 @@ pub(crate) fn macos_supervisor_options() -> rune_update::macos::SupervisorOption
             .map(|s| (*s).to_owned())
             .collect(),
         warm: mac_warm_config(),
-        launch_mode_env: Some("OPENCODE_RUNE_UPDATE_LAUNCH".to_owned()),
+        launch_mode_env: Some("LM9_OPENCODE_RUNE_UPDATE_LAUNCH".to_owned()),
         ..rune_update::macos::SupervisorOptions::default()
     };
     defaults.merge_env()
@@ -199,40 +199,40 @@ pub(crate) fn macos_supervisor_options() -> rune_update::macos::SupervisorOption
 
 #[cfg(target_os = "linux")]
 pub(crate) fn linux_package_name() -> &'static str {
-    match option_env!("OPENCODE_RUNE_BUILD_CHANNEL") {
-        Some("stable") => "opencode",
-        Some("dev") => "opencode-dev",
-        Some("beta") => "opencode-rune",
-        _ => "opencode-dev-local",
+    match option_env!("LM9_OPENCODE_RUNE_BUILD_CHANNEL") {
+        Some("stable") => "lm9-opencode",
+        Some("dev") => "lm9-opencode-dev",
+        Some("beta") => "lm9-opencode-rune",
+        _ => "lm9-opencode-dev-local",
     }
 }
 
 #[cfg(target_os = "linux")]
 pub(crate) fn linux_wm_class() -> &'static str {
-    if let Some(id) = option_env!("OPENCODE_RUNE_BUNDLE_ID")
+    if let Some(id) = option_env!("LM9_OPENCODE_RUNE_BUNDLE_ID")
         && !id.is_empty()
     {
         return id;
     }
-    match option_env!("OPENCODE_RUNE_BUILD_CHANNEL") {
+    match option_env!("LM9_OPENCODE_RUNE_BUILD_CHANNEL") {
         Some("stable") => "ai.opencode.desktop",
         Some("dev") => "ai.opencode.desktop.dev",
-        Some("beta") => "opencode-rune",
+        Some("beta") => "lm9-opencode-rune",
         _ => "ai.opencode.desktop.local",
     }
 }
 
 #[cfg(target_os = "linux")]
 fn linux_url_scheme() -> String {
-    if let Some(raw) = option_env!("OPENCODE_RUNE_URL_SCHEME")
+    if let Some(raw) = option_env!("LM9_OPENCODE_RUNE_URL_SCHEME")
         && !raw.is_empty()
     {
         return raw.to_ascii_lowercase();
     }
-    match option_env!("OPENCODE_RUNE_BUILD_CHANNEL") {
-        Some("stable" | "dev") => "opencode".to_owned(),
-        Some("beta") => "opencode-rune-beta".to_owned(),
-        _ => "opencode-local".to_owned(),
+    match option_env!("LM9_OPENCODE_RUNE_BUILD_CHANNEL") {
+        Some("stable" | "dev") => "lm9-opencode".to_owned(),
+        Some("beta") => "lm9-opencode-rune-beta".to_owned(),
+        _ => "lm9-opencode-local".to_owned(),
     }
 }
 
@@ -245,17 +245,17 @@ pub(crate) fn build_linux_config(
         .with_package_name(pkg)
         .with_wm_class(linux_wm_class())
         .with_url_scheme(linux_url_scheme())
-        .with_stage_root_prefix("opencode-rune")
-        .with_version_banner_prefix("opencode-rune")
-        .with_managed_desktop_marker("X-OpenCode-Managed=true")
-        .with_legacy_stage_warm_env("OPENCODE_STAGE_WARM")
+        .with_stage_root_prefix("lm9-opencode-rune")
+        .with_version_banner_prefix("lm9-opencode-rune")
+        .with_managed_desktop_marker("X-LM9 OpenCode-Managed=true")
+        .with_legacy_stage_warm_env("LM9_OPENCODE_STAGE_WARM")
         .with_appimage_inner_bin(Some(pkg.to_owned()))
         .with_user_data_sentinel("storage")
-        .with_user_data_sentinel("opencode.sqlite")
-        .with_user_data_sentinel("opencode.db")
+        .with_user_data_sentinel("lm9-opencode.sqlite")
+        .with_user_data_sentinel("lm9-opencode.db")
         .with_forbidden_data_dirs(vec![
             ".opencode".to_owned(),
-            "opencode".to_owned(),
+            "lm9-opencode".to_owned(),
             "rune-opencode".to_owned(),
             "rune-opencode.stable".to_owned(),
             "rune-opencode.beta".to_owned(),
@@ -271,13 +271,13 @@ pub(crate) fn build_linux_config(
     if build_ch == "beta" {
         linux = linux.with_legacy_channel_alias("dev", "beta");
     }
-    linux.desktop_prefix_key = "X-OpenCode-Prefix".to_owned();
+    linux.desktop_prefix_key = "X-LM9 OpenCode-Prefix".to_owned();
     linux.extra_share_files = vec![
         format!("{pkg}/opencode-cli.version"),
         format!("{pkg}/apparmor-profile"),
     ];
     linux.extra_share_files.extend(
-        opencode_i18n::BUNDLED_SHARE_FILES
+        lm9_opencode_i18n::BUNDLED_SHARE_FILES
             .iter()
             .map(|rel| format!("{pkg}/{rel}")),
     );
@@ -295,7 +295,7 @@ pub(crate) fn make_platform() -> Option<Arc<dyn Platform>> {
     let (exe, updates) = (std::env::current_exe().ok()?, crate::updates_dir()?);
     let service = active_service_url();
     if !allowed_update_url(&service) {
-        opencode_kernel::diag_eprintln!("updater: off: refusing insecure feed URL {service}");
+        lm9_opencode_kernel::diag_eprintln!("updater: off: refusing insecure feed URL {service}");
         return None;
     }
     let mut cfg = build_updater_config();
@@ -339,10 +339,10 @@ pub(crate) fn make_platform() -> Option<Arc<dyn Platform>> {
                 let skip_gk = debug_skip_gatekeeper() && is_loopback_http(&service);
                 let mac_cfg = rune_update::macos::MacUpdateConfig {
                     warm: mac_warm_config(),
-                    legacy_stage_slug: Some("OpenCode-Rune".to_owned()),
+                    legacy_stage_slug: Some("LM9 OpenCode-Rune".to_owned()),
                     skip_gatekeeper: skip_gk,
                     require_gatekeeper: Some(!skip_gk),
-                    auto_install_env: Some("OPENCODE_RUNE_AUTO_INSTALL_ON_READY".to_owned()),
+                    auto_install_env: Some("LM9_OPENCODE_RUNE_AUTO_INSTALL_ON_READY".to_owned()),
                     allow_any_bundle_id: false,
                     allowed_bundle_ids: Vec::new(),
                     preferred_targets: Vec::new(),

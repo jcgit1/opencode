@@ -65,7 +65,7 @@ export function FilmPlate() {
           playsinline
           width="1920"
           height="1080"
-          aria-label="A film about the OpenCode font."
+          aria-label="A film about the LM9 OpenCode font."
           onPlay={() => {
             setStarted(true)
             setPlaying(true)
@@ -86,7 +86,7 @@ export function FilmPlate() {
           </span>
         </button>
         <figcaption data-anno>
-          <a href={mediaUrl(FILM.tall)} download="opencode-font-film-4x5.mp4">
+          <a href={mediaUrl(FILM.tall)} download="lm9-opencode-font-film-4x5.mp4">
             4:5 cut
           </a>
         </figcaption>

@@ -1,4 +1,4 @@
-use opencode_api::generated::*;
+use lm9_opencode_api::generated::*;
 
 use crate::asks::Waiting;
 use crate::changes::Touched;

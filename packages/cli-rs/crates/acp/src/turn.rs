@@ -9,14 +9,14 @@ use std::time::Duration;
 use futures_util::StreamExt;
 use futures_util::future::BoxFuture;
 use indexmap::IndexSet;
-use opencode_api::client::Client;
-use opencode_api::events::CONNECTED;
-use opencode_api::generated::{
+use lm9_opencode_api::client::Client;
+use lm9_opencode_api::events::CONNECTED;
+use lm9_opencode_api::generated::{
     PromptInputFileAttachment, SessionCommandInput, SessionCompactInput, SessionGetInput, SessionID,
     SessionInboxDelivery, SessionInterruptInput, SessionListInput, SessionMessageID, SessionPromptInput,
     SessionSyntheticInput, SessionsCursor, V2Event,
 };
-use opencode_util::lock;
+use lm9_opencode_util::lock;
 use serde_json::{Value, json};
 use tokio::sync::{mpsc, oneshot, watch};
 use tokio_util::sync::CancellationToken;

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Builds, trims, signs, and installs `OpenCode Browser Engine.app` into
+# Builds, trims, signs, and installs `LM9 OpenCode Browser Engine.app` into
 # `~/Library/Application Support/co.anomaly.opencode/browser-engine/<version>/`
 # (or a custom directory passed as `$1`).
 
@@ -22,7 +22,7 @@ mkdir -p "$CEF_PATH"
 
 TARGET_DIR="${CARGO_TARGET_DIR:-$(cd "$SCRIPT_DIR/../../.." && pwd)/target/browser-engine}"
 
-echo "Building opencode-browser-engine (--release)..."
+echo "Building lm9-opencode-browser-engine (--release)..."
 cargo build -j 4 --release --manifest-path "$MANIFEST" --target-dir "$TARGET_DIR" --bins
 
 MAIN_BIN="$TARGET_DIR/release/opencode-browser-engine"
@@ -30,7 +30,7 @@ HELPER_BIN="$TARGET_DIR/release/opencode-browser-engine-helper"
 CEF_DIR="$("$MAIN_BIN" --print-cef-dir)"
 
 STAGE="$DEST_ROOT.staging.$$"
-APP="$STAGE/OpenCode Browser Engine.app"
+APP="$STAGE/LM9 OpenCode Browser Engine.app"
 rm -rf "$STAGE"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Frameworks" "$APP/Contents/Resources"
 
@@ -40,18 +40,18 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-  <key>CFBundleName</key><string>opencode-browser-engine</string>
-  <key>CFBundleDisplayName</key><string>OpenCode Browser Engine</string>
+  <key>CFBundleName</key><string>lm9-opencode-browser-engine</string>
+  <key>CFBundleDisplayName</key><string>LM9 OpenCode Browser Engine</string>
   <key>CFBundleIdentifier</key><string>co.anomaly.opencode.browser-engine</string>
-  <key>CFBundleExecutable</key><string>opencode-browser-engine</string>
+  <key>CFBundleExecutable</key><string>lm9-opencode-browser-engine</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleVersion</key><string>$ENGINE_VERSION</string>
   <key>CFBundleShortVersionString</key><string>$ENGINE_VERSION</string>
   <key>LSMinimumSystemVersion</key><string>13.0</string>
   <key>LSUIElement</key><string>1</string>
   <key>NSHighResolutionCapable</key><true/>
-  <key>NSCameraUsageDescription</key><string>OpenCode lets websites you allow in the browser pane use your camera.</string>
-  <key>NSMicrophoneUsageDescription</key><string>OpenCode uses your microphone for voice calls and lets websites you allow in the browser pane use it.</string>
+  <key>NSCameraUsageDescription</key><string>LM9 OpenCode lets websites you allow in the browser pane use your camera.</string>
+  <key>NSMicrophoneUsageDescription</key><string>LM9 OpenCode uses your microphone for voice calls and lets websites you allow in the browser pane use it.</string>
   <key>LSEnvironment</key><dict>
     <key>MallocNanoZone</key><string>0</string>
   </dict>
@@ -68,7 +68,7 @@ find "$APP/Contents/Frameworks/Chromium Embedded Framework.framework/Resources" 
 SIGN_ID="${MAC_APP_SIGN:--}"
 
 for SUFFIX in "Helper" "Helper (GPU)" "Helper (Renderer)" "Helper (Plugin)" "Helper (Alerts)"; do
-  HNAME="opencode-browser-engine $SUFFIX"
+  HNAME="lm9-opencode-browser-engine $SUFFIX"
   HAPP="$APP/Contents/Frameworks/$HNAME.app"
   mkdir -p "$HAPP/Contents/MacOS"
   cp "$HELPER_BIN" "$HAPP/Contents/MacOS/$HNAME"
@@ -105,4 +105,4 @@ rm -rf "$DEST_ROOT.old"
 mv "$STAGE" "$DEST_ROOT"
 rm -rf "$DEST_ROOT.old"
 
-echo "Installed: $DEST_ROOT/OpenCode Browser Engine.app"
+echo "Installed: $DEST_ROOT/LM9 OpenCode Browser Engine.app"

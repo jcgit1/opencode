@@ -1,4 +1,4 @@
-//! OpenCode Desktop in Rune: OpenCode's home and session pages in Rune, live against the local OpenCode server or
+//! LM9 OpenCode Desktop in Rune: LM9 OpenCode's home and session pages in Rune, live against the local LM9 OpenCode server or
 //! from a synthetic fixture. Live, it sends prompts, answers permission requests and questions,
 //! stops runs and starts sessions (`--read-only` turns all of that off).
 
@@ -42,13 +42,13 @@ fn commit_pages_on_demand() {
 fn commit_pages_on_demand() {}
 
 /// Per-thread idle cleanup registered with both `rune::task::on_idle` and
-/// `opencode_plugin_runtime::tasks::configure_on_idle` on all native targets: drops idle
-/// thread-local libzstd contexts (`~670 KiB+` C `malloc` per thread) across `opencode-fetch`,
+/// `lm9_opencode_plugin_runtime::tasks::configure_on_idle` on all native targets: drops idle
+/// thread-local libzstd contexts (`~670 KiB+` C `malloc` per thread) across `lm9-opencode-fetch`,
 /// plugin/restore task-pool workers, and `rune::task::idle()` loops, then collects mimalloc heaps
 /// on Linux.
 #[cfg(not(target_arch = "wasm32"))]
 fn on_worker_idle() {
-    opencode_kit::model::release_tls_zstd_contexts();
+    lm9_opencode_kit::model::release_tls_zstd_contexts();
     collect_thread_heap();
 }
 
@@ -236,7 +236,7 @@ mod turn_errors { pub use session_view::turn_errors::*; }
 mod working { pub use session_view::working::*; }
 
 #[allow(unused_imports)]
-pub(crate) use opencode_platform::{askpass, telemetry, wall, wall_ms, web_fetch};
+pub(crate) use lm9_opencode_platform::{askpass, telemetry, wall, wall_ms, web_fetch};
 
 #[path = "workspace/lifecycle/launch/boot/stdio.rs"]
 #[macro_use]
@@ -276,13 +276,13 @@ pub use workspace::lifecycle::launch::last_exit::{OomGuard, alloc_failed};
 pub(crate) fn init_features() {
     static INIT: std::sync::Once = std::sync::Once::new();
     INIT.call_once(|| {
-        fn doc_lookup(key: &str) -> opencode_platform::DocLookup {
+        fn doc_lookup(key: &str) -> lm9_opencode_platform::DocLookup {
             match storage::doc(key) {
-                opencode_storage::Lookup::Ready(v) => opencode_platform::DocLookup::Ready(v),
-                opencode_storage::Lookup::Pending => opencode_platform::DocLookup::Pending,
+                lm9_opencode_storage::Lookup::Ready(v) => lm9_opencode_platform::DocLookup::Ready(v),
+                lm9_opencode_storage::Lookup::Pending => lm9_opencode_platform::DocLookup::Pending,
             }
         }
-        opencode_platform::storage::configure(opencode_platform::StoragePort {
+        lm9_opencode_platform::storage::configure(lm9_opencode_platform::StoragePort {
             is_ready: storage::is_ready,
             attended,
             read_json: storage::json,
@@ -293,7 +293,7 @@ pub(crate) fn init_features() {
             set_doc: storage::set_doc,
             hand_off_doc: storage::hand_off_doc,
         });
-        opencode_storage::configure_runner(|op| storage::with_storage(op));
+        lm9_opencode_storage::configure_runner(|op| storage::with_storage(op));
         keymap::init();
         rune_mcp::init();
         updater::init();
@@ -305,7 +305,7 @@ pub(crate) fn init_features() {
     });
 }
 
-/// The app's fonts (`packages/app/src/index.css`, `opencode#64797`): Inter (variable) for UI,
+/// The app's fonts (`packages/app/src/index.css`, `lm9-opencode#64797`): Inter (variable) for UI,
 /// and OpenMono Regular (weights below 600), Bold (600 and up), and Italic eagerly at launch;
 /// Nerd Fonts icons (`OpenMono-Icons.ttf`, 2.03 MiB) defer via `App::lazy_pua_fonts` until a PUA
 /// glyph is shaped; optional raw OTF `CommitMono` cuts (1.05 MiB) register on demand via
@@ -539,15 +539,15 @@ pub fn run_native() {
     // long-lived background threads start so `diagnostics.allocator.tags` reports signed net bytes
     // per thread tag (cross-thread frees can produce negative balances, not strict live ownership).
     procwatch::alloc::tag_thread("desktop.ui");
-    opencode_storage::native::configure_thread_tag(procwatch::alloc::tag_thread);
-    opencode_kit::configure_thread_tag(procwatch::alloc::tag_thread);
+    lm9_opencode_storage::native::configure_thread_tag(procwatch::alloc::tag_thread);
+    lm9_opencode_kit::configure_thread_tag(procwatch::alloc::tag_thread);
     browser_pane::configure_thread_tag(procwatch::alloc::tag_thread);
-    opencode_plugin_runtime::tasks::configure_thread_tag(procwatch::alloc::tag_thread);
+    lm9_opencode_plugin_runtime::tasks::configure_thread_tag(procwatch::alloc::tag_thread);
     // Release idle TLS libzstd contexts on all native platforms (and collect Linux mimalloc heaps)
-    // before shared task-pool workers (`opencode-fetch`, `opencode-write`, `bg-drop`, plugin/restore
+    // before shared task-pool workers (`lm9-opencode-fetch`, `lm9-opencode-write`, `bg-drop`, plugin/restore
     // workers, retiring burst workers) and `rune::task::idle()` loops park idle.
     rune::task::on_idle(on_worker_idle);
-    opencode_plugin_runtime::tasks::configure_on_idle(on_worker_idle);
+    lm9_opencode_plugin_runtime::tasks::configure_on_idle(on_worker_idle);
     // The setup's run of a new install: the GPU's cache is made and nothing else starts.
     #[cfg(windows)]
     launch::warm_gpu_if_asked();
@@ -572,15 +572,15 @@ pub fn run_native() {
     launch::print_version_if_asked();
     #[cfg(target_os = "macos")]
     rune::handoff::stage_warm_macos_if_asked(Some(&format!(
-        "opencode-rune {} ({})",
+        "lm9-opencode-rune {} ({})",
         updater::build_version(),
         updater::build_channel(),
     )));
     // SAFETY: called once on the main thread at startup before any worker thread is spawned;
-    // scrubs `RUNE_READY_DIR`, `RUNE_UPDATE_*`, and `OPENCODE_UPDATE_*` so child PTYs never inherit them.
+    // scrubs `RUNE_READY_DIR`, `RUNE_UPDATE_*`, and `LM9_OPENCODE_UPDATE_*` so child PTYs never inherit them.
     #[allow(unsafe_code)]
     unsafe {
-        rune::handoff::enter_main(Some("OPENCODE_UPDATE"));
+        rune::handoff::enter_main(Some("LM9_OPENCODE_UPDATE"));
     }
     #[cfg(target_os = "macos")]
     rune::promote_launch_qos();
@@ -597,7 +597,7 @@ pub fn run_native() {
     let drive = launch::drive::requested();
     // Prefault launch image pages unless headless/Drive/`--profile-tabs` (explicit env still wins).
     #[cfg(any(windows, target_os = "linux", target_os = "macos"))]
-    if std::env::var_os("RUNE_IMAGE_PAGES").or_else(|| std::env::var_os("OPENCODE_RUNE_IMAGE_PAGES")).is_some()
+    if std::env::var_os("RUNE_IMAGE_PAGES").or_else(|| std::env::var_os("LM9_OPENCODE_RUNE_IMAGE_PAGES")).is_some()
         || (!headless() && !drive && !(cfg!(feature = "frame-profile") && flag("--profile-tabs")))
     {
         rune::handoff::ask_image_pages(dirs::cache().as_deref());
@@ -617,7 +617,7 @@ pub fn run_native() {
         tab_profile::run();
         return;
     }
-    // Start/discover the local OpenCode background service (`servers::sidecar`, official
+    // Start/discover the local LM9 OpenCode background service (`servers::sidecar`, official
     // `BackgroundService`) and ask for the first reads now (`launch::head_start`), unless the
     // local server is disabled via CLI/env override or the synchronized boot marker. Runs before
     // `effective_launch_renderer()` so sidecar startup never waits on `Opening::boot()`.
@@ -635,7 +635,7 @@ pub fn run_native() {
         telemetry::startup("launch.gpu", rune::prewarm_gpu);
     }
     notifications::take_activation(rune::extra_args());
-    // A jump list from before the swap from OpenCode Desktop's Electron app starts the app with a task flag.
+    // A jump list from before the swap from LM9 OpenCode Desktop's Electron app starts the app with a task flag.
     #[cfg(windows)]
     deep_links::take_startup(rune::extra_args());
     glyph_masks::start();
@@ -643,7 +643,7 @@ pub fn run_native() {
     if !drive && !headless() {
         appearance::spawn_or_warm_launch_theme();
     }
-    opencode_kit::client::set_download_dir(dirs::downloads());
+    lm9_opencode_kit::client::set_download_dir(dirs::downloads());
     // With `HARNESS_OPEN_EXTERNAL_LOG` set, a debug build or a headless run records every external
     // open instead of making it; a window does so only in a harness run rooted in its own folders,
     // to a log inside that root.
@@ -774,7 +774,7 @@ pub fn run_native() {
             plugin_host::on_app_before_quit(Some(s));
             s.workspace_panes.browser.host.shutdown_sidecar();
             plugin_host::native::browser::history::flush_on_quit(s);
-            plugin_host::dispose_window(s, opencode_plugin_spec::DisposeReason::Quit);
+            plugin_host::dispose_window(s, lm9_opencode_plugin_spec::DisposeReason::Quit);
             plugin_host::aux_windows::close_all(s);
             plugin_host::native::embeds::close_all(s);
             let scheduler = s.kernel.scheduler.clone();

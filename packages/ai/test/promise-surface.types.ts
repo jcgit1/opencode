@@ -16,7 +16,7 @@ import type {
 } from "../src/index.js"
 import { Provider, tool } from "../src/index.js"
 import { ChatCompletions } from "../src/apis.js"
-// @ts-expect-error `Provider` is not exported from `@opencode/ai/providers` (import from `@opencode/ai` or `@opencode/ai/effect`).
+// @ts-expect-error `Provider` is not exported from `@lm9opencode/ai/providers` (import from `@lm9opencode/ai` or `@lm9opencode/ai/effect`).
 import type { Provider as MissingProvider } from "../src/providers.js"
 import type { HttpMiddleware } from "../src/route/executor-service.js"
 import type { AIError, Tool } from "../src/effect.js"

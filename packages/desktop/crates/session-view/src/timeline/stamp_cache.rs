@@ -20,8 +20,8 @@ use std::cell::RefCell;
 use std::hash::{DefaultHasher, Hash, Hasher};
 use std::rc::Rc;
 
-use opencode_kit::model::{Message, Transcript};
-use opencode_ui::readability::{TableColumns, TableFade, TableLook, TableWidth};
+use lm9_opencode_kit::model::{Message, Transcript};
+use lm9_opencode_ui::readability::{TableColumns, TableFade, TableLook, TableWidth};
 
 use super::group_hash::plan::Dependencies;
 use super::group_hash::{BaseStamp, LookStamp, TurnStamp};
@@ -104,15 +104,15 @@ impl TableKnobs {
 
     #[inline]
     pub(super) fn apply(self) -> crate::style::RenderTierGuard {
-        opencode_ui::readability::sync_table_knobs(
+        lm9_opencode_ui::readability::sync_table_knobs(
             self.look,
             self.width,
             self.hug,
             self.fade,
             self.columns,
         );
-        opencode_ui::readability::set_user_markdown(self.user_markdown);
-        opencode_ui::odometer::set_reduced_motion(self.reduced_motion);
+        lm9_opencode_ui::readability::set_user_markdown(self.user_markdown);
+        lm9_opencode_ui::odometer::set_reduced_motion(self.reduced_motion);
         crate::style::enter_render_tier(self.render_tier)
     }
 }

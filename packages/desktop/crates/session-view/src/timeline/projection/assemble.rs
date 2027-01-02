@@ -2,7 +2,7 @@
 
 use std::rc::Rc;
 
-use opencode_kit::model::{self, Message, Transcript};
+use lm9_opencode_kit::model::{self, Message, Transcript};
 
 use super::super::span::{self, Inputs};
 use super::super::{RowContent, RowSpec, TurnMeta, TurnRowKind, dividers, rhythm};

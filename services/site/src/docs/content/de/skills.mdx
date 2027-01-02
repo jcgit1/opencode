@@ -1,6 +1,6 @@
 ---
 title: "Skills"
-description: "Schreibe SKILL.md-Dateien, die OpenCode-Agenten wiederverwendbare Anweisungen für eine Aufgabe geben und nur geladen werden, wenn die Aufgabe sie braucht."
+description: "Schreibe SKILL.md-Dateien, die LM9 OpenCode-Agenten wiederverwendbare Anweisungen für eine Aufgabe geben und nur geladen werden, wenn die Aufgabe sie braucht."
 ---
 
 Erstelle einen Skill, um einem Agenten wiederverwendbare Anweisungen für eine bestimmte Aufgabe zu geben. Lege eine
@@ -20,7 +20,7 @@ description: Prepare release notes, version bumps, and GitHub releases
 4. Run `scripts/changelog.ts` only after the user approves the version.
 ```
 
-OpenCode kündigt diesen Skill an, wenn er relevant ist. Der Agent kann dann seine Anweisungen mit dem `skill`-Tool
+LM9 OpenCode kündigt diesen Skill an, wenn er relevant ist. Der Agent kann dann seine Anweisungen mit dem `skill`-Tool
 laden, statt jeden Skill zu jedem Prompt hinzuzufügen.
 
 ## Erstellen
@@ -42,16 +42,16 @@ weil sie den unterstützenden Dateien ein eigenes Basisverzeichnis gibt.
 
 ## Automatische Suche
 
-OpenCode durchsucht automatisch diese Orte:
+LM9 OpenCode durchsucht automatisch diese Orte:
 
 | Geltungsbereich        | Quellen                                |
 | ---------------------- | -------------------------------------- |
-| Global                 | `~/.config/opencode/skills`            |
+| Global                 | `~/.config/lm9-opencode/skills`            |
 | Globale Kompatibilität | `~/.claude/skills`, `~/.agents/skills` |
 | Projekt                | `.opencode/skills`                     |
 | Projektkompatibilität  | `.claude/skills`, `.agents/skills`     |
 
-Bei Projektquellen sucht OpenCode vom aktuellen Verzeichnis bis zur Wurzel des Dateisystems und berücksichtigt dabei
+Bei Projektquellen sucht LM9 OpenCode vom aktuellen Verzeichnis bis zur Wurzel des Dateisystems und berücksichtigt dabei
 auf jeder Ebene die passenden Verzeichnisse.
 
 Jede Quelle kann eine der beiden Formen enthalten:
@@ -66,16 +66,16 @@ skills/
 - Markdown-Dateien müssen im Wurzelverzeichnis der Quelle liegen, etwa `skills/review.md`.
 - Dateien, die genau `SKILL.md` heißen, dürfen in Gruppierungsverzeichnissen verschachtelt sein, etwa
   `skills/git-release/SKILL.md` oder `skills/teams/release/SKILL.md`.
-- Ein Verzeichnis mit `SKILL.md` ist ein Skill. OpenCode sucht darin nicht nach weiteren Skills.
+- Ein Verzeichnis mit `SKILL.md` ist ein Skill. LM9 OpenCode sucht darin nicht nach weiteren Skills.
 - Verborgene Dateien und Verzeichnisse sowie `node_modules` werden übersprungen.
 - Die Suche endet sechs Verzeichnisse unterhalb des Wurzelverzeichnisses der Quelle.
 
 ## Quellen
 
-Füge weitere lokale Verzeichnisse oder HTTP-Kataloge mit dem Array `skills` in jeder `opencode.json` oder
-`opencode.jsonc` hinzu:
+Füge weitere lokale Verzeichnisse oder HTTP-Kataloge mit dem Array `skills` in jeder `lm9-opencode.json` oder
+`lm9-opencode.jsonc` hinzu:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "skills": [
@@ -89,14 +89,14 @@ Füge weitere lokale Verzeichnisse oder HTTP-Kataloge mit dem Array `skills` in 
 
 | Wert | Auflösung |
 | ----- | ---------- |
-| Relativer Pfad | Vom aktiven Arbeitsverzeichnis von OpenCode, nicht von der Konfigurationsdatei |
+| Relativer Pfad | Vom aktiven Arbeitsverzeichnis von LM9 OpenCode, nicht von der Konfigurationsdatei |
 | `~/`-Pfad | Vom Home-Verzeichnis des aktuellen Benutzers |
 | Absoluter Pfad | Unverändert verwendet |
 | `http://`- oder `https://`-URL | Als HTTP-Katalog geladen |
 
 Jede entdeckte Konfigurationsdatei trägt ihre Einträge bei. `skills`-Arrays werden kombiniert und nicht ersetzt.
 
-Ein verbundener [OpenCode Console](/console)-Workspace kann ebenfalls Skills teilen.
+Ein verbundener [LM9 OpenCode Console](/console)-Workspace kann ebenfalls Skills teilen.
 
 ## Kataloge
 
@@ -114,13 +114,13 @@ Ein HTTP-Katalog ist eine Basis-URL mit einer `index.json`-Datei:
 }
 ```
 
-Für diesen Eintrag lädt OpenCode jede Datei von `<base-url>/git-release/<file>` herunter.
+Für diesen Eintrag lädt LM9 OpenCode jede Datei von `<base-url>/git-release/<file>` herunter.
 
 | Regel | Anforderung |
 | ----- | ----------- |
 | Pfade | Müssen sicher, relativ und gleichen Ursprungs sein |
 | Einstiegsdatei | `SKILL.md` oder `<name>.md` einschließen, etwa `git-release.md` |
-| Aktualisierungen | Erhöhe `version`, wenn sich Dateien ändern, damit OpenCode seinen Cache aktualisiert |
+| Aktualisierungen | Erhöhe `version`, wenn sich Dateien ändern, damit LM9 OpenCode seinen Cache aktualisiert |
 
 Jedes heruntergeladene Skill-Verzeichnis wird zu einem Wurzelverzeichnis einer Quelle, benannt nach dem Eintrag, daher
 haben sowohl `git-release.md` als auch `SKILL.md` die ID `git-release`.
@@ -178,10 +178,10 @@ und Verzeichnis oder eine maximale Länge der Beschreibung.
 ## Rangfolge
 
 Skills werden über die ID gewählt. Wenn zwei Quellen `git-release` definieren, liefert die später registrierte Quelle
-den Skill, den OpenCode lädt:
+den Skill, den LM9 OpenCode lädt:
 
 ```text
-~/.config/opencode/skills/git-release/SKILL.md  ← lower precedence
+~/.config/lm9-opencode/skills/git-release/SKILL.md  ← lower precedence
 .opencode/skills/git-release/SKILL.md           ← loaded
 ```
 
@@ -190,7 +190,7 @@ Quellen werden von niedrigerer zu höherer Rangfolge registriert:
 1. Eingebaute Skills
 2. `.claude/skills`, zuerst global, dann vom am weitesten entfernten übergeordneten Verzeichnis bis zum aktuellen Verzeichnis
 3. `.agents/skills`, zuerst global, dann vom am weitesten entfernten übergeordneten Verzeichnis bis zum aktuellen Verzeichnis
-4. `~/.config/opencode/skills`
+4. `~/.config/lm9-opencode/skills`
 5. `.opencode/skills`-Verzeichnisse der Projekte, vom am weitesten entfernten übergeordneten Verzeichnis bis zum aktuellen Verzeichnis
 6. Ausdrückliche `skills`-Konfigurationseinträge, in Konfigurationspriorität und Array-Reihenfolge
 
@@ -198,7 +198,7 @@ Vermeide doppelte IDs, es sei denn, du willst einen früheren Skill überschreib
 
 ## Laden
 
-Bei jedem Modellschritt listet OpenCode erlaubte Skills auf, die eine Beschreibung haben und `opencode/autoinvoke` nicht
+Bei jedem Modellschritt listet LM9 OpenCode erlaubte Skills auf, die eine Beschreibung haben und `opencode/autoinvoke` nicht
 auf `false` setzen. Die Liste enthält nur ID, Name und Beschreibung, nicht den vollständigen Markdown-Text.
 
 Das Modell lädt einen Skill, indem es das `skill`-Tool mit seiner exakten ID aufruft:
@@ -209,7 +209,7 @@ Das Modell lädt einen Skill, indem es das `skill`-Tool mit seiner exakten ID au
 }
 ```
 
-OpenCode:
+LM9 OpenCode:
 
 1. wählt die aktuelle Definition für diese ID.
 2. prüft die `skill`-Berechtigung des gewählten Agenten.
@@ -218,16 +218,16 @@ OpenCode:
 
 Um selbst einen Skill zu laden, nenne ihn in deinem Prompt als `@skill-id`.
 
-OpenCode lädt den Inhalt begleitender Dateien nicht automatisch. Der Agent liest sie, wenn der Skill ihn dazu anweist.
+LM9 OpenCode lädt den Inhalt begleitender Dateien nicht automatisch. Der Agent liest sie, wenn der Skill ihn dazu anweist.
 Die Beispielpfade gibt es für Skills mit einer `SKILL.md` im eigenen Verzeichnis. Bei einzelnen Markdown-Dateien
-gibt OpenCode keine benachbarten Dateien an.
+gibt LM9 OpenCode keine benachbarten Dateien an.
 
 ## Berechtigungen
 
 Nutze die Aktion `skill` und die Skill-ID als Ressource. Regeln laufen der Reihe nach, und die letzte passende Regel
 gewinnt:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "permissions": [
     { "action": "skill", "resource": "*", "effect": "allow" },

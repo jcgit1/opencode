@@ -1,12 +1,12 @@
 import { describe, expect, test } from "bun:test"
-import { AIError, HttpContext } from "@opencode/ai/effect"
-import { ModelRetry } from "@opencode/core/model-retry"
-import { Agent } from "@opencode/schema/agent"
-import { Model } from "@opencode/schema/model"
-import { Provider } from "@opencode/core/provider"
-import { SessionSchema } from "@opencode/core/session/schema"
-import { SessionRunnerRetry } from "@opencode/core/session/runner/retry"
-import { toSessionError } from "@opencode/core/session/to-session-error"
+import { AIError, HttpContext } from "@lm9opencode/ai/effect"
+import { ModelRetry } from "@lm9opencode/core/model-retry"
+import { Agent } from "@lm9opencode/schema/agent"
+import { Model } from "@lm9opencode/schema/model"
+import { Provider } from "@lm9opencode/core/provider"
+import { SessionSchema } from "@lm9opencode/core/session/schema"
+import { SessionRunnerRetry } from "@lm9opencode/core/session/runner/retry"
+import { toSessionError } from "@lm9opencode/core/session/to-session-error"
 import { Clock, Duration, Effect } from "effect"
 import { TestClock } from "effect/testing"
 import { it } from "./lib/effect"
@@ -162,6 +162,6 @@ describe("toSessionError", () => {
   })
 
   test("explains the stale trust store on a certificate failure", () => {
-    expect(toSessionError(certificate).message).toContain("opencode service restart")
+    expect(toSessionError(certificate).message).toContain("lm9-opencode service restart")
   })
 })

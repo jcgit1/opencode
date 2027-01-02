@@ -9,12 +9,12 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use opencode_api::transport::{fetch, http_client};
-use opencode_local::paths::Paths;
-use opencode_tui::Tui;
-use opencode_tui::features::update_notification::{self, Check, ClientNotice, Kind, Source};
-use opencode_util::path::{Flavor, realpath};
-use opencode_util::{bundle, lock};
+use lm9_opencode_api::transport::{fetch, http_client};
+use lm9_opencode_local::paths::Paths;
+use lm9_opencode_tui::Tui;
+use lm9_opencode_tui::features::update_notification::{self, Check, ClientNotice, Kind, Source};
+use lm9_opencode_util::path::{Flavor, realpath};
+use lm9_opencode_util::{bundle, lock};
 use opentui::app::AppProxy;
 use opentui::input::strip_ansi_sequences;
 use serde::Deserialize;
@@ -30,7 +30,7 @@ use crate::help::{ARTIFACT, CHANNEL, VERSION};
 const CHECK_TIMEOUT: Duration = Duration::from_secs(10);
 const WINGET_TIMEOUT: Duration = Duration::from_secs(60);
 const POLL_INTERVAL: Duration = Duration::from_secs(600);
-const WINGET_PACKAGE: &str = "Anomaly.OpenCode";
+const WINGET_PACKAGE: &str = "Anomaly.LM9 OpenCode";
 const WINGET_ARGS: &[&str] = &[
     "search",
     "--id",
@@ -42,8 +42,8 @@ const WINGET_ARGS: &[&str] = &[
     "--disable-interactivity",
 ];
 const SOURCE_MSG: &str =
-    "This build runs from a source checkout. Use an installed OpenCode release to check for updates.";
-const PREVIEW_MSG: &str = "Run `opencode-native upgrade` to update this preview build.";
+    "This build runs from a source checkout. Use an installed LM9 OpenCode release to check for updates.";
+const PREVIEW_MSG: &str = "Run `lm9-opencode-native upgrade` to update this preview build.";
 const UNKNOWN_MSG: &str =
     "Could not detect the installation method. Update with your package manager or download the latest release.";
 
@@ -184,7 +184,7 @@ pub fn start(tui: &Rc<Tui>, paths: Paths, remote: bool) -> Rc<dyn Source> {
     Rc::new(Updater { id, remote, runtime, proxy, shared, next_call: Cell::new(1), poller })
 }
 
-/// Runs a single update check for `opencode upgrade --check` in unified installs.
+/// Runs a single update check for `lm9-opencode upgrade --check` in unified installs.
 pub async fn check_once(paths: &Paths) -> Result<Option<Check>, String> {
     check_inner(paths, VERSION).await
 }
@@ -328,7 +328,7 @@ async fn check_inner(paths: &Paths, installed: &str) -> Result<Option<Check>, St
             return Ok(None);
         }
         let message =
-            format!("OpenCode is managed by {name}. Update it with {command}{}@{}", release.package, release.version);
+            format!("LM9 OpenCode is managed by {name}. Update it with {command}{}@{}", release.package, release.version);
         return Ok(Some(Check::Unavailable(message)));
     }
     if !has_update(installed, &release.version) {
@@ -377,7 +377,7 @@ fn availability_for(
     if version == "local" {
         return Availability::Unavailable(SOURCE_MSG);
     }
-    // Check preview markers before `channel == "local"` because preview releases omit `OPENCODE_CHANNEL`.
+    // Check preview markers before `channel == "local"` because preview releases omit `LM9_OPENCODE_CHANNEL`.
     if sibling.is_none() && has_marker {
         return Availability::Unavailable(PREVIEW_MSG);
     }
@@ -393,7 +393,7 @@ fn availability_for(
 
 fn classify(executable: &Path, home: &Path) -> Option<InstallKind> {
     let suffix = if cfg!(windows) { ".exe" } else { "" };
-    if ["opencode", "opencode-native"].into_iter().any(|name| {
+    if ["lm9-opencode", "lm9-opencode-native"].into_iter().any(|name| {
         let candidate = home.join(".opencode").join("bin").join(format!("{name}{suffix}"));
         let resolved = realpath(&candidate).unwrap_or(candidate);
         paths_equal(executable, &resolved)
@@ -406,14 +406,14 @@ fn classify(executable: &Path, home: &Path) -> Option<InstallKind> {
     for window in inner.windows(3) {
         if window[0] == "Cellar" && !window[2].is_empty() {
             match window[1] {
-                "opencode" => return Some(InstallKind::HomebrewCore),
-                "opencode-beta" | "opencode-v2" => return Some(InstallKind::HomebrewTap),
+                "lm9-opencode" => return Some(InstallKind::HomebrewCore),
+                "lm9-opencode-beta" | "lm9-opencode-v2" => return Some(InstallKind::HomebrewTap),
                 _ => {}
             }
         }
         if window[0].eq_ignore_ascii_case("winget")
             && window[1].eq_ignore_ascii_case("packages")
-            && window[2].to_ascii_lowercase().starts_with("anomaly.opencode_")
+            && window[2].to_ascii_lowercase().starts_with("anomaly.lm9_opencode_")
         {
             return Some(InstallKind::Winget);
         }
@@ -435,7 +435,7 @@ fn is_npm_package(executable: &Path) -> bool {
     let Ok(text) = std::fs::read_to_string(dir.join("package.json")) else { return false };
     let Ok(manifest) = serde_json::from_str::<Value>(&text) else { return false };
     let Some(name) = manifest.get("name").and_then(Value::as_str) else { return false };
-    if !matches!(name, "@opencode/cli" | "@opencode/cli-node" | "@opencode-ai/cli" | "@opencode-ai/cli-node") {
+    if !matches!(name, "@lm9opencode/cli" | "@lm9opencode/cli-node" | "@lm9-opencode-ai/cli" | "@lm9-opencode-ai/cli-node") {
         return false;
     }
     let Some(bins) = manifest.get("bin").and_then(Value::as_object) else { return false };
@@ -466,28 +466,28 @@ async fn fetch_latest(kind: InstallKind) -> Result<Release, String> {
     let request = release_request(kind)?;
     let body: ReleaseBody = tokio::time::timeout(CHECK_TIMEOUT, async {
         let response =
-            fetch(request).await.map_err(|error| format!("Could not check for OpenCode updates: {error}"))?;
+            fetch(request).await.map_err(|error| format!("Could not check for LM9 OpenCode updates: {error}"))?;
         if !response.status().is_success() {
-            return Err(format!("Could not check for OpenCode updates: HTTP {}.", response.status().as_u16()));
+            return Err(format!("Could not check for LM9 OpenCode updates: HTTP {}.", response.status().as_u16()));
         }
         response
             .json::<ReleaseBody>()
             .await
-            .map_err(|error| format!("Could not read the OpenCode update information: {error}"))
+            .map_err(|error| format!("Could not read the LM9 OpenCode update information: {error}"))
     })
     .await
-    .map_err(|_| "Could not check for OpenCode updates: request timed out.".to_owned())??;
+    .map_err(|_| "Could not check for LM9 OpenCode updates: request timed out.".to_owned())??;
     let version = if core { body.versions.and_then(|v| v.stable) } else { body.version };
-    let package = if core { Some("opencode".to_owned()) } else { body.metadata.and_then(|m| m.package) };
+    let package = if core { Some("lm9-opencode".to_owned()) } else { body.metadata.and_then(|m| m.package) };
     match (version.filter(|v| !v.is_empty()), package.filter(|p| !p.is_empty())) {
         (Some(version), Some(package)) => Ok(Release { version, package }),
-        _ => Err("Could not read the OpenCode update information: incomplete release information.".to_owned()),
+        _ => Err("Could not read the LM9 OpenCode update information: incomplete release information.".to_owned()),
     }
 }
 
 fn release_request(kind: InstallKind) -> Result<reqwest::RequestBuilder, String> {
     if kind == InstallKind::HomebrewCore {
-        let url = opencode_api::js::parse_url("https://formulae.brew.sh/api/formula/opencode.json")
+        let url = lm9_opencode_api::js::parse_url("https://formulae.brew.sh/api/formula/lm9-opencode.json")
             .map_err(|error| error.to_string())?;
         return Ok(http_client().get(url));
     }
@@ -511,13 +511,13 @@ async fn fetch_winget() -> Result<Release, String> {
             .output(),
     )
     .await
-    .map_err(|_| "Could not check for OpenCode updates: winget timed out.".to_owned())?
-    .map_err(|error| format!("Could not check for OpenCode updates: {error}"))?;
+    .map_err(|_| "Could not check for LM9 OpenCode updates: winget timed out.".to_owned())?
+    .map_err(|error| format!("Could not check for LM9 OpenCode updates: {error}"))?;
     let stdout = String::from_utf8_lossy(&output.stdout);
     let version = output.status.success().then(|| parse_winget_version(&stdout)).flatten();
     match version {
         Some(version) => Ok(Release { version, package: WINGET_PACKAGE.to_owned() }),
-        None => Err(format!("Could not check for OpenCode updates: {}", result_detail(&output))),
+        None => Err(format!("Could not check for LM9 OpenCode updates: {}", result_detail(&output))),
     }
 }
 
@@ -530,11 +530,11 @@ fn parse_winget_version(stdout: &str) -> Option<String> {
 }
 
 fn autoupdate_disabled() -> bool {
-    std::env::var("OPENCODE_DISABLE_AUTOUPDATE").is_ok_and(|value| value == "1" || value.eq_ignore_ascii_case("true"))
+    std::env::var("LM9_OPENCODE_DISABLE_AUTOUPDATE").is_ok_and(|value| value == "1" || value.eq_ignore_ascii_case("true"))
 }
 
 fn read_policy(config_dir: &Path) -> Policy {
-    ["config.json", "opencode.json", "opencode.jsonc"]
+    ["config.json", "lm9-opencode.json", "lm9-opencode.jsonc"]
         .into_iter()
         .filter_map(|name| std::fs::read_to_string(config_dir.join(name)).ok())
         .filter_map(|text| decode_policy(&text))
@@ -543,7 +543,7 @@ fn read_policy(config_dir: &Path) -> Policy {
 }
 
 fn decode_policy(text: &str) -> Option<Policy> {
-    let value = opencode_local::jsonc::parse(text)?;
+    let value = lm9_opencode_local::jsonc::parse(text)?;
     let object = value.as_object()?;
     if let Some(update) = object.get("update") {
         return match update.as_str()? {
@@ -590,7 +590,7 @@ fn result_detail(output: &Output) -> String {
     concise_detail(&String::from_utf8_lossy(&output.stderr))
         .or_else(|| concise_detail(&String::from_utf8_lossy(&output.stdout)))
         .unwrap_or_else(|| {
-            let code = opencode_service::delegate::exit_code(output.status);
+            let code = lm9_opencode_service::delegate::exit_code(output.status);
             format!("The command exited with code {code} without any error output.")
         })
 }
@@ -626,12 +626,12 @@ mod tests {
         let pkg = segments.iter().fold(root.to_path_buf(), |path, part| path.join(part));
         let bin = pkg.join("bin");
         std::fs::create_dir_all(&bin).unwrap();
-        let exe_name = if cfg!(windows) { "opencode.exe" } else { "opencode" };
+        let exe_name = if cfg!(windows) { "lm9-opencode.exe" } else { "lm9-opencode" };
         let exe = bin.join(exe_name);
         std::fs::write(&exe, "").unwrap();
         std::fs::write(
             pkg.join("package.json"),
-            serde_json::json!({ "name": name, "bin": { "opencode": format!("./bin/{exe_name}") } }).to_string(),
+            serde_json::json!({ "name": name, "bin": { "lm9-opencode": format!("./bin/{exe_name}") } }).to_string(),
         )
         .unwrap();
         realpath(&exe).unwrap_or(exe)
@@ -639,11 +639,11 @@ mod tests {
 
     #[test]
     fn classifies_install_methods() {
-        let dir = opencode_util::temp::tempdir().unwrap();
+        let dir = lm9_opencode_util::temp::tempdir().unwrap();
         let home = dir.path().join("home");
         let suffix = if cfg!(windows) { ".exe" } else { "" };
-        let curl = home.join(".opencode").join("bin").join(format!("opencode{suffix}"));
-        let curl_native = home.join(".opencode").join("bin").join(format!("opencode-native{suffix}"));
+        let curl = home.join(".opencode").join("bin").join(format!("lm9-opencode{suffix}"));
+        let curl_native = home.join(".opencode").join("bin").join(format!("lm9-opencode-native{suffix}"));
         assert_eq!(classify(&curl, &home), Some(InstallKind::Npm));
         assert_eq!(classify(&curl_native, &home), Some(InstallKind::Npm));
         assert_eq!(
@@ -661,9 +661,9 @@ mod tests {
             ),
             Some(InstallKind::Winget)
         );
-        let npm = npm_fixture(dir.path(), &["lib", "node_modules", "@opencode", "cli"], "@opencode/cli");
-        let volta = npm_fixture(dir.path(), &["tools", "image", "packages", "@opencode", "cli"], "@opencode/cli");
-        let mise = npm_fixture(dir.path(), &["installs", "npm-opencode-ai-cli", "1", "pkg"], "@opencode-ai/cli");
+        let npm = npm_fixture(dir.path(), &["lib", "node_modules", "@lm9-opencode", "cli"], "@lm9opencode/cli");
+        let volta = npm_fixture(dir.path(), &["tools", "image", "packages", "@lm9-opencode", "cli"], "@lm9opencode/cli");
+        let mise = npm_fixture(dir.path(), &["installs", "npm-opencode-ai-cli", "1", "pkg"], "@lm9-opencode-ai/cli");
         let other = npm_fixture(dir.path(), &["lib", "node_modules", "other"], "other");
         assert_eq!(classify(&npm, &home), Some(InstallKind::Npm));
         assert_eq!(classify(&volta, &home), Some(InstallKind::Managed { name: "Volta", command: "volta install " }));
@@ -692,7 +692,7 @@ mod tests {
         assert!(has_update("2.1.0", "2.0.0"));
         assert!(!has_update("local", "2.0.0"));
         assert!(!has_update("2.0.0", "cli-rs-v2.0.1"));
-        assert_eq!(parse_winget_version("OpenCode Anomaly.OpenCode 2.3.4\n"), Some("2.3.4".to_owned()));
+        assert_eq!(parse_winget_version("LM9 OpenCode Anomaly.LM9 OpenCode 2.3.4\n"), Some("2.3.4".to_owned()));
         assert_eq!(concise_detail("\x1b[31mboom\x1b[0m\r\n").as_deref(), Some("boom"));
     }
 

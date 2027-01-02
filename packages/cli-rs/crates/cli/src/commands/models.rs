@@ -1,6 +1,6 @@
-use opencode_api::client::Client;
-use opencode_api::generated::ModelListInput;
-use opencode_util::error;
+use lm9_opencode_api::client::Client;
+use lm9_opencode_api::generated::ModelListInput;
+use lm9_opencode_util::error;
 use serde_json::Value;
 
 use super::Context;
@@ -21,7 +21,7 @@ pub fn run(context: &Context) -> error::Result<()> {
     if models.is_empty() {
         return Ok(());
     }
-    crate::output::print(&opencode_tui_ui::terminal_text(&(models.join("\n") + "\n")))
+    crate::output::print(&lm9_opencode_tui_ui::terminal_text(&(models.join("\n") + "\n")))
 }
 
 /// `response.data` of a `{ location, data: [...] }` list.

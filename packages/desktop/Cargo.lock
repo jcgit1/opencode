@@ -106,9 +106,9 @@ dependencies = [
  "browser-policy",
  "leveldb-ro",
  "libc",
+ "lm9-opencode-i18n",
  "memchr",
  "net-trust",
- "opencode-i18n",
  "ring",
  "rune",
  "rune-dbus",
@@ -847,6 +847,982 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "47d9d19d1d6efa0109d2f65ff4c85cddd50bd572e5a00127ab10987290bcefae"
 
 [[package]]
+name = "lm9-opencode-code-view"
+version = "0.0.1"
+dependencies = [
+ "lm9-opencode-i18n",
+ "lm9-opencode-kit",
+ "lm9-opencode-search",
+ "lm9-opencode-ui",
+ "rune",
+ "rune-kit-core",
+ "rune-theme-opencode",
+ "serde_json",
+]
+
+[[package]]
+name = "lm9-opencode-desktop"
+version = "0.0.1"
+dependencies = [
+ "base64",
+ "browser-extensions",
+ "browser-pane",
+ "browser-policy",
+ "getrandom 0.4.3",
+ "harness-log",
+ "hex-client",
+ "jpeg-encoder",
+ "js-sys",
+ "libc",
+ "lm9-opencode-code-view",
+ "lm9-opencode-feature-annotations",
+ "lm9-opencode-feature-automations",
+ "lm9-opencode-feature-browser",
+ "lm9-opencode-feature-cold-pack",
+ "lm9-opencode-feature-composer-input",
+ "lm9-opencode-feature-connect",
+ "lm9-opencode-feature-diag",
+ "lm9-opencode-feature-dictation",
+ "lm9-opencode-feature-egg",
+ "lm9-opencode-feature-export-logs",
+ "lm9-opencode-feature-files",
+ "lm9-opencode-feature-find",
+ "lm9-opencode-feature-history",
+ "lm9-opencode-feature-inbox",
+ "lm9-opencode-feature-mcp",
+ "lm9-opencode-feature-mcp-apps",
+ "lm9-opencode-feature-mentions",
+ "lm9-opencode-feature-narrow",
+ "lm9-opencode-feature-notifications",
+ "lm9-opencode-feature-office",
+ "lm9-opencode-feature-open-in",
+ "lm9-opencode-feature-panels",
+ "lm9-opencode-feature-plugin-boot",
+ "lm9-opencode-feature-plugin-dormancy",
+ "lm9-opencode-feature-projects",
+ "lm9-opencode-feature-restore",
+ "lm9-opencode-feature-review",
+ "lm9-opencode-feature-session-menu",
+ "lm9-opencode-feature-settings",
+ "lm9-opencode-feature-subagents",
+ "lm9-opencode-feature-switcher",
+ "lm9-opencode-feature-tab-preview",
+ "lm9-opencode-feature-terminal-surface",
+ "lm9-opencode-feature-tick-cadence",
+ "lm9-opencode-feature-timeline-extras",
+ "lm9-opencode-feature-tips",
+ "lm9-opencode-feature-updater",
+ "lm9-opencode-feature-windows",
+ "lm9-opencode-feature-workspace-tools",
+ "lm9-opencode-i18n",
+ "lm9-opencode-kernel",
+ "lm9-opencode-kit",
+ "lm9-opencode-pickers",
+ "lm9-opencode-platform",
+ "lm9-opencode-plugin-runtime",
+ "lm9-opencode-plugin-spec",
+ "lm9-opencode-runtime",
+ "lm9-opencode-search",
+ "lm9-opencode-servers",
+ "lm9-opencode-storage",
+ "lm9-opencode-ui",
+ "mimalloc",
+ "net-trust",
+ "procwatch",
+ "project-icon",
+ "rqrr",
+ "rune",
+ "rune-codecs",
+ "rune-deflate",
+ "rune-drive",
+ "rune-jpeg",
+ "rune-kit-core",
+ "rune-knobs",
+ "rune-mac",
+ "rune-notify",
+ "rune-parts",
+ "rune-perf-monitor",
+ "rune-psychoscript",
+ "rune-register",
+ "rune-sha",
+ "rune-theme-opencode",
+ "rune-toml",
+ "rustc-hash",
+ "serde",
+ "serde_json",
+ "session-view",
+ "terminal",
+ "ureq",
+ "ureq-web",
+ "url",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "web-sys",
+ "win-install",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "lm9-opencode-desktop-library"
+version = "0.0.1"
+dependencies = [
+ "lm9-opencode-desktop",
+ "procwatch",
+ "win-install",
+]
+
+[[package]]
+name = "lm9-opencode-desktop-thin"
+version = "0.0.1"
+dependencies = [
+ "win-install",
+]
+
+[[package]]
+name = "lm9-opencode-feature-annotations"
+version = "0.0.1"
+dependencies = [
+ "lm9-opencode-code-view",
+ "lm9-opencode-i18n",
+ "lm9-opencode-kernel",
+ "lm9-opencode-kit",
+ "lm9-opencode-runtime",
+ "lm9-opencode-ui",
+ "rune",
+ "rune-kit-core",
+ "rune-knobs",
+ "rune-theme-opencode",
+ "serde_json",
+ "session-view",
+]
+
+[[package]]
+name = "lm9-opencode-feature-automations"
+version = "0.0.1"
+dependencies = [
+ "js-sys",
+ "lm9-opencode-i18n",
+ "lm9-opencode-kernel",
+ "lm9-opencode-kit",
+ "lm9-opencode-runtime",
+ "lm9-opencode-ui",
+ "rune",
+ "rune-kit-core",
+ "rune-theme-opencode",
+ "rustc-hash",
+ "serde_json",
+ "session-view",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "lm9-opencode-feature-browser"
+version = "0.0.1"
+dependencies = [
+ "base64",
+ "browser-extensions",
+ "browser-pane",
+ "browser-policy",
+ "getrandom 0.4.3",
+ "lm9-opencode-i18n",
+ "lm9-opencode-kernel",
+ "lm9-opencode-kit",
+ "lm9-opencode-platform",
+ "lm9-opencode-servers",
+ "lm9-opencode-storage",
+ "lm9-opencode-ui",
+ "net-trust",
+ "procwatch",
+ "rune",
+ "rune-kit-core",
+ "rune-psychoscript",
+ "rune-theme-opencode",
+ "rustc-hash",
+ "serde",
+ "serde_json",
+ "ureq",
+ "url",
+]
+
+[[package]]
+name = "lm9-opencode-feature-cold-pack"
+version = "0.0.1"
+dependencies = [
+ "lm9-opencode-kit",
+ "rune",
+ "rustc-hash",
+ "session-view",
+]
+
+[[package]]
+name = "lm9-opencode-feature-composer-input"
+version = "0.0.1"
+dependencies = [
+ "lm9-opencode-i18n",
+ "lm9-opencode-kernel",
+ "lm9-opencode-kit",
+ "lm9-opencode-platform",
+ "lm9-opencode-runtime",
+ "lm9-opencode-search",
+ "lm9-opencode-ui",
+ "rune",
+ "rune-kit-core",
+ "rune-theme-opencode",
+ "serde_json",
+ "session-view",
+]
+
+[[package]]
+name = "lm9-opencode-feature-connect"
+version = "0.0.1"
+dependencies = [
+ "harness-log",
+ "lm9-opencode-i18n",
+ "lm9-opencode-kernel",
+ "lm9-opencode-kit",
+ "lm9-opencode-ui",
+ "rune",
+ "rune-kit-core",
+ "rune-theme-opencode",
+ "rustc-hash",
+ "serde_json",
+]
+
+[[package]]
+name = "lm9-opencode-feature-diag"
+version = "0.0.1"
+dependencies = [
+ "lm9-opencode-i18n",
+ "lm9-opencode-kernel",
+ "lm9-opencode-platform",
+ "lm9-opencode-ui",
+ "rune",
+ "rune-kit-core",
+ "rune-theme-opencode",
+ "rustc-hash",
+ "serde_json",
+ "session-view",
+]
+
+[[package]]
+name = "lm9-opencode-feature-dictation"
+version = "0.0.1"
+dependencies = [
+ "harness-log",
+ "hex-client",
+ "lm9-opencode-i18n",
+ "lm9-opencode-kernel",
+ "lm9-opencode-ui",
+ "notify",
+ "rune",
+]
+
+[[package]]
+name = "lm9-opencode-feature-egg"
+version = "0.0.1"
+dependencies = [
+ "js-sys",
+ "lm9-opencode-i18n",
+ "lm9-opencode-kernel",
+ "lm9-opencode-ui",
+ "procwatch",
+ "rune",
+ "wasm-bindgen",
+ "web-sys",
+ "windows",
+]
+
+[[package]]
+name = "lm9-opencode-feature-export-logs"
+version = "0.0.1"
+dependencies = [
+ "browser-pane",
+ "harness-log",
+ "libc",
+ "lm9-opencode-i18n",
+ "lm9-opencode-plugin-spec",
+ "lm9-opencode-servers",
+ "lm9-opencode-storage",
+ "net-trust",
+ "procwatch",
+ "rune",
+ "rune-deflate",
+ "rune-perf-monitor",
+ "serde_json",
+]
+
+[[package]]
+name = "lm9-opencode-feature-files"
+version = "0.0.1"
+dependencies = [
+ "browser-policy",
+ "harness-log",
+ "lm9-opencode-code-view",
+ "lm9-opencode-i18n",
+ "lm9-opencode-kernel",
+ "lm9-opencode-kit",
+ "lm9-opencode-search",
+ "lm9-opencode-ui",
+ "rune",
+ "rune-kit-core",
+ "rune-theme-opencode",
+ "rustc-hash",
+ "serde_json",
+]
+
+[[package]]
+name = "lm9-opencode-feature-find"
+version = "0.0.1"
+dependencies = [
+ "lm9-opencode-i18n",
+ "lm9-opencode-kernel",
+ "lm9-opencode-kit",
+ "lm9-opencode-search",
+ "lm9-opencode-ui",
+ "memchr",
+ "rune",
+ "rune-kit-core",
+ "session-view",
+]
+
+[[package]]
+name = "lm9-opencode-feature-history"
+version = "0.0.1"
+dependencies = [
+ "lm9-opencode-i18n",
+ "lm9-opencode-kernel",
+ "lm9-opencode-kit",
+ "lm9-opencode-runtime",
+ "lm9-opencode-search",
+ "lm9-opencode-ui",
+ "rune",
+ "rune-kit-core",
+ "rune-theme-opencode",
+ "serde_json",
+ "session-view",
+]
+
+[[package]]
+name = "lm9-opencode-feature-inbox"
+version = "0.0.1"
+dependencies = [
+ "lm9-opencode-i18n",
+ "lm9-opencode-kernel",
+ "lm9-opencode-kit",
+ "lm9-opencode-platform",
+ "lm9-opencode-runtime",
+ "lm9-opencode-storage",
+ "lm9-opencode-ui",
+ "rune",
+ "rune-kit-core",
+ "rune-theme-opencode",
+ "serde_json",
+]
+
+[[package]]
+name = "lm9-opencode-feature-mcp"
+version = "0.0.1"
+dependencies = [
+ "harness-log",
+ "lm9-opencode-i18n",
+ "lm9-opencode-kernel",
+ "lm9-opencode-kit",
+ "lm9-opencode-ui",
+ "rune",
+ "rune-kit-core",
+ "rune-theme-opencode",
+]
+
+[[package]]
+name = "lm9-opencode-feature-mcp-apps"
+version = "0.0.1"
+dependencies = [
+ "base64",
+ "browser-pane",
+ "getrandom 0.4.3",
+ "lm9-opencode-i18n",
+ "lm9-opencode-kernel",
+ "lm9-opencode-kit",
+ "lm9-opencode-ui",
+ "rune",
+ "rune-kit-core",
+ "rune-theme-opencode",
+ "rustc-hash",
+ "serde_json",
+ "session-view",
+ "url",
+]
+
+[[package]]
+name = "lm9-opencode-feature-mentions"
+version = "0.0.1"
+dependencies = [
+ "lm9-opencode-i18n",
+ "lm9-opencode-kernel",
+ "lm9-opencode-kit",
+ "lm9-opencode-search",
+ "lm9-opencode-ui",
+ "rune",
+ "rune-theme-opencode",
+ "serde_json",
+]
+
+[[package]]
+name = "lm9-opencode-feature-narrow"
+version = "0.0.1"
+dependencies = [
+ "harness-log",
+ "lm9-opencode-i18n",
+ "lm9-opencode-kernel",
+ "lm9-opencode-runtime",
+ "lm9-opencode-ui",
+ "rune",
+ "rune-kit-core",
+ "rune-theme-opencode",
+ "serde_json",
+]
+
+[[package]]
+name = "lm9-opencode-feature-notifications"
+version = "0.0.1"
+dependencies = [
+ "lm9-opencode-i18n",
+ "lm9-opencode-kernel",
+ "lm9-opencode-kit",
+ "lm9-opencode-runtime",
+ "rune",
+ "rune-notify",
+ "serde_json",
+ "win-install",
+]
+
+[[package]]
+name = "lm9-opencode-feature-office"
+version = "0.0.1"
+dependencies = [
+ "authenticode",
+ "browser-policy",
+ "getrandom 0.4.3",
+ "harness-log",
+ "lm9-opencode-i18n",
+ "lm9-opencode-kernel",
+ "lm9-opencode-ui",
+ "net-trust",
+ "office-protocol",
+ "rune",
+ "rune-sha",
+ "rune-theme-opencode",
+ "rustc-hash",
+ "serde_json",
+ "tar-zst",
+ "ureq",
+ "ureq-web",
+ "windows",
+]
+
+[[package]]
+name = "lm9-opencode-feature-open-in"
+version = "0.0.1"
+dependencies = [
+ "browser-policy",
+ "harness-log",
+ "lm9-opencode-i18n",
+ "lm9-opencode-kernel",
+ "lm9-opencode-kit",
+ "rune",
+ "serde",
+ "serde_json",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "lm9-opencode-feature-panels"
+version = "0.0.1"
+dependencies = [
+ "lm9-opencode-i18n",
+ "lm9-opencode-kernel",
+ "lm9-opencode-runtime",
+ "lm9-opencode-ui",
+ "rune",
+ "rune-kit-core",
+ "rune-knobs",
+ "rune-theme-opencode",
+ "rustc-hash",
+ "serde_json",
+]
+
+[[package]]
+name = "lm9-opencode-feature-plugin-boot"
+version = "0.0.1"
+dependencies = [
+ "lm9-opencode-plugin-runtime",
+ "lm9-opencode-plugin-spec",
+ "rune",
+ "rune-psychoscript",
+]
+
+[[package]]
+name = "lm9-opencode-feature-plugin-dormancy"
+version = "0.0.1"
+dependencies = [
+ "lm9-opencode-i18n",
+ "lm9-opencode-plugin-runtime",
+ "lm9-opencode-plugin-spec",
+ "lm9-opencode-runtime",
+ "rune",
+ "serde_json",
+]
+
+[[package]]
+name = "lm9-opencode-feature-projects"
+version = "0.0.1"
+dependencies = [
+ "lm9-opencode-i18n",
+ "lm9-opencode-kernel",
+ "lm9-opencode-kit",
+ "lm9-opencode-platform",
+ "lm9-opencode-runtime",
+ "lm9-opencode-servers",
+ "lm9-opencode-ui",
+ "rune",
+ "rune-kit-core",
+ "rune-theme-opencode",
+ "serde_json",
+]
+
+[[package]]
+name = "lm9-opencode-feature-restore"
+version = "0.0.1"
+dependencies = [
+ "lm9-opencode-i18n",
+ "lm9-opencode-kernel",
+ "lm9-opencode-kit",
+ "lm9-opencode-runtime",
+ "lm9-opencode-servers",
+ "lm9-opencode-storage",
+ "lm9-opencode-ui",
+ "rune",
+ "rustc-hash",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "lm9-opencode-feature-review"
+version = "0.0.1"
+dependencies = [
+ "lm9-opencode-code-view",
+ "lm9-opencode-i18n",
+ "lm9-opencode-kernel",
+ "lm9-opencode-kit",
+ "lm9-opencode-search",
+ "lm9-opencode-ui",
+ "rune",
+ "rune-kit-core",
+ "rune-theme-opencode",
+ "serde_json",
+]
+
+[[package]]
+name = "lm9-opencode-feature-session-menu"
+version = "0.0.1"
+dependencies = [
+ "lm9-opencode-i18n",
+ "lm9-opencode-kernel",
+ "lm9-opencode-kit",
+ "lm9-opencode-runtime",
+ "lm9-opencode-ui",
+ "rune",
+ "rune-kit-core",
+ "serde_json",
+]
+
+[[package]]
+name = "lm9-opencode-feature-settings"
+version = "0.0.1"
+dependencies = [
+ "harness-log",
+ "lm9-opencode-i18n",
+ "lm9-opencode-kernel",
+ "lm9-opencode-kit",
+ "lm9-opencode-platform",
+ "lm9-opencode-runtime",
+ "lm9-opencode-search",
+ "lm9-opencode-servers",
+ "lm9-opencode-ui",
+ "rune",
+ "rune-kit-core",
+ "rune-theme-opencode",
+ "serde_json",
+]
+
+[[package]]
+name = "lm9-opencode-feature-subagents"
+version = "0.0.1"
+dependencies = [
+ "lm9-opencode-i18n",
+ "lm9-opencode-kernel",
+ "lm9-opencode-kit",
+ "lm9-opencode-ui",
+ "rune",
+ "rune-kit-core",
+ "rune-knobs",
+ "rune-svg",
+ "rune-theme-opencode",
+ "rustc-hash",
+ "serde_json",
+ "session-view",
+]
+
+[[package]]
+name = "lm9-opencode-feature-switcher"
+version = "0.0.1"
+dependencies = [
+ "lm9-opencode-i18n",
+ "lm9-opencode-kernel",
+ "lm9-opencode-kit",
+ "lm9-opencode-search",
+ "lm9-opencode-ui",
+ "rune",
+ "rune-kit-core",
+ "rune-theme-opencode",
+ "rustc-hash",
+]
+
+[[package]]
+name = "lm9-opencode-feature-tab-preview"
+version = "0.0.1"
+dependencies = [
+ "lm9-opencode-ui",
+ "rune",
+ "rune-knobs",
+]
+
+[[package]]
+name = "lm9-opencode-feature-terminal-surface"
+version = "0.0.1"
+dependencies = [
+ "browser-policy",
+ "lm9-opencode-i18n",
+ "lm9-opencode-kernel",
+ "lm9-opencode-kit",
+ "lm9-opencode-ui",
+ "rune",
+ "rune-kit-core",
+ "rune-knobs",
+ "rune-theme-opencode",
+ "rustc-hash",
+ "serde_json",
+ "terminal",
+]
+
+[[package]]
+name = "lm9-opencode-feature-tick-cadence"
+version = "0.0.1"
+dependencies = [
+ "rune",
+ "session-view",
+]
+
+[[package]]
+name = "lm9-opencode-feature-timeline-extras"
+version = "0.0.1"
+dependencies = [
+ "lm9-opencode-i18n",
+ "lm9-opencode-kernel",
+ "lm9-opencode-kit",
+ "rune",
+ "rune-knobs",
+ "serde_json",
+ "session-view",
+]
+
+[[package]]
+name = "lm9-opencode-feature-tips"
+version = "0.0.1"
+dependencies = [
+ "harness-log",
+ "hex-client",
+ "lm9-opencode-i18n",
+ "lm9-opencode-kernel",
+ "lm9-opencode-platform",
+ "rune",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "lm9-opencode-feature-updater"
+version = "0.0.1"
+dependencies = [
+ "authenticode",
+ "browser-policy",
+ "harness-log",
+ "lm9-opencode-i18n",
+ "lm9-opencode-kernel",
+ "lm9-opencode-platform",
+ "lm9-opencode-storage",
+ "net-trust",
+ "rune",
+ "rune-json",
+ "rune-update",
+ "serde_json",
+ "ureq",
+ "url",
+ "win-install",
+]
+
+[[package]]
+name = "lm9-opencode-feature-windows"
+version = "0.0.1"
+dependencies = [
+ "js-sys",
+ "lm9-opencode-i18n",
+ "lm9-opencode-kit",
+ "lm9-opencode-platform",
+ "lm9-opencode-runtime",
+ "lm9-opencode-servers",
+ "lm9-opencode-storage",
+ "rune",
+ "rune-notify",
+ "serde",
+ "serde_json",
+ "session-view",
+ "url",
+ "wasm-bindgen",
+ "web-sys",
+]
+
+[[package]]
+name = "lm9-opencode-feature-workspace-tools"
+version = "0.0.1"
+dependencies = [
+ "lm9-opencode-i18n",
+ "lm9-opencode-kernel",
+ "lm9-opencode-kit",
+ "lm9-opencode-search",
+ "lm9-opencode-storage",
+ "lm9-opencode-ui",
+ "rune",
+ "rune-theme-opencode",
+ "rustc-hash",
+]
+
+[[package]]
+name = "lm9-opencode-i18n"
+version = "0.0.1"
+dependencies = [
+ "rune-i18n",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "web-sys",
+]
+
+[[package]]
+name = "lm9-opencode-kernel"
+version = "0.0.1"
+dependencies = [
+ "lm9-opencode-i18n",
+ "rune",
+]
+
+[[package]]
+name = "lm9-opencode-kit"
+version = "0.0.1"
+dependencies = [
+ "base64",
+ "getrandom 0.4.3",
+ "js-sys",
+ "memchr",
+ "net-trust",
+ "polling",
+ "rune-core",
+ "rune-deflate",
+ "rune-text",
+ "rustc-hash",
+ "serde",
+ "serde_json",
+ "socket2",
+ "tungstenite",
+ "twox-hash",
+ "ureq",
+ "ureq-web",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "web-sys",
+ "windows-sys 0.61.2",
+ "zstd",
+]
+
+[[package]]
+name = "lm9-opencode-pickers"
+version = "0.0.1"
+dependencies = [
+ "lm9-opencode-i18n",
+ "lm9-opencode-kit",
+ "lm9-opencode-search",
+ "lm9-opencode-ui",
+ "rune",
+ "rune-kit-core",
+ "rune-knobs",
+ "rune-theme-opencode",
+ "rustc-hash",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "lm9-opencode-platform"
+version = "0.0.1"
+dependencies = [
+ "browser-policy",
+ "lm9-opencode-kit",
+ "net-trust",
+ "otlp-lite",
+ "rune",
+ "serde",
+ "serde_json",
+ "ureq",
+ "ureq-web",
+]
+
+[[package]]
+name = "lm9-opencode-plugin-runtime"
+version = "0.0.1"
+dependencies = [
+ "base64",
+ "browser-policy",
+ "getrandom 0.4.3",
+ "harness-log",
+ "libc",
+ "lm9-opencode-i18n",
+ "lm9-opencode-kit",
+ "lm9-opencode-platform",
+ "lm9-opencode-plugin-spec",
+ "lm9-opencode-ui",
+ "net-trust",
+ "notify",
+ "qrcode",
+ "rune",
+ "rune-kit-core",
+ "rune-psychoscript",
+ "rune-sha",
+ "rune-theme-opencode",
+ "rune-toml",
+ "serde",
+ "serde_json",
+ "tungstenite",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "lm9-opencode-plugin-spec"
+version = "1.0.0"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "lm9-opencode-rune-setup"
+version = "0.0.1"
+dependencies = [
+ "tar-zst",
+ "win-install",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "lm9-opencode-runtime"
+version = "0.0.1"
+dependencies = [
+ "http",
+ "lm9-opencode-i18n",
+ "lm9-opencode-kit",
+ "rune",
+ "rustc-hash",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "lm9-opencode-search"
+version = "0.0.1"
+dependencies = [
+ "icu_normalizer",
+ "icu_properties",
+ "memchr",
+ "unicode-segmentation",
+]
+
+[[package]]
+name = "lm9-opencode-servers"
+version = "0.0.1"
+dependencies = [
+ "lm9-opencode-kit",
+ "rune-core",
+ "serde_json",
+]
+
+[[package]]
+name = "lm9-opencode-storage"
+version = "0.0.1"
+dependencies = [
+ "base64",
+ "indexmap",
+ "js-sys",
+ "leveldb-ro",
+ "libc",
+ "lm9-opencode-kit",
+ "lm9-opencode-search",
+ "lm9-opencode-servers",
+ "memmap2",
+ "rune-core",
+ "rune-sha",
+ "rusqlite",
+ "serde",
+ "serde_json",
+ "twox-hash",
+ "url",
+ "wasm-bindgen",
+ "web-sys",
+ "windows-sys 0.61.2",
+ "zstd",
+]
+
+[[package]]
+name = "lm9-opencode-ui"
+version = "0.0.1"
+dependencies = [
+ "lm9-opencode-i18n",
+ "lm9-opencode-kit",
+ "rune",
+ "rune-kit-core",
+ "rune-knobs",
+ "rune-theme-opencode",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "lm9-opencode-web"
+version = "0.0.1"
+dependencies = [
+ "js-sys",
+ "lm9-opencode-desktop",
+ "lm9-opencode-i18n",
+ "lm9-opencode-kit",
+ "lm9-opencode-storage",
+ "lm9-opencode-ui",
+ "rune",
+ "rune-kit-core",
+ "rune-text-raster",
+ "rune-theme-opencode",
+ "wasm-bindgen",
+ "web-sys",
+]
+
+[[package]]
 name = "log"
 version = "0.4.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1012,982 +1988,6 @@ name = "once_cell"
 version = "1.21.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
-
-[[package]]
-name = "opencode-code-view"
-version = "0.0.1"
-dependencies = [
- "opencode-i18n",
- "opencode-kit",
- "opencode-search",
- "opencode-ui",
- "rune",
- "rune-kit-core",
- "rune-theme-opencode",
- "serde_json",
-]
-
-[[package]]
-name = "opencode-desktop"
-version = "0.0.1"
-dependencies = [
- "base64",
- "browser-extensions",
- "browser-pane",
- "browser-policy",
- "getrandom 0.4.3",
- "harness-log",
- "hex-client",
- "jpeg-encoder",
- "js-sys",
- "libc",
- "mimalloc",
- "net-trust",
- "opencode-code-view",
- "opencode-feature-annotations",
- "opencode-feature-automations",
- "opencode-feature-browser",
- "opencode-feature-cold-pack",
- "opencode-feature-composer-input",
- "opencode-feature-connect",
- "opencode-feature-diag",
- "opencode-feature-dictation",
- "opencode-feature-egg",
- "opencode-feature-export-logs",
- "opencode-feature-files",
- "opencode-feature-find",
- "opencode-feature-history",
- "opencode-feature-inbox",
- "opencode-feature-mcp",
- "opencode-feature-mcp-apps",
- "opencode-feature-mentions",
- "opencode-feature-narrow",
- "opencode-feature-notifications",
- "opencode-feature-office",
- "opencode-feature-open-in",
- "opencode-feature-panels",
- "opencode-feature-plugin-boot",
- "opencode-feature-plugin-dormancy",
- "opencode-feature-projects",
- "opencode-feature-restore",
- "opencode-feature-review",
- "opencode-feature-session-menu",
- "opencode-feature-settings",
- "opencode-feature-subagents",
- "opencode-feature-switcher",
- "opencode-feature-tab-preview",
- "opencode-feature-terminal-surface",
- "opencode-feature-tick-cadence",
- "opencode-feature-timeline-extras",
- "opencode-feature-tips",
- "opencode-feature-updater",
- "opencode-feature-windows",
- "opencode-feature-workspace-tools",
- "opencode-i18n",
- "opencode-kernel",
- "opencode-kit",
- "opencode-pickers",
- "opencode-platform",
- "opencode-plugin-runtime",
- "opencode-plugin-spec",
- "opencode-runtime",
- "opencode-search",
- "opencode-servers",
- "opencode-storage",
- "opencode-ui",
- "procwatch",
- "project-icon",
- "rqrr",
- "rune",
- "rune-codecs",
- "rune-deflate",
- "rune-drive",
- "rune-jpeg",
- "rune-kit-core",
- "rune-knobs",
- "rune-mac",
- "rune-notify",
- "rune-parts",
- "rune-perf-monitor",
- "rune-psychoscript",
- "rune-register",
- "rune-sha",
- "rune-theme-opencode",
- "rune-toml",
- "rustc-hash",
- "serde",
- "serde_json",
- "session-view",
- "terminal",
- "ureq",
- "ureq-web",
- "url",
- "wasm-bindgen",
- "wasm-bindgen-futures",
- "web-sys",
- "win-install",
- "windows-sys 0.61.2",
-]
-
-[[package]]
-name = "opencode-desktop-library"
-version = "0.0.1"
-dependencies = [
- "opencode-desktop",
- "procwatch",
- "win-install",
-]
-
-[[package]]
-name = "opencode-desktop-thin"
-version = "0.0.1"
-dependencies = [
- "win-install",
-]
-
-[[package]]
-name = "opencode-feature-annotations"
-version = "0.0.1"
-dependencies = [
- "opencode-code-view",
- "opencode-i18n",
- "opencode-kernel",
- "opencode-kit",
- "opencode-runtime",
- "opencode-ui",
- "rune",
- "rune-kit-core",
- "rune-knobs",
- "rune-theme-opencode",
- "serde_json",
- "session-view",
-]
-
-[[package]]
-name = "opencode-feature-automations"
-version = "0.0.1"
-dependencies = [
- "js-sys",
- "opencode-i18n",
- "opencode-kernel",
- "opencode-kit",
- "opencode-runtime",
- "opencode-ui",
- "rune",
- "rune-kit-core",
- "rune-theme-opencode",
- "rustc-hash",
- "serde_json",
- "session-view",
- "wasm-bindgen",
-]
-
-[[package]]
-name = "opencode-feature-browser"
-version = "0.0.1"
-dependencies = [
- "base64",
- "browser-extensions",
- "browser-pane",
- "browser-policy",
- "getrandom 0.4.3",
- "net-trust",
- "opencode-i18n",
- "opencode-kernel",
- "opencode-kit",
- "opencode-platform",
- "opencode-servers",
- "opencode-storage",
- "opencode-ui",
- "procwatch",
- "rune",
- "rune-kit-core",
- "rune-psychoscript",
- "rune-theme-opencode",
- "rustc-hash",
- "serde",
- "serde_json",
- "ureq",
- "url",
-]
-
-[[package]]
-name = "opencode-feature-cold-pack"
-version = "0.0.1"
-dependencies = [
- "opencode-kit",
- "rune",
- "rustc-hash",
- "session-view",
-]
-
-[[package]]
-name = "opencode-feature-composer-input"
-version = "0.0.1"
-dependencies = [
- "opencode-i18n",
- "opencode-kernel",
- "opencode-kit",
- "opencode-platform",
- "opencode-runtime",
- "opencode-search",
- "opencode-ui",
- "rune",
- "rune-kit-core",
- "rune-theme-opencode",
- "serde_json",
- "session-view",
-]
-
-[[package]]
-name = "opencode-feature-connect"
-version = "0.0.1"
-dependencies = [
- "harness-log",
- "opencode-i18n",
- "opencode-kernel",
- "opencode-kit",
- "opencode-ui",
- "rune",
- "rune-kit-core",
- "rune-theme-opencode",
- "rustc-hash",
- "serde_json",
-]
-
-[[package]]
-name = "opencode-feature-diag"
-version = "0.0.1"
-dependencies = [
- "opencode-i18n",
- "opencode-kernel",
- "opencode-platform",
- "opencode-ui",
- "rune",
- "rune-kit-core",
- "rune-theme-opencode",
- "rustc-hash",
- "serde_json",
- "session-view",
-]
-
-[[package]]
-name = "opencode-feature-dictation"
-version = "0.0.1"
-dependencies = [
- "harness-log",
- "hex-client",
- "notify",
- "opencode-i18n",
- "opencode-kernel",
- "opencode-ui",
- "rune",
-]
-
-[[package]]
-name = "opencode-feature-egg"
-version = "0.0.1"
-dependencies = [
- "js-sys",
- "opencode-i18n",
- "opencode-kernel",
- "opencode-ui",
- "procwatch",
- "rune",
- "wasm-bindgen",
- "web-sys",
- "windows",
-]
-
-[[package]]
-name = "opencode-feature-export-logs"
-version = "0.0.1"
-dependencies = [
- "browser-pane",
- "harness-log",
- "libc",
- "net-trust",
- "opencode-i18n",
- "opencode-plugin-spec",
- "opencode-servers",
- "opencode-storage",
- "procwatch",
- "rune",
- "rune-deflate",
- "rune-perf-monitor",
- "serde_json",
-]
-
-[[package]]
-name = "opencode-feature-files"
-version = "0.0.1"
-dependencies = [
- "browser-policy",
- "harness-log",
- "opencode-code-view",
- "opencode-i18n",
- "opencode-kernel",
- "opencode-kit",
- "opencode-search",
- "opencode-ui",
- "rune",
- "rune-kit-core",
- "rune-theme-opencode",
- "rustc-hash",
- "serde_json",
-]
-
-[[package]]
-name = "opencode-feature-find"
-version = "0.0.1"
-dependencies = [
- "memchr",
- "opencode-i18n",
- "opencode-kernel",
- "opencode-kit",
- "opencode-search",
- "opencode-ui",
- "rune",
- "rune-kit-core",
- "session-view",
-]
-
-[[package]]
-name = "opencode-feature-history"
-version = "0.0.1"
-dependencies = [
- "opencode-i18n",
- "opencode-kernel",
- "opencode-kit",
- "opencode-runtime",
- "opencode-search",
- "opencode-ui",
- "rune",
- "rune-kit-core",
- "rune-theme-opencode",
- "serde_json",
- "session-view",
-]
-
-[[package]]
-name = "opencode-feature-inbox"
-version = "0.0.1"
-dependencies = [
- "opencode-i18n",
- "opencode-kernel",
- "opencode-kit",
- "opencode-platform",
- "opencode-runtime",
- "opencode-storage",
- "opencode-ui",
- "rune",
- "rune-kit-core",
- "rune-theme-opencode",
- "serde_json",
-]
-
-[[package]]
-name = "opencode-feature-mcp"
-version = "0.0.1"
-dependencies = [
- "harness-log",
- "opencode-i18n",
- "opencode-kernel",
- "opencode-kit",
- "opencode-ui",
- "rune",
- "rune-kit-core",
- "rune-theme-opencode",
-]
-
-[[package]]
-name = "opencode-feature-mcp-apps"
-version = "0.0.1"
-dependencies = [
- "base64",
- "browser-pane",
- "getrandom 0.4.3",
- "opencode-i18n",
- "opencode-kernel",
- "opencode-kit",
- "opencode-ui",
- "rune",
- "rune-kit-core",
- "rune-theme-opencode",
- "rustc-hash",
- "serde_json",
- "session-view",
- "url",
-]
-
-[[package]]
-name = "opencode-feature-mentions"
-version = "0.0.1"
-dependencies = [
- "opencode-i18n",
- "opencode-kernel",
- "opencode-kit",
- "opencode-search",
- "opencode-ui",
- "rune",
- "rune-theme-opencode",
- "serde_json",
-]
-
-[[package]]
-name = "opencode-feature-narrow"
-version = "0.0.1"
-dependencies = [
- "harness-log",
- "opencode-i18n",
- "opencode-kernel",
- "opencode-runtime",
- "opencode-ui",
- "rune",
- "rune-kit-core",
- "rune-theme-opencode",
- "serde_json",
-]
-
-[[package]]
-name = "opencode-feature-notifications"
-version = "0.0.1"
-dependencies = [
- "opencode-i18n",
- "opencode-kernel",
- "opencode-kit",
- "opencode-runtime",
- "rune",
- "rune-notify",
- "serde_json",
- "win-install",
-]
-
-[[package]]
-name = "opencode-feature-office"
-version = "0.0.1"
-dependencies = [
- "authenticode",
- "browser-policy",
- "getrandom 0.4.3",
- "harness-log",
- "net-trust",
- "office-protocol",
- "opencode-i18n",
- "opencode-kernel",
- "opencode-ui",
- "rune",
- "rune-sha",
- "rune-theme-opencode",
- "rustc-hash",
- "serde_json",
- "tar-zst",
- "ureq",
- "ureq-web",
- "windows",
-]
-
-[[package]]
-name = "opencode-feature-open-in"
-version = "0.0.1"
-dependencies = [
- "browser-policy",
- "harness-log",
- "opencode-i18n",
- "opencode-kernel",
- "opencode-kit",
- "rune",
- "serde",
- "serde_json",
- "windows-sys 0.61.2",
-]
-
-[[package]]
-name = "opencode-feature-panels"
-version = "0.0.1"
-dependencies = [
- "opencode-i18n",
- "opencode-kernel",
- "opencode-runtime",
- "opencode-ui",
- "rune",
- "rune-kit-core",
- "rune-knobs",
- "rune-theme-opencode",
- "rustc-hash",
- "serde_json",
-]
-
-[[package]]
-name = "opencode-feature-plugin-boot"
-version = "0.0.1"
-dependencies = [
- "opencode-plugin-runtime",
- "opencode-plugin-spec",
- "rune",
- "rune-psychoscript",
-]
-
-[[package]]
-name = "opencode-feature-plugin-dormancy"
-version = "0.0.1"
-dependencies = [
- "opencode-i18n",
- "opencode-plugin-runtime",
- "opencode-plugin-spec",
- "opencode-runtime",
- "rune",
- "serde_json",
-]
-
-[[package]]
-name = "opencode-feature-projects"
-version = "0.0.1"
-dependencies = [
- "opencode-i18n",
- "opencode-kernel",
- "opencode-kit",
- "opencode-platform",
- "opencode-runtime",
- "opencode-servers",
- "opencode-ui",
- "rune",
- "rune-kit-core",
- "rune-theme-opencode",
- "serde_json",
-]
-
-[[package]]
-name = "opencode-feature-restore"
-version = "0.0.1"
-dependencies = [
- "opencode-i18n",
- "opencode-kernel",
- "opencode-kit",
- "opencode-runtime",
- "opencode-servers",
- "opencode-storage",
- "opencode-ui",
- "rune",
- "rustc-hash",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "opencode-feature-review"
-version = "0.0.1"
-dependencies = [
- "opencode-code-view",
- "opencode-i18n",
- "opencode-kernel",
- "opencode-kit",
- "opencode-search",
- "opencode-ui",
- "rune",
- "rune-kit-core",
- "rune-theme-opencode",
- "serde_json",
-]
-
-[[package]]
-name = "opencode-feature-session-menu"
-version = "0.0.1"
-dependencies = [
- "opencode-i18n",
- "opencode-kernel",
- "opencode-kit",
- "opencode-runtime",
- "opencode-ui",
- "rune",
- "rune-kit-core",
- "serde_json",
-]
-
-[[package]]
-name = "opencode-feature-settings"
-version = "0.0.1"
-dependencies = [
- "harness-log",
- "opencode-i18n",
- "opencode-kernel",
- "opencode-kit",
- "opencode-platform",
- "opencode-runtime",
- "opencode-search",
- "opencode-servers",
- "opencode-ui",
- "rune",
- "rune-kit-core",
- "rune-theme-opencode",
- "serde_json",
-]
-
-[[package]]
-name = "opencode-feature-subagents"
-version = "0.0.1"
-dependencies = [
- "opencode-i18n",
- "opencode-kernel",
- "opencode-kit",
- "opencode-ui",
- "rune",
- "rune-kit-core",
- "rune-knobs",
- "rune-svg",
- "rune-theme-opencode",
- "rustc-hash",
- "serde_json",
- "session-view",
-]
-
-[[package]]
-name = "opencode-feature-switcher"
-version = "0.0.1"
-dependencies = [
- "opencode-i18n",
- "opencode-kernel",
- "opencode-kit",
- "opencode-search",
- "opencode-ui",
- "rune",
- "rune-kit-core",
- "rune-theme-opencode",
- "rustc-hash",
-]
-
-[[package]]
-name = "opencode-feature-tab-preview"
-version = "0.0.1"
-dependencies = [
- "opencode-ui",
- "rune",
- "rune-knobs",
-]
-
-[[package]]
-name = "opencode-feature-terminal-surface"
-version = "0.0.1"
-dependencies = [
- "browser-policy",
- "opencode-i18n",
- "opencode-kernel",
- "opencode-kit",
- "opencode-ui",
- "rune",
- "rune-kit-core",
- "rune-knobs",
- "rune-theme-opencode",
- "rustc-hash",
- "serde_json",
- "terminal",
-]
-
-[[package]]
-name = "opencode-feature-tick-cadence"
-version = "0.0.1"
-dependencies = [
- "rune",
- "session-view",
-]
-
-[[package]]
-name = "opencode-feature-timeline-extras"
-version = "0.0.1"
-dependencies = [
- "opencode-i18n",
- "opencode-kernel",
- "opencode-kit",
- "rune",
- "rune-knobs",
- "serde_json",
- "session-view",
-]
-
-[[package]]
-name = "opencode-feature-tips"
-version = "0.0.1"
-dependencies = [
- "harness-log",
- "hex-client",
- "opencode-i18n",
- "opencode-kernel",
- "opencode-platform",
- "rune",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "opencode-feature-updater"
-version = "0.0.1"
-dependencies = [
- "authenticode",
- "browser-policy",
- "harness-log",
- "net-trust",
- "opencode-i18n",
- "opencode-kernel",
- "opencode-platform",
- "opencode-storage",
- "rune",
- "rune-json",
- "rune-update",
- "serde_json",
- "ureq",
- "url",
- "win-install",
-]
-
-[[package]]
-name = "opencode-feature-windows"
-version = "0.0.1"
-dependencies = [
- "js-sys",
- "opencode-i18n",
- "opencode-kit",
- "opencode-platform",
- "opencode-runtime",
- "opencode-servers",
- "opencode-storage",
- "rune",
- "rune-notify",
- "serde",
- "serde_json",
- "session-view",
- "url",
- "wasm-bindgen",
- "web-sys",
-]
-
-[[package]]
-name = "opencode-feature-workspace-tools"
-version = "0.0.1"
-dependencies = [
- "opencode-i18n",
- "opencode-kernel",
- "opencode-kit",
- "opencode-search",
- "opencode-storage",
- "opencode-ui",
- "rune",
- "rune-theme-opencode",
- "rustc-hash",
-]
-
-[[package]]
-name = "opencode-i18n"
-version = "0.0.1"
-dependencies = [
- "rune-i18n",
- "wasm-bindgen",
- "wasm-bindgen-futures",
- "web-sys",
-]
-
-[[package]]
-name = "opencode-kernel"
-version = "0.0.1"
-dependencies = [
- "opencode-i18n",
- "rune",
-]
-
-[[package]]
-name = "opencode-kit"
-version = "0.0.1"
-dependencies = [
- "base64",
- "getrandom 0.4.3",
- "js-sys",
- "memchr",
- "net-trust",
- "polling",
- "rune-core",
- "rune-deflate",
- "rune-text",
- "rustc-hash",
- "serde",
- "serde_json",
- "socket2",
- "tungstenite",
- "twox-hash",
- "ureq",
- "ureq-web",
- "wasm-bindgen",
- "wasm-bindgen-futures",
- "web-sys",
- "windows-sys 0.61.2",
- "zstd",
-]
-
-[[package]]
-name = "opencode-pickers"
-version = "0.0.1"
-dependencies = [
- "opencode-i18n",
- "opencode-kit",
- "opencode-search",
- "opencode-ui",
- "rune",
- "rune-kit-core",
- "rune-knobs",
- "rune-theme-opencode",
- "rustc-hash",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "opencode-platform"
-version = "0.0.1"
-dependencies = [
- "browser-policy",
- "net-trust",
- "opencode-kit",
- "otlp-lite",
- "rune",
- "serde",
- "serde_json",
- "ureq",
- "ureq-web",
-]
-
-[[package]]
-name = "opencode-plugin-runtime"
-version = "0.0.1"
-dependencies = [
- "base64",
- "browser-policy",
- "getrandom 0.4.3",
- "harness-log",
- "libc",
- "net-trust",
- "notify",
- "opencode-i18n",
- "opencode-kit",
- "opencode-platform",
- "opencode-plugin-spec",
- "opencode-ui",
- "qrcode",
- "rune",
- "rune-kit-core",
- "rune-psychoscript",
- "rune-sha",
- "rune-theme-opencode",
- "rune-toml",
- "serde",
- "serde_json",
- "tungstenite",
- "windows-sys 0.61.2",
-]
-
-[[package]]
-name = "opencode-plugin-spec"
-version = "1.0.0"
-dependencies = [
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "opencode-rune-setup"
-version = "0.0.1"
-dependencies = [
- "tar-zst",
- "win-install",
- "windows-sys 0.61.2",
-]
-
-[[package]]
-name = "opencode-runtime"
-version = "0.0.1"
-dependencies = [
- "http",
- "opencode-i18n",
- "opencode-kit",
- "rune",
- "rustc-hash",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "opencode-search"
-version = "0.0.1"
-dependencies = [
- "icu_normalizer",
- "icu_properties",
- "memchr",
- "unicode-segmentation",
-]
-
-[[package]]
-name = "opencode-servers"
-version = "0.0.1"
-dependencies = [
- "opencode-kit",
- "rune-core",
- "serde_json",
-]
-
-[[package]]
-name = "opencode-storage"
-version = "0.0.1"
-dependencies = [
- "base64",
- "indexmap",
- "js-sys",
- "leveldb-ro",
- "libc",
- "memmap2",
- "opencode-kit",
- "opencode-search",
- "opencode-servers",
- "rune-core",
- "rune-sha",
- "rusqlite",
- "serde",
- "serde_json",
- "twox-hash",
- "url",
- "wasm-bindgen",
- "web-sys",
- "windows-sys 0.61.2",
- "zstd",
-]
-
-[[package]]
-name = "opencode-ui"
-version = "0.0.1"
-dependencies = [
- "opencode-i18n",
- "opencode-kit",
- "rune",
- "rune-kit-core",
- "rune-knobs",
- "rune-theme-opencode",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "opencode-web"
-version = "0.0.1"
-dependencies = [
- "js-sys",
- "opencode-desktop",
- "opencode-i18n",
- "opencode-kit",
- "opencode-storage",
- "opencode-ui",
- "rune",
- "rune-kit-core",
- "rune-text-raster",
- "rune-theme-opencode",
- "wasm-bindgen",
- "web-sys",
-]
 
 [[package]]
 name = "openssl-probe"
@@ -2342,7 +2342,7 @@ dependencies = [
 name = "project-icon"
 version = "0.0.1"
 dependencies = [
- "opencode-kit",
+ "lm9-opencode-kit",
  "rune",
  "rune-jpeg",
  "serde_json",
@@ -3723,11 +3723,11 @@ version = "0.0.1"
 dependencies = [
  "browser-policy",
  "harness-log",
+ "lm9-opencode-i18n",
+ "lm9-opencode-kit",
+ "lm9-opencode-runtime",
+ "lm9-opencode-ui",
  "memchr",
- "opencode-i18n",
- "opencode-kit",
- "opencode-runtime",
- "opencode-ui",
  "rune",
  "rune-kit-core",
  "rune-knobs",
@@ -3884,9 +3884,9 @@ name = "terminal"
 version = "0.0.1"
 dependencies = [
  "js-sys",
+ "lm9-opencode-kit",
  "memchr",
  "net-trust",
- "opencode-kit",
  "polling",
  "rune-core",
  "rune-sha",

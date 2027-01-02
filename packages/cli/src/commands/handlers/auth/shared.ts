@@ -1,6 +1,6 @@
 import { Effect } from "effect"
-import { OpenCode, type IntegrationInfo, type IntegrationMethod, type OpenCodeClient } from "@opencode/client"
-import { Service } from "@opencode/client/effect/service"
+import { LM9OpenCode, type IntegrationInfo, type IntegrationMethod, type OpenCodeClient } from "@lm9opencode/client"
+import { Service } from "@lm9opencode/client/effect/service"
 import { ServerConnection } from "../../../services/server-connection"
 import { waitForPlugins } from "../../../services/plugin-startup"
 
@@ -8,7 +8,7 @@ export const location = { directory: process.cwd() }
 
 export const createClient = Effect.fn("cli.auth.client")(function* (input: ServerConnection.Args = {}) {
   const server = yield* ServerConnection.resolve(input)
-  return OpenCode.make({ baseUrl: server.endpoint.url, headers: Service.headers(server.endpoint) })
+  return LM9OpenCode.make({ baseUrl: server.endpoint.url, headers: Service.headers(server.endpoint) })
 })
 
 export function request<A>(run: (signal: AbortSignal) => Promise<A>) {
@@ -20,15 +20,15 @@ export const loadIntegrations = Effect.fn("cli.auth.integrations")(function* (cl
   yield* waitForPlugins(client, location.directory).pipe(Effect.ignore)
   return yield* request((signal) => client.integration.list({ location }, { signal })).pipe(
     Effect.map((response) =>
-      response.data.toSorted((a, b) => Number(b.id === "opencode-go") - Number(a.id === "opencode-go")),
+      response.data.toSorted((a, b) => Number(b.id === "lm9-opencode-go") - Number(a.id === "lm9-opencode-go")),
     ),
   )
 })
 
 const integrationAliases = new Map([
-  ["console", "opencode"],
-  ["zen", "opencode"],
-  ["go", "opencode"],
+  ["console", "lm9-opencode"],
+  ["zen", "lm9-opencode"],
+  ["go", "lm9-opencode"],
 ])
 
 export const resolveIntegration = Effect.fn("cli.auth.resolve-integration")(function* (

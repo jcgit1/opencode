@@ -1,19 +1,19 @@
 import { expect } from "bun:test"
 import fs from "node:fs/promises"
 import path from "node:path"
-import { Automation } from "@opencode/core/automation"
-import { AutomationTable } from "@opencode/core/automation/sql"
-import { Config } from "@opencode/core/config"
-import { Database } from "@opencode/core/database/database"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Watcher } from "@opencode/core/filesystem/watcher"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
-import { PersistentPty } from "@opencode/core/persistent-pty"
-import { Project } from "@opencode/core/project"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { AbsolutePath } from "@opencode/core/schema"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Global } from "@opencode/util/global"
+import { Automation } from "@lm9opencode/core/automation"
+import { AutomationTable } from "@lm9opencode/core/automation/sql"
+import { Config } from "@lm9opencode/core/config"
+import { Database } from "@lm9opencode/core/database/database"
+import { AppNodeBuilder } from "@lm9opencode/core/effect/app-node-builder"
+import { Watcher } from "@lm9opencode/core/filesystem/watcher"
+import { LocationServiceMap } from "@lm9opencode/core/location-service-map"
+import { PersistentPty } from "@lm9opencode/core/persistent-pty"
+import { Project } from "@lm9opencode/core/project"
+import { ProjectTable } from "@lm9opencode/core/project/sql"
+import { AbsolutePath } from "@lm9opencode/core/schema"
+import { LayerNode } from "@lm9opencode/util/effect/layer-node"
+import { Global } from "@lm9opencode/util/global"
 import { Effect, Layer, Stream } from "effect"
 import { tempGlobalLayer } from "./fixture/global"
 import { offlineModels } from "./fixture/models"
@@ -47,7 +47,7 @@ const it = testEffect(
 
 it.live("lists automations across cold and deleted directories without booting Locations or subscribing watchers", () =>
   Effect.gen(function* () {
-    const root = (yield* tmpdirScoped("opencode-automation-cold-")).path
+    const root = (yield* tmpdirScoped("lm9-opencode-automation-cold-")).path
     const automations = yield* Automation.Service
     const database = yield* Database.Service
     const locations = yield* LocationServiceMap.Service
@@ -60,7 +60,7 @@ it.live("lists automations across cold and deleted directories without booting L
 
     yield* Effect.promise(async () => {
       await Promise.all([enabledA, enabledB, disabledDir].map((dir) => fs.mkdir(dir, { recursive: true })))
-      await fs.writeFile(path.join(disabledDir, "opencode.json"), JSON.stringify({ automations: false }))
+      await fs.writeFile(path.join(disabledDir, "lm9-opencode.json"), JSON.stringify({ automations: false }))
     })
 
     yield* database.db

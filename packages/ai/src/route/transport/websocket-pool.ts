@@ -87,12 +87,12 @@ export interface Pool {
   readonly [executorKey]: (options: Options) => WebSocketChannelExecutor
 }
 
-export const executorKey = Symbol.for("@opencode/ai/WebSocket.executor")
+export const executorKey = Symbol.for("@lm9opencode/ai/WebSocket.executor")
 
 /** A pool, or a connector that opens one socket per call. */
 export type Source = Pool | Connector
 
-export class Service extends Context.Service<Service, Source>()("@opencode/ai/WebSocket") {}
+export class Service extends Context.Service<Service, Source>()("@lm9opencode/ai/WebSocket") {}
 
 const CONNECT_TIMEOUT = Duration.seconds(15)
 const ROTATE_AFTER = Duration.minutes(55)

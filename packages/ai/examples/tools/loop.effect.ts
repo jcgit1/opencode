@@ -1,7 +1,7 @@
 // #region docs
 import { Effect, Schema } from "effect"
-import { AI, ai, Message, StreamEvent, tool } from "@opencode/ai/effect"
-import { openai } from "@opencode/ai/providers"
+import { AI, ai, Message, StreamEvent, tool } from "@lm9opencode/ai/effect"
+import { openai } from "@lm9opencode/ai/providers"
 // #endregion
 import { Stream } from "effect"
 

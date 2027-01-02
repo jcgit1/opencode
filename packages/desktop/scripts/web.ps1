@@ -1,14 +1,14 @@
 <#
 .SYNOPSIS
-  Builds OpenCode (Rune) for the browser (apps/web) and serves it on a local port.
+  Builds LM9 OpenCode (Rune) for the browser (apps/web) and serves it on a local port.
 
 .DESCRIPTION
   Builds apps/web for wasm32-unknown-unknown, runs wasm-bindgen, and puts the page in
   target/web/. Then serves that folder on http://127.0.0.1:<Port>; open it in Chrome or Edge
   (WebGPU) and give it a server URL, or open it with ?server=<url> (and &password=<pw>).
 
-  The OpenCode server must allow the page's origin: a page on http://localhost:<any> or
-  http://127.0.0.1:<any> always is. A page anywhere else needs `opencode serve --cors <origin>`.
+  The LM9 OpenCode server must allow the page's origin: a page on http://localhost:<any> or
+  http://127.0.0.1:<any> always is. A page anywhere else needs `lm9-opencode serve --cors <origin>`.
 
   Needs: rustup's wasm32-unknown-unknown target, wasm-bindgen-cli at the Cargo.lock version
   (cargo install wasm-bindgen-cli --version <v> --locked), Bun or Node.js 18+ for the build's steps
@@ -46,7 +46,7 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 if ($Playground -and -not $PSBoundParameters.ContainsKey('Port')) { $Port = 8791 }
 if (-not $Out) { $Out = Join-Path $root ($(if ($Playground) { 'target/web-playground' } else { 'target/web' })) }
-$fastRelease = [bool]$FastRelease -or $env:OPENCODE_WEB_FAST -eq '1'
+$fastRelease = [bool]$FastRelease -or $env:LM9_OPENCODE_WEB_FAST -eq '1'
 $splitEnabled = -not $Dev
 $buildProfile = if ($Dev) { 'debug' } else { 'release' }
 
@@ -120,20 +120,20 @@ if (-not $NoBuild) {
     $prevEncodedRustflags = $env:CARGO_ENCODED_RUSTFLAGS
     $prevRustflags = $env:RUSTFLAGS
     $prevWasmRustflags = $env:CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUSTFLAGS
-    $prevRuneVersion = $env:OPENCODE_RUNE_VERSION
-    $prevRuneChannel = $env:OPENCODE_RUNE_BUILD_CHANNEL
+    $prevRuneVersion = $env:LM9_OPENCODE_RUNE_VERSION
+    $prevRuneChannel = $env:LM9_OPENCODE_RUNE_BUILD_CHANNEL
     try {
       $env:RUSTFLAGS = $null
       $env:CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUSTFLAGS = $null
       $env:CARGO_ENCODED_RUSTFLAGS = ($flags.ToArray()) -join $sep
-      # Forward release-workflow OPENCODE_VERSION / OPENCODE_CHANNEL (from .github/workflows/release.yml)
-      # into OPENCODE_RUNE_* across the wasm32 workspace unless already overridden by the caller,
+      # Forward release-workflow LM9_OPENCODE_VERSION / LM9_OPENCODE_CHANNEL (from .github/workflows/release.yml)
+      # into LM9_OPENCODE_RUNE_* across the wasm32 workspace unless already overridden by the caller,
       # matching desktop build jobs' channel mapping (`latest` -> `stable`, `pr`/other -> `dev`).
-      if ([string]::IsNullOrWhiteSpace($env:OPENCODE_RUNE_VERSION) -and -not [string]::IsNullOrWhiteSpace($env:OPENCODE_VERSION)) {
-        $env:OPENCODE_RUNE_VERSION = $env:OPENCODE_VERSION.Trim()
+      if ([string]::IsNullOrWhiteSpace($env:LM9_OPENCODE_RUNE_VERSION) -and -not [string]::IsNullOrWhiteSpace($env:LM9_OPENCODE_VERSION)) {
+        $env:LM9_OPENCODE_RUNE_VERSION = $env:LM9_OPENCODE_VERSION.Trim()
       }
-      if ([string]::IsNullOrWhiteSpace($env:OPENCODE_RUNE_BUILD_CHANNEL) -and -not [string]::IsNullOrWhiteSpace($env:OPENCODE_CHANNEL)) {
-        $env:OPENCODE_RUNE_BUILD_CHANNEL = switch ($env:OPENCODE_CHANNEL.Trim().ToLowerInvariant()) {
+      if ([string]::IsNullOrWhiteSpace($env:LM9_OPENCODE_RUNE_BUILD_CHANNEL) -and -not [string]::IsNullOrWhiteSpace($env:LM9_OPENCODE_CHANNEL)) {
+        $env:LM9_OPENCODE_RUNE_BUILD_CHANNEL = switch ($env:LM9_OPENCODE_CHANNEL.Trim().ToLowerInvariant()) {
           'latest' { 'stable' }
           'stable' { 'stable' }
           'beta' { 'beta' }
@@ -146,7 +146,7 @@ if (-not $NoBuild) {
         $matchedWasmOutDir = $false
         & $runCargo @wrap @CargoArgs --message-format=json-render-diagnostics | ForEach-Object {
           $line = [string]$_
-          if ($line.StartsWith('{') -and $line.Contains('"build-script-executed"') -and $line.Contains('opencode-desktop')) {
+          if ($line.StartsWith('{') -and $line.Contains('"build-script-executed"') -and $line.Contains('lm9-opencode-desktop')) {
             try {
               $msg = $line | ConvertFrom-Json
               if ($msg.reason -eq 'build-script-executed' -and $msg.out_dir -and $msg.package_id) {
@@ -154,7 +154,7 @@ if (-not $NoBuild) {
                 $outDir = [string]$msg.out_dir
                 # Match exact package_id across Cargo pkgid specs (and legacy format) without
                 # depending on the pre-1.100 build/<pkg>-<hash>/out directory layout.
-                $isDesktop = $pkgId -match '(?:^opencode-desktop |#opencode-desktop(?:@|$)|/opencode-desktop#[0-9])'
+                $isDesktop = $pkgId -match '(?:^lm9-opencode-desktop |#lm9-opencode-desktop(?:@|$)|/opencode-desktop#[0-9])'
                 if ($isDesktop) {
                   $isWasmOut = ($outDir -match '[/\\]wasm32-unknown-unknown[/\\]') -or (Test-Path -LiteralPath (Join-Path (Join-Path $outDir 'web-plugins') 'index.json') -PathType Leaf)
                   if ($isWasmOut -or -not $matchedWasmOutDir) {
@@ -175,8 +175,8 @@ if (-not $NoBuild) {
       $env:CARGO_ENCODED_RUSTFLAGS = $prevEncodedRustflags
       $env:RUSTFLAGS = $prevRustflags
       $env:CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUSTFLAGS = $prevWasmRustflags
-      $env:OPENCODE_RUNE_VERSION = $prevRuneVersion
-      $env:OPENCODE_RUNE_BUILD_CHANNEL = $prevRuneChannel
+      $env:LM9_OPENCODE_RUNE_VERSION = $prevRuneVersion
+      $env:LM9_OPENCODE_RUNE_BUILD_CHANNEL = $prevRuneChannel
     }
   }
 
@@ -187,7 +187,7 @@ if (-not $NoBuild) {
       if ($null -ne $env:CARGO_BUILD_JOBS -and [string]::IsNullOrWhiteSpace($env:CARGO_BUILD_JOBS)) {
         Remove-Item Env:CARGO_BUILD_JOBS -ErrorAction SilentlyContinue
       }
-      $checkArgs = @('check', '-p', 'opencode-web', '--lib', '--target', 'wasm32-unknown-unknown')
+      $checkArgs = @('check', '-p', 'lm9-opencode-web', '--lib', '--target', 'wasm32-unknown-unknown')
       if ($Playground) { $checkArgs += @('--features', 'playground') }
       Invoke-WebCargo -CargoArgs $checkArgs -SplitWasm
       if ($script:webCargoExit) { exit $script:webCargoExit }
@@ -213,7 +213,7 @@ if (-not $NoBuild) {
   }
   if (-not $js) { throw 'scripts/web.ps1 needs Bun or Node.js 18 or newer on PATH for its build steps (scripts/web-*.mjs); neither is there.' }
   Write-Host "Build steps run with $js"
-  $cargoArgs = @('build', '-p', 'opencode-web', '--lib', '--target', 'wasm32-unknown-unknown')
+  $cargoArgs = @('build', '-p', 'lm9-opencode-web', '--lib', '--target', 'wasm32-unknown-unknown')
   if ($Playground) { $cargoArgs += @('--features', 'playground') }
   if (-not $Dev) {
     # Smallest Wasm bundle: opt-level = "z" + fat LTO + single codegen unit, while keeping hot
@@ -254,7 +254,7 @@ if (-not $NoBuild) {
   }
 
   # Runs an independent companion Cargo build with an isolated per-process environment (clearing
-  # host/wasm rustflags so companion builds never inherit or race on $env:* with opencode-web).
+  # host/wasm rustflags so companion builds never inherit or race on $env:* with lm9-opencode-web).
   # When -CaptureOutput is set, stdout/stderr are drained asynchronously immediately after Start()
   # so OS pipe buffers cannot fill and deadlock, and are printed only if the child exits non-zero.
   function Start-CompanionBuild {
@@ -371,7 +371,7 @@ if (-not $NoBuild) {
     }
     # Populate the pinned Rune git checkout once up front so independent companion builds
     # (rune-cli, mermaid-wasm, spell-wasm, terminal-wasm) know their manifests and disjoint
-    # --target-dir paths before opencode-web starts.
+    # --target-dir paths before lm9-opencode-web starts.
     $callerCwd = (Get-Location).ProviderPath
     Push-Location $root
     try {
@@ -393,7 +393,7 @@ if (-not $NoBuild) {
       $flagSep = [char]0x1f
       $companionFastArgs = @()
       if ($fastRelease) {
-        # Mirror `opencode-web`'s fast-release LTO/CGU overrides on Wasm companions while leaving
+        # Mirror `lm9-opencode-web`'s fast-release LTO/CGU overrides on Wasm companions while leaving
         # their `opt-level`, full-release (`$fastRelease -eq $false`) defaults, and caller
         # `CARGO_PROFILE_RELEASE_*` env overrides untouched.
         if (-not $env:CARGO_PROFILE_RELEASE_LTO) { $companionFastArgs += @('--config', 'profile.release.lto="thin"') }
@@ -458,7 +458,7 @@ if (-not $NoBuild) {
       }
     }
 
-    $parallelCompanions = (-not $SkipCargo) -and ($env:OPENCODE_WEB_SERIAL_COMPANIONS -ne '1') -and ([Environment]::ProcessorCount -ge 8)
+    $parallelCompanions = (-not $SkipCargo) -and ($env:LM9_OPENCODE_WEB_SERIAL_COMPANIONS -ne '1') -and ([Environment]::ProcessorCount -ge 8)
     function Complete-CompanionBuild {
       param([Parameter(Mandatory)][string]$Name)
       if ($companionJobs.ContainsKey($Name)) {
@@ -479,12 +479,12 @@ if (-not $NoBuild) {
         Write-Host ("Starting parallel companion builds (CARGO_BUILD_JOBS={0}): {1}" -f $env:CARGO_BUILD_JOBS, (@($companionSpecs.Keys) -join ', '))
       } else {
         # Cap total concurrent companion `CARGO_BUILD_JOBS` to half of `ProcessorCount` while
-        # leaving `opencode-web` uncapped so all cores stay available for its critical-path tail
+        # leaving `lm9-opencode-web` uncapped so all cores stay available for its critical-path tail
         # once companions finish (Cargo cannot raise `-j` mid-build).
         $totalCores = [Math]::Max(1, [Environment]::ProcessorCount)
         $activeCompanions = $companionSpecs.Count
         $companionJobsLimit = [Math]::Max(1, [int][Math]::Floor([Math]::Floor($totalCores / 2) / $activeCompanions))
-        Write-Host ("Starting parallel companion builds ({0} jobs each; opencode-web uncapped; {1} cores): {2}" -f $companionJobsLimit, $totalCores, (@($companionSpecs.Keys) -join ', '))
+        Write-Host ("Starting parallel companion builds ({0} jobs each; lm9-opencode-web uncapped; {1} cores): {2}" -f $companionJobsLimit, $totalCores, (@($companionSpecs.Keys) -join ', '))
       }
       foreach ($spec in $companionSpecs.Values) {
         $job = Start-CompanionBuild @spec -FileName $runCargo -PrefixArgs $wrap -Jobs $companionJobsLimit -CaptureOutput
@@ -1089,7 +1089,7 @@ fs.writeFileSync(path.join(nextDir, 'split-manifest.json'), JSON.stringify(manif
   Copy-Item -Recurse (Join-Path $root 'apps/desktop/assets/sounds') (Join-Path $next 'sounds')
   # What a phone's Home Screen reads: the web app manifest and the app's icons (`apps/web/pwa`).
   Copy-Item -Recurse (Join-Path $root 'apps/web/pwa/*') $next
-  # Extended provider marks and file-type badges omitted from `opencode-web` under
+  # Extended provider marks and file-type badges omitted from `lm9-opencode-web` under
   # `rune-theme-opencode/slim-web-icons`, fetched lazily after Frame 0 (`apps/web/src/icons.rs`).
   # Staged after `apps/web/pwa/*` so `Copy-Item -Recurse` does not collide on an existing `icons/` folder.
   $runeThemePkg = $meta.packages | Where-Object { $_.name -eq 'rune-theme-opencode' } | Select-Object -First 1
@@ -1117,7 +1117,7 @@ fs.writeFileSync(path.join(nextDir, 'split-manifest.json'), JSON.stringify(manif
     }
   } else {
     if ([string]::IsNullOrWhiteSpace($script:opencodeDesktopOutDir)) {
-      throw 'Cargo build did not emit a wasm32 build-script-executed out_dir for opencode-desktop; cannot stage plugins/*.psbcpack safely.'
+      throw 'Cargo build did not emit a wasm32 build-script-executed out_dir for lm9-opencode-desktop; cannot stage plugins/*.psbcpack safely.'
     }
     $resolvedDesktopOutDir = $script:opencodeDesktopOutDir
   }
@@ -1270,7 +1270,7 @@ console.log('web plugin packs: verified ' + actualFiles.length + ' files against
   # A release ships every compressible emitted asset (Wasm, JS bundles + snippets, HTML, manifest,
   # locales, fonts, and dictionaries) Brotli-11 precompressed beside itself after final page
   # generation, as a static host serves them (`web-serve.ts` sends `.br` with `Vary: Accept-Encoding`).
-  # Fast-release builds (`-FastRelease` / `OPENCODE_WEB_FAST=1`) skip `.br` precompression while
+  # Fast-release builds (`-FastRelease` / `LM9_OPENCODE_WEB_FAST=1`) skip `.br` precompression while
   # still reporting bundle sizes and validating the raw Wasm budget below.
   if ($emitBrotli) {
     & $js (Join-Path $PSScriptRoot 'web-brotli.mjs') $next

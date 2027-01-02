@@ -3,7 +3,7 @@ export * as ShellCapture from "./capture.js"
 import path from "path"
 import { createWriteStream, type WriteStream } from "node:fs"
 import { Duration, Effect, Latch, Result } from "effect"
-import type { Shell } from "@opencode/schema/shell"
+import type { Shell } from "@lm9opencode/schema/shell"
 import { Environment } from "../environment/index.js"
 import { Machine } from "../machine/index.js"
 
@@ -45,12 +45,12 @@ export const remoteStoragePath = Effect.fnUntraced(function* (
 ) {
   const home = target.home ? yield* target.home.pipe(Effect.orElseSucceed(() => undefined)) : undefined
   if (target.path === path.win32) {
-    if (home) return path.win32.join(home, "AppData", "Local", "Temp", "opencode-shell", `${id}.out`)
+    if (home) return path.win32.join(home, "AppData", "Local", "Temp", "lm9-opencode-shell", `${id}.out`)
     const root = path.win32.parse(cwd).root
-    return path.win32.join(root.length > 2 ? root : "C:\\", `opencode-shell-${projectID}`, `${id}.out`)
+    return path.win32.join(root.length > 2 ? root : "C:\\", `lm9-opencode-shell-${projectID}`, `${id}.out`)
   }
   return home && home !== "/"
-    ? path.posix.join(home, ".cache", "opencode", "shell", `${id}.out`)
+    ? path.posix.join(home, ".cache", "lm9-opencode", "shell", `${id}.out`)
     : `/tmp/opencode-shell-${projectID}/${id}.out`
 })
 

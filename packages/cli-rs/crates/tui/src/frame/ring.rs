@@ -11,9 +11,9 @@ use std::collections::HashMap;
 use std::time::Duration;
 
 use base64::Engine;
-use opencode_local::cli_config::{Info, SpinnerStyle};
-use opencode_plugin::abi;
-use opencode_tui_ui::motion::{KittyTarget, encode_kitty_command};
+use lm9_opencode_local::cli_config::{Info, SpinnerStyle};
+use lm9_opencode_plugin::abi;
+use lm9_opencode_tui_ui::motion::{KittyTarget, encode_kitty_command};
 use opentui::native::{CapabilityFlags, Multiplexer};
 
 use crate::prelude::*;
@@ -531,17 +531,17 @@ mod tests {
             let app = opentui::testing::TestApp::new(40, 12);
             let mut info = Info { animations: Some(false), ..Info::default() };
             if spinner.is_some() {
-                info.terminal = Some(opencode_local::cli_config::Terminal { spinner, ..Default::default() });
+                info.terminal = Some(lm9_opencode_local::cli_config::Terminal { spinner, ..Default::default() });
             }
-            let client = opencode_api::client::Client::with_transport(
+            let client = lm9_opencode_api::client::Client::with_transport(
                 "http://opencode.local",
-                std::sync::Arc::new(opencode_api::memory::Memory::new(Vec::new())),
+                std::sync::Arc::new(lm9_opencode_api::memory::Memory::new(Vec::new())),
             )
             .unwrap();
             let deps = crate::app::Deps {
                 client,
                 directory: "/project".into(),
-                config: opencode_local::cli_config::Resolved::new(info, |_| None),
+                config: lm9_opencode_local::cli_config::Resolved::new(info, |_| None),
                 roots: None,
                 route: Route::Home,
                 continue_: false,
@@ -566,7 +566,7 @@ mod tests {
         assert!(auto.frame.ring.told_activity.get().is_some());
         let target = KittyTarget { cell: (10, 20), tmux: false };
         assert!(auto.frame.activity.pump_colored(
-            opencode_tui_ui::motion::ActivityState::Thinking,
+            lm9_opencode_tui_ui::motion::ActivityState::Thinking,
             Color::rgb(200, 200, 200),
             Color::rgb(0, 0, 0),
             Some(target),

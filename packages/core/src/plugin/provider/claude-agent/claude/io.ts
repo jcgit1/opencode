@@ -3,7 +3,7 @@ export * as ClaudeIO from "./io.js"
 import type { Options, SpawnedProcess, SpawnOptions } from "@anthropic-ai/claude-agent-sdk"
 import type { Transport } from "@modelcontextprotocol/client"
 import type { StdioServerParameters } from "@modelcontextprotocol/client/stdio"
-import { CrossSpawnSpawner } from "@opencode/util/cross-spawn-spawner"
+import { CrossSpawnSpawner } from "@lm9opencode/util/cross-spawn-spawner"
 import { spawn } from "node:child_process"
 import { createHash } from "node:crypto"
 import { readdir, readFile, realpath, stat } from "node:fs/promises"
@@ -32,7 +32,7 @@ export interface Interface {
 const BATCH_EXT = /\.(?:cmd|bat)$/i
 
 export const real: Interface = {
-  which: () => process.env.OPENCODE_CLAUDE_PATH || which("claude") || undefined,
+  which: () => process.env.LM9_OPENCODE_CLAUDE_PATH || which("claude") || undefined,
   stamp: async (executable) => {
     const target = await realpath(executable).catch(() => undefined)
     if (!target) return undefined

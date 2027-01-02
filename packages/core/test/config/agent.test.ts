@@ -2,24 +2,24 @@ import { describe, expect, test } from "bun:test"
 import fs from "fs/promises"
 import path from "path"
 import { Effect, Fiber, Schema, Stream } from "effect"
-import { Agent } from "@opencode/core/agent"
-import { Bus } from "@opencode/core/bus"
-import { Config } from "@opencode/core/config"
-import { ConfigIntegration } from "@opencode/core/config/integration"
-import { Directory, Document, Event, Info } from "@opencode/schema/config"
-import { Integration } from "@opencode/schema/integration"
-import { Model } from "@opencode/schema/model"
-import { ConfigAgentPlugin } from "@opencode/core/config/plugin/agent"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { FSUtil } from "@opencode/util/fs-util"
-import { Global } from "@opencode/util/global"
-import { Permission } from "@opencode/core/permission"
-import { AgentPlugin } from "@opencode/core/plugin/agent"
-import { AbsolutePath } from "@opencode/core/schema"
-import { ConfigNormalize } from "@opencode/core/config/normalize"
-import { ConfigAgentV1 } from "@opencode/core/v1/config/agent"
-import { Flag } from "@opencode/core/flag"
+import { Agent } from "@lm9opencode/core/agent"
+import { Bus } from "@lm9opencode/core/bus"
+import { Config } from "@lm9opencode/core/config"
+import { ConfigIntegration } from "@lm9opencode/core/config/integration"
+import { Directory, Document, Event, Info } from "@lm9opencode/schema/config"
+import { Integration } from "@lm9opencode/schema/integration"
+import { Model } from "@lm9opencode/schema/model"
+import { ConfigAgentPlugin } from "@lm9opencode/core/config/plugin/agent"
+import { AppNodeBuilder } from "@lm9opencode/core/effect/app-node-builder"
+import { LayerNode } from "@lm9opencode/util/effect/layer-node"
+import { FSUtil } from "@lm9opencode/util/fs-util"
+import { Global } from "@lm9opencode/util/global"
+import { Permission } from "@lm9opencode/core/permission"
+import { AgentPlugin } from "@lm9opencode/core/plugin/agent"
+import { AbsolutePath } from "@lm9opencode/core/schema"
+import { ConfigNormalize } from "@lm9opencode/core/config/normalize"
+import { ConfigAgentV1 } from "@lm9opencode/core/v1/config/agent"
+import { Flag } from "@lm9opencode/core/flag"
 import { advance, drain } from "../lib/clock"
 import { tmpdir, tmpdirScoped } from "../fixture/tmpdir"
 import { testEffect } from "../lib/effect"
@@ -202,7 +202,7 @@ permissions: [{ action: edit, resource: "*", effect: deny }]`,
         effect: "deny",
       })
       expect(
-        Permission.evaluate("external_directory", "C:\\Users\\test\\p\\opencode\\src\\*", permissions).effect,
+        Permission.evaluate("external_directory", "C:\\Users\\test\\p\\lm9-opencode\\src\\*", permissions).effect,
       ).toBe("allow")
       expect(Permission.evaluate("external_directory", "C:\\Users\\test\\cache\\files\\*", permissions).effect).toBe(
         "deny",
@@ -249,12 +249,12 @@ permissions: [{ action: edit, resource: "*", effect: deny }]`,
                   "*.env.*": "deny",
                   "*.env.example": "allow",
                   "*.dev.vars": "deny",
-                  "~/.local/share/opencode/mcp-auth.json": "deny",
-                  "$HOME/.local/share/opencode/mcp-auth.json": "deny",
+                  "~/.local/share/lm9-opencode/mcp-auth.json": "deny",
+                  "$HOME/.local/share/lm9-opencode/mcp-auth.json": "deny",
                 },
                 external_directory: {
                   "*": "ask",
-                  "~/.local/share/opencode/*": "deny",
+                  "~/.local/share/lm9-opencode/*": "deny",
                 },
               },
             }),
@@ -270,7 +270,7 @@ permissions: [{ action: edit, resource: "*", effect: deny }]`,
                   { action: "external_directory", resource: "*", effect: "allow" },
                   {
                     action: "external_directory",
-                    resource: "~/.local/share/opencode/*",
+                    resource: "~/.local/share/lm9-opencode/*",
                     effect: "deny",
                   },
                   { action: "read", resource: "*.env", effect: "deny" },
@@ -287,8 +287,8 @@ permissions: [{ action: edit, resource: "*", effect: deny }]`,
 
       const build = yield* agents.get(Agent.defaultID)
       if (!build) throw new Error("expected configured build agent")
-      const opencodeData = path.join(global.home, ".local", "share", "opencode", "*")
-      const mcpAuth = path.join(global.home, ".local", "share", "opencode", "mcp-auth.json")
+      const opencodeData = path.join(global.home, ".local", "share", "lm9-opencode", "*")
+      const mcpAuth = path.join(global.home, ".local", "share", "lm9-opencode", "mcp-auth.json")
       expect(build.permissions).toEqual([
         ...defaultPermissions,
         { action: "question", resource: "*", effect: "allow" },
@@ -478,8 +478,8 @@ permissions: [{ action: edit, resource: "*", effect: deny }]`,
 
       const entries = [
         ConfigIntegration.make({
-          integrationID: Integration.ID.make("opencode"),
-          connection: { type: "env", name: "OPENCODE_API_KEY" },
+          integrationID: Integration.ID.make("lm9-opencode"),
+          connection: { type: "env", name: "LM9_OPENCODE_API_KEY" },
           info: Schema.decodeUnknownSync(ConfigIntegration.Remote)({
             providers: { console: { models: { chat: {} } } },
             agents: {
@@ -842,7 +842,7 @@ Mixed fields.`,
           )
 
           yield* configTest.emitChange({ type: "create", path: path.join(tmp.path, "commands", "review.md") })
-          yield* configTest.emitChange({ type: "update", path: path.join(tmp.path, "opencode.json") })
+          yield* configTest.emitChange({ type: "update", path: path.join(tmp.path, "lm9-opencode.json") })
           yield* drain
           expect(reloads).toBe(0)
 

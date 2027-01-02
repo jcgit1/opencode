@@ -1,6 +1,6 @@
-//! Desktop host adapter for `opencode-feature-connect` (`features/connect`).
+//! Desktop host adapter for `lm9-opencode-feature-connect` (`features/connect`).
 
-pub use opencode_feature_connect::*;
+pub use lm9_opencode_feature_connect::*;
 
 mod fallback;
 mod jobs;
@@ -15,9 +15,9 @@ pub(crate) mod split;
 pub(crate) use qr::{QrDecoderState, cancel_qr_scan, decode_qr_rgba, qr_decoder_state, request_qr_decoder};
 pub(crate) use split::{CONNECT_SPLIT, has_pending_modal, is_loading_connect_modal, open_unpaid};
 
-use opencode_kernel::{CommandEntry, Feature, KernelBuilder, OverlayRegistration, Slot};
-use opencode_kit::integration::Integration;
-use opencode_kit::servers::ServerKey;
+use lm9_opencode_kernel::{CommandEntry, Feature, KernelBuilder, OverlayRegistration, Slot};
+use lm9_opencode_kit::integration::Integration;
+use lm9_opencode_kit::servers::ServerKey;
 use rune::Tx;
 use serde_json::Value;
 
@@ -45,13 +45,13 @@ fn pick_model(s: &mut App, scope: String, key: &str, provider: String, id: Strin
     } else {
         let agent = s.composer_ext.pickers.effective_agent(session.map_or("", |i| i.agent.as_str()), s.settings.show_agent).to_owned();
         let effort = if session.and_then(|i| i.model.as_deref()).is_some_and(|m| !m.id.is_empty()) {
-            opencode_pickers::Effort::Chosen
+            lm9_opencode_pickers::Effort::Chosen
         } else {
-            opencode_pickers::Effort::Inherited
+            lm9_opencode_pickers::Effort::Inherited
         };
-        opencode_pickers::Selection { model: opencode_kit::model::ModelRef::default(), agent, effort }
+        lm9_opencode_pickers::Selection { model: lm9_opencode_kit::model::ModelRef::default(), agent, effort }
     };
-    selection.model = opencode_kit::model::ModelRef { id, provider, variant };
+    selection.model = lm9_opencode_kit::model::ModelRef { id, provider, variant };
     s.composer_ext.pickers.prefs.picked(key);
     s.composer_ext.pickers.pick(scope.clone(), selection, draft);
     crate::pickers::saved::save(s, &scope);
@@ -73,7 +73,7 @@ fn connected_start_dir(s: &mut App) -> Option<String> {
         .or_else(|| crate::start_location::server_directory(s).filter(|d| !d.is_empty()).map(str::to_owned))
 }
 
-fn open_connected_draft(s: &mut App, dir: Option<String>, key: &str, model: opencode_kit::model::ModelRef, tx: &mut Tx) {
+fn open_connected_draft(s: &mut App, dir: Option<String>, key: &str, model: lm9_opencode_kit::model::ModelRef, tx: &mut Tx) {
     let dir = dir.or_else(|| connected_start_dir(s)).filter(|d| !d.is_empty());
     let server = crate::servers::runtime::active(s).clone();
     s.close_settings();
@@ -117,7 +117,7 @@ impl ConnectHost for App {
     crate::kernel::impl_app_field_methods!(jobs.server.picker_reads => get: picker_reads, mut: picker_reads_mut -> crate::connect::PickerReads);
     crate::kernel::delegate_app_host_methods!(window_id, can_write, models);
 
-    fn models_for(&self, server: &ServerKey) -> &[opencode_kit::model::Model] {
+    fn models_for(&self, server: &ServerKey) -> &[lm9_opencode_kit::model::Model] {
         if crate::servers::runtime::same_peer_key(crate::servers::runtime::active(self), server) {
             return &self.composer_ext.pickers.catalog.models;
         }
@@ -127,7 +127,7 @@ impl ConnectHost for App {
     fn console_desktop_return(&self) -> bool {
         #[cfg(not(target_arch = "wasm32"))]
         {
-            crate::launch::product().scheme().eq_ignore_ascii_case("opencode")
+            crate::launch::product().scheme().eq_ignore_ascii_case("lm9-opencode")
         }
         #[cfg(target_arch = "wasm32")]
         {
@@ -181,8 +181,8 @@ impl ConnectHost for App {
     fn picker_scope(&self) -> String { crate::pickers::PickerHost::picker_scope(self) }
 
     fn auth_host(&self) -> AuthHost {
-        use opencode_kit::servers::loopback_origin;
-        use opencode_servers::ServerConn;
+        use lm9_opencode_kit::servers::loopback_origin;
+        use lm9_opencode_servers::ServerConn;
         let key = crate::servers::runtime::active(self);
         let Some(entry) = crate::servers::registry::list(self).into_iter().find(|e| &e.key() == key) else {
             return AuthHost::Remote(crate::servers::runtime::label(key));
@@ -198,12 +198,12 @@ impl ConnectHost for App {
     fn mark_chatgpt_welcome_seen(&mut self) { self.change_settings(|x| x.chatgpt_welcome_seen = true); }
 
     fn chatgpt_usage_limit_seen_at(&self) -> Option<i64> {
-        crate::storage::json("opencode.global.dat", "chatgpt-usage-limit").and_then(|v| v["lastSeenAt"].as_i64())
+        crate::storage::json("lm9-opencode.global.dat", "chatgpt-usage-limit").and_then(|v| v["lastSeenAt"].as_i64())
     }
 
     fn mark_chatgpt_usage_limit_seen(&mut self, at_ms: i64) {
         if self.persists() {
-            crate::storage::set_json("opencode.global.dat", "chatgpt-usage-limit", &serde_json::json!({ "lastSeenAt": at_ms }));
+            crate::storage::set_json("lm9-opencode.global.dat", "chatgpt-usage-limit", &serde_json::json!({ "lastSeenAt": at_ms }));
         }
     }
 
@@ -285,7 +285,7 @@ impl ConnectHost for App {
 
     fn apply_connected_model_on(&mut self, server: &ServerKey, key: &str, variant: Option<&str>, scope: Option<&str>, tx: &mut Tx) {
         let Some(target) = self.checkout.resolve_server(server) else { return };
-        let Some(model) = self.models_for(&target).iter().find(|m| m.key.as_ref() == key).map(|m| opencode_kit::model::ModelRef {
+        let Some(model) = self.models_for(&target).iter().find(|m| m.key.as_ref() == key).map(|m| lm9_opencode_kit::model::ModelRef {
             id: m.id().to_owned(),
             provider: m.provider().to_owned(),
             variant: variant.unwrap_or_default().to_owned(),
@@ -327,7 +327,7 @@ impl ConnectHost for App {
     }
 
     fn auto_focus_composer(&mut self, tx: &mut Tx) {
-        if let Some(focus) = self.kernel.overlays.take_dismissed_focus(opencode_feature_connect::UNPAID_OVERLAY_ID)
+        if let Some(focus) = self.kernel.overlays.take_dismissed_focus(lm9_opencode_feature_connect::UNPAID_OVERLAY_ID)
             && focus != "prompt"
         {
             tx.return_focus(focus, tx.focus_visible());
@@ -354,11 +354,11 @@ impl App {
     pub fn open_connect(&mut self, provider: Option<&str>, from_settings: bool, tx: &mut Tx) {
         split::open_connect(self, provider, from_settings, false, tx);
     }
-    /// Opens `provider` at its accounts step when it has accounts (`DialogConnectProvider` `accounts: true`, `opencode#66848`).
+    /// Opens `provider` at its accounts step when it has accounts (`DialogConnectProvider` `accounts: true`, `lm9-opencode#66848`).
     pub fn open_connect_accounts(&mut self, provider: &str, from_settings: bool, tx: &mut Tx) {
         split::open_connect(self, Some(provider), from_settings, true, tx);
     }
-    /// Switches a provider's active credential from outside the Connect dialog (`opencode#66848`).
+    /// Switches a provider's active credential from outside the Connect dialog (`lm9-opencode#66848`).
     pub fn activate_provider_account(&mut self, provider_name: &str, account_id: &str, account_label: &str) {
         split::activate_account(self, provider_name, account_id, account_label);
     }
@@ -534,11 +534,11 @@ impl Feature<App> for ConnectFeature {
         builder.add_command(
             CommandEntry::<App>::from_key(
                 "provider.connect",
-                opencode_i18n::key!("command.provider.connect"),
+                lm9_opencode_i18n::key!("command.provider.connect"),
                 crate::commands::order::PROVIDER_CONNECT,
                 |s, tx| { let from_settings = s.settings_open(); s.open_connect(None, from_settings, tx); },
             )
-            .describe(opencode_i18n::key!("command.provider.connect.description"))
+            .describe(lm9_opencode_i18n::key!("command.provider.connect.description"))
             .slash("connect")
             .when(|s| s.has_composer() || s.live()),
         );

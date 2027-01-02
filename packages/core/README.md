@@ -1,3 +1,3 @@
-# @opencode/core
+# @lm9opencode/core
 
-Core runtime services for OpenCode.
+Core runtime services for LM9 OpenCode.

@@ -7,10 +7,10 @@
 #   engine-feed.sh --revoke <browser|office> <version> [version...]
 . "$(dirname "$0")/lib.sh"
 
-case "${OPENCODE_CHANNEL:-dev}" in
+case "${LM9_OPENCODE_CHANNEL:-dev}" in
   latest) readonly ENGINE_CHANNEL="latest" ;;
   dev|pr) readonly ENGINE_CHANNEL="dev" ;;
-  *) die "Unsupported sidecar engine channel '${OPENCODE_CHANNEL:-}'" ;;
+  *) die "Unsupported sidecar engine channel '${LM9_OPENCODE_CHANNEL:-}'" ;;
 esac
 readonly BROWSER_INDEX_URL="${OPENCODE_BROWSER_ENGINE_INDEX_URL:-https://opencode.ai/update/api/${ENGINE_CHANNEL}/browser-engine/opencode}"
 readonly OFFICE_INDEX_URL="${OPENCODE_OFFICE_ENGINE_INDEX_URL:-https://opencode.ai/update/api/${ENGINE_CHANNEL}/office-engine/opencode}"
@@ -56,7 +56,7 @@ readonly JQ_VER_LIB='
     and ($targets[$k].size | type == "number") and ($targets[$k].size > 0) and ($targets[$k].size == ($targets[$k].size | floor))
     and ($targets[$k].sha256 | type == "string") and ($targets[$k].sha256 | test("^[0-9a-f]{64}$"));
   def valid_cef_targets($targets; $cef):
-    all(cef_keys[]; valid_target($targets; .) and ($targets[.].url | contains("OpenCode-Browser-CEF-\($cef)-")));
+    all(cef_keys[]; valid_target($targets; .) and ($targets[.].url | contains("LM9 OpenCode-Browser-CEF-\($cef)-")));
   def entries:
     [{version: .version, targets: .metadata.targets}]
     + ((.metadata.history // []) | if type == "array" then map(select(type == "object" and (.version | type == "string") and (.targets | type == "object"))) else [] end);
@@ -93,13 +93,13 @@ check_not_revoked() {
   fi
 }
 
-# Ensures a fetched manifest is the authoritative active row for (ENGINE_CHANNEL, artifact_name, opencode) rather than
+# Ensures a fetched manifest is the authoritative active row for (ENGINE_CHANNEL, artifact_name, lm9-opencode) rather than
 # an inactive rollout fallback (active=false) or mismatched coordinate.
 assert_authoritative_envelope() {
   local artifact_name=$1 url=$2 idx=$3 coords
   jq -e "$JQ_VER_LIB valid_envelope" "$idx" > /dev/null || die "Invalid live index JSON from $url"
   if ! jq -e --arg ch "$ENGINE_CHANNEL" --arg name "$artifact_name" \
-      '.channel == $ch and .name == $name and .distribution == "opencode"' "$idx" > /dev/null; then
+      '.channel == $ch and .name == $name and .distribution == "lm9-opencode"' "$idx" > /dev/null; then
     coords=$(jq -r '[(.channel // "null"), (.name // "null"), (.distribution // "null")] | join("/")' "$idx")
     die "Live $artifact_name feed ($url) returned mismatched coordinates ($coords); expected $ENGINE_CHANNEL/$artifact_name/opencode."
   fi
@@ -250,18 +250,18 @@ cmd_publish() {
         pin_tri=$([ "$a" = x64 ] && printf '%s' "${LINUX_PINS_X64:-}" || printf '%s' "${LINUX_PINS_ARM64:-}")
         IFS=: read -r pin_w pin_c pin_o <<< "$pin_tri"
         if [ "$kind" = browser ]; then
-          local_sha=$(sha256 "$(find_archive "$in_dir" "OpenCode-Browser-Engine-Wrapper-$BROWSER_VERSION-linux-$a.tar.zst")" | cut -c1-64)
+          local_sha=$(sha256 "$(find_archive "$in_dir" "LM9 OpenCode-Browser-Engine-Wrapper-$BROWSER_VERSION-linux-$a.tar.zst")" | cut -c1-64)
           live_sha=$(jq -er --arg want "$release_ver" --arg k "linux-$a-wrapper" "$JQ_VER_LIB"'($want | norm_ver) as $wn | [live_entries[] | select((.version | norm_ver) == $wn)] | first | .targets[$k].sha256' "$idx" | tr -d '\r')
           [ "$local_sha" = "$live_sha" ] || die "Live $artifact_name $release_ver linux-$a-wrapper sha256 ($live_sha) != built archive ($local_sha); refusing to ship mismatched Linux desktop pins"
           [ -z "$pin_w" ] || [ "$pin_w" = "$live_sha" ] || die "Live $artifact_name $release_ver linux-$a-wrapper sha256 ($live_sha) != desktop pin ($pin_w)"
           live_sha=$(jq -er --arg want "$release_ver" --arg k "linux-$a-cef" "$JQ_VER_LIB"'($want | norm_ver) as $wn | [live_entries[] | select((.version | norm_ver) == $wn)] | first | .targets[$k].sha256' "$idx" | tr -d '\r')
           if [ "${BUILD_CEF:-false}" = true ]; then
-            local_sha=$(sha256 "$(find_archive "$in_dir" "OpenCode-Browser-CEF-$CEF_VERSION-linux-$a.tar.zst")" | cut -c1-64)
+            local_sha=$(sha256 "$(find_archive "$in_dir" "LM9 OpenCode-Browser-CEF-$CEF_VERSION-linux-$a.tar.zst")" | cut -c1-64)
             [ "$local_sha" = "$live_sha" ] || die "Live $artifact_name $release_ver linux-$a-cef sha256 ($live_sha) != built archive ($local_sha); refusing to ship mismatched Linux desktop pins"
           fi
           [ -z "$pin_c" ] || [ "$pin_c" = "$live_sha" ] || die "Live $artifact_name $release_ver linux-$a-cef sha256 ($live_sha) != desktop pin ($pin_c)"
         else
-          local_sha=$(sha256 "$(find_archive "$in_dir" "OpenCode-Office-Engine-$OFFICE_VERSION-linux-$a.tar.zst")" | cut -c1-64)
+          local_sha=$(sha256 "$(find_archive "$in_dir" "LM9 OpenCode-Office-Engine-$OFFICE_VERSION-linux-$a.tar.zst")" | cut -c1-64)
           live_sha=$(jq -er --arg want "$release_ver" --arg k "linux-$a" "$JQ_VER_LIB"'($want | norm_ver) as $wn | [live_entries[] | select((.version | norm_ver) == $wn)] | first | .targets[$k].sha256' "$idx" | tr -d '\r')
           [ "$local_sha" = "$live_sha" ] || die "Live $artifact_name $release_ver linux-$a sha256 ($live_sha) != built archive ($local_sha); refusing to ship mismatched Linux desktop pins"
           [ -z "$pin_o" ] || [ "$pin_o" = "$live_sha" ] || die "Live $artifact_name $release_ver linux-$a sha256 ($live_sha) != desktop pin ($pin_o)"
@@ -293,23 +293,23 @@ cmd_publish() {
   for t in "${ARCH_TARGETS[@]}"; do
     case "$t" in macos-*) ext=zip ;; *) ext=tar.zst ;; esac
     if [ "$kind" = browser ]; then
-      f=$(find_archive "$in_dir" "OpenCode-Browser-Engine-Wrapper-$BROWSER_VERSION-$t.$ext")
+      f=$(find_archive "$in_dir" "LM9 OpenCode-Browser-Engine-Wrapper-$BROWSER_VERSION-$t.$ext")
       archives+=("$f"); map_pairs+=("$t-wrapper=$(basename "$f")")
-      f=$(find_archive "$in_dir" "OpenCode-Browser-Engine-$BROWSER_VERSION-$t.$ext")
+      f=$(find_archive "$in_dir" "LM9 OpenCode-Browser-Engine-$BROWSER_VERSION-$t.$ext")
       archives+=("$f"); map_pairs+=("$t=$(basename "$f")")
       if [ "${BUILD_CEF:-false}" = true ]; then
-        f=$(find_archive "$in_dir" "OpenCode-Browser-CEF-$CEF_VERSION-$t.$ext")
+        f=$(find_archive "$in_dir" "LM9 OpenCode-Browser-CEF-$CEF_VERSION-$t.$ext")
         archives+=("$f"); map_pairs+=("$t-cef=$(basename "$f")")
       fi
     else
-      f=$(find_archive "$in_dir" "OpenCode-Office-Engine-$OFFICE_VERSION-$t.$ext")
+      f=$(find_archive "$in_dir" "LM9 OpenCode-Office-Engine-$OFFICE_VERSION-$t.$ext")
       archives+=("$f"); map_pairs+=("$t=$(basename "$f")")
     fi
   done
 
   # Use a channel- and run-scoped immutable R2 path prefix so channels and re-runs never collide.
   r2_prefix="$ENGINE_CHANNEL-$release_ver${GITHUB_RUN_ID:+-$GITHUB_RUN_ID${GITHUB_RUN_ATTEMPT:+-$GITHUB_RUN_ATTEMPT}}"
-  files=$(OPENCODE_VERSION="$r2_prefix" upload_files "${archives[@]}")
+  files=$(LM9_OPENCODE_VERSION="$r2_prefix" upload_files "${archives[@]}")
   targets=$(printf '%s\n' "${map_pairs[@]}" | jq -Rn --argjson files "$files" '
     [inputs | select(length > 0) | split("=") | {(.[0]): ($files[.[1]] // error("missing uploaded file " + .[1]))}] | add
   ')
@@ -355,7 +355,7 @@ cmd_publish() {
   metadata=$(jq -n --arg notes_url "https://github.com/anomalyco/opencode" \
     --argjson targets "$targets" --argjson history "$history" --argjson revoked "$revoked" \
     '{notes_url: $notes_url, targets: $targets, history: $history, revoked_versions: $revoked}')
-  OPENCODE_CHANNEL="$ENGINE_CHANNEL" OPENCODE_VERSION="$release_ver" publish_update "$artifact_name" opencode "$metadata"
+  LM9_OPENCODE_CHANNEL="$ENGINE_CHANNEL" LM9_OPENCODE_VERSION="$release_ver" publish_update "$artifact_name" lm9-opencode "$metadata"
 }
 
 cmd_resolve_linux_pins() {
@@ -373,7 +373,7 @@ cmd_resolve_linux_pins() {
       check_not_revoked browser "$browser_rel" "$b_idx"
       jq -er --arg want "$browser_rel" --arg cef "$cef_ver" --arg wk "linux-$arch-wrapper" --arg ck "linux-$arch-cef" "$JQ_VER_LIB"'
         ($want | norm_ver) as $wn
-        | [live_entries[] | select((.version | norm_ver) == $wn and valid_target(.targets; $wk) and valid_target(.targets; $ck) and (.targets[$ck].url | contains("OpenCode-Browser-CEF-\($cef)-")))] | first as $e
+        | [live_entries[] | select((.version | norm_ver) == $wn and valid_target(.targets; $wk) and valid_target(.targets; $ck) and (.targets[$ck].url | contains("LM9 OpenCode-Browser-CEF-\($cef)-")))] | first as $e
         | if $e == null then error("missing paired browser/cef entry") else "browser_wrapper_sha256=\($e.targets[$wk].sha256)", "browser_cef_sha256=\($e.targets[$ck].sha256)" end
       ' "$b_idx" | tr -d '\r' || die "No single non-revoked entry with paired linux-$arch wrapper+cef for $browser_rel in $BROWSER_INDEX_URL"
     elif [ "${RESOLVE_BROWSER:-true}" = true ]; then
@@ -541,7 +541,7 @@ cmd_revoke() {
 
   target_ver=$(jq -er '.version' <<< "$payload" | tr -d '\r')
   metadata=$(jq -c '.metadata' <<< "$payload")
-  OPENCODE_CHANNEL="$ENGINE_CHANNEL" OPENCODE_VERSION="$target_ver" publish_update "$artifact_name" opencode "$metadata"
+  LM9_OPENCODE_CHANNEL="$ENGINE_CHANNEL" LM9_OPENCODE_VERSION="$target_ver" publish_update "$artifact_name" lm9-opencode "$metadata"
 
 }
 

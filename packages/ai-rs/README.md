@@ -1,15 +1,15 @@
-# opencode-ai
+# lm9-opencode-ai
 
-Schema-first multi-provider AI SDK for Rust (Rust port of `@opencode/ai`).  
+Schema-first multi-provider AI SDK for Rust (Rust port of `@lm9opencode/ai`).  
 Supports text generation, streaming, tool loops, prompt caching, WebSocket mode, provider compaction, images, video, speech, transcription, decisions, and embeddings across 38 providers. Extraction is [experimental](#experimental).
 
 ## Quick start
 
-Add `opencode-ai` to `Cargo.toml` (lean default features enable only `rustls-ring`, `openai`, `anthropic`, `google`, `openai-compatible`, and `catalog`; opt into `all-providers`, `all-media`, `full`, or individual provider/modality features as needed, or pass `default-features = false` for minimal builds):
+Add `lm9-opencode-ai` to `Cargo.toml` (lean default features enable only `rustls-ring`, `openai`, `anthropic`, `google`, `openai-compatible`, and `catalog`; opt into `all-providers`, `all-media`, `full`, or individual provider/modality features as needed, or pass `default-features = false` for minimal builds):
 
 ```toml
 [dependencies]
-opencode-ai = "0.1"
+lm9-opencode-ai = "0.1"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
@@ -867,7 +867,7 @@ let bytes = client.media().bytes(&response.videos[0]).await?;
 // The whole file, MP3 unless `format` says otherwise.
 let response = client
     .speech()
-    .generate(SpeechRequest::new(model.clone(), "Hello from OpenCode."))
+    .generate(SpeechRequest::new(model.clone(), "Hello from LM9 OpenCode."))
     .await?;
 let _audio = &response.audio; // a MediaAsset; save it with client.media().write(&response.audio, "hello.mp3").await?
 
@@ -875,7 +875,7 @@ let _audio = &response.audio; // a MediaAsset; save it with client.media().write
 let mut received = 0usize;
 let mut stream = client
     .speech()
-    .stream(SpeechRequest::new(model, "Hello from OpenCode.").format("pcm"))
+    .stream(SpeechRequest::new(model, "Hello from LM9 OpenCode.").format("pcm"))
     .await?;
 while let Some(event) = stream.next().await {
     if let SpeechEvent::AudioDelta { chunk } = event? {
@@ -1217,7 +1217,7 @@ let answers = vec![
 | **Bundles** | `all-providers`, `all-media`, `full` (`rustls-ring` + `catalog` + `all-providers` + `all-media` + `websocket` + `experimental`) |
 | **Transport & TLS** | `reqwest-transport`, `rustls-ring` *(default)*, `native-tls`, `websocket`, `catalog` *(default)* |
 | **Modalities** | `image`, `video`, `speech`, `transcription`, `embedding`, `decision`, `experimental` *(Cloudflare Clairic extraction, realtime session negotiation)* |
-| **Built-in providers** | `openai` *(default)*, `anthropic` *(default)*, `google` *(default)*, `openai-compatible` *(default)*, `alibaba`, `amazon-bedrock`, `anthropic-compatible`, `assemblyai`, `azure`, `baseten`, `byteplus`, `cartesia`, `cerebras`, `cloudflare-ai-gateway`, `cloudflare-workers-ai`, `cohere`, `deepgram`, `deepinfra`, `deepseek`, `digitalocean`, `elevenlabs`, `fireworks`, `google-vertex`, `groq`, `meta`, `minimax`, `mistral`, `moonshot`, `openai-responses`, `opencode`, `openrouter`, `togetherai`, `typesafe-ai`, `venice`, `vercel-ai-gateway`, `volcengine`, `xai`, `zai`, `zai-coding-plan` |
+| **Built-in providers** | `openai` *(default)*, `anthropic` *(default)*, `google` *(default)*, `openai-compatible` *(default)*, `alibaba`, `amazon-bedrock`, `anthropic-compatible`, `assemblyai`, `azure`, `baseten`, `byteplus`, `cartesia`, `cerebras`, `cloudflare-ai-gateway`, `cloudflare-workers-ai`, `cohere`, `deepgram`, `deepinfra`, `deepseek`, `digitalocean`, `elevenlabs`, `fireworks`, `google-vertex`, `groq`, `meta`, `minimax`, `mistral`, `moonshot`, `openai-responses`, `lm9-opencode`, `openrouter`, `togetherai`, `typesafe-ai`, `venice`, `vercel-ai-gateway`, `volcengine`, `xai`, `zai`, `zai-coding-plan` |
 
 ## Provider options & HTTP overlays
 

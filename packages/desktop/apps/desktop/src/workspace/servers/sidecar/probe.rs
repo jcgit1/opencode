@@ -1,4 +1,4 @@
-//! Local OpenCode background service registration parsing, `/api/info` probing, and
+//! Local LM9 OpenCode background service registration parsing, `/api/info` probing, and
 //! compatibility/replacement decisions (`packages/client/src/service-probe.ts`,
 //! `service-version.ts`).
 
@@ -65,7 +65,7 @@ pub(super) enum Decision {
 }
 
 /// Normalizes a local service URL to `<scheme>://<host>[:<port>]`, matching
-/// `opencode_kit::local_service::parse_service_json` (`0.0.0.0` / `localhost` -> `127.0.0.1`,
+/// `lm9_opencode_kit::local_service::parse_service_json` (`0.0.0.0` / `localhost` -> `127.0.0.1`,
 /// `[::]` -> `[::1]`).
 pub(super) fn normalize_origin(raw: &str) -> Option<String> {
     let mut parsed = url::Url::parse(raw.trim()).ok()?;
@@ -89,7 +89,7 @@ pub(super) fn normalize_origin(raw: &str) -> Option<String> {
 /// headers() (`packages/client/src/service-probe.ts:90-95`).
 pub(super) fn auth_header(password: Option<&str>) -> Option<String> {
     let pw = password.filter(|p| !p.is_empty())?;
-    let encoded = base64::engine::general_purpose::STANDARD.encode(format!("opencode:{pw}"));
+    let encoded = base64::engine::general_purpose::STANDARD.encode(format!("lm9-opencode:{pw}"));
     Some(format!("Basic {encoded}"))
 }
 

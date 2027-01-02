@@ -1,5 +1,5 @@
 import fs from "fs/promises"
-import { Flock } from "@opencode/util/flock"
+import { Flock } from "@lm9opencode/util/flock"
 
 type Msg = {
   key: string

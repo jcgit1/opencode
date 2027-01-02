@@ -2,16 +2,16 @@
 //! MCPs, Plugins, Skills and LSPs under pill tabs. Each of the first three lists what the
 //! project's folder adds to the server's own ("Added to this project", or empty copy), then
 //! "Shared with all projects" folded under its count. Console-managed MCPs and virtual skills
-//! link to Console and show "Replaces OpenCode Console" when overridden locally
+//! link to Console and show "Replaces LM9 OpenCode Console" when overridden locally
 //! (`anomalyco/opencode#63125`).
 
-use opencode_i18n::t;
-use opencode_kit::integration::{McpServer, McpStatus};
-use opencode_kit::model::{ConsoleMcp, Project, SkillInfo};
-use opencode_kit::servers::ServerKey;
-use opencode_ui::focus::FocusExt;
-use opencode_ui::palette::Pal;
-use opencode_ui::virtual_key::with_prefixed_key;
+use lm9_opencode_i18n::t;
+use lm9_opencode_kit::integration::{McpServer, McpStatus};
+use lm9_opencode_kit::model::{ConsoleMcp, Project, SkillInfo};
+use lm9_opencode_kit::servers::ServerKey;
+use lm9_opencode_ui::focus::FocusExt;
+use lm9_opencode_ui::palette::Pal;
+use lm9_opencode_ui::virtual_key::with_prefixed_key;
 use rune::{El, Icon, TextStyle, Tx, col, icon, row, text};
 use rune_theme_opencode::icons as ic;
 use serde_json::Value;
@@ -234,9 +234,9 @@ mod view_ops {
     #[cfg(target_arch = "wasm32")]
     use std::marker::PhantomData;
 
-    use opencode_i18n::t;
-    use opencode_kit::model::SkillInfo;
-    use opencode_ui::palette::Pal;
+    use lm9_opencode_i18n::t;
+    use lm9_opencode_kit::model::SkillInfo;
+    use lm9_opencode_ui::palette::Pal;
     use rune::El;
 
     use super::super::console_link::{ConsoleSources, load_failed_with, skills_link};

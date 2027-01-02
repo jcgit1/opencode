@@ -1,6 +1,6 @@
 //! Explicit question-dock UI state machine ([`State`], [`Event`], [`Effect`], [`step`]) and
 //! composer-mode question header / fold controls (`session-question-dock-classic.tsx`,
-//! `question-answer-composer.css:283-412`, `opencode#68559`).
+//! `question-answer-composer.css:283-412`, `lm9-opencode#68559`).
 
 use std::f32::consts::PI;
 
@@ -213,7 +213,7 @@ pub(super) fn run_dock_event<S: DockHost>(s: &mut S, f: &Form, tab: usize, event
 }
 
 fn quiet_motion<S: DockHost>(s: &S) -> bool {
-    s.reduced_motion() || opencode_ui::style::settled_software()
+    s.reduced_motion() || lm9_opencode_ui::style::settled_software()
 }
 
 fn tint_ease(quiet: bool) -> Anim {
@@ -228,7 +228,7 @@ pub(super) fn header_tint<S: DockHost>(s: &S, form_id: &str, live: bool) -> bool
     live && s.dock().state.for_form(form_id).is_some_and(|a| a.header_pointer == HeaderPointer::Header)
 }
 
-/// Folds/restores the composer-mode question header (`session-question-dock-classic.tsx:813-835`, `opencode#68559`).
+/// Folds/restores the composer-mode question header (`session-question-dock-classic.tsx:813-835`, `lm9-opencode#68559`).
 fn set_fold<S: DockHost>(s: &mut S, f: &Form, minimized: bool, tx: &mut Tx) {
     ops::question_cancel_confirm(s, tx);
     if !busy(s, f) && s.dock().is_minimized(&f.id) != minimized {
@@ -260,12 +260,12 @@ fn track_actions_hover<S: DockHost>(s: &mut S, bound: &BoundRequest, inside: boo
 }
 
 fn dismiss_button<S: DockHost>(p: &Pal, bound: &std::rc::Rc<BoundRequest>, live: bool, track_action_hover: bool) -> El {
-    let b = header_icon_btn(p, "q-dismiss", opencode_i18n::t!("ui.common.dismiss"), icon(&ic::CLOSE, 16.0).color(p.icon_muted), live);
+    let b = header_icon_btn(p, "q-dismiss", lm9_opencode_i18n::t!("ui.common.dismiss"), icon(&ic::CLOSE, 16.0).color(p.icon_muted), live);
     if !live {
         return b;
     }
     let b_press = std::rc::Rc::clone(bound);
-    let b = b.help_keys([opencode_i18n::t!("common.key.esc")]).on_press(move |s: &mut S, tx: &mut Tx| if let Some(f) = asking_for(s, &b_press) { dismiss(s, &f, tx) });
+    let b = b.help_keys([lm9_opencode_i18n::t!("common.key.esc")]).on_press(move |s: &mut S, tx: &mut Tx| if let Some(f) = asking_for(s, &b_press) { dismiss(s, &f, tx) });
     if track_action_hover {
         let b_hover = std::rc::Rc::clone(bound);
         b.on_hover_change(move |s: &mut S, inside: bool, tx: &mut Tx| track_actions_hover(s, &b_hover, inside, tx))
@@ -279,7 +279,7 @@ fn open_fold_button<S: DockHost>(p: &Pal, bound: &std::rc::Rc<BoundRequest>, liv
     let btn = el()
         .key("q-minimize")
         .role("button")
-        .label(opencode_i18n::t!("session.question.minimize"))
+        .label(lm9_opencode_i18n::t!("session.question.minimize"))
         .expanded(true)
         .size(24.0, 24.0)
         .radius(6.0)
@@ -310,7 +310,7 @@ fn open_fold_button<S: DockHost>(p: &Pal, bound: &std::rc::Rc<BoundRequest>, liv
 /// Folded restore button beside Dismiss (`session-question-dock-classic.tsx:1019-1035`).
 fn restore_button<S: DockHost>(p: &Pal, bound: &std::rc::Rc<BoundRequest>, live: bool, quiet: bool) -> El {
     let glyph = crate::style::turn_icon_spring(icon(&ic::CHEVRON_DOWN, 16.0).key("chevron").color(p.icon_muted), PI, fold_spring(quiet));
-    let b = header_icon_btn(p, "q-minimize", opencode_i18n::t!("session.question.restore"), glyph, live)
+    let b = header_icon_btn(p, "q-minimize", lm9_opencode_i18n::t!("session.question.restore"), glyph, live)
         .expanded(false)
         .opacity(if live { 1.0 } else { 0.5 })
         .opacity_motion(tint_ease(quiet));
@@ -383,7 +383,7 @@ fn header_actions(minimized: bool, fold_focused: bool, quiet: bool, dashes: Opti
 #[inline(never)]
 fn header_frame(p: &Pal, stacked: bool, minimized: bool, tint: bool, quiet: bool, details: El, actions: El) -> El {
     let v_pad = if minimized { 4.0 } else { 2.0 };
-    let tint_bg = el().key("q-header-tint").absolute(0.0, 0.0).w_full().h_full().radius(8.0).fill(if opencode_ui::glass::is_active() { p.hover } else { p.layer1 }).opacity(if tint { 1.0 } else { 0.0 }).opacity_motion(tint_ease(quiet));
+    let tint_bg = el().key("q-header-tint").absolute(0.0, 0.0).w_full().h_full().radius(8.0).fill(if lm9_opencode_ui::glass::is_active() { p.hover } else { p.layer1 }).opacity(if tint { 1.0 } else { 0.0 }).opacity_motion(tint_ease(quiet));
     let base = if stacked { col().gap(2.0) } else { row().gap(12.0).items_start() }
         .key("q-header")
         .ml(-10.0)

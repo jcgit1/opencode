@@ -2,14 +2,14 @@ import { expect } from "bun:test"
 import fs from "node:fs/promises"
 import { createServer } from "node:http"
 import path from "node:path"
-import { Agent } from "@opencode/schema/agent"
-import { Integration } from "@opencode/schema/integration"
-import { ServerInfo } from "@opencode/protocol/groups/server"
+import { Agent } from "@lm9opencode/schema/agent"
+import { Integration } from "@lm9opencode/schema/integration"
+import { ServerInfo } from "@lm9opencode/protocol/groups/server"
 import { Effect, Schedule, Schema } from "effect"
-import { Session } from "@opencode/schema/session"
+import { Session } from "@lm9opencode/schema/session"
 import { tmpdir } from "../../core/test/fixture/tmpdir"
 import { it } from "../../core/test/lib/effect"
-import { CallbackBindRetryDelay } from "@opencode/core/plugin/provider/openai"
+import { CallbackBindRetryDelay } from "@lm9opencode/core/plugin/provider/openai"
 import { ServerFetch } from "../src/fetch"
 
 const options = {
@@ -22,7 +22,7 @@ const options = {
 
 it.live("returns LocationNotFoundError for a missing folder and recovers once it exists", () =>
   Effect.gen(function* () {
-    const config = yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("opencode-directory-errors-")))
+    const config = yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("lm9-opencode-directory-errors-")))
     const directory = path.join(config.path, "project")
     const handler = yield* ServerFetch.make({ ...options, config: { directory: config.path } })
     // Session creation only resolves its placement; it does not boot the Location graph.
@@ -66,7 +66,7 @@ it.live("returns LocationNotFoundError for a missing folder and recovers once it
 
 it.live("manages a session whose directory was deleted", () =>
   Effect.gen(function* () {
-    const config = yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("opencode-deleted-directory-")))
+    const config = yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("lm9-opencode-deleted-directory-")))
     const directory = path.join(config.path, "project")
     yield* Effect.promise(() => fs.mkdir(directory))
     const handler = yield* ServerFetch.make({ ...options, config: { directory: config.path } })
@@ -162,7 +162,7 @@ function occupy(port: number, cancel = false) {
 // A server without its own config directory reads the developer's global config, whose remote MCP servers would
 // reach the network.
 const isolated = Effect.gen(function* () {
-  const config = yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("opencode-openai-oauth-")))
+  const config = yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("lm9-opencode-openai-oauth-")))
   return yield* ServerFetch.make({ ...options, config: { ...options.config, directory: config.path } }).pipe(
     Effect.provideService(CallbackBindRetryDelay, 0),
   )
@@ -208,7 +208,7 @@ it.live("serves the HttpApi and enforces Basic auth like the Node server", () =>
     const response = yield* Effect.promise(() =>
       handler(
         new Request("http://opencode.local/api/info", {
-          headers: { authorization: `Basic ${btoa("opencode:secret")}` },
+          headers: { authorization: `Basic ${btoa("lm9-opencode:secret")}` },
         }),
       ),
     )
@@ -217,7 +217,7 @@ it.live("serves the HttpApi and enforces Basic auth like the Node server", () =>
       Effect.flatMap(Schema.decodeUnknownEffect(ServerInfo)),
     )
     expect(body.version).toBe("test-version")
-    expect(body.paths.tmp).toEndWith("opencode")
+    expect(body.paths.tmp).toEndWith("lm9-opencode")
     expect(body.capabilities?.persistentPty).toBe(true)
   }),
 )
@@ -295,7 +295,7 @@ it.live("applies custom CORS origins to HTTP responses and PTY ticket checks", (
           const response = yield* Effect.promise(() =>
             handler(
               new Request("http://opencode.local/api/info", {
-                headers: { origin, authorization: `Basic ${btoa("opencode:secret")}` },
+                headers: { origin, authorization: `Basic ${btoa("lm9-opencode:secret")}` },
               }),
             ),
           )
@@ -306,7 +306,7 @@ it.live("applies custom CORS origins to HTTP responses and PTY ticket checks", (
             handler(
               new Request("http://opencode.local/api/experimental/persistent-pty/pty_missing/connect-token", {
                 method: "POST",
-                headers: { origin, authorization: `Basic ${btoa("opencode:secret")}`, "x-opencode-ticket": "1" },
+                headers: { origin, authorization: `Basic ${btoa("lm9-opencode:secret")}`, "x-opencode-ticket": "1" },
               }),
             ),
           )
@@ -337,7 +337,7 @@ it.live("applies custom CORS origins to HTTP responses and PTY ticket checks", (
           const connect = yield* Effect.promise(() =>
             handler(
               new Request("http://opencode.local/api/pty/pty_missing/connect", {
-                headers: { origin, authorization: `Basic ${btoa("opencode:secret")}` },
+                headers: { origin, authorization: `Basic ${btoa("lm9-opencode:secret")}` },
               }),
             ),
           )
@@ -346,7 +346,7 @@ it.live("applies custom CORS origins to HTTP responses and PTY ticket checks", (
           const persistentConnect = yield* Effect.promise(() =>
             handler(
               new Request("http://opencode.local/api/experimental/persistent-pty/pty_missing/connect?cursor=-1", {
-                headers: { origin, authorization: `Basic ${btoa("opencode:secret")}` },
+                headers: { origin, authorization: `Basic ${btoa("lm9-opencode:secret")}` },
               }),
             ),
           )
@@ -357,7 +357,7 @@ it.live("applies custom CORS origins to HTTP responses and PTY ticket checks", (
     const loaded = yield* Effect.promise(() =>
       handler(
         new Request("http://opencode.local/api/debug/location", {
-          headers: { authorization: `Basic ${btoa("opencode:secret")}` },
+          headers: { authorization: `Basic ${btoa("lm9-opencode:secret")}` },
         }),
       ).then((response) => response.json()),
     )
@@ -368,7 +368,7 @@ it.live("applies custom CORS origins to HTTP responses and PTY ticket checks", (
         new Request("http://opencode.local/api/pty", {
           method: "POST",
           headers: {
-            authorization: `Basic ${btoa("opencode:secret")}`,
+            authorization: `Basic ${btoa("lm9-opencode:secret")}`,
             "content-type": "application/json",
           },
           body: JSON.stringify({ command: process.execPath, args: ["-e", "setInterval(() => {}, 1000)"] }),
@@ -380,7 +380,7 @@ it.live("applies custom CORS origins to HTTP responses and PTY ticket checks", (
         new Request(`http://opencode.local/api/pty/${created.data.id}/connect-token`, {
           method: "POST",
           headers: {
-            authorization: `Basic ${btoa("opencode:secret")}`,
+            authorization: `Basic ${btoa("lm9-opencode:secret")}`,
             "x-opencode-ticket": "1",
           },
         }),
@@ -390,7 +390,7 @@ it.live("applies custom CORS origins to HTTP responses and PTY ticket checks", (
       handler(
         new Request(`http://opencode.local/api/pty/${created.data.id}`, {
           method: "DELETE",
-          headers: { authorization: `Basic ${btoa("opencode:secret")}` },
+          headers: { authorization: `Basic ${btoa("lm9-opencode:secret")}` },
         }),
       ),
     )
@@ -409,7 +409,7 @@ it.live("applies custom CORS origins to HTTP responses and PTY ticket checks", (
 
 it.live("returns 404 when a previously readable file is deleted", () =>
   Effect.acquireUseRelease(
-    Effect.promise(() => tmpdir("opencode-fs-read-endpoint-")),
+    Effect.promise(() => tmpdir("lm9-opencode-fs-read-endpoint-")),
     (tmp) =>
       Effect.gen(function* () {
         const handler = yield* ServerFetch.make(options)
@@ -527,7 +527,7 @@ it.live("serves the session view operation and missing-session error", () =>
 
 it.live("routes pending requests through the Session's instance", () =>
   Effect.gen(function* () {
-    const config = yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("opencode-pending-read-")))
+    const config = yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("lm9-opencode-pending-read-")))
     const handler = yield* ServerFetch.make({
       ...options,
       config: {

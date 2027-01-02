@@ -1,5 +1,5 @@
 [package]
-name = "opencode-tui"
+name = "lm9-opencode-tui"
 description = "The full-screen TUI (T.1)."
 version.workspace = true
 edition.workspace = true
@@ -11,13 +11,13 @@ workspace = true
 
 [dependencies]
 opentui.workspace = true
-opencode-api.workspace = true
-opencode-local.workspace = true
-opencode-tui-ui.workspace = true
-opencode-store.workspace = true
-opencode-plugin.workspace = true
-opencode-drive.workspace = true
-opencode-util = { workspace = true, features = ["ring"] }
+lm9-opencode-api.workspace = true
+lm9-opencode-local.workspace = true
+lm9-opencode-tui-ui.workspace = true
+lm9-opencode-store.workspace = true
+lm9-opencode-plugin.workspace = true
+lm9-opencode-drive.workspace = true
+lm9-opencode-util = { workspace = true, features = ["ring"] }
 base64.workspace = true
 futures-util.workspace = true
 indexmap.workspace = true
@@ -38,18 +38,18 @@ rustix = { workspace = true, features = ["thread"] }
 
 [features]
 # TypeScript TUI plugins on the JS host: the pipe carrier, the JS host and its embedded `host.ts` and `compat.js`
-# (ts-feature). On by default; `OPENCODE_PLUGIN_JS=0` still turns the host off at run time.
+# (ts-feature). On by default; `LM9_OPENCODE_PLUGIN_JS=0` still turns the host off at run time.
 default = ["ts", "script"]
-ts = ["opencode-plugin/ts"]
-# Script plugins, in process. On by default; `OPENCODE_PLUGIN_SCRIPT=0` turns them off at run time.
-script = ["opencode-plugin/script"]
+ts = ["lm9-opencode-plugin/ts"]
+# Script plugins, in process. On by default; `LM9_OPENCODE_PLUGIN_SCRIPT=0` turns them off at run time.
+script = ["lm9-opencode-plugin/script"]
 
 [dev-dependencies]
 bytes.workspace = true
 # The performance scenarios (`tests/all/perf.rs`): the process's CPU time and the thread's instruction counter.
 libc.workspace = true
-opencode-latex.workspace = true
-opencode-mermaid.workspace = true
-opencode-parity.workspace = true
+lm9-opencode-latex.workspace = true
+lm9-opencode-mermaid.workspace = true
+lm9-opencode-parity.workspace = true
 # The board plugin's source, linked into the carrier tests as a plugin crate links it.
-opencode-plugin-abi.workspace = true
+lm9-opencode-plugin-abi.workspace = true

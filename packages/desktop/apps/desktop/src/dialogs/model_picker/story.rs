@@ -13,7 +13,7 @@ use crate::App;
 use crate::pickers::Kind;
 use crate::stories::{Story, Trigger, replay};
 
-const CURRENT: &str = "opencode:claude-opus-4-1";
+const CURRENT: &str = "lm9-opencode:claude-opus-4-1";
 
 const KEYS: &[Trigger] = &[
     replay(open),
@@ -29,7 +29,7 @@ const VARIANTS: &[(&str, usize)] = &[
 ];
 
 /// The Starred variants' favorite: the free Nimbus 3, so its star sits beside Free.
-const STARRED: &str = "opencode:nimbus-3";
+const STARRED: &str = "lm9-opencode:nimbus-3";
 
 /// ⌘F on the lit row, through the dialog's own keys.
 fn favorite_key(s: &mut App) {
@@ -45,8 +45,8 @@ fn open(s: &mut App, _: &mut Play<App>) {
     let variant = *s.fixture_run.variant;
     let starred = variant >= 5;
     let mut models = serde_json::json!([
-        model("claude-opus-4-1", "opencode", "Claude Opus 4.1"),
-        model("claude-sonnet-4-5", "opencode", "Claude Sonnet 4.5"),
+        model("claude-opus-4-1", "lm9-opencode", "Claude Opus 4.1"),
+        model("claude-sonnet-4-5", "lm9-opencode", "Claude Sonnet 4.5"),
         model("gpt-5", "github-copilot", "GPT-5"),
         model("gpt-5", "openai", "GPT-5"),
         model("gpt-5-mini", "openai", "GPT-5 Mini"),
@@ -57,7 +57,7 @@ fn open(s: &mut App, _: &mut Play<App>) {
     ]);
     if starred && let Some(list) = models.as_array_mut() {
         list.extend([
-            free("nimbus-3", "opencode", "Nimbus 3"),
+            free("nimbus-3", "lm9-opencode", "Nimbus 3"),
             model("nimbus-3", "acme", "Nimbus 3"),
             model("nimbus-3", "console-acme", "Nimbus 3"),
             model("nimbus-3-mini", "acme", "Nimbus 3 Mini"),
@@ -66,7 +66,7 @@ fn open(s: &mut App, _: &mut Play<App>) {
     s.composer_ext.pickers.load_live(&models, &serde_json::json!([{"id": "build"}]));
     // What the group headers say: `/api/provider`'s names, not the ids `/api/model` gives.
     s.composer_ext.pickers.load_providers(&serde_json::json!([
-        { "id": "opencode", "name": "Anomaly / OpenCode" },
+        { "id": "lm9-opencode", "name": "Anomaly / LM9 OpenCode" },
         { "id": "github-copilot", "name": "GitHub Copilot" },
         { "id": "openai", "name": "OpenAI" },
         { "id": "console-openai-test", "name": "Anomaly / RITB" },
@@ -90,9 +90,9 @@ fn open(s: &mut App, _: &mut Play<App>) {
     }
     s.composer.focused = false;
     if variant == 3 {
-        let label = opencode_i18n::t!("usage.budget.left", amount = opencode_i18n::usd(72.0, 2));
+        let label = lm9_opencode_i18n::t!("usage.budget.left", amount = lm9_opencode_i18n::usd(72.0, 2));
         let mut badges = std::collections::HashMap::with_capacity(2);
-        for id in ["opencode:claude-opus-4-1", "opencode:claude-sonnet-4-5"] {
+        for id in ["lm9-opencode:claude-opus-4-1", "lm9-opencode:claude-sonnet-4-5"] {
             badges.insert(id.to_owned(), (label.clone(), false, Some(72.0)));
         }
         s.plugins.set_model_badges("story", 0, badges);
@@ -124,7 +124,7 @@ fn open(s: &mut App, _: &mut Play<App>) {
 
 fn seed_free_group_catalog(s: &mut App) {
     use crate::connect::catalog::ProviderInfo;
-    use opencode_kit::integration::{Connection, Integration};
+    use lm9_opencode_kit::integration::{Connection, Integration};
 
     crate::open_scene(s);
     s.finish_stream();
@@ -136,17 +136,17 @@ fn seed_free_group_catalog(s: &mut App) {
         serde_json::json!({"id": id, "providerID": provider, "name": name, "variants": efforts, "cost": [{"input": 0.0}]})
     };
     let models = serde_json::json!([
-        paid("kimi", "opencode-go", "Kimi K2.5"),
-        free("big-pickle", "opencode", "Big Pickle"),
-        paid("claude-opus", "opencode", "Claude Opus 4.6"),
+        paid("kimi", "lm9-opencode-go", "Kimi K2.5"),
+        free("big-pickle", "lm9-opencode", "Big Pickle"),
+        paid("claude-opus", "lm9-opencode", "Claude Opus 4.6"),
         paid("sonnet", "anthropic", "Claude Sonnet 4.6"),
         paid("gemini", "console-google", "Gemini 3.1 Pro"),
     ]);
     let providers = serde_json::json!([
-        { "id": "opencode-go", "name": "NVIDIA / OpenCode Go", "integrationID": "opencode" },
-        { "id": "opencode", "name": "NVIDIA / OpenCode", "integrationID": "opencode" },
+        { "id": "lm9-opencode-go", "name": "NVIDIA / LM9 OpenCode Go", "integrationID": "lm9-opencode" },
+        { "id": "lm9-opencode", "name": "NVIDIA / LM9 OpenCode", "integrationID": "lm9-opencode" },
         { "id": "anthropic", "name": "Anthropic", "integrationID": "anthropic" },
-        { "id": "console-google", "name": "NVIDIA / Google", "integrationID": "opencode" },
+        { "id": "console-google", "name": "NVIDIA / Google", "integrationID": "lm9-opencode" },
     ]);
     s.composer_ext.pickers.load_live(&models, &serde_json::json!([{"id": "build"}]));
     s.composer_ext.pickers.load_providers(&providers);
@@ -155,18 +155,18 @@ fn seed_free_group_catalog(s: &mut App) {
     s.seed_catalogs(
         vec![
             Integration {
-                id: "opencode".into(),
-                name: "OpenCode".into(),
+                id: "lm9-opencode".into(),
+                name: "LM9 OpenCode".into(),
                 connections: vec![Connection { credential: true, id: "cred-nvidia".into(), label: "NVIDIA".into(), method: "oauth".into(), status: None, identity: None }],
                 ..Default::default()
             },
             Integration { id: "anthropic".into(), name: "Anthropic".into(), ..Default::default() },
         ],
         vec![
-            ProviderInfo { id: "opencode-go".into(), name: "NVIDIA / OpenCode Go".into(), integration: Some("opencode".into()) },
-            ProviderInfo { id: "opencode".into(), name: "NVIDIA / OpenCode".into(), integration: Some("opencode".into()) },
+            ProviderInfo { id: "lm9-opencode-go".into(), name: "NVIDIA / LM9 OpenCode Go".into(), integration: Some("lm9-opencode".into()) },
+            ProviderInfo { id: "lm9-opencode".into(), name: "NVIDIA / LM9 OpenCode".into(), integration: Some("lm9-opencode".into()) },
             ProviderInfo { id: "anthropic".into(), name: "Anthropic".into(), integration: Some("anthropic".into()) },
-            ProviderInfo { id: "console-google".into(), name: "NVIDIA / Google".into(), integration: Some("opencode".into()) },
+            ProviderInfo { id: "console-google".into(), name: "NVIDIA / Google".into(), integration: Some("lm9-opencode".into()) },
         ],
     );
 }
@@ -186,6 +186,6 @@ rune_register::register!(crate::scenes::SCENE_LIST: crate::scenes::Scene = [
     }),
     ("settings-models-free-group", |s| {
         seed_free_group_catalog(s);
-        s.open_settings_at(opencode_feature_settings::pages::Page::Models);
+        s.open_settings_at(lm9_opencode_feature_settings::pages::Page::Models);
     }),
 ]);

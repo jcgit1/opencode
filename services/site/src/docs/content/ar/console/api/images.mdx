@@ -10,7 +10,7 @@ description: "ولّد الصور وعدّلها عبر استدلال Console �
 
 ```bash
 curl https://opencode.ai/inference/openai/v1/images/generations \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gpt-image-2.5-sunburst",
@@ -22,7 +22,7 @@ curl https://opencode.ai/inference/openai/v1/images/generations \
 ## المصادقة
 
 أرسل [مفتاح API شخصي](/console/api#personal-api-keys) أو [مفتاح حساب خدمة](/console/api#service-accounts) كرمز
-bearer. ونماذج الصور جزء من OpenCode Models المدفوعة، وتُحتسب على رصيد مساحة العمل. ولا يغطيها اشتراك Go ولا الخطة
+bearer. ونماذج الصور جزء من LM9 OpenCode Models المدفوعة، وتُحتسب على رصيد مساحة العمل. ولا يغطيها اشتراك Go ولا الخطة
 المجانية.
 
 ```text
@@ -55,7 +55,7 @@ Authorization: Bearer oc_sk_...
 
 ```bash
 curl -X POST "https://opencode.ai/inference/openai/v1/images/generations" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gpt-image-2.5-sunburst",
@@ -70,7 +70,7 @@ event: image_generation.partial_image
 data: {"type":"image_generation.partial_image","partial_image_index":0,"b64_json":"..."}
 
 event: image_generation.completed
-data: {"type":"image_generation.completed","b64_json":"...","output_format":"png","usage":{"input_tokens":20,"output_tokens":10,"total_tokens":30,"cost":1.00046,"opencode":{"billing_source":"balance","list_cost":1.00046,"tokens":{"input":20,"output":10,"reasoning":0,"cache_read":0,"cache_write_5m":0,"cache_write_1h":0}}}}
+data: {"type":"image_generation.completed","b64_json":"...","output_format":"png","usage":{"input_tokens":20,"output_tokens":10,"total_tokens":30,"cost":1.00046,"lm9-opencode":{"billing_source":"balance","list_cost":1.00046,"tokens":{"input":20,"output":10,"reasoning":0,"cache_read":0,"cache_write_5m":0,"cache_write_1h":0}}}}
 ```
 
 أما التعديل فيبثّ `image_edit.partial_image` و`image_edit.completed` بدلًا من ذلك.
@@ -80,7 +80,7 @@ data: {"type":"image_generation.completed","b64_json":"...","output_format":"png
 
 ```bash
 curl -X POST "https://opencode.ai/inference/google/v1beta/models/gemini-nano-banana-3:streamGenerateContent" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "contents": [{ "role": "user", "parts": [{ "text": "A paper-plane icon on a blue background" }] }],
@@ -91,7 +91,7 @@ curl -X POST "https://opencode.ai/inference/google/v1beta/models/gemini-nano-ban
 ```text
 data: {"candidates":[{"content":{"parts":[{"inlineData":{"mimeType":"image/png","data":"..."}}]}}]}
 data: {"candidates":[{"finishReason":"STOP","content":{"parts":[{"inlineData":{"mimeType":"image/png","data":"..."}}]}}]}
-data: {"usageMetadata":{"promptTokenCount":7,"candidatesTokenCount":1667,"totalTokenCount":1674,"candidatesTokensDetails":[{"modality":"IMAGE","tokenCount":1667}],"cost":0.0500205,"opencode":{"billing_source":"balance","list_cost":0.0500205,"tokens":{"input":7,"output":1667,"reasoning":0,"cache_read":0,"cache_write_5m":0,"cache_write_1h":0}}}}
+data: {"usageMetadata":{"promptTokenCount":7,"candidatesTokenCount":1667,"totalTokenCount":1674,"candidatesTokensDetails":[{"modality":"IMAGE","tokenCount":1667}],"cost":0.0500205,"lm9-opencode":{"billing_source":"balance","list_cost":0.0500205,"tokens":{"input":7,"output":1667,"reasoning":0,"cache_read":0,"cache_write_5m":0,"cache_write_1h":0}}}}
 ```
 
 ويحمل حدث الاكتمال أو مقطع Google الأخير أيضًا حقول الفوترة الموضّحة في [الفوترة](#billing). و`inlineData.mimeType`
@@ -106,7 +106,7 @@ data: {"usageMetadata":{"promptTokenCount":7,"candidatesTokenCount":1667,"totalT
 
 ```bash
 curl -X POST "https://opencode.ai/inference/openai/v1/images/generations" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gpt-image-2.5-sunburst",
@@ -142,7 +142,7 @@ curl -X POST "https://opencode.ai/inference/openai/v1/images/generations" \
     "output_tokens": 4160,
     "total_tokens": 4172,
     "cost": 1.124896,
-    "opencode": {
+    "lm9-opencode": {
       "billing_source": "balance",
       "list_cost": 1.124896,
       "tokens": {
@@ -167,7 +167,7 @@ curl -X POST "https://opencode.ai/inference/openai/v1/images/generations" \
 
 ```bash
 curl -X POST "https://opencode.ai/inference/openai/v1/images/edits" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -F model=gpt-image-2.5-sunburst \
   -F "image[]=@living-room.png" \
   -F "mask=@window-mask.png" \
@@ -188,7 +188,7 @@ curl -X POST "https://opencode.ai/inference/openai/v1/images/edits" \
 
 ```bash
 curl -X POST "https://opencode.ai/inference/google/v1beta/models/gemini-nano-banana-3:generateContent" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "contents": [{ "role": "user", "parts": [{ "text": "A paper-plane icon on a blue background" }] }],
@@ -236,7 +236,7 @@ curl -X POST "https://opencode.ai/inference/google/v1beta/models/gemini-nano-ban
     "totalTokenCount": 1674,
     "candidatesTokensDetails": [{ "modality": "IMAGE", "tokenCount": 1667 }],
     "cost": 0.0500205,
-    "opencode": {
+    "lm9-opencode": {
       "billing_source": "balance",
       "list_cost": 0.0500205,
       "tokens": {
@@ -287,7 +287,7 @@ bearer نفسها.
 
 ```bash
 curl -X POST "https://opencode.ai/inference/xai/v1/images/generations" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "grok-imagine-image-2.0",
@@ -319,7 +319,7 @@ curl -X POST "https://opencode.ai/inference/xai/v1/images/generations" \
   "usage": {
     "cost_in_usd_ticks": 800000000,
     "cost": 0.08,
-    "opencode": {
+    "lm9-opencode": {
       "billing_source": "balance",
       "list_cost": 0.08,
       "tokens": { "input": 0, "output": 0, "reasoning": 0, "cache_read": 0, "cache_write_5m": 0, "cache_write_1h": 0 }
@@ -330,7 +330,7 @@ curl -X POST "https://opencode.ai/inference/xai/v1/images/generations" \
 
 وقد تحجب xAI صورة بسبب الإشراف على المحتوى. ويحمل الصف المحجوب `respect_moderation: false` ولا بايتات فيه. ولا
 تُحتسب إلا الصفوف المسلّمة. و`cost_in_usd_ticks` بيانات وصفية عن المبلغ المحتسب تبلغ بها xAI نفسها، لا المبلغ الذي
-تحتسبه Console؛ وحقلا `cost` و`opencode` هما حقلَا الفوترة في Console.
+تحتسبه Console؛ وحقلا `cost` و`lm9-opencode` هما حقلَا الفوترة في Console.
 
 ### تعديل صورة xAI
 
@@ -339,7 +339,7 @@ curl -X POST "https://opencode.ai/inference/xai/v1/images/generations" \
 
 ```bash
 curl -X POST "https://opencode.ai/inference/xai/v1/images/edits" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "grok-imagine-image-2.0",
@@ -361,7 +361,7 @@ curl -X POST "https://opencode.ai/inference/xai/v1/images/edits" \
 
 ```bash
 curl -X POST "https://opencode.ai/inference/openrouter/api/v1/images" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "seedream-5.5",
@@ -392,7 +392,7 @@ curl -X POST "https://opencode.ai/inference/openrouter/api/v1/images" \
     "completion_tokens": 4096,
     "total_tokens": 4108,
     "cost": 0.02,
-    "opencode": {
+    "lm9-opencode": {
       "billing_source": "balance",
       "list_cost": 0.02,
       "tokens": {
@@ -500,5 +500,5 @@ curl -X POST "https://opencode.ai/inference/openrouter/api/v1/images" \
 
 - [Batch API](/console/api/batches#generate-images) يولّد الصور من المطالبات على نماذج الصور التي تدعم المعالجة
   الدفعية بسعر الدفعة.
-- [`generate_image`](/tools#image-generate) يستخدم نموذج صور من جلسة OpenCode.
+- [`generate_image`](/tools#image-generate) يستخدم نموذج صور من جلسة LM9 OpenCode.
 - [API الفيديو](/console/api/videos) ينشئ مهام فيديو غير متزامنة.

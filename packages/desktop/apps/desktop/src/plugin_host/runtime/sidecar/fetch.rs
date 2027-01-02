@@ -8,18 +8,18 @@ use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, OnceLock};
 use std::time::Duration;
 
-use opencode_kit::async_task::sleep_async;
-use opencode_kit::client::{PluginEndpoint, Server};
-use opencode_kit::model::{PluginInfo, PluginSource, PluginState};
-use opencode_kit::path::same_directory_key;
-use opencode_kit::servers::ServerKey;
-use opencode_kit::wire_error::{WireError, WireKind};
-use opencode_plugin_runtime::sidecar_gui::{
+use lm9_opencode_kit::async_task::sleep_async;
+use lm9_opencode_kit::client::{PluginEndpoint, Server};
+use lm9_opencode_kit::model::{PluginInfo, PluginSource, PluginState};
+use lm9_opencode_kit::path::same_directory_key;
+use lm9_opencode_kit::servers::ServerKey;
+use lm9_opencode_kit::wire_error::{WireError, WireKind};
+use lm9_opencode_plugin_runtime::sidecar_gui::{
     PackageReloadRequest, SidecarGuiContent, SidecarGuiEffect, SidecarGuiEntry, SidecarGuiEvent,
     SidecarGuiMachine, SidecarGuiState,
 };
-use opencode_plugin_runtime::sources::Found;
-use opencode_plugin_spec::Manifest;
+use lm9_opencode_plugin_runtime::sources::Found;
+use lm9_opencode_plugin_spec::Manifest;
 use rune_psychoscript::LogLevel;
 
 use super::super::sources_host::PluginSourcesEnv;
@@ -215,7 +215,7 @@ pub(super) fn take_outcomes() -> Vec<FetchOutcome> {
 
 /// Resolves a required absolute user home directory for global-only sidecar discovery.
 /// Returns `None` if unavailable so discovery never falls back to an unscoped `dir: None`
-/// request that could leak an adopted daemon's working-directory `.opencode/opencode.json`.
+/// request that could leak an adopted daemon's working-directory `.opencode/lm9-opencode.json`.
 pub(super) fn require_home_dir(env: PluginSourcesEnv) -> Option<String> {
     let home = (env.home_dir)();
     let trimmed = home.trim();
@@ -550,7 +550,7 @@ fn load_descriptor(
     }));
     let mut found = if let Some(error) = err {
         Found {
-            manifest: opencode_plugin_runtime::sources::placeholder_manifest(&sanitize_id(server_id), server_id),
+            manifest: lm9_opencode_plugin_runtime::sources::placeholder_manifest(&sanitize_id(server_id), server_id),
             origin: Origin::Dir { dir: dir.clone(), files: Arc::from([]) },
             tier: Tier::Package, error: Some(error), hash: None, options: None, provenance: None, server: None,
         }
@@ -560,7 +560,7 @@ fn load_descriptor(
             error: None, hash: hash.clone(), options: None, provenance: None, server: None,
         }
     } else {
-        opencode_plugin_runtime::sources::from_files(Tier::Package, dir.clone(), files, &sanitize_id(server_id))
+        lm9_opencode_plugin_runtime::sources::from_files(Tier::Package, dir.clone(), files, &sanitize_id(server_id))
     };
     if found.error.is_none() && found.hash.is_none() {
         found.hash = Some(found.origin.content_hash());
@@ -573,8 +573,8 @@ fn load_descriptor(
 
 #[cfg(not(target_arch = "wasm32"))]
 fn read_package_folder(server_id: &str, provenance: &str, dir: &Path, options: &serde_json::Value) -> Found {
-    let mut found = opencode_plugin_runtime::sources::read(Tier::Package, dir).unwrap_or_else(|| Found {
-        manifest: opencode_plugin_runtime::sources::placeholder_manifest(&sanitize_id(server_id), server_id),
+    let mut found = lm9_opencode_plugin_runtime::sources::read(Tier::Package, dir).unwrap_or_else(|| Found {
+        manifest: lm9_opencode_plugin_runtime::sources::placeholder_manifest(&sanitize_id(server_id), server_id),
         origin: Origin::Dir { dir: dir.to_owned(), files: Arc::from([]) },
         tier: Tier::Package,
         error: Some("plugin.toml is missing in ./gui-experimental directory".to_owned()),
@@ -628,7 +628,7 @@ fn alloc_refusal_id(
     let is_free = |cand: &str, real: &BTreeMap<String, String>, refused: &BTreeSet<String>| {
         !real.contains_key(cand)
             && !refused.contains(cand)
-            && cand != "opencode"
+            && cand != "lm9-opencode"
             && !is_builtin_id(cand)
     };
     if is_free(&base, claimed_real, reserved_refusals) {
@@ -672,7 +672,7 @@ pub(super) fn resolve_packages(
             continue;
         }
         let raw_id = pkg.found.manifest.id.as_str();
-        if raw_id == "opencode" || (env.is_builtin_id)(raw_id) {
+        if raw_id == "lm9-opencode" || (env.is_builtin_id)(raw_id) {
             continue;
         }
         claimed_real
@@ -688,7 +688,7 @@ pub(super) fn resolve_packages(
         let found = &pkg.found;
         let entry = &pkg.entry;
         let raw_id = found.manifest.id.as_str();
-        let is_builtin = raw_id == "opencode" || (env.is_builtin_id)(raw_id);
+        let is_builtin = raw_id == "lm9-opencode" || (env.is_builtin_id)(raw_id);
 
         let (plugin_id, manifest, error, hash) = if let Some(ref read_err) = found.error {
             let cid = alloc_refusal_id(

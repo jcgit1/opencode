@@ -7,7 +7,7 @@
 // (`Updater`); cold actions, What's New loading, and UI renderers live in lazily loaded sibling
 // modules (`runtime.js`, `render.js`) alongside `machine.js` (`window-machine.ts`).
 
-const plugin = require("@opencode/plugin");
+const plugin = require("@lm9opencode/plugin");
 
 let _action = null;
 function getAction() {

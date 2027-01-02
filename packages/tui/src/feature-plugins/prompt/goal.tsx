@@ -1,5 +1,5 @@
-import type { Plugin } from "@opencode/plugin/tui"
-import { Goal } from "@opencode/schema/goal"
+import type { Plugin } from "@lm9opencode/plugin/tui"
+import { Goal } from "@lm9opencode/schema/goal"
 import type { ScrollBoxRenderable } from "@opentui/core"
 import { useTerminalDimensions } from "../../util/terminal-dimensions"
 import { createEffect, createMemo, createSignal, on, onCleanup, Show, type Accessor } from "solid-js"

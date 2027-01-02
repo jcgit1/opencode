@@ -4,7 +4,7 @@
 //
 // Strobe `cli()` targets require folder variants rather than `exe:<path>`:
 //   strobe bench perf/binary-size.bench.ts --base <old-dir> --head <new-dir>
-//   OPENCODE_PERF_BASE_EXE=<old> OPENCODE_PERF_HEAD_EXE=<new> strobe bench perf/binary-size.bench.ts --base <dir-a> --head <dir-b>
+//   LM9_OPENCODE_PERF_BASE_EXE=<old> LM9_OPENCODE_PERF_HEAD_EXE=<new> strobe bench perf/binary-size.bench.ts --base <dir-a> --head <dir-b>
 import { join } from "node:path"
 import { bench, cli } from "@hona/strobe"
 

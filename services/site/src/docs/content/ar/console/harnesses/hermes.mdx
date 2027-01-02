@@ -3,23 +3,23 @@ title: "Hermes"
 description: "استخدم نماذج Console وGo من Hermes Agent."
 ---
 
-يتضمّن [Hermes Agent](https://hermes-agent.nousresearch.com) مزوّدي OpenCode للدفع حسب الاستخدام ولاشتراك Go. ويختار
-API المناسبة لكل نموذج مدفوع أو نموذج Go. وتتطلّب نماذج المحادثة المجانية استخدام OpenCode، وتُرفض طلباتها من Hermes برمز HTTP `403`.
+يتضمّن [Hermes Agent](https://hermes-agent.nousresearch.com) مزوّدي LM9 OpenCode للدفع حسب الاستخدام ولاشتراك Go. ويختار
+API المناسبة لكل نموذج مدفوع أو نموذج Go. وتتطلّب نماذج المحادثة المجانية استخدام LM9 OpenCode، وتُرفض طلباتها من Hermes برمز HTTP `403`.
 
 <Callout>
 يتيح لك [Console CLI](/console/harnesses#console-cli) إعداد Hermes بأمر واحد، بما يشمل سياسات مساحة العمل
-  وخوادم MCP والمهارات والتعليمات. شغّل `npx @opencode/console setup hermes`. والخطوات أدناه تعدّه
+  وخوادم MCP والمهارات والتعليمات. شغّل `npx @lm9opencode/console setup hermes`. والخطوات أدناه تعدّه
   يدويًا.
 </Callout>
 
 | المزوّد        | الخطة          | متغيّر المفتاح           |
 | -------------- | ------------- | ---------------------- |
-| `opencode-zen` | الدفع حسب الاستخدام | `OPENCODE_ZEN_API_KEY` |
-| `opencode-go`  | Go            | `OPENCODE_GO_API_KEY`  |
+| `lm9-opencode-zen` | الدفع حسب الاستخدام | `LM9_OPENCODE_ZEN_API_KEY` |
+| `lm9-opencode-go`  | Go            | `LM9_OPENCODE_GO_API_KEY`  |
 
 ## الإعداد
 
-شغّل إعداد النموذج واختر **OpenCode Zen** للدفع حسب الاستخدام أو **OpenCode Go** لـ Go.
+شغّل إعداد النموذج واختر **LM9 OpenCode Zen** للدفع حسب الاستخدام أو **LM9 OpenCode Go** لـ Go.
 
 ```bash
 hermes model
@@ -30,7 +30,7 @@ hermes model
 
 ```yaml title="~/.hermes/config.yaml"
 model:
-  provider: opencode-go
+  provider: lm9-opencode-go
   default: kimi-k3
 ```
 
@@ -42,7 +42,7 @@ model:
 وبدّل النماذج في جلسة بـ `/model`، أو اختر نموذجًا لتشغيل واحد.
 
 ```bash
-hermes chat --provider opencode-zen --model claude-sonnet-5-5
+hermes chat --provider lm9-opencode-zen --model claude-sonnet-5-5
 ```
 
 ## Console MCP
@@ -51,14 +51,14 @@ hermes chat --provider opencode-zen --model claude-sonnet-5-5
 
 ```bash
 hermes mcp add opencode-console --url https://opencode.ai/console/mcp --auth oauth
-hermes mcp login opencode-console
+hermes mcp login lm9-opencode-console
 ```
 
 أو أضفه إلى `~/.hermes/config.yaml` وشغّل `/reload-mcp` في جلسة.
 
 ```yaml title="~/.hermes/config.yaml"
 mcp_servers:
-  opencode-console:
+  lm9-opencode-console:
     url: https://opencode.ai/console/mcp
     auth: oauth
 ```

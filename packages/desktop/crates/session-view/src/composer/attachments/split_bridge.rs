@@ -11,8 +11,8 @@ use std::any::Any;
 use std::cell::Cell;
 use std::rc::Rc;
 
-use opencode_i18n::t;
-use opencode_ui::virtual_key::with_prefixed_key;
+use lm9_opencode_i18n::t;
+use lm9_opencode_ui::virtual_key::with_prefixed_key;
 use rune::{El, Tracked, Tx, col, el, row, spacer, text};
 
 use crate::TimelineHost;
@@ -23,7 +23,7 @@ use crate::style::{UI, bubble_max};
 
 const ROW_H: f32 = 28.0;
 
-/// Load lifecycle mirrored from `opencode-desktop`'s `attachment_chips` split driver.
+/// Load lifecycle mirrored from `lm9-opencode-desktop`'s `attachment_chips` split driver.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
 pub enum AttachmentChipsLoadState {
     #[default]
@@ -198,7 +198,7 @@ fn chips_unloaded<S: 'static>(p: &Pal, quotes: Vec<El>, has_files: bool) -> El {
     let has_quotes = !quotes.is_empty();
     let strip = has_quotes.then(|| {
         let strip = el().key("attachments-scroll").w_full().scroll_x();
-        let strip = if opencode_ui::glass::is_active() {
+        let strip = if lm9_opencode_ui::glass::is_active() {
             strip.scroll_fade(rune::ScrollFade::feather(24.0))
         } else {
             strip

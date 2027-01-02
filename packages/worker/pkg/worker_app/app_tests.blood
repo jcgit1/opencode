@@ -171,7 +171,7 @@ test "rotating worker.log cap and UTC timestamp formatting" {
     }
 }
 
-test "in-process end-to-end: p2p_pair SPAKE2 + opencode-link-v1 + worker_engine dispatch" {
+test "in-process end-to-end: p2p_pair SPAKE2 + lm9-opencode-link-v1 + worker_engine dispatch" {
     provide { std.sys.Host, crypto.Unaudited } {
         // 1. Run full four-word SPAKE2 pairing between Host and Joiner using blood-p2p's p2p_pair
         let code = "violin-garden-tiger-lamp"

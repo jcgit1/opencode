@@ -1,16 +1,16 @@
 import { beforeEach, describe, expect } from "bun:test"
 import { Effect, Schema } from "effect"
-import { Bus } from "@opencode/core/bus"
-import { Credential } from "@opencode/core/credential"
-import { Integration } from "@opencode/core/integration"
-import { WebSearch } from "@opencode/core/websearch"
-import { WebSearchExa } from "@opencode/core/plugin/websearch/exa"
-import { WebSearchFirecrawl } from "@opencode/core/plugin/websearch/firecrawl"
-import { WebSearchMcp } from "@opencode/core/plugin/websearch/mcp"
-import { WebSearchParallel } from "@opencode/core/plugin/websearch/parallel"
-import { WebSearchPerplexity } from "@opencode/core/plugin/websearch/perplexity"
-import { WebSearchTavily } from "@opencode/core/plugin/websearch/tavily"
-import { WebSearchTinyFish } from "@opencode/core/plugin/websearch/tinyfish"
+import { Bus } from "@lm9opencode/core/bus"
+import { Credential } from "@lm9opencode/core/credential"
+import { Integration } from "@lm9opencode/core/integration"
+import { WebSearch } from "@lm9opencode/core/websearch"
+import { WebSearchExa } from "@lm9opencode/core/plugin/websearch/exa"
+import { WebSearchFirecrawl } from "@lm9opencode/core/plugin/websearch/firecrawl"
+import { WebSearchMcp } from "@lm9opencode/core/plugin/websearch/mcp"
+import { WebSearchParallel } from "@lm9opencode/core/plugin/websearch/parallel"
+import { WebSearchPerplexity } from "@lm9opencode/core/plugin/websearch/perplexity"
+import { WebSearchTavily } from "@lm9opencode/core/plugin/websearch/tavily"
+import { WebSearchTinyFish } from "@lm9opencode/core/plugin/websearch/tinyfish"
 import { withEnv } from "../fixture/env"
 import { eventually } from "../lib/eventually"
 import { host, integrationHost, webSearchHost } from "./host"
@@ -292,7 +292,7 @@ describe("built-in web search providers", () => {
       )
       expect(requests[0]).toMatchObject({
         url: WebSearchTavily.endpoint,
-        headers: { "x-client-name": "opencode2", "x-tavily-access-mode": "keyless" },
+        headers: { "x-client-name": "lm9-opencode2", "x-tavily-access-mode": "keyless" },
         body: {
           query: "effect typescript",
           search_depth: "basic",
@@ -308,7 +308,7 @@ describe("built-in web search providers", () => {
       })
       yield* websearch.query(query)
       expect(requests[1]).toMatchObject({
-        headers: { authorization: "Bearer tavily-secret", "x-client-name": "opencode2" },
+        headers: { authorization: "Bearer tavily-secret", "x-client-name": "lm9-opencode2" },
       })
       expect(requests[1]?.headers["x-tavily-access-mode"]).toBeUndefined()
     }),

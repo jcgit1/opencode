@@ -4,7 +4,7 @@
 // (`opencode-sources:<message id>`). Turning the experiment off stops listing the tabs, which
 // closes them.
 
-const plugin = require("@opencode/plugin");
+const plugin = require("@lm9opencode/plugin");
 
 let _panel = null;
 function getPanel() {
@@ -12,7 +12,7 @@ function getPanel() {
 }
 
 // The links the timeline's chip opens: the turn's user message id after it.
-const LINK = "opencode-sources:";
+const LINK = "lm9-opencode-sources:";
 
 module.exports = plugin.defineWindow((ctx) => {
     const I18n = ctx.GetService("I18n");

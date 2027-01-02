@@ -1,9 +1,9 @@
 // #region docs
 import { Effect, Stream } from "effect"
-import { AI, ai } from "@opencode/ai/effect"
-import { openai } from "@opencode/ai/providers"
+import { AI, ai } from "@lm9opencode/ai/effect"
+import { openai } from "@lm9opencode/ai/providers"
 // #endregion
-import { StreamEvent } from "@opencode/ai/effect"
+import { StreamEvent } from "@lm9opencode/ai/effect"
 
 // #region stream
 const request = ai.request({ model: openai().model("gpt-4.1-mini"), prompt: "Count from 1 to 5.", temperature: 0 })

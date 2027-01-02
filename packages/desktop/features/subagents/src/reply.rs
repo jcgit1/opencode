@@ -4,8 +4,8 @@
 //! timeline's own surface: the run's state and duration, the agent, provider / model and variant,
 //! and the way back (`Main session` / `Esc`).
 
-use opencode_kit::client::{Prompt, Write};
-use opencode_kit::model::{self, SessionInfo};
+use lm9_opencode_kit::client::{Prompt, Write};
+use lm9_opencode_kit::model::{self, SessionInfo};
 use rune::{El, Key, KeyEvent, TextStyle, Tx, col, el, icon, row, text, text_static};
 use rune_theme_opencode::icons as ic;
 use session_view::focus::FocusExt;
@@ -80,7 +80,7 @@ pub fn status_line<H: SubagentsHost + 'static>(host: &H, p: &Pal, id: &str) -> O
     if host.session_info(id).is_none_or(|i| i.parent.is_none()) {
         return None;
     }
-    let glass = opencode_ui::glass::is_active();
+    let glass = lm9_opencode_ui::glass::is_active();
     let back = build_back_shell(p, host.shows_esc_keycap(), glass).on_press(|s: &mut H, tx: &mut Tx| back_to_parent(s, tx));
     build_status_line(host, p, id, back, glass)
 }
@@ -94,7 +94,7 @@ fn build_back_shell(p: &Pal, show_esc: bool, glass: bool) -> El {
     row()
         .key("back")
         .role("button")
-        .label_static(opencode_i18n::t!("session.child.backToParent"))
+        .label_static(lm9_opencode_i18n::t!("session.child.backToParent"))
         .h(24.0)
         .px(6.0)
         .gap(6.0)
@@ -103,9 +103,9 @@ fn build_back_shell(p: &Pal, show_esc: bool, glass: bool) -> El {
         .focus_default(p)
         .hover(p.hover)
         .press(p.pressed)
-        .child(text(opencode_i18n::t!("session.child.backToParent")).font(BACK).color(if glass { p.muted } else { p.faint }))
+        .child(text(lm9_opencode_i18n::t!("session.child.backToParent")).font(BACK).color(if glass { p.muted } else { p.faint }))
         // The key shows only in a window at least 640 wide (`hidden sm:block`, `subagent-bar.tsx:110`).
-        .children(show_esc.then(|| session_view::keycap::cap(p, opencode_i18n::t!("common.key.esc"), session_view::keycap::Size::Sm, session_view::keycap::Tone::Row).key("esc")))
+        .children(show_esc.then(|| session_view::keycap::cap(p, lm9_opencode_i18n::t!("common.key.esc"), session_view::keycap::Size::Sm, session_view::keycap::Tone::Row).key("esc")))
 }
 
 fn model_view(p: &Pal, m: SubagentModel, glass: bool) -> (El, f32) {
@@ -139,13 +139,13 @@ fn build_status_line(host: &dyn SubagentsHost, p: &Pal, id: &str, back: El, glas
     let quiet = if glass { (p.muted, p.icon_muted) } else { (p.faint, p.icon_faint) };
     let ink = quiet.0;
     let (glyph, status, (tone, icon_tone)) = if running {
-        (None, Some(opencode_i18n::t!("session.child.status.running")), quiet)
+        (None, Some(lm9_opencode_i18n::t!("session.child.status.running")), quiet)
     } else {
         match info.outcome_str() {
-            Some("succeeded") => (Some(&ic::CHECK), Some(opencode_i18n::t!("session.child.status.succeeded")), quiet),
+            Some("succeeded") => (Some(&ic::CHECK), Some(lm9_opencode_i18n::t!("session.child.status.succeeded")), quiet),
             // Official `subagent-bar.tsx:53-55` uses `close` for both failed and interrupted runs.
-            Some("failed") => (Some(&ic::OUTLINE_XMARK), Some(opencode_i18n::t!("session.child.status.failed")), (p.danger, p.danger)),
-            Some("interrupted") => (Some(&ic::OUTLINE_XMARK), Some(opencode_i18n::t!("session.child.status.interrupted")), (p.warning, p.warning)),
+            Some("failed") => (Some(&ic::OUTLINE_XMARK), Some(lm9_opencode_i18n::t!("session.child.status.failed")), (p.danger, p.danger)),
+            Some("interrupted") => (Some(&ic::OUTLINE_XMARK), Some(lm9_opencode_i18n::t!("session.child.status.interrupted")), (p.warning, p.warning)),
             _ => (None, None, quiet),
         }
     };
@@ -203,7 +203,7 @@ fn build_status_line(host: &dyn SubagentsHost, p: &Pal, id: &str, back: El, glas
         .gap(8.0)
         .center_y();
     let mut line = if glass {
-        opencode_ui::glass::apply(line.radius(10.0), opencode_ui::glass::GlassTier::Composer)
+        lm9_opencode_ui::glass::apply(line.radius(10.0), lm9_opencode_ui::glass::GlassTier::Composer)
     } else {
         line.fill(p.bg_base)
     };

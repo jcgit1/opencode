@@ -12,9 +12,9 @@ mod row;
 #[cfg(target_arch = "wasm32")]
 pub mod split_bridge;
 
-use opencode_i18n::t;
-use opencode_ui::keymap::{Bind, overrides, types_plain_text_in_field, valid_prompt_first_stroke};
-use opencode_ui::palette::Pal;
+use lm9_opencode_i18n::t;
+use lm9_opencode_ui::keymap::{Bind, overrides, types_plain_text_in_field, valid_prompt_first_stroke};
+use lm9_opencode_ui::palette::Pal;
 use rune::El;
 use rune::{Chord, ChordKey, ChordMod, Key, KeyEvent, KeyPlatform, KeySequence, TextEdit, Tx};
 
@@ -49,7 +49,7 @@ use crate::host::SettingsHost;
 /// Reserved capture id for the single-chord terminal leader key (`Settings::terminal_leader_key`).
 pub const LEADER_KEY_ID: &str = "terminal.leaderKey";
 
-/// Element key for the shortcuts search bar's Record-keys toggle button (`opencode#63521`).
+/// Element key for the shortcuts search bar's Record-keys toggle button (`lm9-opencode#63521`).
 const RECORD_KEYS_BUTTON_KEY: &str = "settings-shortcuts-record-keys";
 
 // Associated functions only (no `self` receiver): the `wasm32` blanket impl covers every

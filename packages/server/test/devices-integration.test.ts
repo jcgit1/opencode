@@ -2,13 +2,13 @@ import { describe, expect } from "bun:test"
 import { createECDH, randomBytes } from "node:crypto"
 import { createServer } from "node:http"
 import { NodeHttpServer } from "@effect/platform-node"
-import { Devices } from "@opencode/core/device"
-import { P2p } from "@opencode/core/machine/p2p"
-import { MAX_FRAME_BYTES, type PeerStream } from "@opencode/core/machine/p2p-binding"
-import { ServerAuth } from "@opencode/server/auth"
-import { ServerPairing } from "@opencode/server/pairing"
-import { createRoutes } from "@opencode/server/routes"
-import { DeviceStreamTracker } from "@opencode/server/stream-tracker"
+import { Devices } from "@lm9opencode/core/device"
+import { P2p } from "@lm9opencode/core/machine/p2p"
+import { MAX_FRAME_BYTES, type PeerStream } from "@lm9opencode/core/machine/p2p-binding"
+import { ServerAuth } from "@lm9opencode/server/auth"
+import { ServerPairing } from "@lm9opencode/server/pairing"
+import { createRoutes } from "@lm9opencode/server/routes"
+import { DeviceStreamTracker } from "@lm9opencode/server/stream-tracker"
 import { Context, Effect, Exit, Layer, Option, Scope, Tracer } from "effect"
 import { HttpRouter, HttpServer } from "effect/http"
 import { tmpdirScoped } from "../../core/test/fixture/tmpdir"
@@ -16,9 +16,9 @@ import { it } from "../../core/test/lib/effect"
 import { ServerProcess } from "../src/process"
 
 const PASSWORD = "integration-secret-password"
-const PASSWORD_AUTH = `Basic ${btoa(`opencode:${PASSWORD}`)}`
+const PASSWORD_AUTH = `Basic ${btoa(`lm9-opencode:${PASSWORD}`)}`
 
-const basicAuth = (secret: string) => `Basic ${btoa(`opencode:${secret}`)}`
+const basicAuth = (secret: string) => `Basic ${btoa(`lm9-opencode:${secret}`)}`
 
 /** In-memory bidirectional `PeerStream` pair for exercising `P2p.peerStreamToDuplex` over `NodeHttpServer`. */
 class MemoryPeerStream implements PeerStream {
@@ -165,7 +165,7 @@ const bootRealEffectServer = Effect.fnUntraced(function* (options?: {
   readonly devicesFlag?: boolean
   readonly policyDeny?: boolean
 }) {
-  const tmp = yield* tmpdirScoped("opencode-devices-integration-")
+  const tmp = yield* tmpdirScoped("lm9-opencode-devices-integration-")
   const devicesEnabled = options?.devicesFlag ?? true
   const configObj: Record<string, unknown> = {
     experimental: { devices: devicesEnabled },
@@ -437,7 +437,7 @@ describe("Devices Phase 1 real Effect server integration", () => {
 
         const legacyToken = ServerAuth.issueSession({
           password: Option.some(PASSWORD),
-          username: "opencode",
+          username: "lm9-opencode",
         })!
         const legacyHash = ServerAuth.hashToken(legacyToken)
 
@@ -488,7 +488,7 @@ describe("Devices Phase 1 real Effect server integration", () => {
   )
 
   it.live(
-    "5. opencode-http/1 Duplex with P2p.httpPrincipals emitted via server.emit('connection', duplex) serves GET /api/info with NO Authorization header and fails immediately after removal",
+    "5. lm9-opencode-http/1 Duplex with P2p.httpPrincipals emitted via server.emit('connection', duplex) serves GET /api/info with NO Authorization header and fails immediately after removal",
     () =>
       Effect.gen(function* () {
         const srv = yield* bootRealEffectServer({ devicesFlag: true })
@@ -609,7 +609,7 @@ describe("Devices Phase 1 real Effect server integration", () => {
       expect(connectRes.status).toBe(200)
       const { token } = (yield* Effect.promise(() => connectRes.json())) as { token: string }
       expect(token.startsWith("ocdev_")).toBe(false)
-      expect(ServerAuth.verifySession(token, { password: Option.some(PASSWORD), username: "opencode" })).toBe(true)
+      expect(ServerAuth.verifySession(token, { password: Option.some(PASSWORD), username: "lm9-opencode" })).toBe(true)
     }),
   )
 
@@ -623,7 +623,7 @@ describe("Devices Phase 1 real Effect server integration", () => {
       },
     })
     return Effect.gen(function* () {
-      const tmp = yield* tmpdirScoped("opencode-devices-trace-")
+      const tmp = yield* tmpdirScoped("lm9-opencode-devices-trace-")
       const server = yield* ServerProcess.start<never, never>({
         hostname: "127.0.0.1",
         port: 0,
@@ -661,7 +661,7 @@ describe("Devices Phase 1 real Effect server integration", () => {
 
   it.live("removing a paired client closes its live /api/event SSE stream and deletes its push registration", () =>
     Effect.gen(function* () {
-      const tmp = yield* tmpdirScoped("opencode-devices-sse-push-")
+      const tmp = yield* tmpdirScoped("lm9-opencode-devices-sse-push-")
       const server = yield* ServerProcess.start<never, never>({
         hostname: "127.0.0.1",
         port: 0,
@@ -673,7 +673,7 @@ describe("Devices Phase 1 real Effect server integration", () => {
         config: { directory: tmp.path, project: false, content: JSON.stringify({ experimental: { devices: true } }) },
       })
       const base = HttpServer.formatAddress(server.address)
-      const adminHeaders = { authorization: `Basic ${Buffer.from(`opencode:${PASSWORD}`).toString("base64")}` }
+      const adminHeaders = { authorization: `Basic ${Buffer.from(`lm9-opencode:${PASSWORD}`).toString("base64")}` }
 
       const pairRes = yield* Effect.promise(() =>
         fetch(new URL("/api/pair", base), { method: "POST", headers: adminHeaders }),
@@ -687,7 +687,7 @@ describe("Devices Phase 1 real Effect server integration", () => {
       expect(connectRes.status).toBe(200)
       const { token } = (yield* Effect.promise(() => connectRes.json())) as { token: string }
       expect(token.startsWith("ocdev_")).toBe(true)
-      const clientHeaders = { authorization: `Basic ${Buffer.from(`opencode:${token}`).toString("base64")}` }
+      const clientHeaders = { authorization: `Basic ${Buffer.from(`lm9-opencode:${token}`).toString("base64")}` }
 
       const sseRes = yield* Effect.promise(() => fetch(new URL("/api/event", base), { headers: clientHeaders }))
       expect(sseRes.status).toBe(200)

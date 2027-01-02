@@ -9,7 +9,7 @@
 //! - Rejects cross-site `Sec-Fetch-Site` and any `Origin` != `http://127.0.0.1:<port>` (including
 //!   `Origin: null` from the opaque-origin sandboxed iframe).
 //! - Requires `Sec-Fetch-Site: same-origin` on `/doc`, `/events`, and `/msg`, and requires the
-//!   custom header `X-OpenCode-Mcp-App: 1` on `/doc` and `/msg`.
+//!   custom header `X-LM9 OpenCode-Mcp-App: 1` on `/doc` and `/msg`.
 //! - Serves 100% static trusted HTML on `/host` (zero untrusted interpolation) with
 //!   `Content-Security-Policy: frame-ancestors 'none'` (omitting `default-src` so the parent CSP
 //!   does not override/block the `srcdoc` iframe's own `<meta>` CSP policy).
@@ -56,7 +56,7 @@ html,body,iframe{margin:0;padding:0;width:100%;height:100%;border:0;overflow:hid
     if (!message || typeof message !== "object") return;
     fetch("./msg", {
       method: "POST",
-      headers: { "Content-Type": "application/json", "X-OpenCode-Mcp-App": "1" },
+      headers: { "Content-Type": "application/json", "X-LM9 OpenCode-Mcp-App": "1" },
       body: JSON.stringify({ message, timeZone: tz() }),
     }).catch(() => {});
   };
@@ -83,7 +83,7 @@ html,body,iframe{margin:0;padding:0;width:100%;height:100%;border:0;overflow:hid
       f.contentWindow.postMessage(pkt.data, "*");
     }
   };
-  fetch("./doc", { headers: { "X-OpenCode-Mcp-App": "1" } })
+  fetch("./doc", { headers: { "X-LM9 OpenCode-Mcp-App": "1" } })
     .then((r) => (r.ok ? r.text() : Promise.reject(new Error(String(r.status)))))
     .then((html) => { f.srcdoc = html; })
     .catch(() => {});

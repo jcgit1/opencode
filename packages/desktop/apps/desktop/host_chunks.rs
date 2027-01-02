@@ -100,13 +100,13 @@ const SHARED_HOST_CHUNKS: &[HostChunkSpec] = &[
     HostChunkSpec {
         rel_path: "../../crates/opencode-plugin-runtime/src/contracts.rs",
         source: HostChunkSource::Const("ARRAY_SET_JS"),
-        name: "=@opencode/contracts",
+        name: "=@lm9opencode/contracts",
         out_file: "contracts.psbc",
     },
     HostChunkSpec {
         rel_path: "../../crates/opencode-plugin-runtime/src/contribs.rs",
         source: HostChunkSource::Const("PLUGIN_MODULE"),
-        name: "=@opencode/plugin",
+        name: "=@lm9opencode/plugin",
         out_file: "plugin_module.psbc",
     },
     HostChunkSpec {
@@ -148,7 +148,7 @@ const NATIVE_HOST_CHUNKS: &[HostChunkSpec] = &[
     HostChunkSpec {
         rel_path: "../../crates/opencode-plugin-runtime/src/askpass.rs",
         source: HostChunkSource::Const("LISTENER"),
-        name: "=@opencode/askpass",
+        name: "=@lm9opencode/askpass",
         out_file: "askpass.psbc",
     },
 ];

@@ -19,10 +19,10 @@ OpenCode는 `Review src/auth.ts for bugs and missing tests.`를 사용자 프롬
 
 ## Markdown
 
-전역 명령어는 `~/.config/opencode/commands/`에, 프로젝트 명령어는 `.opencode/commands/`에 두세요.
+전역 명령어는 `~/.config/lm9-opencode/commands/`에, 프로젝트 명령어는 `.opencode/commands/`에 두세요.
 
 ```text
-~/.config/opencode/commands/review.md
+~/.config/lm9-opencode/commands/review.md
 .opencode/commands/review.md
 ```
 
@@ -49,10 +49,10 @@ Review $ARGUMENTS. Report bugs first.
 
 ## JSON
 
-OpenCode JSON 또는 JSONC [구성 파일](/config)의 `commands` 아래에 명령어를 정의합니다. 각 명령어에는 `template`이
+LM9 OpenCode JSON 또는 JSONC [구성 파일](/config)의 `commands` 아래에 명령어를 정의합니다. 각 명령어에는 `template`이
 필요합니다.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "commands": {
@@ -79,7 +79,7 @@ Markdown 프런트매터와 JSON 항목은 같은 필드를 받습니다. 단, M
 
 예를 들어 이 JSON 명령어는 현재의 모든 선택 필드를 설정합니다.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "commands": {
     "audit": {
@@ -246,7 +246,7 @@ subtask: true
 Markdown과 JSON 명령어는 하나의 레지스트리를 공유합니다. 나중 소스가 같은 이름의 이전 명령어를 대체합니다.
 
 ```text
-~/.config/opencode/commands/review.md   # Lower priority
+~/.config/lm9-opencode/commands/review.md   # Lower priority
 .opencode/commands/review.md           # Replaces the global command
 ```
 

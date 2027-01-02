@@ -1,16 +1,16 @@
 export * as EmbeddedHost from "./host"
 
-import { Automation } from "@opencode/core/automation"
-import { Instance } from "@opencode/core/instance/service"
-import { SdkPlugins } from "@opencode/core/plugin/sdk"
-import type { Plugin } from "@opencode/plugin/effect/plugin"
-import { Session } from "@opencode/core/session"
-import { Workspace } from "@opencode/core/workspace"
-import { WorkspaceDriver } from "@opencode/core/workspace/driver"
-import { ServerFetch } from "@opencode/server/fetch"
-import { createEmbeddedRoutes } from "@opencode/server/routes"
-import type { AppOptions, ServerOptions } from "@opencode/server/options"
-import type { LayerNode } from "@opencode/util/effect/layer-node"
+import { Automation } from "@lm9opencode/core/automation"
+import { Instance } from "@lm9opencode/core/instance/service"
+import { SdkPlugins } from "@lm9opencode/core/plugin/sdk"
+import type { Plugin } from "@lm9opencode/plugin/effect/plugin"
+import { Session } from "@lm9opencode/core/session"
+import { Workspace } from "@lm9opencode/core/workspace"
+import { WorkspaceDriver } from "@lm9opencode/core/workspace/driver"
+import { ServerFetch } from "@lm9opencode/server/fetch"
+import { createEmbeddedRoutes } from "@lm9opencode/server/routes"
+import type { AppOptions, ServerOptions } from "@lm9opencode/server/options"
+import type { LayerNode } from "@lm9opencode/util/effect/layer-node"
 import { Context, Effect, Layer, ManagedRuntime, Scope } from "effect"
 import { Base64 } from "effect/encoding"
 import { layer, type LogOptions } from "../logging"
@@ -22,7 +22,7 @@ export interface CreateOptions<R = never> extends AppOptions {
   readonly plugins?: ReadonlyArray<Plugin>
   /**
    * Drivers for remote workspaces, by the provider name `workspace.create` and `workspace.attach` take. Build each with
-   * `WorkspaceDriver.make` from `@opencode/sdk/effect`.
+   * `WorkspaceDriver.make` from `@lm9opencode/sdk/effect`.
    */
   readonly workspaceProviders?: Readonly<Record<string, WorkspaceDriver.Interface>>
   readonly instances?: SdkInstances.Options<R>
@@ -31,7 +31,7 @@ export interface CreateOptions<R = never> extends AppOptions {
    * WebSocket origin checks. Removed in the next minor.
    */
   readonly cors?: ServerOptions["cors"]
-  /** @deprecated The server's `OPENCODE_SIMULATE` switch, not an SDK option. Removed in the next minor. */
+  /** @deprecated The server's `LM9_OPENCODE_SIMULATE` switch, not an SDK option. Removed in the next minor. */
   readonly simulation?: ServerOptions["simulation"]
 }
 
@@ -116,7 +116,7 @@ export type Interface<H extends RequestHandler = RequestHandler> = Effect.Succes
 
 function withPassword(fetch: typeof globalThis.fetch, password: string | undefined) {
   if (!password) return fetch
-  const authorization = `Basic ${Base64.encode(`opencode:${password}`)}`
+  const authorization = `Basic ${Base64.encode(`lm9-opencode:${password}`)}`
   return Object.assign(
     (input: RequestInfo | URL, init?: RequestInit) => {
       const request = new Request(input, init)

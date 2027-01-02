@@ -36,7 +36,7 @@ extern "C" {
     type StartedWindow;
 
     #[wasm_bindgen(structural, method, getter, js_name = "opencodeStarted")]
-    fn opencode_started(this: &StartedWindow) -> JsValue;
+    fn lm9_opencode_started(this: &StartedWindow) -> JsValue;
 
     #[wasm_bindgen(structural, method, setter, js_name = "opencodeStarted")]
     fn set_opencode_started(this: &StartedWindow, value: &JsValue);
@@ -153,7 +153,7 @@ pub fn start_get(url: &str, headers: &[(&str, &str)]) {
 /// clock (`at = Instant::now()`) and each entry's per-request `AbortController`.
 fn page_started(window: &web_sys::Window) -> Vec<Started> {
     let started_window = window.unchecked_ref::<StartedWindow>();
-    let Ok(map) = started_window.opencode_started().dyn_into::<js_sys::Map>() else { return Vec::new() };
+    let Ok(map) = started_window.lm9_opencode_started().dyn_into::<js_sys::Map>() else { return Vec::new() };
     started_window.set_opencode_started(&JsValue::UNDEFINED);
     let now = Instant::now();
     let mut out = Vec::new();

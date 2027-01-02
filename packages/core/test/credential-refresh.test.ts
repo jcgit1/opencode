@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test"
 import { Deferred, Effect, Exit, Fiber } from "effect"
 import { TestClock } from "effect/testing"
-import { Credential } from "@opencode/core/credential"
-import { Integration } from "@opencode/schema/integration"
-import { LayerNode } from "@opencode/util/effect/layer-node"
+import { Credential } from "@lm9opencode/core/credential"
+import { Integration } from "@lm9opencode/schema/integration"
+import { LayerNode } from "@lm9opencode/util/effect/layer-node"
 import { testEffect } from "./lib/effect"
 
 const it = testEffect(LayerNode.compile(Credential.node))

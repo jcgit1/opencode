@@ -1,12 +1,12 @@
 ---
 title: "Effect SDK"
-description: "Разместите OpenCode в программе Effect с @opencode/sdk/effect — встроенным SDK, нативным для Effect."
+description: "Разместите LM9 OpenCode в программе Effect с @lm9opencode/sdk/effect — встроенным SDK, нативным для Effect."
 ---
 
-`@opencode/sdk/effect` — SDK для встраивания OpenCode в программы на Effect. Операции возвращают типизированные Effect и Stream. При закрытии Scope, в которой создан хост, освобождаются маршрутизатор, сервисы Location и файберы, а регистрация плагинов отменяется.
+`@lm9opencode/sdk/effect` — SDK для встраивания LM9 OpenCode в программы на Effect. Операции возвращают типизированные Effect и Stream. При закрытии Scope, в которой создан хост, освобождаются маршрутизатор, сервисы Location и файберы, а регистрация плагинов отменяется.
 
 ```sh
-bun add @opencode/sdk effect@4.0.1
+bun add @lm9opencode/sdk effect@4.0.1
 ```
 
 ## Создание хоста
@@ -14,12 +14,12 @@ bun add @opencode/sdk effect@4.0.1
 Создайте хост внутри `Effect.scoped`, затем используйте его сгенерированные группы API или псевдоним `sessions`.
 
 ```ts
-import { AbsolutePath, Location, OpenCode } from "@opencode/sdk/effect"
+import { AbsolutePath, Location, LM9 OpenCode } from "@lm9opencode/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.scoped(
   Effect.gen(function* () {
-    const opencode = yield* OpenCode.create()
+    const lm9-opencode = yield* LM9 OpenCode.create()
     const session = yield* opencode.sessions.create({
       location: Location.Ref.make({ directory: AbsolutePath.make("/workspace") }),
     })
@@ -34,7 +34,7 @@ const program = Effect.scoped(
 const session = await Effect.runPromise(program)
 ```
 
-Встроенный хост использует те же значения схем, объявленные ошибки, параметры запросов и Stream, что и `@opencode/client/effect`.
+Встроенный хост использует те же значения схем, объявленные ошибки, параметры запросов и Stream, что и `@lm9opencode/client/effect`.
 
 ```ts
 const info = yield* opencode.server.info()
@@ -49,17 +49,17 @@ const sessions = yield* opencode.sessions.list()
 import { Effect, Stream } from "effect"
 
 yield* opencode.events.subscribe().pipe(
-  Stream.runForEach((event) => Effect.logInfo("OpenCode event", { type: event.type })),
+  Stream.runForEach((event) => Effect.logInfo("LM9 OpenCode event", { type: event.type })),
   Effect.forkScoped,
 )
 ```
 
 ## Настройка
 
-Настройте экземпляр OpenCode, регистрируя Effect-плагины. Используйте встроенный хост, чтобы настроить агентов, модели, инструменты и другое поведение:
+Настройте экземпляр LM9 OpenCode, регистрируя Effect-плагины. Используйте встроенный хост, чтобы настроить агентов, модели, инструменты и другое поведение:
 
 ```ts
-import { Plugin } from "@opencode/plugin/effect"
+import { Plugin } from "@lm9opencode/plugin/effect"
 import { Effect } from "effect"
 
 const plugin = Plugin.define({
@@ -82,16 +82,16 @@ yield* opencode.plugin(plugin)
 
 ## Слой
 
-Используйте `OpenCode.layer()`, когда встроенный хост должен быть сервисом приложения.
+Используйте `LM9 OpenCode.layer()`, когда встроенный хост должен быть сервисом приложения.
 
 ```ts
-import { OpenCode } from "@opencode/sdk/effect"
+import { LM9 OpenCode } from "@lm9opencode/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.gen(function* () {
-  const opencode = yield* OpenCode.Service
+  const lm9-opencode = yield* LM9 OpenCode.Service
   return yield* opencode.server.info()
 })
 
-const health = await Effect.runPromise(program.pipe(Effect.provide(OpenCode.layer())))
+const health = await Effect.runPromise(program.pipe(Effect.provide(LM9 OpenCode.layer())))
 ```

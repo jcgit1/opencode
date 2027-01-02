@@ -16,11 +16,11 @@ use super::{ADD_MENU, split};
 /// or refuses (`SendFailed`), so submitted attachments never leak into subsequent prompts
 /// and auth/network failures restore draft text, shell mode, and attachments cleanly.
 pub(super) struct PendingExec {
-    pub(super) server: opencode_kit::servers::ServerKey,
+    pub(super) server: lm9_opencode_kit::servers::ServerKey,
     pub(super) target: String,
     pub(super) draft: crate::prompt_history::Entry,
-    pub(super) files: Vec<opencode_kit::model::Attachment>,
-    pub(super) paths: Vec<opencode_kit::prompt::PathAttachment>,
+    pub(super) files: Vec<lm9_opencode_kit::model::Attachment>,
+    pub(super) paths: Vec<lm9_opencode_kit::prompt::PathAttachment>,
     pub(super) shell: bool,
 }
 
@@ -173,7 +173,7 @@ impl App {
         &mut self,
         session: &str,
         id: &str,
-        error: &opencode_kit::wire_error::WireError,
+        error: &lm9_opencode_kit::wire_error::WireError,
     ) -> bool {
         split::fail_pending_exec_in(self, session, id, error)
     }
@@ -182,7 +182,7 @@ impl App {
         &mut self,
         session: &str,
         id: &str,
-        error: &opencode_kit::wire_error::WireError,
+        error: &lm9_opencode_kit::wire_error::WireError,
     ) -> bool {
         let Some(mut exec) = self.take_pending_exec(id) else {
             return false;
@@ -191,7 +191,7 @@ impl App {
         if exec.target.is_empty() {
             return true;
         }
-        let same_srv = |other: &opencode_kit::servers::ServerKey| {
+        let same_srv = |other: &lm9_opencode_kit::servers::ServerKey| {
             crate::servers::runtime::same_peer_key(other, &exec.server)
         };
         // If a command started from a draft tab whose `create_session` succeeded (`session` is

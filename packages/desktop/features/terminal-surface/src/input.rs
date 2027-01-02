@@ -1,6 +1,6 @@
 //! Keyboard and IME translation from Rune events into `terminal::KeyInput`, copy/paste, and scroll.
 
-use opencode_ui::keymap::{Bind, overrides, takes_from_pane};
+use lm9_opencode_ui::keymap::{Bind, overrides, takes_from_pane};
 use rune::{Ime, Key, KeyEvent, KeyPlatform, Mods, PhysicalKeyCode, Tx};
 use terminal::{GhosttyKey, GhosttyKey as G, KeyAction, KeyInput, ScrollOp, SelectionOp, StreamHandle};
 
@@ -331,7 +331,7 @@ pub fn dispatch_key(
         return KeyOutcome::Consumed;
     }
 
-    // `⌘Backspace` kills the line (`\x15`, matching OpenCode Desktop `terminal-key-event.ts`).
+    // `⌘Backspace` kills the line (`\x15`, matching LM9 OpenCode Desktop `terminal-key-event.ts`).
     if Bind::TerminalKillLine.matches_tx(ev, tx) {
         let mut ki = KeyInput::press(GhosttyKey::Backspace);
         ki.action = action;

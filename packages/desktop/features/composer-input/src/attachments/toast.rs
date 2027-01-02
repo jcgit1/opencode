@@ -1,13 +1,13 @@
 //! The toast that lists the uploads in flight (`attachments/uploads.tsx` `UploadToast`): one
 //! persistent toast while any file is copying, a row per file with its name, its percent and a
 //! bar, and a button that cancels it. It goes when the last upload settles. It stacks with the
-//! status toasts (`opencode_ui::toast`) as Sonner stacks them.
+//! status toasts (`lm9_opencode_ui::toast`) as Sonner stacks them.
 
 use rune::{El, Spring, TextStyle, Transition, Tx, col, el, icon, row, text};
 use rune_theme_opencode::icons as ic;
 use session_view::palette::{Elevate as _, Pal};
-use opencode_ui::focus::FocusExt as _;
-use opencode_ui::virtual_key::with_prefixed_key;
+use lm9_opencode_ui::focus::FocusExt as _;
+use lm9_opencode_ui::virtual_key::with_prefixed_key;
 
 use crate::attachments::AttachmentsHost;
 use crate::attachments::uploads::Upload;
@@ -28,7 +28,7 @@ fn cancel_button_shell(p: &Pal, name: &str) -> El {
     row()
         .key("upload-row-cancel")
         .role("button")
-        .label(opencode_i18n::t!("prompt.toast.uploading.cancelFile", filename = name.to_owned()))
+        .label(lm9_opencode_i18n::t!("prompt.toast.uploading.cancelFile", filename = name.to_owned()))
         .size(20.0, 20.0)
         .radius(4.0)
         .center()
@@ -37,7 +37,7 @@ fn cancel_button_shell(p: &Pal, name: &str) -> El {
         .hover(p.hover)
         .press(p.pressed)
         .focus_inset(p)
-        .help(opencode_i18n::t!("prompt.toast.uploading.cancelFile", filename = name.to_owned()))
+        .help(lm9_opencode_i18n::t!("prompt.toast.uploading.cancelFile", filename = name.to_owned()))
         .hover_group()
         .child(icon(&ic::OUTLINE_XMARK, 12.0).color(p.icon_muted))
         .child(icon(&ic::OUTLINE_XMARK, 12.0).color(p.icon).absolute(4.0, 4.0).group_opacity(0.0, 1.0))
@@ -54,7 +54,7 @@ fn upload_row_shell(p: &Pal, u: &Upload, after: bool, cancel: El) -> El {
         .center_y()
         .child(text(u.name.clone()).key("upload-row-name").font(NAME).color(p.text).truncate().shrink().min_w(0.0))
         .child(el().grow(1.0))
-        .child(text(opencode_i18n::t!("prompt.toast.uploading.percent", percent = percent)).key("upload-row-percent").font(PERCENT).color(p.muted));
+        .child(text(lm9_opencode_i18n::t!("prompt.toast.uploading.percent", percent = percent)).key("upload-row-percent").font(PERCENT).color(p.muted));
     // `upload-progress`: 4 tall, round, `bg-layer-02`; its bar `icon-base`, its width moving
     // over 160 ms ease-out.
     let bar = el()
@@ -98,14 +98,14 @@ fn card_shell(p: &Pal, content_shows: bool, rows: Vec<El>) -> El {
         .transition(Transition::none())
         .motion(Spring::NONE)
         .child(content);
-    if opencode_ui::glass::is_active() {
-        opencode_ui::glass::apply(base, opencode_ui::glass::GlassTier::Popover)
+    if lm9_opencode_ui::glass::is_active() {
+        lm9_opencode_ui::glass::apply(base, lm9_opencode_ui::glass::GlassTier::Popover)
     } else {
         base.fill(p.layer1).elevate(p.floating)
     }
 }
 
-/// The upload toast's card, which `opencode_ui::toast::view` places in the stack; its rows hide
+/// The upload toast's card, which `lm9_opencode_ui::toast::view` places in the stack; its rows hide
 /// while it's behind the front toast of a collapsed stack.
 pub fn card<H: AttachmentsHost + 'static>(s: &H, p: &Pal, content_shows: bool) -> El {
     let rows = s

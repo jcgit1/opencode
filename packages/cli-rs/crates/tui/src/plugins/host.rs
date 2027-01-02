@@ -4,24 +4,24 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 
-use opencode_api::generated::{
+use lm9_opencode_api::generated::{
     EventKind, IntegrationInfo, LocationQueryInput, McpServer, ModelInfo, ModelRef, PluginInfo, PluginListInput,
     PluginSource, PluginState, ProviderID, ProviderInfo, SessionInboxDelivery, UsageLimitsInfo, V2Event, VcsInfo,
 };
-use opencode_api::kinds::EventKinds;
-use opencode_local::cli_config::AttentionSoundName;
-use opencode_local::serial::Serial;
-use opencode_local::storage::Storage;
-use opencode_plugin::abi;
-use opencode_plugin::loader::approval::{self, Approvals, Artifact, Decision};
-use opencode_plugin::loader::{Configured, Loader, ServerPart};
-use opencode_plugin::node::{abi_mode, assign, refill, theme_color};
-use opencode_plugin::{Builtin, Definition, FetchError, Host, Registry, RouteMount, SlotInput, SlotMount, Status};
-use opencode_store::State;
-use opencode_store::location::{Catalog, Location, LocationData};
-use opencode_tui_ui::dialog::DialogKeymap;
-use opencode_tui_ui::markdown::CodeBlockRenderers;
-use opencode_util::path::Flavor;
+use lm9_opencode_api::kinds::EventKinds;
+use lm9_opencode_local::cli_config::AttentionSoundName;
+use lm9_opencode_local::serial::Serial;
+use lm9_opencode_local::storage::Storage;
+use lm9_opencode_plugin::abi;
+use lm9_opencode_plugin::loader::approval::{self, Approvals, Artifact, Decision};
+use lm9_opencode_plugin::loader::{Configured, Loader, ServerPart};
+use lm9_opencode_plugin::node::{abi_mode, assign, refill, theme_color};
+use lm9_opencode_plugin::{Builtin, Definition, FetchError, Host, Registry, RouteMount, SlotInput, SlotMount, Status};
+use lm9_opencode_store::State;
+use lm9_opencode_store::location::{Catalog, Location, LocationData};
+use lm9_opencode_tui_ui::dialog::DialogKeymap;
+use lm9_opencode_tui_ui::markdown::CodeBlockRenderers;
+use lm9_opencode_util::path::Flavor;
 
 use crate::features::attention::focus::When;
 use crate::features::attention::notify::{self, Request, Sound};
@@ -31,9 +31,9 @@ pub struct Plugins {
     registry: Registry,
     loader: RefCell<Option<Rc<Loader>>>,
     #[cfg(feature = "ts")]
-    pub scripts: RefCell<Option<Rc<opencode_plugin::pipe::Scripts>>>,
+    pub scripts: RefCell<Option<Rc<lm9_opencode_plugin::pipe::Scripts>>>,
     /// Last plugin list delivered to subscribers.
-    told: RefCell<Vec<opencode_plugin::Entry>>,
+    told: RefCell<Vec<lm9_opencode_plugin::Entry>>,
     telling: Cell<bool>,
     /// The host's own `/plugins` while the plugin manager has failed.
     fallback: RefCell<Option<Disposer>>,
@@ -65,7 +65,7 @@ impl Host for Tui {
     /// The footer's pill spinner sits on its text's line, as the session popup's rows do; every
     /// other plugin keeps the TUI's frames.
     fn spinner_frames(&self, plugin: Option<&str>) -> Option<&'static [&'static str]> {
-        (plugin == Some(super::prompt_footer::ID)).then_some(&opencode_tui_ui::motion::SPINNER_FRAMES_LOW[..])
+        (plugin == Some(super::prompt_footer::ID)).then_some(&lm9_opencode_tui_ui::motion::SPINNER_FRAMES_LOW[..])
     }
 
     fn theme(&self) -> Theme {
@@ -118,7 +118,7 @@ impl Host for Tui {
                 Some(object) => object.extend(fields),
                 None => *stored = serde_json::Value::Object(fields),
             };
-            storage.update_within(key, &serde_json::json!({}), opencode_plugin::storage::VALUE_BYTES, merge).map(drop)
+            storage.update_within(key, &serde_json::json!({}), lm9_opencode_plugin::storage::VALUE_BYTES, merge).map(drop)
         });
         Ok(())
     }
@@ -175,7 +175,7 @@ impl Host for Tui {
         let Some(entry) = entries.iter().find(|entry| entry.id == id && entry.status == Status::Active) else { return };
         tell_plugins(self);
         // A slow built-in is ours to fix, and a stalled machine can cause it: the log and `/plugins` say so.
-        if entry.source == opencode_plugin::Source::Builtin {
+        if entry.source == lm9_opencode_plugin::Source::Builtin {
             return;
         }
         let options = ToastOptions::new(Variant::Warning, format!("{cost}. Run /plugins for details."))
@@ -221,14 +221,14 @@ impl Host for Tui {
         if held(self, target)
             .and_then(|(artifact, _)| artifact.ok())
             .as_ref()
-            .is_some_and(opencode_plugin::script::approves)
+            .is_some_and(lm9_opencode_plugin::script::approves)
         {
             let message =
                 "This project wants to run a script plugin inside opencode. Run /plugins to approve or decline it.";
             return pending_toast(self, target, message);
         }
         let message =
-            "This project wants to run TypeScript code in opencode's JS host. Run /plugins to approve or decline it.";
+            "This project wants to run TypeScript code in lm9-opencode's JS host. Run /plugins to approve or decline it.";
         pending_toast(self, target, message);
     }
 
@@ -295,12 +295,12 @@ impl Host for Tui {
         self.navigate(route);
     }
 
-    fn fetch(&self, fetch: abi::Fetch, reply: opencode_plugin::Reply) {
+    fn fetch(&self, fetch: abi::Fetch, reply: lm9_opencode_plugin::Reply) {
         self.fetch_response(fetch, Box::new(move |result| reply(result.map_err(|error| error.message))));
     }
 
-    fn fetch_response(&self, fetch: abi::Fetch, reply: opencode_plugin::Reply<FetchError>) {
-        use opencode_api::error::Error;
+    fn fetch_response(&self, fetch: abi::Fetch, reply: lm9_opencode_plugin::Reply<FetchError>) {
+        use lm9_opencode_api::error::Error;
 
         let client = self.data.client().clone();
         let bytes = fetch.bytes;
@@ -365,7 +365,7 @@ impl Host for Tui {
     }
 
     fn set_model(&self, provider: &str, model: &str) {
-        self.local.set(&opencode_local::model_pref::Model::new(provider, model), true);
+        self.local.set(&lm9_opencode_local::model_pref::Model::new(provider, model), true);
     }
 
     fn tab_allowed(&self, edit: &abi::TabEdit, staged: &[abi::TabEdit]) -> bool {
@@ -413,7 +413,7 @@ impl Host for Tui {
         }
     }
 
-    fn foreground(&self, program: abi::Foreground, alive: Box<dyn Fn() -> bool>, reply: opencode_plugin::Reply) {
+    fn foreground(&self, program: abi::Foreground, alive: Box<dyn Fn() -> bool>, reply: lm9_opencode_plugin::Reply) {
         crate::features::foreground::run(self, program, alive, reply);
     }
 
@@ -438,7 +438,7 @@ impl Host for Tui {
     }
 
     fn install_theme(&self, name: &str, theme: Value) {
-        if !opencode_plugin::theme_file_name(name) || !opencode_tui_ui::theme::is_theme_source(&theme) {
+        if !lm9_opencode_plugin::theme_file_name(name) || !lm9_opencode_tui_ui::theme::is_theme_source(&theme) {
             log::warn!("a plugin installs a theme that is not one, or not as a plain file name: {name:?}");
             return;
         }
@@ -456,14 +456,14 @@ impl Host for Tui {
             options.write(true).create(true).truncate(true);
             let bytes = serde_json::to_vec_pretty(&theme).unwrap_or_default();
             let written = std::fs::create_dir_all(&themes)
-                .and_then(|()| opencode_util::busy::replace(&themes.join(&file), &temporary, &options, &bytes));
+                .and_then(|()| lm9_opencode_util::busy::replace(&themes.join(&file), &temporary, &options, &bytes));
             if let Err(error) = written {
                 log::error!("Failed to install theme {file}: {error}");
             }
         });
     }
 
-    fn on_deltas(&self, run: opencode_plugin::Deltas) -> Option<Disposer> {
+    fn on_deltas(&self, run: lm9_opencode_plugin::Deltas) -> Option<Disposer> {
         Some(crate::features::events::subscribe_deltas(self, move |events| run(events)))
     }
 
@@ -486,19 +486,19 @@ impl Host for Tui {
         Some(self.reads.revision.get())
     }
 
-    fn read_revisions(&self) -> Option<opencode_plugin::ReadRevisions> {
-        (self.data.revision() == self.reads.noted.get() && !self.sync_held()).then(|| opencode_plugin::ReadRevisions {
+    fn read_revisions(&self) -> Option<lm9_opencode_plugin::ReadRevisions> {
+        (self.data.revision() == self.reads.noted.get() && !self.sync_held()).then(|| lm9_opencode_plugin::ReadRevisions {
             sessions: self.reads.sessions_revision.get(),
             tabs: (
                 self.reads.revision.get(),
                 self.reads.tabs_revision.get(),
                 self.tabs.version(),
-                matches!(self.config().tabs.scope, opencode_local::cli_config::TabsScope::Cwd),
+                matches!(self.config().tabs.scope, lm9_opencode_local::cli_config::TabsScope::Cwd),
             ),
         })
     }
 
-    fn router(&self) -> Option<&opencode_plugin::interact::Router> {
+    fn router(&self) -> Option<&lm9_opencode_plugin::interact::Router> {
         Some(&self.router)
     }
 
@@ -522,7 +522,7 @@ impl Host for Tui {
         let prompt = self.prompt.current.borrow().upgrade();
         if let Some(prompt) = prompt.filter(|prompt| prompt.shown()) {
             crate::frame::activate_session(self);
-            opencode_plugin::interact::refocus(self, || self.app.focus(&prompt.textarea));
+            lm9_opencode_plugin::interact::refocus(self, || self.app.focus(&prompt.textarea));
         }
     }
 
@@ -663,7 +663,7 @@ pub fn changed(tui: &Tui, changes: &Changes, sync: impl FnOnce(Option<&abi::Chan
 }
 
 /// Shows `shown` under storage key `key` at once, and queues `change` of the latest stored value under the storage
-/// lock after every write made before it. The plugin queues [`opencode_plugin::Host::storage_changed`] after it.
+/// lock after every write made before it. The plugin queues [`lm9_opencode_plugin::Host::storage_changed`] after it.
 fn store(tui: &Tui, key: &str, shown: Value, change: impl FnOnce(&mut Value) + Send + 'static) {
     queue(tui, key, Some(shown.to_string()), |storage, key| {
         storage.update(key, &serde_json::json!({}), change).map(drop)
@@ -675,7 +675,7 @@ fn queue(
     tui: &Tui,
     key: &str,
     shown: Option<String>,
-    write: impl FnOnce(&Storage, &str) -> Result<(), opencode_local::storage::Error> + Send + 'static,
+    write: impl FnOnce(&Storage, &str) -> Result<(), lm9_opencode_local::storage::Error> + Send + 'static,
 ) {
     tui.reads.stored.borrow_mut().insert(key.to_owned(), shown);
     if let Some(storage) = tui.storage() {
@@ -697,7 +697,7 @@ fn queue(
                 Ok(()) => false,
                 Err(error) => {
                     log::error!("Failed to store {key}: {error}");
-                    matches!(error, opencode_local::storage::Error::TooLarge(..))
+                    matches!(error, lm9_opencode_local::storage::Error::TooLarge(..))
                 }
             };
             // The flag is set before the write counts as done, so a read that sees no write pending sees it; the
@@ -794,7 +794,7 @@ pub struct Reads {
     /// session view there is.
     away: RefCell<Option<SessionID>>,
     /// Settled live action of Quiet's viewed session while running (shared with `quiet::Pill` and `prompt_footer`).
-    quiet_status: RefCell<Option<(SessionID, String, opencode_tui_ui::motion::ActivityState)>>,
+    quiet_status: RefCell<Option<(SessionID, String, lm9_opencode_tui_ui::motion::ActivityState)>>,
     /// Active child-session strip, woken alongside `prompt::editor` when `Tail` settles a status while scrolled away.
     quiet_chrome: RefCell<Weak<crate::subagents::chrome::Inner>>,
     pub(super) panel: RefCell<Option<super::panel::Live>>,
@@ -984,7 +984,7 @@ impl abi::Read for Reader<'_> {
             size: self.tui.app.size(),
             location: abi::LocationRef { directory: location.directory, workspace: location.workspace_id },
             failed_plugins: failed + server_failed(&self.tui.reads.server.borrow().1),
-            locale: opencode_plugin::facts::locale(),
+            locale: lm9_opencode_plugin::facts::locale(),
         }
     }
 
@@ -1020,7 +1020,7 @@ impl abi::Read for Reader<'_> {
         let prompt = self.tui.prompt.current.borrow().upgrade().filter(|prompt| prompt.shown())?;
         let text = prompt.textarea.text();
         // The buffer converts the cursor's cells to a byte with its own widths: a tab takes the tab width.
-        let cursor = opencode_tui_ui::prompt_input::index_at(&prompt.textarea, prompt.textarea.cursor_offset());
+        let cursor = lm9_opencode_tui_ui::prompt_input::index_at(&prompt.textarea, prompt.textarea.cursor_offset());
         Some(abi::Composer { text, cursor, focused: prompt.focused() })
     }
 
@@ -1188,15 +1188,15 @@ impl abi::Read for Reader<'_> {
     }
 
     fn image_size(&self, bytes: &[u8]) -> Option<(u32, u32)> {
-        opencode_plugin::surface::decoded_size(&self.tui.app, bytes)
+        lm9_opencode_plugin::surface::decoded_size(&self.tui.app, bytes)
     }
 
     fn utc_offset(&self, at: i64) -> i32 {
-        opencode_plugin::facts::utc_offset(at)
+        lm9_opencode_plugin::facts::utc_offset(at)
     }
 
     fn measure(&self, text: &str) -> abi::Measure {
-        opencode_plugin::facts::measure(&self.tui.app, text)
+        lm9_opencode_plugin::facts::measure(&self.tui.app, text)
     }
 }
 
@@ -1212,7 +1212,7 @@ fn set_setting(tui: &Tui, name: &str, value: Value) {
     };
     let mut candidate = Value::Object(Default::default());
     crate::dialogs::settings::set_path(&mut candidate, &path, value.clone());
-    let decoded = opencode_local::cli_config::decode_text(&candidate.to_string()).map(|info| info.to_value());
+    let decoded = lm9_opencode_local::cli_config::decode_text(&candidate.to_string()).map(|info| info.to_value());
     let taken = decoded.and_then(|decoded| path.iter().try_fold(decoded, |value, key| value.get(key).cloned()));
     if taken.as_ref() != Some(&value) {
         log::warn!("a plugin sets {name} to {value}, which the setting does not take");
@@ -1226,7 +1226,7 @@ fn set_setting(tui: &Tui, name: &str, value: Value) {
 }
 
 /// Omit error text from plugin-visible entries: it may contain another plugin's secrets.
-fn entry(entry: opencode_plugin::Entry) -> abi::PluginEntry {
+fn entry(entry: lm9_opencode_plugin::Entry) -> abi::PluginEntry {
     let status = match entry.status {
         Status::Active => abi::PluginStatus::Active,
         Status::Inactive => abi::PluginStatus::Inactive,
@@ -1240,10 +1240,10 @@ fn entry(entry: opencode_plugin::Entry) -> abi::PluginEntry {
         id: entry.id,
         target: entry.target,
         origin: match entry.source {
-            opencode_plugin::Source::Builtin => abi::PluginOrigin::Builtin,
-            opencode_plugin::Source::Added => abi::PluginOrigin::Added,
-            opencode_plugin::Source::Configured => abi::PluginOrigin::Configured,
-            opencode_plugin::Source::External => abi::PluginOrigin::External,
+            lm9_opencode_plugin::Source::Builtin => abi::PluginOrigin::Builtin,
+            lm9_opencode_plugin::Source::Added => abi::PluginOrigin::Added,
+            lm9_opencode_plugin::Source::Configured => abi::PluginOrigin::Configured,
+            lm9_opencode_plugin::Source::External => abi::PluginOrigin::External,
         },
         status,
         active: entry.active,
@@ -1252,7 +1252,7 @@ fn entry(entry: opencode_plugin::Entry) -> abi::PluginEntry {
 }
 
 /// Tells the plugins that read the plugins ([`abi::Setup::on_plugins`]) that they changed, once the current event is
-/// handled and only if what [`opencode_plugin::Registry::entries`] lists differs from what they heard last. While the
+/// handled and only if what [`lm9_opencode_plugin::Registry::entries`] lists differs from what they heard last. While the
 /// plugin manager has failed, the host's own `/plugins` stands in for it.
 pub fn tell_plugins(tui: &Tui) {
     if tui.plugins.telling.replace(true) {
@@ -1264,14 +1264,14 @@ pub fn tell_plugins(tui: &Tui) {
             .plugins
             .entries()
             .into_iter()
-            .map(|entry| opencode_plugin::Entry { slow: entry.slow.map(|_| String::new()), ..entry })
+            .map(|entry| lm9_opencode_plugin::Entry { slow: entry.slow.map(|_| String::new()), ..entry })
             .collect();
         if *tui.plugins.told.borrow() == entries {
             return;
         }
         // Identify the active manager, not a held build sharing its ID.
-        let manager = opencode_plugin::Entry::plugin_key(super::manager::ID);
-        let failed = |entries: &[opencode_plugin::Entry]| {
+        let manager = lm9_opencode_plugin::Entry::plugin_key(super::manager::ID);
+        let failed = |entries: &[lm9_opencode_plugin::Entry]| {
             entries.iter().any(|entry| entry.key == manager && matches!(entry.status, Status::Failed(_)))
         };
         if failed(&entries) != tui.plugins.fallback.borrow().is_some() {
@@ -1346,7 +1346,7 @@ pub fn is_scrolled_away(tui: &Tui, session: &SessionID) -> bool {
 pub fn set_quiet_status(
     tui: &Tui,
     session: &SessionID,
-    status: Option<(String, opencode_tui_ui::motion::ActivityState)>,
+    status: Option<(String, lm9_opencode_tui_ui::motion::ActivityState)>,
 ) -> bool {
     let mut current = tui.reads.quiet_status.borrow_mut();
     let next = status.map(|(label, state)| (session.clone(), label, state));
@@ -1364,7 +1364,7 @@ pub fn set_quiet_status(
 }
 
 /// Returns the settled Quiet live action recorded for `session`, if any.
-pub fn quiet_status(tui: &Tui, session: &SessionID) -> Option<(String, opencode_tui_ui::motion::ActivityState)> {
+pub fn quiet_status(tui: &Tui, session: &SessionID) -> Option<(String, lm9_opencode_tui_ui::motion::ActivityState)> {
     let current = tui.reads.quiet_status.borrow();
     let (id, label, state) = current.as_ref()?;
     (id == session).then(|| (label.clone(), *state))
@@ -1391,10 +1391,10 @@ pub(crate) fn refresh_quiet_chrome(tui: &Tui) {
     }
 }
 
-fn status(status: opencode_store::SessionStatus) -> abi::SessionStatus {
+fn status(status: lm9_opencode_store::SessionStatus) -> abi::SessionStatus {
     match status {
-        opencode_store::SessionStatus::Idle => abi::SessionStatus::Idle,
-        opencode_store::SessionStatus::Running => abi::SessionStatus::Running,
+        lm9_opencode_store::SessionStatus::Idle => abi::SessionStatus::Idle,
+        lm9_opencode_store::SessionStatus::Running => abi::SessionStatus::Running,
     }
 }
 
@@ -1419,7 +1419,7 @@ fn builtins(external: Vec<Builtin>) -> Vec<Builtin> {
 }
 
 /// The registry of the built-ins and the `plugins` config, not yet active.
-pub fn registry(info: &opencode_local::cli_config::Info, external: Vec<Builtin>) -> Plugins {
+pub fn registry(info: &lm9_opencode_local::cli_config::Info, external: Vec<Builtin>) -> Plugins {
     let targets = info.plugins.iter().flatten().map(target);
     Plugins {
         registry: Registry::new(builtins(external), targets),
@@ -1435,10 +1435,10 @@ pub fn registry(info: &opencode_local::cli_config::Info, external: Vec<Builtin>)
     }
 }
 
-fn target(plugin: &opencode_local::cli_config::Plugin) -> &str {
+fn target(plugin: &lm9_opencode_local::cli_config::Plugin) -> &str {
     match plugin {
-        opencode_local::cli_config::Plugin::Name(name) => name,
-        opencode_local::cli_config::Plugin::Package { package, .. } => package,
+        lm9_opencode_local::cli_config::Plugin::Name(name) => name,
+        lm9_opencode_local::cli_config::Plugin::Package { package, .. } => package,
     }
 }
 
@@ -1542,7 +1542,7 @@ fn set_server_parts(tui: &Rc<Tui>, plugins: &[PluginInfo]) {
         }
         return;
     }
-    let skipped = Status::Skipped(opencode_plugin::SKIPPED_OFF.to_owned());
+    let skipped = Status::Skipped(lm9_opencode_plugin::SKIPPED_OFF.to_owned());
     let before = tui.plugins.server_parts.replace(parts.clone());
     let entries = tui.plugins.entries();
     let status = |target: &str| entries.iter().find(|entry| entry.target.as_deref() == Some(target)).map(|e| &e.status);
@@ -1554,7 +1554,7 @@ fn set_server_parts(tui: &Rc<Tui>, plugins: &[PluginInfo]) {
         }
     }
     for part in parts.iter().filter(|target| status(target).is_none()) {
-        log::warn!("plugin {part} skipped: {}", opencode_plugin::SKIPPED_OFF);
+        log::warn!("plugin {part} skipped: {}", lm9_opencode_plugin::SKIPPED_OFF);
         tui.plugins.set_unloaded(part, Some(skipped.clone()));
         changed = true;
     }
@@ -1573,9 +1573,9 @@ fn tell_skipped(tui: &Tui) {
     let mut reasons: Vec<(String, Vec<String>)> = Vec::new();
     for entry in tui.plugins.entries() {
         let Status::Skipped(reason) = &entry.status else { continue };
-        let starting = reason == opencode_plugin::loader::STARTING;
+        let starting = reason == lm9_opencode_plugin::loader::STARTING;
         #[cfg(script)]
-        let starting = starting || reason == opencode_plugin::script::STARTING;
+        let starting = starting || reason == lm9_opencode_plugin::script::STARTING;
         if !entry.key.starts_with("target:") || starting || !told.insert(entry.key) {
             continue;
         }
@@ -1591,11 +1591,11 @@ fn tell_skipped(tui: &Tui) {
     }
     let lines: Vec<String> = reasons.iter().map(|(reason, names)| format!("{}: {reason}.", names.join(", "))).collect();
     let other = [
-        opencode_plugin::SKIPPED_NATIVE,
-        opencode_plugin::SKIPPED_NO_LUAU,
-        opencode_plugin::SKIPPED_NO_SCRIPT,
-        opencode_plugin::SKIPPED_SCRIPT_OFF,
-        opencode_plugin::SKIPPED_NO_PLUGINS,
+        lm9_opencode_plugin::SKIPPED_NATIVE,
+        lm9_opencode_plugin::SKIPPED_NO_LUAU,
+        lm9_opencode_plugin::SKIPPED_NO_SCRIPT,
+        lm9_opencode_plugin::SKIPPED_SCRIPT_OFF,
+        lm9_opencode_plugin::SKIPPED_NO_PLUGINS,
     ];
     let kind = match reasons.iter().any(|(reason, _)| other.contains(&reason.as_str())) {
         true => "",
@@ -1630,11 +1630,11 @@ fn same_machine(local: bool, url: &url::Url) -> bool {
 
 /// Apply global config entries and removals in configuration order.
 fn user_plugins(tui: &Tui, config_dir: &Path) -> Vec<String> {
-    let home = tui.home_dir().map_or_else(opencode_local::paths::home, |home| home.to_string_lossy().into_owned());
-    let global = ["opencode.json", "opencode.jsonc"]
+    let home = tui.home_dir().map_or_else(lm9_opencode_local::paths::home, |home| home.to_string_lossy().into_owned());
+    let global = ["lm9-opencode.json", "lm9-opencode.jsonc"]
         .iter()
         .filter_map(|name| std::fs::read_to_string(config_dir.join(name)).ok())
-        .filter_map(|text| opencode_local::jsonc::parse(&text))
+        .filter_map(|text| lm9_opencode_local::jsonc::parse(&text))
         .flat_map(|config| match config.get("plugins") {
             Some(Value::Array(entries)) => entries.clone(),
             _ => Vec::new(),
@@ -1646,13 +1646,13 @@ fn user_plugins(tui: &Tui, config_dir: &Path) -> Vec<String> {
         })
         .map(|spec| expand_home(spec, &home));
     let cli = tui.config().info.plugins.clone().unwrap_or_default().into_iter().map(|plugin| match plugin {
-        opencode_local::cli_config::Plugin::Name(name) => name,
-        opencode_local::cli_config::Plugin::Package { package, .. } => package,
+        lm9_opencode_local::cli_config::Plugin::Name(name) => name,
+        lm9_opencode_local::cli_config::Plugin::Package { package, .. } => package,
     });
     global.chain(cli).collect()
 }
 
-/// `FSUtil.expandHome` for global `opencode.json` plugin targets, matching `ConfigPluginSource.scan` (#75948).
+/// `FSUtil.expandHome` for global `lm9-opencode.json` plugin targets, matching `ConfigPluginSource.scan` (#75948).
 fn expand_home(input: String, home: &str) -> String {
     if home.is_empty() {
         return input;
@@ -1706,10 +1706,10 @@ pub struct External {
 
 struct PluginsChanged;
 
-/// How the JS host runs ([`external_with`]): `opencode_plugin::pipe::Config` in a build with the `ts` feature; in one
+/// How the JS host runs ([`external_with`]): `lm9_opencode_plugin::pipe::Config` in a build with the `ts` feature; in one
 /// without it, nothing can be made, so only `None` is passed (ts-feature).
 #[cfg(feature = "ts")]
-pub type JsHost = opencode_plugin::pipe::Config;
+pub type JsHost = lm9_opencode_plugin::pipe::Config;
 /// How the JS host runs ([`external_with`]): in a build without the `ts` feature there is none (ts-feature).
 #[cfg(not(feature = "ts"))]
 pub enum JsHost {}
@@ -1734,12 +1734,12 @@ pub fn external(tui: &Rc<Tui>, external: External) {
 pub fn external(tui: &Rc<Tui>, external: External) {
     let args = &tui.startup.args;
     let server = match args.local {
-        true => opencode_plugin::pipe::Server::Local(args.server_executable.clone()),
-        false => opencode_plugin::pipe::Server::Remote,
+        true => lm9_opencode_plugin::pipe::Server::Local(args.server_executable.clone()),
+        false => lm9_opencode_plugin::pipe::Server::Remote,
     };
-    let scripts = opencode_plugin::pipe::Config::from_env(&server).map(|config| opencode_plugin::pipe::Config {
+    let scripts = lm9_opencode_plugin::pipe::Config::from_env(&server).map(|config| lm9_opencode_plugin::pipe::Config {
         version: crate::dialogs::debug::VERSION.to_owned(),
-        channel: opencode_local::channel::Channels::from_env().channel,
+        channel: lm9_opencode_local::channel::Channels::from_env().channel,
         ..config
     });
     external_with(tui, external, scripts);
@@ -1748,7 +1748,7 @@ pub fn external(tui: &Rc<Tui>, external: External) {
 /// Load external plugins using the given JS host configuration. Without a host, list TypeScript plugins as skipped.
 pub fn external_with(tui: &Rc<Tui>, external: External, scripts: Option<JsHost>) {
     let entries = configured(tui, tui.plugins.skipped());
-    let project = opencode_plugin::loader::project_root(&external.cwd);
+    let project = lm9_opencode_plugin::loader::project_root(&external.cwd);
     let loader = Loader::new(external.config_dir, external.cwd, entries);
     // `--no-plugins`: no carrier starts, and every target is listed as skipped.
     let off = tui.startup.args.no_plugins;
@@ -1757,7 +1757,7 @@ pub fn external_with(tui: &Rc<Tui>, external: External, scripts: Option<JsHost>)
         false => (loader, scripts),
     };
     #[cfg(script)]
-    let loader = match opencode_plugin::script::enabled() && !off {
+    let loader = match lm9_opencode_plugin::script::enabled() && !off {
         true => {
             let proxy = tui.app.proxy();
             loader.with_script(move || {
@@ -1777,7 +1777,7 @@ pub fn external_with(tui: &Rc<Tui>, external: External, scripts: Option<JsHost>)
     };
     #[cfg(feature = "ts")]
     let loader = {
-        let scripts = scripts.map(|config| opencode_plugin::pipe::Scripts::new(config, &host(tui)));
+        let scripts = scripts.map(|config| lm9_opencode_plugin::pipe::Scripts::new(config, &host(tui)));
         let loader = Rc::new(match &scripts {
             Some(scripts) => loader.with_scripts(scripts.clone()),
             None => loader,
@@ -1870,8 +1870,8 @@ pub fn decide(
         }
         done(tui, recorded);
     };
-    if !found.as_ref().is_some_and(opencode_plugin::loader::Found::walks) {
-        return record(tui, found.map(opencode_plugin::loader::Found::identify));
+    if !found.as_ref().is_some_and(lm9_opencode_plugin::loader::Found::walks) {
+        return record(tui, found.map(lm9_opencode_plugin::loader::Found::identify));
     }
     let Some(found) = found else { return };
     let weak = tui.weak();
@@ -1885,7 +1885,7 @@ pub fn decide(
 fn configured(tui: &Tui, targets: Vec<String>) -> Vec<Configured> {
     let options = |target: &str| {
         tui.config().info.plugins.iter().flatten().find_map(|plugin| match plugin {
-            opencode_local::cli_config::Plugin::Package { package, options: Some(options) } if package == target => {
+            lm9_opencode_local::cli_config::Plugin::Package { package, options: Some(options) } if package == target => {
                 Some(serde_json::Value::Object(options.clone()).to_string())
             }
             _ => None,
@@ -1894,13 +1894,13 @@ fn configured(tui: &Tui, targets: Vec<String>) -> Vec<Configured> {
     targets.into_iter().map(|target| Configured { options: options(&target), target }).collect()
 }
 
-type Watched<W = opencode_local::watch::Watch> = (PathBuf, Option<u64>, W);
+type Watched<W = lm9_opencode_local::watch::Watch> = (PathBuf, Option<u64>, W);
 
 fn watch(tui: &Tui, loader: &Loader, watches: &RefCell<Vec<Watched>>) {
     let fresh = unwatched(&mut watches.borrow_mut(), loader.watch_dirs());
     for (dir, id) in fresh {
         let proxy = tui.app.proxy();
-        let watch = opencode_local::watch::watch(
+        let watch = lm9_opencode_local::watch::watch(
             &dir,
             |_| true,
             Duration::from_millis(100),
@@ -1936,7 +1936,7 @@ fn identity(dir: &std::path::Path) -> Option<u64> {
 
 #[cfg(windows)]
 fn identity(dir: &std::path::Path) -> Option<u64> {
-    opencode_util::win::file_index(dir).ok()
+    lm9_opencode_util::win::file_index(dir).ok()
 }
 
 /// Adds and activates one more plugin, then remounts the route so its claims show.
@@ -1963,7 +1963,7 @@ pub fn code_blocks(tui: &Tui) -> CodeBlockRenderers {
     tui.plugins.code_blocks(Rc::new(move || weak.upgrade().map_or_else(|| last.clone(), |tui| tui.page())))
 }
 
-pub fn tool_claims(tui: &Tui) -> opencode_plugin::claim::ToolClaims {
+pub fn tool_claims(tui: &Tui) -> lm9_opencode_plugin::claim::ToolClaims {
     tui.plugins.tool_claims()
 }
 
@@ -1979,14 +1979,14 @@ pub fn markdown_with(tui: &Tui, renderers: &CodeBlockRenderers) -> opentui::widg
 
 pub fn markdown_in(tui: &Tui, theme: &Theme, renderers: &CodeBlockRenderers) -> opentui::widget::Markdown {
     let conceal = tui.config().info.session.as_ref().and_then(|session| session.markdown)
-        != Some(opencode_local::cli_config::Markdown::Source);
-    let syntax = opencode_tui_ui::code::syntax_theme(theme);
-    opencode_tui_ui::markdown::view(&tui.app, theme, &syntax, renderers, conceal, false)
+        != Some(lm9_opencode_local::cli_config::Markdown::Source);
+    let syntax = lm9_opencode_tui_ui::code::syntax_theme(theme);
+    lm9_opencode_tui_ui::markdown::view(&tui.app, theme, &syntax, renderers, conceal, false)
 }
 
 /// A background job the session itself runs that appears in the prompt footer and the Jobs tab (TS `listedJobs`).
-pub(crate) fn is_listed_job(job: &opencode_api::generated::JobInfo, session: &SessionID) -> bool {
-    use opencode_api::generated::{JobInfo, JobStatus};
+pub(crate) fn is_listed_job(job: &lm9_opencode_api::generated::JobInfo, session: &SessionID) -> bool {
+    use lm9_opencode_api::generated::{JobInfo, JobStatus};
     job.session_id() == session.0
         && job.status() == Some(&JobStatus::Running)
         && matches!(job, JobInfo::Codemode(_) | JobInfo::Image(_) | JobInfo::Video(_))
@@ -1994,15 +1994,15 @@ pub(crate) fn is_listed_job(job: &opencode_api::generated::JobInfo, session: &Se
 
 /// Counts `session`'s own running background jobs matching [`is_listed_job`] as `(scripts, images, videos)`.
 pub(crate) fn listed_job_counts(
-    jobs: &[&opencode_api::generated::JobInfo],
+    jobs: &[&lm9_opencode_api::generated::JobInfo],
     session: &SessionID,
 ) -> (usize, usize, usize) {
     let (mut scripts, mut images, mut videos) = (0, 0, 0);
     for job in jobs.iter().copied().filter(|job| is_listed_job(job, session)) {
         match job {
-            opencode_api::generated::JobInfo::Codemode(_) => scripts += 1,
-            opencode_api::generated::JobInfo::Image(_) => images += 1,
-            opencode_api::generated::JobInfo::Video(_) => videos += 1,
+            lm9_opencode_api::generated::JobInfo::Codemode(_) => scripts += 1,
+            lm9_opencode_api::generated::JobInfo::Image(_) => images += 1,
+            lm9_opencode_api::generated::JobInfo::Video(_) => videos += 1,
             _ => {}
         }
     }
@@ -2026,13 +2026,13 @@ mod tests {
             ("a\\b", false),
             ("tôkyo", false),
         ] {
-            assert_eq!(opencode_plugin::theme_file_name(name), plain, "{name:?}");
+            assert_eq!(lm9_opencode_plugin::theme_file_name(name), plain, "{name:?}");
         }
     }
 
     #[test]
     fn a_directory_made_again_is_watched_again() {
-        let root = opencode_util::temp::tempdir().unwrap();
+        let root = lm9_opencode_util::temp::tempdir().unwrap();
         let (a, b) = (root.path().join("a"), root.path().join("b"));
         std::fs::create_dir(&a).unwrap();
         std::fs::create_dir(&b).unwrap();

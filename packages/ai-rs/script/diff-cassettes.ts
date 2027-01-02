@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 /**
- * Differential cassette parity check between `@opencode/ai` (TS) and `opencode-ai` (Rust).
+ * Differential cassette parity check between `@lm9opencode/ai` (TS) and `opencode-ai` (Rust).
  * Replays every shared recording in `packages/ai/test/fixtures/recordings/` (skipping only
  * `examples/providers/custom-api.json`) through both SDKs via stub transports with zero network
  * calls and no golden files.
@@ -102,7 +102,7 @@ const HOST_PROVIDER: Record<string, string> = {
   "api.mistral.ai": "mistral",
   "api.moonshot.ai": "moonshot",
   "api.openai.com": "openai",
-  "opencode.ai": "opencode",
+  "opencode.ai": "lm9-opencode",
   "openrouter.ai": "openrouter",
   "api.typesafe.ai": "typesafe-ai",
   "api.venice.ai": "venice",
@@ -627,7 +627,7 @@ async function main() {
   }
 
   const build = Bun.spawn(
-    ["cargo", "build", "--quiet", "--locked", "-p", "opencode-ai-replay", "--all-features", "--bin", "diff_dump"],
+    ["cargo", "build", "--quiet", "--locked", "-p", "lm9-opencode-ai-replay", "--all-features", "--bin", "diff_dump"],
     {
       cwd: aiRsRoot,
       stdout: "inherit",

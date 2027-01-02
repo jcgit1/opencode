@@ -1,6 +1,6 @@
 ---
 title: "Console providers"
-description: "Connect your own model provider accounts to an OpenCode Console workspace and choose which models members can use."
+description: "Connect your own model provider accounts to an LM9 OpenCode Console workspace and choose which models members can use."
 ---
 
 Connect provider accounts you already pay for, such as Anthropic, OpenAI, or AWS Bedrock, and share their models
@@ -8,7 +8,7 @@ with everyone in the workspace. Console stores the credential and serves each pr
 use the models without ever seeing the provider key. The same gateway is available to your own tools through the
 [Providers API](/console/api/providers).
 
-Owners and admins manage their own provider keys under **API › BYOK**. Members get the enabled models in OpenCode after
+Owners and admins manage their own provider keys under **API › BYOK**. Members get the enabled models in LM9 OpenCode after
 running `/connect`.
 
 ## Connect a provider
@@ -83,9 +83,9 @@ Add a **Context** tier when a model charges more above a context size, for examp
 Click **Add model** to add a model the catalog doesn't include, with its **Display name** and **Model ID**. Use
 **⋯ › Duplicate...** on an existing model to start from its settings.
 
-## OpenCode models
+## LM9 OpenCode models
 
-Use **API › Models** to manage the free and pay-as-you-go [OpenCode models](/console/models).
+Use **API › Models** to manage the free and pay-as-you-go [LM9 OpenCode models](/console/models).
 
 - Turn individual models on or off.
 - Turn **Free models** off to block free models for the workspace.
@@ -93,7 +93,7 @@ Use **API › Models** to manage the free and pay-as-you-go [OpenCode models](/c
 
 For models included in [Go](/console/go), open **Go subscription**.
 
-## Use in OpenCode
+## Use in LM9 OpenCode
 
 Members run `/connect` and choose the workspace. Each enabled provider appears as the workspace name followed by the
 provider name, and `/models` lists its enabled models.
@@ -102,7 +102,7 @@ provider name, and `/models` lists its enabled models.
 Acme Inc. / Anthropic
 ```
 
-To restrict OpenCode to your workspace's providers, open **API › Models** and set **External providers in OpenCode**
+To restrict LM9 OpenCode to your workspace's providers, open **API › Models** and set **External providers in LM9 OpenCode**
 to **Only team providers** (**Only your providers** in a solo workspace).
 
 ## Send identity
@@ -130,7 +130,7 @@ The header is a JWT that Console signs for each request.
 | Field        | Value                                            |
 | ------------ | ------------------------------------------------ |
 | `alg`        | `ES256`                                          |
-| `typ`        | `opencode-actor+jwt`                             |
+| `typ`        | `lm9-opencode-actor+jwt`                             |
 | `iss`        | `https://opencode.ai/inference`                  |
 | `aud`        | The provider's base URL without trailing slashes |
 | `iat`, `exp` | `exp` is 120 seconds after `iat`                 |
@@ -179,7 +179,7 @@ export async function sender(request: Request) {
     issuer: "https://opencode.ai/inference",
     audience: "https://llm.example.com/v1",
     algorithms: ["ES256"],
-    typ: "opencode-actor+jwt",
+    typ: "lm9-opencode-actor+jwt",
     maxTokenAge: "120s",
     clockTolerance: "5s",
   })
@@ -207,4 +207,4 @@ before you confirm with **Replace**.
 The provider bills you for tokens; Console does not charge credits for them. Console still records each request and
 its cost using the model's pricing, so usage reports and [budgets](/console/budgets) include it.
 
-To call a provider from your own tools instead of OpenCode, use the [Providers API](/console/api/providers).
+To call a provider from your own tools instead of LM9 OpenCode, use the [Providers API](/console/api/providers).

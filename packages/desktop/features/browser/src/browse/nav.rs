@@ -14,7 +14,7 @@ use browser_pane::policy::preview::{
     is_preview_scheme, is_workspace_scheme, relative_to_root, root_is_windows,
 };
 use browser_pane::{BrowserHost, EngineStatus, PreviewSpec};
-use opencode_kit::servers::ServerKey;
+use lm9_opencode_kit::servers::ServerKey;
 use rune::time::Instant;
 use serde_json::{Value, json};
 

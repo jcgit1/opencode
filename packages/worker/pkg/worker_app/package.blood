@@ -1,4 +1,4 @@
-/// OpenCode worker CLI and runtime: `blood-p2p` transport + four-word `opencode-pair/1`
+/// LM9 OpenCode worker CLI and runtime: `blood-p2p` transport + four-word `lm9-opencode-pair/1`
 /// pairing, WebSocket fallback/serve, `stdio` mode, link session driver, and OS service management.
 Package {
     name: "worker_app"

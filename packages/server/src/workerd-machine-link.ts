@@ -1,11 +1,11 @@
 export * as WorkerdMachineLink from "./workerd-machine-link"
 
-import type { Identity } from "@opencode/core/machine/identity"
-import { Link } from "@opencode/core/machine/link"
-import { Mux } from "@opencode/core/machine/mux"
-import { Machines } from "@opencode/core/machine/machines"
-import { WorkerClient } from "@opencode/core/machine/worker-client"
-import { DEVICE_LINK_PATH } from "@opencode/protocol/groups/device"
+import type { Identity } from "@lm9opencode/core/machine/identity"
+import { Link } from "@lm9opencode/core/machine/link"
+import { Mux } from "@lm9opencode/core/machine/mux"
+import { Machines } from "@lm9opencode/core/machine/machines"
+import { WorkerClient } from "@lm9opencode/core/machine/worker-client"
+import { DEVICE_LINK_PATH } from "@lm9opencode/protocol/groups/device"
 import { Effect, Option, Schema, Semaphore, Struct } from "effect"
 import { HttpServerRequest } from "effect/http"
 import type { CorsOptions } from "./cors"
@@ -43,7 +43,7 @@ const readAttachment = (socket: HibernatableSocket) => {
 const KEEPALIVE = 25_000
 
 /** The Durable Object WebSocket tag every hibernatable machine link is accepted with. */
-export const TAG = "opencode-machine-link"
+export const TAG = "lm9-opencode-machine-link"
 
 /** What every carrier uses of the server half of a workerd `WebSocketPair`. */
 export interface Sender {

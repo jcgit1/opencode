@@ -1,22 +1,22 @@
-import { ServerHandoff } from "@opencode/core/codemode/handoff-signal"
-import { Location } from "@opencode/core/location"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
-import { PersistentPty } from "@opencode/core/persistent-pty"
-import { Plugin } from "@opencode/core/plugin/service"
-import { PtyTicket } from "@opencode/core/pty/ticket"
-import { Session } from "@opencode/core/session"
-import { ShellSelect } from "@opencode/core/shell/select"
+import { ServerHandoff } from "@lm9opencode/core/codemode/handoff-signal"
+import { Location } from "@lm9opencode/core/location"
+import { LocationServiceMap } from "@lm9opencode/core/location-service-map"
+import { PersistentPty } from "@lm9opencode/core/persistent-pty"
+import { Plugin } from "@lm9opencode/core/plugin/service"
+import { PtyTicket } from "@lm9opencode/core/pty/ticket"
+import { Session } from "@lm9opencode/core/session"
+import { ShellSelect } from "@lm9opencode/core/shell/select"
 import {
   ForbiddenError,
   InvalidRequestError,
   PtyNotFoundError,
   ServiceUnavailableError,
-} from "@opencode/protocol/errors"
+} from "@lm9opencode/protocol/errors"
 import {
   PTY_CONNECT_TICKET_QUERY,
   PTY_CONNECT_TOKEN_HEADER,
   PTY_CONNECT_TOKEN_HEADER_VALUE,
-} from "@opencode/protocol/groups/persistent-pty"
+} from "@lm9opencode/protocol/groups/persistent-pty"
 import { Cause, Effect, Option, Queue } from "effect"
 import { HttpServerRequest, HttpServerResponse } from "effect/http"
 import { HttpApiBuilder, HttpApiSchema } from "effect/http-api"
@@ -25,7 +25,7 @@ import { Api } from "../api"
 import { ServerAuth } from "../auth"
 import { CorsConfig, isAllowedRequestOrigin } from "../cors"
 import { requestRef } from "../location"
-import { Devices } from "@opencode/core/device"
+import { Devices } from "@lm9opencode/core/device"
 import {
   isPrincipalRevoked,
   principalKey,
@@ -380,4 +380,4 @@ const notFound = (error: PersistentPty.NotFoundError) =>
   new PtyNotFoundError({ ptyID: error.ptyID, message: `PTY session not found: ${error.ptyID}` })
 
 const unavailable = (error: PersistentPty.UnavailableError) =>
-  new ServiceUnavailableError({ message: error.message, service: "opencode-pty" })
+  new ServiceUnavailableError({ message: error.message, service: "lm9-opencode-pty" })

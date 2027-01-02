@@ -10,7 +10,7 @@
 use std::cell::RefCell;
 use std::collections::HashSet;
 
-use opencode_kit::model::{Message, Transcript};
+use lm9_opencode_kit::model::{Message, Transcript};
 
 use super::lru::sync_opt_str;
 

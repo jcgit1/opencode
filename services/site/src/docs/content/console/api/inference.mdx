@@ -21,7 +21,7 @@ curl -X POST "https://opencode.ai/inference/openai/v1/chat/completions" \
 ## Authentication
 
 Replace `<token>` with a [personal API key](/console/api#personal-api-keys) or a [service account key](/console/api#service-accounts) created in the [Console](https://opencode.ai/console). Paid models
-require the header. Free-tier chat models are only available from within OpenCode; other clients receive HTTP `403`,
+require the header. Free-tier chat models are only available from within LM9 OpenCode; other clients receive HTTP `403`,
 even with an API key. Use paid models or a [Go](/console/go) subscription from other clients.
 
 ```text
@@ -181,12 +181,12 @@ model takes a subset of them. `gpt-transcribe` also takes raw PCM, and `gemini-t
 
 ```json
 {
-  "text": "OpenCode Console now serves transcription models.",
+  "text": "LM9 OpenCode Console now serves transcription models.",
   "usage": {
     "type": "duration",
     "seconds": 3.2,
     "cost": 0.00024,
-    "opencode": {
+    "lm9-opencode": {
       "billing_source": "balance",
       "list_cost": 0.00024,
       "tokens": {
@@ -203,7 +203,7 @@ model takes a subset of them. `gpt-transcribe` also takes raw PCM, and `gemini-t
 ```
 
 Duration-priced models report `usage` with `type: "duration"` and the `seconds` they billed. Gemini's report
-`type: "tokens"` with `input_tokens`, `output_tokens`, and `total_tokens` instead. The `cost` and `opencode` fields are
+`type: "tokens"` with `input_tokens`, `output_tokens`, and `total_tokens` instead. The `cost` and `lm9-opencode` fields are
 the billing fields described under [Cost](#cost).
 
 - `gpt-transcribe` streams transcripts and passes OpenAI's options through, including `prompt`, `languages[]`,
@@ -229,11 +229,11 @@ curl -X POST "https://opencode.ai/inference/openai/v1/audio/transcriptions" \
 ```
 
 ```text
-data: {"type":"transcript.text.delta","delta":"OpenCode Console "}
+data: {"type":"transcript.text.delta","delta":"LM9 OpenCode Console "}
 
 data: {"type":"transcript.text.delta","delta":"now serves transcription models."}
 
-data: {"type":"transcript.text.done","text":"OpenCode Console now serves transcription models.","usage":{"type":"duration","seconds":3.2,"cost":0.00024,"opencode":{"billing_source":"balance","list_cost":0.00024,"tokens":{"input":0,"output":0,"reasoning":0,"cache_read":0,"cache_write_5m":0,"cache_write_1h":0}}}}
+data: {"type":"transcript.text.done","text":"LM9 OpenCode Console now serves transcription models.","usage":{"type":"duration","seconds":3.2,"cost":0.00024,"lm9-opencode":{"billing_source":"balance","list_cost":0.00024,"tokens":{"input":0,"output":0,"reasoning":0,"cache_read":0,"cache_write_5m":0,"cache_write_1h":0}}}}
 ```
 
 ### Text to speech
@@ -303,7 +303,7 @@ curl -N -X POST "https://opencode.ai/inference/openai/v1/audio/speech" \
 ```text
 data: {"type":"speech.audio.delta","audio":"SUQzBAAAA..."}
 
-data: {"type":"speech.audio.done","usage":{"characters":18,"cost":0.00027,"opencode":{"billing_source":"balance","list_cost":0.00027,"tokens":{"input":0,"output":0,"reasoning":0,"cache_read":0,"cache_write_5m":0,"cache_write_1h":0}}}}
+data: {"type":"speech.audio.done","usage":{"characters":18,"cost":0.00027,"lm9-opencode":{"billing_source":"balance","list_cost":0.00027,"tokens":{"input":0,"output":0,"reasoning":0,"cache_read":0,"cache_write_5m":0,"cache_write_1h":0}}}}
 ```
 
 Audio errors use OpenAI's envelope.
@@ -335,7 +335,7 @@ usage chunk for Chat Completions with `stream_options.include_usage`, `response.
   "prompt_tokens": 1200,
   "completion_tokens": 300,
   "cost": 0.00412,
-  "opencode": {
+  "lm9-opencode": {
     "billing_source": "balance",
     "list_cost": 0.00412,
     "tokens": { "input": 1200, "output": 300, "reasoning": 120, "cache_read": 8000, "cache_write_5m": 0, "cache_write_1h": 0 }
@@ -348,7 +348,7 @@ usage chunk for Chat Completions with `stream_options.include_usage`, `response.
 | `cost`                    | US dollars charged to your balance. `0` for free models and for [Go](/console/go) usage within its limits. With your own provider key, an estimate of what your provider charges, unless it reports its own; absent when the model has no price. |
 | `opencode.billing_source` | `free`, `balance`, `go`, `go-plus`, or `byok` (your own provider key).                                                       |
 | `opencode.list_cost`      | US dollars at the model's price, including peak hours and long-context pricing.                                              |
-| `opencode.estimated`      | `true` when `cost` is an estimate at the model's price rather than an amount OpenCode charged. Only set with your own provider key. |
+| `opencode.estimated`      | `true` when `cost` is an estimate at the model's price rather than an amount LM9 OpenCode charged. Only set with your own provider key. |
 | `opencode.allowance`      | Go only: how much the request counted toward your [usage limits](/console/go#usage-limits), in dollars of the plan's monthly limit. |
 | `opencode.tokens`         | The tokens you were billed for. `input` excludes cache reads and writes; `output` includes `reasoning`.                      |
 

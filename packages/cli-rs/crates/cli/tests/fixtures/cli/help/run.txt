@@ -1,5 +1,5 @@
 [1mDESCRIPTION[0m
-  Run OpenCode with a message
+  Run LM9 OpenCode with a message
 
 [1mUSAGE[0m
   [36mopencode run [flags] [<message...>][0m

@@ -11,7 +11,7 @@
 #[cfg(not(target_arch = "wasm32"))]
 use std::path::{Path, PathBuf};
 
-use opencode_kernel::{AppEnv, AppFeedback, AppOverlays};
+use lm9_opencode_kernel::{AppEnv, AppFeedback, AppOverlays};
 #[cfg(not(target_arch = "wasm32"))]
 use rune::{FileDialogOptions, FileDialogResult, Tx, Waker};
 

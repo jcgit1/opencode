@@ -10,9 +10,9 @@
 //
 // The server is not started here: it is the one a person has. Name it in the environment:
 //
-//   OPENCODE_BENCH_SERVER    its address (http://127.0.0.1:<port>); never 4096, the app's own default
-//   OPENCODE_BENCH_PASSWORD  its password
-//   OPENCODE_BENCH_SESSION   the session the window had open (its id)
+//   LM9_OPENCODE_BENCH_SERVER    its address (http://127.0.0.1:<port>); never 4096, the app's own default
+//   LM9_OPENCODE_BENCH_PASSWORD  its password
+//   LM9_OPENCODE_BENCH_SESSION   the session the window had open (its id)
 //
 // The app is given no `--server`: each launch finds the server as an installed copy does, from the
 // registration `<state>/opencode/service.json`, which `before` writes into the launch's own home.
@@ -26,13 +26,13 @@ import { createConnection } from "node:net"
 import { tmpdir } from "node:os"
 import { basename, dirname, join } from "node:path"
 
-const SERVER = process.env.OPENCODE_BENCH_SERVER ?? ""
-const PASSWORD = process.env.OPENCODE_BENCH_PASSWORD ?? ""
-const SESSION = process.env.OPENCODE_BENCH_SESSION ?? ""
-const CACHE = process.env.OPENCODE_BENCH_CACHE ?? join(tmpdir(), "opencode-rune-bench")
+const SERVER = process.env.LM9_OPENCODE_BENCH_SERVER ?? ""
+const PASSWORD = process.env.LM9_OPENCODE_BENCH_PASSWORD ?? ""
+const SESSION = process.env.LM9_OPENCODE_BENCH_SESSION ?? ""
+const CACHE = process.env.LM9_OPENCODE_BENCH_CACHE ?? join(tmpdir(), "lm9-opencode-rune-bench")
 // An installed browser engine (`<state>/co.anomaly.opencode/browser-engine/<version>` of a profile that has one):
 // linked into every launch's home, as a later launch has it. Without it each launch starts the engine's download.
-const ENGINE = process.env.OPENCODE_BENCH_ENGINE ?? ""
+const ENGINE = process.env.LM9_OPENCODE_BENCH_ENGINE ?? ""
 
 // Each milestone is a line the app prints with the mark's own time (`--launch-marks`).
 const mark = (name: string) => ({ match: new RegExp(`launch-mark ${name.replace(/\./g, "\\.")} \\d+ at=(?<at>\\d{13}(?:\\.\\d+)?)`), in: "output" as const })
@@ -50,8 +50,8 @@ const milestones = {
   session_read: mark("session.read.received"),
   pixels_stable: mark("pixels.stable"),
 }
-// `content.rows` and `session.read.received` are printed by builds from 24 Nov 2026: OPENCODE_BENCH_ROWS=0 for an older one.
-const rows = process.env.OPENCODE_BENCH_ROWS === "0" ? [] : ["launch.rows", "launch.session_read"]
+// `content.rows` and `session.read.received` are printed by builds from 24 Nov 2026: LM9_OPENCODE_BENCH_ROWS=0 for an older one.
+const rows = process.env.LM9_OPENCODE_BENCH_ROWS === "0" ? [] : ["launch.rows", "launch.session_read"]
 const marks = ["launch.first_frame", "launch.input_ready", ...rows, "launch.server", "launch.content_live"]
 const outside = ["launch.painted", "cpu.work", "memory.app.private"]
 type Hook = { home: string; env: Record<string, string>; exe: string }
@@ -67,8 +67,8 @@ const listening = (port: number) =>
 
 /** The server's `/api/info`, or why the bench can't run against it. */
 async function info() {
-  if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(SERVER) || SERVER.endsWith(":4096")) throw new Error("set OPENCODE_BENCH_SERVER to a server of the bench's own, http://127.0.0.1:<port> (not 4096)")
-  const r = await fetch(`${SERVER}/api/info`, { headers: { authorization: "Basic " + Buffer.from(`opencode:${PASSWORD}`).toString("base64") }, signal: AbortSignal.timeout(3000) }).catch(() => undefined)
+  if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(SERVER) || SERVER.endsWith(":4096")) throw new Error("set LM9_OPENCODE_BENCH_SERVER to a server of the bench's own, http://127.0.0.1:<port> (not 4096)")
+  const r = await fetch(`${SERVER}/api/info`, { headers: { authorization: "Basic " + Buffer.from(`lm9-opencode:${PASSWORD}`).toString("base64") }, signal: AbortSignal.timeout(3000) }).catch(() => undefined)
   if (!r?.ok) throw new Error(`${SERVER} did not answer /api/info (${r?.status ?? "no connection"})`)
   // With the bench's server down the app would try its default address next: whatever listens
   // there is the person's own.
@@ -78,15 +78,15 @@ async function info() {
 
 async function register(home: string) {
   const { version, pid } = await info()
-  const dir = join(home, "xdg", "state", "opencode")
+  const dir = join(home, "xdg", "state", "lm9-opencode")
   mkdirSync(dir, { recursive: true })
-  writeFileSync(join(dir, "service.json"), JSON.stringify({ id: "opencode-rune-bench", version, url: SERVER, pid, password: PASSWORD }))
+  writeFileSync(join(dir, "service.json"), JSON.stringify({ id: "lm9-opencode-rune-bench", version, url: SERVER, pid, password: PASSWORD }))
 }
 
 /** Windows runs a plugin's `opencode`, `ssh` and `wsl` from the app's own folder first: a bench exe has stand-ins there. */
 function sealed(exe: string) {
   if (process.platform !== "win32") return
-  for (const name of ["opencode.exe", "ssh.exe", "wsl.exe"]) if (!existsSync(join(dirname(exe), name))) throw new Error(`${dirname(exe)} has no stand-in ${name}: the app's plugins would run this machine's own`)
+  for (const name of ["lm9-opencode.exe", "ssh.exe", "wsl.exe"]) if (!existsSync(join(dirname(exe), name))) throw new Error(`${dirname(exe)} has no stand-in ${name}: the app's plugins would run this machine's own`)
 }
 
 /** One launch of `exe` in `home` that quits by itself once its content has been up for `ms`. */
@@ -115,7 +115,7 @@ async function template(hook: Hook, state: string, shape: (home: string) => void
 
 /** Before every launch: the home is the template's copy, registered with the server. */
 const restored = (state: string, shape: (home: string) => void = () => {}) => async (ctx: Hook) => {
-  if (!SESSION) throw new Error("set OPENCODE_BENCH_SESSION to the session the window had open")
+  if (!SESSION) throw new Error("set LM9_OPENCODE_BENCH_SESSION to the session the window had open")
   sealed(ctx.exe)
   cpSync(await template(ctx, state, shape), ctx.home, { recursive: true })
   rmSync(join(ctx.home, "ready"), { force: true })
@@ -130,7 +130,7 @@ const restored = (state: string, shape: (home: string) => void = () => {}) => as
 
 export default bench({
   targets: {
-    opencode: native("opencode-rune", { name: "OpenCode (Rune), a real server", output: true, viewport: { width: 1280, height: 800 } }),
+    opencode: native("lm9-opencode-rune", { name: "LM9 OpenCode (Rune), a real server", output: true, viewport: { width: 1280, height: 800 } }),
   },
   cases: {
     // To the app's own "content live": the server answered and the open session's rows show.

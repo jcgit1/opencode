@@ -3,7 +3,7 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
-use opencode_storage::Lookup;
+use lm9_opencode_storage::Lookup;
 use rune::{Shape, Tx};
 use rune_perf_monitor::ui::{
     CaptureLease, ChartOpts, ControlSync, IdleTimer, LiveRing, PanelLifecycle, PerfAction,
@@ -342,8 +342,8 @@ pub fn dep_version(app: &App) -> u64 {
     pub_version(app)
 }
 
-const PANEL_TITLE: &str = "OpenCode Performance";
-const PREF_NS: &str = "opencode.global.dat";
+const PANEL_TITLE: &str = "LM9 OpenCode Performance";
+const PREF_NS: &str = "lm9-opencode.global.dat";
 const PREF_KEY: &str = "perf.panel";
 
 /// Maps OpenCode's active [`Pal`] onto [`PerfTheme`], preserving upstream's achromatic 9-stop
@@ -478,7 +478,7 @@ fn layout_from_parts(right: bool, compact: bool) -> PerfLayout {
 }
 
 fn read_legacy_plugin_json(key: &str) -> Option<serde_json::Value> {
-    let ns = opencode_storage::plugin_namespace("perf");
+    let ns = lm9_opencode_storage::plugin_namespace("perf");
     let raw = match crate::storage::plugin_value(&ns, key) {
         Lookup::Pending => crate::storage::boot_packet()
             .map_or(Lookup::Pending, |boot| boot.plugin_value(&ns, key)),

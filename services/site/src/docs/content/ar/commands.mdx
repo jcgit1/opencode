@@ -15,14 +15,14 @@ Review $ARGUMENTS for bugs and missing tests.
 /review src/auth.ts
 ```
 
-يرسل OpenCode `Review src/auth.ts for bugs and missing tests.` كمطالبة مستخدم.
+يرسل LM9 OpenCode `Review src/auth.ts for bugs and missing tests.` كمطالبة مستخدم.
 
 ## Markdown
 
-ضع الأوامر العامة في `~/.config/opencode/commands/` وأوامر المشروع في `.opencode/commands/`.
+ضع الأوامر العامة في `~/.config/lm9-opencode/commands/` وأوامر المشروع في `.opencode/commands/`.
 
 ```text
-~/.config/opencode/commands/review.md
+~/.config/lm9-opencode/commands/review.md
 .opencode/commands/review.md
 ```
 
@@ -49,10 +49,10 @@ Review $ARGUMENTS. Report bugs first.
 
 ## JSON
 
-عرّف الأوامر تحت `commands` في أي [ملف إعدادات](/config) JSON أو JSONC لـ OpenCode. ويشترط كل أمر حقل
+عرّف الأوامر تحت `commands` في أي [ملف إعدادات](/config) JSON أو JSONC لـ LM9 OpenCode. ويشترط كل أمر حقل
 `template`.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "commands": {
@@ -79,7 +79,7 @@ Review $ARGUMENTS. Report bugs first.
 
 مثلًا، يضبط أمر JSON هذا كل حقل اختياري حالي:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "commands": {
     "audit": {
@@ -121,11 +121,11 @@ Check $1. Focus on $2.
 Compare $1 with $2.
 ```
 
-فمن أجل `/compare api stable branch`، يرسل OpenCode `Compare api with stable branch.`
+فمن أجل `/compare api stable branch`، يرسل LM9 OpenCode `Compare api with stable branch.`
 
 ## البديل
 
-عندما لا يحتوي القالب على `$ARGUMENTS` ولا على عنصر نائب موضعي، يضيف OpenCode الوسائط غير الفارغة بعد سطر فارغ.
+عندما لا يحتوي القالب على `$ARGUMENTS` ولا على عنصر نائب موضعي، يضيف LM9 OpenCode الوسائط غير الفارغة بعد سطر فارغ.
 
 ```md title=".opencode/commands/explain.md"
 Explain this code clearly.
@@ -149,7 +149,7 @@ Review this diff:
 !`git diff --stat && git diff`
 ```
 
-يشغّل OpenCode كل كتلة بالـshell المضبوط في موقع المشروع النشط ويدرج مخرجاتها المجمّعة.
+يشغّل LM9 OpenCode كل كتلة بالـshell المضبوط في موقع المشروع النشط ويدرج مخرجاتها المجمّعة.
 وتوسّع عناصر الوسائط النائبة أولًا:
 
 ```md title=".opencode/commands/history.md"
@@ -161,7 +161,7 @@ Summarize these commits:
 عند تشغيل `/history 5`، يتلقى shell الأمر `git log --oneline -5`. لا تضع وسائط غير موثوقة داخل كتل shell.
 
 <Callout type="warning">
-  تعمل كتل shell عندما يقيّم OpenCode الأمر، خارج مسار أذونات أدوات الوكيل. فلا تستخدم إلا أوامر من
+  تعمل كتل shell عندما يقيّم LM9 OpenCode الأمر، خارج مسار أذونات أدوات الوكيل. فلا تستخدم إلا أوامر من
   مصادر تثق بها.
 </Callout>
 
@@ -173,7 +173,7 @@ Summarize these commits:
 Review @README.md.
 ```
 
-ولإرفاق ملف، أضفه عبر مربع الإدخال عند استدعاء الأمر. ويحتفظ OpenCode بمرفقات مربع الإدخال تلك
+ولإرفاق ملف، أضفه عبر مربع الإدخال عند استدعاء الأمر. ويحتفظ LM9 OpenCode بمرفقات مربع الإدخال تلك
 عند إرسال المطالبة الموسّعة.
 
 ## التنفيذ
@@ -222,7 +222,7 @@ subagent: true
 Audit $ARGUMENTS for bugs and missing tests.
 ```
 
-ويبقى الوالد متاحًا ويحتفظ بوكيله ونموذجه. ويرسل OpenCode نتيجة الابن أو فشله إلى الوالد
+ويبقى الوالد متاحًا ويحتفظ بوكيله ونموذجه. ويرسل LM9 OpenCode نتيجة الابن أو فشله إلى الوالد
 عند انتهاء الابن.
 
 | القيمة | السلوك |
@@ -246,16 +246,16 @@ subtask: true
 تتقاسم أوامر Markdown وJSON سجلًا واحدًا. والمصادر اللاحقة تحل محل الأوامر السابقة بالاسم نفسه.
 
 ```text
-~/.config/opencode/commands/review.md   # Lower priority
+~/.config/lm9-opencode/commands/review.md   # Lower priority
 .opencode/commands/review.md           # Replaces the global command
 ```
 
 ولمصادر المشروع أولوية على المصادر العامة، وللمصادر الأقرب في المشروع أولوية على مصادر المجلدات الأعلى.
-ويمكن لتعريف مخصّص أن يحل محل أمر مدمج سابق أيضًا. ويعيد OpenCode تحميل ملفات الأوامر وتغييرات الإعداد
+ويمكن لتعريف مخصّص أن يحل محل أمر مدمج سابق أيضًا. ويعيد LM9 OpenCode تحميل ملفات الأوامر وتغييرات الإعداد
 تلقائيًا.
 
 ```md title=".opencode/commands/review.md"
 Review only the staged changes: !`git diff --cached`
 ```
 
-فحفظ هذا الملف يحدّث `/review` دون إعادة تشغيل OpenCode.
+فحفظ هذا الملف يحدّث `/review` دون إعادة تشغيل LM9 OpenCode.

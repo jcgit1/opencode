@@ -197,7 +197,7 @@ function Exhibit(props: { info: Facts }) {
         <span>(EN)</span>
       </p>
       <div data-slot="brand">
-        <img src={wordmark} alt="OpenCode" />
+        <img src={wordmark} alt="LM9 OpenCode" />
         <span>{entity}</span>
       </div>
     </>
@@ -276,7 +276,7 @@ export function ArchitectCover(props: {
         )}
       </Show>
       {/* One small logo: 4:5, above the 16 × 20px minimum; the interior pages repeat it here. */}
-      <img data-architect-part="logo" src={logoImage(cover().logo).source} alt="OpenCode" />
+      <img data-architect-part="logo" src={logoImage(cover().logo).source} alt="LM9 OpenCode" />
       <div data-architect-part="title">
         <Editable key="kicker" as="p" />
         <div data-slot="cover-title">{props.info.title}</div>
@@ -367,7 +367,7 @@ function Letterhead(props: { info: Facts }) {
   return (
     <>
       <header data-slot="head">
-        <img src={wordmark} alt="OpenCode" />
+        <img src={wordmark} alt="LM9 OpenCode" />
         <p>{props.info.effective}</p>
       </header>
       <div data-slot="grid">
@@ -429,11 +429,11 @@ function Modular(props: { info: Facts }) {
   return (
     <>
       <header data-slot="head">
-        <img src={logo} alt="OpenCode" />
+        <img src={logo} alt="LM9 OpenCode" />
         <p>
-          OpenCode
-          <br />
-          opencode.ai
+          
+          LM9 OpenCode
+                opencode.ai
         </p>
         <p>
           {entity}
@@ -446,7 +446,7 @@ function Modular(props: { info: Facts }) {
           Legal
         </p>
       </header>
-      <ModuleWord word="opencode" />
+      <ModuleWord word="lm9-opencode" />
       <div data-slot="cover-title">{props.info.title}</div>
       <div data-slot="grid">
         <dl data-slot="meta">
@@ -518,7 +518,7 @@ function Swiss(props: { info: Facts }) {
         </div>
       </dl>
       <div data-slot="brand">
-        <img src={wordmark} alt="OpenCode" />
+        <img src={wordmark} alt="LM9 OpenCode" />
         <span>{entity}</span>
       </div>
     </>
@@ -579,7 +579,7 @@ function Colophon(props: {
           </div>
           <div>
             <dt>Type</dt>
-            <dd>Inter and OpenMono. Marks: the OpenCode logo, wordmark and font.</dd>
+            <dd>Inter and OpenMono. Marks: the LM9 OpenCode logo, wordmark and font.</dd>
           </div>
         </dl>
       </div>
@@ -671,7 +671,7 @@ function pageRules(style: LegalPrintStyle, info: Facts) {
     letterhead: {
       margin: "26mm 20mm 26mm",
       boxes: `
-        @top-left { content: ${text(`OpenCode — ${info.title}`)}; ${sans} }
+        @top-left { content: ${text(`LM9 OpenCode — ${info.title}`)}; ${sans} }
         @top-right { content: ${text(info.effective)}; ${sans} }
         @bottom-left { content: ${text(entity)}; ${sans} border-top: 0.5pt solid #000; vertical-align: top; padding-top: 2mm; }
         @bottom-center { content: ${text(info.host)}; ${sans} border-top: 0.5pt solid #000; vertical-align: top; padding-top: 2mm; }

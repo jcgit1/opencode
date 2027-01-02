@@ -4,17 +4,17 @@ description: "Wyświetlaj modele dostępne w obszarze roboczym wraz z ich limita
 ---
 
 Istnieją dwa rodzaje listy modeli. [Lista Console](#console-model-list) zwraca wszystko, czego może używać obszar
-roboczy, w tym podłączonych dostawców. [Listy inferencji](#inference-model-lists) zwracają publiczne katalogi OpenCode
+roboczy, w tym podłączonych dostawców. [Listy inferencji](#inference-model-lists) zwracają publiczne katalogi LM9 OpenCode
 Models i Go w formacie listy OpenAI.
 
 | Lista                                               | Zwraca                                                                                         | Klucz      |
 | --------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------- |
 | [`/console/api/v1/models`](#console-model-list)     | Każdy dostawca i model dostępny dla wywołującego, z zastosowanymi zmianami obszaru roboczego.   | Wymagany   |
-| [`/inference/v1/models`](#inference-model-lists)    | OpenCode Models. Wszystkie publiczne modele bez klucza; z kluczem modele dostępne w jego obszarze roboczym. | Opcjonalny |
+| [`/inference/v1/models`](#inference-model-lists)    | LM9 OpenCode Models. Wszystkie publiczne modele bez klucza; z kluczem modele dostępne w jego obszarze roboczym. | Opcjonalny |
 | [`/inference/go/v1/models`](#inference-model-lists) | Modele [Go](/console/go) w tych samych formatach.                                              | Opcjonalny |
 
-Użyj listy Console, gdy Twój klient ma oferować te same modele co OpenCode, wraz z podłączonymi dostawcami. Użyj listy
-inferencji, gdy potrzebujesz tylko OpenCode Models lub Go albo nie masz jeszcze klucza i chcesz pobrać publiczny katalog.
+Użyj listy Console, gdy Twój klient ma oferować te same modele co LM9 OpenCode, wraz z podłączonymi dostawcami. Użyj listy
+inferencji, gdy potrzebujesz tylko LM9 OpenCode Models lub Go albo nie masz jeszcze klucza i chcesz pobrać publiczny katalog.
 
 ## Lista modeli Console
 
@@ -26,22 +26,22 @@ curl --fail-with-body "https://opencode.ai/console/api/v1/models" \
   --header "Authorization: Bearer oc_sk_..."
 ```
 
-Może ją wywołać każdy członek obszaru roboczego: z sesji przeglądarki, logowania OpenCode,
+Może ją wywołać każdy członek obszaru roboczego: z sesji przeglądarki, logowania LM9 OpenCode,
 [osobistego klucza API](/console/api#personal-api-keys) lub [klucza konta usługowego](/console/api#service-accounts)
-z **Models › Read**. Używa tych samych zasad co konfiguracja OpenCode generowana przez Console, więc lista odpowiada
-temu, co pokazuje `/models` w OpenCode. Odpowiedź nigdy nie jest cache'owana (`Cache-Control: private, no-store`).
+z **Models › Read**. Używa tych samych zasad co konfiguracja LM9 OpenCode generowana przez Console, więc lista odpowiada
+temu, co pokazuje `/models` w LM9 OpenCode. Odpowiedź nigdy nie jest cache'owana (`Cache-Control: private, no-store`).
 
 ### Dostawcy
 
-Odpowiedź to obiekt z kluczami według ID dostawcy, czyli ID używanego przez OpenCode.
+Odpowiedź to obiekt z kluczami według ID dostawcy, czyli ID używanego przez LM9 OpenCode.
 
 | ID dostawcy                 | Dostawca                                                                                                                         |
 | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `opencode`                  | [OpenCode Models](/console/models), opłacane ze środków obszaru roboczego.                                                       |
-| `opencode-go`               | Modele [Go](/console/go). Występuje tylko z subskrypcją Go.                                                                      |
+| `lm9-opencode`                  | [LM9 OpenCode Models](/console/models), opłacane ze środków obszaru roboczego.                                                       |
+| `lm9-opencode-go`               | Modele [Go](/console/go). Występuje tylko z subskrypcją Go.                                                                      |
 | `console-<connection slug>` | [Połączenie](/console/providers) dodane przez obszar roboczy, takie jak `console-openai`, `console-anthropic` lub `console-aws-bedrock`. |
 
-Każdy dostawca ma `id`, `name` i `models`. `name` to nazwa pokazywana przez OpenCode, zwykle nazwa obszaru roboczego,
+Każdy dostawca ma `id`, `name` i `models`. `name` to nazwa pokazywana przez LM9 OpenCode, zwykle nazwa obszaru roboczego,
 po której następuje nazwa dostawcy. `models` to obiekt z kluczami według ID modelu.
 
 ### Przykład
@@ -50,9 +50,9 @@ Skrócony do jednego dostawcy i jednego modelu:
 
 ```json
 {
-  "opencode": {
-    "id": "opencode",
-    "name": "Acme Inc. / OpenCode",
+  "lm9-opencode": {
+    "id": "lm9-opencode",
+    "name": "Acme Inc. / LM9 OpenCode",
     "models": {
       "claude-sonnet-5-5": {
         "type": "chat",
@@ -94,7 +94,7 @@ Skrócony do jednego dostawcy i jednego modelu:
             "base_url": "https://opencode.ai/inference/anthropic/v1",
             "sdk": {
               "aisdk": "@ai-sdk/anthropic",
-              "opencodeai": "@opencode/ai/providers/anthropic"
+              "opencodeai": "@lm9opencode/ai/providers/anthropic"
             }
           }
         }
@@ -132,7 +132,7 @@ zastąpionym adresem Console, bez pozostałych protokołów.
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `base_url`       | Dokąd wysyłać żądania dla tego modelu. OpenCode Models używa `https://opencode.ai/inference/...`, Go używa `https://opencode.ai/inference/go/...`, a połączenie używa swojego adresu Console API, `https://opencode.ai/inference/custom/<connection_id>`. |
 | `sdk.aisdk`      | Pakiet AI SDK dla protokołu, ten sam co w tabeli [endpointów modeli](/console/models#endpoints).                                                                                                                                                   |
-| `sdk.opencodeai` | Odpowiadający moduł dostawcy wczytywany przez OpenCode.                                                                                                                                                                                            |
+| `sdk.opencodeai` | Odpowiadający moduł dostawcy wczytywany przez LM9 OpenCode.                                                                                                                                                                                            |
 
 Model w dodanym przez Ciebie połączeniu wygląda tak. Dopisz ścieżkę protokołu, taką jak `/chat/completions` lub
 `/responses`, zgodnie z opisem w [API dostawców](/console/api/providers#endpoints).
@@ -143,7 +143,7 @@ Model w dodanym przez Ciebie połączeniu wygląda tak. Dopisz ścieżkę protok
     "base_url": "https://opencode.ai/inference/custom/conn_...",
     "sdk": {
       "aisdk": "@ai-sdk/openai",
-      "opencodeai": "@opencode/ai/providers/openai/responses"
+      "opencodeai": "@lm9opencode/ai/providers/openai/responses"
     }
   }
 }
@@ -168,7 +168,7 @@ Skrócony do jednego modelu i jego typowych pól:
       "id": "claude-sonnet-5-5",
       "object": "model",
       "created": 1795006281,
-      "owned_by": "opencode",
+      "owned_by": "lm9-opencode",
       "name": "Claude Sonnet 5.5",
       "type": "chat",
       "limit": { "context": 1000000, "output": 128000 },

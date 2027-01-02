@@ -4,7 +4,7 @@
 /// `aim_minimax_status_error`) in `src/media_common.blood`
 /// (`caps: []`).
 ///
-/// Protocol notes aligned with upstream `@opencode/ai` video codecs and recordings:
+/// Protocol notes aligned with upstream `@lm9opencode/ai` video codecs and recordings:
 /// - `Xai`: `POST <base>/videos/generations` (or `/videos/edits`, `/videos/extensions`
 ///   when `extra_json` sets `mode`), `GET <base>/videos/<id>`, `DELETE <base>/videos/<id>`.
 ///   Normalizes 0..100 `progress` to 0.0..1.0 and converts `usage.cost_in_usd_ticks`

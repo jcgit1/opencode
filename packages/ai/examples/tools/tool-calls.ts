@@ -1,6 +1,6 @@
 import { Schema } from "effect"
-import { AI, Message, tool } from "@opencode/ai"
-import { openai } from "@opencode/ai/providers"
+import { AI, Message, tool } from "@lm9opencode/ai"
+import { openai } from "@lm9opencode/ai/providers"
 
 export async function main(fetch?: typeof globalThis.fetch) {
   const ai = AI.make({ fetch })

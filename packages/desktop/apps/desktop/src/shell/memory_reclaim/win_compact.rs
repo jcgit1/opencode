@@ -1,9 +1,9 @@
-//! Windows TLS wrapper over `opencode_runtime::machines::memory_reclaim::win_compact`.
+//! Windows TLS wrapper over `lm9_opencode_runtime::machines::memory_reclaim::win_compact`.
 
 use std::cell::Cell;
 
-pub(super) use opencode_runtime::machines::memory_reclaim::win_compact::WindowPace;
-use opencode_runtime::machines::memory_reclaim::win_compact::{
+pub(super) use lm9_opencode_runtime::machines::memory_reclaim::win_compact::WindowPace;
+use lm9_opencode_runtime::machines::memory_reclaim::win_compact::{
     Event, PaceEvent, State, step, step_pace,
 };
 

@@ -2,7 +2,7 @@
 
 ## GET /api/experimental/usage/limits (experimental)
 
-Return the OpenCode Go allowance and Console budgets of the OpenCode Console workspace the location is signed in to, or null when it isn't signed in.
+Return the LM9 OpenCode Go allowance and Console budgets of the LM9 OpenCode Console workspace the location is signed in to, or null when it isn't signed in.
 
 Returns: `{ location: Location.PublicRef; data: UsageLimits.Info }`
 

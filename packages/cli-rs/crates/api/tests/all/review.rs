@@ -1,5 +1,5 @@
-use opencode_api::error::{DeclaredError, TaggedError};
-use opencode_api::generated::*;
+use lm9_opencode_api::error::{DeclaredError, TaggedError};
+use lm9_opencode_api::generated::*;
 use serde_json::json;
 
 #[test]

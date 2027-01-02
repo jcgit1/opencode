@@ -4,8 +4,8 @@ use std::cell::{OnceCell, RefCell};
 use std::collections::{HashMap, HashSet};
 use std::hash::Hasher;
 
-use opencode_kit::model::SessionInfo;
-use opencode_kit::servers::ServerKey;
+use lm9_opencode_kit::model::SessionInfo;
+use lm9_opencode_kit::servers::ServerKey;
 use rune::Tracked;
 use rustc_hash::{FxHashMap, FxHashSet, FxHasher};
 
@@ -427,7 +427,7 @@ fn collect_live_user_messages(s: &App) -> LiveUserIdSet {
     let mut live = LiveUserIdSet::default();
     for t in Tracked::untracked(&s.transcripts).values() {
         for m in &t.messages {
-            if let opencode_kit::model::Message::User { id, .. } = m {
+            if let lm9_opencode_kit::model::Message::User { id, .. } = m {
                 live.insert(id);
             }
         }
@@ -460,23 +460,23 @@ pub(super) fn retain_global_user_messages(s: &App) {
 
 #[cfg_attr(all(target_arch = "wasm32", rune_wasm_split), inline(never))]
 pub(super) fn retain_global_user_messages_impl(s: &App) {
-    if !opencode_kit::model::has_user_message_entries() {
-        opencode_kit::model::prune_interners();
+    if !lm9_opencode_kit::model::has_user_message_entries() {
+        lm9_opencode_kit::model::prune_interners();
         return;
     }
     let live = collect_live_user_messages(s);
-    let evicted = opencode_kit::model::retain_user_messages_detached(&|id| live.contains(id));
-    if !evicted.is_empty() { opencode_ui::drop_off_ui(evicted); }
+    let evicted = lm9_opencode_kit::model::retain_user_messages_detached(&|id| live.contains(id));
+    if !evicted.is_empty() { lm9_opencode_ui::drop_off_ui(evicted); }
 }
 
 #[cfg(target_arch = "wasm32")]
 fn retain_global_user_messages_now(s: &App) {
-    if !opencode_kit::model::has_user_message_entries() {
-        opencode_kit::model::prune_interners();
+    if !lm9_opencode_kit::model::has_user_message_entries() {
+        lm9_opencode_kit::model::prune_interners();
         return;
     }
     let live = collect_live_user_messages(s);
-    let evicted = opencode_kit::model::retain_user_messages_detached(&|id| live.contains(id));
+    let evicted = lm9_opencode_kit::model::retain_user_messages_detached(&|id| live.contains(id));
     drop(evicted);
 }
 
@@ -484,19 +484,19 @@ fn retain_global_user_messages_now(s: &App) {
 /// returns `true` when at least one entry remains in `GraceOnce` awaiting its confirming sweep.
 /// Skips collecting message IDs when `USER_FILES` is empty.
 fn retain_global_user_files_grace(s: &App) -> bool {
-    if !opencode_kit::model::has_user_files() {
+    if !lm9_opencode_kit::model::has_user_files() {
         return false;
     }
     let live = collect_live_user_messages(s);
     let (has_graced, evicted) =
-        opencode_kit::model::retain_user_files_grace_detached(&|id| live.contains(id));
-    if !evicted.is_empty() { opencode_ui::drop_off_ui(evicted); }
+        lm9_opencode_kit::model::retain_user_files_grace_detached(&|id| live.contains(id));
+    if !evicted.is_empty() { lm9_opencode_ui::drop_off_ui(evicted); }
     has_graced
 }
 
 /// Pushes FNV-1a fingerprints of every transcript key on `srv` not present in `gone` in O(N + M).
 pub(super) fn push_surviving_hashes(
-    srv: &ServerKey, transcripts: &HashMap<String, opencode_kit::model::Transcript>, gone: &[String], out: &mut Vec<u64>,
+    srv: &ServerKey, transcripts: &HashMap<String, lm9_opencode_kit::model::Transcript>, gone: &[String], out: &mut Vec<u64>,
 ) {
     // An empty `gone` collects into an unallocated set and skips every probe.
     let gone_set: FxHashSet<&str> = gone.iter().map(String::as_str).collect();

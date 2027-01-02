@@ -3,7 +3,7 @@
 
 use std::hash::{DefaultHasher, Hash, Hasher};
 
-use opencode_kit::model::{Message, Part, ProseText, ToolStatus, Transcript};
+use lm9_opencode_kit::model::{Message, Part, ProseText, ToolStatus, Transcript};
 
 use super::super::group_hash;
 use super::super::stamp_cache;
@@ -162,7 +162,7 @@ fn col_bucket(r: [f32; 4]) -> u32 {
     if raw <= 0.0 {
         return 0;
     }
-    if opencode_ui::readability::table_width() != opencode_ui::readability::TableWidth::Column {
+    if lm9_opencode_ui::readability::table_width() != lm9_opencode_ui::readability::TableWidth::Column {
         return if raw >= max_w && (raw / 4.0).floor() * 4.0 <= max_w {
             u32::MAX
         } else {
@@ -181,7 +181,7 @@ fn col_bucket(r: [f32; 4]) -> u32 {
 #[inline(never)]
 pub(super) fn files_col_bucket(s: &dyn Host, session: &str) -> Option<u32> {
     if !s.is_primary_session(session) {
-        return opencode_ui::virtual_key::with_prefixed_key("scroll-", session, |key| {
+        return lm9_opencode_ui::virtual_key::with_prefixed_key("scroll-", session, |key| {
             rune::memo::layout_with(key, col_bucket)
         });
     }
@@ -229,8 +229,8 @@ pub(super) fn layout(s: &dyn Host, p: &Pal, scroll_key: &str, primary: bool) -> 
         crate::scroller::device_scale().to_bits(),
         p.generation,
         p.readable,
-        opencode_ui::readability::stamp(),
-        opencode_i18n::locale().id(),
+        lm9_opencode_ui::readability::stamp(),
+        lm9_opencode_i18n::locale().id(),
         s.timeline_detail(),
         [s.wrap_code_blocks(), s.timeline_tiles()],
     )
@@ -278,7 +278,7 @@ pub(super) fn heights_version(
             ],
         ),
         (
-            opencode_kit::model::prompt_extras_generation(),
+            lm9_opencode_kit::model::prompt_extras_generation(),
             crate::diagram::shown_id(),
             rune_kit::mermaid::web_ready_generation(),
         ),
@@ -349,8 +349,8 @@ pub(super) fn shape(
             return None;
         };
         if s.user_glow_at(id).is_some()
-            || !opencode_kit::model::user_comments(id).is_empty()
-            || !opencode_kit::mention::user_mentions(id).is_empty()
+            || !lm9_opencode_kit::model::user_comments(id).is_empty()
+            || !lm9_opencode_kit::mention::user_mentions(id).is_empty()
             || (text.len() <= crate::user_markdown::MAX_USER_MARKDOWN_BYTES && text.may_have_session_id())
         {
             return None;

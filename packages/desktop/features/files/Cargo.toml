@@ -1,7 +1,7 @@
 [package]
-name = "opencode-feature-files"
+name = "lm9-opencode-feature-files"
 version = "0.0.1"
-description = "Workspace file tree, file viewer, Markdown/HTML/table/Mermaid/image/video previews, link resolution, and file watcher engine for OpenCode (Rune)"
+description = "Workspace file tree, file viewer, Markdown/HTML/table/Mermaid/image/video previews, link resolution, and file watcher engine for LM9 OpenCode (Rune)"
 edition = "2024"
 license.workspace = true
 publish = false
@@ -9,12 +9,12 @@ publish = false
 [dependencies]
 harness-log = { path = "../../crates/harness-log" }
 browser-policy = { path = "../../crates/browser-policy" }
-opencode-code-view = { path = "../../crates/opencode-code-view" }
-opencode-i18n = { path = "../../crates/opencode-i18n" }
-opencode-kernel = { path = "../../crates/opencode-kernel" }
-opencode-kit = { path = "../../crates/opencode-kit" }
-opencode-search = { path = "../../crates/opencode-search" }
-opencode-ui = { path = "../../crates/opencode-ui" }
+lm9-opencode-code-view = { path = "../../crates/lm9-opencode-code-view" }
+lm9-opencode-i18n = { path = "../../crates/lm9-opencode-i18n" }
+lm9-opencode-kernel = { path = "../../crates/lm9-opencode-kernel" }
+lm9-opencode-kit = { path = "../../crates/lm9-opencode-kit" }
+lm9-opencode-search = { path = "../../crates/lm9-opencode-search" }
+lm9-opencode-ui = { path = "../../crates/lm9-opencode-ui" }
 rune.workspace = true
 rune-kit = { workspace = true, features = ["markdown", "mermaid", "math"] }
 rune-theme-opencode.workspace = true

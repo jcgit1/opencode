@@ -117,7 +117,7 @@ fn should_schedule() -> bool {
     {
         return false;
     }
-    !["CI", "RUNE_HEADLESS", "RUNE_VERIFY", "RUNE_STAGE_WARM", "OPENCODE_STAGE_WARM"]
+    !["CI", "RUNE_HEADLESS", "RUNE_VERIFY", "RUNE_STAGE_WARM", "LM9_OPENCODE_STAGE_WARM"]
         .into_iter()
         .any(env_active)
 }
@@ -333,9 +333,9 @@ fn run() {
     let mut cmd = Command::new(exe);
     cmd.arg("--stage-warm")
         .env("RUNE_STAGE_WARM", "1")
-        .env("OPENCODE_STAGE_WARM", "1")
-        .env_remove("OPENCODE_SSH_ASKPASS_PORT")
-        .env_remove("OPENCODE_SSH_ASKPASS_TOKEN")
+        .env("LM9_OPENCODE_STAGE_WARM", "1")
+        .env_remove("LM9_OPENCODE_SSH_ASKPASS_PORT")
+        .env_remove("LM9_OPENCODE_SSH_ASKPASS_TOKEN")
         .stdin(Stdio::null())
         .stdout(Stdio::null())
         .stderr(Stdio::null())

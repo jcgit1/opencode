@@ -1,11 +1,11 @@
 export * as SdkInstances from "./instances"
 
-import { Instance } from "@opencode/core/instance"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
-import { Plugin } from "@opencode/core/plugin"
-import type { InstancePlugins } from "@opencode/core/plugin/instance"
-import type { Session } from "@opencode/schema/session"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
+import { Instance } from "@lm9opencode/core/instance"
+import { LocationServiceMap } from "@lm9opencode/core/location-service-map"
+import { Plugin } from "@lm9opencode/core/plugin"
+import type { InstancePlugins } from "@lm9opencode/core/plugin/instance"
+import type { Session } from "@lm9opencode/schema/session"
+import { makeGlobalNode } from "@lm9opencode/util/effect/app-node"
 import { Context, Effect, Layer, Scope } from "effect"
 
 export interface Configuration {

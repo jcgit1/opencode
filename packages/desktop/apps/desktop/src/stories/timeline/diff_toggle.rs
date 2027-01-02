@@ -5,7 +5,7 @@
 
 use std::fmt::Write as _;
 
-use opencode_kit::model::{Assistant, Message, Part, ToolPayload, ToolStatus};
+use lm9_opencode_kit::model::{Assistant, Message, Part, ToolPayload, ToolStatus};
 use rune::{Play, Tx};
 use serde_json::json;
 use session_view::TimelineHost;

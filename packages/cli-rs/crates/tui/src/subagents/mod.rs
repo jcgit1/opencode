@@ -10,11 +10,11 @@ mod tree;
 
 use std::collections::HashSet;
 
-use opencode_api::generated::{
+use lm9_opencode_api::generated::{
     JobCodeMode, JobInfo, JobStatus, ModelRef, SessionInfo, SessionInfoOutcome, SessionInterruptInput,
     SessionMessageShellStatus,
 };
-use opencode_store::{SessionStatus, State};
+use lm9_opencode_store::{SessionStatus, State};
 use regex::Regex;
 use std::sync::LazyLock;
 
@@ -315,8 +315,8 @@ pub fn origin(state: &State, viewed: &SessionID, asker: &SessionID) -> Option<St
 pub fn agent(info: &SessionInfo) -> String {
     let title = crate::dialogs::session_list::title(info);
     match (&info.agent, AGENT.captures(&title)) {
-        (Some(agent), _) => opencode_tui_ui::tool_info::titlecase(&agent.0),
-        (None, Some(found)) => opencode_tui_ui::tool_info::titlecase(&found[1]),
+        (Some(agent), _) => lm9_opencode_tui_ui::tool_info::titlecase(&agent.0),
+        (None, Some(found)) => lm9_opencode_tui_ui::tool_info::titlecase(&found[1]),
         (None, None) => "Subagent".to_owned(),
     }
 }

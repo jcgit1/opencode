@@ -1,6 +1,6 @@
 import { intro, log, outro, select, spinner, text } from "@clack/prompts"
 import { Effect, Option } from "effect"
-import type { FormAnswer, IntegrationInfo, OpenCodeClient } from "@opencode/client"
+import type { FormAnswer, IntegrationInfo, OpenCodeClient } from "@lm9opencode/client"
 import { Commands } from "../../commands"
 import { Runtime } from "../../../framework/runtime"
 import { selectIntegration, type IntegrationChoice } from "../../../ui/integration-picker"
@@ -19,8 +19,8 @@ import {
 } from "./shared"
 
 const integrationPriority = new Map([
-  ["opencode", 0],
-  ["opencode-go", 1],
+  ["lm9-opencode", 0],
+  ["lm9-opencode-go", 1],
   ["google-ai-plan", 2],
   ["openai", 3],
   ["anthropic", 4],
@@ -36,7 +36,7 @@ const categoryPriority = new Map<IntegrationChoice["category"], number>([
 ])
 
 const integrationKeywords = new Map<string, ReadonlyArray<string>>([
-  ["opencode", ["console", "go", "zen", "plus", "account"]],
+  ["lm9-opencode", ["console", "go", "zen", "plus", "account"]],
 ])
 
 export default Runtime.handler(
@@ -96,7 +96,7 @@ export function loginChoices(integrations: IntegrationInfo[]): IntegrationChoice
     .filter((integration) => connectMethods(integration).length > 0)
     .filter(
       (integration) =>
-        integration.id !== "opencode-go" ||
+        integration.id !== "lm9-opencode-go" ||
         integration.connections.some((connection) => connection.type === "credential"),
     )
     .toSorted(
@@ -177,8 +177,8 @@ const keyLogin = Effect.fn("cli.auth.login.key")(function* (
   method: Extract<ConnectMethod, { type: "key" }>,
   answer?: FormAnswer,
 ) {
-  if (integration.id === "opencode") {
-    log.info("Create an API key at https://opencode.ai/console. For interactive use, choose OpenCode account instead.")
+  if (integration.id === "lm9-opencode") {
+    log.info("Create an API key at https://opencode.ai/console. For interactive use, choose LM9 OpenCode account instead.")
   }
   const key = yield* secret(method.label ?? `Enter your ${integration.name} API key`)
   const progress = spinner()

@@ -3,7 +3,7 @@ title: "Harnesses"
 description: "Brug Console- og Go-modeller fra andre kodningsagenter og AI-apps."
 ---
 
-Console fungerer med andre kodningsagenter end OpenCode. Konfigurer dit harness til at bruge Console-gatewayen med en API-nøgle, så du kan bruge alle betalte modeller og Go-modeller. Forbruget afregnes på dit arbejdsområde som ved enhver anden anmodning.
+Console fungerer med andre kodningsagenter end LM9 OpenCode. Konfigurer dit harness til at bruge Console-gatewayen med en API-nøgle, så du kan bruge alle betalte modeller og Go-modeller. Forbruget afregnes på dit arbejdsområde som ved enhver anden anmodning.
 
 | Harness                                       | Betaling efter forbrug | Go        | MCP |
 | --------------------------------------------- | ------------- | --------- | --- |
@@ -14,7 +14,7 @@ Console fungerer med andre kodningsagenter end OpenCode. Konfigurer dit harness 
 | [Pi](/console/harnesses/pi)                   | Indbygget     | Indbygget | Ja  |
 | [Raycast](/console/harnesses/raycast)         | Udvidelse     | Udvidelse | Ja  |
 
-Chatmodeller på gratisniveauet er kun tilgængelige fra OpenCode. Andre harnesses får HTTP `403` for disse modeller,
+Chatmodeller på gratisniveauet er kun tilgængelige fra LM9 OpenCode. Andre harnesses får HTTP `403` for disse modeller,
 selv med en Console-API-nøgle. Brug betalte modeller eller et Go-abonnement.
 
 ## Console CLI
@@ -24,12 +24,12 @@ kommando. Den kræver Node.js 22 eller nyere.
 
 | Harness          | Kommando                                       |
 | ---------------- | ---------------------------------------------- |
-| Claude Code      | `npx @opencode/console setup claude-code`      |
-| Codex            | `npx @opencode/console setup codex`            |
-| Hermes           | `npx @opencode/console setup hermes`           |
-| OpenClaw         | `npx @opencode/console setup openclaw`         |
-| Pi               | `npx @opencode/console setup pi`               |
-| DeepSeek Harness | `npx @opencode/console setup deepseek-harness` |
+| Claude Code      | `npx @lm9opencode/console setup claude-code`      |
+| Codex            | `npx @lm9opencode/console setup codex`            |
+| Hermes           | `npx @lm9opencode/console setup hermes`           |
+| OpenClaw         | `npx @lm9opencode/console setup openclaw`         |
+| Pi               | `npx @lm9opencode/console setup pi`               |
+| DeepSeek Harness | `npx @lm9opencode/console setup deepseek-harness` |
 
 Din browser åbner Console, hvor du godkender login og vælger arbejdsområde. Dit harness får derefter
 
@@ -44,7 +44,7 @@ tilføje `--keep-provider`. Dit harness får stadig arbejdsområdets politikker,
 virker med Claude Code, Codex, Hermes og OpenClaw.
 
 ```bash
-npx @opencode/console setup codex --keep-provider
+npx @lm9opencode/console setup codex --keep-provider
 ```
 
 Skal du konfigurere et harness manuelt, eller understøtter CLI'en det ikke, skal du bruge en API-nøgle og de base URL'er, der står nedenfor.
@@ -110,5 +110,5 @@ dynamisk klientregistrering, så du logger ind i browseren i stedet for at inds�
 https://opencode.ai/console/mcp
 ```
 
-Hver harness-side viser, hvordan du tilføjer den. OpenCode tilføjer serveren automatisk som `opencode_console`, når dit
+Hver harness-side viser, hvordan du tilføjer den. LM9 OpenCode tilføjer serveren automatisk som `opencode_console`, når dit
 arbejdsområde aktiverer den, og beder dig logge ind i browseren, første gang den bruger den.

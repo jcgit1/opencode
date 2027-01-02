@@ -1,13 +1,13 @@
 import { expect } from "bun:test"
-import { App } from "@opencode/core/app"
-import { ConsoleAccess } from "@opencode/core/console-access"
-import { Credential } from "@opencode/core/credential"
-import { Integration } from "@opencode/core/integration"
-import { ProviderRefresh } from "@opencode/core/plugin/provider/refresh"
-import { UsageLimits } from "@opencode/core/usage-limits"
-import { Model } from "@opencode/schema/model"
-import { Money } from "@opencode/schema/money"
-import { Provider } from "@opencode/schema/provider"
+import { App } from "@lm9opencode/core/app"
+import { ConsoleAccess } from "@lm9opencode/core/console-access"
+import { Credential } from "@lm9opencode/core/credential"
+import { Integration } from "@lm9opencode/core/integration"
+import { ProviderRefresh } from "@lm9opencode/core/plugin/provider/refresh"
+import { UsageLimits } from "@lm9opencode/core/usage-limits"
+import { Model } from "@lm9opencode/schema/model"
+import { Money } from "@lm9opencode/schema/money"
+import { Provider } from "@lm9opencode/schema/provider"
 import { Deferred, Effect, Exit, Layer } from "effect"
 import { HttpClient, type HttpClientRequest, HttpClientResponse } from "effect/http"
 import { TestClock } from "effect/testing"
@@ -37,7 +37,7 @@ const budget = {
   coverage: "models",
   models: [
     {
-      providerID: "opencode",
+      providerID: "lm9-opencode",
       connectionID: "conn_managed",
       modelID: "gpt-6-astra",
       name: "GPT-6 Astra",
@@ -170,7 +170,7 @@ it.effect("reads the member's Go allowance and budgets from the Console they sig
           coverage: "models",
           models: [
             {
-              providerID: Provider.ID.make("opencode"),
+              providerID: Provider.ID.make("lm9-opencode"),
               modelID: Model.ID.make("gpt-6-astra"),
               name: "GPT-6 Astra",
               spent: Money.USD.make(15),
@@ -185,7 +185,7 @@ it.effect("reads the member's Go allowance and budgets from the Console they sig
       ],
     })
     // A Go allowance is what the provider config may still lack, so the read asks for a reload.
-    expect(refreshes).toEqual(["opencode"])
+    expect(refreshes).toEqual(["lm9-opencode"])
     // Console reads the workspace from x-org-id; inference, which serves Go, from x-opencode-org-id.
     expect(
       requests
@@ -225,13 +225,13 @@ it.effect("asks for a config reload once a minute while Console reports Go", () 
           yield* limits.get()
           yield* TestClock.adjust("30 seconds")
           yield* limits.get()
-          expect(refreshes).toEqual(["opencode"])
+          expect(refreshes).toEqual(["lm9-opencode"])
           yield* TestClock.adjust("31 seconds")
           yield* limits.get()
         }),
     )
 
-    expect(refreshes).toEqual(["opencode", "opencode"])
+    expect(refreshes).toEqual(["lm9-opencode", "lm9-opencode"])
   }),
 )
 
@@ -260,7 +260,7 @@ it.effect("has no Go allowance or budgets to show where Console refuses them", (
   }),
 )
 
-it.effect("has nothing to show for a location that isn't signed in to OpenCode Console", () =>
+it.effect("has nothing to show for a location that isn't signed in to LM9 OpenCode Console", () =>
   Effect.gen(function* () {
     expect(yield* read(undefined, () => Response.json([budget]))).toBeUndefined()
   }),

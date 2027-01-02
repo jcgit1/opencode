@@ -1,19 +1,19 @@
 import { expect } from "bun:test"
-import { Environment } from "@opencode/core/environment/index"
-import { Workspace } from "@opencode/core/workspace"
-import { WorkspaceDriver } from "@opencode/core/workspace/driver"
+import { Environment } from "@lm9opencode/core/environment/index"
+import { Workspace } from "@lm9opencode/core/workspace"
+import { WorkspaceDriver } from "@lm9opencode/core/workspace/driver"
 import { Context, Effect } from "effect"
 import path from "node:path"
 import { tmpdirScoped } from "../../core/test/fixture/tmpdir"
 import { it } from "../../core/test/lib/effect"
 import { serveRoutes } from "./fixture/routes"
 
-const authorization = `Basic ${btoa("opencode:secret")}`
+const authorization = `Basic ${btoa("lm9-opencode:secret")}`
 
 // A workspace provider over an in-memory POSIX sandbox, as on every host: its home is `home`, and `broken` fails to
 // connect.
 const start = Effect.fnUntraced(function* () {
-  const directory = (yield* tmpdirScoped("opencode-machine-workspace-")).path
+  const directory = (yield* tmpdirScoped("lm9-opencode-machine-workspace-")).path
   const home = "/workspace"
   const driver = Environment.makeMemoryDriver()
   const files = Environment.makeFiles(driver)

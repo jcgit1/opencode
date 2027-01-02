@@ -1,5 +1,5 @@
 //! Object-safe host boundary, process-wide configuration, and lightweight DTOs for
-//! `opencode-feature-settings`.
+//! `lm9-opencode-feature-settings`.
 //!
 //! Every state machine, search index, key handler, job dispatcher, and poll entrypoint in this
 //! crate operates on `&dyn SettingsHost` / `&mut dyn SettingsHost`. Thin generic bounds
@@ -15,15 +15,15 @@ pub use dto::{
     ProviderRow, ServerEntry, ServerKind,
 };
 
-use opencode_kit::integration::{Integration, McpServer};
-use opencode_kit::model::{Project, SessionInfo};
-use opencode_kit::servers::ServerKey;
-use opencode_servers::health::Health;
-use opencode_kit::wire_error::WireError;
+use lm9_opencode_kit::integration::{Integration, McpServer};
+use lm9_opencode_kit::model::{Project, SessionInfo};
+use lm9_opencode_kit::servers::ServerKey;
+use lm9_opencode_servers::health::Health;
+use lm9_opencode_kit::wire_error::WireError;
 use rune::{El, Tx, el, icon};
 use rune_theme_opencode::icons as ic;
-use opencode_ui::palette::Pal;
-use opencode_kit::model::Model;
+use lm9_opencode_ui::palette::Pal;
+use lm9_opencode_kit::model::Model;
 
 use crate::Settings;
 use crate::jobs::SettingsJob;
@@ -43,7 +43,7 @@ pub struct GuiPluginRow {
 }
 
 /// Object-safe host boundary for the Settings screen, preferences, search, and all built-in pages.
-pub trait SettingsHost: opencode_kernel::AppEnv + opencode_kernel::AppFeedback + opencode_kernel::AppOverlays {
+pub trait SettingsHost: lm9_opencode_kernel::AppEnv + lm9_opencode_kernel::AppFeedback + lm9_opencode_kernel::AppOverlays {
     fn settings(&self) -> &Settings;
     fn settings_mut(&mut self) -> &mut Settings;
     fn settings_open(&self) -> bool;
@@ -140,12 +140,12 @@ pub trait SettingsHost: opencode_kernel::AppEnv + opencode_kernel::AppFeedback +
     fn set_theme(&mut self, id: &str, tx: &mut Tx) {
         tx.instant();
         #[cfg(target_arch = "wasm32")]
-        if id != opencode_ui::themes::DEFAULT {
-            opencode_ui::themes::retry_load();
+        if id != lm9_opencode_ui::themes::DEFAULT {
+            lm9_opencode_ui::themes::retry_load();
         }
-        let all = opencode_ui::themes::all();
-        let resolved = all.get(opencode_ui::themes::index(id)).map_or_else(|| opencode_ui::themes::DEFAULT.to_owned(), |t| t.id.clone());
-        opencode_ui::themes::set_active(&resolved);
+        let all = lm9_opencode_ui::themes::all();
+        let resolved = all.get(lm9_opencode_ui::themes::index(id)).map_or_else(|| lm9_opencode_ui::themes::DEFAULT.to_owned(), |t| t.id.clone());
+        lm9_opencode_ui::themes::set_active(&resolved);
         let before = self.settings().to_json();
         self.settings_mut().theme = resolved;
         crate::persist_settings_diff(self.persists(), &before, self.settings());
@@ -206,12 +206,12 @@ pub trait SettingsHost: opencode_kernel::AppEnv + opencode_kernel::AppFeedback +
     /// Window-scoped settled rendering tier (`Cx::render_tier`), or `None` while probing /
     /// pending CPU-first handover or in an unclassified runtime.
     fn render_tier(&self) -> Option<rune::RenderTier> {
-        opencode_ui::style::render_tier()
+        lm9_opencode_ui::style::render_tier()
     }
     /// Whether this window is settled on a software rendering tier (`SoftwareCpu`, `SoftwareGpu`,
     /// or permanent web `CpuCanvas`). Always `false` on hardware GPUs and pending handover frames.
     fn is_settled_software(&self) -> bool {
-        opencode_ui::style::permanent_cpu_canvas()
+        lm9_opencode_ui::style::permanent_cpu_canvas()
             || self.render_tier().is_some_and(rune::RenderTier::is_software)
     }
     /// Whether this window has settled on a hardware GPU for GPU-only text renderers (`Slug`).
@@ -349,11 +349,11 @@ pub trait SettingsHost: opencode_kernel::AppEnv + opencode_kernel::AppFeedback +
     }
     fn reveal_label(&self) -> &'static str {
         if cfg!(target_os = "macos") {
-            opencode_i18n::t!("session.header.reveal.finder")
+            lm9_opencode_i18n::t!("session.header.reveal.finder")
         } else if cfg!(windows) {
-            opencode_i18n::t!("session.header.reveal.fileExplorer")
+            lm9_opencode_i18n::t!("session.header.reveal.fileExplorer")
         } else {
-            opencode_i18n::t!("session.header.reveal.containingFolder")
+            lm9_opencode_i18n::t!("session.header.reveal.containingFolder")
         }
     }
     fn reveal_path(&self, _dir: &str) -> Result<(), String> {
@@ -455,9 +455,9 @@ pub trait SettingsHost: opencode_kernel::AppEnv + opencode_kernel::AppFeedback +
     }
     /// Invoked after `toggle_settings` opens Settings (e.g. focuses `"settings"` over a session).
     fn on_toggle_settings_opened(&mut self, _tx: &mut Tx) {}
-    /// Invoked after persisted settings change so sibling windows can sync live (`opencode#67759`).
+    /// Invoked after persisted settings change so sibling windows can sync live (`lm9-opencode#67759`).
     fn on_settings_changed(&mut self) {}
-    /// Opens the New navigation Row layout editor dialog (`settings-page.tsx:41-47`, `opencode#67795`).
+    /// Opens the New navigation Row layout editor dialog (`settings-page.tsx:41-47`, `lm9-opencode#67795`).
     fn open_navigation_layout_editor(&mut self, _tx: &mut Tx) {}
     /// Whether this window is a dedicated popped-out Settings window (`platform.settingsWindow`).
     fn is_settings_window(&self) -> bool {

@@ -1,16 +1,16 @@
 import { expect } from "bun:test"
 import fs from "node:fs/promises"
 import path from "node:path"
-import { CodeModeApi } from "@opencode/core/codemode/api"
-import { CodeModeTool } from "@opencode/core/codemode/tool"
-import { Location } from "@opencode/core/location"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
-import { Permission } from "@opencode/core/permission"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Tool } from "@opencode/core/tool"
-import { Agent } from "@opencode/schema/agent"
-import { Session } from "@opencode/schema/session"
-import { SessionMessage } from "@opencode/schema/session-message"
+import { CodeModeApi } from "@lm9opencode/core/codemode/api"
+import { CodeModeTool } from "@lm9opencode/core/codemode/tool"
+import { Location } from "@lm9opencode/core/location"
+import { LocationServiceMap } from "@lm9opencode/core/location-service-map"
+import { Permission } from "@lm9opencode/core/permission"
+import { AbsolutePath } from "@lm9opencode/core/schema"
+import { Tool } from "@lm9opencode/core/tool"
+import { Agent } from "@lm9opencode/schema/agent"
+import { Session } from "@lm9opencode/schema/session"
+import { SessionMessage } from "@lm9opencode/schema/session-message"
 import { Context, Effect, Layer, Schema } from "effect"
 import { HttpEffect, HttpRouter, HttpServer } from "effect/http"
 import { tmpdir } from "../../core/test/fixture/tmpdir"
@@ -21,9 +21,9 @@ import type { HttpServerRequest } from "effect/http"
 import { authorizedRequest } from "../src/middleware/authorization"
 import { createRoutes } from "../src/routes"
 
-it.live("sends Code Mode opencode:// requests to the server's own router with the server's credential", () =>
+it.live("sends Code Mode lm9-opencode:// requests to the server's own router with the server's credential", () =>
   Effect.gen(function* () {
-    const root = yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("opencode-codemode-api-")))
+    const root = yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("lm9-opencode-codemode-api-")))
     const directory = path.join(root.path, "project")
     yield* Effect.promise(() => fs.mkdir(directory))
     const app = yield* Layer.build(
@@ -43,8 +43,8 @@ it.live("sends Code Mode opencode:// requests to the server's own router with th
       handler(
         new Request("http://opencode.local/api/session", {
           method: "POST",
-          headers: { "content-type": "application/json", authorization: `Basic ${btoa("opencode:secret")}` },
-          // opencode:// asks under opencode_api, so the session allows it without a prompt.
+          headers: { "content-type": "application/json", authorization: `Basic ${btoa("lm9-opencode:secret")}` },
+          // lm9-opencode:// asks under opencode_api, so the session allows it without a prompt.
           body: JSON.stringify({
             location: { directory },
             permissions: [{ action: "*", resource: "*", effect: "allow" }],
@@ -67,9 +67,9 @@ it.live("sends Code Mode opencode:// requests to the server's own router with th
         api,
       }).execute(
         {
-          code: `const info = await (await fetch("opencode:///api/info")).json()
-            const location = await (await fetch("opencode:///api/location")).json()
-            const child = await (await fetch("opencode:///api/session", {
+          code: `const info = await (await fetch("lm9-opencode:///api/info")).json()
+            const location = await (await fetch("lm9-opencode:///api/location")).json()
+            const child = await (await fetch("lm9-opencode:///api/session", {
               method: "POST",
               body: JSON.stringify({ title: "child", parentID: sessionID }),
             })).json()
@@ -119,14 +119,14 @@ it.live("sends Code Mode opencode:// requests to the server's own router with th
     expect((yield* internal.fetch(new Request("http://opencode.local/api/info??auth_token=bad"))).status).toBe(200)
     expect(
       (yield* Effect.promise(() =>
-        handler(new Request(`http://opencode.local/api/info??auth_token=${btoa("opencode:secret")}`)),
+        handler(new Request(`http://opencode.local/api/info??auth_token=${btoa("lm9-opencode:secret")}`)),
       )).status,
     ).toBe(401)
     // A `?auth_token=` inside a `#` fragment must not be parsed as a query parameter by direct callers.
     expect(
       yield* authorizedRequest(
-        { url: `/api/info#?auth_token=${btoa("opencode:secret")}`, headers: {} } as HttpServerRequest.HttpServerRequest,
-        { username: "opencode", password: Option.some("secret") },
+        { url: `/api/info#?auth_token=${btoa("lm9-opencode:secret")}`, headers: {} } as HttpServerRequest.HttpServerRequest,
+        { username: "lm9-opencode", password: Option.some("secret") },
       ),
     ).toBe(false)
     // A pre-aborted signal passed directly to CodeModeApi.Service.fetch rejects with AbortError instead of dispatching.
@@ -136,7 +136,7 @@ it.live("sends Code Mode opencode:// requests to the server's own router with th
     expect(aborted._tag).toBe("Failure")
 
     // External HTTP callers remain unrestricted.
-    const authHeader = { authorization: `Basic ${btoa("opencode:secret")}` }
+    const authHeader = { authorization: `Basic ${btoa("lm9-opencode:secret")}` }
     expect(
       (yield* Effect.promise(() =>
         handler(new Request("http://opencode.local/api/credential", { headers: authHeader })),

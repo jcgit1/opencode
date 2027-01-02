@@ -1,4 +1,4 @@
-/// `@opencode/http-recorder` v1 cassette replay oracle (`namespace ai_replay`, prefix `air_`).
+/// `@lm9opencode/http-recorder` v1 cassette replay oracle (`namespace ai_replay`, prefix `air_`).
 /// Wave 1 leaf: parses cassette JSON and replays all interactions across fragmented reads.
 namespace ai_replay
 

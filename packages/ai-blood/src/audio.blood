@@ -2,7 +2,7 @@
 /// (`namespace ai`, prefix `aia_`). Depends only on `std`, `src/schema.blood`, and the shared
 /// `aim_next_sse_event` helper in `src/media_common.blood` (`caps: []`).
 ///
-/// Protocol notes aligned with upstream `@opencode/ai` speech/transcription codecs and recordings:
+/// Protocol notes aligned with upstream `@lm9opencode/ai` speech/transcription codecs and recordings:
 /// - Speech (`SpeechProtocol`):
 ///   - `OpenAi`: `POST <base>/audio/speech` (`{ model, input, voice, response_format?, speed? }`).
 ///     Decodes raw `audio/*` / `application/octet-stream` payloads or `text/event-stream`

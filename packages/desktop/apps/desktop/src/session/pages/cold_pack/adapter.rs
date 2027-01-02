@@ -1,5 +1,5 @@
 //! Desktop host adapter implementing [`ColdPackHost`], native deferral slot ownership,
-//! `ParkedReadiness` conversion, and concrete `App` entrypoints for `opencode-feature-cold-pack`.
+//! `ParkedReadiness` conversion, and concrete `App` entrypoints for `lm9-opencode-feature-cold-pack`.
 
 #![forbid(unsafe_code)]
 
@@ -7,20 +7,20 @@
 use std::cell::Cell;
 use std::time::Duration;
 
-use opencode_feature_cold_pack::cold_pack as core_pack;
-use opencode_feature_cold_pack::driver::Driver;
+use lm9_opencode_feature_cold_pack::cold_pack as core_pack;
+use lm9_opencode_feature_cold_pack::driver::Driver;
 #[cfg(not(target_arch = "wasm32"))]
-use opencode_feature_cold_pack::host::NativePackGate;
-use opencode_feature_cold_pack::host::{
+use lm9_opencode_feature_cold_pack::host::NativePackGate;
+use lm9_opencode_feature_cold_pack::host::{
     ColdPackHost, ColdPackReadiness, Fingerprint, PackGuard, PackRefs, PageAction,
     ParkedFingerprint, RoutedSession, RunningWork, SessionGuard, UnpackSync,
 };
 #[cfg(feature = "perf-monitor")]
-use opencode_feature_cold_pack::inspect::ColdPackInspector;
+use lm9_opencode_feature_cold_pack::inspect::ColdPackInspector;
 #[cfg(not(target_arch = "wasm32"))]
-use opencode_kernel::Slot;
-use opencode_kit::model::{JobKind, Message, SessionInfo, Transcript};
-use opencode_kit::servers::ServerKey;
+use lm9_opencode_kernel::Slot;
+use lm9_opencode_kit::model::{JobKind, Message, SessionInfo, Transcript};
+use lm9_opencode_kit::servers::ServerKey;
 use rune::time::Instant;
 use rune::{Tracked, Tx, Waker};
 
@@ -37,7 +37,7 @@ pub(crate) struct NativePackGateSlot(Cell<NativePackGate>);
 pub(crate) static NATIVE_PACK_GATE: Slot<NativePackGateSlot> = Slot::new();
 
 /// Non-swapping tri-state readiness probe mapped onto `crate::tick::ParkedReadiness` for
-/// `session::pages` callers without leaking desktop tick types into `opencode-feature-cold-pack`
+/// `session::pages` callers without leaking desktop tick types into `lm9-opencode-feature-cold-pack`
 /// (free function because `Driver` lives in the foreign feature crate, E0116).
 pub(in super::super) fn parked_readiness(
     driver: &Driver,
@@ -292,7 +292,7 @@ impl ColdPackHost for App {
 
     fn drop_messages_off_ui(&self, messages: Vec<Message>) {
         if !messages.is_empty() {
-            opencode_ui::drop_off_ui(messages);
+            lm9_opencode_ui::drop_off_ui(messages);
         }
     }
 

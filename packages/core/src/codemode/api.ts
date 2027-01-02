@@ -1,17 +1,17 @@
 export * as CodeModeApi from "./api.js"
 
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
+import { makeGlobalNode } from "@lm9opencode/util/effect/app-node"
 import { Context, Effect, Layer } from "effect"
 
 export interface Interface {
   readonly fetch: (request: Request) => Effect.Effect<Response, Error>
 }
 
-/** Sends a Code Mode `opencode://` request to this process's OpenCode API. The server provides the real one. */
-export class Service extends Context.Service<Service, Interface>()("@opencode/CodeModeApi") {}
+/** Sends a Code Mode `lm9-opencode://` request to this process's OpenCode API. The server provides the real one. */
+export class Service extends Context.Service<Service, Interface>()("@lm9opencode/CodeModeApi") {}
 
 export const unavailable: Interface = {
-  fetch: () => Effect.fail(new Error("opencode:// URLs are unavailable in this environment.")),
+  fetch: () => Effect.fail(new Error("lm9-opencode:// URLs are unavailable in this environment.")),
 }
 
 export const isAvailable = (api: Interface | undefined) => api !== undefined && api !== unavailable
@@ -25,7 +25,7 @@ export const node = makeGlobalNode({
 export const origin = "http://opencode.local"
 
 /**
- * Curated OpenCode API endpoints exposed to `opencode://` and documented in `skill://opencode/api.md`, as
+ * Curated OpenCode API endpoints exposed to `lm9-opencode://` and documented in `skill://lm9-opencode/api.md`, as
  * `METHOD /path`. A trailing `*` matches the path itself or any child segment; `/*` matches only child segments.
  * Anything not listed, including new routes, stays out until it is added here.
  */
@@ -133,7 +133,7 @@ function findMatch(method: string, target: string, template: boolean) {
 }
 
 export function disallowed(method: string, route: string) {
-  return `opencode:// does not expose ${method} ${route}. It only exposes a curated subset of the OpenCode API (see skill://opencode/api.md); use a built-in tool instead.`
+  return `lm9-opencode:// does not expose ${method} ${route}. It only exposes a curated subset of the LM9 OpenCode API (see skill://lm9-opencode/api.md); use a built-in tool instead.`
 }
 
 // RFC 3986 unreserved characters (`A-Z`, `a-z`, `0-9`, `-`, `.`, `_`, `~`). `encodeURIComponent` never encodes them,
@@ -162,20 +162,20 @@ const safePathSubDelims = new Set([
 ])
 
 /**
- * The canonical API path and query an `opencode:///api/...` URL names.
- * Only that form is accepted: no host (which keeps `opencode://<host>/` free for reaching another server later),
+ * The canonical API path and query an `lm9-opencode:///api/...` URL names.
+ * Only that form is accepted: no host (which keeps `lm9-opencode://<host>/` free for reaching another server later),
  * nothing outside `/api/`, and no non-canonical syntax the router would fold differently from permission rules.
  */
 export function path(raw: string) {
-  const rest = raw.slice("opencode://".length)
+  const rest = raw.slice("lm9-opencode://".length)
   const rawPath = rest.split(/[?#]/, 1)[0]!
   // Parse under `http:` so normalization matches the `Request` sent to the server: `opencode:` is non-special in
   // WHATWG URL and keeps `\` literal, while `http:` turns `\` into `/` and collapses `..`. Reject `\` and `;` in the
   // path (not the query, which may hold Windows paths; the router splits query strings on `;`), and prepend `origin` so
-  // `opencode:////...` cannot supply a host.
-  const parsed = raw.startsWith("opencode:///") && !/[\\;]/.test(rawPath) ? URL.parse(`${origin}${rest}`) : null
+  // `lm9-opencode:////...` cannot supply a host.
+  const parsed = raw.startsWith("lm9-opencode:///") && !/[\\;]/.test(rawPath) ? URL.parse(`${origin}${rest}`) : null
   const invalid = () =>
-    new TypeError(`Invalid opencode URI "${raw}": use opencode:///api/..., for example "opencode:///api/session".`)
+    new TypeError(`Invalid lm9-opencode URI "${raw}": use lm9-opencode:///api/..., for example "lm9-opencode:///api/session".`)
   if (
     !parsed ||
     parsed.origin !== origin ||

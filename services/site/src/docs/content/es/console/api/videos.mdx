@@ -5,7 +5,7 @@ description: "Crea, consulta y descarga trabajos de video asíncronos a través 
 
 La generación de video es un trabajo asíncrono. Una solicitud de creación devuelve de inmediato un ID de trabajo, y el video llega en una consulta posterior, después de que el proveedor termine. Las solicitudes de creación nunca devuelven los bytes del video. La [API de imágenes](/console/api/images), en cambio, responde en una sola solicitud.
 
-Los ejemplos usan modelos de pago de OpenCode Models. Los trabajos de video se cobran contra el saldo del espacio de trabajo. Los valores JSON de los modelos en los ejemplos son ilustrativos. El [catálogo de modelos](/console/models#video-models) enumera los modelos de video de xAI y sus precios. La [lista de modelos actualizada](/console/api/models#inference-model-lists) devuelve todos los modelos de video y su entrada `api`.
+Los ejemplos usan modelos de pago de LM9 OpenCode Models. Los trabajos de video se cobran contra el saldo del espacio de trabajo. Los valores JSON de los modelos en los ejemplos son ilustrativos. El [catálogo de modelos](/console/models#video-models) enumera los modelos de video de xAI y sus precios. La [lista de modelos actualizada](/console/api/models#inference-model-lists) devuelve todos los modelos de video y su entrada `api`.
 
 ## Autenticación
 
@@ -57,7 +57,7 @@ La API Grok Imagine de xAI ejecuta un trabajo e informa de su progreso hasta que
 
 ```bash
 curl -X POST "https://opencode.ai/inference/xai/v1/videos/generations" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "grok-imagine-video-1.5",
@@ -104,7 +104,7 @@ Grok Imagine Video 1.5 documenta la referencia a video y las referencias de audi
 
 ```bash
 curl "https://opencode.ai/inference/xai/v1/videos/req-9f2c1a8b" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY"
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY"
 ```
 
 La consulta devuelve el propio trabajo, plano y sin estructura envolvente. Mientras el trabajo se ejecuta, informa de un estado y un progreso.
@@ -127,7 +127,7 @@ Un trabajo terminado incluye la URL del video y el número de segundos entregado
   },
   "usage": {
     "cost": 0.84,
-    "opencode": {
+    "lm9-opencode": {
       "billing_source": "balance",
       "list_cost": 0.84,
       "tokens": {
@@ -171,7 +171,7 @@ OpenRouter ejecuta trabajos de Seedance y Veo. Una creación responde con un ID 
 
 ```bash
 curl -X POST "https://opencode.ai/inference/openrouter/api/v1/videos" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "veo-3.1",
@@ -229,7 +229,7 @@ Los fotogramas y las referencias de imagen pueden ser datos en línea o una URL 
 
 ```bash
 curl "https://opencode.ai/inference/openrouter/api/v1/videos/gen-vid-01HZX9Q2R7" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY"
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY"
 ```
 
 Un trabajo en ejecución informa de su estado, y puede informar de un progreso y un detalle de estado.
@@ -254,7 +254,7 @@ Un trabajo completado informa de las URL de contenido del gateway en `unsigned_u
   "expires_at": 1787086400,
   "usage": {
     "cost": 3.2,
-    "opencode": {
+    "lm9-opencode": {
       "billing_source": "balance",
       "list_cost": 3.2,
       "tokens": {
@@ -271,11 +271,11 @@ Un trabajo completado informa de las URL de contenido del gateway en `unsigned_u
 }
 ```
 
-`usage` informa del costo facturado y del mismo bloque `opencode` que el ejemplo de xAI. Descarga una salida con la misma clave. La ruta de contenido devuelve `404` hasta que se liquida el cargo del trabajo, así que reinténtalo cuando la consulta informe de `usage`.
+`usage` informa del costo facturado y del mismo bloque `lm9-opencode` que el ejemplo de xAI. Descarga una salida con la misma clave. La ruta de contenido devuelve `404` hasta que se liquida el cargo del trabajo, así que reinténtalo cuando la consulta informe de `usage`.
 
 ```bash
 curl -L "$CONTENT_URL" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -o clip.mp4
 ```
 
@@ -301,7 +301,7 @@ Gemini Omni usa la API de tareas Interactions. Una creación lanza una interacci
 
 ```bash
 curl -X POST "https://opencode.ai/inference/google/v1beta/interactions" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gemini-omni-1.2-flash",
@@ -350,7 +350,7 @@ El gateway fuerza `background: true` y `store: true` y nunca sirve un trabajo de
 
 ```bash
 curl "https://opencode.ai/inference/google/v1beta/interactions/v1_ChdhcDcyYXFYWkRKLXN6N0lQdktTNTRRYx" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY"
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY"
 ```
 
 Una consulta responde con la interacción nativa. Una interacción completada incluye su video en un paso `model_output`.
@@ -381,7 +381,7 @@ Una consulta responde con la interacción nativa. Una interacción completada in
     "total_thought_tokens": 1223,
     "output_tokens_by_modality": [{ "modality": "video", "tokens": 23168 }],
     "cost": 0.29,
-    "opencode": {
+    "lm9-opencode": {
       "billing_source": "balance",
       "list_cost": 0.29,
       "tokens": {
@@ -397,7 +397,7 @@ Una consulta responde con la interacción nativa. Una interacción completada in
 }
 ```
 
-Una consulta tras la liquidación añade `cost` y `opencode` a `usage`. `opencode.tokens` es cero en un trabajo de video, y los recuentos de tokens del propio modelo aparecen más arriba. Decodifica `steps[].content[].data` desde base64 y conserva el `mime_type`.
+Una consulta tras la liquidación añade `cost` y `lm9-opencode` a `usage`. `opencode.tokens` es cero en un trabajo de video, y los recuentos de tokens del propio modelo aparecen más arriba. Decodifica `steps[].content[].data` desde base64 y conserva el `mime_type`.
 
 ```ts
 import { writeFile } from "node:fs/promises"
@@ -431,7 +431,7 @@ Cancela una interacción en ejecución con un POST. La respuesta es un objeto va
 
 ```bash
 curl -X POST "https://opencode.ai/inference/google/v1beta/interactions/v1_ChdhcDcyYXFYWkRKLXN6N0lQdktTNTRRYx/cancel" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY"
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY"
 ```
 
 ```json
@@ -483,5 +483,5 @@ Un trabajo que falla después de crearse no es un error HTTP. Su consulta poster
 
 - El [catálogo de modelos](/console/models#video-models) enumera los modelos de video de xAI y sus precios.
 - La [lista de modelos actualizada](/console/api/models#inference-model-lists) devuelve todos los modelos de video y su entrada `api`.
-- La [API de inferencia](/console/api/inference) cubre la autenticación y los campos compartidos `cost` y `opencode`.
+- La [API de inferencia](/console/api/inference) cubre la autenticación y los campos compartidos `cost` y `lm9-opencode`.
 - La [API de imágenes](/console/api/images) cubre las solicitudes de imagen síncronas.

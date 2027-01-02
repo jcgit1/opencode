@@ -6,9 +6,9 @@ description: "프롬프트 사이에 멈춰 있는 동안 세션의 제공자 �
 세션 워밍은 프롬프트 사이에 멈춰 있는 동안 제공자 측 프롬프트 캐시나 기타 수명이 짧은 상태를 보존하기 위해
 주기적으로 모델 요청을 보냅니다. 기본적으로 비활성화되어 있습니다.
 
-[OpenCode 구성 파일](/config) 중 원하는 곳에서 워밍을 활성화하세요.
+[LM9 OpenCode 구성 파일](/config) 중 원하는 곳에서 워밍을 활성화하세요.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "warming": true,
@@ -21,7 +21,7 @@ description: "프롬프트 사이에 멈춰 있는 동안 세션의 제공자 �
 
 객체 형식으로 워밍 프롬프트, 유휴 간격, 워밍이 유지되는 기간을 변경하세요.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "warming": {
@@ -40,7 +40,7 @@ description: "프롬프트 사이에 멈춰 있는 동안 세션의 제공자 �
 
 생략한 객체 필드는 기본값을 유지합니다. 예를 들어 다음은 간격만 바꿉니다.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "warming": {
     "interval": "2 minutes",
@@ -54,7 +54,7 @@ description: "프롬프트 사이에 멈춰 있는 동안 세션의 제공자 �
 [`cache.ttl`](/models#cache-lifetime) 설정의 90%를 사용하므로 `"5m"` 캐시는 4.5분마다 워밍합니다.
 `cache.ttl`이 없는 모델은 4분마다 워밍합니다.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "warming": { "duration": "2 hours" },
   "providers": {
@@ -71,7 +71,7 @@ description: "프롬프트 사이에 멈춰 있는 동안 세션의 제공자 �
 `warming`과 같은 값을 받고 이를 재정의하며, `prompt`는 받지 않습니다. 모델 설정은 제공자 설정을
 재정의합니다.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "providers": {
     "anthropic": {
@@ -93,7 +93,7 @@ description: "프롬프트 사이에 멈춰 있는 동안 세션의 제공자 �
 `interval`과 `duration`은 기간 문자열을 받습니다. 둘 다 0보다 큰 유한 값으로 해석되어야 하고 `interval`은
 `duration`보다 짧아야 합니다. 그렇지 않으면 OpenCode는 워밍을 건너뛰고 경고를 기록합니다.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "warming": {
     "interval": "30 seconds",
@@ -184,7 +184,7 @@ OpenCode는 압축을 포함한 모델 요청이 실행 중일 때 워밍 요청
 `warming`을 `false`로 설정하면 명시적으로 비활성화됩니다. 필드를 생략해도 워밍은 비활성 상태로 유지됩니다.
 
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "warming": false,
 }

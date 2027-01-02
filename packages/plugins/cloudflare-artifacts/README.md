@@ -1,6 +1,6 @@
 # Cloudflare artifacts
 
-An opt-in OpenCode plugin that publishes artifacts to Cloudflare Workers: static sites, single-page apps, and apps with a server, D1, KV, R2 and Cron Triggers. Each artifact gets its own Worker at `https://<worker>.<subdomain>.workers.dev`. Every artifact is public.
+An opt-in LM9 OpenCode plugin that publishes artifacts to Cloudflare Workers: static sites, single-page apps, and apps with a server, D1, KV, R2 and Cron Triggers. Each artifact gets its own Worker at `https://<worker>.<subdomain>.workers.dev`. Every artifact is public.
 
 ## Install
 
@@ -21,7 +21,7 @@ Artifacts need `"experimental": { "artifacts": true }`. The provider registers o
 }
 ```
 
-The token needs Workers Scripts, D1, Workers KV Storage and Workers R2 Storage edit permissions, and the account needs a workers.dev subdomain. `prefix` (default `opencode`) starts the name of every Worker, database, namespace and bucket the provider creates.
+The token needs Workers Scripts, D1, Workers KV Storage and Workers R2 Storage edit permissions, and the account needs a workers.dev subdomain. `prefix` (default `lm9-opencode`) starts the name of every Worker, database, namespace and bucket the provider creates.
 
 ## What it deploys
 
@@ -33,7 +33,7 @@ A folder without `artifact.json` is uploaded as static assets. With `artifact.js
 - `migrations` are applied before the new Worker uploads, each file atomically and once, recorded in `d1_migrations` the way `wrangler d1 migrations apply` does. A failed upload leaves the old Worker serving the migrated database, so migrations must be ones the old code tolerates.
 - `crons` become native Cron Triggers. A cron with a `path` sends a request to that path inside the Worker. Only the trigger reaches it: from outside, the path answers 404 whatever its case, encoding or trailing slash.
 
-Secrets stay out of OpenCode. Set them with `npx wrangler secret put <NAME> --name <worker>`; every upload keeps them.
+Secrets stay out of LM9 OpenCode. Set them with `npx wrangler secret put <NAME> --name <worker>`; every upload keeps them.
 
 Deleting an artifact deletes its Worker. Its D1 databases, KV namespaces and R2 buckets stay in the account.
 
@@ -41,4 +41,4 @@ Deleting an artifact deletes its Worker. Its D1 databases, KV namespaces and R2 
 
 `bun run test` runs the provider against an in-process fake of Cloudflare's API, including the conformance suite in `packages/core/test/lib/artifact-conformance.ts`.
 
-`bun run test:live` runs the same suite, a runtime check of every binding, the cron path and an out-of-band secret against a real account. Set `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. Everything it creates is named `opencode-artifacts-test*`, and it deletes all of it afterwards, then lists the account to confirm.
+`bun run test:live` runs the same suite, a runtime check of every binding, the cron path and an out-of-band secret against a real account. Set `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. Everything it creates is named `lm9-opencode-artifacts-test*`, and it deletes all of it afterwards, then lists the account to confirm.

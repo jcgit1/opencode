@@ -3,25 +3,25 @@ import { stat } from "node:fs/promises"
 import path from "node:path"
 import { Deferred, Duration, Effect, Exit, Fiber, Layer, PlatformError, Tracer } from "effect"
 import { TestClock } from "effect/testing"
-import { Config } from "@opencode/core/config"
-import { Document, Info } from "@opencode/schema/config"
-import { ConfigToolOutput } from "@opencode/schema/config/tool-output"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { EnvironmentHost } from "@opencode/core/environment/host"
-import { Environment, EnvironmentDriver, makeMemoryDriver } from "@opencode/core/environment/index"
-import { EnvironmentPath } from "@opencode/core/environment/path"
-import { FileAccess } from "@opencode/core/file-access"
-import { Flag } from "@opencode/core/flag"
-import { Location } from "@opencode/core/location"
-import { Machine } from "@opencode/core/machine/index"
-import { PersistentPty } from "@opencode/core/persistent-pty"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Shell } from "@opencode/core/shell"
-import { ShellCapture } from "@opencode/core/shell/capture"
-import { Workspace } from "@opencode/core/workspace"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { FSUtil } from "@opencode/util/fs-util"
-import { Global } from "@opencode/util/global"
+import { Config } from "@lm9opencode/core/config"
+import { Document, Info } from "@lm9opencode/schema/config"
+import { ConfigToolOutput } from "@lm9opencode/schema/config/tool-output"
+import { AppNodeBuilder } from "@lm9opencode/core/effect/app-node-builder"
+import { EnvironmentHost } from "@lm9opencode/core/environment/host"
+import { Environment, EnvironmentDriver, makeMemoryDriver } from "@lm9opencode/core/environment/index"
+import { EnvironmentPath } from "@lm9opencode/core/environment/path"
+import { FileAccess } from "@lm9opencode/core/file-access"
+import { Flag } from "@lm9opencode/core/flag"
+import { Location } from "@lm9opencode/core/location"
+import { Machine } from "@lm9opencode/core/machine/index"
+import { PersistentPty } from "@lm9opencode/core/persistent-pty"
+import { AbsolutePath } from "@lm9opencode/core/schema"
+import { Shell } from "@lm9opencode/core/shell"
+import { ShellCapture } from "@lm9opencode/core/shell/capture"
+import { Workspace } from "@lm9opencode/core/workspace"
+import { LayerNode } from "@lm9opencode/util/effect/layer-node"
+import { FSUtil } from "@lm9opencode/util/fs-util"
+import { Global } from "@lm9opencode/util/global"
 import { hostEnvironmentLayer } from "./fixture/environment"
 import { tempGlobalLayer } from "./fixture/global"
 import { location, tempLocationLayer } from "./fixture/location"
@@ -350,8 +350,8 @@ describe("Shell unified lifecycle and remote output capture", () => {
 
         const createSpan = spans.find((span) => span.name === "Shell.create")
         const getSpan = spans.find((span) => span.name === "Shell.get")
-        expect(createSpan?.attributes.get("opencode.shell.background")).toBe(true)
-        expect(getSpan?.attributes.get("opencode.shell.background")).toBe(true)
+        expect(createSpan?.attributes.get("lm9-opencode.shell.background")).toBe(true)
+        expect(getSpan?.attributes.get("lm9-opencode.shell.background")).toBe(true)
       }).pipe(Effect.provide(shellLayer()), Effect.withTracer(tracer))
     }),
   )
@@ -367,7 +367,7 @@ describe("Shell unified lifecycle and remote output capture", () => {
       yield* Effect.gen(function* () {
         const shell = yield* Shell.Service
         const info = yield* shell.create({ command: "echo ok", cwd: "C:\\repo", environment: env })
-        const expected = `C:\\Users\\dev\\AppData\\Local\\Temp\\opencode-shell\\${info.id}.out`
+        const expected = `C:\\Users\\dev\\AppData\\Local\\Temp\\lm9-opencode-shell\\${info.id}.out`
         expect(info.file).toBe(EnvironmentPath.format(env.id, expected))
         expect(EnvironmentPath.parse(info.file)).toEqual({ environment: env.id, path: expected })
       }).pipe(Effect.provide(shellLayer()))
@@ -388,19 +388,19 @@ describe("Shell unified lifecycle and remote output capture", () => {
         const posixCwd = yield* shell.create({ command: "echo posix", cwd: "/repo", environment: env })
         expect(EnvironmentPath.parse(posixCwd.file)).toEqual({
           environment: env.id,
-          path: `C:\\opencode-shell-${loc.project.id}\\${posixCwd.id}.out`,
+          path: `C:\\lm9-opencode-shell-${loc.project.id}\\${posixCwd.id}.out`,
         })
 
         const driveRelative = yield* shell.create({ command: "echo rel", cwd: "C:sub", environment: env })
         expect(EnvironmentPath.parse(driveRelative.file)).toEqual({
           environment: env.id,
-          path: `C:\\opencode-shell-${loc.project.id}\\${driveRelative.id}.out`,
+          path: `C:\\lm9-opencode-shell-${loc.project.id}\\${driveRelative.id}.out`,
         })
 
         const driveRoot = yield* shell.create({ command: "echo d", cwd: "D:\\work", environment: env })
         expect(EnvironmentPath.parse(driveRoot.file)).toEqual({
           environment: env.id,
-          path: `D:\\opencode-shell-${loc.project.id}\\${driveRoot.id}.out`,
+          path: `D:\\lm9-opencode-shell-${loc.project.id}\\${driveRoot.id}.out`,
         })
       }).pipe(Effect.provide(shellLayer()))
     }),
@@ -1019,7 +1019,7 @@ describe("Shell worker-owned remote output files", () => {
 
         const res = yield* shell.result(info)
         expect(res.capture?.output).toContain(
-          `[output file ${info.file} stopped early: worker went offline before its output could be read: worker sent a first message this server can't read; update opencode-worker on that machine]`,
+          `[output file ${info.file} stopped early: worker went offline before its output could be read: worker sent a first message this server can't read; update lm9-opencode-worker on that machine]`,
         )
       }).pipe(Effect.provide(shellLayer()))
     }),

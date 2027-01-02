@@ -21,14 +21,14 @@ export function renderLlmsTxt(site: URL, set: DocsSet = latestDocs, navigation: 
   return [
     ...(set.id === "latest"
       ? [
-          "# OpenCode V2 Documentation",
+          "# LM9 OpenCode V2 Documentation",
           "",
-          "> Official documentation for using, configuring, and building with OpenCode V2.",
+          "> Official documentation for using, configuring, and building with LM9 OpenCode V2.",
         ]
       : [
-          "# OpenCode V1 Documentation",
+          "# LM9 OpenCode V1 Documentation",
           "",
-          "> Documentation for OpenCode V1. The latest docs, for OpenCode V2, are at https://opencode.ai/docs/llms.txt.",
+          "> Documentation for LM9 OpenCode V1. The latest docs, for LM9 OpenCode V2, are at https://opencode.ai/docs/llms.txt.",
         ]),
     "",
     ...sections,

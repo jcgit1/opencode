@@ -6,7 +6,7 @@ use std::fmt::Write as _;
 
 use serde_json::Value;
 
-/// The year range `opencode_util::time::Date` accepts: outside it the TUI shows `Invalid Date`
+/// The year range `lm9_opencode_util::time::Date` accepts: outside it the TUI shows `Invalid Date`
 /// and falls back to epoch 0 for a missing title.
 const MIN_YEAR: i32 = (i32::MIN >> 13) + 1;
 const MAX_YEAR: i32 = (i32::MAX >> 13) - 1;

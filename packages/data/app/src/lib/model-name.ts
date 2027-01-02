@@ -1,4 +1,4 @@
-import { HY4_FLASH_SPLIT, statModel } from "@opencode/data-core/domain/model-normalization"
+import { HY4_FLASH_SPLIT, statModel } from "@lm9opencode/data-core/domain/model-normalization"
 
 const glmFlashModel = "glm-5.3-flash"
 

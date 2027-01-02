@@ -1,6 +1,6 @@
-import { Icon } from "@opencode/ui/icon"
-import { IconButton } from "@opencode/ui/icon-button"
-import { Tooltip } from "@opencode/ui/tooltip"
+import { Icon } from "@lm9opencode/ui/icon"
+import { IconButton } from "@lm9opencode/ui/icon-button"
+import { Tooltip } from "@lm9opencode/ui/tooltip"
 import { useI18n } from "../context/i18n"
 import "./preview-controls.css"
 

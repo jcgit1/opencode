@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test"
 import type { LanguageModelV3StreamPart } from "@ai-sdk/provider"
 import type { SDKAssistantMessage, SDKMessage, SDKRateLimitEvent } from "@anthropic-ai/claude-agent-sdk"
-import { AIError } from "@opencode/ai/effect"
-import { ConvertClaudeStream } from "@opencode/core/plugin/provider/claude-agent/language-model/convert-claude-stream"
-import { toSessionError } from "@opencode/core/session/to-session-error"
+import { AIError } from "@lm9opencode/ai/effect"
+import { ConvertClaudeStream } from "@lm9opencode/core/plugin/provider/claude-agent/language-model/convert-claude-stream"
+import { toSessionError } from "@lm9opencode/core/session/to-session-error"
 import { Recorder } from "../lib/recorder"
 
 function assistant() {

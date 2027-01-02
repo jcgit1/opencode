@@ -93,7 +93,7 @@ export default function Embed() {
 
   return (
     <main data-page="embed">
-      <Title>{`${title()} · OpenCode Data`}</Title>
+      <Title>{`${title()} · LM9 OpenCode Data`}</Title>
       <Meta name="robots" content="noindex" />
       <Link rel="alternate" type="application/json+oembed" href={oembed()} title={title()} />
       <Show when={embed().section} fallback={<p data-slot="embed-missing">{i18n.t("share.embed.missing")}</p>}>

@@ -1,8 +1,8 @@
 /** @jsxImportSource @opentui/solid */
-import type { FileDiffInfo, LocationRef } from "@opencode/client"
-import type { Vcs } from "@opencode/schema/vcs"
-import { Plugin } from "@opencode/plugin/tui"
-import type { KeymapCommand, PanelInput, Route } from "@opencode/plugin/tui/context"
+import type { FileDiffInfo, LocationRef } from "@lm9opencode/client"
+import type { Vcs } from "@lm9opencode/schema/vcs"
+import { Plugin } from "@lm9opencode/plugin/tui"
+import type { KeymapCommand, PanelInput, Route } from "@lm9opencode/plugin/tui/context"
 import {
   MouseButton,
   TextAttributes,
@@ -1362,7 +1362,7 @@ function Commands(props: { context: Plugin.Context }) {
 }
 
 export default Plugin.define({
-  id: "opencode.diffs",
+  id: "lm9-opencode.diffs",
   setup(context) {
     context.ui.slot({
       append: "session.panel",

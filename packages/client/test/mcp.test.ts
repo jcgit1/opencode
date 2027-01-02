@@ -17,7 +17,7 @@ afterEach(async () => {
 })
 
 describe("connectClientMcp", () => {
-  test("serves registered tools to the opencode server", async () => {
+  test("serves registered tools to the lm9-opencode server", async () => {
     const server = serve()
     const connection = connectClientMcp({
       url: server.url + "?ticket=t1",
@@ -95,7 +95,7 @@ describe("connectClientMcp", () => {
     expect(socket.opened()).toBe(1)
   })
 
-  test("keeps backing off while the opencode server never initializes", async () => {
+  test("keeps backing off while the lm9-opencode server never initializes", async () => {
     const server = Bun.serve({
       port: 0,
       fetch(request, server) {
@@ -177,7 +177,7 @@ function serve() {
       open(socket) {
         const transport = socketTransport(socket)
         transports.set(socket.data.id, transport)
-        const client = new Client({ name: "opencode", version: "1.0.0" })
+        const client = new Client({ name: "lm9-opencode", version: "1.0.0" })
         const closed = new Promise<void>((resolve) => {
           client.onclose = resolve
         })

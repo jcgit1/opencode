@@ -1,4 +1,4 @@
-const ui = require("@opencode/ui");
+const ui = require("@lm9opencode/ui");
 
 const PANEL = Object.freeze({ w: "full", h: "full", fill: "bg-base" });
 const SCROLL = Object.freeze({ w: "full", grow: 1, minH: 0, scrollY: true });

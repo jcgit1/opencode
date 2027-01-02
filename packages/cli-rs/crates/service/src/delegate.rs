@@ -1,4 +1,4 @@
-//! Commands delegated to `opencode` inherit the arguments, stdio and exit status. Remote access uses the TypeScript
+//! Commands delegated to `lm9-opencode` inherit the arguments, stdio and exit status. Remote access uses the TypeScript
 //! command because it owns the OpenTunnel SDK.
 
 use std::ffi::OsString;
@@ -6,7 +6,7 @@ use std::io;
 use std::path::Path;
 use std::process::{Child, Command, ExitStatus};
 
-use opencode_local::paths::Paths;
+use lm9_opencode_local::paths::Paths;
 
 use crate::ts_command::TsCommand;
 
@@ -16,7 +16,7 @@ pub enum StartError {
     #[error(transparent)]
     Resolve(#[from] crate::ts_command::Error),
     #[error(
-        "Failed to start {program}: {source}. Install opencode or set {var} to the TypeScript opencode binary.",
+        "Failed to start {program}: {source}. Install lm9-opencode or set {var} to the TypeScript lm9-opencode binary.",
         var = TsCommand::VAR
     )]
     Spawn { program: String, source: io::Error },
@@ -39,7 +39,7 @@ pub fn exec(command: &TsCommand, args: impl IntoIterator<Item = OsString>) -> St
     #[cfg(windows)]
     {
         // Children do not inherit the handler, so it can go first and leave no gap before the wait.
-        let _ = opencode_util::win::ignore_interrupts();
+        let _ = lm9_opencode_util::win::ignore_interrupts();
         match process.status() {
             Ok(status) => std::process::exit(exit_code(status)),
             Err(source) => start_error(command, source),
@@ -62,7 +62,7 @@ pub fn spawn(command: &TsCommand, args: impl IntoIterator<Item = OsString>) -> R
     build(command, args).spawn().map_err(|source| start_error(command, source))
 }
 
-/// Starts `opencode service set remote true` in the foreground. The child creates the tunnel, stops the service and
+/// Starts `lm9-opencode service set remote true` in the foreground. The child creates the tunnel, stops the service and
 /// saves the route.
 pub fn enable_remote(command: &TsCommand) -> Result<Child, StartError> {
     spawn(command, ["service", "set", "remote", "true"].map(OsString::from))
@@ -123,14 +123,14 @@ mod tests {
     use super::*;
 
     fn script(dir: &Path, body: &str) -> TsCommand {
-        let path = dir.join("opencode");
+        let path = dir.join("lm9-opencode");
         crate::ts_command::write_script(&path, &format!("#!/bin/sh\n{body}\n"));
         TsCommand::new(path)
     }
 
     #[test]
     fn the_child_gets_the_arguments_and_reports_its_exit_code() {
-        let dir = opencode_util::temp::tempdir().unwrap();
+        let dir = lm9_opencode_util::temp::tempdir().unwrap();
         let log = dir.path().join("args");
         let command = script(dir.path(), &format!("printf '%s\\n' \"$@\" > '{}'\nexit 3", log.display()));
         let status = enable_remote(&command).unwrap().wait().unwrap();
@@ -149,7 +149,7 @@ mod tests {
             "{error}"
         );
         assert!(
-            error.to_string().ends_with("Install opencode or set OPENCODE_TS_BIN to the TypeScript opencode binary.")
+            error.to_string().ends_with("Install lm9-opencode or set LM9_OPENCODE_TS_BIN to the TypeScript lm9-opencode binary.")
         );
         let error = exec(&TsCommand::new("/nonexistent/opencode"), []);
         assert!(error.to_string().starts_with("Failed to start"));
@@ -157,7 +157,7 @@ mod tests {
 
     #[test]
     fn the_tunnel_hostname_needs_a_complete_identity() {
-        let dir = opencode_util::temp::tempdir().unwrap();
+        let dir = lm9_opencode_util::temp::tempdir().unwrap();
         let paths = Paths::from_vars(|name| match name {
             "HOME" => Some(dir.path().into()),
             _ => None,

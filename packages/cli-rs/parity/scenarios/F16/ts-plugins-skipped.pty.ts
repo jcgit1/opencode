@@ -1,6 +1,6 @@
 // FT-10: a server plugin with a TUI part. TS loads that part from the server's list (`serverTuiPlugins`, here the
 // directory `energy` beside `cli.json`, whose command shows in `/plugins` as an active TUI plugin). The JS host is on by
-// default; here `OPENCODE_PLUGIN_JS=0` turns it off, so opencode-native does not load TypeScript TUI plugins,
+// default; here `LM9_OPENCODE_PLUGIN_JS=0` turns it off, so opencode-native does not load TypeScript TUI plugins,
 // says so once in a notice with how to turn it back on, and lists the part as skipped (`F16-typescript-plugins-skipped`).
 // `ts-plugin-loads` is the default.
 import { mkdir, writeFile } from "node:fs/promises"
@@ -23,7 +23,7 @@ const plugin = `export default {
 
 export default definePty({
   args: [],
-  env: { OPENCODE_PLUGIN_JS: "0" },
+  env: { LM9_OPENCODE_PLUGIN_JS: "0" },
   cols: 120,
   rows: 30,
   server: {
@@ -46,7 +46,7 @@ export default definePty({
     ],
   },
   setup: async (root) => {
-    const config = path.join(root, "home/.config/opencode")
+    const config = path.join(root, "home/.config/lm9-opencode")
     await mkdir(path.join(config, "energy"), { recursive: true })
     await writeFile(path.join(config, "energy/tui.ts"), plugin)
     const cli = { experimental: { "new-designs": true }, animations: false, debug: { devtools: false } }

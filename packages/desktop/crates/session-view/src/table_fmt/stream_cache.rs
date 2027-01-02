@@ -10,7 +10,7 @@
 
 use std::cell::{Cell, RefCell};
 
-use opencode_ui::readability::table_look;
+use lm9_opencode_ui::readability::table_look;
 
 use super::active_stream::{ActiveStream, MAX_SLOT_BYTES, PrefixCheck};
 use super::{

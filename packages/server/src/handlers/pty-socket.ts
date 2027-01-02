@@ -1,4 +1,4 @@
-import { LocationLifecycle } from "@opencode/core/location-lifecycle"
+import { LocationLifecycle } from "@lm9opencode/core/location-lifecycle"
 import { Duration, Effect, Option, Queue } from "effect"
 import { Socket } from "effect/socket"
 

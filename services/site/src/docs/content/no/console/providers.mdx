@@ -1,6 +1,6 @@
 ---
 title: "Console-leverandører"
-description: "Koble dine egne modellleverandørkontoer til et OpenCode Console-arbeidsområde og velg hvilke modeller medlemmene kan bruke."
+description: "Koble dine egne modellleverandørkontoer til et LM9 OpenCode Console-arbeidsområde og velg hvilke modeller medlemmene kan bruke."
 ---
 
 Koble til leverandørkontoer du allerede betaler for, som Anthropic, OpenAI eller AWS Bedrock, og del modellene deres
@@ -8,7 +8,7 @@ med alle i arbeidsområdet. Console lagrer tilgangsopplysningene og gir tilgang 
 bruker modellene uten å se leverandørnøkkelen. Den samme gatewayen er tilgjengelig for dine egne verktøy gjennom
 [API-et for leverandører](/console/api/providers).
 
-Eiere og administratorer administrerer leverandører fra fanen **Providers**. Medlemmene får de aktiverte modellene i OpenCode etter
+Eiere og administratorer administrerer leverandører fra fanen **Providers**. Medlemmene får de aktiverte modellene i LM9 OpenCode etter
 å ha kjørt `/connect`.
 
 ## Koble til en leverandør
@@ -83,7 +83,7 @@ Legg til et **Context**-nivå når en modell koster mer over en viss kontekstst�
 Klikk **Add Model** for å legge til en modell katalogen ikke inneholder, med **Display name** og **Model ID**. Bruk
 **⋯ › Duplicate...** på en eksisterende modell for å starte fra innstillingene dens.
 
-## OpenCode-modeller
+## LM9 OpenCode-modeller
 
 Fanen **Models** administrerer [modellene](/console/models) Console tilbyr, som betales fra arbeidsområdets kreditter. Den
 fungerer som en leverandørside:
@@ -94,7 +94,7 @@ fungerer som en leverandørside:
 
 Slå av hele leverandøren fra **⋯ › Disable** for å bruke bare dine egne leverandører.
 
-## Bruk i OpenCode
+## Bruk i LM9 OpenCode
 
 Medlemmene kjører `/connect` og velger arbeidsområdet. Hver aktiverte leverandør vises som arbeidsområdenavnet etterfulgt av
 leverandørnavnet, og `/models` lister opp de aktiverte modellene.
@@ -103,7 +103,7 @@ leverandørnavnet, og `/models` lister opp de aktiverte modellene.
 Acme Inc. / Anthropic
 ```
 
-Slå på **Managed providers only** i **Settings › General** for å begrense OpenCode til arbeidsområdets leverandører for
+Slå på **Managed providers only** i **Settings › General** for å begrense LM9 OpenCode til arbeidsområdets leverandører for
 alle.
 
 ## Send identitet
@@ -131,7 +131,7 @@ Headeren er et JWT som Console signerer for hver forespørsel.
 | Felt         | Verdi                                            |
 | ------------ | ------------------------------------------------ |
 | `alg`        | `ES256`                                          |
-| `typ`        | `opencode-actor+jwt`                             |
+| `typ`        | `lm9-opencode-actor+jwt`                             |
 | `iss`        | `https://opencode.ai/inference`                  |
 | `aud`        | Leverandørens basis-URL uten etterfølgende skråstreker |
 | `iat`, `exp` | `exp` er 120 sekunder etter `iat`                |
@@ -180,7 +180,7 @@ export async function sender(request: Request) {
     issuer: "https://opencode.ai/inference",
     audience: "https://llm.example.com/v1",
     algorithms: ["ES256"],
-    typ: "opencode-actor+jwt",
+    typ: "lm9-opencode-actor+jwt",
     maxTokenAge: "120s",
     clockTolerance: "5s",
   })
@@ -208,4 +208,4 @@ Hvis du vil bytte nøkkel, klikker du på tilgangsopplysningene på leverandørs
 Leverandøren fakturerer deg for tokens; Console trekker ikke kreditter for dem. Console registrerer fortsatt hver forespørsel og
 kostnaden ved hjelp av modellens priser, så bruksrapporter og [budsjetter](/console/budgets) inkluderer den.
 
-Bruk [API-et for leverandører](/console/api/providers) hvis du vil kalle leverandøren fra egne verktøy i stedet for OpenCode.
+Bruk [API-et for leverandører](/console/api/providers) hvis du vil kalle leverandøren fra egne verktøy i stedet for LM9 OpenCode.

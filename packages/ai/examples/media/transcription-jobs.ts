@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url"
-import { AI, AIError } from "@opencode/ai"
-import { assemblyai } from "@opencode/ai/providers"
+import { AI, AIError } from "@lm9opencode/ai"
+import { assemblyai } from "@lm9opencode/ai/providers"
 
 export async function main(fetch?: typeof globalThis.fetch) {
   const ai = AI.make({ fetch })

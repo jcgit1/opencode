@@ -1,5 +1,5 @@
-import type { OpenCodeEvent } from "@opencode/client"
-import type { SelectedEvent, SubscribeOptions } from "@opencode/client/promise/api"
+import type { OpenCodeEvent } from "@lm9opencode/client"
+import type { SelectedEvent, SubscribeOptions } from "@lm9opencode/client/promise/api"
 
 // Space events go only to event stream subscribers of their space, never to plugins.
 type EventType = Exclude<OpenCodeEvent["type"], "server.connected" | `experimental.space.${string}`>

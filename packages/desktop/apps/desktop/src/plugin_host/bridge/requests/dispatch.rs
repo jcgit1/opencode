@@ -1,7 +1,7 @@
 use std::cell::RefCell;
 
-use opencode_kernel::AppFeedback;
-use opencode_plugin_runtime::js::{Completer, Data, map};
+use lm9_opencode_kernel::AppFeedback;
+use lm9_opencode_plugin_runtime::js::{Completer, Data, map};
 use rune::Tx;
 
 use super::panels::{
@@ -15,7 +15,7 @@ use crate::plugin_host::{OpenDialog, Overlay, project_request, services};
 
 fn open_draft_with_prompt(
     app: &mut App,
-    switch_to: Option<&opencode_kit::servers::ServerKey>,
+    switch_to: Option<&lm9_opencode_kit::servers::ServerKey>,
     directory: String,
     prompt: String,
     tx: &mut Tx,
@@ -57,7 +57,7 @@ pub(super) fn apply(app: &mut App, plugin: &std::rc::Rc<str>, request: Request, 
             let quiet = background || !is_foreground;
             let target_pane = pane.map(resolved_session_pane);
             let run_open = |app: &mut App| {
-                use opencode_plugin_spec::OpenPanelMode as M;
+                use lm9_opencode_plugin_spec::OpenPanelMode as M;
                 let open_it = |app: &mut App| match mode.unwrap_or_default() {
                     M::Select => crate::panels::show_side_tab(app, &sid, &key, target_pane),
                     m if background => append_panel_in_background(app, &sid, &key, target_pane, m == M::Preview),
@@ -230,7 +230,7 @@ pub(super) fn apply(app: &mut App, plugin: &std::rc::Rc<str>, request: Request, 
             let is_standard = app.plugins.listed().any(|(_, p)| {
                 p.half.id == *plugin
                     && p.half.contribs.borrow().dialogs.iter().any(|c| {
-                        c.spec.id == id && c.spec.layer == Some(opencode_plugin_spec::DialogLayer::Standard)
+                        c.spec.id == id && c.spec.layer == Some(lm9_opencode_plugin_spec::DialogLayer::Standard)
                     })
             });
             let (target_overlay, other_overlay) = if is_standard {
@@ -238,9 +238,9 @@ pub(super) fn apply(app: &mut App, plugin: &std::rc::Rc<str>, request: Request, 
             } else {
                 ("plugin.dialog", "plugin.dialog.standard")
             };
-            let _ = app.kernel.step_overlay(opencode_kernel::OverlayEvent::Close(other_overlay));
+            let _ = app.kernel.step_overlay(lm9_opencode_kernel::OverlayEvent::Close(other_overlay));
             app.plugins.dialog = Some(OpenDialog { plugin: plugin.clone(), id, data });
-            opencode_kernel::AppOverlays::on_overlay_opened(app, target_overlay, return_focus);
+            lm9_opencode_kernel::AppOverlays::on_overlay_opened(app, target_overlay, return_focus);
         }
         // Only the drawer kind view of this plugin that the More drawer shows opens one.
         Request::DrawerView { title, data } => {
@@ -337,7 +337,7 @@ pub(super) fn apply(app: &mut App, plugin: &std::rc::Rc<str>, request: Request, 
             (Some(key), _) => crate::plugin_host::connect_server(app, key, tx),
             // Session details' Automations list opens the page on one automation.
             (None, Some(input)) if id == "automations.open" => crate::automations::open_by_id(app, &input, tx),
-            // Signed-out Usage dialog opens the Connect dialog straight to OpenCode.
+            // Signed-out Usage dialog opens the Connect dialog straight to LM9 OpenCode.
             (None, Some(input)) if id == "provider.connect" && app.plugins.is_builtin_or_override_plugin(plugin) => {
                 let from_settings = app.settings_open();
                 app.open_connect(Some(&input), from_settings, tx);
@@ -370,10 +370,10 @@ pub(super) fn apply(app: &mut App, plugin: &std::rc::Rc<str>, request: Request, 
             if !browser_policy::is_safe_os_external_url(trimmed) {
                 if browser_policy::classify_app_link(trimmed, browser_policy::AppSchemeSource::Conversation).is_some() {
                     tx.copy(trimmed.to_owned());
-                    app.toast_say(opencode_i18n::t!("common.copied").to_owned(), String::new());
+                    app.toast_say(lm9_opencode_i18n::t!("common.copied").to_owned(), String::new());
                 }
             } else if is_http && !app.external_url_allowed_for_session(app.active_session_id(), trimmed) {
-                app.toast_fail(opencode_i18n::t!("rune.browser.menu.pageUnavailable").to_owned(), String::new());
+                app.toast_fail(lm9_opencode_i18n::t!("rune.browser.menu.pageUnavailable").to_owned(), String::new());
             } else {
                 crate::open_in::open_external(tx, trimmed);
             }
@@ -429,19 +429,19 @@ pub(super) fn apply(app: &mut App, plugin: &std::rc::Rc<str>, request: Request, 
         }
         Request::Notify(req) => crate::plugin_host::services::notifications::deliver(app, plugin, req),
         Request::Menu { anchor, mut menu, done } => {
-            // `ServerRowItems` (`packages/app/src/servers/registry/row-items.tsx:24-33`, `opencode#67520`):
+            // `ServerRowItems` (`packages/app/src/servers/registry/row-items.tsx:24-33`, `lm9-opencode#67520`):
             // plugin server rows (WSL, SSH) also offer Show/Hide in their Settings › Servers row menu.
             let server_row_key = match &anchor {
                 crate::popup::PopupAnchor::Key(k) => [("wsl-row-menu-", "wsl"), ("ssh-row-menu-", "ssh")]
                     .into_iter()
-                    .find_map(|(pfx, kind)| k.strip_prefix(pfx).map(|id| opencode_kit::servers::ServerKey::new(format!("{kind}:{id}")))),
+                    .find_map(|(pfx, kind)| k.strip_prefix(pfx).map(|id| lm9_opencode_kit::servers::ServerKey::new(format!("{kind}:{id}")))),
                 _ => None,
             };
             if let Some(ref key) = server_row_key {
                 if crate::servers::registry::is_hidden(app, key) {
-                    menu = menu.item(crate::popup::Item::new("__host:server.show", opencode_i18n::t!("server.menu.show")));
+                    menu = menu.item(crate::popup::Item::new("__host:server.show", lm9_opencode_i18n::t!("server.menu.show")));
                 } else if crate::servers::registry::can_hide(app, key) {
-                    menu = menu.item(crate::popup::Item::new("__host:server.hide", opencode_i18n::t!("server.menu.hide")));
+                    menu = menu.item(crate::popup::Item::new("__host:server.hide", lm9_opencode_i18n::t!("server.menu.hide")));
                 }
             }
             let done = RefCell::new(Some(done));

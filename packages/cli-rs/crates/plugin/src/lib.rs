@@ -1,4 +1,4 @@
-//! The plugin registry activates plugins, resolves slot claims and routes calls through `opencode-plugin-abi`.
+//! The plugin registry activates plugins, resolves slot claims and routes calls through `lm9-opencode-plugin-abi`.
 
 mod activation;
 pub mod behave;
@@ -36,9 +36,9 @@ pub mod script;
 pub mod slot;
 pub mod source;
 
-/// Generated TypeScript declarations for `opencode:plugin` (`script/gen/plugin-types-ts.ts`).
+/// Generated TypeScript declarations for `lm9-opencode:plugin` (`script/gen/plugin-types-ts.ts`).
 pub const SCRIPT_TYPES: &str = include_str!("script/opencode-plugin.d.ts");
-/// Psychoscript's ambient global library, used with `noLib: true`: the opencode-carrier-0.2 build's `GLOBALS_DTS`,
+/// Psychoscript's ambient global library, used with `noLib: true`: the lm9-opencode-carrier-0.2 build's `GLOBALS_DTS`,
 /// vendored, which a test holds to `psychoscript::global_names()`.
 #[cfg(script)]
 pub const SCRIPT_GLOBALS: &str = include_str!("script/psychoscript.d.ts");
@@ -53,17 +53,17 @@ use std::rc::{Rc, Weak};
 use std::sync::Arc;
 
 use activation::{Activation, Drawn};
-pub use opencode_plugin_abi as abi;
-use opencode_plugin_abi::types::kinds::EventKinds;
-use opencode_tui_ui::dialog::DialogKeymap;
-use opencode_tui_ui::keymap::{Bind, Slash, TuiCommand};
-use opencode_tui_ui::markdown::{CodeBlockDraws, CodeBlockRenderers};
-use opencode_tui_ui::theme::Theme;
+pub use lm9_opencode_plugin_abi as abi;
+use lm9_opencode_plugin_abi::types::kinds::EventKinds;
+use lm9_opencode_tui_ui::dialog::DialogKeymap;
+use lm9_opencode_tui_ui::keymap::{Bind, Slash, TuiCommand};
+use lm9_opencode_tui_ui::markdown::{CodeBlockDraws, CodeBlockRenderers};
+use lm9_opencode_tui_ui::theme::Theme;
 use opentui::keymap::{Condition, Disposer};
 use opentui::prelude::*;
 use opentui::widget::CodeBlock;
 
-/// Whether a switch such as `OPENCODE_PLUGIN_JS` or `OPENCODE_PLUGIN_SCRIPT`, as `value`,
+/// Whether a switch such as `LM9_OPENCODE_PLUGIN_JS` or `LM9_OPENCODE_PLUGIN_SCRIPT`, as `value`,
 /// turns its plugins off: `0`, `false` or `off`, in any case. Unset, empty or anything else leaves them on.
 pub fn turned_off(value: Option<&std::ffi::OsStr>) -> bool {
     value.and_then(|value| value.to_str()).is_some_and(|value| {
@@ -220,7 +220,7 @@ pub trait Host: 'static {
     /// Sets the terminal title ([`abi::Host::set_title`]). Called outside every plugin callback.
     fn set_title(&self, title: &str) {
         // A title OpenTUI refuses would end the app.
-        self.app().set_title(&opencode_tui_ui::terminal_title(title));
+        self.app().set_title(&lm9_opencode_tui_ui::terminal_title(title));
     }
     /// Selects theme `name`, once [`Staged::theme_known`] allowed it ([`abi::Host::set_theme`]). Called outside every plugin
     /// callback.
@@ -237,9 +237,9 @@ pub trait Host: 'static {
     /// The widget of an [`abi::Node::Markdown`]. By default, Markdown in the page theme without plugin fences.
     fn markdown(&self, text: &str) -> opentui::widget::Markdown {
         let theme = self.theme();
-        let syntax = opencode_tui_ui::code::syntax_theme(&theme);
+        let syntax = lm9_opencode_tui_ui::code::syntax_theme(&theme);
         let renderers = CodeBlockRenderers::default();
-        let markdown = opencode_tui_ui::markdown::view(self.app(), &theme, &syntax, &renderers, true, false);
+        let markdown = lm9_opencode_tui_ui::markdown::view(self.app(), &theme, &syntax, &renderers, true, false);
         markdown.set_markdown(text)
     }
 
@@ -1771,7 +1771,7 @@ impl Staged {
     /// Whether [`abi::Host::install_theme`] installs `theme` as `name`: a name that is a plain file name, and a theme
     /// document (one the TUI's theme catalog would keep). One it installs is staged.
     pub(crate) fn install_theme(&mut self, name: &str, theme: &serde_json::Value) -> bool {
-        let valid = theme_file_name(name) && opencode_tui_ui::theme::is_theme_source(theme);
+        let valid = theme_file_name(name) && lm9_opencode_tui_ui::theme::is_theme_source(theme);
         if !valid {
             log::warn!("a plugin installs a theme that is not one, or not as a plain file name: {name:?}");
         } else if !self.themes.iter().any(|known| known == name) {
@@ -2528,33 +2528,33 @@ impl Entry {
 }
 
 /// Reason a configured script plugin is listed but not loaded.
-pub const SKIPPED: &str = "TypeScript TUI plugins do not run in opencode-native yet";
+pub const SKIPPED: &str = "TypeScript TUI plugins do not run in lm9-opencode-native yet";
 /// Why a TypeScript plugin directory the JS host found no TUI module in is not loaded, before what its resolution
 /// said.
 pub const NO_TUI_MODULE: &str = "it has no TUI module";
-pub const SKIPPED_JS_OFF: &str = "TypeScript TUI plugins run on the JS host, which OPENCODE_PLUGIN_JS turns off: unset it to turn the JS host back on";
+pub const SKIPPED_JS_OFF: &str = "TypeScript TUI plugins run on the JS host, which LM9_OPENCODE_PLUGIN_JS turns off: unset it to turn the JS host back on";
 /// Why a TypeScript plugin is not loaded in a build without the `ts` feature, which has no JS host at all (ts-feature).
 pub const SKIPPED_NO_TS: &str =
-    "this build of opencode-native has no TypeScript plugin support (built without the ts feature)";
+    "this build of lm9-opencode-native has no TypeScript plugin support (built without the ts feature)";
 /// Why a Luau plugin directory is not loaded: Luau was removed.
 pub const SKIPPED_NO_LUAU: &str =
     "Luau plugins are gone: port it to a script plugin (https://opencode.ai/docs/plugins)";
 /// Why a script plugin is not loaded in a build without the `script` feature.
 pub const SKIPPED_NO_SCRIPT: &str =
-    "this build of opencode-native has no script plugin support (built without the script feature)";
-/// Why a script plugin is not loaded when `OPENCODE_PLUGIN_SCRIPT` turns script plugins off.
+    "this build of lm9-opencode-native has no script plugin support (built without the script feature)";
+/// Why a script plugin is not loaded when `LM9_OPENCODE_PLUGIN_SCRIPT` turns script plugins off.
 pub const SKIPPED_SCRIPT_OFF: &str =
-    "script plugins are turned off by OPENCODE_PLUGIN_SCRIPT: unset it to turn them back on";
+    "script plugins are turned off by LM9_OPENCODE_PLUGIN_SCRIPT: unset it to turn them back on";
 /// Why a TypeScript plugin is not loaded when no JS host runs: [`SKIPPED_JS_OFF`], or [`SKIPPED_NO_TS`] in a build without
 /// the `ts` feature, which has none to turn on.
 pub const SKIPPED_OFF: &str = if cfg!(feature = "ts") { SKIPPED_JS_OFF } else { SKIPPED_NO_TS };
 /// Why a native plugin library (`plugin.so`, `plugin.dylib`, `plugin.dll`) is not loaded.
-pub const SKIPPED_NATIVE: &str = "opencode-native does not load native plugin libraries";
+pub const SKIPPED_NATIVE: &str = "lm9-opencode-native does not load native plugin libraries";
 /// Why an external plugin is not loaded in a run started with `--no-plugins` ([`loader::Loader::without_plugins`]).
-pub const SKIPPED_NO_PLUGINS: &str = "opencode-native started with --no-plugins, which loads no external plugin";
-/// Why a TypeScript plugin is not loaded when no Bun runs the JS host: neither the local server's opencode binary nor
+pub const SKIPPED_NO_PLUGINS: &str = "lm9-opencode-native started with --no-plugins, which loads no external plugin";
+/// Why a TypeScript plugin is not loaded when no Bun runs the JS host: neither the local server's lm9-opencode binary nor
 /// `bun` on the path.
-pub const SKIPPED_NO_BUN: &str = "TypeScript TUI plugins run on the JS host, which needs Bun: neither the server's opencode nor bun on the path runs it; install Bun 1.4 or newer, or set OPENCODE_BUN to its absolute path";
+pub const SKIPPED_NO_BUN: &str = "TypeScript TUI plugins run on the JS host, which needs Bun: neither the server's lm9-opencode nor bun on the path runs it; install Bun 1.4 or newer, or set LM9_OPENCODE_BUN to its absolute path";
 
 struct Plugin {
     definition: Definition,

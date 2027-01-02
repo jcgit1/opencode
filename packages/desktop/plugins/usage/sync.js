@@ -29,9 +29,9 @@ function create(deps) {
         const map = {};
         for (const m of models) {
             if (
-                m.providerId === "opencode" ||
-                m.providerId === "opencode-go" ||
-                m.integration === "opencode"
+                m.providerId === "lm9-opencode" ||
+                m.providerId === "lm9-opencode-go" ||
+                m.integration === "lm9-opencode"
             ) {
                 let cur = map[m.providerId];
                 if (cur == null) {

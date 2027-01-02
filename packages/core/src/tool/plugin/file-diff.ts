@@ -1,5 +1,5 @@
-import { FileDiff } from "@opencode/schema/file-diff"
-import { LineDiff } from "@opencode/util/line-diff"
+import { FileDiff } from "@lm9opencode/schema/file-diff"
+import { LineDiff } from "@lm9opencode/util/line-diff"
 import { formatPatch, OMIT_HEADERS } from "diff"
 
 export function fileDiff(

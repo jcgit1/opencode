@@ -1,11 +1,11 @@
 export * as GoalPlugin from "./goal.js"
 
-import { AIError, Message } from "@opencode/ai/effect"
-import { define } from "@opencode/plugin/effect/plugin"
-import type { SessionIdleBackground } from "@opencode/plugin/effect/session"
-import { Goal } from "@opencode/schema/goal"
-import { isExactRootFallback } from "@opencode/util/session-title-fallback"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
+import { AIError, Message } from "@lm9opencode/ai/effect"
+import { define } from "@lm9opencode/plugin/effect/plugin"
+import type { SessionIdleBackground } from "@lm9opencode/plugin/effect/session"
+import { Goal } from "@lm9opencode/schema/goal"
+import { isExactRootFallback } from "@lm9opencode/util/session-title-fallback"
+import { makeGlobalNode } from "@lm9opencode/util/effect/app-node"
 import { Cause, Clock, Context, DateTime, Duration, Effect, FiberMap, Layer, Option, Schema, Stream } from "effect"
 import { Database } from "../database/database.js"
 import { KeyedMutex } from "../effect/keyed-mutex.js"
@@ -32,7 +32,7 @@ const boot = () => (processBoot ??= crypto.randomUUID())
 
 // A Session keeps its goal across Locations, each with its own plugin instance, so the lock is shared per host. It is
 // not module-level: hosts that share a JavaScript isolate, such as Durable Objects, must not wait on each other's locks.
-export class Locks extends Context.Service<Locks, KeyedMutex.KeyedMutex<Session.ID>>()("@opencode/GoalPlugin.Locks") {}
+export class Locks extends Context.Service<Locks, KeyedMutex.KeyedMutex<Session.ID>>()("@lm9opencode/GoalPlugin.Locks") {}
 
 export const locksNode = makeGlobalNode({
   service: Locks,
@@ -56,7 +56,7 @@ const decodeVerdict = Schema.decodeUnknownOption(Schema.fromJsonString(Verdict))
 const USAGE = "Usage: /goal <objective> | pause | resume | clear"
 
 export const Plugin = define({
-  id: "opencode.goal",
+  id: "lm9-opencode.goal",
   effect: Effect.fn(function* (ctx) {
     const sessions = yield* Session.Service
     const database = yield* Database.Service

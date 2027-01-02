@@ -1,9 +1,9 @@
 // Lazily loaded controller for browser tab lifecycle, history recording, refusal/failure/reveal
 // notices, panel rendering environment, tab label chrome, extensions toolbar menu, and the
 // `browser.chrome` contract handlers. Keeping these cold handlers out of `init.js` avoids parsing
-// them (and requiring `@opencode/ui`) until a browser tab opens, updates, or renders.
+// them (and requiring `@lm9opencode/ui`) until a browser tab opens, updates, or renders.
 
-const ui = require("@opencode/ui");
+const ui = require("@lm9opencode/ui");
 
 let _address = null;
 function getAddress() {

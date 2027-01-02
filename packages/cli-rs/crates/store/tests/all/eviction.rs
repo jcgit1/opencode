@@ -6,8 +6,8 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use common::*;
 use futures_util::FutureExt;
 use futures_util::future::BoxFuture;
-use opencode_api::generated::*;
-use opencode_store::{Data, Options, SessionStatus};
+use lm9_opencode_api::generated::*;
+use lm9_opencode_store::{Data, Options, SessionStatus};
 use serde_json::json;
 
 fn id(value: &str) -> SessionID {
@@ -224,7 +224,7 @@ async fn evict_and_delete_retire_in_flight_head_read() {
 async fn evict_stops_stale_load_more_from_clearing_replacement() {
     let ((d, s, g, n), t) = (gated(true), id("ses_child"));
     d.message_sync(&t).await.unwrap();
-    let stale = tokio::spawn(d.message_load_more(&t, opencode_store::LoadMore { all: true, ..Default::default() }));
+    let stale = tokio::spawn(d.message_load_more(&t, lm9_opencode_store::LoadMore { all: true, ..Default::default() }));
     s[0].wait().await;
     d.evict(&id("ses_parent"));
     d.message_sync(&t).await.unwrap();

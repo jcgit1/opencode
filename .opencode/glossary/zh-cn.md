@@ -6,9 +6,9 @@
 
 ## Do Not Translate (Locale Additions)
 
-- `OpenCode` (preserve casing in prose; keep `opencode` only when it is part of commands, package names, paths, or code)
-- `OpenCode Zen`
-- `OpenCode CLI`
+- `LM9 OpenCode` (preserve casing in prose; keep `lm9-opencode` only when it is part of commands, package names, paths, or code)
+- `LM9 OpenCode Zen`
+- `LM9 OpenCode CLI`
 - `CLI`, `TUI`, `MCP`, `OAuth`
 - `Model Context Protocol` (prefer the English expansion when introducing `MCP`)
 
@@ -38,5 +38,5 @@ These are preferred terms for docs/UI prose and may evolve.
 
 ## Avoid
 
-- Avoid `opencode` in prose when referring to the product name; use `OpenCode`
+- Avoid `lm9-opencode` in prose when referring to the product name; use `LM9 OpenCode`
 - Avoid mixing alternative terms for the same concept across docs when a preferred term is already established

@@ -1,8 +1,8 @@
 /** @jsxImportSource @opentui/solid */
 import { InputRenderable, TextareaRenderable } from "@opentui/core"
-import type { FormFields, LocationRef, ModelInfo } from "@opencode/client"
+import type { FormFields, LocationRef, ModelInfo } from "@lm9opencode/client"
 import { testRender } from "@opentui/solid"
-import * as Open from "@opencode/util/open"
+import * as Open from "@lm9opencode/util/open"
 import { expect, spyOn, test } from "bun:test"
 import { onMount } from "solid-js"
 import { DialogIntegration } from "../../../src/component/dialog-integration"
@@ -380,29 +380,29 @@ test("asks for a sign-in an integration reports it needs before it has any conne
   expect(frame).not.toContain("✓")
 })
 
-test.each(["console", "go", "zen", "plus", "account"])("search matches OpenCode for %s", async (query) => {
+test.each(["console", "go", "zen", "plus", "account"])("search matches LM9 OpenCode for %s", async (query) => {
   await using fixture = await renderMenu()
   await fixture.app.waitForFrame(
-    (frame) => frame.includes("OpenCode") && fixture.app.renderer.currentFocusedRenderable instanceof InputRenderable,
+    (frame) => frame.includes("LM9 OpenCode") && fixture.app.renderer.currentFocusedRenderable instanceof InputRenderable,
   )
 
   await fixture.app.mockInput.typeText(query)
   const frame = await fixture.app.waitForFrame((frame) => !frame.includes("OpenAI"))
-  expect(frame).toContain("OpenCode")
+  expect(frame).toContain("LM9 OpenCode")
 })
 
-test("marks OpenCode account as recommended in the method picker and links the API key prompt", async () => {
+test("marks LM9 OpenCode account as recommended in the method picker and links the API key prompt", async () => {
   await using fixture = await renderMenu()
   const menu = await fixture.app.waitForFrame(
-    (frame) => frame.includes("OpenCode") && fixture.app.renderer.currentFocusedRenderable instanceof InputRenderable,
+    (frame) => frame.includes("LM9 OpenCode") && fixture.app.renderer.currentFocusedRenderable instanceof InputRenderable,
   )
-  const row = menu.split("\n").find((line) => line.includes("OpenCode"))
+  const row = menu.split("\n").find((line) => line.includes("LM9 OpenCode"))
   expect(row).not.toContain("Recommended")
 
   fixture.app.mockInput.pressEnter()
-  const methods = await fixture.app.waitForFrame((frame) => frame.includes("Connect OpenCode"))
+  const methods = await fixture.app.waitForFrame((frame) => frame.includes("Connect LM9 OpenCode"))
   const methodLines = methods.split("\n")
-  expect(methodLines.find((line) => line.includes("OpenCode account"))).toContain("Recommended")
+  expect(methodLines.find((line) => line.includes("LM9 OpenCode account"))).toContain("Recommended")
   expect(methodLines.find((line) => line.includes("API key (service account)"))).not.toContain("Recommended")
 
   fixture.app.mockInput.pressArrow("down")
@@ -419,10 +419,10 @@ async function renderMenu(integrationID?: string) {
       location: { directory, project: { id: "proj_test", directory, canonical: directory } },
       data: [
         {
-          id: "opencode",
-          name: "OpenCode",
+          id: "lm9-opencode",
+          name: "LM9 OpenCode",
           methods: [
-            { type: "oauth", id: "console", label: "OpenCode account" },
+            { type: "oauth", id: "console", label: "LM9 OpenCode account" },
             { type: "key", label: "API key (service account)" },
           ],
           connections: [],

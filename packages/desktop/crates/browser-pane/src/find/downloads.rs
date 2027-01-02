@@ -21,7 +21,7 @@ impl crate::BrowserHost {
         Ok(self.send_request(|request_id| HostMsg::DropFiles { tab_id, request_id, x, y, files }))
     }
 
-    /// The engine's profile folder holding `opencode-page-uploads/` (`OPENCODE_BROWSER_PROFILE`,
+    /// The engine's profile folder holding `lm9-opencode-page-uploads/` (`LM9_OPENCODE_BROWSER_PROFILE`,
     /// else the configured profile, else this app's `browser-profile-<tag>`).
     pub fn uploads_profile_dir(&self) -> Option<PathBuf> {
         #[cfg(feature = "engine")]
@@ -70,7 +70,7 @@ impl crate::BrowserHost {
     pub fn download_path(&self, tab_id: u64, file: &DownloadFile) -> Option<PathBuf> {
         #[cfg(feature = "engine")]
         {
-            const DOWNLOADS_DIR: &str = "opencode-page-downloads";
+            const DOWNLOADS_DIR: &str = "lm9-opencode-page-downloads";
             let tab = self.tabs.iter().find(|t| t.id == tab_id)?;
             if !tab.prompts.agent_driven
                 || tab.preview.is_some()

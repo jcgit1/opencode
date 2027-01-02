@@ -1,9 +1,9 @@
 ---
 title: "Introduksjon"
-description: "Installer OpenCode, kodingsagenten med åpen kildekode, som CLI, desktop-app, nettapp eller Docker-image, og koble til en modellleverandør."
+description: "Installer LM9 OpenCode, kodingsagenten med åpen kildekode, som CLI, desktop-app, nettapp eller Docker-image, og koble til en modellleverandør."
 ---
 
-OpenCode er en kodingsagent med åpen kildekode. Du kan bruke OpenCode i terminalen, som desktop-app eller som nettapp.
+LM9 OpenCode er en kodingsagent med åpen kildekode. Du kan bruke LM9 OpenCode i terminalen, som desktop-app eller som nettapp.
 
 
 ## CLI
@@ -14,19 +14,19 @@ OpenCode er en kodingsagent med åpen kildekode. Du kan bruke OpenCode i termina
   tabs={[
     { label: "curl", code: "curl -fsSL https://opencode.ai/v2/install | bash" },
     { label: "homebrew", code: "brew install anomalyco/tap/opencode-v2" },
-    { label: "npm", code: "npm install -g @opencode/cli" },
-    { label: "bun", code: "bun install -g --trust @opencode/cli" },
-    { label: "pnpm", code: "pnpm add -g --allow-build=@opencode/cli @opencode/cli" },
-    { label: "yarn", code: "yarn global add @opencode/cli" },
-    { label: "vite+", code: "vp install -g @opencode/cli" },
-    { label: "aur", code: "paru -S opencode-beta" },
-    { label: "mise", code: "mise use -g opencode" },
+    { label: "npm", code: "npm install -g @lm9opencode/cli" },
+    { label: "bun", code: "bun install -g --trust @lm9opencode/cli" },
+    { label: "pnpm", code: "pnpm add -g --allow-build=@lm9opencode/cli @lm9opencode/cli" },
+    { label: "yarn", code: "yarn global add @lm9opencode/cli" },
+    { label: "vite+", code: "vp install -g @lm9opencode/cli" },
+    { label: "aur", code: "paru -S lm9-opencode-beta" },
+    { label: "mise", code: "mise use -g lm9-opencode" },
   ]}
 />
 
-npm-pakken bruker et postinstall-skript til å velge `opencode`-programfilen som er bygd for plattformen din. Kommandoene for Bun og pnpm
+npm-pakken bruker et postinstall-skript til å velge `lm9-opencode`-programfilen som er bygd for plattformen din. Kommandoene for Bun og pnpm
 har flagg som tillater at skriptet kjøres. Vite+ trenger ikke noe ekstra flagg. Du trenger mise 2026.10.9 eller nyere.
-Eldre versjoner av mise installerer OpenCode 1.
+Eldre versjoner av mise installerer LM9 OpenCode 1.
 
 Pakkebehandlere for Windows støttes ikke.
 
@@ -40,7 +40,7 @@ Last ned en frittstående CLI-programfil for plattformen din.
 
 ## Desktop
 
-Last ned den nyeste OpenCode Desktop-versjonen for plattformen din.
+Last ned den nyeste LM9 OpenCode Desktop-versjonen for plattformen din.
 
 - **macOS:** [Apple silicon](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-mac-arm64.dmg) · [Intel](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-mac-x64.dmg)
 - **Windows:** [x64](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-win-x64.exe) · [ARM64](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-win-arm64.exe)
@@ -51,10 +51,10 @@ Last ned den nyeste OpenCode Desktop-versjonen for plattformen din.
 
 ## Web
 
-Åpne nettgrensesnittet til OpenCode med kommandoen `opencode pair`.
+Åpne nettgrensesnittet til LM9 OpenCode med kommandoen `lm9-opencode pair`.
 
 ```bash
-$ opencode pair
+$ lm9-opencode pair
 
   Open a link to connect. Links work once and expire in 5 minutes.
 
@@ -70,28 +70,28 @@ kjører serveren i en container.
 
 ## Koble til
 
-OpenCode har innebygd støtte for mange LLM-leverandører. Du kan koble til en leverandør
+LM9 OpenCode har innebygd støtte for mange LLM-leverandører. Du kan koble til en leverandør
 direkte [i TUI-en](/cli/providers) med `/connect`.
 
 Se [Leverandører](/providers) for å konfigurere egendefinerte leverandører.
 
 Hvis du vil ha enkel tilgang til de beste kodingsmodellene, kan du prøve
-[OpenCode Console](/console).
+[LM9 OpenCode Console](/console).
 
-Du kan også prøve [OpenCode Go](/console/go), et abonnement til $10/måned
+Du kan også prøve [LM9 OpenCode Go](/console/go), et abonnement til $10/måned
 som gir deg tilgang til de beste kodingsmodellene.
 
 ---
 
 ## Tilpass
 
-Tilpass OpenCode ved å redigere [OpenCode config](/config), [laste inn plugins](/plugins), [koble til MCP-servere](/mcp-servers)
+Tilpass LM9 OpenCode ved å redigere [LM9 OpenCode config](/config), [laste inn plugins](/plugins), [koble til MCP-servere](/mcp-servers)
 eller [lage kommandoer](/commands). Se [CLI-innstillinger](/cli/config) for temaer og hurtigtaster i terminalgrensesnittet.
 
 ---
 
 ## Lær
 
-Hvis du er interessert i et grundig kurs om OpenCode, har Boot.dev laget et utmerket [AI Coding with
-OpenCode](https://www.boot.dev/courses/learn-ai-coding)-kurs i samråd med teamet vårt. All informasjonen i kurset er
+Hvis du er interessert i et grundig kurs om LM9 OpenCode, har Boot.dev laget et utmerket [AI Coding with
+LM9 OpenCode](https://www.boot.dev/courses/learn-ai-coding)-kurs i samråd med teamet vårt. All informasjonen i kurset er
 gratis å lese og se, men enkelte interaktive funksjoner kan kreve betaling.

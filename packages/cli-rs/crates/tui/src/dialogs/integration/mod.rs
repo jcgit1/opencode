@@ -2,8 +2,8 @@
 
 mod form;
 
-use opencode_api::error::Error;
-use opencode_api::generated::{
+use lm9_opencode_api::error::Error;
+use lm9_opencode_api::generated::{
     ConnectionCredentialInfo, ConnectionInfo, ConnectionStatus, CredentialActivateInput, CredentialID,
     CredentialRemoveInput, CredentialUpdateInput, FormAnswer, FormValue, IntegrationAttempt, IntegrationAttemptMode,
     IntegrationAttemptStatus, IntegrationAttemptTime, IntegrationCommandAttempt, IntegrationCommandAttemptStatus,
@@ -13,22 +13,22 @@ use opencode_api::generated::{
     IntegrationNotFoundError, IntegrationOAuthMethod, IntegrationOauthCancelInput, IntegrationOauthCompleteInput,
     IntegrationOauthConnectInput, IntegrationOauthStatusInput, LocationQueryInput, ModelInfoStatus,
 };
-use opencode_api::js::locale_compare;
-use opencode_store::Catalog;
-use opencode_tui_ui::dialog::{
+use lm9_opencode_api::js::locale_compare;
+use lm9_opencode_store::Catalog;
+use lm9_opencode_tui_ui::dialog::{
     DIALOG_INSET, DIALOG_LIST_INSET, DialogCx, DialogSize, FooterAction, FooterProps, footer, layout_view,
 };
-use opencode_tui_ui::keymap::Slash;
-use opencode_tui_ui::motion::Spinner;
-use opencode_tui_ui::prompt::{PromptAction, PromptProps, prompt};
-use opencode_tui_ui::select::{Gutter, SelectAction, truncate};
+use lm9_opencode_tui_ui::keymap::Slash;
+use lm9_opencode_tui_ui::motion::Spinner;
+use lm9_opencode_tui_ui::prompt::{PromptAction, PromptProps, prompt};
+use lm9_opencode_tui_ui::select::{Gutter, SelectAction, truncate};
 
 use crate::local::Local;
 use crate::prelude::*;
 
 /// `INTEGRATION_PRIORITY`: these come first, as "Popular".
 const PRIORITY: [&str; 8] =
-    ["opencode", "opencode-go", "google-ai-plan", "openai", "anthropic", "claude-agent", "github-copilot", "google"];
+    ["lm9-opencode", "lm9-opencode-go", "google-ai-plan", "openai", "anthropic", "claude-agent", "github-copilot", "google"];
 const CLAUDE_AGENT: &str = "claude-agent";
 const CLAUDE_LOGIN_COMMAND: &str = "claude auth login";
 // The server allows 30 seconds for `claude` to start and 30 more to read each model's context size.
@@ -39,7 +39,7 @@ const LISTED_UNDER: [(&str, &str); 1] = [(CLAUDE_AGENT, "anthropic")];
 /// `SEARCH_TERMS`: extra search terms for integrations people look up by a related product name, without changing the
 /// displayed label.
 const SEARCH_TERMS: [(&str, &[&str]); 2] =
-    [("opencode", &["console", "go", "zen", "plus", "account"]), ("google-ai-plan", &["antigravity", "agy", "gemini"])];
+    [("lm9-opencode", &["console", "go", "zen", "plus", "account"]), ("google-ai-plan", &["antigravity", "agy", "gemini"])];
 const OPENCODE_CONSOLE_URL: &str = "https://opencode.ai/console";
 const SIGN_IN: &str = "Sign in required →";
 const POLL: Duration = Duration::from_millis(500);
@@ -170,10 +170,10 @@ fn listed_under(integration: &IntegrationInfo) -> Option<&'static str> {
     LISTED_UNDER.iter().find(|(id, _)| *id == integration.id.0).map(|(_, under)| *under)
 }
 
-/// `integrationOptions`: popular first, then by name and ID. OpenCode Go connects through OpenCode, so it's only
+/// `integrationOptions`: popular first, then by name and ID. LM9 OpenCode Go connects through LM9 OpenCode, so it's only
 /// listed for people who already saved a Go key.
 fn sorted(mut list: Vec<IntegrationInfo>) -> Vec<IntegrationInfo> {
-    list.retain(|integration| integration.id.0 != "opencode-go" || !credentials(integration).is_empty());
+    list.retain(|integration| integration.id.0 != "lm9-opencode-go" || !credentials(integration).is_empty());
     let ids: Vec<String> = list.iter().map(|integration| integration.id.0.clone()).collect();
     list.retain(|integration| listed_under(integration).is_none_or(|under| !ids.iter().any(|id| id == under)));
     let priority = |id: &IntegrationID| PRIORITY.iter().position(|name| *name == id.0).unwrap_or(99);
@@ -349,7 +349,7 @@ fn build_list(cx: &Rc<DialogCx>, flow: Flow, only: Option<IntegrationID>) -> Vie
 fn list_options(
     local: &Local,
     only: Option<&IntegrationID>,
-    theme: &opencode_tui_ui::theme::Theme,
+    theme: &lm9_opencode_tui_ui::theme::Theme,
 ) -> Vec<SelectOption<IntegrationID>> {
     let success = theme.text.feedback.success.base;
     let warning = theme.text.feedback.warning.base;
@@ -426,7 +426,7 @@ struct Manage {
     select: RefCell<Option<select::Select<Account>>>,
     built: (bool, Vec<CredentialID>),
     reopened: Cell<bool>,
-    theme: opencode_tui_ui::theme::Theme,
+    theme: lm9_opencode_tui_ui::theme::Theme,
 }
 
 fn manage(flow: &Flow, members: Vec<IntegrationInfo>, choices: Vec<Choice>) {
@@ -579,7 +579,7 @@ impl Manage {
         select.and_then(|select| select.selected()).map(|option| option.value)
     }
 
-    fn options(&self, theme: &opencode_tui_ui::theme::Theme) -> Vec<SelectOption<Account>> {
+    fn options(&self, theme: &lm9_opencode_tui_ui::theme::Theme) -> Vec<SelectOption<Account>> {
         let delete_key = self.flow.local.dialogs.keymap().shortcut("dialog.integration.delete").unwrap_or_default();
         let deleting = self.deleting.borrow().clone();
         let current = self.current();
@@ -771,7 +771,7 @@ fn select_method(flow: &Flow, integration: IntegrationInfo, choices: Vec<Choice>
                 .enumerate()
                 .map(|(index, choice)| {
                     let mut option = SelectOption::new(choice.method.label(), index);
-                    if choice.integration.id.0 == "opencode" && matches!(choice.method, Method::Oauth(_)) {
+                    if choice.integration.id.0 == "lm9-opencode" && matches!(choice.method, Method::Oauth(_)) {
                         option.footer = Some("Recommended".into());
                     }
                     option
@@ -824,7 +824,7 @@ fn open_method(flow: &Flow, integration: IntegrationInfo, method: Method) {
 fn with_form(
     flow: &Flow,
     title: String,
-    fields: Option<Vec<opencode_api::generated::FormField>>,
+    fields: Option<Vec<lm9_opencode_api::generated::FormField>>,
     then: impl FnOnce(Option<FormAnswer>) + 'static,
 ) {
     match fields {
@@ -843,14 +843,14 @@ fn key_prompt(flow: &Flow, integration: IntegrationInfo, title: String, answer: 
     dialogs.replace(
         move |cx| {
             let (slot, set_error) = error_slot(cx, false);
-            let description = if integration.id.0 == "opencode" {
+            let description = if integration.id.0 == "lm9-opencode" {
                 let opener = flow.clone();
                 let link = link_row(
                     cx,
-                    OPENCODE_CONSOLE_URL,
-                    OPENCODE_CONSOLE_URL,
+                    LM9_OPENCODE_CONSOLE_URL,
+                    LM9_OPENCODE_CONSOLE_URL,
                     Some(Rc::new(move || {
-                        opener.open(OPENCODE_CONSOLE_URL);
+                        opener.open(LM9_OPENCODE_CONSOLE_URL);
                     })),
                 );
                 let hint = View::new(&cx.app)
@@ -1297,14 +1297,14 @@ fn oauth_starting(
     method: IntegrationOAuthMethod,
     mut answer: Option<FormAnswer>,
 ) {
-    if integration.id.0 == "opencode"
+    if integration.id.0 == "lm9-opencode"
         && method.id.0 == "device"
         && method
             .form
             .as_deref()
             .is_some_and(|fields| fields.iter().any(|field| crate::routes::session::form::key(field) == "client_id"))
     {
-        answer.get_or_insert_default().insert("client_id".to_owned(), FormValue::String("opencode-tui".to_owned()));
+        answer.get_or_insert_default().insert("client_id".to_owned(), FormValue::String("lm9-opencode-tui".to_owned()));
     }
     let title = method.label.clone();
     let (closed, handed_off) = flow
@@ -1358,7 +1358,7 @@ struct Oauth {
 /// registration, which is missing while plugins load or reload. Nothing waits past the attempt's expiry.
 fn unloaded(error: &Error, time: &IntegrationAttemptTime) -> bool {
     error.declared().is_some_and(|error| error.is::<IntegrationNotFoundError>())
-        && (opencode_util::time::now_ms() as f64) < time.expires
+        && (lm9_opencode_util::time::now_ms() as f64) < time.expires
 }
 
 /// A pending device flow keeps polling; an unrecognized status expires it.
@@ -1900,7 +1900,7 @@ fn command_view(cx: &Rc<DialogCx>, title: &str, message: &str) -> (View, Text) {
     (layout_view(cx, &head, &body, None, DIALOG_INSET, 1), output)
 }
 
-fn sync_catalog(local: &Local) -> impl Future<Output = Result<(), opencode_store::Error>> + Send + use<> {
+fn sync_catalog(local: &Local) -> impl Future<Output = Result<(), lm9_opencode_store::Error>> + Send + use<> {
     let usage = local.reload(Catalog::UsageLimits);
     let reload = futures_util::future::try_join3(
         local.reload(Catalog::Integration),
@@ -1929,7 +1929,7 @@ fn notify_connected(flow: &Flow, integration: &IntegrationInfo) {
     };
     local.toasts.show(ToastOptions::new(Variant::Success, message));
     match &flow.on_connected {
-        // One integration can serve several providers, such as OpenCode's workspace models and OpenCode Go, so the
+        // One integration can serve several providers, such as LM9 OpenCode's workspace models and LM9 OpenCode Go, so the
         // model picker that follows lists all of them rather than the first. A gateway such as LiteLLM has no provider
         // until it discovers its models, so the picker decides once they have had time to arrive.
         Some(on_connected) => on_connected(local, Some(integration.id.0.clone())),
@@ -1977,12 +1977,12 @@ mod tests {
                 integration("anthropic", "Anthropic", ""),
                 integration("google", "Google", ""),
                 integration("google-ai-plan", "Google AI Ultra plan", ""),
-                integration("opencode", "OpenCode Zen", ""),
-                integration("opencode-go", "OpenCode Go", go),
+                integration("lm9-opencode", "LM9 OpenCode Zen", ""),
+                integration("lm9-opencode-go", "LM9 OpenCode Go", go),
             ]),
             [
-                "opencode",
-                "opencode-go",
+                "lm9-opencode",
+                "lm9-opencode-go",
                 "google-ai-plan",
                 "openai",
                 "anthropic",
@@ -1998,10 +1998,10 @@ mod tests {
     fn integration_options_hide_opencode_go_until_a_go_key_is_saved() {
         assert_eq!(
             ids(vec![
-                integration("opencode", "OpenCode Zen", ""),
-                integration("opencode-go", "OpenCode Go", r#"{"type":"env","name":"OPENCODE_API_KEY"}"#),
+                integration("lm9-opencode", "LM9 OpenCode Zen", ""),
+                integration("lm9-opencode-go", "LM9 OpenCode Go", r#"{"type":"env","name":"LM9_OPENCODE_API_KEY"}"#),
             ]),
-            ["opencode"]
+            ["lm9-opencode"]
         );
     }
 

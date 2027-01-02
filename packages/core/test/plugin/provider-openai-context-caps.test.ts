@@ -1,16 +1,16 @@
 import { describe, expect } from "bun:test"
 import { Effect } from "effect"
-import { Credential } from "@opencode/core/credential"
-import { Integration } from "@opencode/core/integration"
-import { Model } from "@opencode/core/model"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHost } from "@opencode/core/plugin/host"
-import { ClaudeContextCapsPlugin } from "@opencode/core/plugin/provider/claude-context-caps"
-import { OpenAIContextCapsPlugin } from "@opencode/core/plugin/provider/openai-context-caps"
-import { Provider } from "@opencode/core/provider"
-import { SessionCompaction } from "@opencode/core/session/compaction"
-import { SessionModelRequest } from "@opencode/core/session/model-request"
-import { Money } from "@opencode/schema/money"
+import { Credential } from "@lm9opencode/core/credential"
+import { Integration } from "@lm9opencode/core/integration"
+import { Model } from "@lm9opencode/core/model"
+import { Plugin } from "@lm9opencode/core/plugin"
+import { PluginHost } from "@lm9opencode/core/plugin/host"
+import { ClaudeContextCapsPlugin } from "@lm9opencode/core/plugin/provider/claude-context-caps"
+import { OpenAIContextCapsPlugin } from "@lm9opencode/core/plugin/provider/openai-context-caps"
+import { Provider } from "@lm9opencode/core/provider"
+import { SessionCompaction } from "@lm9opencode/core/session/compaction"
+import { SessionModelRequest } from "@lm9opencode/core/session/model-request"
+import { Money } from "@lm9opencode/schema/money"
 import { testEffect } from "../lib/effect"
 import { PluginTestLayer } from "./fixture"
 
@@ -77,13 +77,13 @@ const setup = Effect.fn(function* (value: Credential.Value) {
       model.cost = [base]
     })
     for (const [provider, id] of [
-      ["opencode", "gpt-6.2-sol"],
-      ["opencode", "gpt-6.3-astra"],
-      ["opencode", "gpt-7"],
+      ["lm9-opencode", "gpt-6.2-sol"],
+      ["lm9-opencode", "gpt-6.3-astra"],
+      ["lm9-opencode", "gpt-7"],
       ["openrouter", "openai/gpt-5.6-sol"],
       ["openrouter", "openai/gpt-6.2-sol"],
       ["amazon-bedrock", "openai.gpt-6.1-terra"],
-      ["opencode", "grok-4.6"],
+      ["lm9-opencode", "grok-4.6"],
     ]) {
       catalog.models.update(Provider.ID.make(provider), Model.ID.make(id), (model) => {
         model.limit = full
@@ -124,7 +124,7 @@ describe("OpenAIContextCapsPlugin", () => {
         const legacy = { context: 400_000, input: 272_000, output: 128_000 }
         const current = { context: 628_000, input: 500_000, output: 128_000 }
         expect(yield* limit("openai/gpt-6.2-sol", "openrouter")).toEqual(current)
-        expect(yield* limit("gpt-7", "opencode")).toEqual(legacy)
+        expect(yield* limit("gpt-7", "lm9-opencode")).toEqual(legacy)
         expect(yield* limit("gpt-5.5")).toEqual(legacy)
         expect(yield* limit("gpt-5.6-sol")).toEqual(legacy)
         expect(yield* limit("gpt-6-luna")).toEqual(legacy)
@@ -154,9 +154,9 @@ describe("OpenAIContextCapsPlugin", () => {
       expect(yield* limit("gpt-6.2-sol")).toEqual(current)
       expect(yield* limit("gpt-6.1-terra")).toEqual(current)
       expect(yield* limit("gpt-6.1-sol")).toEqual(current)
-      expect(yield* limit("gpt-6.2-sol", "opencode")).toEqual(current)
-      expect(yield* limit("gpt-6.3-astra", "opencode")).toEqual(capped)
-      expect(yield* limit("gpt-7", "opencode")).toEqual(capped)
+      expect(yield* limit("gpt-6.2-sol", "lm9-opencode")).toEqual(current)
+      expect(yield* limit("gpt-6.3-astra", "lm9-opencode")).toEqual(capped)
+      expect(yield* limit("gpt-7", "lm9-opencode")).toEqual(capped)
       expect(yield* limit("openai/gpt-5.6-sol", "openrouter")).toEqual(capped)
       expect(yield* limit("openai/gpt-6.2-sol", "openrouter")).toEqual(current)
       expect(yield* limit("openai.gpt-6.1-terra", "amazon-bedrock")).toEqual(current)
@@ -165,7 +165,7 @@ describe("OpenAIContextCapsPlugin", () => {
       expect(yield* limit("gpt-6.2-sol", "azure")).toEqual(current)
       expect(yield* limit("infer/gpt-6.2-sol:low-cost", "infer")).toEqual({ context: 271_999, output: 128_000 })
       expect(yield* limit("deployment", "azure")).toEqual({ context: 428_000, input: 300_000, output: 128_000 })
-      expect(yield* limit("grok-4.6", "opencode")).toEqual(full)
+      expect(yield* limit("grok-4.6", "lm9-opencode")).toEqual(full)
       expect(yield* limit("gpt-6.1-sol-fast")).toEqual(current)
     }),
   )

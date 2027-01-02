@@ -3,8 +3,8 @@
 use crate::common;
 
 use common::*;
-use opencode_api::generated::*;
-use opencode_store::{Data, Options, SessionStatus};
+use lm9_opencode_api::generated::*;
+use lm9_opencode_store::{Data, Options, SessionStatus};
 use serde_json::{Value, json};
 
 fn job(id: &str, status: &str, session: &str) -> Value {

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The Linux link of opencode-desktop with the functions a launch runs laid out first and together,
+# The Linux link of lm9-opencode-desktop with the functions a launch runs laid out first and together,
 # so a launch whose exe is not in memory reads few pages of it. Cargo calls this as the linker for
 # the Linux targets (`.cargo/config.toml`); every link but the app's exe goes to cc untouched.
 #
@@ -22,14 +22,14 @@
 # The order is an optimisation and never fails a build: with no list, no inspection tool, a linker
 # that is not lld (it alone takes an order), or a link that fails with the order, the exe is linked
 # exactly as it would be without this script, and the build log says so in one line.
-# On unshipped PR dry-run builds (`OPENCODE_CHANNEL=pr`), zig-cc skips the linker-script ordering
-# pass by default unless `OPENCODE_RUNE_LINK_ORDER=1` is set explicitly; `dev` and `latest` (stable)
-# releases always keep full ordering. OPENCODE_RUNE_LINK_ORDER=0 links without it, and
-# OPENCODE_RUNE_LINK_ORDER_JOBS bounds parallel section scanning under zig-cc (defaults to detected
+# On unshipped PR dry-run builds (`LM9_OPENCODE_CHANNEL=pr`), zig-cc skips the linker-script ordering
+# pass by default unless `LM9_OPENCODE_RUNE_LINK_ORDER=1` is set explicitly; `dev` and `latest` (stable)
+# releases always keep full ordering. LM9_OPENCODE_RUNE_LINK_ORDER=0 links without it, and
+# LM9_OPENCODE_RUNE_LINK_ORDER_JOBS bounds parallel section scanning under zig-cc (defaults to detected
 # CPUs, capped at 16). Beside the exe it writes <exe>.link-order.txt.
 set -uo pipefail
 
-cc_bin=${OPENCODE_RUNE_CC:-cc}
+cc_bin=${LM9_OPENCODE_RUNE_CC:-cc}
 
 zig_cc=0
 case "$cc_bin" in
@@ -171,13 +171,13 @@ run_link() {
 
 # Anything this script does not order is handed on at once (still benefiting from auto-detected linker).
 case "$(basename "${out:-none}")" in
-  opencode-desktop | opencode_desktop-*) ;;
+  lm9-opencode-desktop | opencode_desktop-*) ;;
   *) run_link "$@" ;;
 esac
-if [ "${OPENCODE_RUNE_ICF:-1}" = 1 ] && [ "$has_icf" = 0 ] && [ "$zig_cc" = 0 ] && { [ "$lld" = 1 ] || [ "$mold" = 1 ]; }; then
+if [ "${LM9_OPENCODE_RUNE_ICF:-1}" = 1 ] && [ "$has_icf" = 0 ] && [ "$zig_cc" = 0 ] && { [ "$lld" = 1 ] || [ "$mold" = 1 ]; }; then
   icf_args=(-Wl,--icf=safe)
 fi
-[ "${OPENCODE_RUNE_LINK_ORDER:-1}" = 1 ] || run_link "$@"
+[ "${LM9_OPENCODE_RUNE_LINK_ORDER:-1}" = 1 ] || run_link "$@"
 
 note() {
   echo "link order: $1" >&2
@@ -185,14 +185,14 @@ note() {
 }
 rm -f "$out.link-order.txt"
 
-if [ "$zig_cc" = 1 ] && [ -z "${OPENCODE_RUNE_LINK_ORDER:-}" ] && [ "${OPENCODE_CHANNEL:-}" = pr ]; then
-  note "skipping linker-script order on PR zig-cc build (set OPENCODE_RUNE_LINK_ORDER=1 to force); linked without the order"
+if [ "$zig_cc" = 1 ] && [ -z "${LM9_OPENCODE_RUNE_LINK_ORDER:-}" ] && [ "${LM9_OPENCODE_CHANNEL:-}" = pr ]; then
+  note "skipping linker-script order on PR zig-cc build (set LM9_OPENCODE_RUNE_LINK_ORDER=1 to force); linked without the order"
   run_link "$@"
 fi
 
 pgo_dir=$(CDPATH= cd -- "$(dirname "$0")" >/dev/null && pwd)/../pgo
-if [ -n "${OPENCODE_RUNE_ORDER_LIST:-}" ]; then
-  list=$OPENCODE_RUNE_ORDER_LIST
+if [ -n "${LM9_OPENCODE_RUNE_ORDER_LIST:-}" ]; then
+  list=$LM9_OPENCODE_RUNE_ORDER_LIST
 elif [ -s "$pgo_dir/startup-order-linux.txt" ]; then
   list=$pgo_dir/startup-order-linux.txt
 else
@@ -298,7 +298,7 @@ if [ "$zig_cc" = 1 ]; then
       }
     ' > "$out_part"
   }
-  scan_jobs=${OPENCODE_RUNE_LINK_ORDER_JOBS:-}
+  scan_jobs=${LM9_OPENCODE_RUNE_LINK_ORDER_JOBS:-}
   if [ -z "$scan_jobs" ]; then
     if command -v nproc >/dev/null 2>&1; then
       scan_jobs=$(nproc 2>/dev/null || true)

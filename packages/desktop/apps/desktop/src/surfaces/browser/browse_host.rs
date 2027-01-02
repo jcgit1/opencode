@@ -5,9 +5,9 @@
 use std::hash::{Hash, Hasher};
 use std::sync::OnceLock;
 
-use opencode_kernel::{Feature, KernelBuilder};
-use opencode_kit::client::Server;
-use opencode_kit::servers::ServerKey;
+use lm9_opencode_kernel::{Feature, KernelBuilder};
+use lm9_opencode_kit::client::Server;
+use lm9_opencode_kit::servers::ServerKey;
 use rune::{Tracked, Tx};
 use rustc_hash::FxHasher;
 
@@ -65,7 +65,7 @@ fn process_allows_browse() -> bool {
         {
             return false;
         }
-        !["CI", "RUNE_HEADLESS", "RUNE_VERIFY", "RUNE_STAGE_WARM", "OPENCODE_STAGE_WARM"]
+        !["CI", "RUNE_HEADLESS", "RUNE_VERIFY", "RUNE_STAGE_WARM", "LM9_OPENCODE_STAGE_WARM"]
             .into_iter()
             .any(env_active)
     })
@@ -520,7 +520,7 @@ fn close_silent_strip_tab(
 pub(crate) fn maybe_fetch_nested_children(
     s: &App,
     parent: &str,
-    children: &[opencode_kit::model::SessionInfo],
+    children: &[lm9_opencode_kit::model::SessionInfo],
 ) {
     const MAX_DESCENDANT_DEPTH: usize = 8;
     const MAX_PER_BATCH: usize = 32;

@@ -1,38 +1,38 @@
 import { describe, expect } from "bun:test"
-import { AI, ai } from "@opencode/ai/effect"
-import { Document, Event, Info } from "@opencode/schema/config"
-import { ConfigPolicy } from "@opencode/schema/config/policy"
-import { Money } from "@opencode/schema/money"
+import { AI, ai } from "@lm9opencode/ai/effect"
+import { Document, Event, Info } from "@lm9opencode/schema/config"
+import { ConfigPolicy } from "@lm9opencode/schema/config/policy"
+import { Money } from "@lm9opencode/schema/money"
 import { Effect, Fiber, Layer, Random, Schema, Stream } from "effect"
 import { TestClock } from "effect/testing"
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http"
-import { Agent } from "@opencode/core/agent"
-import { Artifact } from "@opencode/core/artifact"
-import { Tool } from "@opencode/core/tool"
-import { ConfigExperimental } from "@opencode/schema/config/experimental"
-import { App } from "@opencode/core/app"
-import { Bus } from "@opencode/core/bus"
-import { Config } from "@opencode/core/config"
-import { ConfigIntegration } from "@opencode/core/config/integration"
-import { ConfigPolicyPlugin } from "@opencode/core/config/plugin/policy"
-import { ManagedPolicy } from "@opencode/core/managed-policy"
-import { ConfigProviderPlugin } from "@opencode/core/config/plugin/provider"
-import { ConfigObservers } from "@opencode/core/config/plugin/observers"
-import { Credential } from "@opencode/core/credential"
-import { InstructionDiscovery } from "@opencode/core/instruction-discovery"
-import { Integration } from "@opencode/core/integration"
-import { Model } from "@opencode/core/model"
-import { ModelResolver } from "@opencode/core/model-resolver"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHooks } from "@opencode/core/plugin/hooks"
-import { PluginHost } from "@opencode/core/plugin/host"
-import { OpenAIPlugin } from "@opencode/core/plugin/provider/openai"
-import { OpencodePlugin } from "@opencode/core/plugin/provider/opencode"
-import { Provider } from "@opencode/core/provider"
-import { UsageLimits } from "@opencode/core/usage-limits"
-import { Session } from "@opencode/core/session"
-import { Skill } from "@opencode/core/skill"
-import { WebSearch } from "@opencode/core/websearch"
+import { Agent } from "@lm9opencode/core/agent"
+import { Artifact } from "@lm9opencode/core/artifact"
+import { Tool } from "@lm9opencode/core/tool"
+import { ConfigExperimental } from "@lm9opencode/schema/config/experimental"
+import { App } from "@lm9opencode/core/app"
+import { Bus } from "@lm9opencode/core/bus"
+import { Config } from "@lm9opencode/core/config"
+import { ConfigIntegration } from "@lm9opencode/core/config/integration"
+import { ConfigPolicyPlugin } from "@lm9opencode/core/config/plugin/policy"
+import { ManagedPolicy } from "@lm9opencode/core/managed-policy"
+import { ConfigProviderPlugin } from "@lm9opencode/core/config/plugin/provider"
+import { ConfigObservers } from "@lm9opencode/core/config/plugin/observers"
+import { Credential } from "@lm9opencode/core/credential"
+import { InstructionDiscovery } from "@lm9opencode/core/instruction-discovery"
+import { Integration } from "@lm9opencode/core/integration"
+import { Model } from "@lm9opencode/core/model"
+import { ModelResolver } from "@lm9opencode/core/model-resolver"
+import { Plugin } from "@lm9opencode/core/plugin"
+import { PluginHooks } from "@lm9opencode/core/plugin/hooks"
+import { PluginHost } from "@lm9opencode/core/plugin/host"
+import { OpenAIPlugin } from "@lm9opencode/core/plugin/provider/openai"
+import { OpencodePlugin } from "@lm9opencode/core/plugin/provider/opencode"
+import { Provider } from "@lm9opencode/core/provider"
+import { UsageLimits } from "@lm9opencode/core/usage-limits"
+import { Session } from "@lm9opencode/core/session"
+import { Skill } from "@lm9opencode/core/skill"
+import { WebSearch } from "@lm9opencode/core/websearch"
 import { withEnv } from "../fixture/env"
 import { drain } from "../lib/clock"
 import { eventually } from "../lib/eventually"
@@ -56,7 +56,7 @@ const consoleDocument = (config: Config.Interface) =>
         entries.find((entry): entry is ConfigIntegration.Document => entry instanceof ConfigIntegration.Document),
       ),
     )
-const consoleSearch = { id: WebSearch.ID.make("opencode"), name: "OpenCode Web Search" }
+const consoleSearch = { id: WebSearch.ID.make("lm9-opencode"), name: "LM9 OpenCode Web Search" }
 // A Console skill archive as the plugin downloads it: the version's files, with SKILL.md carrying the frontmatter.
 const skillBundle = {
   slug: "deploy",
@@ -94,7 +94,7 @@ function consoleServer(orgID: string | null | undefined, unavailable = false) {
       requests.push(path)
       agents.push(request.headers.get("user-agent"))
       if (path === "/auth/device/code") {
-        expect(await request.json()).toEqual({ client_id: "opencode-cli", supports_org_scope: true })
+        expect(await request.json()).toEqual({ client_id: "lm9-opencode-cli", supports_org_scope: true })
         return Response.json({
           device_code: "device",
           user_code: "user",
@@ -151,14 +151,14 @@ describe("OpencodePlugin", () => {
     Effect.gen(function* () {
       yield* addPlugin()
       const integrations = yield* Integration.Service
-      expect((yield* integrations.get(Integration.ID.make("opencode")))?.methods).toEqual([
+      expect((yield* integrations.get(Integration.ID.make("lm9-opencode")))?.methods).toEqual([
         {
           id: Integration.MethodID.make("device"),
           type: "oauth",
-          label: "OpenCode account",
+          label: "LM9 OpenCode account",
           form: [
             { key: "server", type: "string", format: "uri", hidden: true, default: "https://opencode.ai/console" },
-            { key: "client_id", type: "string", hidden: true, default: "opencode-cli" },
+            { key: "client_id", type: "string", hidden: true, default: "lm9-opencode-cli" },
           ],
         },
         { type: "key", label: "API key (service account)" },
@@ -179,7 +179,7 @@ describe("OpencodePlugin", () => {
               return Response.json({
                 device_code: "device",
                 user_code: "user",
-                verification_uri_complete: "/console/device?user_code=user&client_id=opencode-cli",
+                verification_uri_complete: "/console/device?user_code=user&client_id=lm9-opencode-cli",
                 expires_in: 60,
                 interval: 0,
               })
@@ -198,13 +198,13 @@ describe("OpencodePlugin", () => {
         Effect.gen(function* () {
           yield* addPlugin()
           const integrations = yield* Integration.Service
-          const integrationID = Integration.ID.make("opencode")
+          const integrationID = Integration.ID.make("lm9-opencode")
           const attempt = yield* integrations.oauth.connect({
             integrationID,
             methodID: Integration.MethodID.make("device"),
             answer: { server: `${server.url.origin}/console///?ignored=true#ignored` },
           })
-          expect(attempt.url).toBe(`${server.url.origin}/console/device?user_code=user&client_id=opencode-cli`)
+          expect(attempt.url).toBe(`${server.url.origin}/console/device?user_code=user&client_id=lm9-opencode-cli`)
           yield* eventually(
             integrations.oauth.status({ integrationID, attemptID: attempt.attemptID }),
             (status) => status.status === "complete",
@@ -215,7 +215,7 @@ describe("OpencodePlugin", () => {
           expect(requests).toContain("GET /console/api/user")
           expect(requests).toContain("GET /console/api/orgs")
           const credentials = yield* Credential.Service
-          expect((yield* credentials.list(Integration.ID.make("opencode")))[0]?.value).toMatchObject({
+          expect((yield* credentials.list(Integration.ID.make("lm9-opencode")))[0]?.value).toMatchObject({
             metadata: { server: `${server.url.origin}/console` },
           })
         }),
@@ -224,10 +224,10 @@ describe("OpencodePlugin", () => {
   )
 
   for (const scenario of [
-    { label: "default", input: undefined, expected: "opencode-cli", refreshOrgID: null },
-    { label: "opencode-tui", input: "opencode-tui", expected: "opencode-tui", refreshOrgID: "org-2" },
-    { label: "opencode-desktop", input: "opencode-desktop", expected: "opencode-desktop", refreshOrgID: null },
-    { label: "unknown fallback", input: "unknown-client", expected: "opencode-cli", refreshOrgID: "org" },
+    { label: "default", input: undefined, expected: "lm9-opencode-cli", refreshOrgID: null },
+    { label: "lm9-opencode-tui", input: "lm9-opencode-tui", expected: "lm9-opencode-tui", refreshOrgID: "org-2" },
+    { label: "lm9-opencode-desktop", input: "lm9-opencode-desktop", expected: "lm9-opencode-desktop", refreshOrgID: null },
+    { label: "unknown fallback", input: "unknown-client", expected: "lm9-opencode-cli", refreshOrgID: "org" },
   ]) {
     it.live(`binds client_id across device code, poll, refresh, and revoke (${scenario.label})`, () =>
       Effect.gen(function* () {
@@ -274,7 +274,7 @@ describe("OpencodePlugin", () => {
         yield* addPlugin().pipe(inProcess(handler))
         const integrations = yield* Integration.Service
         const credentials = yield* Credential.Service
-        const integrationID = Integration.ID.make("opencode")
+        const integrationID = Integration.ID.make("lm9-opencode")
         const attempt = yield* integrations.oauth.connect({
           integrationID,
           methodID: Integration.MethodID.make("device"),
@@ -316,7 +316,7 @@ describe("OpencodePlugin", () => {
     )
   }
 
-  it.effect("falls back to opencode-cli when refreshing and revoking a legacy credential without clientID", () =>
+  it.effect("falls back to lm9-opencode-cli when refreshing and revoking a legacy credential without clientID", () =>
     Effect.gen(function* () {
       const seen: { endpoint: string; client_id?: string }[] = []
       const handler = {
@@ -338,7 +338,7 @@ describe("OpencodePlugin", () => {
       const credentials = yield* Credential.Service
       const integrations = yield* Integration.Service
       const legacy = yield* credentials.create({
-        integrationID: Integration.ID.make("opencode"),
+        integrationID: Integration.ID.make("lm9-opencode"),
         value: Credential.OAuth.make({
           type: "oauth",
           methodID: Integration.MethodID.make("device"),
@@ -352,8 +352,8 @@ describe("OpencodePlugin", () => {
       yield* integrations.connection.remove(legacy.id)
 
       expect(seen).toEqual([
-        { endpoint: "/auth/device/token", client_id: "opencode-cli" },
-        { endpoint: "/auth/oauth/revoke", client_id: "opencode-cli" },
+        { endpoint: "/auth/device/token", client_id: "lm9-opencode-cli" },
+        { endpoint: "/auth/oauth/revoke", client_id: "lm9-opencode-cli" },
       ])
     }),
   )
@@ -379,7 +379,7 @@ describe("OpencodePlugin", () => {
           const integrations = yield* Integration.Service
           const error = yield* integrations.oauth
             .connect({
-              integrationID: Integration.ID.make("opencode"),
+              integrationID: Integration.ID.make("lm9-opencode"),
               methodID: Integration.MethodID.make("device"),
               answer: { server: server.url.origin },
             })
@@ -400,7 +400,7 @@ describe("OpencodePlugin", () => {
             yield* addPlugin()
             const integrations = yield* Integration.Service
             const credentials = yield* Credential.Service
-            const integrationID = Integration.ID.make("opencode")
+            const integrationID = Integration.ID.make("lm9-opencode")
             const attempt = yield* integrations.oauth.connect({
               integrationID,
               methodID: Integration.MethodID.make("device"),
@@ -413,7 +413,7 @@ describe("OpencodePlugin", () => {
             if (orgID === "org-missing") {
               expect(status).toMatchObject({
                 status: "failed",
-                message: "OpenCode organization not found: org-missing",
+                message: "LM9 OpenCode organization not found: org-missing",
               })
               expect(yield* credentials.list(integrationID)).toEqual([])
               expect(config).toEqual([])
@@ -463,7 +463,7 @@ describe("OpencodePlugin", () => {
             Effect.gen(function* () {
               const credentials = yield* Credential.Service
               const initial = yield* credentials.create({
-                integrationID: Integration.ID.make("opencode"),
+                integrationID: Integration.ID.make("lm9-opencode"),
                 label: "Custom label",
                 value: Credential.OAuth.make({
                   type: "oauth",
@@ -515,29 +515,29 @@ describe("OpencodePlugin", () => {
     )
   }
 
-  it.effect("rejects non-HTTP OpenCode servers", () =>
+  it.effect("rejects non-HTTP LM9 OpenCode servers", () =>
     Effect.gen(function* () {
       yield* addPlugin()
       const integrations = yield* Integration.Service
       const error = yield* integrations.oauth
         .connect({
-          integrationID: Integration.ID.make("opencode"),
+          integrationID: Integration.ID.make("lm9-opencode"),
           methodID: Integration.MethodID.make("device"),
           answer: { server: "ftp://console.example.com" },
         })
         .pipe(Effect.flip)
       expect(error).toBeInstanceOf(Integration.AuthorizationError)
-      expect(String(error.cause)).toContain("Invalid OpenCode server URL: expected HTTP(S)")
+      expect(String(error.cause)).toContain("Invalid LM9 OpenCode server URL: expected HTTP(S)")
     }),
   )
 
-  it.effect("rejects non-string OpenCode servers", () =>
+  it.effect("rejects non-string LM9 OpenCode servers", () =>
     Effect.gen(function* () {
       yield* addPlugin()
       const integrations = yield* Integration.Service
       const error = yield* integrations.oauth
         .connect({
-          integrationID: Integration.ID.make("opencode"),
+          integrationID: Integration.ID.make("lm9-opencode"),
           methodID: Integration.MethodID.make("device"),
           answer: { server: true },
         })
@@ -547,7 +547,7 @@ describe("OpencodePlugin", () => {
     }),
   )
 
-  it.live("loads native V2 providers and models from the connected OpenCode server", () =>
+  it.live("loads native V2 providers and models from the connected LM9 OpenCode server", () =>
     Effect.acquireUseRelease(
       Effect.sync(() => {
         const authorization: Array<string | null> = []
@@ -626,11 +626,11 @@ describe("OpencodePlugin", () => {
           const integrations = yield* Integration.Service
           yield* providers.transform((editor) => {
             editor.update(Provider.ID.openai, (provider) => {
-              provider.package = "@opencode/ai/providers/openai"
+              provider.package = "@lm9opencode/ai/providers/openai"
               provider.integrationID = Integration.ID.make("openai")
             })
             editor.models.update(Provider.ID.openai, Model.ID.make("api-model"), (model) => {
-              model.package = "@opencode/ai/providers/openai"
+              model.package = "@lm9opencode/ai/providers/openai"
               model.settings = { baseURL: "https://upstream.example/v1" }
               model.variants = [
                 {
@@ -644,7 +644,7 @@ describe("OpencodePlugin", () => {
             editor.models.update(Provider.ID.make("remote"), Model.ID.make("stale"), () => {})
           })
           const initial = yield* credentials.create({
-            integrationID: Integration.ID.make("opencode"),
+            integrationID: Integration.ID.make("lm9-opencode"),
             value: Credential.Key.make({
               type: "key",
               key: "secret",
@@ -661,8 +661,8 @@ describe("OpencodePlugin", () => {
             id: "remote",
             canonical: "openai",
             name: "Remote",
-            integrationID: "opencode",
-            package: "@opencode/ai/providers/openai-compatible",
+            integrationID: "lm9-opencode",
+            package: "@lm9opencode/ai/providers/openai-compatible",
             settings: { baseURL: `${server.url.origin}/v1`, custom: "value" },
             headers: { "x-org-id": "org" },
           })
@@ -679,7 +679,7 @@ describe("OpencodePlugin", () => {
             capabilities: { tools: true, input: ["text", "image"], output: ["text"] },
             cost: [{ input: 1, output: 2, cache: { read: 0.1, write: 0 } }],
             limit: { context: 1000, output: 100 },
-            package: "@opencode/ai/providers/openai-compatible",
+            package: "@lm9opencode/ai/providers/openai-compatible",
             settings: { baseURL: `${server.url.origin}/v1`, custom: "value", temperature: 0.5 },
             headers: { "x-org-id": "org" },
           })
@@ -690,7 +690,7 @@ describe("OpencodePlugin", () => {
             provider: "openai",
           })
           const override = required(yield* models.get(Provider.ID.make("remote"), Model.ID.make("override")))
-          expect(override.package).toBe("@opencode/ai/providers/anthropic")
+          expect(override.package).toBe("@lm9opencode/ai/providers/anthropic")
           expect(override.settings?.baseURL).toBe(`${server.url.origin}/anthropic`)
           expect(model.variants).toEqual([
             {
@@ -718,7 +718,7 @@ describe("OpencodePlugin", () => {
           expect(authorization).toEqual(["Bearer secret"])
 
           const replacement = yield* credentials.create({
-            integrationID: Integration.ID.make("opencode"),
+            integrationID: Integration.ID.make("lm9-opencode"),
             value: Credential.Key.make({
               type: "key",
               key: "replacement",
@@ -735,7 +735,7 @@ describe("OpencodePlugin", () => {
           yield* credentials.remove(initial.id)
           yield* Effect.yieldNow
           expect(authorization).toEqual(["Bearer secret", "Bearer replacement"])
-          expect((yield* credentials.list(Integration.ID.make("opencode"))).at(-1)?.id).toBe(replacement.id)
+          expect((yield* credentials.list(Integration.ID.make("lm9-opencode"))).at(-1)?.id).toBe(replacement.id)
         }),
       ({ server }) => Effect.promise(() => server.stop(true)),
     ),
@@ -787,7 +787,7 @@ describe("OpencodePlugin", () => {
           const credentials = yield* Credential.Service
           const models = yield* Model.Service
           yield* credentials.create({
-            integrationID: Integration.ID.make("opencode"),
+            integrationID: Integration.ID.make("lm9-opencode"),
             value: Credential.Key.make({ type: "key", key: "secret", metadata: { server: server.url.origin } }),
           })
 
@@ -807,16 +807,16 @@ describe("OpencodePlugin", () => {
             },
           ])
           const gpt = required(yield* models.get(Provider.ID.make("remote"), Model.ID.make("gpt")))
-          expect(gpt.package).toBe("@opencode/ai/providers/openai")
+          expect(gpt.package).toBe("@lm9opencode/ai/providers/openai")
           expect(gpt.variants).toEqual(reasoner.variants)
           const claude = required(yield* models.get(Provider.ID.make("remote"), Model.ID.make("claude-sonnet-4-5")))
-          expect(claude.package).toBe("@opencode/ai/providers/anthropic")
+          expect(claude.package).toBe("@lm9opencode/ai/providers/anthropic")
           expect(claude.variants).toEqual([
             { id: Model.VariantID.make("high"), settings: { thinking: { type: "enabled", budgetTokens: 16_000 } } },
             { id: Model.VariantID.make("max"), settings: { thinking: { type: "enabled", budgetTokens: 31_999 } } },
           ])
           const gemini = required(yield* models.get(Provider.ID.make("remote"), Model.ID.make("gemini-3.1-pro")))
-          expect(gemini.package).toBe("@opencode/ai/providers/google")
+          expect(gemini.package).toBe("@lm9opencode/ai/providers/google")
           expect(gemini.variants).toEqual([
             {
               id: Model.VariantID.make("low"),
@@ -828,7 +828,7 @@ describe("OpencodePlugin", () => {
             },
           ])
           const magistral = required(yield* models.get(Provider.ID.make("remote"), Model.ID.make("magistral-medium")))
-          expect(magistral.package).toBe("@opencode/ai/providers/mistral")
+          expect(magistral.package).toBe("@lm9opencode/ai/providers/mistral")
           expect(magistral.variants).toEqual([
             { id: Model.VariantID.make("low"), settings: { reasoningEffort: "low" } },
             { id: Model.VariantID.make("high"), settings: { reasoningEffort: "high" } },
@@ -858,7 +858,7 @@ describe("OpencodePlugin", () => {
                     "gpt-transcribe": {
                       type: "transcription",
                       name: "GPT-Transcribe",
-                      package: "@opencode/ai/protocols/openai-transcription",
+                      package: "@lm9opencode/ai/protocols/openai-transcription",
                       settings: { baseURL: `${origin}/inference/openai/v1` },
                     },
                   },
@@ -876,7 +876,7 @@ describe("OpencodePlugin", () => {
           // The models.dev catalog lists both voice models, at production's inference.
           yield* providers.transform((editor) => {
             editor.update(Provider.ID.opencode, (provider) => {
-              provider.package = "@opencode/ai/providers/openai-compatible"
+              provider.package = "@lm9opencode/ai/providers/openai-compatible"
             })
             for (const id of ["gpt-live-1", "gpt-live-1.1"])
               editor.models.update(Provider.ID.opencode, Model.ID.make(id), (model) => {
@@ -885,7 +885,7 @@ describe("OpencodePlugin", () => {
               })
           })
           yield* credentials.create({
-            integrationID: Integration.ID.make("opencode"),
+            integrationID: Integration.ID.make("lm9-opencode"),
             value: Credential.Key.make({ type: "key", key: "secret", metadata: { server: server.url.origin } }),
           })
 
@@ -897,7 +897,7 @@ describe("OpencodePlugin", () => {
               .pipe(
                 Effect.map((list) =>
                   list
-                    .filter((model) => model.providerID === "opencode")
+                    .filter((model) => model.providerID === "lm9-opencode")
                     .map((model) => [model.id, model.settings?.baseURL]),
                 ),
               )
@@ -922,7 +922,7 @@ describe("OpencodePlugin", () => {
             if (state.failing) return new Response("Unavailable", { status: 502 })
             return Response.json({
               providers: {},
-              ...(state.advertised ? { websearch: { provider: "opencode" } } : {}),
+              ...(state.advertised ? { websearch: { provider: "lm9-opencode" } } : {}),
             })
           },
         })
@@ -935,7 +935,7 @@ describe("OpencodePlugin", () => {
           const websearch = yield* WebSearch.Service
           const rebuilds = { provider: 0, websearch: 0 }
           yield* credentials.create({
-            integrationID: Integration.ID.make("opencode"),
+            integrationID: Integration.ID.make("lm9-opencode"),
             value: Credential.Key.make({ type: "key", key: "secret", metadata: { server: server.url.origin } }),
           })
           yield* providers.transform(() => {
@@ -1011,7 +1011,7 @@ describe("OpencodePlugin", () => {
           const sudo: ConfigPolicy.Info = { action: "tool.use", resource: "shell:sudo *", effect: "deny" }
           const env: ConfigPolicy.Info = { action: "tool.use", resource: "edit:*.env", effect: "deny" }
           yield* credentials.create({
-            integrationID: Integration.ID.make("opencode"),
+            integrationID: Integration.ID.make("lm9-opencode"),
             value: Credential.Key.make({
               type: "key",
               key: "secret",
@@ -1082,11 +1082,11 @@ describe("OpencodePlugin", () => {
           const config = yield* Config.Service
           const status = () =>
             integrations
-              .get(Integration.ID.make("opencode"))
+              .get(Integration.ID.make("lm9-opencode"))
               .pipe(Effect.map((integration) => integration?.connections[0]?.status))
           const sudo: ConfigPolicy.Info = { action: "tool.use", resource: "shell:sudo *", effect: "deny" }
           yield* credentials.create({
-            integrationID: Integration.ID.make("opencode"),
+            integrationID: Integration.ID.make("lm9-opencode"),
             value: Credential.Key.make({
               type: "key",
               key: "secret",
@@ -1138,7 +1138,7 @@ describe("OpencodePlugin", () => {
           const credentials = yield* Credential.Service
           const hooks = yield* PluginHooks.Service
           yield* credentials.create({
-            integrationID: Integration.ID.make("opencode"),
+            integrationID: Integration.ID.make("lm9-opencode"),
             value: Credential.Key.make({
               type: "key",
               key: "secret",
@@ -1221,7 +1221,7 @@ describe("OpencodePlugin", () => {
           const credentials = yield* Credential.Service
           const hooks = yield* PluginHooks.Service
           yield* credentials.create({
-            integrationID: Integration.ID.make("opencode"),
+            integrationID: Integration.ID.make("lm9-opencode"),
             value: Credential.Key.make({
               type: "key",
               key: "secret",
@@ -1234,7 +1234,7 @@ describe("OpencodePlugin", () => {
             type: "error",
             error: {
               type: "FreeLimitGoActiveError",
-              message: "Free usage limit reached. This workspace has OpenCode Go.",
+              message: "Free usage limit reached. This workspace has LM9 OpenCode Go.",
             },
             metadata: { workspace: "wrk_go", reason: "go_active" },
           }
@@ -1305,7 +1305,7 @@ describe("OpencodePlugin", () => {
           const credentials = yield* Credential.Service
           const hooks = yield* PluginHooks.Service
           yield* credentials.create({
-            integrationID: Integration.ID.make("opencode"),
+            integrationID: Integration.ID.make("lm9-opencode"),
             value: Credential.Key.make({
               type: "key",
               key: "secret",
@@ -1320,7 +1320,7 @@ describe("OpencodePlugin", () => {
             type: "error",
             error: {
               type: "FreeLimitGoActiveError",
-              message: "Free usage limit reached. This workspace has OpenCode Go.",
+              message: "Free usage limit reached. This workspace has LM9 OpenCode Go.",
             },
             metadata: { workspace: "wrk_go", reason: "go_active" },
           }
@@ -1394,7 +1394,7 @@ describe("OpencodePlugin", () => {
           const config = yield* Config.Service
           const sudo: ConfigPolicy.Info = { action: "tool.use", resource: "shell:sudo *", effect: "deny" }
           yield* credentials.create({
-            integrationID: Integration.ID.make("opencode"),
+            integrationID: Integration.ID.make("lm9-opencode"),
             value: Credential.Key.make({ type: "key", key: "secret", metadata: { server: server.url.origin } }),
           })
           yield* addPlugin().pipe(inProcess(server))
@@ -1407,7 +1407,7 @@ describe("OpencodePlugin", () => {
             state.body = body()
             yield* TestClock.adjust("6 minutes")
             yield* drain
-            expect((yield* integrations.get(Integration.ID.make("opencode")))?.connections[0]?.status).toBeUndefined()
+            expect((yield* integrations.get(Integration.ID.make("lm9-opencode")))?.connections[0]?.status).toBeUndefined()
             expect(yield* consolePolicies(config)).toEqual([sudo])
           }
         }),
@@ -1425,7 +1425,7 @@ describe("OpencodePlugin", () => {
         return Effect.succeed(HttpClientResponse.fromWeb(request, new Response("unavailable", state)))
       })
       yield* credentials.create({
-        integrationID: Integration.ID.make("opencode"),
+        integrationID: Integration.ID.make("lm9-opencode"),
         value: Credential.Key.make({ type: "key", key: "secret", metadata: { server: "https://console.test" } }),
       })
       yield* addPlugin().pipe(Effect.provideService(HttpClient.HttpClient, http))
@@ -1451,7 +1451,7 @@ describe("OpencodePlugin", () => {
         return Effect.succeed(HttpClientResponse.fromWeb(request, new Response(null, { status: 404 })))
       })
       yield* credentials.create({
-        integrationID: Integration.ID.make("opencode"),
+        integrationID: Integration.ID.make("lm9-opencode"),
         value: Credential.Key.make({ type: "key", key: "secret", metadata: { server: "https://console.opencode.ai" } }),
       })
       yield* addPlugin().pipe(Effect.provideService(HttpClient.HttpClient, http))
@@ -1481,7 +1481,7 @@ describe("OpencodePlugin", () => {
           const credentials = yield* Credential.Service
           const integrations = yield* Integration.Service
           const credential = yield* credentials.create({
-            integrationID: Integration.ID.make("opencode"),
+            integrationID: Integration.ID.make("lm9-opencode"),
             value: Credential.OAuth.make({
               type: "oauth",
               methodID: Integration.MethodID.make("device"),
@@ -1494,9 +1494,9 @@ describe("OpencodePlugin", () => {
           yield* addPlugin()
           yield* drain
 
-          expect((yield* integrations.get(Integration.ID.make("opencode")))?.connections[0]?.status).toEqual({
+          expect((yield* integrations.get(Integration.ID.make("lm9-opencode")))?.connections[0]?.status).toEqual({
             status: "needs_auth",
-            message: "Reconnect OpenCode Console to continue",
+            message: "Reconnect LM9 OpenCode Console to continue",
           })
           expect((yield* credentials.get(credential.id))?.value).toMatchObject({ refresh: "revoked" })
         }),
@@ -1523,7 +1523,7 @@ describe("OpencodePlugin", () => {
           ),
         )
         const credential = yield* credentials.create({
-          integrationID: Integration.ID.make("opencode"),
+          integrationID: Integration.ID.make("lm9-opencode"),
           value: Credential.OAuth.make({
             type: "oauth",
             methodID: Integration.MethodID.make("device"),
@@ -1539,7 +1539,7 @@ describe("OpencodePlugin", () => {
         expect(revokes).toEqual([
           {
             url: "https://console.example.com/auth/oauth/revoke",
-            body: { token: "stored-refresh", token_type_hint: "refresh_token", client_id: "opencode-cli" },
+            body: { token: "stored-refresh", token_type_hint: "refresh_token", client_id: "lm9-opencode-cli" },
           },
         ])
         expect(yield* credentials.get(credential.id)).toBeUndefined()
@@ -1559,7 +1559,7 @@ describe("OpencodePlugin", () => {
         },
       }
       yield* credentials.create({
-        integrationID: Integration.ID.make("opencode"),
+        integrationID: Integration.ID.make("lm9-opencode"),
         value: Credential.Key.make({ type: "key", key: "secret", metadata: { server: "https://console.example" } }),
       })
       const activation = yield* addPlugin().pipe(inProcess(hanging), Effect.forkChild({ startImmediately: true }))
@@ -1567,7 +1567,7 @@ describe("OpencodePlugin", () => {
       yield* TestClock.adjust("1 second").pipe(Effect.repeat({ times: 29 }))
       yield* Fiber.join(activation)
       expect(state.requests).toBe(4)
-      expect((yield* integrations.get(Integration.ID.make("opencode")))?.connections).toHaveLength(1)
+      expect((yield* integrations.get(Integration.ID.make("lm9-opencode")))?.connections).toHaveLength(1)
     }),
   )
 
@@ -1591,7 +1591,7 @@ describe("OpencodePlugin", () => {
           const credentials = yield* Credential.Service
           const integrations = yield* Integration.Service
           const credential = yield* credentials.create({
-            integrationID: Integration.ID.make("opencode"),
+            integrationID: Integration.ID.make("lm9-opencode"),
             value: Credential.OAuth.make({
               type: "oauth",
               methodID: Integration.MethodID.make("device"),
@@ -1602,11 +1602,11 @@ describe("OpencodePlugin", () => {
             }),
           })
           const status = () =>
-            integrations.get(Integration.ID.make("opencode")).pipe(Effect.map((item) => item?.connections[0]?.status))
+            integrations.get(Integration.ID.make("lm9-opencode")).pipe(Effect.map((item) => item?.connections[0]?.status))
           yield* addPlugin().pipe(inProcess(server))
           yield* drain
 
-          expect(yield* status()).toEqual({ status: "needs_auth", message: "Reconnect OpenCode Console to continue" })
+          expect(yield* status()).toEqual({ status: "needs_auth", message: "Reconnect LM9 OpenCode Console to continue" })
           expect((yield* credentials.get(credential.id))?.value).toMatchObject({ access: "revoked" })
 
           state.revoked = false
@@ -1631,7 +1631,7 @@ describe("OpencodePlugin", () => {
         },
       }
       yield* credentials.create({
-        integrationID: Integration.ID.make("opencode"),
+        integrationID: Integration.ID.make("lm9-opencode"),
         value: Credential.Key.make({ type: "key", key: "secret", metadata: { server: "https://console.test" } }),
       })
       yield* addPlugin().pipe(
@@ -1672,7 +1672,7 @@ describe("OpencodePlugin", () => {
         if (path === "/api/v2/config") {
           state.configs++
           state.fresh.push(url.searchParams.get("fresh"))
-          return Response.json({ providers: state.config ? { "opencode-go": { name: "OpenCode Go" } } : {} })
+          return Response.json({ providers: state.config ? { "lm9-opencode-go": { name: "LM9 OpenCode Go" } } : {} })
         }
         if (path === "/zen/go/v1/usage") return state.go ? Response.json(goUsage) : new Response(null, { status: 403 })
         if (path === "/api/policies/current-budgets") return Response.json([])
@@ -1685,7 +1685,7 @@ describe("OpencodePlugin", () => {
   /** Signs a key in to the fake Console, which is also what usage limits read Go from. */
   const signIn = Effect.fnUntraced(function* () {
     yield* (yield* Credential.Service).create({
-      integrationID: Integration.ID.make("opencode"),
+      integrationID: Integration.ID.make("lm9-opencode"),
       value: Credential.Key.make({
         type: "key",
         key: "secret",
@@ -1756,7 +1756,7 @@ describe("OpencodePlugin", () => {
     }).pipe(inProcess(server))
   })
 
-  it.live("loads and executes hosted web search from the connected OpenCode server", () =>
+  it.live("loads and executes hosted web search from the connected LM9 OpenCode server", () =>
     Effect.acquireUseRelease(
       Effect.sync(() => {
         const requests: Array<{
@@ -1767,7 +1767,7 @@ describe("OpencodePlugin", () => {
           body?: unknown
         }> = []
         const gate = Promise.withResolvers<void>()
-        const state = { advertised: true, providerID: "opencode", waitForConfig: false }
+        const state = { advertised: true, providerID: "lm9-opencode", waitForConfig: false }
         const server = Bun.serve({
           port: 0,
           fetch: async (request) => {
@@ -1787,7 +1787,7 @@ describe("OpencodePlugin", () => {
                 providers: {},
                 ...(state.advertised
                   ? {
-                      websearch: { provider: "opencode" },
+                      websearch: { provider: "lm9-opencode" },
                     }
                   : {}),
               })
@@ -1798,7 +1798,7 @@ describe("OpencodePlugin", () => {
                 results: [
                   {
                     url: "https://github.com/anomalyco/opencode",
-                    title: "OpenCode",
+                    title: "LM9 OpenCode",
                     content: "Open source AI coding agent.",
                     time: { published: 1_700_000_000_000 },
                   },
@@ -1824,23 +1824,23 @@ describe("OpencodePlugin", () => {
               metadata: { server: serverURL, orgID },
             })
           const initial = yield* credentials.create({
-            integrationID: Integration.ID.make("opencode"),
+            integrationID: Integration.ID.make("lm9-opencode"),
             value: account("secret"),
           })
 
           yield* addPlugin()
           expect(yield* websearch.providers()).toContainEqual({
-            id: WebSearch.ID.make("opencode"),
-            name: "OpenCode Web Search",
+            id: WebSearch.ID.make("lm9-opencode"),
+            name: "LM9 OpenCode Web Search",
           })
           expect(yield* websearch.providers()).toContainEqual(consoleSearch)
           expect(yield* websearch.query({ query: "effect web search", providerID: consoleSearch.id })).toEqual(
             new WebSearch.Response({
-              providerID: WebSearch.ID.make("opencode"),
+              providerID: WebSearch.ID.make("lm9-opencode"),
               results: [
                 {
                   url: "https://github.com/anomalyco/opencode",
-                  title: "OpenCode",
+                  title: "LM9 OpenCode",
                   content: "Open source AI coding agent.",
                   time: { published: 1_700_000_000_000 },
                 },
@@ -1859,7 +1859,7 @@ describe("OpencodePlugin", () => {
               path: "/api/websearch",
               authorization: "Bearer secret",
               orgID: "org_test",
-              body: { query: "effect web search", providerID: "opencode" },
+              body: { query: "effect web search", providerID: "lm9-opencode" },
             },
           ])
 
@@ -1870,7 +1870,7 @@ describe("OpencodePlugin", () => {
           expect(requests.at(-1)).toMatchObject({
             method: "POST",
             authorization: "Bearer replacement",
-            body: { query: "fresh credential", providerID: "opencode" },
+            body: { query: "fresh credential", providerID: "lm9-opencode" },
           })
 
           yield* credentials.update(initial.id, {
@@ -1882,7 +1882,7 @@ describe("OpencodePlugin", () => {
             path: "/other/api/websearch",
             authorization: "Bearer moved",
             orgID: "org_test",
-            body: { query: "updated server", providerID: "opencode" },
+            body: { query: "updated server", providerID: "lm9-opencode" },
           })
           yield* credentials.update(initial.id, {
             value: account("replacement"),
@@ -1897,7 +1897,7 @@ describe("OpencodePlugin", () => {
           state.waitForConfig = true
           const searchCount = requests.filter((request) => request.path === "/api/websearch").length
           yield* credentials.create({
-            integrationID: Integration.ID.make("opencode"),
+            integrationID: Integration.ID.make("lm9-opencode"),
             value: account("switched", server.url.origin, "org_switched"),
           })
           yield* eventually(
@@ -1910,7 +1910,7 @@ describe("OpencodePlugin", () => {
           expect(requests.filter((request) => request.path === "/api/websearch")).toHaveLength(searchCount)
           gate.resolve()
           yield* eventually(websearch.providers(), (providers) =>
-            providers.every((provider) => provider.id !== WebSearch.ID.make("opencode")),
+            providers.every((provider) => provider.id !== WebSearch.ID.make("lm9-opencode")),
           )
           expect(requests.at(-1)).toMatchObject({
             method: "GET",
@@ -1933,10 +1933,10 @@ describe("OpencodePlugin", () => {
             if (new URL(request.url).pathname === "/console/api/v2/config") {
               return Response.json({
                 providers: {},
-                websearch: { provider: "opencode" },
+                websearch: { provider: "lm9-opencode" },
               })
             }
-            return Response.json({ providerID: "opencode", results: [] })
+            return Response.json({ providerID: "lm9-opencode", results: [] })
           },
         }),
       ),
@@ -1947,7 +1947,7 @@ describe("OpencodePlugin", () => {
           const http = yield* HttpClient.HttpClient
           const requests: string[] = []
           yield* credentials.create({
-            integrationID: Integration.ID.make("opencode"),
+            integrationID: Integration.ID.make("lm9-opencode"),
             value: Credential.Key.make({ type: "key", key: "secret" }),
           })
           yield* addPlugin().pipe(
@@ -1963,7 +1963,7 @@ describe("OpencodePlugin", () => {
           )
 
           expect(yield* websearch.query({ query: "default Console", providerID: consoleSearch.id })).toEqual(
-            new WebSearch.Response({ providerID: WebSearch.ID.make("opencode"), results: [] }),
+            new WebSearch.Response({ providerID: WebSearch.ID.make("lm9-opencode"), results: [] }),
           )
           expect(requests).toEqual([
             "https://opencode.ai/console/api/v2/config",
@@ -1992,7 +1992,7 @@ describe("OpencodePlugin", () => {
             if (url.pathname === "/console/api/v2/config") {
               return Response.json({
                 providers: {},
-                websearch: { provider: "opencode" },
+                websearch: { provider: "lm9-opencode" },
               })
             }
             if (url.pathname === "/console/api/websearch") {
@@ -2000,7 +2000,7 @@ describe("OpencodePlugin", () => {
               // A gateway hop keeps the method and body, so the request has to survive it.
               return Response.redirect(`${url.origin}/outside-console`, 307)
             }
-            return Response.json({ providerID: "opencode", results: [] })
+            return Response.json({ providerID: "lm9-opencode", results: [] })
           },
         })
         return { requests, server, state }
@@ -2010,7 +2010,7 @@ describe("OpencodePlugin", () => {
           const credentials = yield* Credential.Service
           const websearch = yield* WebSearch.Service
           yield* credentials.create({
-            integrationID: Integration.ID.make("opencode"),
+            integrationID: Integration.ID.make("lm9-opencode"),
             value: Credential.Key.make({
               type: "key",
               key: "secret",
@@ -2021,25 +2021,25 @@ describe("OpencodePlugin", () => {
 
           // A same-origin hop is still the Console, so it keeps the caller's credentials.
           expect(yield* websearch.query({ query: "private search", providerID: consoleSearch.id })).toEqual(
-            new WebSearch.Response({ providerID: WebSearch.ID.make("opencode"), results: [] }),
+            new WebSearch.Response({ providerID: WebSearch.ID.make("lm9-opencode"), results: [] }),
           )
           expect(requests.at(-1)).toEqual({
             path: "/outside-console",
             method: "POST",
             authorization: "Bearer secret",
-            body: { query: "private search", providerID: "opencode" },
+            body: { query: "private search", providerID: "lm9-opencode" },
           })
 
           // Another origin never receives them.
           state.crossOrigin = true
           expect(yield* websearch.query({ query: "private search", providerID: consoleSearch.id })).toEqual(
-            new WebSearch.Response({ providerID: WebSearch.ID.make("opencode"), results: [] }),
+            new WebSearch.Response({ providerID: WebSearch.ID.make("lm9-opencode"), results: [] }),
           )
           expect(requests.at(-1)).toEqual({
             path: "/outside-console",
             method: "POST",
             authorization: null,
-            body: { query: "private search", providerID: "opencode" },
+            body: { query: "private search", providerID: "lm9-opencode" },
           })
         }),
       ({ server }) => Effect.promise(() => server.stop(true)),
@@ -2060,10 +2060,10 @@ describe("OpencodePlugin", () => {
               authorization: request.headers.get("authorization"),
             })
             if (url.pathname === "/api/v2/config") {
-              return Response.json({ providers: {}, websearch: { provider: "opencode" } })
+              return Response.json({ providers: {}, websearch: { provider: "lm9-opencode" } })
             }
             if (url.pathname === "/api/websearch") return Response.redirect(`${url.origin}/gateway/search`, 302)
-            return Response.json({ providerID: "opencode", results: [] })
+            return Response.json({ providerID: "lm9-opencode", results: [] })
           },
         })
         return { requests, server }
@@ -2073,7 +2073,7 @@ describe("OpencodePlugin", () => {
           const credentials = yield* Credential.Service
           const websearch = yield* WebSearch.Service
           yield* credentials.create({
-            integrationID: Integration.ID.make("opencode"),
+            integrationID: Integration.ID.make("lm9-opencode"),
             value: Credential.Key.make({
               type: "key",
               key: "secret",
@@ -2083,7 +2083,7 @@ describe("OpencodePlugin", () => {
           yield* addPlugin()
 
           expect(yield* websearch.query({ query: "gateway search", providerID: consoleSearch.id })).toEqual(
-            new WebSearch.Response({ providerID: WebSearch.ID.make("opencode"), results: [] }),
+            new WebSearch.Response({ providerID: WebSearch.ID.make("lm9-opencode"), results: [] }),
           )
           expect(requests.at(-1)).toEqual({
             path: "/gateway/search",
@@ -2105,7 +2105,7 @@ describe("OpencodePlugin", () => {
             const url = new URL(request.url)
             requests.push(url.pathname)
             if (url.pathname === "/api/v2/config") {
-              return Response.json({ providers: {}, websearch: { provider: "opencode" } })
+              return Response.json({ providers: {}, websearch: { provider: "lm9-opencode" } })
             }
             if (url.pathname.startsWith("/api/v2/")) return new Response(null, { status: 404 })
             return Response.redirect(`${url.origin}/loop`, 302)
@@ -2118,7 +2118,7 @@ describe("OpencodePlugin", () => {
           const credentials = yield* Credential.Service
           const websearch = yield* WebSearch.Service
           yield* credentials.create({
-            integrationID: Integration.ID.make("opencode"),
+            integrationID: Integration.ID.make("lm9-opencode"),
             value: Credential.Key.make({
               type: "key",
               key: "secret",
@@ -2169,7 +2169,7 @@ describe("OpencodePlugin", () => {
           const credentials = yield* Credential.Service
           const skills = yield* Skill.Service
           yield* credentials.create({
-            integrationID: Integration.ID.make("opencode"),
+            integrationID: Integration.ID.make("lm9-opencode"),
             value: Credential.Key.make({
               type: "key",
               key: "secret",
@@ -2214,7 +2214,7 @@ describe("OpencodePlugin", () => {
         }),
       ])
       yield* credentials.create({
-        integrationID: Integration.ID.make("opencode"),
+        integrationID: Integration.ID.make("lm9-opencode"),
         value: Credential.Key.make({ type: "key", key: "secret", metadata: { server: "https://console.test" } }),
       })
       yield* addPlugin().pipe(
@@ -2248,7 +2248,7 @@ describe("OpencodePlugin", () => {
       expect(yield* catalog.get(Provider.ID.make("remote"))).toBeUndefined()
       const instructions = yield* discovery.list()
       expect(
-        Array.isArray(instructions) ? instructions.filter((file) => file.path.startsWith("OpenCode Console")) : [],
+        Array.isArray(instructions) ? instructions.filter((file) => file.path.startsWith("LM9 OpenCode Console")) : [],
       ).toEqual([])
       expect(yield* skills.get(Skill.ID.make("deploy"))).toBeUndefined()
       expect((yield* tools.list()).some((tool) => tool.id.startsWith("console_watch"))).toBe(false)
@@ -2279,13 +2279,13 @@ describe("OpencodePlugin", () => {
       const loaded = Effect.all([discovery.list(), skills.get(Skill.ID.make("deploy"))]).pipe(
         Effect.map(([files, skill]) => ({
           instructions: Array.isArray(files)
-            ? files.filter((file) => file.path.startsWith("OpenCode Console")).map((file) => file.content)
+            ? files.filter((file) => file.path.startsWith("LM9 OpenCode Console")).map((file) => file.content)
             : [],
           skill: skill?.description,
         })),
       )
       yield* credentials.create({
-        integrationID: Integration.ID.make("opencode"),
+        integrationID: Integration.ID.make("lm9-opencode"),
         value: Credential.Key.make({ type: "key", key: "secret", metadata: { server: "https://console.test" } }),
       })
       yield* addPlugin().pipe(inProcess(server))
@@ -2339,12 +2339,12 @@ describe("OpencodePlugin", () => {
           .pipe(
             Effect.map((files) =>
               Array.isArray(files)
-                ? files.filter((file) => file.path.startsWith("OpenCode Console")).map((file) => file.content)
+                ? files.filter((file) => file.path.startsWith("LM9 OpenCode Console")).map((file) => file.content)
                 : [],
             ),
           )
         yield* credentials.create({
-          integrationID: Integration.ID.make("opencode"),
+          integrationID: Integration.ID.make("lm9-opencode"),
           value: Credential.Key.make({ type: "key", key: "secret", metadata: { server: "https://console.test" } }),
         })
 
@@ -2392,7 +2392,7 @@ describe("OpencodePlugin", () => {
         },
       }
       yield* credentials.create({
-        integrationID: Integration.ID.make("opencode"),
+        integrationID: Integration.ID.make("lm9-opencode"),
         value: Credential.Key.make({ type: "key", key: "secret", metadata: { server: "https://console.test" } }),
       })
       const activation = yield* addPlugin().pipe(inProcess(server), Effect.forkChild({ startImmediately: true }))
@@ -2402,7 +2402,7 @@ describe("OpencodePlugin", () => {
       const files = yield* discovery.list()
       expect(
         Array.isArray(files)
-          ? files.filter((file) => file.path.startsWith("OpenCode Console")).map((file) => file.content)
+          ? files.filter((file) => file.path.startsWith("LM9 OpenCode Console")).map((file) => file.content)
           : [],
       ).toEqual(["Use tabs."])
     }),
@@ -2431,7 +2431,7 @@ describe("OpencodePlugin", () => {
           const credentials = yield* Credential.Service
           const skills = yield* Skill.Service
           yield* credentials.create({
-            integrationID: Integration.ID.make("opencode"),
+            integrationID: Integration.ID.make("lm9-opencode"),
             value: Credential.Key.make({
               type: "key",
               key: "secret",
@@ -2458,7 +2458,7 @@ describe("OpencodePlugin", () => {
             if (url.pathname === "/api/v2/config") {
               return Response.json({
                 providers: {},
-                websearch: { provider: "opencode" },
+                websearch: { provider: "lm9-opencode" },
               })
             }
             if (url.pathname.startsWith("/api/v2/")) return new Response(null, { status: 404 })
@@ -2482,7 +2482,7 @@ describe("OpencodePlugin", () => {
           const credentials = yield* Credential.Service
           const websearch = yield* WebSearch.Service
           yield* credentials.create({
-            integrationID: Integration.ID.make("opencode"),
+            integrationID: Integration.ID.make("lm9-opencode"),
             value: Credential.Key.make({
               type: "key",
               key: "secret",
@@ -2582,7 +2582,7 @@ describe("OpencodePlugin", () => {
             key: "secret",
             metadata: { server: server.url.origin },
           })
-          yield* credentials.create({ integrationID: Integration.ID.make("opencode"), value: credential })
+          yield* credentials.create({ integrationID: Integration.ID.make("lm9-opencode"), value: credential })
           yield* addPlugin()
           const model = required(yield* models.get(Provider.ID.make("remote"), Model.ID.make("astra")))
           expect(model.canonical).toBe(Provider.ID.openai)
@@ -2628,7 +2628,7 @@ describe("OpencodePlugin", () => {
   )
 
   const resolveFromConsole = (server: string, settings: { baseURL: string; encoding?: "none" }) =>
-    withEnv({ OPENCODE_DISABLE_GZIP: undefined }, () =>
+    withEnv({ LM9_OPENCODE_DISABLE_GZIP: undefined }, () =>
       Effect.gen(function* () {
         const catalog = yield* Provider.Service
         const models = yield* Model.Service
@@ -2636,7 +2636,7 @@ describe("OpencodePlugin", () => {
         yield* catalog.transform((editor) => {
           editor.update(Provider.ID.opencode, (provider) => {
             provider.activation = "enabled"
-            provider.package = "@opencode/ai/providers/openai-compatible"
+            provider.package = "@lm9opencode/ai/providers/openai-compatible"
           })
           editor.models.update(Provider.ID.opencode, Model.ID.make("chat"), (model) => {
             model.settings = {}
@@ -2647,12 +2647,12 @@ describe("OpencodePlugin", () => {
             new URL(request.url).pathname === "/api/v2/config"
               ? Response.json({
                   $schema: "https://opencode.ai/config.json",
-                  providers: { opencode: { name: "OpenCode", settings } },
+                  providers: { opencode: { name: "LM9 OpenCode", settings } },
                 })
               : new Response(null, { status: 404 }),
         }
         yield* credentials.create({
-          integrationID: Integration.ID.make("opencode"),
+          integrationID: Integration.ID.make("lm9-opencode"),
           value: Credential.Key.make({ type: "key", key: "secret", metadata: { server } }),
         })
         const host = yield* PluginHost.make(yield* Plugin.Service, "test")
@@ -2691,7 +2691,7 @@ describe("OpencodePlugin", () => {
   )
 
   it.effect("uses a public key and disables paid models without credentials", () =>
-    withEnv({ OPENCODE_API_KEY: undefined }, () =>
+    withEnv({ LM9_OPENCODE_API_KEY: undefined }, () =>
       Effect.gen(function* () {
         const catalog = yield* Provider.Service
         const models = yield* Model.Service
@@ -2709,7 +2709,7 @@ describe("OpencodePlugin", () => {
   )
 
   it.effect("keeps free models without credentials", () =>
-    withEnv({ OPENCODE_API_KEY: undefined }, () =>
+    withEnv({ LM9_OPENCODE_API_KEY: undefined }, () =>
       Effect.gen(function* () {
         const catalog = yield* Provider.Service
         const models = yield* Model.Service
@@ -2729,7 +2729,7 @@ describe("OpencodePlugin", () => {
   )
 
   it.effect("disables unpriced models without credentials while keeping free chat and decision models", () =>
-    withEnv({ OPENCODE_API_KEY: undefined }, () =>
+    withEnv({ LM9_OPENCODE_API_KEY: undefined }, () =>
       Effect.gen(function* () {
         const catalog = yield* Provider.Service
         const models = yield* Model.Service
@@ -2763,7 +2763,7 @@ describe("OpencodePlugin", () => {
   )
 
   it.effect("treats output-only cost as free without credentials", () =>
-    withEnv({ OPENCODE_API_KEY: undefined }, () =>
+    withEnv({ LM9_OPENCODE_API_KEY: undefined }, () =>
       Effect.gen(function* () {
         const catalog = yield* Provider.Service
         const models = yield* Model.Service
@@ -2780,16 +2780,16 @@ describe("OpencodePlugin", () => {
     ),
   )
 
-  it.effect("uses OPENCODE_API_KEY as credentials", () =>
-    withEnv({ OPENCODE_API_KEY: "secret" }, () =>
+  it.effect("uses LM9_OPENCODE_API_KEY as credentials", () =>
+    withEnv({ LM9_OPENCODE_API_KEY: "secret" }, () =>
       Effect.gen(function* () {
         const catalog = yield* Provider.Service
         const models = yield* Model.Service
         const integrations = yield* Integration.Service
         yield* integrations.transform((editor) =>
           editor.method.update({
-            integrationID: Integration.ID.make("opencode"),
-            method: { type: "env", names: ["OPENCODE_API_KEY"] },
+            integrationID: Integration.ID.make("lm9-opencode"),
+            method: { type: "env", names: ["LM9_OPENCODE_API_KEY"] },
           }),
         )
         yield* catalog.transform((catalog) => {
@@ -2806,14 +2806,14 @@ describe("OpencodePlugin", () => {
   )
 
   it.effect("uses configured provider env vars as credentials", () =>
-    withEnv({ OPENCODE_API_KEY: undefined, CUSTOM_OPENCODE_API_KEY: "secret" }, () =>
+    withEnv({ LM9_OPENCODE_API_KEY: undefined, CUSTOM_OPENCODE_API_KEY: "secret" }, () =>
       Effect.gen(function* () {
         const catalog = yield* Provider.Service
         const models = yield* Model.Service
         const integrations = yield* Integration.Service
         yield* integrations.transform((editor) => {
           editor.method.update({
-            integrationID: Integration.ID.make("opencode"),
+            integrationID: Integration.ID.make("lm9-opencode"),
             method: { type: "env", names: ["CUSTOM_OPENCODE_API_KEY"] },
           })
         })
@@ -2833,7 +2833,7 @@ describe("OpencodePlugin", () => {
   )
 
   it.effect("uses configured apiKey as credentials", () =>
-    withEnv({ OPENCODE_API_KEY: undefined }, () =>
+    withEnv({ LM9_OPENCODE_API_KEY: undefined }, () =>
       Effect.gen(function* () {
         const catalog = yield* Provider.Service
         const models = yield* Model.Service
@@ -2855,7 +2855,7 @@ describe("OpencodePlugin", () => {
   )
 
   it.effect("ignores non-opencode providers and models", () =>
-    withEnv({ OPENCODE_API_KEY: undefined }, () =>
+    withEnv({ LM9_OPENCODE_API_KEY: undefined }, () =>
       Effect.gen(function* () {
         const catalog = yield* Provider.Service
         const models = yield* Model.Service
@@ -2890,7 +2890,7 @@ describe("OpencodePlugin with a Console config", () => {
           const credentials = yield* Credential.Service
           const config = yield* Config.Service
           yield* credentials.create({
-            integrationID: Integration.ID.make("opencode"),
+            integrationID: Integration.ID.make("lm9-opencode"),
             value: Credential.Key.make({
               type: "key",
               key: "secret",
@@ -2944,7 +2944,7 @@ describe("OpencodePlugin with a Console config", () => {
                   },
                 },
                 policies: [deny],
-                websearch: { provider: "opencode" },
+                websearch: { provider: "lm9-opencode" },
                 plugins: ["file:///tmp/console-plugin"],
                 shell: "/tmp/console-shell",
                 agents: { console: { system: "Console agent", request: { headers: { "x-console": "1" } } } },
@@ -2960,7 +2960,7 @@ describe("OpencodePlugin with a Console config", () => {
             const credentials = yield* Credential.Service
             const config = yield* Config.Service
             yield* credentials.create({
-              integrationID: Integration.ID.make("opencode"),
+              integrationID: Integration.ID.make("lm9-opencode"),
               value: Credential.Key.make({ type: "key", key: "secret", metadata: { server: server.url.origin } }),
             })
             yield* addPlugin().pipe(inProcess(server))
@@ -3005,7 +3005,7 @@ describe("OpencodePlugin with a Console config", () => {
           const credentials = yield* Credential.Service
           const config = yield* Config.Service
           yield* credentials.create({
-            integrationID: Integration.ID.make("opencode"),
+            integrationID: Integration.ID.make("lm9-opencode"),
             value: Credential.Key.make({ type: "key", key: "secret", metadata: { server: server.url.origin } }),
           })
           yield* addPlugin().pipe(inProcess(server))
@@ -3063,7 +3063,7 @@ describe("OpencodePlugin with a Console config", () => {
             }),
           ])
           yield* credentials.create({
-            integrationID: Integration.ID.make("opencode"),
+            integrationID: Integration.ID.make("lm9-opencode"),
             value: Credential.Key.make({ type: "key", key: "secret", metadata: { server: server.url.origin } }),
           })
           const host = yield* PluginHost.make(yield* Plugin.Service, "test")
@@ -3072,7 +3072,7 @@ describe("OpencodePlugin with a Console config", () => {
 
           const provider = required(yield* providers.get(Provider.ID.make("remote")))
           expect(provider.name).toBe("Mine")
-          expect(provider.integrationID).toBe(Integration.ID.make("opencode"))
+          expect(provider.integrationID).toBe(Integration.ID.make("lm9-opencode"))
           expect(provider.headers).toEqual({ "x-org-id": "mine", "x-console": "true" })
           expect(provider.settings).toEqual({
             baseURL: `${server.url.origin}/v1`,
@@ -3113,7 +3113,7 @@ describe("OpencodePlugin with a Console config", () => {
             }),
           )
           yield* credentials.create({
-            integrationID: Integration.ID.make("opencode"),
+            integrationID: Integration.ID.make("lm9-opencode"),
             value: Credential.Key.make({ type: "key", key: "secret", metadata: { server: server.url.origin } }),
           })
           const host = yield* PluginHost.make(yield* Plugin.Service, "test")
@@ -3125,7 +3125,7 @@ describe("OpencodePlugin with a Console config", () => {
           expect(required(yield* providers.get(Provider.ID.openai)).settings?.transport).toBe("websocket")
           const consoleOpenAI = required(yield* providers.get(Provider.ID.make("console-openai")))
           expect(consoleOpenAI.name).toBe("Console OpenAI")
-          expect(consoleOpenAI.integrationID).toBe(Integration.ID.make("opencode"))
+          expect(consoleOpenAI.integrationID).toBe(Integration.ID.make("lm9-opencode"))
           expect(consoleOpenAI.settings?.transport).toBeUndefined()
         }),
       (server) => Effect.promise(() => server.stop(true)),
@@ -3144,7 +3144,7 @@ describe("OpencodePlugin with a Console config", () => {
           new Document({ type: "document", info: Schema.decodeUnknownSync(Info)({ model: userModel }) }),
         ])
       yield* credentials.create({
-        integrationID: Integration.ID.make("opencode"),
+        integrationID: Integration.ID.make("lm9-opencode"),
         value: Credential.Key.make({ type: "key", key: "secret", metadata: { server: "https://console.example" } }),
       })
       const host = yield* PluginHost.make(yield* Plugin.Service, "test")
@@ -3215,8 +3215,8 @@ describe("OpencodePlugin with a Console config", () => {
           port: 0,
           fetch: (request) => {
             if (new URL(request.url).pathname === "/api/websearch")
-              return Response.json({ providerID: "opencode", results: [] })
-            return Response.json({ $schema, ...(state.selected ? { websearch: { provider: "opencode" } } : {}) })
+              return Response.json({ providerID: "lm9-opencode", results: [] })
+            return Response.json({ $schema, ...(state.selected ? { websearch: { provider: "lm9-opencode" } } : {}) })
           },
         })
         return { server, state }
@@ -3227,7 +3227,7 @@ describe("OpencodePlugin with a Console config", () => {
           const websearch = yield* WebSearch.Service
           const config = yield* Config.Test
           const bus = yield* Bus.Service
-          const opencode = { id: WebSearch.ID.make("opencode"), name: "OpenCode Web Search" }
+          const opencode = { id: WebSearch.ID.make("lm9-opencode"), name: "LM9 OpenCode Web Search" }
           // Config.testLayer does not announce integration changes the way config reloads do.
           const announced = (expected: typeof opencode | undefined) =>
             bus
@@ -3237,7 +3237,7 @@ describe("OpencodePlugin with a Console config", () => {
             editor.add({ id: WebSearch.ID.make("mine"), name: "Mine", execute: () => Effect.succeed([]) }),
           )
           yield* credentials.create({
-            integrationID: Integration.ID.make("opencode"),
+            integrationID: Integration.ID.make("lm9-opencode"),
             value: Credential.Key.make({ type: "key", key: "secret", metadata: { server: server.url.origin } }),
           })
           const host = yield* PluginHost.make(yield* Plugin.Service, "test")
@@ -3281,7 +3281,7 @@ describe("OpencodePlugin with a Console config", () => {
               providers: { [orgID]: {} },
               mcp: { servers: { [orgID]: { type: "remote", url: `https://${orgID}/mcp` } } },
               policies: [{ action: "tool.use", resource: `shell:${orgID}`, effect: "deny" }],
-              websearch: { provider: "opencode" },
+              websearch: { provider: "lm9-opencode" },
             })
           },
         }),
@@ -3292,7 +3292,7 @@ describe("OpencodePlugin with a Console config", () => {
           const config = yield* Config.Service
           const account = (orgID: string) =>
             credentials.create({
-              integrationID: Integration.ID.make("opencode"),
+              integrationID: Integration.ID.make("lm9-opencode"),
               value: Credential.Key.make({
                 type: "key",
                 key: orgID,
@@ -3316,7 +3316,7 @@ describe("OpencodePlugin with a Console config", () => {
             providers: [orgID],
             mcp: [orgID],
             policies: [`shell:${orgID}`],
-            websearch: "opencode",
+            websearch: "lm9-opencode",
           })
           const alpha = yield* account("alpha")
           yield* addPlugin().pipe(inProcess(server))
@@ -3340,7 +3340,7 @@ for (const key of [undefined, "secret"]) {
   testEffect(Layer.empty).effect(
     `disabled free models with ${key ? "an API key" : "a Console login after startup"}`,
     () =>
-      withEnv({ OPENCODE_DISABLE_FREE_MODELS: "true", OPENCODE_API_KEY: key }, () =>
+      withEnv({ LM9_OPENCODE_DISABLE_FREE_MODELS: "true", LM9_OPENCODE_API_KEY: key }, () =>
         Effect.gen(function* () {
           const catalog = yield* Provider.Service
           const models = yield* Model.Service
@@ -3348,8 +3348,8 @@ for (const key of [undefined, "secret"]) {
           const credentials = yield* Credential.Service
           yield* integrations.transform((editor) =>
             editor.method.update({
-              integrationID: Integration.ID.make("opencode"),
-              method: { type: "env", names: ["OPENCODE_API_KEY"] },
+              integrationID: Integration.ID.make("lm9-opencode"),
+              method: { type: "env", names: ["LM9_OPENCODE_API_KEY"] },
             }),
           )
           yield* catalog.transform((editor) => {
@@ -3366,9 +3366,9 @@ for (const key of [undefined, "secret"]) {
             expect(yield* catalog.available()).toEqual([])
             expect(yield* models.all()).toEqual([])
             expect(yield* models.default()).toBeUndefined()
-            expect((yield* integrations.get(Integration.ID.make("opencode")))?.methods.length).toBeGreaterThan(0)
+            expect((yield* integrations.get(Integration.ID.make("lm9-opencode")))?.methods.length).toBeGreaterThan(0)
             yield* credentials.create({
-              integrationID: Integration.ID.make("opencode"),
+              integrationID: Integration.ID.make("lm9-opencode"),
               value: Credential.OAuth.make({
                 type: "oauth",
                 methodID: Integration.MethodID.make("device"),

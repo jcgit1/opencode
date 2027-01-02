@@ -11,10 +11,10 @@ use std::time::Duration;
 
 use futures_util::FutureExt;
 use futures_util::future::{BoxFuture, Shared};
-use opencode_api::client::Client;
-use opencode_api::generated::{EventKind, SessionInboxCompaction, V2Event};
-use opencode_api::kinds::EventKinds;
-use opencode_util::lock;
+use lm9_opencode_api::client::Client;
+use lm9_opencode_api::generated::{EventKind, SessionInboxCompaction, V2Event};
+use lm9_opencode_api::kinds::EventKinds;
+use lm9_opencode_util::lock;
 use tokio::runtime::Handle;
 use tokio::sync::{Notify, Semaphore, TryAcquireError, oneshot};
 use tokio::task::AbortHandle;
@@ -322,7 +322,7 @@ impl Data {
         let handle = self.runtime().spawn(future);
         async move {
             handle.await.unwrap_or_else(|error| {
-                Err(Arc::new(opencode_api::error::Error::Transport(format!("store task failed: {error}"))))
+                Err(Arc::new(lm9_opencode_api::error::Error::Transport(format!("store task failed: {error}"))))
             })
         }
         .boxed()
@@ -746,7 +746,7 @@ impl Remote {
             posted.await;
             answer
                 .await
-                .map_err(|_| Arc::new(opencode_api::error::Error::Transport("store task failed: store gone".into())))
+                .map_err(|_| Arc::new(lm9_opencode_api::error::Error::Transport("store task failed: store gone".into())))
         }
     }
 }

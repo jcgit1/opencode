@@ -1,15 +1,15 @@
-//! Plugin subcommands: `types` and local script `check` run natively; package commands delegate to `opencode`.
+//! Plugin subcommands: `types` and local script `check` run natively; package commands delegate to `lm9-opencode`.
 
 use std::path::Path;
 #[cfg(script)]
 use std::path::{Component, PathBuf};
 
-use opencode_local::cli_config::{self, CliConfig, Plugin};
-use opencode_local::paths::Paths;
-use opencode_plugin::source::is_plugin;
-use opencode_service::delegate;
-use opencode_service::ts_command::TsCommand;
-use opencode_util::error;
+use lm9_opencode_local::cli_config::{self, CliConfig, Plugin};
+use lm9_opencode_local::paths::Paths;
+use lm9_opencode_plugin::source::is_plugin;
+use lm9_opencode_service::delegate;
+use lm9_opencode_service::ts_command::TsCommand;
+use lm9_opencode_util::error;
 
 use super::Context;
 use crate::args::{PluginArgs, PluginCommand};
@@ -56,16 +56,16 @@ fn check(_dir: &Path) -> error::Result<()> {
 }
 
 #[cfg(script)]
-const STUB_FILE: &str = "opencode-plugin.d.ts";
+const STUB_FILE: &str = "lm9-opencode-plugin.d.ts";
 #[cfg(script)]
 const GLOBALS_FILE: &str = "psychoscript.d.ts";
 
-/// Prints the embedded `opencode:plugin` TypeScript declarations to stdout, or writes `opencode-plugin.d.ts` and
+/// Prints the embedded `lm9-opencode:plugin` TypeScript declarations to stdout, or writes `lm9-opencode-plugin.d.ts` and
 /// `psychoscript.d.ts` into `dir`.
 #[cfg(script)]
 fn types(dir: Option<&str>) -> error::Result<()> {
     let Some(target) = dir else {
-        return crate::output::print(opencode_plugin::SCRIPT_TYPES);
+        return crate::output::print(lm9_opencode_plugin::SCRIPT_TYPES);
     };
     let path = Path::new(target);
     if !path.is_dir() {
@@ -73,8 +73,8 @@ fn types(dir: Option<&str>) -> error::Result<()> {
     }
     let stub = path.join(STUB_FILE);
     let globals = path.join(GLOBALS_FILE);
-    std::fs::write(&stub, opencode_plugin::SCRIPT_TYPES)?;
-    std::fs::write(&globals, opencode_plugin::SCRIPT_GLOBALS)?;
+    std::fs::write(&stub, lm9_opencode_plugin::SCRIPT_TYPES)?;
+    std::fs::write(&globals, lm9_opencode_plugin::SCRIPT_GLOBALS)?;
     crate::output::print(&format!("wrote {}\nwrote {}\n", stub.display(), globals.display()))
 }
 
@@ -85,21 +85,21 @@ fn check(dir: &Path) -> error::Result<()> {
         return Err(error::Error::msg(format!("{}: not a directory", dir.display())));
     }
     if !is_plugin(dir) {
-        return Err(error::Error::msg(format!("{}: no {}", dir.display(), opencode_plugin::source::MANIFEST)));
+        return Err(error::Error::msg(format!("{}: no {}", dir.display(), lm9_opencode_plugin::source::MANIFEST)));
     }
-    let sources = opencode_plugin::script::read(dir).map_err(error::Error::msg)?;
-    let manifest = opencode_plugin::script::parse_manifest(&sources).map_err(error::Error::msg)?;
+    let sources = lm9_opencode_plugin::script::read(dir).map_err(error::Error::msg)?;
+    let manifest = lm9_opencode_plugin::script::parse_manifest(&sources).map_err(error::Error::msg)?;
     sources.text(&manifest.entry).map_err(error::Error::msg)?;
     // The build first: its refusals (an `enum`) are the loader's, worded the same, where tsc would report them its own
     // way.
-    opencode_plugin::script::Built::new(&sources).map_err(error::Error::msg)?;
+    lm9_opencode_plugin::script::Built::new(&sources).map_err(error::Error::msg)?;
 
     // Without Windows' verbatim prefix (`\\?\`): TypeScript 7 refuses such a path, and 5 prints it in its errors.
-    let root = opencode_util::path::realpath(dir)
+    let root = lm9_opencode_util::path::realpath(dir)
         .ok_or_else(|| error::Error::msg(format!("{}: cannot be resolved", dir.display())))?;
     typecheck(&root, &root.join(&manifest.entry))?;
 
-    let count = sources.files().filter(|(path, _)| *path != opencode_plugin::source::MANIFEST).count();
+    let count = sources.files().filter(|(path, _)| *path != lm9_opencode_plugin::source::MANIFEST).count();
     crate::output::print(&format!("ok: {} ({count} file(s))\n", manifest.id))
 }
 
@@ -107,12 +107,12 @@ fn check(dir: &Path) -> error::Result<()> {
 fn typecheck(root: &Path, entry: &Path) -> error::Result<()> {
     use std::io::{ErrorKind, Write};
 
-    let temp = opencode_util::temp::tempdir()?;
-    let temp_root = opencode_util::path::realpath(temp.path()).unwrap_or_else(|| temp.path().to_path_buf());
+    let temp = lm9_opencode_util::temp::tempdir()?;
+    let temp_root = lm9_opencode_util::path::realpath(temp.path()).unwrap_or_else(|| temp.path().to_path_buf());
     let globals = temp_root.join(GLOBALS_FILE);
     let stub = temp_root.join(STUB_FILE);
-    std::fs::write(&globals, opencode_plugin::SCRIPT_GLOBALS)?;
-    std::fs::write(&stub, opencode_plugin::SCRIPT_TYPES)?;
+    std::fs::write(&globals, lm9_opencode_plugin::SCRIPT_GLOBALS)?;
+    std::fs::write(&stub, lm9_opencode_plugin::SCRIPT_TYPES)?;
     let config = temp_root.join("tsconfig.json");
     let tsconfig = serde_json::json!({
         "compilerOptions": {
@@ -132,7 +132,7 @@ fn typecheck(root: &Path, entry: &Path) -> error::Result<()> {
     });
     std::fs::write(&config, serde_json::to_vec_pretty(&tsconfig)?)?;
 
-    let tsc = std::env::var_os("OPENCODE_TSC")
+    let tsc = std::env::var_os("LM9_OPENCODE_TSC")
         .filter(|value| !value.is_empty())
         .map(PathBuf::from)
         .or_else(tsc_on_path)
@@ -141,7 +141,7 @@ fn typecheck(root: &Path, entry: &Path) -> error::Result<()> {
         std::process::Command::new(&tsc).current_dir(root).arg("-p").arg(&config).output().map_err(|error| {
             if error.kind() == ErrorKind::NotFound {
                 return error::Error::msg(format!(
-                    "could not run `{}`: install TypeScript (`tsc`) on PATH or set OPENCODE_TSC",
+                    "could not run `{}`: install TypeScript (`tsc`) on PATH or set LM9_OPENCODE_TSC",
                     tsc.display()
                 ));
             }
@@ -163,7 +163,7 @@ fn tsc_on_path() -> Option<PathBuf> {
     if !cfg!(windows) {
         return None;
     }
-    opencode_service::ts_command::search(
+    lm9_opencode_service::ts_command::search(
         &std::env::var_os("PATH")?,
         std::env::var_os("PATHEXT").as_deref(),
         "tsc",
@@ -240,19 +240,19 @@ fn add() -> error::Result<()> {
     Ok(())
 }
 
-/// What `plugin add` says of the TUI package `added` when `opencode-native` will not load it: this build has no JS host
-/// (ts-feature), or `OPENCODE_PLUGIN_JS` turns it off. With the JS host on it says nothing more, as TS.
+/// What `plugin add` says of the TUI package `added` when `lm9-opencode-native` will not load it: this build has no JS host
+/// (ts-feature), or `LM9_OPENCODE_PLUGIN_JS` turns it off. With the JS host on it says nothing more, as TS.
 fn not_loaded(added: &str) -> Option<String> {
     #[cfg(not(feature = "ts"))]
     return Some(format!(
-        "opencode-native will not load TUI plugin \"{added}\": this build has no TypeScript plugin support (built \
-         without the ts feature). The TypeScript client (opencode) loads it as it is."
+        "lm9-opencode-native will not load TUI plugin \"{added}\": this build has no TypeScript plugin support (built \
+         without the ts feature). The TypeScript client (lm9-opencode) loads it as it is."
     ));
     #[cfg(feature = "ts")]
-    return opencode_plugin::pipe::turned_off(std::env::var_os("OPENCODE_PLUGIN_JS").as_deref()).then(|| {
+    return lm9_opencode_plugin::pipe::turned_off(std::env::var_os("LM9_OPENCODE_PLUGIN_JS").as_deref()).then(|| {
         format!(
-            "opencode-native loads TUI plugin \"{added}\" on its JS host, which OPENCODE_PLUGIN_JS turns off: unset it \
-             to load it. The TypeScript client (opencode) loads it as it is."
+            "lm9-opencode-native loads TUI plugin \"{added}\" on its JS host, which LM9_OPENCODE_PLUGIN_JS turns off: unset it \
+             to load it. The TypeScript client (lm9-opencode) loads it as it is."
         )
     });
 }

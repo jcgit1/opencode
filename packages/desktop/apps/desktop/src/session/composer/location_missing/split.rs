@@ -3,7 +3,7 @@
 //! lifecycle and catalog recovery), `go_limit` (refusal decoding, tray view, and Go model reload),
 //! `free_limit` (panel view), `deep_links` (confirmation dialog and link drain on `wasm32`),
 //! `turn_notices` (`session_view::{compaction, turn_errors}` cards and dividers on split `wasm32`),
-//! and `status_toasts` (`opencode_ui::toast` rendering, pulse easing, timers, and keys on split
+//! and `status_toasts` (`lm9_opencode_ui::toast` rendering, pulse easing, timers, and keys on split
 //! `wasm32`).
 //!
 //! Lightweight slots (`LOCATION_MISSING`, `GO_LIMIT`, `FREE_LIMIT`, `LOOKUPS`)
@@ -29,7 +29,7 @@ mod vtable;
 #[cfg(not(all(target_arch = "wasm32", rune_wasm_split)))]
 use std::sync::OnceLock;
 
-use opencode_kernel::Slot;
+use lm9_opencode_kernel::Slot;
 use rune::Waker;
 use rune::split::{SplitSlot, slot};
 
@@ -66,7 +66,7 @@ pub(crate) async fn load_composer_guards_module() -> ComposerGuardsModule {
     #[cfg(all(target_arch = "wasm32", rune_wasm_split))]
     session_view::compaction::install_split_hooks::<App>();
     #[cfg(all(target_arch = "wasm32", rune_wasm_split))]
-    hooks::register_toast_installer(opencode_ui::toast::split::install::<App>);
+    hooks::register_toast_installer(lm9_opencode_ui::toast::split::install::<App>);
     vtable::build_module()
 }
 
@@ -110,8 +110,8 @@ pub(crate) mod lazy {
     use std::collections::VecDeque;
     use std::sync::Arc;
 
-    use opencode_kernel::Slot;
-    use opencode_kit::servers::ServerKey;
+    use lm9_opencode_kernel::Slot;
+    use lm9_opencode_kit::servers::ServerKey;
     use rune::{Tx, Waker};
 
     use super::super::LOCATION_MISSING;

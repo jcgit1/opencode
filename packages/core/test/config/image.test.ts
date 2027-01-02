@@ -1,14 +1,14 @@
 import { describe, expect } from "bun:test"
-import { Bus } from "@opencode/core/bus"
-import { Config } from "@opencode/core/config"
-import { ConfigIntegration } from "@opencode/core/config/integration"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Image } from "@opencode/core/image"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHost } from "@opencode/core/plugin/host"
-import { ConfigObservers } from "@opencode/core/config/plugin/observers"
-import { Document, Event, Info, type Entry } from "@opencode/schema/config"
-import { Integration } from "@opencode/schema/integration"
+import { Bus } from "@lm9opencode/core/bus"
+import { Config } from "@lm9opencode/core/config"
+import { ConfigIntegration } from "@lm9opencode/core/config/integration"
+import { AppNodeBuilder } from "@lm9opencode/core/effect/app-node-builder"
+import { Image } from "@lm9opencode/core/image"
+import { Plugin } from "@lm9opencode/core/plugin"
+import { PluginHost } from "@lm9opencode/core/plugin/host"
+import { ConfigObservers } from "@lm9opencode/core/config/plugin/observers"
+import { Document, Event, Info, type Entry } from "@lm9opencode/schema/config"
+import { Integration } from "@lm9opencode/schema/integration"
 import { Effect, Layer, Schema, Stream } from "effect"
 import { waitUntil } from "../lib/eventually"
 import { testEffect } from "../lib/effect"
@@ -31,7 +31,7 @@ describe("ConfigObservers.image", () => {
       const plugins = yield* Plugin.Service
       yield* config.setEntries([
         ConfigIntegration.make({
-          integrationID: Integration.ID.make("opencode"),
+          integrationID: Integration.ID.make("lm9-opencode"),
           connection: { type: "env", name: "TEST_KEY" },
           info: Schema.decodeUnknownSync(ConfigIntegration.Remote)({ media: { image: { max_width: 512 } } }),
         }),

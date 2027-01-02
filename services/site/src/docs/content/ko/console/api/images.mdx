@@ -7,7 +7,7 @@ Console은 각 제공자의 네이티브 이미지 API로 이미지 모델을 �
 
 ```bash
 curl https://opencode.ai/inference/openai/v1/images/generations \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gpt-image-2.5-sunburst",
@@ -18,7 +18,7 @@ curl https://opencode.ai/inference/openai/v1/images/generations \
 
 ## 인증
 
-[개인 API 키](/console/api#personal-api-keys) 또는 [서비스 계정 키](/console/api#service-accounts)를 베어러 토큰으로 보내세요. 이미지 모델은 OpenCode Models의 유료 모델이며 워크스페이스 잔액에서 요금이 청구됩니다. Go 구독이나 무료 등급은 이 모델을 포함하지 않습니다.
+[개인 API 키](/console/api#personal-api-keys) 또는 [서비스 계정 키](/console/api#service-accounts)를 베어러 토큰으로 보내세요. 이미지 모델은 LM9 OpenCode Models의 유료 모델이며 워크스페이스 잔액에서 요금이 청구됩니다. Go 구독이나 무료 등급은 이 모델을 포함하지 않습니다.
 
 ```text
 Authorization: Bearer oc_sk_...
@@ -47,7 +47,7 @@ OpenAI에서는 `stream: true`를 설정하고 선택적으로 `partial_images`�
 
 ```bash
 curl -X POST "https://opencode.ai/inference/openai/v1/images/generations" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gpt-image-2.5-sunburst",
@@ -62,7 +62,7 @@ event: image_generation.partial_image
 data: {"type":"image_generation.partial_image","partial_image_index":0,"b64_json":"..."}
 
 event: image_generation.completed
-data: {"type":"image_generation.completed","b64_json":"...","output_format":"png","usage":{"input_tokens":20,"output_tokens":10,"total_tokens":30,"cost":1.00046,"opencode":{"billing_source":"balance","list_cost":1.00046,"tokens":{"input":20,"output":10,"reasoning":0,"cache_read":0,"cache_write_5m":0,"cache_write_1h":0}}}}
+data: {"type":"image_generation.completed","b64_json":"...","output_format":"png","usage":{"input_tokens":20,"output_tokens":10,"total_tokens":30,"cost":1.00046,"lm9-opencode":{"billing_source":"balance","list_cost":1.00046,"tokens":{"input":20,"output":10,"reasoning":0,"cache_read":0,"cache_write_5m":0,"cache_write_1h":0}}}}
 ```
 
 편집은 대신 `image_edit.partial_image`와 `image_edit.completed`를 스트리밍합니다.
@@ -71,7 +71,7 @@ Google에서는 모델 경로에 `:streamGenerateContent`를 붙여 호출하세
 
 ```bash
 curl -X POST "https://opencode.ai/inference/google/v1beta/models/gemini-nano-banana-3:streamGenerateContent" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "contents": [{ "role": "user", "parts": [{ "text": "A paper-plane icon on a blue background" }] }],
@@ -82,7 +82,7 @@ curl -X POST "https://opencode.ai/inference/google/v1beta/models/gemini-nano-ban
 ```text
 data: {"candidates":[{"content":{"parts":[{"inlineData":{"mimeType":"image/png","data":"..."}}]}}]}
 data: {"candidates":[{"finishReason":"STOP","content":{"parts":[{"inlineData":{"mimeType":"image/png","data":"..."}}]}}]}
-data: {"usageMetadata":{"promptTokenCount":7,"candidatesTokenCount":1667,"totalTokenCount":1674,"candidatesTokensDetails":[{"modality":"IMAGE","tokenCount":1667}],"cost":0.0500205,"opencode":{"billing_source":"balance","list_cost":0.0500205,"tokens":{"input":7,"output":1667,"reasoning":0,"cache_read":0,"cache_write_5m":0,"cache_write_1h":0}}}}
+data: {"usageMetadata":{"promptTokenCount":7,"candidatesTokenCount":1667,"totalTokenCount":1674,"candidatesTokensDetails":[{"modality":"IMAGE","tokenCount":1667}],"cost":0.0500205,"lm9-opencode":{"billing_source":"balance","list_cost":0.0500205,"tokens":{"input":7,"output":1667,"reasoning":0,"cache_read":0,"cache_write_5m":0,"cache_write_1h":0}}}}
 ```
 
 완료 이벤트나 마지막 Google 청크에는 [결제](#billing)에서 설명하는 결제 필드도 포함됩니다. 이미지 청크의 `inlineData.mimeType`이 출력 형식입니다.
@@ -95,7 +95,7 @@ OpenAI 이미지 모델은 `b64_json` 바이트를 반환합니다. Console은 �
 
 ```bash
 curl -X POST "https://opencode.ai/inference/openai/v1/images/generations" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gpt-image-2.5-sunburst",
@@ -131,7 +131,7 @@ curl -X POST "https://opencode.ai/inference/openai/v1/images/generations" \
     "output_tokens": 4160,
     "total_tokens": 4172,
     "cost": 1.124896,
-    "opencode": {
+    "lm9-opencode": {
       "billing_source": "balance",
       "list_cost": 1.124896,
       "tokens": {
@@ -155,7 +155,7 @@ curl -X POST "https://opencode.ai/inference/openai/v1/images/generations" \
 
 ```bash
 curl -X POST "https://opencode.ai/inference/openai/v1/images/edits" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -F model=gpt-image-2.5-sunburst \
   -F "image[]=@living-room.png" \
   -F "mask=@window-mask.png" \
@@ -173,7 +173,7 @@ Google 이미지 모델은 Gemini의 기본 `generateContent` 요청과 응답�
 
 ```bash
 curl -X POST "https://opencode.ai/inference/google/v1beta/models/gemini-nano-banana-3:generateContent" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "contents": [{ "role": "user", "parts": [{ "text": "A paper-plane icon on a blue background" }] }],
@@ -220,7 +220,7 @@ Gemini 이미지 모델은 보통 요청당 이미지 하나를 반환하지만 
     "totalTokenCount": 1674,
     "candidatesTokensDetails": [{ "modality": "IMAGE", "tokenCount": 1667 }],
     "cost": 0.0500205,
-    "opencode": {
+    "lm9-opencode": {
       "billing_source": "balance",
       "list_cost": 0.0500205,
       "tokens": {
@@ -267,7 +267,7 @@ xAI 모델은 요청한 출력 형식과 관계없이 base64 행이 담긴 JSON�
 
 ```bash
 curl -X POST "https://opencode.ai/inference/xai/v1/images/generations" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "grok-imagine-image-2.0",
@@ -299,7 +299,7 @@ curl -X POST "https://opencode.ai/inference/xai/v1/images/generations" \
   "usage": {
     "cost_in_usd_ticks": 800000000,
     "cost": 0.08,
-    "opencode": {
+    "lm9-opencode": {
       "billing_source": "balance",
       "list_cost": 0.08,
       "tokens": { "input": 0, "output": 0, "reasoning": 0, "cache_read": 0, "cache_write_5m": 0, "cache_write_1h": 0 }
@@ -308,7 +308,7 @@ curl -X POST "https://opencode.ai/inference/xai/v1/images/generations" \
 }
 ```
 
-xAI는 모더레이션을 위해 이미지를 보류할 수 있습니다. 보류된 행은 `respect_moderation: false`이고 바이트가 없습니다. 실제로 전달된 행만 청구됩니다. `cost_in_usd_ticks`는 xAI가 보고한 자체 청구 메타데이터이며 Console이 청구하는 금액이 아닙니다. `cost`와 `opencode` 필드가 Console 결제 필드입니다.
+xAI는 모더레이션을 위해 이미지를 보류할 수 있습니다. 보류된 행은 `respect_moderation: false`이고 바이트가 없습니다. 실제로 전달된 행만 청구됩니다. `cost_in_usd_ticks`는 xAI가 보고한 자체 청구 메타데이터이며 Console이 청구하는 금액이 아닙니다. `cost`와 `lm9-opencode` 필드가 Console 결제 필드입니다.
 
 ### xAI 이미지 편집
 
@@ -316,7 +316,7 @@ xAI 편집 요청은 JSON 본문을 사용합니다. 참조 이미지 하나는 
 
 ```bash
 curl -X POST "https://opencode.ai/inference/xai/v1/images/edits" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "grok-imagine-image-2.0",
@@ -336,7 +336,7 @@ OpenRouter 이미지 API는 Seedream 이미지를 생성하고 base64 행을 인
 
 ```bash
 curl -X POST "https://opencode.ai/inference/openrouter/api/v1/images" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "seedream-5.5",
@@ -367,7 +367,7 @@ curl -X POST "https://opencode.ai/inference/openrouter/api/v1/images" \
     "completion_tokens": 4096,
     "total_tokens": 4108,
     "cost": 0.02,
-    "opencode": {
+    "lm9-opencode": {
       "billing_source": "balance",
       "list_cost": 0.02,
       "tokens": {
@@ -466,5 +466,5 @@ Google은 자체 봉투를 사용합니다.
 ## 관련 문서
 
 - [Batch API](/console/api/batches#generate-images)는 배치를 지원하는 이미지 모델에서 프롬프트로 이미지를 배치 가격에 생성합니다.
-- [`generate_image`](/tools#image-generate)는 OpenCode 세션에서 이미지 모델을 사용합니다.
+- [`generate_image`](/tools#image-generate)는 LM9 OpenCode 세션에서 이미지 모델을 사용합니다.
 - [동영상 API](/console/api/videos)는 비동기 동영상 작업을 만듭니다.

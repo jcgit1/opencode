@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@opencode/simulation",
+  "name": "@lm9opencode/simulation",
   "version": "2.7.0",
   "type": "module",
   "license": "MIT",
@@ -31,11 +31,11 @@
     "typecheck:tsc": "tsc -b"
   },
   "dependencies": {
-    "@opencode/core": "workspace:*",
-    "@opencode/ai": "workspace:*",
-    "@opencode/plugin": "workspace:*",
-    "@opencode/protocol": "workspace:*",
-    "@opencode/util": "workspace:*",
+    "@lm9opencode/core": "workspace:*",
+    "@lm9opencode/ai": "workspace:*",
+    "@lm9opencode/plugin": "workspace:*",
+    "@lm9opencode/protocol": "workspace:*",
+    "@lm9opencode/util": "workspace:*",
     "@opentui/core": "catalog:",
     "effect": "catalog:",
     "ws": "8.23.0"

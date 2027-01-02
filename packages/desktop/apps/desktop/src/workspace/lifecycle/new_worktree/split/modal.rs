@@ -4,12 +4,12 @@
 
 #![deny(unsafe_code)]
 
-use opencode_feature_workspace_tools::new_worktree::TriggerBranch;
-use opencode_i18n::t;
-use opencode_ui::focus::FocusExt;
-use opencode_ui::keymap::Bind;
-use opencode_ui::palette::Elevate;
-use opencode_ui::style::UI;
+use lm9_opencode_feature_workspace_tools::new_worktree::TriggerBranch;
+use lm9_opencode_i18n::t;
+use lm9_opencode_ui::focus::FocusExt;
+use lm9_opencode_ui::keymap::Bind;
+use lm9_opencode_ui::palette::Elevate;
+use lm9_opencode_ui::style::UI;
 use rune::lazy::{LazyError, LazyView};
 use rune::split::SplitError;
 use rune::{Align, Color, Cx, El, Side, Spring, Transition, Tx, col, el, icon, row, text};

@@ -1,23 +1,23 @@
-import { App } from "@opencode/core/app"
-import { Bus } from "@opencode/core/bus"
-import { Config } from "@opencode/core/config"
-import { Devices } from "@opencode/core/device"
-import { Environment } from "@opencode/core/environment/index"
-import { EnvironmentPath } from "@opencode/core/environment/path"
-import { Environments } from "@opencode/core/environments"
-import { Flag } from "@opencode/core/flag"
-import { Location } from "@opencode/core/location"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
-import { describeRefusal, NotSent } from "@opencode/core/machine/driver"
-import { Identity } from "@opencode/core/machine/identity"
-import { Join } from "@opencode/core/machine/join"
-import { Machines } from "@opencode/core/machine/machines"
-import { CloseReason, P2p } from "@opencode/core/machine/p2p"
-import { DEFAULT_RELAY_URL, type LookupKey, type PairTable } from "@opencode/core/machine/p2p-binding"
-import { PushList } from "@opencode/core/push/list"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Workspace } from "@opencode/core/workspace"
-import { WorkspaceDriver } from "@opencode/core/workspace/driver"
+import { App } from "@lm9opencode/core/app"
+import { Bus } from "@lm9opencode/core/bus"
+import { Config } from "@lm9opencode/core/config"
+import { Devices } from "@lm9opencode/core/device"
+import { Environment } from "@lm9opencode/core/environment/index"
+import { EnvironmentPath } from "@lm9opencode/core/environment/path"
+import { Environments } from "@lm9opencode/core/environments"
+import { Flag } from "@lm9opencode/core/flag"
+import { Location } from "@lm9opencode/core/location"
+import { LocationServiceMap } from "@lm9opencode/core/location-service-map"
+import { describeRefusal, NotSent } from "@lm9opencode/core/machine/driver"
+import { Identity } from "@lm9opencode/core/machine/identity"
+import { Join } from "@lm9opencode/core/machine/join"
+import { Machines } from "@lm9opencode/core/machine/machines"
+import { CloseReason, P2p } from "@lm9opencode/core/machine/p2p"
+import { DEFAULT_RELAY_URL, type LookupKey, type PairTable } from "@lm9opencode/core/machine/p2p-binding"
+import { PushList } from "@lm9opencode/core/push/list"
+import { AbsolutePath } from "@lm9opencode/core/schema"
+import { Workspace } from "@lm9opencode/core/workspace"
+import { WorkspaceDriver } from "@lm9opencode/core/workspace/driver"
 import {
   ConflictError,
   FileNotFoundError,
@@ -25,18 +25,18 @@ import {
   InvalidRequestError,
   ServiceUnavailableError,
   UnauthorizedError,
-} from "@opencode/protocol/errors"
+} from "@lm9opencode/protocol/errors"
 import {
   DEVICE_FILE_READ_PATH,
   DEVICE_FILE_TICKET_QUERY,
   DeviceNotFoundError,
   PairingNotFoundError,
-} from "@opencode/protocol/groups/device"
-import { Event as ConfigEvent, type Entry } from "@opencode/schema/config"
-import type { Device } from "@opencode/schema/device"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
-import { FSUtil } from "@opencode/util/fs-util"
-import { Global } from "@opencode/util/global"
+} from "@lm9opencode/protocol/groups/device"
+import { Event as ConfigEvent, type Entry } from "@lm9opencode/schema/config"
+import type { Device } from "@lm9opencode/schema/device"
+import { makeGlobalNode } from "@lm9opencode/util/effect/app-node"
+import { FSUtil } from "@lm9opencode/util/fs-util"
+import { Global } from "@lm9opencode/util/global"
 import { Context, Effect, Layer, Option, Schedule, Schema, Scope, Semaphore, Stream } from "effect"
 import type { HttpServerRequest } from "effect/http"
 import { HttpApiSchema } from "effect/http-api"
@@ -91,13 +91,13 @@ const readBaseConfigEntries = (inlineContent?: string) =>
         )
       }
       if (inline.length > 0) return inline
-      const envContent = process.env.OPENCODE_CONFIG_CONTENT
+      const envContent = process.env.LM9_OPENCODE_CONFIG_CONTENT
       if (envContent) {
         const parsed = readInlineConfigEntries(envContent)
         if (parsed.length > 0) return parsed
       }
       if (fs) {
-        for (const filename of ["opencode.jsonc", "opencode.json"]) {
+        for (const filename of ["lm9-opencode.jsonc", "lm9-opencode.json"]) {
           const text = yield* fs
             .readFileStringSafe(`${global.config}/${filename}`)
             .pipe(Effect.orElseSucceed(() => undefined))
@@ -133,7 +133,7 @@ export namespace DevicesFlag {
     readonly relays?: Effect.Effect<ReadonlyArray<string> | false | undefined>
   }
 
-  export class Service extends Context.Service<Service, Interface>()("@opencode/DevicesFlag") {}
+  export class Service extends Context.Service<Service, Interface>()("@lm9opencode/DevicesFlag") {}
 
   export const configured = (inlineContent?: string) =>
     makeGlobalNode({
@@ -257,7 +257,7 @@ export namespace DeviceP2p {
     readonly shutdown: () => Effect.Effect<void>
   }
 
-  export class Service extends Context.Service<Service, Interface>()("@opencode/DeviceP2p") {}
+  export class Service extends Context.Service<Service, Interface>()("@lm9opencode/DeviceP2p") {}
 
   export const node = makeGlobalNode({
     service: Service,

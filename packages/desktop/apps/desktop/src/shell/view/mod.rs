@@ -1,5 +1,5 @@
 //! Views: the shell (sidebar + panel), session pages and settings. Values follow
-//! OpenCode Desktop's v2 styles (`packages/app`, `packages/session-ui`, `packages/ui` tokens).
+//! LM9 OpenCode Desktop's v2 styles (`packages/app`, `packages/session-ui`, `packages/ui` tokens).
 
 use crate::pickers::PickerHost as _;
 
@@ -9,9 +9,9 @@ use rune::{
 };
 
 use rune_theme_opencode::icons as ic;
-use opencode_ui::focus::FocusExt;
-use opencode_ui::tab::TabExt;
-use opencode_kit::model::{self, SessionInfo, Transcript};
+use lm9_opencode_ui::focus::FocusExt;
+use lm9_opencode_ui::tab::TabExt;
+use lm9_opencode_kit::model::{self, SessionInfo, Transcript};
 use crate::palette::{Elevate as _, Pal, pal};
 use crate::{App, Route, TabStatus};
 use crate::pickers::Kind;
@@ -134,7 +134,7 @@ pub fn app(s: &App, cx: &mut Cx<App>) -> El {
     let system_reduced = cx.system_reduced_motion();
     s.appearance_state.motion.note_system(system_reduced);
     let reduced = s.effective_reduced_motion(system_reduced);
-    crate::appearance::note_reduced_motion(reduced); if !rune::is_headless() { opencode_i18n::date::set_24_hour(cx.system_hour_cycle().is_24_hour()); }
+    crate::appearance::note_reduced_motion(reduced); if !rune::is_headless() { lm9_opencode_i18n::date::set_24_hour(cx.system_hour_cycle().is_24_hour()); }
     let p = &sync_window_palette(s, cx);
     session_view::knobs::sync_tables(&s.diag.knobs);
     // Pages draw in the app's scheme; use `Pixels` on unsettled CPU frames and software OSR when settled.
@@ -142,7 +142,7 @@ pub fn app(s: &App, cx: &mut Cx<App>) -> El {
     browser_host.set_color_scheme(s.dark(cx));
     browser_host.set_render_tier(cx.render_tier(), cx.renderer_kind().is_cpu());
     // Sync pointer state before measuring narrow mode so touch detection reflects this frame.
-    let touch = cx.touch_controls() && !opencode_ui::style::any_pointer_fine();
+    let touch = cx.touch_controls() && !lm9_opencode_ui::style::any_pointer_fine();
     session_view::style::set_pointer(cx.hover_none(), touch);
     // Desktop's `(max-width: 767px)`: desktop reads only `"zoom"` width clamped at 768 pt (zero
     // height subscription so short desktop windows never rebuild per pixel). Web touch viewports
@@ -181,11 +181,11 @@ pub fn app(s: &App, cx: &mut Cx<App>) -> El {
         safe[2] = 0.0;
     }
     session_view::style::set_safe_area(safe);
-    opencode_ui::style::set_keyboard_inset(cx.keyboard_inset() / zoom);
-    opencode_ui::style::set_keyboard_resizes_viewport(kb_resizes);
+    lm9_opencode_ui::style::set_keyboard_inset(cx.keyboard_inset() / zoom);
+    lm9_opencode_ui::style::set_keyboard_resizes_viewport(kb_resizes);
     let reserve_row = crate::plugin_host::ui::slots::pills::has_persistent_titlebar_items(s);
     set_chrome(cx.chrome_insets(), zoom, cx.env().scale, layout, narrow, s.settings.mobile_titlebar == crate::settings::TitlebarPosition::Bottom, safe[0] > 0.0, reserve_row);
-    if crate::plugin_host::has_running_slot(s, opencode_plugin_spec::SlotName::WindowTop)
+    if crate::plugin_host::has_running_slot(s, lm9_opencode_plugin_spec::SlotName::WindowTop)
         && let Some([_, h]) = cx.layout_size("plugin-window-top")
     {
         chrome::set_top_slot_h(h.round().max(0.0));
@@ -194,7 +194,7 @@ pub fn app(s: &App, cx: &mut Cx<App>) -> El {
     // Timeline width sets the session column for everything this frame builds.
     session_view::style::set_content_w(session_view::TimelineHost::content_width(s));
     // The caption buttons line up with the titlebar row at every zoom; on macOS the traffic
-    // lights move to the layout's titlebar (or the 42 pt Settings window bar, `opencode#67759`).
+    // lights move to the layout's titlebar (or the 42 pt Settings window bar, `lm9-opencode#67759`).
     if cfg!(target_os = "macos") {
         cx.set_titlebar(if s.window.is_settings() {
             settings_mac_titlebar()
@@ -204,12 +204,12 @@ pub fn app(s: &App, cx: &mut Cx<App>) -> El {
     } else {
         cx.titlebar_height(layout_titlebar_height(layout, zoom));
     }
-    // A system contrast theme draws them in its text colour, as Desktop's `window-text` (opencode#65324).
+    // A system contrast theme draws them in its text colour, as Desktop's `window-text` (lm9-opencode#65324).
     cx.caption_color(if p.forced { p.text } else { caption_color(p.bg_deep) });
     // Text and fields left uncoloured take the theme's text, and focusable controls without a
-    // ring of their own draw the shared one (`opencode_ui::focus`, base.css `:focus-visible`).
+    // ring of their own draw the shared one (`lm9_opencode_ui::focus`, base.css `:focus-visible`).
     cx.foreground(p.text);
-    cx.focus_ring(opencode_ui::focus::WIDTH, opencode_ui::focus::OFFSET, opencode_ui::focus::color(p));
+    cx.focus_ring(lm9_opencode_ui::focus::WIDTH, lm9_opencode_ui::focus::OFFSET, lm9_opencode_ui::focus::color(p));
     // Every button, link and tab is a Tab stop in document order, and dialogs open focused, as
     // in Desktop's DOM.
     cx.web_focus();
@@ -217,17 +217,17 @@ pub fn app(s: &App, cx: &mut Cx<App>) -> El {
     if rune::Tracked::untracked(&s.plugins).force_focus {
         cx.force_focus_rings();
     }
-    // Tooltips are Desktop's compact `Tooltip` (`tooltip.css`, `opencode#66789`), placed and timed
+    // Tooltips are Desktop's compact `Tooltip` (`tooltip.css`, `lm9-opencode#66789`), placed and timed
     // as its Kobalte: 4px 6px padding and `--line-height-compact` (16px) line-height.
     let tip = rune_kit::TooltipStyle::from_kit(&crate::palette::kit(p), rune_kit::TooltipAppearance::Compact);
-    let tip_font = opencode_ui::tooltip::compact_text_style(tip.text_style());
-    let tip_key_font = rune::TextStyle { family: tip_font.family, ..opencode_ui::keycap::LABEL_SM };
-    let (tip_px, tip_py) = opencode_ui::tooltip::COMPACT_PADDING;
+    let tip_font = lm9_opencode_ui::tooltip::compact_text_style(tip.text_style());
+    let tip_key_font = rune::TextStyle { family: tip_font.family, ..lm9_opencode_ui::keycap::LABEL_SM };
+    let (tip_px, tip_py) = lm9_opencode_ui::tooltip::COMPACT_PADDING;
     cx.help_look(
         tip.padding(tip_px, tip_py)
             .font(tip_font)
             .help_look()
-            .keycaps(opencode_ui::keycap::fill(p, opencode_ui::keycap::Tone::Row), p.muted, tip_key_font, true)
+            .keycaps(lm9_opencode_ui::keycap::fill(p, lm9_opencode_ui::keycap::Tone::Row), p.muted, tip_key_font, true)
             .keycap_shape(15.0, 4.0, 3.5, 2.5, 6.0),
     );
     // A quote's source stays lit in the timeline while its comment is written.
@@ -363,7 +363,7 @@ pub fn app(s: &App, cx: &mut Cx<App>) -> El {
     // push-to-talk hotkey) is not routed into pinch_wheel and swallowed before scrolling.
     let root = if s.settings.pinch_zoom { root.on_magnify(|s: &mut App, ev, tx| s.pinch(ev, tx)) } else { root };
     let zoomed = if root_document_active(s) {
-        let doc = if crate::servers::connect_screen::should_show(s) { el().key("app-document").w_full().h_full().child(inner) } else { inner }.role("root_web_area").label_static(opencode_i18n::t!("desktop.menu.app"));
+        let doc = if crate::servers::connect_screen::should_show(s) { el().key("app-document").w_full().h_full().child(inner) } else { inner }.role("root_web_area").label_static(lm9_opencode_i18n::t!("desktop.menu.app"));
         el().key("zoomed").role("pane").w_full().h_full().child(doc)
     } else { el().key("zoomed").w_full().h_full().child(inner) };
     root
@@ -493,8 +493,8 @@ fn shell(s: &App, p: &Pal, cx: &mut Cx<App>, zoom: f32) -> El {
     // and keep their content clear of them, as the window's colour does under the status bar.
     // With a sidebar, a side region, a bottom pane, or a window edge slot out, the shell stays inside them.
     let bleed = cfg!(target_arch = "wasm32") && s.sidebar_shown_w() == 0.0 && win_w == 0.0 && dock.is_none() && !bottom.visible && !right.visible;
-    let kb = opencode_ui::style::keyboard_inset();
-    let kb_resizes = opencode_ui::style::keyboard_resizes_viewport();
+    let kb = lm9_opencode_ui::style::keyboard_inset();
+    let kb_resizes = lm9_opencode_ui::style::keyboard_resizes_viewport();
     let area = safe_area::Insets::new(session_view::style::safe_area(), cx.safe_area(), bleed, kb, zoom);
     let touch_bar = composer::touch::bar(s, p).map(|bar| {
         bar.pl(8.0 + area.inset_l).pr(8.0 + area.inset_r).min_h(57.0 + area.bar_inset_b).h(57.0 + area.bar_inset_b).pb(area.bar_inset_b)
@@ -518,7 +518,7 @@ fn shell(s: &App, p: &Pal, cx: &mut Cx<App>, zoom: f32) -> El {
     // `session/screen.tsx`'s frame: bg-base, 10 pt corners, `--v2-elevation-raised`. Its edge rides
     // the side region's flight by layout in Desktop too, on whole device pixels. Under a phone's
     // side insets the frame reaches the screen's edge and the page (`panel`) sits inside them.
-    let sw = opencode_ui::style::settled_software();
+    let sw = lm9_opencode_ui::style::settled_software();
     let surface = |frame: El| {
         let frame = frame.transition(rune::Transition::none()).grow(1.0).shrink().min_w(0.0).min_h(0.0).ml(sb.panel_inset_x).mt(chrome().top()).mr(sb.panel_inset_x).mb(sb.panel_mb)
             .fill(p.bg_base).elevate(p.raised);
@@ -706,7 +706,7 @@ fn shell(s: &App, p: &Pal, cx: &mut Cx<App>, zoom: f32) -> El {
         })
         // The titlebar row before the page, as in Desktop's DOM, so Tab reaches it first.
         .children(band)
-        .child(crate::plugin_host::services::shaders::apply(s, opencode_plugin_spec::ShaderTarget::Content, el().key("window-main").grow(1.0).shrink().min_w(0.0).h_full().child(root)))
+        .child(crate::plugin_host::services::shaders::apply(s, lm9_opencode_plugin_spec::ShaderTarget::Content, el().key("window-main").grow(1.0).shrink().min_w(0.0).h_full().child(root)))
         .children(right.elements);
     let top_slot = window_slots::resolve_window_top(s, p, cx, true);
     if !top_slot.elements.is_empty() {
@@ -739,7 +739,7 @@ fn shell(s: &App, p: &Pal, cx: &mut Cx<App>, zoom: f32) -> El {
     let window = crate::dropzone::screen(window, covered);
     let window = if p.bg_deep.a < 1.0 { window.fill(p.bg_deep) } else { window };
     crate::plugin_host::services::shaders::sync_statuses(s, cx);
-    let window = crate::plugin_host::services::shaders::apply(s, opencode_plugin_spec::ShaderTarget::Window, window);
+    let window = crate::plugin_host::services::shaders::apply(s, lm9_opencode_plugin_spec::ShaderTarget::Window, window);
     // The web app's `#root` is `p-px` (`packages/app/index.html`; Desktop's renderer isn't): the
     // whole shell sits 1 pt in from the page's edges, and the panels' shadows end there, as `<main>`'s
     // overflow clips them. Sheets and menus, fixed to the page, don't.
@@ -761,27 +761,27 @@ fn shell(s: &App, p: &Pal, cx: &mut Cx<App>, zoom: f32) -> El {
 /// CSS `text-left` in a right-to-left window: the left edge, which a right-to-left text's
 /// `End` is. `Start` left to right.
 pub(crate) fn text_left() -> Align {
-    match opencode_i18n::direction() {
-        opencode_i18n::Direction::Ltr => Align::Start,
-        opencode_i18n::Direction::Rtl => Align::End,
+    match lm9_opencode_i18n::direction() {
+        lm9_opencode_i18n::Direction::Ltr => Align::Start,
+        lm9_opencode_i18n::Direction::Rtl => Align::End,
     }
 }
 
 /// The window's layout direction: the language's (`language.direction()`).
 pub(crate) fn ui_direction() -> rune::Direction {
-    match opencode_i18n::direction() {
-        opencode_i18n::Direction::Ltr => rune::Direction::Ltr,
-        opencode_i18n::Direction::Rtl => rune::Direction::Rtl,
+    match lm9_opencode_i18n::direction() {
+        lm9_opencode_i18n::Direction::Ltr => rune::Direction::Ltr,
+        lm9_opencode_i18n::Direction::Rtl => rune::Direction::Rtl,
     }
 }
 
 pub(crate) fn title_of(s: &SessionInfo) -> String {
-    opencode_ui::style::single_line_title(&s.title, opencode_i18n::t!("rune.session.untitled")).into_owned()
+    lm9_opencode_ui::style::single_line_title(&s.title, lm9_opencode_i18n::t!("rune.session.untitled")).into_owned()
 }
 
 pub(crate) fn project_or_dir(project: Option<&model::Project>, dir: &str) -> String {
-    if opencode_kit::path::is_scratch(dir) {
-        return opencode_i18n::t!("navigation.section.noProject").to_owned();
+    if lm9_opencode_kit::path::is_scratch(dir) {
+        return lm9_opencode_i18n::t!("navigation.section.noProject").to_owned();
     }
-    project.map(|p| p.name.clone()).unwrap_or_else(|| opencode_kit::path::basename(dir).to_owned())
+    project.map(|p| p.name.clone()).unwrap_or_else(|| lm9_opencode_kit::path::basename(dir).to_owned())
 }

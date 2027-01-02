@@ -1,19 +1,19 @@
 ---
 title: Tjener
-description: Samhandle med OpenCode-tjener over HTTP.
+description: Samhandle med LM9 OpenCode-tjener over HTTP.
 ---
 
 import config from "../../../../config.mjs"
 export const typesUrl = `${config.github}/blob/dev/packages/sdk/js/src/gen/types.gen.ts`
 
-Kommandoen `opencode serve` kjører en hodeløs HTTP-server som eksponerer et OpenAPI-endepunkt som en OpenCode-klient kan bruke.
+Kommandoen `lm9-opencode serve` kjører en hodeløs HTTP-server som eksponerer et OpenAPI-endepunkt som en LM9 OpenCode-klient kan bruke.
 
 ---
 
 ### Bruk
 
 ```bash
-opencode serve [--port <number>] [--hostname <string>] [--cors <origin>]
+lm9-opencode serve [--port <number>] [--hostname <string>] [--cors <origin>]
 ```
 
 #### Alternativer
@@ -29,35 +29,35 @@ opencode serve [--port <number>] [--hostname <string>] [--cors <origin>]
 `--cors` kan angis flere ganger:
 
 ```bash
-opencode serve --cors http://localhost:5173 --cors https://app.example.com
+lm9-opencode serve --cors http://localhost:5173 --cors https://app.example.com
 ```
 
 ---
 
 ### Autentisering
 
-Sett `OPENCODE_SERVER_PASSWORD` for å beskytte serveren med HTTP grunnleggende autentisering. Brukernavnet er satt til `opencode` som standard, eller sett `OPENCODE_SERVER_USERNAME` for å overstyre det. Dette gjelder både `opencode serve` og `opencode web`.
+Sett `LM9_OPENCODE_SERVER_PASSWORD` for å beskytte serveren med HTTP grunnleggende autentisering. Brukernavnet er satt til `lm9-opencode` som standard, eller sett `LM9_OPENCODE_SERVER_USERNAME` for å overstyre det. Dette gjelder både `lm9-opencode serve` og `lm9-opencode web`.
 
 ```bash
-OPENCODE_SERVER_PASSWORD=your-password opencode serve
+LM9_OPENCODE_SERVER_PASSWORD=your-password lm9-opencode serve
 ```
 
 ---
 
 ### Slik fungerer det
 
-Når du kjører `opencode` starter den en TUI og en server. Der TUI er
+Når du kjører `lm9-opencode` starter den en TUI og en server. Der TUI er
 klient som snakker med serveren. Serveren viser en OpenAPI 3.1-spesifikasjon
 endepunkt. Dette endepunktet brukes også til å generere en [SDK](/docs/sdk).
 
 :::tip
-Bruk OpenCode-serveren til å samhandle med OpenCode programmatisk.
+Bruk LM9 OpenCode-serveren til å samhandle med LM9 OpenCode programmatisk.
 :::
 
-Denne arkitekturen lar OpenCode støtte flere klienter og lar deg samhandle med OpenCode programmatisk.
+Denne arkitekturen lar LM9 OpenCode støtte flere klienter og lar deg samhandle med LM9 OpenCode programmatisk.
 
-Du kan kjøre `opencode serve` for å starte en frittstående server. Hvis du har
-OpenCode TUI kjører, vil `opencode serve` starte en ny server.
+Du kan kjøre `lm9-opencode serve` for å starte en frittstående server. Hvis du har
+LM9 OpenCode TUI kjører, vil `lm9-opencode serve` starte en ny server.
 
 ---
 
@@ -65,7 +65,7 @@ OpenCode TUI kjører, vil `opencode serve` starte en ny server.
 
 Når du starter TUI, tildeler den tilfeldig en port og vertsnavn. Du kan i stedet sende inn `--hostname` og `--port` [flagg](/docs/cli). Bruk deretter denne til å koble til serveren.
 
-[`/tui`](#tui) endepunktet kan brukes til å kjøre TUI gjennom serveren. Du kan for eksempel forhåndsutfylle eller kjøre en forespørsel. Dette oppsettet brukes av OpenCode [IDE](/docs/ide) plugins.
+[`/tui`](#tui) endepunktet kan brukes til å kjøre TUI gjennom serveren. Du kan for eksempel forhåndsutfylle eller kjøre en forespørsel. Dette oppsettet brukes av LM9 OpenCode [IDE](/docs/ide) plugins.
 
 ---
 
@@ -83,7 +83,7 @@ For eksempel `http://localhost:4096/doc`. Bruk spesifikasjonen til å generere k
 
 ## APIer
 
-opencode-serveren viser følgende APIer.
+lm9-opencode-serveren viser følgende APIer.
 
 ---
 

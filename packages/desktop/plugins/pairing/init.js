@@ -4,7 +4,7 @@
 // Remote access and the display setting go through the app half (`app.js`) and its `pairing`
 // contract; pairing codes and device management talk to the local server itself.
 
-const plugin = require("@opencode/plugin");
+const plugin = require("@lm9opencode/plugin");
 
 let _controller = null;
 function getControllerModule() {

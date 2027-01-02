@@ -65,7 +65,7 @@ import { Video, type VideoRequest, type VideoRequestInput } from "./video.js"
 /**
  * Promise-first entrypoint for scripts and non-Effect callers. One `ManagedRuntime` hosts the text, image, video, speech,
  * transcription, decision and embedding clients over a request executor; every method runs the corresponding Effect API
- * from `@opencode/ai/effect` and rethrows `AIError` unchanged. `media.file` and `media.write` load `node:fs/promises` on first use,
+ * from `@lm9opencode/ai/effect` and rethrows `AIError` unchanged. `media.file` and `media.write` load `node:fs/promises` on first use,
  * so importing this module does not.
  */
 export interface ClientOptions {
@@ -111,7 +111,7 @@ export type HttpOptions = MillisecondHttp["options"]
 /** HTTP settings for one request, with time limits in milliseconds. */
 export type RequestHttpOptions = MillisecondHttp["request"]
 
-// The Effect API's request types, as `@opencode/ai` exports them: with `http` time limits in milliseconds.
+// The Effect API's request types, as `@lm9opencode/ai` exports them: with `http` time limits in milliseconds.
 type PromiseBaseRequest<M, Options = NativeOptions> = PromiseRequest<BaseRequest<M, Options>>
 type PromiseTextRequest<M extends Model = Model> = PromiseRequest<TextRequest<M>>
 type PromiseTextInput<M extends Model = Model> = PromiseRequest<TextInput<M, PromiseMessageInput>>
@@ -364,7 +364,7 @@ const make = (options: ClientOptions = {}) => {
         }
       },
     },
-    /** `request` from `@opencode/ai/effect`, typed with the input's millisecond `http`. */
+    /** `request` from `@lm9opencode/ai/effect`, typed with the input's millisecond `http`. */
     request: <
       const M extends Model,
       Tools extends PromiseRequestTools = PromiseRequestTools,
@@ -522,7 +522,7 @@ const fileError = (message: string, cause: unknown) =>
   new AIError({ reason: new AIError.InvalidRequest({ message, cause }) })
 
 /**
- * `tool` from `@opencode/ai/effect`, with an `execute` that returns a value or a Promise and throws to fail. The tool
+ * `tool` from `@lm9opencode/ai/effect`, with an `execute` that returns a value or a Promise and throws to fail. The tool
  * keeps that `execute`; the runtime calls it through an Effect.
  */
 export const tool = <

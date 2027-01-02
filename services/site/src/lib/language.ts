@@ -7,7 +7,7 @@ import {
   strip,
   tag,
   type Locale,
-} from "@opencode/locale"
+} from "@lm9opencode/locale"
 
 export {
   LOCALES,
@@ -24,9 +24,9 @@ export {
   parseLocale,
   strip,
   tag,
-} from "@opencode/locale"
+} from "@lm9opencode/locale"
 
-export type { Locale } from "@opencode/locale"
+export type { Locale } from "@lm9opencode/locale"
 
 // The language's name in English, shown beside its own name for readers who can't read the page.
 const ENGLISH = {

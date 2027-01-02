@@ -1,6 +1,6 @@
 import { Effect, Stream } from "effect"
-import { AI, ai } from "@opencode/ai/effect"
-import { xai } from "@opencode/ai/providers"
+import { AI, ai } from "@lm9opencode/ai/effect"
+import { xai } from "@lm9opencode/ai/providers"
 
 // #region video-stream
 export const program = ai.video

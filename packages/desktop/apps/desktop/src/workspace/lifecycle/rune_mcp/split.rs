@@ -1,6 +1,6 @@
 //! Host adapter and lazy WebAssembly code-splitting boundary (`#[rune::split("rune_mcp")]`) for
-//! `opencode-feature-workspace-tools::rune_mcp`, `plugin_host::native::app_control`, and
-//! `opencode_kit::client_mcp::ClientMcp`.
+//! `lm9-opencode-feature-workspace-tools::rune_mcp`, `plugin_host::native::app_control`, and
+//! `lm9_opencode_kit::client_mcp::ClientMcp`.
 //!
 //! On native desktop and unsplit web builds, `rune_mcp.rs` calls [`init_impl`] and its own
 //! `*_impl` functions directly with zero vtable, slot allocation, or deferral. On split `wasm32`
@@ -21,14 +21,14 @@ mod wake;
 
 use std::sync::{Arc, Mutex};
 
-use opencode_feature_workspace_tools::rune_mcp::{
+use lm9_opencode_feature_workspace_tools::rune_mcp::{
     McpRoute, McpTab, REMOTE_HOST_CONTROL_MCP_ERROR, RuneMcpHost, WindowMcp, is_host_control_tool,
     tools,
 };
-use opencode_kit::client::Server;
-use opencode_kit::client_mcp::{McpCall, McpResult, McpTool};
-use opencode_kit::model::SessionInfo;
-use opencode_kit::servers::ServerKey;
+use lm9_opencode_kit::client::Server;
+use lm9_opencode_kit::client_mcp::{McpCall, McpResult, McpTool};
+use lm9_opencode_kit::model::SessionInfo;
+use lm9_opencode_kit::servers::ServerKey;
 use rune::Tx;
 #[cfg(all(target_arch = "wasm32", rune_wasm_split))]
 use rune::Waker;
@@ -249,7 +249,7 @@ impl Drop for ResetSeedingParked {
 fn sync_parked_impl(s: &mut App) {
     SEEDING_PARKED.set(true);
     let _guard = ResetSeedingParked;
-    opencode_feature_workspace_tools::rune_mcp::sync_window(s);
+    lm9_opencode_feature_workspace_tools::rune_mcp::sync_window(s);
 }
 
 #[cfg(all(target_arch = "wasm32", rune_wasm_split))]

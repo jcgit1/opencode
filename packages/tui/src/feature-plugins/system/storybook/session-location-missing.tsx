@@ -1,4 +1,4 @@
-import type { Plugin } from "@opencode/plugin/tui"
+import type { Plugin } from "@lm9opencode/plugin/tui"
 import { useTerminalDimensions } from "../../../util/terminal-dimensions"
 import { TextAttributes } from "@opentui/core"
 import { createSignal } from "solid-js"

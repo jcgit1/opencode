@@ -1,14 +1,14 @@
-//! OpenCode Console extension sources and link components for Settings › Extensions and
+//! LM9 OpenCode Console extension sources and link components for Settings › Extensions and
 //! Project › Extensions (`packages/app/src/settings/providers/console-link.tsx`,
 //! `anomalyco/opencode#63125`).
 
-use opencode_i18n::t;
-use opencode_kit::integration::{McpServer, McpStatus};
-use opencode_kit::model::{ConsoleMcp, ConsoleMcpLinks, ConsoleWorkspace, SkillInfo, console_mcp_links, console_skill_link, console_workspace};
-use opencode_ui::focus::FocusExt;
-use opencode_ui::palette::{Pal, kit};
-use opencode_ui::virtual_key::with_prefixed_key;
-use opencode_ui::widgets;
+use lm9_opencode_i18n::t;
+use lm9_opencode_kit::integration::{McpServer, McpStatus};
+use lm9_opencode_kit::model::{ConsoleMcp, ConsoleMcpLinks, ConsoleWorkspace, SkillInfo, console_mcp_links, console_skill_link, console_workspace};
+use lm9_opencode_ui::focus::FocusExt;
+use lm9_opencode_ui::palette::{Pal, kit};
+use lm9_opencode_ui::virtual_key::with_prefixed_key;
+use lm9_opencode_ui::widgets;
 use rune::{Cursor, El, Icon, Span, TextStyle, Tx, icon, row, text};
 use rune_kit::{Button, ButtonVariant, ControlSize};
 
@@ -73,13 +73,13 @@ impl ConsoleSources {
     }
 }
 
-/// Whether the user has an active OpenCode Console credential on the server (`console-link.tsx:47`).
+/// Whether the user has an active LM9 OpenCode Console credential on the server (`console-link.tsx:47`).
 pub fn console_signed_in(s: &dyn SettingsHost, dir: Option<&str>) -> bool {
     let list = s.integrations(dir).or_else(|| dir.and_then(|_| s.integrations(None)));
     list.is_some_and(|items| {
         items
             .iter()
-            .find(|i| i.id == "opencode")
+            .find(|i| i.id == "lm9-opencode")
             .is_some_and(|i| i.connections.iter().any(|c| c.credential))
     })
 }
@@ -187,7 +187,7 @@ fn console_name_inner(p: &Pal, key: String, name: &str, href: String, muted: boo
     console_link_button(p, key, name, href, text_el, wire)
 }
 
-/// `.settings-console-name`: an extension's name that opens where OpenCode Console manages it.
+/// `.settings-console-name`: an extension's name that opens where LM9 OpenCode Console manages it.
 #[inline]
 pub fn console_name<H: SettingsHost + 'static>(p: &Pal, key: String, name: &str, href: String, muted: bool) -> El {
     console_name_inner(p, key, name, href, muted, wire_open_press::<H>)

@@ -1,4 +1,4 @@
-//! Prompts sent while a session is busy, as OpenCode Desktop shows them. Enter steers: the
+//! Prompts sent while a session is busy, as LM9 OpenCode Desktop shows them. Enter steers: the
 //! prompt shows at the end of the timeline, muted and marked Pending, until the server delivers
 //! it at the turn's next step boundary. ⌘⏎ queues: the prompt waits in a panel above the
 //! composer until the turn ends, where it can be steered (Send once the turn has stopped),
@@ -7,10 +7,10 @@
 use std::cell::Cell;
 use std::collections::HashMap;
 
-use opencode_kit::client::{AgentInput, FileInput, PathAttachment, Prompt, SkillInput, Write};
-use opencode_kit::model::{self, Attachment, Delivery, Inbox, InboxItem, PromptComment, Transcript};
-use opencode_kit::wire_error::WireError;
-use opencode_ui::prompt_history::Entry;
+use lm9_opencode_kit::client::{AgentInput, FileInput, PathAttachment, Prompt, SkillInput, Write};
+use lm9_opencode_kit::model::{self, Attachment, Delivery, Inbox, InboxItem, PromptComment, Transcript};
+use lm9_opencode_kit::wire_error::WireError;
+use lm9_opencode_ui::prompt_history::Entry;
 use rune::machine::Attempt;
 use rune::{TextEdit, Tx};
 
@@ -46,11 +46,11 @@ const QUEUE_TIMERS_WAKE_KEY: rune::WakeKey = rune::WakeKey::new(0x7175_6575_6574
 pub struct EditWire {
     pub text: String,
     pub display: String,
-    pub catalog_mentions: Vec<opencode_kit::mention::CatalogMention>,
+    pub catalog_mentions: Vec<lm9_opencode_kit::mention::CatalogMention>,
     pub agents: Vec<AgentInput>,
     pub skills: Vec<SkillInput>,
     pub files: Vec<FileInput>,
-    pub attachment_mentions: HashMap<String, Vec<opencode_kit::prompt::Mention>>,
+    pub attachment_mentions: HashMap<String, Vec<lm9_opencode_kit::prompt::Mention>>,
 }
 
 /// What became of a write offered quietly (`QueueHost::write_quiet`).
@@ -66,7 +66,7 @@ pub enum Offered {
 
 /// Object-safe host boundary for the session prompt queue strip, edit-in-composer workflow,
 /// drag-to-reorder, and inbox SSE/listing reconciliation.
-pub trait QueueHost: opencode_kernel::AppEnv + opencode_kernel::AppFeedback {
+pub trait QueueHost: lm9_opencode_kernel::AppEnv + lm9_opencode_kernel::AppFeedback {
     /// Per-session server inbox items and waiting notices.
     fn inboxes(&self) -> &HashMap<String, Inbox>;
     /// Mutable per-session inbox map.
@@ -147,9 +147,9 @@ pub trait QueueHost: opencode_kernel::AppEnv + opencode_kernel::AppFeedback {
     /// Replaces staged composer file and path attachments (e.g. edit load/restore).
     fn set_composer_attachments(&mut self, files: Vec<Attachment>, paths: Vec<PathAttachment>);
     /// Selection context items currently staged on the composer.
-    fn composer_context(&self) -> &[opencode_runtime::ContextFile] { &[] }
+    fn composer_context(&self) -> &[lm9_opencode_runtime::ContextFile] { &[] }
     /// Replaces staged selection context items on the composer (edit load/restore).
-    fn set_composer_context(&mut self, _context: Vec<opencode_runtime::ContextFile>) {}
+    fn set_composer_context(&mut self, _context: Vec<lm9_opencode_runtime::ContextFile>) {}
     /// Quote comments currently staged on the composer.
     fn composer_quotes(&self) -> Vec<PromptComment> { Vec::new() }
     /// Replaces staged quote comments on the composer (edit load/restore).
@@ -171,7 +171,7 @@ pub trait QueueHost: opencode_kernel::AppEnv + opencode_kernel::AppFeedback {
         let _ = (session, draft);
     }
     /// Merges text, attachments, and quotes into the saved/parked draft of a non-shown `session`.
-    fn merge_parked_draft(&mut self, session: &str, entry: opencode_ui::prompt_history::Entry, files: Vec<Attachment>, paths: Vec<PathAttachment>, quotes: Vec<opencode_kit::model::PromptComment>) {
+    fn merge_parked_draft(&mut self, session: &str, entry: lm9_opencode_ui::prompt_history::Entry, files: Vec<Attachment>, paths: Vec<PathAttachment>, quotes: Vec<lm9_opencode_kit::model::PromptComment>) {
         let _ = (session, entry, files, paths, quotes);
     }
     /// Encodes current composer mentions into wire fields for confirming an edited queued prompt.
@@ -461,17 +461,17 @@ pub fn step_queue(host: &mut dyn QueueHost, session: &str, event: Event) {
             Effect::Rollback(pose) => run::apply_rollback(host, session, pose),
             Effect::Run { attempt, operation } => run::run_queue_op(host, session, attempt, operation),
             Effect::Abort { attempt } => host.queue_runs().abort(session, attempt),
-            Effect::Failed(Some(e)) => host.toast_failed_wire(opencode_i18n::t!("rune.queue.changeFailed"), &e),
+            Effect::Failed(Some(e)) => host.toast_failed_wire(lm9_opencode_i18n::t!("rune.queue.changeFailed"), &e),
             Effect::Failed(None) if host.is_read_only() => host.toast_fail(
-                opencode_i18n::t!("rune.send.nothingSent").into(),
-                opencode_i18n::t!("rune.jobs.readOnly").into(),
+                lm9_opencode_i18n::t!("rune.send.nothingSent").into(),
+                lm9_opencode_i18n::t!("rune.jobs.readOnly").into(),
             ),
             Effect::Failed(None) => host.toast_fail(
-                opencode_i18n::t!("rune.queue.changeFailed").into(),
-                opencode_i18n::t!("rune.send.disconnected").into(),
+                lm9_opencode_i18n::t!("rune.queue.changeFailed").into(),
+                lm9_opencode_i18n::t!("rune.send.disconnected").into(),
             ),
-            Effect::Reverted => host.toast_say(opencode_i18n::t!("session.queue.reverted").into(), String::new()),
-            Effect::UndoShell => host.toast_say(opencode_i18n::t!("session.queue.undoShell").into(), String::new()),
+            Effect::Reverted => host.toast_say(lm9_opencode_i18n::t!("session.queue.reverted").into(), String::new()),
+            Effect::UndoShell => host.toast_say(lm9_opencode_i18n::t!("session.queue.undoShell").into(), String::new()),
             Effect::Load(_) | Effect::Park(_) | Effect::Resume(_) | Effect::Restore(_) | Effect::Merge { .. } => {}
         }
     }
@@ -512,7 +512,7 @@ pub fn queue_settled(host: &mut dyn QueueHost, session: &str, attempt: u32, resu
                     if let (Some(item), false) = (item, matches!(active, Operation::Undo { .. })) {
                         let files = model::user_files(&item.id);
                         let files = if files.is_empty() { item.files } else { files.to_vec() };
-                        let paths = opencode_kit::mention::user_path_attachments(&item.id).to_vec();
+                        let paths = lm9_opencode_kit::mention::user_path_attachments(&item.id).to_vec();
                         let comments = model::user_comments(&item.id).to_vec();
                         let payload = model::inbox_payload(&item.id);
                         removed_for_undo = Some(Removed { text: item.text, files, paths, comments, delivery: item.delivery, payload, at });
@@ -529,7 +529,7 @@ pub fn queue_settled(host: &mut dyn QueueHost, session: &str, attempt: u32, resu
             }
             model::set_user_files(id, Vec::new());
             model::set_user_comments(id, Vec::new());
-            opencode_kit::mention::set_user_path_attachments(id, Vec::new());
+            lm9_opencode_kit::mention::set_user_path_attachments(id, Vec::new());
             model::forget_inbox_payload(id);
         }
         if host.is_fixture() && let Operation::Steer { id } = &active { host.on_steered(session, id); }

@@ -1,8 +1,8 @@
-import { Flag } from "@opencode/core/flag"
-import { Plugin } from "@opencode/core/plugin"
-import { packGuiBundle } from "@opencode/core/plugin/gui"
-import { PluginUpdate } from "@opencode/core/plugin/update"
-import { InvalidRequestError, PluginNotFoundError, ServiceUnavailableError } from "@opencode/protocol/errors"
+import { Flag } from "@lm9opencode/core/flag"
+import { Plugin } from "@lm9opencode/core/plugin"
+import { packGuiBundle } from "@lm9opencode/core/plugin/gui"
+import { PluginUpdate } from "@lm9opencode/core/plugin/update"
+import { InvalidRequestError, PluginNotFoundError, ServiceUnavailableError } from "@lm9opencode/protocol/errors"
 import { Cause, Effect, Exit } from "effect"
 import { HttpServerResponse } from "effect/http"
 import { HttpApiBuilder } from "effect/http-api"
@@ -50,7 +50,7 @@ export const PluginHandler = HttpApiBuilder.group(Api, "server.plugin", (handler
           ...ContentHeaders.download({ path: "gui-bundle.tar", mime: "application/x-tar" }),
           "cache-control": "private, no-cache",
           etag: packed.etag,
-          vary: "Accept-Encoding, Authorization, X-OpenCode-Directory",
+          vary: "Accept-Encoding, Authorization, X-LM9 OpenCode-Directory",
         }
         if (matchesIfNoneMatch(ctx.request.headers["if-none-match"], packed.etag))
           return HttpServerResponse.empty({ status: 304, headers })

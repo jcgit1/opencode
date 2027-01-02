@@ -4,7 +4,7 @@ import path from "path"
 import { pathToFileURL } from "node:url"
 import {
   ClientError,
-  OpenCode,
+  LM9OpenCode,
   type EventSubscribeOutput,
   type FormInfo,
   type MessageListOutput,
@@ -12,7 +12,7 @@ import {
   type PermissionRequest,
   type SessionInboxInfo,
   type ToolContent,
-} from "@opencode/client/promise"
+} from "@lm9opencode/client/promise"
 import { createSessionTransport } from "../../src/mini/stream-v2.transport"
 import { runPromptQueue } from "../../src/mini/runtime.queue"
 import { entryBody } from "../../src/mini/entry.body"
@@ -155,7 +155,7 @@ function sdk(input: {
   pending?: Record<string, Awaited<ReturnType<OpenCodeClient["session"]["inbox"]["list"]>>>
   wait?: () => Promise<void>
 }) {
-  const client = OpenCode.make({ baseUrl: "https://opencode.test" })
+  const client = LM9OpenCode.make({ baseUrl: "https://opencode.test" })
   let subscription = 0
   spyOn(client.event, "subscribe").mockImplementation(
     (() => input.streams[subscription++]?.stream ?? feed().stream) as OpenCodeClient["event"]["subscribe"],

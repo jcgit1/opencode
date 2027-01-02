@@ -1,13 +1,13 @@
 import { describe, expect, test } from "bun:test"
-import { App } from "@opencode/core/app"
-import { ServerHandoff } from "@opencode/core/codemode/handoff-signal"
-import { CodeModeSnapshots } from "@opencode/core/codemode/snapshots"
-import { CodeModeTool } from "@opencode/core/codemode/tool"
-import { Job } from "@opencode/core/job"
-import { Agent } from "@opencode/schema/agent"
-import { Session } from "@opencode/schema/session"
-import { SessionMessage } from "@opencode/schema/session-message"
-import { CallID, durable as durableExecute, durablePhases, idempotent, type Info } from "@opencode/schema/tool"
+import { App } from "@lm9opencode/core/app"
+import { ServerHandoff } from "@lm9opencode/core/codemode/handoff-signal"
+import { CodeModeSnapshots } from "@lm9opencode/core/codemode/snapshots"
+import { CodeModeTool } from "@lm9opencode/core/codemode/tool"
+import { Job } from "@lm9opencode/core/job"
+import { Agent } from "@lm9opencode/schema/agent"
+import { Session } from "@lm9opencode/schema/session"
+import { SessionMessage } from "@lm9opencode/schema/session-message"
+import { CallID, durable as durableExecute, durablePhases, idempotent, type Info } from "@lm9opencode/schema/tool"
 import { Duration, Effect, Exit, Fiber, Option, Schema } from "effect"
 import { permissionService } from "../lib/permission"
 import { noToolCalls } from "../lib/tool"
@@ -375,7 +375,7 @@ describe("execute as a durable tool", () => {
     expect(Exit.isFailure(exit) && Option.getOrUndefined(Exit.findErrorOption(exit))?.message).toContain("was lost")
   })
 
-  test("a run suspended by one OpenCode version resumes in the next", async () => {
+  test("a run suspended by one LM9 OpenCode version resumes in the next", async () => {
     const store = CodeModeSnapshots.memory()
     const tool = registration("slow", idempotent(unreached))
     const first = slow()

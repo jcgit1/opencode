@@ -1,8 +1,8 @@
 export * as ConfigEntryObserver from "./entry-observer.js"
 
-import type { EventDomain } from "@opencode/plugin/effect/event"
-import type { Entry } from "@opencode/schema/config"
-import { FSUtil } from "@opencode/util/fs-util"
+import type { EventDomain } from "@lm9opencode/plugin/effect/event"
+import type { Entry } from "@lm9opencode/schema/config"
+import { FSUtil } from "@lm9opencode/util/fs-util"
 import { Effect, PubSub, Stream } from "effect"
 import path from "path"
 import { isDeepStrictEqual } from "node:util"

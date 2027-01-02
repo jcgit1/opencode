@@ -1,8 +1,8 @@
 //! Subagent tool status and navigation.
 
-use opencode_api::generated::ModelInfo;
-use opencode_store::SessionStatus;
-use opencode_tui_ui::tool_info::{SubagentInput, titlecase};
+use lm9_opencode_api::generated::ModelInfo;
+use lm9_opencode_store::SessionStatus;
+use lm9_opencode_tui_ui::tool_info::{SubagentInput, titlecase};
 
 use super::dispatch::{Inline, InlineTool, Props, Status};
 use crate::prelude::*;

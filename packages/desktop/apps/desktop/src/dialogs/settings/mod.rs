@@ -1,6 +1,6 @@
-//! Desktop host adapter for `opencode-feature-settings` (`features/settings`).
+//! Desktop host adapter for `lm9-opencode-feature-settings` (`features/settings`).
 
-pub use opencode_feature_settings::*;
+pub use lm9_opencode_feature_settings::*;
 
 mod feature;
 pub(crate) mod split;
@@ -17,13 +17,13 @@ pub(crate) use split::{
 
 use std::sync::atomic::{AtomicU32, Ordering};
 
-use opencode_kit::integration::{Integration, McpServer};
-use opencode_kit::model::Project;
-use opencode_kit::servers::ServerKey;
-use opencode_servers::ServerConn;
-use opencode_servers::plugin_server::{PluginStage, PluginStatus};
-use opencode_kit::wire_error::WireError;
-use opencode_pickers::Model;
+use lm9_opencode_kit::integration::{Integration, McpServer};
+use lm9_opencode_kit::model::Project;
+use lm9_opencode_kit::servers::ServerKey;
+use lm9_opencode_servers::ServerConn;
+use lm9_opencode_servers::plugin_server::{PluginStage, PluginStatus};
+use lm9_opencode_kit::wire_error::WireError;
+use lm9_opencode_pickers::Model;
 use rune::{El, Tx};
 use session_view::palette::Pal;
 
@@ -32,13 +32,13 @@ use crate::pickers::PickerHost as _;
 
 /// Configures the extracted settings crate with desktop's build metadata.
 pub fn init() {
-    opencode_feature_settings::configure(SettingsConfig {
+    lm9_opencode_feature_settings::configure(SettingsConfig {
         build_channel: crate::updater::build_channel(),
         build_version: crate::updater::build_version(),
     });
 }
 
-fn plugin_state_name(state: opencode_plugin_spec::ServerState) -> &'static str {
+fn plugin_state_name(state: lm9_opencode_plugin_spec::ServerState) -> &'static str {
     ["stopped", "starting", "auth", "ready", "failed", "incompatible"]
         .get(state as usize)
         .copied()
@@ -53,7 +53,7 @@ fn make_server_entry(
     source: Option<Option<PluginStage>>,
 ) -> ServerEntry {
     let health = crate::servers::health::get(&key);
-    let availability = opencode_servers::settings::availability(opencode_servers::settings::Input {
+    let availability = lm9_opencode_servers::settings::availability(lm9_opencode_servers::settings::Input {
         connection: connection.as_ref(),
         source,
         health: health.as_ref(),
@@ -78,7 +78,7 @@ pub(super) fn about_other_contributors(s: &App) -> u32 {
     if !crate::headless() {
         ABOUT_ASKED.call_once(|| {
             let waker = (*s.waker).clone();
-            opencode_kit::async_task::spawn_async("about-contributors", async move {
+            lm9_opencode_kit::async_task::spawn_async("about-contributors", async move {
                 let agent = net_trust::build_agent(net_trust::agent_config().build());
                 let req = agent
                     .get("https://api.github.com/repos/anomalyco/opencode/contributors?anon=1&per_page=1")
@@ -131,8 +131,8 @@ pub(super) fn trace_about_wordmark(now: f64, letters: &str) {
     });
 }
 
-pub(crate) static SETTINGS_SCREEN: opencode_kernel::Slot<SettingsScreen> = opencode_kernel::Slot::new();
-pub(crate) static SETTINGS_PAGES: opencode_kernel::Slot<pages::State> = opencode_kernel::Slot::new();
+pub(crate) static SETTINGS_SCREEN: lm9_opencode_kernel::Slot<SettingsScreen> = lm9_opencode_kernel::Slot::new();
+pub(crate) static SETTINGS_PAGES: lm9_opencode_kernel::Slot<pages::State> = lm9_opencode_kernel::Slot::new();
 
 impl SettingsHost for App {
     crate::kernel::impl_app_field_methods!(settings => get: settings, mut: settings_mut -> Settings);
@@ -292,12 +292,12 @@ impl SettingsHost for App {
             if !self.persists() {
                 crate::status_toast::say(
                     self,
-                    opencode_i18n::t!("rune.renderer.restartUnavailable.title"),
-                    opencode_i18n::t!("rune.renderer.restartUnavailable.description"),
+                    lm9_opencode_i18n::t!("rune.renderer.restartUnavailable.title"),
+                    lm9_opencode_i18n::t!("rune.renderer.restartUnavailable.description"),
                 );
                 return;
             }
-            crate::storage::flush(opencode_storage::FlushReason::Close, true);
+            crate::storage::flush(lm9_opencode_storage::FlushReason::Close, true);
             crate::appearance::sync_renderer_boot_marker_on_save(self.settings.renderer, self.persists());
             crate::background_notice::relaunch(tx);
         }
@@ -445,7 +445,7 @@ impl SettingsHost for App {
         crate::view::location_card::reveal_target(self, dir).and_then(|t| crate::view::location_card::reveal(&t))
     }
 
-    /// Settings > Worktrees lists the worktrees OpenCode made, not every checkout Git knows
+    /// Settings > Worktrees lists the worktrees LM9 OpenCode made, not every checkout Git knows
     /// (`managedWorkspaceDirectories`, `app/src/workspaces/paths.ts:26-31`).
     fn project_worktrees(&self, project_id: &str, _directory: &str) -> Vec<String> {
         App::managed_worktrees(self, project_id)
@@ -500,12 +500,12 @@ impl SettingsHost for App {
                 0,
                 ServerEntry {
                     key: ServerKey::sidecar(),
-                    name: opencode_i18n::t!("server.thisComputer").to_owned(),
+                    name: lm9_opencode_i18n::t!("server.thisComputer").to_owned(),
                     kind: ServerKind::Own { address: String::new() },
                     connection: None,
                     health: None,
-                    availability: opencode_servers::settings::Availability::Unreachable {
-                        reason: opencode_servers::settings::Reason::Stopped,
+                    availability: lm9_opencode_servers::settings::Availability::Unreachable {
+                        reason: lm9_opencode_servers::settings::Reason::Stopped,
                         connection: None,
                     },
                 },
@@ -513,7 +513,7 @@ impl SettingsHost for App {
         }
         for c in contributed.iter().filter(|c| !c.by_address() && !c.rec.listed) {
             let key = ServerKey::new(&c.key);
-            let stage = (c.rec.state != opencode_plugin_spec::ServerState::Ready).then(|| crate::plugin_host::servers_stage(c.rec.state));
+            let stage = (c.rec.state != lm9_opencode_plugin_spec::ServerState::Ready).then(|| crate::plugin_host::servers_stage(c.rec.state));
             let info = PluginServerInfo {
                 key: c.key.clone(),
                 name: c.rec.name.clone(),

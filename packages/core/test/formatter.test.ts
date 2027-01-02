@@ -2,16 +2,16 @@ import fs from "fs/promises"
 import path from "path"
 import { describe, expect } from "bun:test"
 import { Deferred, Effect, Fiber } from "effect"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Bus } from "@opencode/core/bus"
-import { Database } from "@opencode/core/database/database"
-import { LocationServiceMap } from "@opencode/core/location-services"
-import { Plugin } from "@opencode/core/plugin"
-import { SdkPlugins } from "@opencode/core/plugin/sdk"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Info } from "@opencode/schema/config"
-import { Global } from "@opencode/util/global"
-import { LayerNode } from "@opencode/util/effect/layer-node"
+import { AppNodeBuilder } from "@lm9opencode/core/effect/app-node-builder"
+import { Bus } from "@lm9opencode/core/bus"
+import { Database } from "@lm9opencode/core/database/database"
+import { LocationServiceMap } from "@lm9opencode/core/location-services"
+import { Plugin } from "@lm9opencode/core/plugin"
+import { SdkPlugins } from "@lm9opencode/core/plugin/sdk"
+import { AbsolutePath } from "@lm9opencode/core/schema"
+import { Info } from "@lm9opencode/schema/config"
+import { Global } from "@lm9opencode/util/global"
+import { LayerNode } from "@lm9opencode/util/effect/layer-node"
 import { FileAccess } from "../src/file-access"
 import { Formatter } from "../src/formatter"
 import { Location } from "../src/location"
@@ -38,7 +38,7 @@ function withFormatter<A, E, R>(
 ) {
   return withTemp((directory) =>
     Effect.promise(() =>
-      fs.writeFile(path.join(directory, "opencode.json"), JSON.stringify({ formatter: configured })),
+      fs.writeFile(path.join(directory, "lm9-opencode.json"), JSON.stringify({ formatter: configured })),
     ).pipe(
       Effect.andThen(
         Effect.gen(function* () {
@@ -82,9 +82,9 @@ function withLayers<A, E, R>(
       yield* Effect.promise(async () => {
         await fs.mkdir(path.join(directory, ".opencode"))
         const files = [
-          path.join(global.config, "opencode.jsonc"),
-          path.join(directory, "opencode.json"),
-          path.join(directory, ".opencode", "opencode.jsonc"),
+          path.join(global.config, "lm9-opencode.jsonc"),
+          path.join(directory, "lm9-opencode.json"),
+          path.join(directory, ".opencode", "lm9-opencode.jsonc"),
         ]
         await Promise.all(layers.map((formatter, index) => fs.writeFile(files[index], JSON.stringify({ formatter }))))
       })

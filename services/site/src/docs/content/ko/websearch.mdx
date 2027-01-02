@@ -26,16 +26,16 @@ OpenCode에는 다섯 가지 검색 제공자가 포함되어 있습니다.
 TUI에서 `/connect`로 계정을 연결하거나, OpenCode를 시작하기 전에 제공자의 환경 변수를 설정하세요.
 
 ```bash
-$ TAVILY_API_KEY=your-key opencode
+$ TAVILY_API_KEY=your-key lm9-opencode
 ```
 
 ### Claude Agent
 
 [Claude Agent](/claude-agent)를 연결하면 ID가 `claude-agent`인 검색 제공자도 사용할 수 있습니다. Claude Code의 WebSearch를 실행하므로 검색은 Claude 요금제 사용량에 포함되며 별도의 검색 API 키가 필요하지 않습니다. Claude뿐 아니라 모든 모델이 이 제공자를 사용할 수 있습니다.
 
-Claude Agent는 자동으로 선택되지 않습니다. `opencode.jsonc`에서 선택하세요.
+Claude Agent는 자동으로 선택되지 않습니다. `lm9-opencode.jsonc`에서 선택하세요.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "websearch": {
@@ -48,9 +48,9 @@ WebSearch는 페이지 내용을 암호화해 반환하므로 각 검색은 Clau
 
 ## 선택
 
-`opencode.jsonc`에 제공자를 설정하면 검색할 때 제공자를 따로 선택하지 않아도 됩니다.
+`lm9-opencode.jsonc`에 제공자를 설정하면 검색할 때 제공자를 따로 선택하지 않아도 됩니다.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "websearch": {
@@ -61,7 +61,7 @@ WebSearch는 페이지 내용을 암호화해 반환하므로 각 검색은 Clau
 
 `"random"`을 사용하면 사용 가능한 제공자를 자동으로 선택합니다. 각 세션은 선택된 제공자가 요청 한도에 걸릴 때까지 계속 그 제공자를 사용합니다.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "websearch": {
@@ -77,7 +77,7 @@ WebSearch는 페이지 내용을 암호화해 반환하므로 각 검색은 Clau
 ```text
 Exa returns HTTP 429
 → Exa enters cooldown
-→ OpenCode retries with another provider
+→ LM9 OpenCode retries with another provider
 ```
 
 모든 제공자가 대기 중이면 검색이 즉시 실패합니다. 세션을 이동하거나 서버를 다시 시작하면 기억된 제공자가 지워지며, 대기 시간은 같은 워크스페이스의 세션이 공유합니다.
@@ -86,7 +86,7 @@ Exa returns HTTP 429
 
 웹 검색은 `websearch` 권한 액션을 사용하고 검색 쿼리를 리소스로 사용합니다. 명시적으로 허용되지 않은 검색은 실행 전에 확인을 요청합니다.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "permissions": [
@@ -106,7 +106,7 @@ Exa returns HTTP 429
 `websearch`를 `false`로 설정하면 모델 요청에서 웹 검색 도구가 제거됩니다.
 
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "websearch": false,

@@ -1,5 +1,5 @@
 import { Effect } from "effect"
-import { AI, Provider } from "@opencode/ai/effect"
+import { AI, Provider } from "@lm9opencode/ai/effect"
 import {
   ChatCompletions,
   CohereChat,
@@ -12,7 +12,7 @@ import {
   OpenAIImages,
   Responses,
   SystemOne,
-} from "@opencode/ai/apis"
+} from "@lm9opencode/ai/apis"
 import {
   alibaba,
   amazonBedrock,
@@ -47,7 +47,7 @@ import {
   volcengine,
   zai,
   zaiCodingPlan,
-} from "@opencode/ai/providers"
+} from "@lm9opencode/ai/providers"
 
 // #region catalog
 // Every built-in provider. Building a model sends nothing; URL settings (region, resource, account) are read now.

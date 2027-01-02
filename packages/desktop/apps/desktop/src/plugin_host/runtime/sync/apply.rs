@@ -28,7 +28,7 @@ fn transition_stopped(app: &mut App, idx: usize) -> bool {
 
 pub(super) fn stop_plugin_in_window(app: &mut App, id: &str, auth: &PluginAuth) -> bool {
     let mut changed = false;
-    let rec_key = opencode_plugin_runtime::sources::record_key(id, auth.server.as_deref()).into_owned();
+    let rec_key = lm9_opencode_plugin_runtime::sources::record_key(id, auth.server.as_deref()).into_owned();
     if auth.disabled {
         changed |= app.plugins.disabled.insert(rec_key);
     }
@@ -43,7 +43,7 @@ pub(super) fn apply_settled_state(app: &mut App, id: &str, auth: &PluginAuth) ->
     if auth.disabled {
         return stop_plugin_in_window(app, id, auth);
     }
-    let rec_key = opencode_plugin_runtime::sources::record_key(id, auth.server.as_deref()).into_owned();
+    let rec_key = lm9_opencode_plugin_runtime::sources::record_key(id, auth.server.as_deref()).into_owned();
     let mut changed = app.plugins.disabled.remove(&rec_key);
     let matches_server = |app: &App, i: usize| app.plugins.list[i].half.server.as_deref() == auth.server.as_deref();
     if auth.server.is_none() && app.plugins.find(id).is_none() {

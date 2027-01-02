@@ -1,6 +1,6 @@
 /** @jsxImportSource @opentui/solid */
 import { expect, spyOn, test } from "bun:test"
-import type { OpenCodeEvent } from "@opencode/client"
+import type { OpenCodeEvent } from "@lm9opencode/client"
 import { testRender } from "@opentui/solid"
 import { mkdirSync, watch } from "fs"
 import path from "path"
@@ -575,10 +575,10 @@ test.each([
     using send = spyOn(setup.renderer, "setProgramStatus").mockReturnValue(true)
     await setup.data.session.sync("first")
     setup.blur()
-    expect(send).toHaveBeenCalledWith({ state, app: "opencode", id: "first", title: "Build" })
+    expect(send).toHaveBeenCalledWith({ state, app: "lm9-opencode", id: "first", title: "Build" })
     setup.focus()
     expect(send).toHaveBeenCalledWith({ state: "clear", id: "first" })
-    expect(send).toHaveBeenLastCalledWith({ state: "idle", app: "opencode" })
+    expect(send).toHaveBeenLastCalledWith({ state: "idle", app: "lm9-opencode" })
   } finally {
     await setup.destroy()
   }

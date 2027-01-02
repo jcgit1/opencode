@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test"
 import Notifications from "../../../../src/feature-plugins/system/notifications"
-import type { OpenCodeEvent, PermissionAsked } from "@opencode/client"
-import type { AttentionNotifyOptions, Context, Route, ToastOptions } from "@opencode/plugin/tui/context"
+import type { OpenCodeEvent, PermissionAsked } from "@lm9opencode/client"
+import type { AttentionNotifyOptions, Context, Route, ToastOptions } from "@lm9opencode/plugin/tui/context"
 
 type Session = { id: string; title: string; parentID?: string }
 
@@ -183,7 +183,7 @@ describe("internal notifications TUI plugin", () => {
       type: "session.execution.failed",
       data: {
         sessionID: "session",
-        error: { type: "provider.go-limit", message: "OpenCode Go usage limit reached." },
+        error: { type: "provider.go-limit", message: "LM9 OpenCode Go usage limit reached." },
       },
     } as OpenCodeEvent)
     expect(harness.toasts).toHaveLength(2)
@@ -196,7 +196,7 @@ describe("internal notifications TUI plugin", () => {
       type: "session.execution.failed",
       data: {
         sessionID: "session",
-        error: { type: "provider.go-access", message: "OpenCode Go has ended." },
+        error: { type: "provider.go-access", message: "LM9 OpenCode Go has ended." },
       },
     } as OpenCodeEvent)
     expect(harness.toasts).toHaveLength(2)

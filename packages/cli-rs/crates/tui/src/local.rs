@@ -6,18 +6,18 @@ use std::path::PathBuf;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, mpsc};
 
-use opencode_api::client::Client;
-use opencode_api::generated::{
+use lm9_opencode_api::client::Client;
+use lm9_opencode_api::generated::{
     AgentInfo, AgentInfoMode, IntegrationInfo, LocationQueryInput, ModelInfo, ModelInfoStatus, ModelRef, ProviderInfo,
     SessionInfo, UsageLimitsInfo,
 };
-use opencode_local::model_pref::{self, Model, ModelPreferences, Preference};
-use opencode_local::storage::Storage;
-use opencode_local::watch::Watch;
-use opencode_store::location::{Catalog, Location, LocationData};
-use opencode_store::{Data, Parts, Selected};
-use opencode_tui_ui::dialog::Dialogs;
-use opencode_tui_ui::toast::Toasts;
+use lm9_opencode_local::model_pref::{self, Model, ModelPreferences, Preference};
+use lm9_opencode_local::storage::Storage;
+use lm9_opencode_local::watch::Watch;
+use lm9_opencode_store::location::{Catalog, Location, LocationData};
+use lm9_opencode_store::{Data, Parts, Selected};
+use lm9_opencode_tui_ui::dialog::Dialogs;
+use lm9_opencode_tui_ui::toast::Toasts;
 
 use crate::prelude::*;
 
@@ -251,7 +251,7 @@ impl Local {
     pub(crate) fn reload(
         &self,
         catalog: Catalog,
-    ) -> impl Future<Output = Result<(), opencode_store::Error>> + Send + use<> {
+    ) -> impl Future<Output = Result<(), lm9_opencode_store::Error>> + Send + use<> {
         let remote = self.data.remote();
         let location = self.catalog_location();
         async move {
@@ -367,7 +367,7 @@ impl Local {
     }
 
     // `model.json` writes, in order, off the UI thread.
-    fn write(&self, job: impl FnOnce(&ModelPreferences) -> Result<(), opencode_local::lock::Error> + Send + 'static) {
+    fn write(&self, job: impl FnOnce(&ModelPreferences) -> Result<(), lm9_opencode_local::lock::Error> + Send + 'static) {
         let (Some(writer), Some(preferences)) = (&self.writer, self.preferences.clone()) else { return };
         self.writes.set(self.writes.get() + 1);
         let written = self.written.clone();
@@ -436,7 +436,7 @@ impl Local {
     }
 
     /// `useUsageLimits().info`, from the store: `None` until loaded, `Some(None)` when the location is not signed in
-    /// to OpenCode Console.
+    /// to LM9 OpenCode Console.
     pub fn usage(&self) -> Option<Option<UsageLimitsInfo>> {
         self.catalog(|data| data?.usage_limits.clone())
     }
@@ -463,7 +463,7 @@ impl Local {
         }
     }
 
-    /// Load limits when OpenCode Console serves the selected model.
+    /// Load limits when LM9 OpenCode Console serves the selected model.
     pub(crate) fn load_served_usage(&self) {
         let served = self
             .current()
@@ -975,7 +975,7 @@ fn listed(data: Option<&LocationData>) -> impl Iterator<Item = &AgentInfo> + Clo
     primary(data).filter(|agent| !agent.hidden)
 }
 
-/// Any healthy stored or detected non-MCP connection, or a listed provider with models beyond the keyless OpenCode
+/// Any healthy stored or detected non-MCP connection, or a listed provider with models beyond the keyless LM9 OpenCode
 /// catalog, such as one declared only in config. Matches `hasConnectedProvider` in
 /// `packages/tui/src/util/connected-provider.ts`.
 pub fn has_connected_provider(
@@ -991,7 +991,7 @@ pub fn has_connected_provider(
     }
     let providers: HashSet<&str> = providers.iter().map(|provider| provider.id.0.as_str()).collect();
     models.iter().any(|model| {
-        model.provider_id.0 != "opencode"
+        model.provider_id.0 != "lm9-opencode"
             && !matches!(model.status, ModelInfoStatus::Deprecated)
             && providers.contains(model.provider_id.0.as_str())
     })
@@ -1028,10 +1028,10 @@ mod tests {
 
     #[test]
     fn has_connected_provider_matches_typescript() {
-        let opencode = model("opencode", "active");
+        let lm9-opencode = model("lm9-opencode", "active");
         let ollama = model("ollama", "active");
         let deprecated = model("ollama", "deprecated");
-        let providers = vec![provider("opencode"), provider("ollama")];
+        let providers = vec![provider("lm9-opencode"), provider("ollama")];
         let bad = json!({ "status": "needs_auth", "message": "x" });
         let ok = json!({ "type": "credential", "method": "key", "id": "c2", "label": "Work" });
         let stale = json!({ "type": "credential", "method": "oauth", "id": "c1", "label": "Old", "status": bad });
@@ -1041,7 +1041,7 @@ mod tests {
         let cases = [
             ("nothing listed", vec![], vec![], vec![], false),
             (
-                "only OpenCode's keyless models",
+                "only LM9 OpenCode's keyless models",
                 vec![integration(json!([]))],
                 providers.clone(),
                 vec![opencode.clone()],
@@ -1063,9 +1063,9 @@ mod tests {
                 vec![],
                 true,
             ),
-            ("a provider declared only in config", vec![], providers.clone(), vec![opencode, ollama.clone()], true),
+            ("a provider declared only in config", vec![], providers.clone(), vec![lm9-opencode, ollama.clone()], true),
             ("only deprecated models", vec![], providers, vec![deprecated], false),
-            ("models of a provider that is not listed", vec![], vec![provider("opencode")], vec![ollama], false),
+            ("models of a provider that is not listed", vec![], vec![provider("lm9-opencode")], vec![ollama], false),
             ("only an MCP connection", vec![mcp], vec![], vec![], false),
             ("only unhealthy", vec![integration(json!([stale.clone(), env]))], vec![], vec![], false),
             ("healthy beside unhealthy", vec![integration(json!([stale, ok]))], vec![], vec![], true),

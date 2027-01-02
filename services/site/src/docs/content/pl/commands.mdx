@@ -15,14 +15,14 @@ Uruchom je w TUI z celem:
 /review src/auth.ts
 ```
 
-OpenCode wysyła `Review src/auth.ts for bugs and missing tests.` jako prompt użytkownika.
+LM9 OpenCode wysyła `Review src/auth.ts for bugs and missing tests.` jako prompt użytkownika.
 
 ## Markdown
 
-Globalne polecenia umieszczaj w `~/.config/opencode/commands/`, a polecenia projektu w `.opencode/commands/`.
+Globalne polecenia umieszczaj w `~/.config/lm9-opencode/commands/`, a polecenia projektu w `.opencode/commands/`.
 
 ```text
-~/.config/opencode/commands/review.md
+~/.config/lm9-opencode/commands/review.md
 .opencode/commands/review.md
 ```
 
@@ -50,10 +50,10 @@ Review $ARGUMENTS. Report bugs first.
 
 ## JSON
 
-Definiuj polecenia w sekcji `commands` w dowolnym [pliku konfiguracji](/config) JSON lub JSONC OpenCode. Każde polecenie
+Definiuj polecenia w sekcji `commands` w dowolnym [pliku konfiguracji](/config) JSON lub JSONC LM9 OpenCode. Każde polecenie
 wymaga `template`.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "commands": {
@@ -80,7 +80,7 @@ Frontmatter Markdown i wpisy JSON przyjmują te same pola, z tym że Markdown po
 
 Na przykład to polecenie JSON ustawia każde obecne pole opcjonalne:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "commands": {
     "audit": {
@@ -124,11 +124,11 @@ Jeśli na danej pozycji brakuje argumentu, podstawiany jest pusty ciąg znaków.
 Compare $1 with $2.
 ```
 
-Dla `/compare api stable branch` OpenCode wysyła `Compare api with stable branch.`
+Dla `/compare api stable branch` LM9 OpenCode wysyła `Compare api with stable branch.`
 
 ## Wartość zapasowa
 
-Gdy szablon nie ma `$ARGUMENTS` ani symbolu pozycyjnego, OpenCode dopisuje niepuste argumenty po pustej linii.
+Gdy szablon nie ma `$ARGUMENTS` ani symbolu pozycyjnego, LM9 OpenCode dopisuje niepuste argumenty po pustej linii.
 
 ```md title=".opencode/commands/explain.md"
 Explain this code clearly.
@@ -152,7 +152,7 @@ Review this diff:
 !`git diff --stat && git diff`
 ```
 
-OpenCode uruchamia każdy blok skonfigurowaną powłoką w aktywnej lokalizacji projektu i wstawia jego połączone dane
+LM9 OpenCode uruchamia każdy blok skonfigurowaną powłoką w aktywnej lokalizacji projektu i wstawia jego połączone dane
 wyjściowe. Najpierw rozwijane są symbole argumentów:
 
 ```md title=".opencode/commands/history.md"
@@ -164,7 +164,7 @@ Summarize these commits:
 Dla `/history 5` powłoka otrzymuje `git log --oneline -5`. Nie umieszczaj niezaufanych argumentów w blokach powłoki.
 
 <Callout type="warning">
-  OpenCode wykonuje bloki powłoki podczas przetwarzania polecenia, bez sprawdzania uprawnień narzędzi agenta. Używaj tylko poleceń
+  LM9 OpenCode wykonuje bloki powłoki podczas przetwarzania polecenia, bez sprawdzania uprawnień narzędzi agenta. Używaj tylko poleceń
   ze źródeł, którym ufasz.
 </Callout>
 
@@ -176,7 +176,7 @@ Zapisane szablony nie rozwijają `@path`; pozostaje to zwykłym tekstem promptu.
 Review @README.md.
 ```
 
-Aby dołączyć plik, dodaj go przez kompozytor podczas wywoływania polecenia. OpenCode zachowuje te załączniki
+Aby dołączyć plik, dodaj go przez kompozytor podczas wywoływania polecenia. LM9 OpenCode zachowuje te załączniki
 z kompozytora przy wysyłaniu rozwiniętego promptu.
 
 ## Wykonywanie
@@ -225,7 +225,7 @@ subagent: true
 Audit $ARGUMENTS for bugs and missing tests.
 ```
 
-Sesja nadrzędna pozostaje dostępna i zachowuje agenta oraz model. OpenCode odsyła wynik lub błąd sesji podrzędnej do
+Sesja nadrzędna pozostaje dostępna i zachowuje agenta oraz model. LM9 OpenCode odsyła wynik lub błąd sesji podrzędnej do
 nadrzędnej po jej zakończeniu.
 
 | Wartość  | Działanie |
@@ -250,16 +250,16 @@ Polecenia Markdown i JSON współdzielą jeden rejestr. Późniejsze źródła z
 nazwie.
 
 ```text
-~/.config/opencode/commands/review.md   # Lower priority
+~/.config/lm9-opencode/commands/review.md   # Lower priority
 .opencode/commands/review.md           # Replaces the global command
 ```
 
 Źródła projektu mają pierwszeństwo przed źródłami globalnymi, a bliższe źródła projektu przed źródłami nadrzędnymi.
-Własna definicja może też zastąpić wcześniejsze polecenie wbudowane. OpenCode automatycznie przeładowuje pliki poleceń
+Własna definicja może też zastąpić wcześniejsze polecenie wbudowane. LM9 OpenCode automatycznie przeładowuje pliki poleceń
 i zmiany konfiguracji.
 
 ```md title=".opencode/commands/review.md"
 Review only the staged changes: !`git diff --cached`
 ```
 
-Zapisanie tego pliku aktualizuje `/review` bez restartu OpenCode.
+Zapisanie tego pliku aktualizuje `/review` bez restartu LM9 OpenCode.

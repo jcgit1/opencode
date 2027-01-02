@@ -29,7 +29,7 @@ function normalizeRoot(root) {
 }
 
 function matchesCachedRoot(root) {
-  const cachedRoot = process.env.OPENCODE_GUARDRAILS_ROOT;
+  const cachedRoot = process.env.LM9_OPENCODE_GUARDRAILS_ROOT;
   return Boolean(cachedRoot) && normalizeRoot(cachedRoot) === normalizeRoot(root);
 }
 
@@ -40,7 +40,7 @@ function sliceNameFor(patterns) {
 
 function readCachedSlice(root, sliceName) {
   if (!sliceName || !matchesCachedRoot(root)) return null;
-  const sliceDir = process.env.OPENCODE_GUARDRAILS_SLICE_DIR;
+  const sliceDir = process.env.LM9_OPENCODE_GUARDRAILS_SLICE_DIR;
   if (!sliceDir) return null;
   if (cachedSliceDir !== sliceDir) {
     cachedSliceDir = sliceDir;
@@ -59,7 +59,7 @@ function readCachedSlice(root, sliceName) {
 
 function readCachedFiles(root) {
   if (!matchesCachedRoot(root)) return null;
-  const filesPath = process.env.OPENCODE_GUARDRAILS_FILES_PATH;
+  const filesPath = process.env.LM9_OPENCODE_GUARDRAILS_FILES_PATH;
   if (!filesPath) return null;
   if (cachedFilesPath === filesPath && cachedFiles !== undefined) return cachedFiles;
   try {
@@ -148,7 +148,7 @@ export function gitLsFiles(root, ...patterns) {
 // monorepo) so GitHub Actions `::error`/`::warning` file annotations resolve to the right PR path.
 export function gitPrefix(root) {
   if (matchesCachedRoot(root)) {
-    const cached = process.env.OPENCODE_GUARDRAILS_GIT_PREFIX;
+    const cached = process.env.LM9_OPENCODE_GUARDRAILS_GIT_PREFIX;
     if (cached !== undefined) return cached;
   }
   try {

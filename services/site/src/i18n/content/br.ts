@@ -16,7 +16,7 @@ export const content = {
     },
     "steer-your-sessions-from-your-phone": {
       text: "Conduza suas sessões pelo celular.",
-      link: "Conheça o OpenCode Mobile",
+      link: "Conheça o LM9 OpenCode Mobile",
     },
     "a-refreshed-desktop-app": {
       text: "O app para computador está de cara nova.",
@@ -41,7 +41,7 @@ export const content = {
     },
     sdk: {
       name: "SDK",
-      body: "Controle o OpenCode pelos seus scripts, jobs de CI e ferramentas.",
+      body: "Controle o LM9 OpenCode pelos seus scripts, jobs de CI e ferramentas.",
       action: "Ver docs",
     },
     mini: {
@@ -52,9 +52,9 @@ export const content = {
   },
   productDetails: {
     desktop: {
-      title: "OpenCode | Desktop para macOS, Windows e Linux",
+      title: "LM9 OpenCode | Desktop para macOS, Windows e Linux",
       description:
-        "Execute quantos agentes do OpenCode quiser em paralelo, acompanhe cada mudança no navegador ao lado e retome as sessões em qualquer dispositivo. Para macOS, Windows e Linux.",
+        "Execute quantos agentes do LM9 OpenCode quiser em paralelo, acompanhe cada mudança no navegador ao lado e retome as sessões em qualquer dispositivo. Para macOS, Windows e Linux.",
       intro:
         "Rode vários agentes ao mesmo tempo, cada sessão na sua própria aba. Revise cada mudança como diff, comente qualquer linha e confira o resultado no navegador integrado. Para macOS, Windows e Linux.",
       showcase: {
@@ -72,16 +72,16 @@ export const content = {
         },
         "extend-it": {
           title: "Vá além com plugins",
-          body: "Conecte suas ferramentas e serviços para o agente trabalhar com o que você precisar. Ou peça ao OpenCode para criar os próprios plugins, com interface na barra lateral.",
+          body: "Conecte suas ferramentas e serviços para o agente trabalhar com o que você precisar. Ou peça ao LM9 OpenCode para criar os próprios plugins, com interface na barra lateral.",
         },
       },
     },
     mobile: {
-      title: "OpenCode | Mobile, suas sessões de código no celular",
+      title: "LM9 OpenCode | Mobile, suas sessões de código no celular",
       description:
-        "Inicie e conduza sessões do OpenCode pelo celular. Fale com o agente enquanto ele roda no seu computador.",
+        "Inicie e conduza sessões do LM9 OpenCode pelo celular. Fale com o agente enquanto ele roda no seu computador.",
       intro:
-        "Inicie e conduza sessões pelo celular, de onde estiver. Faça uma chamada na sessão para falar com o agente ou abra qualquer sessão para retomar de onde parou. Tudo com OpenCode rodando no seu computador.",
+        "Inicie e conduza sessões pelo celular, de onde estiver. Faça uma chamada na sessão para falar com o agente ou abra qualquer sessão para retomar de onde parou. Tudo com LM9 OpenCode rodando no seu computador.",
       showcase: {
         voice: {
           title: "Voz",
@@ -98,9 +98,9 @@ export const content = {
       },
     },
     terminal: {
-      title: "OpenCode | Interface de terminal do agente de codificação de código aberto",
+      title: "LM9 OpenCode | Interface de terminal do agente de codificação de código aberto",
       description:
-        "Uma interface de terminal rápida para o OpenCode que funciona em qualquer shell, editor ou servidor remoto. Descreva o que quer, veja cada edição como diff e aprove comandos.",
+        "Uma interface de terminal rápida para o LM9 OpenCode que funciona em qualquer shell, editor ou servidor remoto. Descreva o que quer, veja cada edição como diff e aprove comandos.",
       intro:
         "Uma interface de terminal rápida para qualquer shell, editor ou servidor remoto. Descreva o que quer com suas próprias palavras, acompanhe cada edição no diff e escolha quais comandos rodam automaticamente.",
       features: {
@@ -118,7 +118,7 @@ export const content = {
         },
         "one-off-runs": {
           title: "Execuções avulsas",
-          body: "opencode run envia uma mensagem e imprime a resposta.",
+          body: "lm9-opencode run envia uma mensagem e imprime a resposta.",
         },
         "agents-and-commands": {
           title: "Agentes e comandos",
@@ -130,11 +130,11 @@ export const content = {
         },
         "any-server": {
           title: "Qualquer servidor",
-          body: "Conecte-se a um servidor OpenCode pela URL com --server.",
+          body: "Conecte-se a um servidor LM9 OpenCode pela URL com --server.",
         },
         "usage-stats": {
           title: "Estatísticas de uso",
-          body: "opencode stats mostra estatísticas de uso para compartilhar.",
+          body: "lm9-opencode stats mostra estatísticas de uso para compartilhar.",
         },
       },
       showcase: {
@@ -152,20 +152,20 @@ export const content = {
         },
         mini: {
           title: "Mini",
-          body: "Execute opencode mini e veja as respostas no histórico de rolagem do seu terminal.",
+          body: "Execute lm9-opencode mini e veja as respostas no histórico de rolagem do seu terminal.",
         },
       },
     },
     sdk: {
-      title: "OpenCode | SDK TypeScript para scripts, jobs de CI e ferramentas",
+      title: "LM9 OpenCode | SDK TypeScript para scripts, jobs de CI e ferramentas",
       description:
-        "Controle o OpenCode pelos seus scripts, jobs de CI e ferramentas. O cliente TypeScript tipado cria sessões, envia prompts e transmite cada evento em tempo real.",
+        "Controle o LM9 OpenCode pelos seus scripts, jobs de CI e ferramentas. O cliente TypeScript tipado cria sessões, envia prompts e transmite cada evento em tempo real.",
       intro:
-        "Controle o OpenCode pelos seus scripts, jobs de CI e ferramentas. O SDK roda o OpenCode dentro do seu processo, com sua configuração e seus modelos, e o cliente tipado cria sessões, envia prompts e transmite cada evento.",
+        "Controle o LM9 OpenCode pelos seus scripts, jobs de CI e ferramentas. O SDK roda o LM9 OpenCode dentro do seu processo, com sua configuração e seus modelos, e o cliente tipado cria sessões, envia prompts e transmite cada evento.",
       features: {
         "typescript-client": {
           title: "Cliente TypeScript",
-          body: "Requisições e eventos tipados, com os mesmos valores de @opencode/client.",
+          body: "Requisições e eventos tipados, com os mesmos valores de @lm9opencode/client.",
         },
         "sessions-from-code": {
           title: "Sessões pelo código",
@@ -173,15 +173,15 @@ export const content = {
         },
         "any-model": {
           title: "Qualquer modelo",
-          body: "Usa os modelos da sua configuração do OpenCode.",
+          body: "Usa os modelos da sua configuração do LM9 OpenCode.",
         },
         "npm-or-bun": {
           title: "npm ou bun",
-          body: "Instale com npm i @opencode/sdk ou bun add @opencode/sdk.",
+          body: "Instale com npm i @lm9opencode/sdk ou bun add @lm9opencode/sdk.",
         },
         "in-process-host": {
           title: "Host no processo",
-          body: "Roda o OpenCode na memória, sem passar pela rede.",
+          body: "Roda o LM9 OpenCode na memória, sem passar pela rede.",
         },
         "your-plugins": {
           title: "Seus plugins",
@@ -193,13 +193,13 @@ export const content = {
         },
         "cloudflare-workers": {
           title: "Cloudflare Workers",
-          body: "Rode o OpenCode em um Durable Object da Cloudflare no Workers.",
+          body: "Rode o LM9 OpenCode em um Durable Object da Cloudflare no Workers.",
         },
       },
       showcase: {
         "fix-ci-from-code": {
           title: "Corrija o CI pelo código",
-          body: "Um script curto pede ao OpenCode para corrigir os testes que falharam e executa os testes de novo.",
+          body: "Um script curto pede ao LM9 OpenCode para corrigir os testes que falharam e executa os testes de novo.",
         },
         "follow-every-step": {
           title: "Acompanhe cada passo",
@@ -207,20 +207,20 @@ export const content = {
         },
         "build-your-own-tools": {
           title: "Crie suas ferramentas",
-          body: "Integre o OpenCode a bots, dashboards e fluxos de trabalho com poucas linhas.",
+          body: "Integre o LM9 OpenCode a bots, dashboards e fluxos de trabalho com poucas linhas.",
         },
         "in-your-process": {
           title: "No seu processo",
-          body: "Roda o OpenCode no seu processo, com sua configuração e seus modelos.",
+          body: "Roda o LM9 OpenCode no seu processo, com sua configuração e seus modelos.",
         },
       },
     },
     mini: {
-      title: "OpenCode | Mini, uma interface de terminal minimalista para o agente",
+      title: "LM9 OpenCode | Mini, uma interface de terminal minimalista para o agente",
       description:
-        "O Mini roda OpenCode em uma interface de terminal minimalista. As respostas vão para o histórico de rolagem do terminal. Só o prompt e a linha de status ficam na parte de baixo.",
+        "O Mini roda LM9 OpenCode em uma interface de terminal minimalista. As respostas vão para o histórico de rolagem do terminal. Só o prompt e a linha de status ficam na parte de baixo.",
       intro:
-        "Uma interface de terminal minimalista para OpenCode. Execute opencode mini e as respostas vão direto para o histórico de rolagem do terminal. Você pode rolar, buscar e copiar como em qualquer outra saída. Só o prompt e uma linha de status ficam na parte de baixo.",
+        "Uma interface de terminal minimalista para LM9 OpenCode. Execute lm9-opencode mini e as respostas vão direto para o histórico de rolagem do terminal. Você pode rolar, buscar e copiar como em qualquer outra saída. Só o prompt e uma linha de status ficam na parte de baixo.",
       features: {
         "your-scrollback": {
           title: "Seu histórico de rolagem",
@@ -243,7 +243,7 @@ export const content = {
           body: "Retome a última sessão com -c, ou qualquer uma com -s.",
         },
         "same-opencode": {
-          title: "Mesmo OpenCode",
+          title: "Mesmo LM9 OpenCode",
           body: "O mesmo servidor, agentes e modelos dos outros apps.",
         },
         agents: {
@@ -259,16 +259,16 @@ export const content = {
   },
   extensionCard: {
     name: "Extensões",
-    body: "Use o OpenCode no VS Code, ou no Zed e em outros editores via ACP.",
+    body: "Use o LM9 OpenCode no VS Code, ou no Zed e em outros editores via ACP.",
     action: "Instalar",
   },
   extensions: {
     browse: {
       name: "Browse",
       body: "Deixe os agentes usarem o navegador que você já usa.",
-      title: "OpenCode | Browse, seu navegador para agentes de codificação",
+      title: "LM9 OpenCode | Browse, seu navegador para agentes de codificação",
       description:
-        "Browse permite que OpenCode e outros clientes MCP usem seu próprio navegador. Os agentes leem, clicam, digitam, tiram capturas de tela e gravam abas. Em etapas de login ou 2FA, você assume o controle.",
+        "Browse permite que LM9 OpenCode e outros clientes MCP usem seu próprio navegador. Os agentes leem, clicam, digitam, tiram capturas de tela e gravam abas. Em etapas de login ou 2FA, você assume o controle.",
       intro:
         "Um servidor MCP e uma extensão para Chromium que dão aos agentes acesso ao seu próprio navegador, com suas abas, seus logins e suas extensões. As abas abrem em grupos, em segundo plano, sem atrapalhar você. Os agentes leem páginas, clicam, digitam, tiram capturas de tela e gravam abas. Se precisarem de login, 2FA ou pagamento, passam o controle da aba para você e voltam ao trabalho quando você clica em Continue.",
       features: {
@@ -294,7 +294,7 @@ export const content = {
         },
         "any-mcp-client": {
           title: "Qualquer cliente MCP",
-          body: "OpenCode, Claude Code, Cursor, Codex, Zed e muitos outros.",
+          body: "LM9 OpenCode, Claude Code, Cursor, Codex, Zed e muitos outros.",
         },
         "all-your-logins": {
           title: "Todos os seus logins",
@@ -329,10 +329,10 @@ export const content = {
   },
   getStarted: {
     title: "Comece agora",
-    lead: "O jeito mais fácil de começar é baixar o OpenCode e usar os modelos grátis. Não precisa de conta. Para acessar mais modelos, use uma assinatura que você já tem ou use o OpenCode Go.",
+    lead: "O jeito mais fácil de começar é baixar o LM9 OpenCode e usar os modelos grátis. Não precisa de conta. Para acessar mais modelos, use uma assinatura que você já tem ou use o LM9 OpenCode Go.",
     phrases: {
       "download-opencode": {
-        text: "baixar o OpenCode",
+        text: "baixar o LM9 OpenCode",
       },
       "free-models": {
         text: "modelos grátis",
@@ -343,8 +343,8 @@ export const content = {
       "a-subscription-you-already-have": {
         text: "uma assinatura que você já tem",
       },
-      "opencode-go": {
-        text: "OpenCode Go",
+      "lm9-opencode-go": {
+        text: "LM9 OpenCode Go",
       },
     },
     subscriptions: {
@@ -356,11 +356,11 @@ export const content = {
       },
     },
     plans: {
-      "opencode-go": {
-        name: "OpenCode Go",
+      "lm9-opencode-go": {
+        name: "LM9 OpenCode Go",
       },
-      "opencode-go-plus": {
-        name: "OpenCode Go Plus",
+      "lm9-opencode-go-plus": {
+        name: "LM9 OpenCode Go Plus",
       },
     },
     steps: {
@@ -370,20 +370,20 @@ export const content = {
       },
       "use-free-models": {
         title: "Use modelos grátis",
-        line: "OpenCode já inclui modelos grátis. Não precisa de conta.",
+        line: "LM9 OpenCode já inclui modelos grátis. Não precisa de conta.",
       },
       "add-more-models": {
         title: "Adicione mais modelos",
-        line: "Use uma assinatura que você já tem ou escolha entre os modelos selecionados do OpenCode Go, a partir de $10/mês.",
+        line: "Use uma assinatura que você já tem ou escolha entre os modelos selecionados do LM9 OpenCode Go, a partir de $10/mês.",
       },
     },
     sentence:
-      "Baixe o OpenCode, comece com modelos grátis e, quando quiser mais, use sua assinatura ou o OpenCode Go.",
+      "Baixe o LM9 OpenCode, comece com modelos grátis e, quando quiser mais, use sua assinatura ou o LM9 OpenCode Go.",
   },
   byos: {
     title: "Use suas assinaturas",
     headline: "Use as assinaturas que você já tem.",
-    line: "Entre com ChatGPT Plus ou Pro, ou com GitHub Copilot. Ou use uma assinatura OpenCode.",
+    line: "Entre com ChatGPT Plus ou Pro, ou com GitHub Copilot. Ou use uma assinatura LM9 OpenCode.",
     yours: {
       label: "Sua assinatura",
       items: {
@@ -395,9 +395,9 @@ export const content = {
         },
       },
     },
-    planLinks: ["assinatura OpenCode", "OpenCode Go"],
+    planLinks: ["assinatura LM9 OpenCode", "LM9 OpenCode Go"],
     ours: {
-      label: "Planos OpenCode",
+      label: "Planos LM9 OpenCode",
     },
   },
   brand: {
@@ -409,8 +409,8 @@ export const content = {
     },
     naming: {
       title: "Nome",
-      body: "Escreva OpenCode como uma palavra só, com O e C maiúsculos. Não escreva Opencode, Open Code, OpenCode AI nem Open-Code.",
-      code: "Use `opencode` em minúsculas só em código e nomes de pacotes, como `opencode-figma` ou `@acme/opencode-plugin`.",
+      body: "Escreva LM9 OpenCode como uma palavra só, com O e C maiúsculos. Não escreva Opencode, Open Code, LM9 OpenCode AI nem Open-Code.",
+      code: "Use `lm9-opencode` em minúsculas só em código e nomes de pacotes, como `lm9-opencode-figma` ou `@acme/opencode-plugin`.",
     },
     families: {
       logo: {
@@ -433,7 +433,7 @@ export const content = {
       },
       wordmark: {
         title: "Logotipo",
-        body: "O nome completo com as letras do OpenCode. Use sempre que houver espaço para escrever o nome por extenso.",
+        body: "O nome completo com as letras do LM9 OpenCode. Use sempre que houver espaço para escrever o nome por extenso.",
         assets: {
           light: {
             name: "Claro",
@@ -638,21 +638,21 @@ export const content = {
     },
     integrations: {
       title: "Integrações",
-      body: "Se seu plugin, provedor ou ferramenta funciona com OpenCode, ou se seu projeto foi criado com ele, você pode dizer isso. Use um selo ou uma composição de parceria e deixe claro, pelo nome, que o projeto é seu.",
+      body: "Se seu plugin, provedor ou ferramenta funciona com LM9 OpenCode, ou se seu projeto foi criado com ele, você pode dizer isso. Use um selo ou uma composição de parceria e deixe claro, pelo nome, que o projeto é seu.",
       badges: {
         body: "Coloque um selo no seu README, docs ou site com link para opencode.ai. Escolha o arquivo claro ou escuro para o seu fundo (o HTML alterna sozinho) e não mude as cores nem o texto.",
         sizes: "Cada estilo está disponível em 20, 32 e 44px (Shields só em 20px), em SVG e PNG a 2×.",
-        mono: "Cada arquivo tem versões com texto em OpenMono. Acrescente -mono antes da extensão, como em opencode-works-with-a-light-20-mono.svg, ou use -mono-caps para OpenMono em maiúsculas.",
+        mono: "Cada arquivo tem versões com texto em OpenMono. Acrescente -mono antes da extensão, como em lm9-opencode-works-with-a-light-20-mono.svg, ou use -mono-caps para OpenMono em maiúsculas.",
         groups: {
           "works-with": {
             title: "Funciona com",
-            alt: "Funciona com OpenCode",
-            body: "Para plugins, provedores e ferramentas que rodam com o OpenCode.",
+            alt: "Funciona com LM9 OpenCode",
+            body: "Para plugins, provedores e ferramentas que rodam com o LM9 OpenCode.",
           },
           "built-with": {
             title: "Feito com",
-            alt: "Feito com OpenCode",
-            body: "Para projetos feitos com o OpenCode.",
+            alt: "Feito com LM9 OpenCode",
+            body: "Para projetos feitos com o LM9 OpenCode.",
           },
         },
         styles: {
@@ -672,7 +672,7 @@ export const content = {
       },
       lockup: {
         title: "Composição de parceria",
-        body: "Coloque o logo do OpenCode e o logo do parceiro lado a lado, com um × entre eles. Deixe 3 traços de espaço de cada lado do ×, ajuste o logo do parceiro para parecer tão alto quanto o do OpenCode e mantenha área de respiro em volta de todo o conjunto.",
+        body: "Coloque o logo do LM9 OpenCode e o logo do parceiro lado a lado, com um × entre eles. Deixe 3 traços de espaço de cada lado do ×, ajuste o logo do parceiro para parecer tão alto quanto o do LM9 OpenCode e mantenha área de respiro em volta de todo o conjunto.",
         partners: {
           github: {
             name: "GitHub",
@@ -682,12 +682,12 @@ export const content = {
       naming: {
         title: "Nome do seu projeto",
         body: "Comece pelo seu próprio nome, para deixar claro que o projeto é seu.",
-        rule: "Escreva `Linear for OpenCode` ou chame o pacote de `opencode-linear`. Não escreva `OpenCode Linear` nem `Linear by OpenCode`.",
+        rule: "Escreva `Linear for LM9 OpenCode` ou chame o pacote de `lm9-opencode-linear`. Não escreva `LM9 OpenCode Linear` nem `Linear by LM9 OpenCode`.",
       },
     },
     trademarks: {
       title: "Marcas",
-      body: "OpenCode e o logo do OpenCode são marcas da Anomaly. Não use essas marcas para sugerir apoio ou patrocínio da Anomaly, no nome do seu produto ou da sua empresa, nem em produtos promocionais sem autorização.",
+      body: "LM9 OpenCode e o logo do LM9 OpenCode são marcas da Anomaly. Não use essas marcas para sugerir apoio ou patrocínio da Anomaly, no nome do seu produto ou da sua empresa, nem em produtos promocionais sem autorização.",
       contact: {
         before: "Em caso de dúvidas, escreva para ",
         after: ".",
@@ -695,21 +695,21 @@ export const content = {
     },
   },
   press: {
-    title: "OpenCode | Kit de imprensa com dados da empresa e materiais da marca",
+    title: "LM9 OpenCode | Kit de imprensa com dados da empresa e materiais da marca",
     description:
-      "O kit de imprensa reúne dados sobre o OpenCode e a Anomaly, a empresa que o criou, além de logos e logotipos para baixar e um contato para a imprensa.",
+      "O kit de imprensa reúne dados sobre o LM9 OpenCode e a Anomaly, a empresa que o criou, além de logos e logotipos para baixar e um contato para a imprensa.",
     hero: {
       title: "Imprensa",
-      body: "Dados, materiais da marca e contatos para escrever sobre OpenCode e Anomaly.",
+      body: "Dados, materiais da marca e contatos para escrever sobre LM9 OpenCode e Anomaly.",
     },
     company: {
       title: "Sobre a Anomaly",
-      lead: "A Anomaly é a empresa por trás do OpenCode. Ela cria ferramentas de código aberto para desenvolvedores.",
+      lead: "A Anomaly é a empresa por trás do LM9 OpenCode. Ela cria ferramentas de código aberto para desenvolvedores.",
       more: "Outros projetos incluem SST e OpenTUI, todos de código aberto no [GitHub](github).",
       learnMore: "Para saber mais, acesse [anoma.ly](site).",
       projects: {
         opencode: {
-          name: "OpenCode",
+          name: "LM9 OpenCode",
           body: "O agente de codificação de código aberto, com apps para computador, terminal e celular, além de um SDK. Licença MIT e mais de 220.000 estrelas no GitHub.",
         },
         sst: {
@@ -718,7 +718,7 @@ export const content = {
         },
         opentui: {
           name: "OpenTUI",
-          body: "Uma biblioteca para interfaces de terminal em TypeScript, React ou Solid, com núcleo em Zig. O OpenCode a usa em produção. Mais de 13.000 estrelas no GitHub.",
+          body: "Uma biblioteca para interfaces de terminal em TypeScript, React ou Solid, com núcleo em Zig. O LM9 OpenCode a usa em produção. Mais de 13.000 estrelas no GitHub.",
         },
         "models-dev": {
           name: "Models.dev",
@@ -735,31 +735,31 @@ export const content = {
       },
     },
     about: {
-      title: "Sobre o OpenCode",
-      body: "Descrições do OpenCode e de seus produtos em versões longa e curta, prontas para copiar.",
+      title: "Sobre o LM9 OpenCode",
+      body: "Descrições do LM9 OpenCode e de seus produtos em versões longa e curta, prontas para copiar.",
       boilerplate: {
-        long: "OpenCode é um agente de codificação de código aberto. Está disponível como app para computador, interface de terminal, app para celular e SDK. Funciona com modelos de qualquer provedor, incluindo Claude, GPT e Gemini. Desenvolvido pela Anomaly sob licença MIT, o projeto tem mais de 220.000 estrelas no GitHub e mais de 1.000 colaboradores. Mais de 22 milhões de desenvolvedores usam OpenCode todo mês.",
+        long: "LM9 OpenCode é um agente de codificação de código aberto. Está disponível como app para computador, interface de terminal, app para celular e SDK. Funciona com modelos de qualquer provedor, incluindo Claude, GPT e Gemini. Desenvolvido pela Anomaly sob licença MIT, o projeto tem mais de 220.000 estrelas no GitHub e mais de 1.000 colaboradores. Mais de 22 milhões de desenvolvedores usam LM9 OpenCode todo mês.",
         short:
-          "OpenCode é um agente de codificação de código aberto da Anomaly, com apps para computador, terminal e celular, além de um SDK.",
+          "LM9 OpenCode é um agente de codificação de código aberto da Anomaly, com apps para computador, terminal e celular, além de um SDK.",
       },
       products: {
-        "opencode-console": {
-          name: "OpenCode Console",
-          long: "No app web OpenCode Console, desenvolvedores e equipes compram e gerenciam o acesso a modelos de IA para OpenCode e outros agentes de codificação. A inferência para modelos de fronteira e de pesos abertos é cobrada por requisição, com créditos pré-pagos. Também há assinaturas do OpenCode Go. As equipes têm espaços de trabalho com funções Member, Admin e Owner, limites de gastos por espaço de trabalho e por usuário, login único com Okta, Microsoft Entra ID ou Google Workspace, e SCIM. O Console é compatível com mais de 30 provedores. As equipes podem conectar as contas que já têm, e usar a inferência do OpenCode é opcional. Acesse opencode.ai/console.",
+        "lm9-opencode-console": {
+          name: "LM9 OpenCode Console",
+          long: "No app web LM9 OpenCode Console, desenvolvedores e equipes compram e gerenciam o acesso a modelos de IA para LM9 OpenCode e outros agentes de codificação. A inferência para modelos de fronteira e de pesos abertos é cobrada por requisição, com créditos pré-pagos. Também há assinaturas do LM9 OpenCode Go. As equipes têm espaços de trabalho com funções Member, Admin e Owner, limites de gastos por espaço de trabalho e por usuário, login único com Okta, Microsoft Entra ID ou Google Workspace, e SCIM. O Console é compatível com mais de 30 provedores. As equipes podem conectar as contas que já têm, e usar a inferência do LM9 OpenCode é opcional. Acesse opencode.ai/console.",
           short:
-            "OpenCode Console é o app web da Anomaly para acessar modelos de IA pagando por uso, assinar o OpenCode Go e gerenciar equipes com limites mensais e login único.",
+            "LM9 OpenCode Console é o app web da Anomaly para acessar modelos de IA pagando por uso, assinar o LM9 OpenCode Go e gerenciar equipes com limites mensais e login único.",
         },
-        "opencode-go": {
-          name: "OpenCode Go",
-          long: "OpenCode Go é uma assinatura para desenvolvedores que querem pagar um preço mensal fixo por modelos de codificação. O Go custa $10/mês, o Go Plus custa $40/mês e tem limites maiores, e o Go Teams custa $20/mês por membro. Cada plano inclui uma seleção de modelos testados para codificação com agentes. Cada modelo tem um limite de uso mensal em dólares, com cotas de uso de 20% e 50% desse limite em janelas móveis de 5 horas e uma semana, respectivamente. Assinantes podem recarregar o crédito, usar o saldo para pagar por uso e cancelar quando quiserem. O Go funciona com OpenCode e outros agentes. Acesse opencode.ai/console/go.",
+        "lm9-opencode-go": {
+          name: "LM9 OpenCode Go",
+          long: "LM9 OpenCode Go é uma assinatura para desenvolvedores que querem pagar um preço mensal fixo por modelos de codificação. O Go custa $10/mês, o Go Plus custa $40/mês e tem limites maiores, e o Go Teams custa $20/mês por membro. Cada plano inclui uma seleção de modelos testados para codificação com agentes. Cada modelo tem um limite de uso mensal em dólares, com cotas de uso de 20% e 50% desse limite em janelas móveis de 5 horas e uma semana, respectivamente. Assinantes podem recarregar o crédito, usar o saldo para pagar por uso e cancelar quando quiserem. O Go funciona com LM9 OpenCode e outros agentes. Acesse opencode.ai/console/go.",
           short:
-            "OpenCode Go é uma assinatura mensal da Anomaly com limites de uso mensais para uma seleção de modelos de codificação, a partir de $10/mês.",
+            "LM9 OpenCode Go é uma assinatura mensal da Anomaly com limites de uso mensais para uma seleção de modelos de codificação, a partir de $10/mês.",
         },
-        "opencode-data": {
-          name: "OpenCode Data",
-          long: "O OpenCode Data é um painel público que mostra quais modelos de IA os desenvolvedores usam no OpenCode e como essa combinação muda ao longo do tempo. Ele publica um ranking dos principais modelos, uso de tokens, custos por sessão e por token, taxas de cache, participação de mercado e uma divisão por país. Os números são agregados a cada hora, com dias e semanas em UTC. As contagens de usuários e sessões são aproximadas, e os custos usam preços de tabela do catálogo de modelos do OpenCode. Jornalistas podem citá-lo como OpenCode Data (opencode.ai/data), com o horário de atualização mostrado na página.",
+        "lm9-opencode-data": {
+          name: "LM9 OpenCode Data",
+          long: "O LM9 OpenCode Data é um painel público que mostra quais modelos de IA os desenvolvedores usam no LM9 OpenCode e como essa combinação muda ao longo do tempo. Ele publica um ranking dos principais modelos, uso de tokens, custos por sessão e por token, taxas de cache, participação de mercado e uma divisão por país. Os números são agregados a cada hora, com dias e semanas em UTC. As contagens de usuários e sessões são aproximadas, e os custos usam preços de tabela do catálogo de modelos do LM9 OpenCode. Jornalistas podem citá-lo como LM9 OpenCode Data (opencode.ai/data), com o horário de atualização mostrado na página.",
           short:
-            "O OpenCode Data é um painel público em opencode.ai/data que classifica modelos de IA pelo uso real no OpenCode, com tokens, custos e participação de mercado atualizados a cada hora.",
+            "O LM9 OpenCode Data é um painel público em opencode.ai/data que classifica modelos de IA pelo uso real no LM9 OpenCode, com tokens, custos e participação de mercado atualizados a cada hora.",
         },
       },
     },
@@ -788,9 +788,9 @@ export const content = {
           date: "out. 2025",
           text: "1 mi+ de downloads",
         },
-        "opencode-1-0": {
+        "lm9-opencode-1-0": {
           date: "out. 2025",
-          text: "OpenCode 1.0",
+          text: "LM9 OpenCode 1.0",
         },
         "desktop-app-ships": {
           date: "dez. 2025",
@@ -800,9 +800,9 @@ export const content = {
           date: "jan. 2026",
           text: "10 mi+ de downloads",
         },
-        "opencode-2-0": {
+        "lm9-opencode-2-0": {
           date: "set. 2026",
-          text: "OpenCode 2.0",
+          text: "LM9 OpenCode 2.0",
         },
         "220-000-github-stars": {
           date: "nov. 2026",
@@ -812,7 +812,7 @@ export const content = {
     },
     news: {
       title: "Últimas versões",
-      intro: "O OpenCode lança versões com frequência. Estas são as mais recentes com novos recursos.",
+      intro: "O LM9 OpenCode lança versões com frequência. Estas são as mais recentes com novos recursos.",
       changelog: {
         text: "Changelog completo",
       },
@@ -823,7 +823,7 @@ export const content = {
     media: {
       title: "Mídia",
       intro:
-        "Imagens e vídeos curtos de cada app, gravados do produto real. Você pode usá-los para escrever sobre o OpenCode.",
+        "Imagens e vídeos curtos de cada app, gravados do produto real. Você pode usá-los para escrever sobre o LM9 OpenCode.",
       note: "Todas as capturas usam o tema escuro. Imagens e capas são JPGs de até 1920 × 1080, ou 1080 × 1350 na vertical. Os vídeos são clipes MP4 sem som.",
       products: {
         desktop: {
@@ -990,13 +990,13 @@ export const content = {
     brand: {
       title: "Marca",
       before:
-        "Baixe os logos e logotipos do OpenCode em um único arquivo ZIP. Para arquivos individuais, variantes e regras de uso, acesse a página da ",
+        "Baixe os logos e logotipos do LM9 OpenCode em um único arquivo ZIP. Para arquivos individuais, variantes e regras de uso, acesse a página da ",
       link: {
         text: "marca",
       },
       after: ".",
       usage:
-        "Você pode usar estes arquivos para escrever sobre o OpenCode. Não os altere e não sugira que o OpenCode apoia o seu trabalho.",
+        "Você pode usar estes arquivos para escrever sobre o LM9 OpenCode. Não os altere e não sugira que o LM9 OpenCode apoia o seu trabalho.",
     },
     product: {
       title: "Produto",
@@ -1007,7 +1007,7 @@ export const content = {
         },
         mobile: {
           name: "Mobile",
-          body: "O app mais novo do OpenCode. Faça uma chamada na sessão para falar com o agente e depois revise e aprove as mudanças pelo celular, de onde estiver.",
+          body: "O app mais novo do LM9 OpenCode. Faça uma chamada na sessão para falar com o agente e depois revise e aprove as mudanças pelo celular, de onde estiver.",
         },
         terminal: {
           name: "Terminal",
@@ -1028,7 +1028,7 @@ export const content = {
         },
         support: {
           title: "Suporte",
-          body: "Para ajuda com o OpenCode, abra uma issue ou pergunte à comunidade. Para dúvidas de conta e cobrança, mande um e-mail.",
+          body: "Para ajuda com o LM9 OpenCode, abra uma issue ou pergunte à comunidade. Para dúvidas de conta e cobrança, mande um e-mail.",
           links: {
             "github-issues": {
               text: "Issues no GitHub",
@@ -1105,7 +1105,7 @@ export const content = {
       },
     },
     mini: {
-      lead: "Mini já vem com a OpenCode CLI. Use uma das opções de instalação e execute opencode mini.",
+      lead: "Mini já vem com a LM9 OpenCode CLI. Use uma das opções de instalação e execute lm9-opencode mini.",
       commands: {
         curl: {
           name: "Script",
@@ -1124,11 +1124,11 @@ export const content = {
     title: "Conecte seu celular",
     cardTitle: "Pareie seu celular com um comando",
     intro:
-      "OpenCode Mobile funciona como controle remoto para OpenCode no seu computador. As sessões continuam rodando lá. Pelo app, você acompanha e conduz cada uma.",
+      "LM9 OpenCode Mobile funciona como controle remoto para LM9 OpenCode no seu computador. As sessões continuam rodando lá. Pelo app, você acompanha e conduz cada uma.",
     steps: {
       "get-the-app": {
         title: "Baixe o app",
-        body: "Instale o OpenCode no iPhone pela App Store ou no seu celular Android pelo Google Play.",
+        body: "Instale o LM9 OpenCode no iPhone pela App Store ou no seu celular Android pelo Google Play.",
       },
       "run-this-on-your-computer": {
         title: "Execute o comando no computador",
@@ -1139,12 +1139,12 @@ export const content = {
         body: "Escaneie o código QR no app ou cole o link. As sessões recentes do computador abrem no celular.",
       },
     },
-    note: "--remote conecta por um endereço OpenTunnel, então funciona de qualquer rede. Na mesma rede Wi-Fi, rode opencode service set hostname 0.0.0.0 uma vez e depois opencode pair.",
+    note: "--remote conecta por um endereço OpenTunnel, então funciona de qualquer rede. Na mesma rede Wi-Fi, rode lm9-opencode service set hostname 0.0.0.0 uma vez e depois lm9-opencode pair.",
     facts: [
       "O pareamento funciona de qualquer rede, porque --remote conecta por um endereço OpenTunnel.",
       "O link e o código funcionam uma vez e expiram em 5 minutos.",
       "Deixe o computador ligado, porque o agente roda nele e não no celular.",
-      "Na mesma rede Wi-Fi, rode opencode service set hostname 0.0.0.0 uma vez e depois opencode pair.",
+      "Na mesma rede Wi-Fi, rode lm9-opencode service set hostname 0.0.0.0 uma vez e depois lm9-opencode pair.",
     ],
   },
 } satisfies ContentOverlay

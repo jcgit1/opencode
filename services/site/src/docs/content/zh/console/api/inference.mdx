@@ -148,7 +148,7 @@ curl -X POST "https://opencode.ai/inference/openai/v1/embeddings" \
   "prompt_tokens": 1200,
   "completion_tokens": 300,
   "cost": 0.00412,
-  "opencode": {
+  "lm9-opencode": {
     "billing_source": "balance",
     "list_cost": 0.00412,
     "tokens": { "input": 1200, "output": 300, "reasoning": 120, "cache_read": 8000, "cache_write_5m": 0, "cache_write_1h": 0 }
@@ -161,7 +161,7 @@ curl -X POST "https://opencode.ai/inference/openai/v1/embeddings" \
 | `cost`                    | 从你的余额中扣除的美元金额。免费模型和 [Go](/console/go) 限额内的用量为 `0`。使用你自己的提供商密钥时，如果提供商不自行报告，则为按提供商收费标准估算的金额；模型没有价格时不会出现。 |
 | `opencode.billing_source` | `free`、`balance`、`go`、`go-plus` 或 `byok`（你自己的提供商密钥）。                                                       |
 | `opencode.list_cost`      | 按模型价格计算的美元金额，包括高峰时段和长上下文定价。                                              |
-| `opencode.estimated`      | 当 `cost` 是按模型价格估算的金额、而不是 OpenCode 实际收取的金额时为 `true`。只有使用你自己的提供商密钥时才会设置。 |
+| `opencode.estimated`      | 当 `cost` 是按模型价格估算的金额、而不是 LM9 OpenCode 实际收取的金额时为 `true`。只有使用你自己的提供商密钥时才会设置。 |
 | `opencode.allowance`      | 仅限 Go：该请求计入[用量限额](/console/go#usage-limits)的金额，以套餐每月限额的美元数表示。 |
 | `opencode.tokens`         | 向你计费的 token。`input` 不含缓存读取和写入；`output` 包含 `reasoning`。                      |
 

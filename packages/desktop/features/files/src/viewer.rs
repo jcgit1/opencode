@@ -7,11 +7,11 @@ mod toolbar;
 use std::rc::Rc;
 use std::sync::Arc;
 
-use opencode_code_view::CodeDocState;
-use opencode_code_view::notes::LineNotes;
-use opencode_ui::keymap::Bind;
-use opencode_ui::palette::Pal;
-use opencode_ui::popup::PopupHost;
+use lm9_opencode_code_view::CodeDocState;
+use lm9_opencode_code_view::notes::LineNotes;
+use lm9_opencode_ui::keymap::Bind;
+use lm9_opencode_ui::palette::Pal;
+use lm9_opencode_ui::popup::PopupHost;
 use rune::{El, Icon, TextEdit, Tx};
 use rune_theme_opencode::icons as ic;
 
@@ -143,7 +143,7 @@ fn files_main_inner(
 
     let mut actions = Vec::with_capacity(6);
     if s.opens_as_page(path) {
-        let label = opencode_i18n::t!("plugin.file.view.openInBrowser");
+        let label = lm9_opencode_i18n::t!("plugin.file.view.openInBrowser");
         actions.push((hooks.tool)(
             tool_shell(p, "files-open-browser-btn", &ic::GLOBE, false, label, label),
             MainAction::At(path, open_browser_preview),
@@ -151,9 +151,9 @@ fn files_main_inner(
     }
     if previewable {
         let (glyph, label) = if rendered {
-            (&ic::CODE_LINES, opencode_i18n::t!("plugin.file.view.viewSource"))
+            (&ic::CODE_LINES, lm9_opencode_i18n::t!("plugin.file.view.viewSource"))
         } else {
-            (&READ_ICON, opencode_i18n::t!("plugin.file.view.viewPreview"))
+            (&READ_ICON, lm9_opencode_i18n::t!("plugin.file.view.viewPreview"))
         };
         actions.push((hooks.tool)(
             tool_shell(p, "files-render-btn", glyph, false, label, label),
@@ -161,7 +161,7 @@ fn files_main_inner(
         ));
     }
     if widenable(ws, path, rendered) {
-        let lbl = opencode_i18n::t!("rune.files.fullWidth");
+        let lbl = lm9_opencode_i18n::t!("rune.files.fullWidth");
         actions.push((hooks.tool)(
             tool_shell(
                 p,
@@ -175,7 +175,7 @@ fn files_main_inner(
         ));
     }
     if lines {
-        let lbl = opencode_i18n::t!("rune.files.find");
+        let lbl = lm9_opencode_i18n::t!("rune.files.find");
         actions.push(
             (hooks.tool)(
                 tool_shell(p, "files-find-btn", &ic::MAGNIFYING_GLASS, find_on, lbl, lbl),
@@ -185,13 +185,13 @@ fn files_main_inner(
         );
     }
     if !rendered && lines {
-        let lbl = opencode_i18n::t!("plugin.review.settings.wrapLines.title");
+        let lbl = lm9_opencode_i18n::t!("plugin.review.settings.wrapLines.title");
         actions.push((hooks.tool)(
             tool_shell(p, "files-wrap-btn", &WRAP_ICON, wrap_on, lbl, lbl),
             MainAction::At(path, toggle_file_wrap),
         ));
     }
-    let copy_lbl = opencode_i18n::t!("plugin.file.open.copyPath");
+    let copy_lbl = lm9_opencode_i18n::t!("plugin.file.open.copyPath");
     actions.push((hooks.tool)(
         tool_shell(p, "files-copy-path", &ic::COPY, false, copy_lbl, copy_lbl),
         MainAction::CopyPath(path),
@@ -311,11 +311,11 @@ mod code_area_ops {
     use std::rc::Rc;
     use std::sync::Arc;
 
-    use opencode_code_view::CodeViewer;
-    use opencode_code_view::find_bar::{FindBar, find_bar};
-    use opencode_code_view::notes::LineNotes;
-    use opencode_ui::palette::Pal;
-    use opencode_ui::popup::PopupHost;
+    use lm9_opencode_code_view::CodeViewer;
+    use lm9_opencode_code_view::find_bar::{FindBar, find_bar};
+    use lm9_opencode_code_view::notes::LineNotes;
+    use lm9_opencode_ui::palette::Pal;
+    use lm9_opencode_ui::popup::PopupHost;
     use rune::El;
 
     use super::toolbar::artifact_toolbar;

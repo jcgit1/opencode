@@ -1,14 +1,14 @@
 //! Unpaid free-model picker (`packages/app/src/providers/models/unpaid.tsx`, `#64927`).
 //!
 //! Shown instead of the full model dialog when the user has no paid provider connected: lists
-//! available free models (if any) above a card grid of popular providers (OpenCode, OpenAI,
+//! available free models (if any) above a card grid of popular providers (LM9 OpenCode, OpenAI,
 //! Anthropic, Google, GitHub Copilot) and a link to view all providers in the Connect dialog.
 
-use opencode_i18n::t;
-use opencode_kit::model::Model;
-use opencode_ui::dialog::DialogSize;
-use opencode_ui::focus::FocusExt;
-use opencode_ui::palette::{Elevate as _, Pal};
+use lm9_opencode_i18n::t;
+use lm9_opencode_kit::model::Model;
+use lm9_opencode_ui::dialog::DialogSize;
+use lm9_opencode_ui::focus::FocusExt;
+use lm9_opencode_ui::palette::{Elevate as _, Pal};
 use rune::{
     Color, Cx, El, Key, KeyEvent, Spring, TextStyle, Transition, Tx, col, el, icon, row,
     spacer, text,
@@ -24,10 +24,10 @@ const TITLE: TextStyle = TextStyle::new(15.0, 530.0).lh(16.0).tracking(-0.13);
 
 const CONSOLE_URL: &str = "https://opencode.ai/console?utm_source=opencode-desktop&utm_medium=app&utm_campaign=unpaid-picker";
 
-/// Featured provider order (`unpaid.tsx:19`): OpenCode, then top providers. Go connects through
-/// the OpenCode connection, so it is not featured (`#65466`).
+/// Featured provider order (`unpaid.tsx:19`): LM9 OpenCode, then top providers. Go connects through
+/// the LM9 OpenCode connection, so it is not featured (`#65466`).
 const FEATURED: [(&str, &str); 5] = [
-    ("opencode", "OpenCode"),
+    ("lm9-opencode", "LM9 OpenCode"),
     ("openai", "OpenAI"),
     ("anthropic", "Anthropic"),
     ("google", "Google"),
@@ -85,7 +85,7 @@ fn featured_providers(host: &dyn ConnectHost) -> Vec<(String, String)> {
         let name = match listed {
             Some(list) => match list.iter().find(|i| i.id == id) {
                 Some(i) => {
-                    if id == "opencode" {
+                    if id == "lm9-opencode" {
                         t!("provider.connect.opencode.name").to_owned()
                     } else {
                         i.name.clone()
@@ -94,7 +94,7 @@ fn featured_providers(host: &dyn ConnectHost) -> Vec<(String, String)> {
                 None => continue,
             },
             None => {
-                if id == "opencode" {
+                if id == "lm9-opencode" {
                     t!("provider.connect.opencode.name").to_owned()
                 } else {
                     fallback.to_owned()
@@ -106,13 +106,13 @@ fn featured_providers(host: &dyn ConnectHost) -> Vec<(String, String)> {
     out
 }
 
-/// True when `opencode` already has a healthy connection (for example, an unfunded Console
+/// True when `lm9-opencode` already has a healthy connection (for example, an unfunded Console
 /// workspace with no paid models yet), so the card links to Console instead of looking signed out.
-fn opencode_connected(host: &dyn ConnectHost) -> bool {
+fn lm9_opencode_connected(host: &dyn ConnectHost) -> bool {
     let dir = host.active_directory();
     let dir = (!dir.is_empty()).then_some(dir.as_str());
     catalog::integrations(host, dir)
-        .and_then(|list| list.iter().find(|i| i.id == "opencode"))
+        .and_then(|list| list.iter().find(|i| i.id == "lm9-opencode"))
         .is_some_and(|i| {
             !i.connections.is_empty()
                 && i.status.is_none()
@@ -200,7 +200,7 @@ fn key_inner(host: &mut dyn ConnectHost, ev: &KeyEvent, tx: &mut Tx) -> KeyOutco
     } else if !list.is_empty()
         && !tx.key_modifier_state().hyper()
         && !tx.key_modifier_state().xkb_meta()
-        && let Some(step) = opencode_ui::popover::nav_step_tx(ev, false, tx)
+        && let Some(step) = lm9_opencode_ui::popover::nav_step_tx(ev, false, tx)
     {
         let n = list.len();
         let focused = tx.focused();
@@ -233,7 +233,7 @@ fn key_inner(host: &mut dyn ConnectHost, ev: &KeyEvent, tx: &mut Tx) -> KeyOutco
                 host.select_free_model(&provider, &id, tx);
                 close(host, tx);
             }
-            Target::Provider(id) if id == "opencode" && opencode_connected(host) => {
+            Target::Provider(id) if id == "lm9-opencode" && lm9_opencode_connected(host) => {
                 let _ = host.open_external(CONSOLE_URL, tx);
             }
             Target::Provider(id) => return KeyOutcome::OpenConnect(Some(id)),
@@ -409,11 +409,11 @@ fn dialog_inner(s: &dyn ConnectHost, p: &Pal, win: [f32; 2], hooks: &DialogHooks
 
     // `unpaid.tsx:138-190` (`#64927`): light uses `layer2` container + elevated `bg_base` cards;
     // dark uses `layer1` container + `bg_base` cards with `inset 0 0 0 0.5px border-strong`.
-    let console_connected = opencode_connected(s);
+    let console_connected = lm9_opencode_connected(s);
     let card_index_base = models.len();
     let provider_card = |idx: usize, id: String, name: String| -> El {
         let is_active = active == Some(card_index_base + idx);
-        let is_opencode = id == "opencode";
+        let is_opencode = id == "lm9-opencode";
         let open_console = is_opencode && console_connected;
         let note = is_opencode.then(|| {
             if open_console {
@@ -469,10 +469,10 @@ fn dialog_inner(s: &dyn ConnectHost, p: &Pal, win: [f32; 2], hooks: &DialogHooks
 
     let mut grid = col().w_full().gap(6.0);
     if two_col {
-        // Feature OpenCode full-width on top so its subtitle reads without clipping and the
+        // Feature LM9 OpenCode full-width on top so its subtitle reads without clipping and the
         // remaining four providers form a balanced 2x2 grid below.
         let (rest, offset) = match providers.split_first() {
-            Some(((id, name), tail)) if id == "opencode" => {
+            Some(((id, name), tail)) if id == "lm9-opencode" => {
                 grid = grid.child(provider_card(0, id.clone(), name.clone()));
                 (tail, 1)
             }
@@ -611,7 +611,7 @@ pub fn dialog_with<H: ConnectHost + 'static>(
     };
     let more_btn = |btn: El| btn.on_press(move |s: &mut H, tx: &mut Tx| open_connect(s, None, tx));
     let scroll = |outer: El, inner: El| {
-        opencode_ui::scroller::scroller("unpaid-models-scroll").build::<H>(p, outer, inner)
+        lm9_opencode_ui::scroller::scroller("unpaid-models-scroll").build::<H>(p, outer, inner)
     };
     let modal = |surface: El| surface.modal_tx(true, |s: &mut H, tx: &mut Tx| close(s, tx));
     dialog_inner(

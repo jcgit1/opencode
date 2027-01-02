@@ -12,10 +12,10 @@
 use std::path::PathBuf;
 use std::rc::Rc;
 
-use opencode_kit::async_task::BoxFuture;
-use opencode_kit::client::Server;
-use opencode_kit::model::ModelRef;
-use opencode_plugin_runtime::js::Completer;
+use lm9_opencode_kit::async_task::BoxFuture;
+use lm9_opencode_kit::client::Server;
+use lm9_opencode_kit::model::ModelRef;
+use lm9_opencode_plugin_runtime::js::Completer;
 use rune::{FileDialogOptions, Waker};
 
 /// Deferred UI-thread mutation scheduled onto the owning [`PluginFsNetHost`].

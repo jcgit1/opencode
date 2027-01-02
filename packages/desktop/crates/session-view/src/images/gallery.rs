@@ -4,10 +4,10 @@
 use std::collections::HashSet;
 use std::sync::Arc;
 
-use opencode_kit::model::Attachment;
+use lm9_opencode_kit::model::Attachment;
 #[cfg(not(target_arch = "wasm32"))]
-use opencode_kit::model::{Message, Part, Transcript};
-use opencode_ui::virtual_key::with_prefixed_key;
+use lm9_opencode_kit::model::{Message, Part, Transcript};
+use lm9_opencode_ui::virtual_key::with_prefixed_key;
 use rune::{El, Image, SurfaceFit, col, el, row};
 
 use crate::TimelineHost;

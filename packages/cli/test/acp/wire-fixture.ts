@@ -17,19 +17,19 @@ import {
   type RequestPermissionResponse,
   type SessionNotification,
 } from "@agentclientprotocol/sdk"
-import { OpenCode } from "@opencode/client/effect"
-import type { OpenCodeEventEncoded } from "@opencode/protocol/groups/event"
-import type { Agent } from "@opencode/schema/agent"
-import type { Command } from "@opencode/schema/command"
-import { Form } from "@opencode/schema/form"
-import type { Location } from "@opencode/schema/location"
-import type { Model } from "@opencode/schema/model"
-import type { Plugin } from "@opencode/schema/plugin"
-import type { Provider } from "@opencode/schema/provider"
-import type { Session } from "@opencode/schema/session"
-import type { SessionMessage } from "@opencode/schema/session-message"
-import type { Skill } from "@opencode/schema/skill"
-import type { TokenUsage } from "@opencode/schema/token-usage"
+import { LM9OpenCode } from "@lm9opencode/client/effect"
+import type { OpenCodeEventEncoded } from "@lm9opencode/protocol/groups/event"
+import type { Agent } from "@lm9opencode/schema/agent"
+import type { Command } from "@lm9opencode/schema/command"
+import { Form } from "@lm9opencode/schema/form"
+import type { Location } from "@lm9opencode/schema/location"
+import type { Model } from "@lm9opencode/schema/model"
+import type { Plugin } from "@lm9opencode/schema/plugin"
+import type { Provider } from "@lm9opencode/schema/provider"
+import type { Session } from "@lm9opencode/schema/session"
+import type { SessionMessage } from "@lm9opencode/schema/session-message"
+import type { Skill } from "@lm9opencode/schema/skill"
+import type { TokenUsage } from "@lm9opencode/schema/token-usage"
 import type { BunRequest } from "bun"
 import { createTwoFilesPatch } from "diff"
 import { Duration, Effect, Exit, Logger, Option, Schema, Scope } from "effect"
@@ -474,7 +474,7 @@ export async function startWire(options: WireOptions = {}) {
   const logs: Array<Pick<Logger.Options<unknown>, "message" | "cause">> = []
   const agentScope = Scope.makeUnsafe()
   const agentConnection = await Effect.runPromise(
-    OpenCode.make({ baseUrl: server.url }).pipe(
+    LM9OpenCode.make({ baseUrl: server.url }).pipe(
       Effect.provide(FetchHttpClient.layer),
       Effect.flatMap((client) => ACP.connect(client, ndJsonStream(agentToClient.writable, clientToAgent.readable))),
       Scope.provide(agentScope),
@@ -623,7 +623,7 @@ function startServer(options: WireOptions, changed: () => void) {
     projectID: "global",
     plugins: [
       {
-        id: "opencode.models.dev",
+        id: "lm9-opencode.models.dev",
         source: { type: "builtin" },
         features: { server: true },
         state: { status: "active" },

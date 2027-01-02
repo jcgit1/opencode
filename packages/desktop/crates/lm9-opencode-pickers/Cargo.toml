@@ -1,0 +1,23 @@
+[package]
+name = "lm9-opencode-pickers"
+version = "0.0.1"
+description = "Embeddable LM9 OpenCode composer agent, model, preset, effort, speed, and project pickers for Rune apps"
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+lm9-opencode-i18n = { path = "../lm9-opencode-i18n" }
+lm9-opencode-kit = { path = "../lm9-opencode-kit" }
+lm9-opencode-search = { path = "../lm9-opencode-search" }
+lm9-opencode-ui = { path = "../lm9-opencode-ui" }
+rune.workspace = true
+rune-kit.workspace = true
+rune-knobs.workspace = true
+rune-theme-opencode.workspace = true
+rustc-hash.workspace = true
+serde = "1"
+serde_json.workspace = true
+
+[lints]
+workspace = true

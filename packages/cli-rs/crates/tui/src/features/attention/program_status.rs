@@ -2,14 +2,14 @@
 
 use std::collections::HashSet;
 
-use opencode_api::generated::SessionInfoOutcome;
-use opencode_tui_ui::program_status::{self, Pending, PendingState};
+use lm9_opencode_api::generated::SessionInfoOutcome;
+use lm9_opencode_tui_ui::program_status::{self, Pending, PendingState};
 use opentui::native::ProgramKind;
 
 use crate::prelude::*;
 use crate::tabs::Attention;
 
-pub use opencode_tui_ui::program_status::Sent;
+pub use lm9_opencode_tui_ui::program_status::Sent;
 
 /// Send changed status records.
 pub fn sync(tui: &Tui) {

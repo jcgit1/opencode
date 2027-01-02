@@ -1,11 +1,11 @@
 ---
 title: Fournisseurs de la Console
-description: Connectez vos propres comptes de fournisseurs de modèles à un espace de travail OpenCode Console et choisissez les modèles que les membres peuvent utiliser.
+description: Connectez vos propres comptes de fournisseurs de modèles à un espace de travail LM9 OpenCode Console et choisissez les modèles que les membres peuvent utiliser.
 ---
 
 Connectez les comptes que vous payez déjà chez des fournisseurs comme Anthropic, OpenAI ou AWS Bedrock, puis partagez leurs modèles avec tous les membres de l’espace de travail. La Console conserve le secret d’authentification et donne accès à chaque fournisseur via sa passerelle. Les membres peuvent ainsi utiliser les modèles sans jamais voir la clé du fournisseur. La même passerelle est accessible à vos propres outils via l’[API des fournisseurs](/console/api/providers).
 
-Les propriétaires et administrateurs gèrent les fournisseurs depuis l’onglet **Providers**. Les membres obtiennent les modèles activés dans OpenCode après avoir lancé `/connect`.
+Les propriétaires et administrateurs gèrent les fournisseurs depuis l’onglet **Providers**. Les membres obtiennent les modèles activés dans LM9 OpenCode après avoir lancé `/connect`.
 
 ## Connecter un fournisseur
 
@@ -74,7 +74,7 @@ Ajoutez un palier **Context** lorsqu’un modèle facture plus au-delà d’une 
 
 Cliquez sur **Add Model** pour ajouter un modèle absent du catalogue, avec son **Display name** et son **Model ID**. Utilisez **⋯ › Duplicate...** sur un modèle existant pour partir de ses réglages.
 
-## Modèles OpenCode
+## Modèles LM9 OpenCode
 
 L’onglet **Models** gère les [modèles](/console/models) fournis par Console, payés depuis les crédits de l’espace de travail. Il fonctionne comme une page de fournisseur :
 
@@ -84,7 +84,7 @@ L’onglet **Models** gère les [modèles](/console/models) fournis par Console,
 
 Désactivez tout le fournisseur depuis **⋯ › Disable** pour n’utiliser que vos propres fournisseurs.
 
-## Utilisation dans OpenCode
+## Utilisation dans LM9 OpenCode
 
 Les membres lancent `/connect` et choisissent l’espace de travail. Chaque fournisseur activé apparaît sous la forme du nom de l’espace de travail suivi du nom du fournisseur, et `/models` liste ses modèles activés.
 
@@ -92,7 +92,7 @@ Les membres lancent `/connect` et choisissent l’espace de travail. Chaque four
 Acme Inc. / Anthropic
 ```
 
-Activez **Managed providers only** dans **Settings › General** pour restreindre OpenCode aux fournisseurs de l’espace de travail pour tout le monde.
+Activez **Managed providers only** dans **Settings › General** pour restreindre LM9 OpenCode aux fournisseurs de l’espace de travail pour tout le monde.
 
 ## Envoyer l’identité
 
@@ -114,7 +114,7 @@ L’en-tête est un JWT que Console signe pour chaque requête.
 | Champ | Valeur |
 | --- | --- |
 | `alg` | `ES256` |
-| `typ` | `opencode-actor+jwt` |
+| `typ` | `lm9-opencode-actor+jwt` |
 | `iss` | `https://opencode.ai/inference` |
 | `aud` | L’URL de base du fournisseur sans barres obliques finales |
 | `iat`, `exp` | `exp` correspond à `iat` plus 120 secondes |
@@ -161,7 +161,7 @@ export async function sender(request: Request) {
     issuer: "https://opencode.ai/inference",
     audience: "https://llm.example.com/v1",
     algorithms: ["ES256"],
-    typ: "opencode-actor+jwt",
+    typ: "lm9-opencode-actor+jwt",
     maxTokenAge: "120s",
     clockTolerance: "5s",
   })
@@ -185,4 +185,4 @@ Pour changer une clé, cliquez sur l’identifiant sur la page du fournisseur et
 
 Le fournisseur vous facture les tokens ; la Console ne déduit aucun crédit de votre solde. Console enregistre tout de même chaque requête et son coût avec la tarification du modèle, afin que les rapports d’utilisation et les [budgets](/console/budgets) les incluent.
 
-Pour appeler un fournisseur depuis vos propres outils plutôt que depuis OpenCode, utilisez l’[API des fournisseurs](/console/api/providers).
+Pour appeler un fournisseur depuis vos propres outils plutôt que depuis LM9 OpenCode, utilisez l’[API des fournisseurs](/console/api/providers).

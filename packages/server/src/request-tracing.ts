@@ -1,6 +1,6 @@
-export { withoutParentSpan } from "@opencode/util/observability/tracing"
+export { withoutParentSpan } from "@lm9opencode/util/observability/tracing"
 
-import { DEVICE_FILE_TICKET_QUERY } from "@opencode/protocol/groups/device"
+import { DEVICE_FILE_TICKET_QUERY } from "@lm9opencode/protocol/groups/device"
 import { Effect, Tracer } from "effect"
 import { UrlParams } from "effect/http"
 import { ServerAuth } from "./auth"

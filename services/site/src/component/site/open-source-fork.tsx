@@ -15,9 +15,9 @@ import { siteSettings } from "./settings"
 const transcript = [
   { kind: "command", text: "gh repo fork anomalyco/opencode --clone" },
   { kind: "output", text: "Created fork you/opencode" },
-  { kind: "output", text: "Cloning into 'opencode'..." },
+  { kind: "output", text: "Cloning into 'lm9-opencode'..." },
   { kind: "output", text: "Cloned fork" },
-  { kind: "command", text: "cd opencode" },
+  { kind: "command", text: "cd lm9-opencode" },
   { kind: "command", text: "bun install" },
   { kind: "comment", text: "# Bun 1.3 or newer" },
   { kind: "command", text: "bun dev ." },

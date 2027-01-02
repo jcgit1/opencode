@@ -2,11 +2,11 @@ import { describe, expect } from "bun:test"
 import path from "node:path"
 import { Effect, Exit, Fiber, Scope, SubscriptionRef } from "effect"
 import { TestClock } from "effect/testing"
-import { ClaudeSessions } from "@opencode/core/plugin/provider/claude-agent/claude/sessions"
-import { ClaudeAgentLanguageModel } from "@opencode/core/plugin/provider/claude-agent/language-model/claude-agent-language-model"
-import { RequestKind } from "@opencode/core/plugin/provider/claude-agent/language-model/request-kind"
-import { ClaudeSystemPrompt } from "@opencode/core/plugin/provider/claude-agent/language-model/system-prompt"
-import { SessionRecord } from "@opencode/core/plugin/provider/claude-agent/sync/record"
+import { ClaudeSessions } from "@lm9opencode/core/plugin/provider/claude-agent/claude/sessions"
+import { ClaudeAgentLanguageModel } from "@lm9opencode/core/plugin/provider/claude-agent/language-model/claude-agent-language-model"
+import { RequestKind } from "@lm9opencode/core/plugin/provider/claude-agent/language-model/request-kind"
+import { ClaudeSystemPrompt } from "@lm9opencode/core/plugin/provider/claude-agent/language-model/system-prompt"
+import { SessionRecord } from "@lm9opencode/core/plugin/provider/claude-agent/sync/record"
 import { it } from "../../../../lib/effect"
 import { FakeClaude } from "../lib/fake-claude"
 import { TestSessions } from "../lib/sessions"
@@ -227,7 +227,7 @@ describe("Claude sessions", () => {
     }),
   )
 
-  it.effect("chat keeps the Claude Code preset when OpenCode's built-in prompt changes", () =>
+  it.effect("chat keeps the Claude Code preset when LM9 OpenCode's built-in prompt changes", () =>
     Effect.gen(function* () {
       const claude = FakeClaude.make([
         FakeClaude.expectStartup(),
@@ -238,13 +238,13 @@ describe("Claude sessions", () => {
       const test = yield* TestSessions.start(claude)
       yield* TestSessions.reply(test.model, first)
       const prompt = TestSessions.followup()
-      prompt[0] = { role: "system", content: "A changed OpenCode built-in agent prompt" }
+      prompt[0] = { role: "system", content: "A changed LM9 OpenCode built-in agent prompt" }
       yield* TestSessions.reply(test.model, prompt)
       expect(claude.runs).toHaveLength(1)
       const run = claude.runs[0]!
       const init = run.received.find((message) => message.request?.subtype === "initialize").request
       expect(init.systemPrompt).toBeUndefined()
-      expect(JSON.stringify(run.received)).not.toContain("A changed OpenCode built-in agent prompt")
+      expect(JSON.stringify(run.received)).not.toContain("A changed LM9 OpenCode built-in agent prompt")
       yield* test.registry.close()
       claude.check()
     }),
@@ -522,7 +522,7 @@ describe("Claude sessions", () => {
       })
       expect(structured.systemPrompt).toEqual(["You are a concise test assistant."])
       expect(structured.appendSystemPrompt).toBeUndefined()
-      expect(structured.sdkMcpServers).toEqual(["opencode"])
+      expect(structured.sdkMcpServers).toEqual(["lm9-opencode"])
       expect(plain.systemPrompt).toEqual([""])
       expect(plain.sdkMcpServers).toBeUndefined()
       yield* test.registry.close()
@@ -556,7 +556,7 @@ describe("Claude sessions", () => {
       const parts = yield* TestTools.step(test.model, TestSessions.followup(), TestTools.tools, "generate", settings)
       const chat = claude.runs[0]!.received.find((message) => message.request?.subtype === "initialize").request
       const branch = claude.runs[1]!.received.find((message) => message.request?.subtype === "initialize").request
-      expect(chat.sdkMcpServers).toEqual(["opencode"])
+      expect(chat.sdkMcpServers).toEqual(["lm9-opencode"])
       expect(branch.sdkMcpServers).toEqual(chat.sdkMcpServers)
       expect(chat.appendSystemPrompt).toContain("AGENT-ROLE")
       expect(chat.appendSystemPrompt).toContain("OPENCODE-INSTRUCTIONS")

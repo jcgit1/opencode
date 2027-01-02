@@ -71,7 +71,7 @@ pub fn is_installed_path(executable: &Path, home: &Path) -> bool {
         return true;
     }
     !home.is_empty()
-        && ["opencode.exe", "opencode-native.exe"]
+        && ["lm9-opencode.exe", "lm9-opencode-native.exe"]
             .into_iter()
             .any(|name| normalized.eq_ignore_ascii_case(&Flavor::Windows.join(&[home, ".opencode", "bin", name])))
 }
@@ -140,21 +140,21 @@ mod tests {
     #[test]
     fn parses_retained_names() {
         let valid = [
-            ("opencode-service-42-0a1f.exe", 42),
-            ("opencode-upgrade-7-deadbeef.exe", 7),
-            ("opencode-client-999-a.exe", 999),
+            ("lm9-opencode-service-42-0a1f.exe", 42),
+            ("lm9-opencode-upgrade-7-deadbeef.exe", 7),
+            ("lm9-opencode-client-999-a.exe", 999),
         ];
         for (name, pid) in valid {
             assert_eq!(parse_retained_name(name), Some(pid), "{name}");
         }
         for bad in [
-            "opencode-other-1-aa.exe",
-            "opencode-client-0-aa.exe",
-            "opencode-client-1-AA.exe",
-            "opencode-client-1-a-b.exe",
-            "opencode-client-1-.exe",
-            "opencode-client--aa.exe",
-            "opencode-client-1-aa",
+            "lm9-opencode-other-1-aa.exe",
+            "lm9-opencode-client-0-aa.exe",
+            "lm9-opencode-client-1-AA.exe",
+            "lm9-opencode-client-1-a-b.exe",
+            "lm9-opencode-client-1-.exe",
+            "lm9-opencode-client--aa.exe",
+            "lm9-opencode-client-1-aa",
             "unrelated.exe",
         ] {
             assert_eq!(parse_retained_name(bad), None, "{bad}");
@@ -165,13 +165,13 @@ mod tests {
     fn detects_installed_paths() {
         let home = Path::new(r"C:\Users\me");
         let cases = [
-            (r"C:\Users\me\.bun\install\global\node_modules\@opencode\cli\bin\opencode.exe", true),
+            (r"C:\Users\me\.bun\install\global\node_modules\@lm9-opencode\cli\bin\opencode.exe", true),
             (r"C:\Users\me\AppData\Local\Microsoft\WinGet\Packages\Anomaly.OpenCode_x\opencode.exe", true),
             (r"C:\Users\me\.opencode\bin\opencode.exe", true),
-            (r"C:\Users\me\.opencode\bin\opencode-native.exe", true),
-            (r"C:\Users\me\.opencode\bin\opencode-other.exe", false),
+            (r"C:\Users\me\.opencode\bin\lm9-opencode-native.exe", true),
+            (r"C:\Users\me\.opencode\bin\lm9-opencode-other.exe", false),
             (r"C:\Users\me\node_modules\bun\bin\bun.exe", false),
-            (r"C:\Users\me\src\target\debug\opencode-native.exe", false),
+            (r"C:\Users\me\src\target\debug\lm9-opencode-native.exe", false),
         ];
         for (exe, expected) in cases {
             assert_eq!(is_installed_path(Path::new(exe), home), expected, "{exe}");

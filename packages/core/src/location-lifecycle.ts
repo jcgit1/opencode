@@ -1,8 +1,8 @@
 export * as LocationLifecycle from "./location-lifecycle.js"
 
 import { Context, Deferred, Effect, Layer, Scope, Stream } from "effect"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
-import { LocationEvent } from "@opencode/schema/location-event"
+import { makeLocationNode } from "@lm9opencode/util/effect/app-node"
+import { LocationEvent } from "@lm9opencode/schema/location-event"
 import { Bus } from "./bus.js"
 import { Form } from "./form.js"
 import { Location } from "./location.js"
@@ -25,7 +25,7 @@ export class Service extends Context.Service<
     readonly retain: Effect.Effect<void, never, Scope.Scope>
     readonly isRetained: () => boolean
   }
->()("@opencode/LocationLifecycle") {}
+>()("@lm9opencode/LocationLifecycle") {}
 
 const layer = Layer.effect(
   Service,

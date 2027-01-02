@@ -6,8 +6,8 @@ use std::sync::Arc;
 
 use futures_util::FutureExt;
 use futures_util::future::{BoxFuture, try_join_all};
-use opencode_api::client::Client;
-use opencode_api::generated::*;
+use lm9_opencode_api::client::Client;
+use lm9_opencode_api::generated::*;
 use tokio_util::sync::CancellationToken;
 
 use super::{Data, Remote, Task, Tasks};
@@ -113,16 +113,16 @@ async fn fetch_side_parent(client: &Client, session: &SessionID) -> Result<Optio
         Err(error) => return Err(Error::new(error)),
     };
     let body: Envelope = serde_json::from_slice(&bytes)
-        .map_err(|error| Error::new(opencode_api::error::Error::MalformedResponse(error.to_string())))?;
+        .map_err(|error| Error::new(lm9_opencode_api::error::Error::MalformedResponse(error.to_string())))?;
     Ok(body.data.map(|metadata| metadata.main_session_id))
 }
 
-fn is_unrouted_404(error: &opencode_api::error::Error) -> bool {
+fn is_unrouted_404(error: &lm9_opencode_api::error::Error) -> bool {
     match error {
-        opencode_api::error::Error::Declared(declared) => {
+        lm9_opencode_api::error::Error::Declared(declared) => {
             declared.status == 404 && !declared.is::<SessionNotFoundError>()
         }
-        opencode_api::error::Error::UnexpectedStatus { status } | opencode_api::error::Error::Status { status, .. } => {
+        lm9_opencode_api::error::Error::UnexpectedStatus { status } | lm9_opencode_api::error::Error::Status { status, .. } => {
             *status == 404
         }
         _ => false,
@@ -749,7 +749,7 @@ impl Data {
         let prompt = prompt.into();
         let mut request = prompt.input;
         let session = request.session_id.clone();
-        let id = request.id.clone().flatten().unwrap_or_else(|| SessionMessageID(opencode_api::id::message()));
+        let id = request.id.clone().flatten().unwrap_or_else(|| SessionMessageID(lm9_opencode_api::id::message()));
         request.id = Some(Some(id.clone()));
         let fresh = self.write(|state| state.admit_prompt(&request));
         let prepare = prompt.prepare;
@@ -772,7 +772,7 @@ impl Data {
     /// request. The server may coalesce onto another ID; the response's ID then replaces the
     /// proposed row.
     pub fn compact(&self, session: &SessionID, model: Option<ModelRef>) -> Task<SessionInboxCompaction> {
-        let id = SessionMessageID(opencode_api::id::message());
+        let id = SessionMessageID(lm9_opencode_api::id::message());
         let existing = self.write_tasks(|state, tasks| {
             let token = state.admit_compaction(session, &id)?;
             Some(tasks.compactions[&token].clone())
@@ -1125,7 +1125,7 @@ async fn fetch_assets(client: &Client, session: &SessionID) -> Result<Vec<Sessio
         // `reply_bytes` preserves the HTTP status on non-JSON/empty unrouted 404/503 responses.
         let bytes = client.reply_bytes(call).await.map_err(Error::new)?;
         let page: SessionAssetListResponse = serde_json::from_slice(&bytes)
-            .map_err(|error| Error::new(opencode_api::error::Error::MalformedResponse(error.to_string())))?;
+            .map_err(|error| Error::new(lm9_opencode_api::error::Error::MalformedResponse(error.to_string())))?;
         items.extend(page.data);
         match page.cursor.next.flatten() {
             Some(next) => cursor = Some(next),
@@ -1141,7 +1141,7 @@ async fn settle_form(
     owner: String,
     id: FormID,
     location: Option<Location>,
-    result: Result<(), opencode_api::error::Error>,
+    result: Result<(), lm9_opencode_api::error::Error>,
 ) -> Result<(), Error> {
     if let Err(error) = result {
         let settled = error.declared().is_some_and(|declared| {
@@ -1159,7 +1159,7 @@ async fn settle_form(
 fn form_client(client: &Client, owner: &str, location: Option<&Location>) -> Client {
     match (owner, location) {
         (GLOBAL, Some(location)) => {
-            client.with_header("x-opencode-directory", opencode_api::js::encode_component(&location.directory))
+            client.with_header("x-opencode-directory", lm9_opencode_api::js::encode_component(&location.directory))
         }
         _ => client.clone(),
     }
@@ -1169,7 +1169,7 @@ async fn load(
     client: &Client,
     catalog: Catalog,
     location: &Location,
-) -> Result<(Location, Loaded), opencode_api::error::Error> {
+) -> Result<(Location, Loaded), lm9_opencode_api::error::Error> {
     let query = location.query();
     Ok(match catalog {
         Catalog::Vcs => {

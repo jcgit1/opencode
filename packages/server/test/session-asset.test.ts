@@ -4,8 +4,8 @@ import fs from "node:fs/promises"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
 import { expect } from "bun:test"
-import { OpenCode, type SessionMessageInfo, type SessionMessageToolStateCompleted } from "@opencode/client"
-import { Session } from "@opencode/schema/session"
+import { LM9OpenCode, type SessionMessageInfo, type SessionMessageToolStateCompleted } from "@lm9opencode/client"
+import { Session } from "@lm9opencode/schema/session"
 import { Effect } from "effect"
 import { tmpdirScoped } from "../../core/test/fixture/tmpdir"
 import { it } from "../../core/test/lib/effect"
@@ -19,7 +19,7 @@ const inline = { type: "inline" } as const
 const FENCE = "`".repeat(3)
 
 const serve = Effect.fnUntraced(function* (root: string, experimental = { session_asset: true, media_blob: false }) {
-  const database = path.join(root, "opencode.db")
+  const database = path.join(root, "lm9-opencode.db")
   const handler = yield* ServerFetch.make({
     app: { version: "test" },
     database: { path: database },
@@ -27,7 +27,7 @@ const serve = Effect.fnUntraced(function* (root: string, experimental = { sessio
     models: { fetch: false },
     fs: { filewatcher: false },
   })
-  const client = OpenCode.make({
+  const client = LM9OpenCode.make({
     baseUrl: "http://opencode.local",
     fetch: Object.assign((input: string | URL | Request, init?: RequestInit) => handler(new Request(input, init)), {
       preconnect: fetch.preconnect,
@@ -39,7 +39,7 @@ const serve = Effect.fnUntraced(function* (root: string, experimental = { sessio
 it.live("indexes a session's media and lists it by type, source, message and page, before a staged revert", () =>
   Effect.gen(function* () {
     // Acquired first so it is removed after the server below is released; Windows can't delete an open db.
-    const root = (yield* tmpdirScoped("opencode-session-asset-")).path
+    const root = (yield* tmpdirScoped("lm9-opencode-session-asset-")).path
     yield* Effect.gen(function* () {
       const directory = path.join(root, "project")
       const { database, handler, client } = yield* serve(root, { session_asset: true, media_blob: true })
@@ -288,7 +288,7 @@ it.live("indexes a session's media and lists it by type, source, message and pag
 )
 it.live("keeps a listed session's assets current with events", () =>
   Effect.gen(function* () {
-    const root = (yield* tmpdirScoped("opencode-session-asset-live-")).path
+    const root = (yield* tmpdirScoped("lm9-opencode-session-asset-live-")).path
     yield* Effect.gen(function* () {
       const directory = path.join(root, "project")
       const { client } = yield* serve(root)
@@ -372,7 +372,7 @@ it.live(
   "indexes path attachments, file:// URLs and legacy notices, skips code blocks, and survives a missing directory",
   () =>
     Effect.gen(function* () {
-      const root = (yield* tmpdirScoped("opencode-session-asset-edges-")).path
+      const root = (yield* tmpdirScoped("lm9-opencode-session-asset-edges-")).path
       yield* Effect.gen(function* () {
         const directory = path.join(root, "project")
         const { database, client } = yield* serve(root)
@@ -539,7 +539,7 @@ it.live(
 
 it.live("indexes documents users attach, read reads, write writes and replies name, and no text file", () =>
   Effect.gen(function* () {
-    const root = (yield* tmpdirScoped("opencode-session-asset-documents-")).path
+    const root = (yield* tmpdirScoped("lm9-opencode-session-asset-documents-")).path
     yield* Effect.gen(function* () {
       const directory = path.join(root, "project")
       const { client } = yield* serve(root)
@@ -681,14 +681,14 @@ it.live("indexes documents users attach, read reads, write writes and replies na
 )
 it.live("keeps what it found while a session's environment can't be checked, and shows bytes meanwhile", () =>
   Effect.gen(function* () {
-    const root = (yield* tmpdirScoped("opencode-session-asset-cold-")).path
+    const root = (yield* tmpdirScoped("lm9-opencode-session-asset-cold-")).path
     const directory = path.join(root, "project")
-    const database = path.join(root, "opencode.db")
+    const database = path.join(root, "lm9-opencode.db")
     const shot = path.join(directory, "shot.png")
     const warm = Session.ID.create()
     const cold = Session.ID.create()
     // Each run is its own server, as after a restart, so the second indexes every session again.
-    const restart = <A>(run: (client: ReturnType<typeof OpenCode.make>) => Promise<A>) =>
+    const restart = <A>(run: (client: ReturnType<typeof LM9OpenCode.make>) => Promise<A>) =>
       Effect.scoped(serve(root).pipe(Effect.flatMap(({ client }) => Effect.promise(() => run(client)))))
     const messages = (prefix: string): SessionMessageInfo[] => [
       {
@@ -772,7 +772,7 @@ it.live("keeps what it found while a session's environment can't be checked, and
 
 it.live("answers 503 while the session_asset flag is off", () =>
   Effect.gen(function* () {
-    const root = (yield* tmpdirScoped("opencode-session-asset-off-")).path
+    const root = (yield* tmpdirScoped("lm9-opencode-session-asset-off-")).path
     yield* Effect.gen(function* () {
       const { handler } = yield* serve(root, { session_asset: false, media_blob: false })
       const response = yield* Effect.promise(() =>

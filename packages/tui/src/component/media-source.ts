@@ -1,4 +1,4 @@
-import { mediaHashFromUri } from "@opencode/client"
+import { mediaHashFromUri } from "@lm9opencode/client"
 import { createEffect, createSignal, on, onCleanup, useContext, type Accessor } from "solid-js"
 import { ClientContext } from "../context/client"
 

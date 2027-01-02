@@ -1,8 +1,8 @@
 name: cli-rs release
 
-# Builds opencode-native (packages/cli-rs) on each runner below, signs the macOS and Windows ones, and publishes
-# each beside the published opencode for its target, which keeps OpenCode's own signature, as the GitHub prerelease
-# cli-rs-v<version>. It never becomes Latest: that release drives OpenCode's own update paths.
+# Builds lm9-opencode-native (packages/cli-rs) on each runner below, signs the macOS and Windows ones, and publishes
+# each beside the published lm9-opencode for its target, which keeps LM9 OpenCode's own signature, as the GitHub prerelease
+# cli-rs-v<version>. It never becomes Latest: that release drives LM9 OpenCode's own update paths.
 #
 #   gh workflow run release-cli-rs.yml --ref dev -f version=0.1.0-preview.1
 #     A rehearsal: signs and notarizes for real, keeps the archives as artifacts, publishes nothing.
@@ -24,8 +24,8 @@ on:
         description: "Version, such as 0.1.0-preview.1"
         required: true
         type: string
-      opencode:
-        description: "Published opencode version to include"
+      lm9-opencode:
+        description: "Published lm9-opencode version to include"
         required: false
         type: string
         default: latest
@@ -56,7 +56,7 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       version: ${{ steps.plan.outputs.version }}
-      opencode: ${{ steps.plan.outputs.opencode }}
+      lm9-opencode: ${{ steps.plan.outputs.opencode }}
       dry_run: ${{ steps.plan.outputs.dry_run }}
       publish: ${{ steps.plan.outputs.publish }}
     steps:
@@ -126,9 +126,9 @@ jobs:
         shell: bash
         working-directory: packages/cli-rs
     env:
-      OPENCODE_VERSION: ${{ needs.plan.outputs.version }}
-      OPENCODE_SERVER_VERSION: ${{ needs.plan.outputs.opencode }}
-      OPENCODE_NATIVE_COMMIT: ${{ github.sha }}
+      LM9_OPENCODE_VERSION: ${{ needs.plan.outputs.version }}
+      LM9_OPENCODE_SERVER_VERSION: ${{ needs.plan.outputs.opencode }}
+      LM9_OPENCODE_NATIVE_COMMIT: ${{ github.sha }}
       CARGO_PROFILE_DIST_STRIP: symbols
       MACOSX_DEPLOYMENT_TARGET: "13.0"
       # zig cc ignores -nostartfiles and links its own musl CRT and libc; drop Rust's bundled copies so _start matches once.
@@ -169,16 +169,16 @@ jobs:
       # The published server, with the version file the client reads. npm checks the package against the registry's hash.
       - run: |
           mkdir server
-          npm pack "@opencode/cli-${{ matrix.npm }}@$OPENCODE_SERVER_VERSION"
-          tar -xzf opencode-cli-*.tgz -C server --strip-components=2 "package/bin/opencode${{ matrix.exe }}"
-          echo "$OPENCODE_SERVER_VERSION" > server/opencode.version
+          npm pack "@lm9opencode/cli-${{ matrix.npm }}@$LM9_OPENCODE_SERVER_VERSION"
+          tar -xzf lm9-opencode-cli-*.tgz -C server --strip-components=2 "package/bin/opencode${{ matrix.exe }}"
+          echo "$LM9_OPENCODE_SERVER_VERSION" > server/opencode.version
       # Before the long build: it fails when a linked crate has no licence text.
       - run: bun run script/notices.ts ${{ matrix.target }} target/notices
       - run: |
           OPENTUI_LIB_DIR=$(bun run script/opentui-native.ts --target ${{ matrix.target }})
           echo "OPENTUI_LIB_DIR=$OPENTUI_LIB_DIR" >> "$GITHUB_ENV"
           export OPENTUI_LIB_DIR
-          bun run cargo build --locked --profile dist --target ${{ matrix.target }} --bin opencode-native
+          bun run cargo build --locked --profile dist --target ${{ matrix.target }} --bin lm9-opencode-native
       - name: Check glibc 2.17 and no libstdc++
         if: endsWith(matrix.target, '-linux-gnu')
         run: "! readelf -dV target/${{ matrix.target }}/dist/opencode-native | grep -E 'GLIBC_2\\.(1[89]|[2-9][0-9])|libstdc\\+\\+'"
@@ -190,7 +190,7 @@ jobs:
           ! readelf -lW "$bin" | grep -q INTERP && ! readelf -dW "$bin" 2>/dev/null | grep -q NEEDED
       - name: Package
         run: |
-          name=opencode-native-$OPENCODE_VERSION-${{ matrix.target }}
+          name=lm9-opencode-native-$LM9_OPENCODE_VERSION-${{ matrix.target }}
           mkdir -p "dist/$name" out
           cp "target/${{ matrix.target }}/dist/opencode-native${{ matrix.exe }}" server/* "dist/$name/"
           # Our licence, the linked crates' and Rust's, and OpenTUI's (FFmpeg's among them) from its native release zip.
@@ -215,9 +215,9 @@ jobs:
       contents: read
       id-token: write
     env: &env
-      OPENCODE_VERSION: ${{ needs.plan.outputs.version }}
-      OPENCODE_SERVER_VERSION: ${{ needs.plan.outputs.opencode }}
-      OPENCODE_DRY_RUN: ${{ needs.plan.outputs.dry_run }}
+      LM9_OPENCODE_VERSION: ${{ needs.plan.outputs.version }}
+      LM9_OPENCODE_SERVER_VERSION: ${{ needs.plan.outputs.opencode }}
+      LM9_OPENCODE_DRY_RUN: ${{ needs.plan.outputs.dry_run }}
     outputs:
       digest: ${{ steps.upload.outputs.digest }}
     steps:
@@ -282,18 +282,18 @@ jobs:
             build-x86_64-pc-windows-msvc=${{ needs.build.outputs.x86_64-pc-windows-msvc }}
             build-aarch64-pc-windows-msvc=${{ needs.build.outputs.aarch64-pc-windows-msvc }}
           require-digests: "true"
-      # Only opencode-native.exe goes into work, the folder that is signed; the published opencode.exe must be already.
+      # Only lm9-opencode-native.exe goes into work, the folder that is signed; the published opencode.exe must be already.
       - name: Unpack
         run: |
           temp=$(cygpath -u "$RUNNER_TEMP")
           mkdir "$temp/tree" "$temp/work"
           for target in x86_64-pc-windows-msvc aarch64-pc-windows-msvc; do
-            name=opencode-native-$OPENCODE_VERSION-$target
+            name=lm9-opencode-native-$LM9_OPENCODE_VERSION-$target
             tar -xzf "$temp/in/build-$target/$name.tar.gz" -C "$temp/tree"
             mkdir "$temp/work/$target"
             mv "$temp/tree/$name/opencode-native.exe" "$temp/work/$target/"
           done
-          OPENCODE_DRY_RUN=false bash .github/release/verify-signatures-windows.sh "$temp/tree"
+          LM9_OPENCODE_DRY_RUN=false bash .github/release/verify-signatures-windows.sh "$temp/tree"
       - name: Log in to Azure
         if: needs.plan.outputs.dry_run != 'true'
         uses: azure/login@a457da9ea143d694b1b9c7c869ebb04ebe844ef5 # v2.3.0
@@ -329,7 +329,7 @@ jobs:
           temp=$(cygpath -u "$RUNNER_TEMP")
           mkdir "$temp/out"
           for target in x86_64-pc-windows-msvc aarch64-pc-windows-msvc; do
-            name=opencode-native-$OPENCODE_VERSION-$target
+            name=lm9-opencode-native-$LM9_OPENCODE_VERSION-$target
             mv "$temp/work/$target/opencode-native.exe" "$temp/tree/$name/"
             tar -czf "$temp/out/$name.tar.gz" -C "$temp/tree" "$name"
           done
@@ -362,18 +362,18 @@ jobs:
           digests: ${{ matrix.from }}=${{ needs[matrix.from].outputs.digest }}
           require-digests: "true"
       - run: |
-          name=opencode-native-$OPENCODE_VERSION-${{ matrix.target }}
+          name=lm9-opencode-native-$LM9_OPENCODE_VERSION-${{ matrix.target }}
           cd "$RUNNER_TEMP/in/${{ matrix.from }}"
           tar -xzf "$name.tar.gz"
           # Users' Macs ask Apple for the notarization tickets, and its answer can miss one it has already issued, so ask
           # again for a while. Re-running this job asks again without signing again.
-          if [ "$RUNNER_OS" = macOS ] && [ "$OPENCODE_DRY_RUN" != true ]; then
+          if [ "$RUNNER_OS" = macOS ] && [ "$LM9_OPENCODE_DRY_RUN" != true ]; then
             until codesign --verify --strict --check-notarization -R=notarized --verbose=2 "$name/opencode-native" "$name/opencode"; do
               [ "$SECONDS" -lt 480 ] || { echo "::error::Apple still gives no notarization ticket after 8 minutes; re-run this job"; exit 1; }
               sleep 20
             done
           fi
-          diff <("$name/opencode-native" --version; "$name/opencode" --version) <(printf 'opencode-native v%s\nopencode v%s\n' "$OPENCODE_VERSION" "$OPENCODE_SERVER_VERSION")
+          diff <("$name/opencode-native" --version; "$name/opencode" --version) <(printf 'lm9-opencode-native v%s\nopencode v%s\n' "$LM9_OPENCODE_VERSION" "$LM9_OPENCODE_SERVER_VERSION")
 
   # Without publish it checks that the eight archives are there and prints their checksums.
   publish:
@@ -383,9 +383,9 @@ jobs:
     permissions:
       contents: write
     env:
-      OPENCODE_VERSION: ${{ needs.plan.outputs.version }}
-      OPENCODE_SERVER_VERSION: ${{ needs.plan.outputs.opencode }}
-      OPENCODE_DRY_RUN: ${{ needs.plan.outputs.publish != 'true' }}
+      LM9_OPENCODE_VERSION: ${{ needs.plan.outputs.version }}
+      LM9_OPENCODE_SERVER_VERSION: ${{ needs.plan.outputs.opencode }}
+      LM9_OPENCODE_DRY_RUN: ${{ needs.plan.outputs.publish != 'true' }}
     steps:
       - *checkout-release
       - uses: ./.github/release/download
@@ -402,4 +402,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          OPENCODE_RELEASE_NOTES: ${{ inputs.release_notes }}
+          LM9_OPENCODE_RELEASE_NOTES: ${{ inputs.release_notes }}

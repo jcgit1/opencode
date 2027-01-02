@@ -1,10 +1,10 @@
 import { NodeHttpServerRequest } from "@effect/platform-node"
 import { type WebSocket, WebSocketServer } from "@effect/platform-node-shared/NodeWS"
-import { Frames } from "@opencode/core/machine/frames"
-import { Identity } from "@opencode/core/machine/identity"
-import { Link } from "@opencode/core/machine/link"
-import { Machines } from "@opencode/core/machine/machines"
-import { isWebSocketUpgrade } from "@opencode/protocol/groups/device"
+import { Frames } from "@lm9opencode/core/machine/frames"
+import { Identity } from "@lm9opencode/core/machine/identity"
+import { Link } from "@lm9opencode/core/machine/link"
+import { Machines } from "@lm9opencode/core/machine/machines"
+import { isWebSocketUpgrade } from "@lm9opencode/protocol/groups/device"
 import { Context, Effect, Latch, Option, Scope, Semaphore } from "effect"
 import { HttpMiddleware, type HttpServerRequest, HttpServerResponse } from "effect/http"
 import { Socket } from "effect/socket"
@@ -40,7 +40,7 @@ export const CLOSE = 1008
  * Only for tests, as `Link.Fixed` is: called with the endpoint's `ws` server when it is made, so a test can count its
  * clients and watch a socket from the home's side. Production never sets it.
  */
-export const Watch = Context.Reference<(sockets: WebSocketServer) => void>("@opencode/MachineLink/Watch", {
+export const Watch = Context.Reference<(sockets: WebSocketServer) => void>("@lm9opencode/MachineLink/Watch", {
   defaultValue: () => () => {},
 })
 

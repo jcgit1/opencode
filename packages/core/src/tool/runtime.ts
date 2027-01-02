@@ -1,6 +1,6 @@
-import { ToolFailure, type ToolDefinition } from "@opencode/ai/effect"
-import { isRecord } from "@opencode/util/record"
-import { Tool } from "@opencode/schema/tool"
+import { ToolFailure, type ToolDefinition } from "@lm9opencode/ai/effect"
+import { isRecord } from "@lm9opencode/util/record"
+import { Tool } from "@lm9opencode/schema/tool"
 import type { StandardJSONSchemaV1, StandardSchemaV1 } from "@standard-schema/spec"
 import { Effect, JsonPointer, JsonSchema, Result, Schema, SchemaAST, SchemaIssue, SchemaRepresentation } from "effect"
 import { $ZodType, toJSONSchema } from "zod/v4/core"
@@ -136,7 +136,7 @@ export const execute = (tool: Tool.Info<any, any>, input: unknown, context: Tool
     return yield* settle(tool, result, context.codemode === true)
   })
 
-/** Convert a standalone `ToolFailure` from `@opencode/ai` into a canonical `Tool.Error`, leaving other values alone. */
+/** Convert a standalone `ToolFailure` from `@lm9opencode/ai` into a canonical `Tool.Error`, leaving other values alone. */
 export const toToolError = <E>(error: E): E | Tool.Error =>
   error instanceof ToolFailure
     ? new Tool.Error({
@@ -202,7 +202,7 @@ const formatCodeModeIssues = (
   value: unknown,
 ) =>
   Effect.gen(function* () {
-    const codemode = yield* Effect.promise(() => import("@opencode/codemode"))
+    const codemode = yield* Effect.promise(() => import("@lm9opencode/codemode"))
     return formatInputIssues(
       effectiveName(tool),
       issues,

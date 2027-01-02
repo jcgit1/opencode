@@ -3,8 +3,8 @@
 use std::cell::Cell;
 use std::hash::{Hash, Hasher};
 
-use opencode_kit::client::PathAttachment;
-use opencode_kit::model::Attachment;
+use lm9_opencode_kit::client::PathAttachment;
+use lm9_opencode_kit::model::Attachment;
 use rune::{El, TextEdit, Transition, Tx};
 
 use super::super::{ComposerHost, SHELL_PROMPT, attachments, ready};
@@ -195,8 +195,8 @@ pub(super) fn prompt_pad_version(
         (&f.mime, &f.name, &f.path).hash(&mut h);
     }
     (
-        (p.theme, p.generation, p.dark, p.forced, p.readable, opencode_ui::readability::stamp(), opencode_ui::glass::stamp()),
-        (opencode_ui::style::touch_controls(), opencode_ui::keymap::overrides::version(), opencode_i18n::locale().id()),
+        (p.theme, p.generation, p.dark, p.forced, p.readable, lm9_opencode_ui::readability::stamp(), lm9_opencode_ui::glass::stamp()),
+        (lm9_opencode_ui::style::touch_controls(), lm9_opencode_ui::keymap::overrides::version(), lm9_opencode_i18n::locale().id()),
         (prep.shell, prep.fade, prep.empty, prep.assistive, prep.spellcheck, prep.smart_period, prep.text_replacement),
         (prep.ghost, &prep.placeholder.0, prep.active_popup, prep.active_option.as_deref()),
     )
@@ -223,7 +223,7 @@ pub(super) fn composer_build_inner(
     let min_editor_h = editor_min_h(prompt_font);
     let busy = s.composer_busy();
     let face = s.composer_face(p);
-    let flight = (scope.is_empty() && opencode_i18n::direction() != opencode_i18n::Direction::Rtl)
+    let flight = (scope.is_empty() && lm9_opencode_i18n::direction() != lm9_opencode_i18n::Direction::Rtl)
         .then(|| s.composer_flight_key())
         .flatten();
     let flight_dest = s.composer_flight_destination();

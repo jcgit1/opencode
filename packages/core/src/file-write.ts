@@ -1,8 +1,8 @@
 export * as FileWrite from "./file-write.js"
 
-import { makeLocationNode } from "@opencode/util/effect/app-node"
-import type { FileDiff } from "@opencode/schema/file-diff"
-import { Bom } from "@opencode/util/bom"
+import { makeLocationNode } from "@lm9opencode/util/effect/app-node"
+import type { FileDiff } from "@lm9opencode/schema/file-diff"
+import { Bom } from "@lm9opencode/util/bom"
 import { Context, Effect, Layer } from "effect"
 import { Environment } from "./environment/index.js"
 import { FileAccess } from "./file-access.js"
@@ -51,7 +51,7 @@ export interface Interface {
   >
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/FileWrite") {}
+export class Service extends Context.Service<Service, Interface>()("@lm9opencode/FileWrite") {}
 
 export const authorize = Effect.fn("FileWrite.authorize")(function* (
   permission: Permission.Interface,

@@ -1,11 +1,11 @@
 import { describe, expect, test } from "bun:test"
-import { AIError, ProviderID, ToolFailure, HttpContext } from "@opencode/ai/effect"
-import { Permission } from "@opencode/core/permission"
-import { ID } from "@opencode/core/model"
-import { ModelResolver } from "@opencode/core/model-resolver"
-import { Provider } from "@opencode/core/provider"
-import { Tool } from "@opencode/schema/tool"
-import { toSessionError } from "@opencode/core/session/to-session-error"
+import { AIError, ProviderID, ToolFailure, HttpContext } from "@lm9opencode/ai/effect"
+import { Permission } from "@lm9opencode/core/permission"
+import { ID } from "@lm9opencode/core/model"
+import { ModelResolver } from "@lm9opencode/core/model-resolver"
+import { Provider } from "@lm9opencode/core/provider"
+import { Tool } from "@lm9opencode/schema/tool"
+import { toSessionError } from "@lm9opencode/core/session/to-session-error"
 import { Effect } from "effect"
 import { httpFailure } from "./fixture/provider-failure"
 
@@ -66,7 +66,7 @@ describe("toSessionError", () => {
       }),
     )
     expect(toSessionError(selfSigned).message).toContain("NODE_EXTRA_CA_CERTS")
-    expect(toSessionError(selfSigned).message).toContain("opencode service restart")
+    expect(toSessionError(selfSigned).message).toContain("lm9-opencode service restart")
     expect(
       toSessionError(
         llm(
@@ -77,7 +77,7 @@ describe("toSessionError", () => {
           }),
         ),
       ).message,
-    ).toContain("opencode service restart")
+    ).toContain("lm9-opencode service restart")
     expect(
       toSessionError(
         llm(
@@ -89,7 +89,7 @@ describe("toSessionError", () => {
           }),
         ),
       ).message,
-    ).not.toContain("opencode service restart")
+    ).not.toContain("lm9-opencode service restart")
   })
 
   test("separates the free and Go usage limits from paid rate limits, credit limits, and other providers' 429s", async () => {
@@ -105,7 +105,7 @@ describe("toSessionError", () => {
     expect(toSessionError(free)).toEqual({
       type: "provider.free-limit",
       message:
-        "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.",
+        "Free usage limit reached. Connect a provider or subscribe to LM9 OpenCode Go to keep going, or switch models.",
       status: 429,
       response: { body: JSON.stringify(freeBody) },
       retryAfterMs: 3_600_000,
@@ -116,7 +116,7 @@ describe("toSessionError", () => {
       error: {
         type: "FreeLimitGoActiveError",
         message:
-          "Free usage limit reached. This workspace has OpenCode Go: switch to an OpenCode Go model to keep going.",
+          "Free usage limit reached. This workspace has LM9 OpenCode Go: switch to an LM9 OpenCode Go model to keep going.",
       },
       metadata: { workspace: "wrk_go_active", reason: "go_active" },
     }
@@ -128,7 +128,7 @@ describe("toSessionError", () => {
     expect(goActive.isRetryable).toBe(false)
     expect(toSessionError(goActive)).toEqual({
       type: "provider.go-active",
-      message: "Free usage limit reached. Switch to an OpenCode Go model to keep going.",
+      message: "Free usage limit reached. Switch to an LM9 OpenCode Go model to keep going.",
       status: 429,
       response: { body: JSON.stringify(goActiveBody) },
       retryAfterMs: 3_600_000,
@@ -152,7 +152,7 @@ describe("toSessionError", () => {
     expect(toSessionError(go)).toEqual({
       type: "provider.go-limit",
       message:
-        "OpenCode Go 5 hour usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in OpenCode Console to keep going.",
+        "LM9 OpenCode Go 5 hour usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in LM9 OpenCode Console to keep going.",
       status: 429,
       response: { body: JSON.stringify(goBody) },
       retryAfterMs: 120_000,
@@ -179,7 +179,7 @@ describe("toSessionError", () => {
     expect(toSessionError(other)).toMatchObject({ type: "provider.rate-limit", retryAfterMs: 10_000 })
   })
 
-  test("types OpenCode Go's refusals for its subscription's standing apart from bad credentials", async () => {
+  test("types LM9 OpenCode Go's refusals for its subscription's standing apart from bad credentials", async () => {
     const refuse = async (body: unknown) =>
       toSessionError(
         await Effect.runPromise(
@@ -191,7 +191,7 @@ describe("toSessionError", () => {
       reason: "ended",
       action: { kind: "renew", url: "https://opencode.ai/console/wrk_go/go?comeback=1" },
     }
-    const message = "An active OpenCode Go subscription is required to use OpenCode Go models."
+    const message = "An active LM9 OpenCode Go subscription is required to use LM9 OpenCode Go models."
     const openai = { error: { type: "permission_error", message }, metadata }
     expect(await refuse(openai)).toEqual({
       type: "provider.go-access",
@@ -389,7 +389,7 @@ describe("toSessionError", () => {
     const configuration = new ModelResolver.ModelConfigurationError({
       providerID: Provider.ID.make("azure"),
       modelID: ID.make("gpt-5.4-nano"),
-      package: "@opencode/ai/providers/azure/responses",
+      package: "@lm9opencode/ai/providers/azure/responses",
       detail: "Azure requires resourceName or baseURL",
     })
     expect(toSessionError(configuration)).toEqual({
@@ -399,13 +399,13 @@ describe("toSessionError", () => {
     const initialization = new ModelResolver.ModelInitializationError({
       providerID: Provider.ID.make("custom"),
       modelID: ID.make("model"),
-      package: "@opencode/ai/providers/custom",
+      package: "@lm9opencode/ai/providers/custom",
       phase: "load",
-      detail: "Provider package @opencode/ai/providers/custom is broken",
+      detail: "Provider package @lm9opencode/ai/providers/custom is broken",
     })
     expect(toSessionError(initialization)).toEqual({
       type: "provider.no-route",
-      message: "Cannot initialize custom/model: Provider package @opencode/ai/providers/custom is broken",
+      message: "Cannot initialize custom/model: Provider package @lm9opencode/ai/providers/custom is broken",
     })
   })
 

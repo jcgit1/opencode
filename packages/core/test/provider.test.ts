@@ -4,24 +4,24 @@ import { tmpdir } from "node:os"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
 import { Effect } from "effect"
-import { ModelsDev } from "@opencode/core/models-dev"
-import { Provider } from "@opencode/core/provider"
-import { ProviderPackages } from "@opencode/core/provider-packages"
+import { ModelsDev } from "@lm9opencode/core/models-dev"
+import { Provider } from "@lm9opencode/core/provider"
+import { ProviderPackages } from "@lm9opencode/core/provider-packages"
 import { check } from "../script/provider-packages.js"
 
 describe("Provider", () => {
-  test("generated provider package registry matches @opencode/ai", async () => {
+  test("generated provider package registry matches @lm9opencode/ai", async () => {
     expect(await check()).toEqual([])
   })
 
   test("derives auth, provider/api metadata, and legacy aliases from ProviderPackages", () => {
-    expect(ProviderPackages.get("@opencode/ai/providers/google-vertex/transcriptions")?.auth).toBe("access-token")
-    expect(ProviderPackages.usesAPIKeyAuth("@opencode/ai/providers/anthropic")).toBe(true)
-    expect(ProviderPackages.usesAPIKeyAuth("@opencode/ai/providers/amazon-bedrock")).toBe(false)
-    expect(ProviderPackages.usesAPIKeyAuth("@opencode/ai/providers/google-vertex/gemini")).toBe(false)
-    expect(ProviderPackages.get("@opencode/ai/providers/openai-compatible-responses")?.api).toBe("responses")
-    expect(ProviderPackages.load("@opencode-ai/ai/providers/openai")).toBeFunction()
-    expect(ProviderPackages.usesAPIKeyAuth("@opencode/ai/providers/google/images")).toBe(false)
+    expect(ProviderPackages.get("@lm9opencode/ai/providers/google-vertex/transcriptions")?.auth).toBe("access-token")
+    expect(ProviderPackages.usesAPIKeyAuth("@lm9opencode/ai/providers/anthropic")).toBe(true)
+    expect(ProviderPackages.usesAPIKeyAuth("@lm9opencode/ai/providers/amazon-bedrock")).toBe(false)
+    expect(ProviderPackages.usesAPIKeyAuth("@lm9opencode/ai/providers/google-vertex/gemini")).toBe(false)
+    expect(ProviderPackages.get("@lm9opencode/ai/providers/openai-compatible-responses")?.api).toBe("responses")
+    expect(ProviderPackages.load("@lm9-opencode-ai/ai/providers/openai")).toBeFunction()
+    expect(ProviderPackages.usesAPIKeyAuth("@lm9opencode/ai/providers/google/images")).toBe(false)
   })
 
   test("bundles every native provider entrypoint that exports model()", async () => {
@@ -30,14 +30,14 @@ describe("Provider", () => {
       Object.keys(manifest.exports)
         .filter((key) => key.startsWith("./providers/"))
         .map(async (key) => {
-          const specifier = `@opencode/ai${key.slice(1)}`
+          const specifier = `@lm9opencode/ai${key.slice(1)}`
           const module = await import(specifier)
           return typeof module.model === "function" ? specifier : undefined
         }),
     )
     const packages = entrypoints.filter((specifier) => specifier !== undefined).toSorted()
     // Core keeps loading removed hyphenated paths mapped onto their replacement entrypoints.
-    const legacy = ["@opencode/ai/providers/openai-compatible-responses"]
+    const legacy = ["@lm9opencode/ai/providers/openai-compatible-responses"]
 
     expect(packages.filter((specifier) => !Provider.builtinPackages.has(specifier))).toEqual([])
     expect(Array.from(Provider.builtinPackages).toSorted()).toEqual([...packages, ...legacy].toSorted())
@@ -47,7 +47,7 @@ describe("Provider", () => {
     }
   })
 
-  test("loads every @opencode/ai entrypoint core routes from the bundled models.dev snapshot", async () => {
+  test("loads every @lm9opencode/ai entrypoint core routes from the bundled models.dev snapshot", async () => {
     const snapshots = await Effect.runPromise(
       ModelsDev.decodeSnapshot(await Bun.file(path.join(import.meta.dir, "../src/models-dev/snapshot.txt")).text()),
     )
@@ -55,7 +55,7 @@ describe("Provider", () => {
     const specifiers = new Set(
       snapshots
         .flatMap((snapshot) => [snapshot.info.package, ...snapshot.models.map((model) => model.package)])
-        .filter((specifier): specifier is string => specifier?.startsWith("@opencode/ai/") === true),
+        .filter((specifier): specifier is string => specifier?.startsWith("@lm9opencode/ai/") === true),
     )
 
     expect([...specifiers].filter((specifier) => !Provider.builtinPackages.has(specifier)).toSorted()).toEqual([])
@@ -66,7 +66,7 @@ describe("Provider", () => {
   })
 
   test("retries a provider package whose earlier load failed", async () => {
-    const dir = await mkdtemp(path.join(tmpdir(), "opencode-provider-"))
+    const dir = await mkdtemp(path.join(tmpdir(), "lm9-opencode-provider-"))
     const file = path.join(dir, "provider.mjs")
     const specifier = pathToFileURL(file).href
     try {
@@ -82,7 +82,7 @@ describe("Provider", () => {
 
   test("keeps loading the hyphenated provider paths existing configs reference", async () => {
     for (const name of ["google-vertex-messages", "openai-compatible-responses"]) {
-      const specifier = `@opencode/ai/providers/${name}`
+      const specifier = `@lm9opencode/ai/providers/${name}`
       expect(Provider.builtinPackages.has(specifier)).toBe(true)
       const loaded = await Effect.runPromise(Provider.loadPackage(specifier))
       expect(loaded.model).toBeFunction()

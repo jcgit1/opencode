@@ -9,8 +9,8 @@ use std::sync::mpsc::Sender;
 use std::sync::{Arc, Condvar, Mutex, OnceLock, PoisonError};
 use std::time::Duration;
 
-use opencode_kit::client::Server;
-use opencode_kit::client_mcp::{RawDialOutcome, RawWsEvent, RawWsSender, dial_loopback_ws};
+use lm9_opencode_kit::client::Server;
+use lm9_opencode_kit::client_mcp::{RawDialOutcome, RawWsEvent, RawWsSender, dial_loopback_ws};
 use rune::Waker;
 use rune::time::Instant;
 use rustc_hash::FxHashMap;
@@ -393,7 +393,7 @@ impl BrowseHub {
                         let ev = match run_silent_install(&channel) {
                             Ok(bin) => InstallEvent::Installed(bin),
                             Err(reason) => {
-                                eprintln!("opencode-desktop: silent browse install failed: {reason}");
+                                eprintln!("lm9-opencode-desktop: silent browse install failed: {reason}");
                                 InstallEvent::InstallFailed { reason, now: Instant::now() }
                             }
                         };
@@ -492,7 +492,7 @@ impl BrowseHub {
         }
         let has_sid = params.get("sessionId").and_then(Value::as_str).is_some_and(|s| !s.trim().is_empty());
         let msg = if has_sid {
-            "This session isn't open in OpenCode Desktop."
+            "This session isn't open in LM9 OpenCode Desktop."
         } else {
             "A sessionId is required to open an in-app browser tab."
         };
@@ -626,7 +626,7 @@ impl BrowseHub {
                             });
                             if close_ev.0 == Some(CLOSE_INCOMPATIBLE) {
                                 eprintln!(
-                                    "opencode-desktop: browse /in-app protocol incompatible (4003): {}",
+                                    "lm9-opencode-desktop: browse /in-app protocol incompatible (4003): {}",
                                     close_ev.1
                                 );
                             }

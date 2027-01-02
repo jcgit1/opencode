@@ -9,12 +9,12 @@
 
 use std::borrow::Cow;
 
-use opencode_kit::model::{
+use lm9_opencode_kit::model::{
     Assistant, GoActionKind, GoFundingSource, GoProduct, GoReason, GoWindow, Message, Notice, NoticeKind,
     Retry, StepError, capitalize, decode_go_refusal, effort_label, has_raw_go_action,
     is_default_effort, parse_iso_ms,
 };
-use opencode_ui::virtual_key::with_prefixed_key;
+use lm9_opencode_ui::virtual_key::with_prefixed_key;
 use rune::{El, Link, LinkPaint, LocalTime, Span, Tx, col, icon, row, text};
 
 use crate::TimelineHost;
@@ -27,11 +27,11 @@ const MAX_RETRY_AFTER_MS: i64 = 45 * 86_400_000;
 /// A spent allowance or budget, which reads as a notice rather than an error.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Limit {
-    /// OpenCode Zen's daily free messages.
+    /// LM9 OpenCode Zen's daily free messages.
     Free,
-    /// An OpenCode Go subscription's usage limit.
+    /// An LM9 OpenCode Go subscription's usage limit.
     Go,
-    /// An OpenCode Console budget on all spend: paid models pause.
+    /// An LM9 OpenCode Console budget on all spend: paid models pause.
     Budget,
     /// A budget on some models: those pause.
     ModelBudget,
@@ -45,7 +45,7 @@ pub fn limit(a: &Assistant) -> Option<(Limit, Option<i64>)> {
 fn limit_for(e: &StepError, base: i64) -> Option<(Limit, Option<i64>)> {
     Some(match e.kind.as_str() {
         "provider.free-limit" | "provider.go-limit" => {
-            // OpenCode Console jitters a free-tier refusal's retry-after on purpose, so it is no reset time.
+            // LM9 OpenCode Console jitters a free-tier refusal's retry-after on purpose, so it is no reset time.
             if e.kind == "provider.free-limit" {
                 return Some((Limit::Free, None));
             }
@@ -60,7 +60,7 @@ fn limit_for(e: &StepError, base: i64) -> Option<(Limit, Option<i64>)> {
     })
 }
 
-/// OpenCode Console names when a budget resets in its refusal's body, as `resetsAt`.
+/// LM9 OpenCode Console names when a budget resets in its refusal's body, as `resetsAt`.
 fn resets_at(e: &StepError) -> Option<i64> {
     let body = e.body.as_deref()?;
     let at = body.find("\"resetsAt\"")? + "\"resetsAt\"".len();
@@ -73,26 +73,26 @@ pub fn parse_iso(t: &str) -> Option<i64> {
     if t.len() >= 19 { parse_iso_ms(t) } else { None }
 }
 
-pub use opencode_ui::style::moment;
+pub use lm9_opencode_ui::style::moment;
 
 /// `3:45 PM`, `15:45`: `Intl`'s `timeStyle: "short"` in the locale.
 pub fn short_time(t: LocalTime) -> String {
-    opencode_i18n::date::format(opencode_i18n::date::Style::Time, moment(t))
+    lm9_opencode_i18n::date::format(lm9_opencode_i18n::date::Style::Time, moment(t))
 }
 
 /// `Oct 31, 2026, 3:45 PM`: `dateStyle: "medium"` with a short time.
 pub fn date_time(t: LocalTime) -> String {
-    opencode_i18n::date::format(opencode_i18n::date::Style::DateTime, moment(t))
+    lm9_opencode_i18n::date::format(lm9_opencode_i18n::date::Style::DateTime, moment(t))
 }
 
 /// `Nov 3`, `3. Nov.`: `Intl`'s `{ month: "short", day: "numeric" }` in the locale.
 pub fn month_day(t: LocalTime) -> String {
-    opencode_i18n::date::format(opencode_i18n::date::Style::MonthDay, moment(t))
+    lm9_opencode_i18n::date::format(lm9_opencode_i18n::date::Style::MonthDay, moment(t))
 }
 
 /// `Nov 1, 12:00 AM GMT-7`: a month, day, time and `shortOffset` zone.
 pub fn budget_time(t: LocalTime) -> String {
-    opencode_i18n::date::format(opencode_i18n::date::Style::MonthDayTimeZone, moment(t))
+    lm9_opencode_i18n::date::format(lm9_opencode_i18n::date::Style::MonthDayTimeZone, moment(t))
 }
 
 fn reset_time(at: i64, now: i64) -> String {
@@ -103,7 +103,7 @@ fn reset_time(at: i64, now: i64) -> String {
 
 /// What a limit's row says, at `now` (epoch ms), with its action for a budget.
 pub fn limit_copy(kind: Limit, at: Option<i64>, now: i64) -> (String, Option<&'static str>) {
-    use opencode_i18n::t;
+    use lm9_opencode_i18n::t;
     match kind {
         Limit::Free | Limit::Go => {
             let go = kind == Limit::Go;
@@ -227,7 +227,7 @@ fn go_limit_meta(body: Option<&str>) -> GoLimitMeta {
     GoLimitMeta { window, use_balance, upgrade, product }
 }
 
-/// OpenCode Console refusing for an empty balance (402), behind Go's Use balance or for OpenCode
+/// LM9 OpenCode Console refusing for an empty balance (402), behind Go's Use balance or for LM9 OpenCode
 /// API billing, with the Add balance step it offered (`goBalance`,
 /// `packages/session-ui/src/timeline/go-access.ts:60-75`). Without one the line says who can take
 /// it, unless Console sent a step this client doesn't know.
@@ -252,7 +252,7 @@ fn go_balance_meta(body: Option<&str>) -> Option<GoAccessMeta> {
     Some(GoAccessMeta { kind, reset_at: None, product, action: None })
 }
 
-/// OpenCode Go refusing for its subscription's standing when Console offers a step, or an empty
+/// LM9 OpenCode Go refusing for its subscription's standing when Console offers a step, or an empty
 /// balance (402) (`goAccess`, `packages/session-ui/src/timeline/go-access.ts:12-43`). Anything
 /// else stays a plain error.
 fn go_access_meta(e: &StepError) -> Option<GoAccessMeta> {
@@ -291,25 +291,25 @@ fn go_access_meta(e: &StepError) -> Option<GoAccessMeta> {
 }
 
 fn go_product_name(product: GoProduct) -> &'static str {
-    product.opencode_name()
+    product.lm9_opencode_name()
 }
 
 fn go_window_label(window: GoWindow) -> &'static str {
     match window {
-        GoWindow::FiveHour => opencode_i18n::t!("ui.sessionTurn.goLimit.window.fiveHour"),
-        GoWindow::Weekly => opencode_i18n::t!("ui.sessionTurn.goLimit.window.weekly"),
-        GoWindow::Monthly => opencode_i18n::t!("ui.sessionTurn.goLimit.window.monthly"),
+        GoWindow::FiveHour => lm9_opencode_i18n::t!("ui.sessionTurn.goLimit.window.fiveHour"),
+        GoWindow::Weekly => lm9_opencode_i18n::t!("ui.sessionTurn.goLimit.window.weekly"),
+        GoWindow::Monthly => lm9_opencode_i18n::t!("ui.sessionTurn.goLimit.window.monthly"),
     }
 }
 
 fn go_action_label(kind: GoStepKind, product: GoProduct) -> String {
     let product = product.plan_name();
     match kind {
-        GoStepKind::Renew => opencode_i18n::t!("ui.sessionTurn.goAction.renew", product = product),
-        GoStepKind::Pay => opencode_i18n::t!("ui.sessionTurn.goAction.pay").to_owned(),
-        GoStepKind::UpdatePayment => opencode_i18n::t!("ui.sessionTurn.goAction.updatePayment").to_owned(),
-        GoStepKind::Resume => opencode_i18n::t!("ui.sessionTurn.goAction.resume", product = product),
-        GoStepKind::AddBalance => opencode_i18n::t!("ui.sessionTurn.goAction.addBalance").to_owned(),
+        GoStepKind::Renew => lm9_opencode_i18n::t!("ui.sessionTurn.goAction.renew", product = product),
+        GoStepKind::Pay => lm9_opencode_i18n::t!("ui.sessionTurn.goAction.pay").to_owned(),
+        GoStepKind::UpdatePayment => lm9_opencode_i18n::t!("ui.sessionTurn.goAction.updatePayment").to_owned(),
+        GoStepKind::Resume => lm9_opencode_i18n::t!("ui.sessionTurn.goAction.resume", product = product),
+        GoStepKind::AddBalance => lm9_opencode_i18n::t!("ui.sessionTurn.goAction.addBalance").to_owned(),
     }
 }
 
@@ -320,27 +320,27 @@ fn go_access_line(meta: &GoAccessMeta) -> String {
             let title = if meta.kind == GoAccessKind::GoBalance {
                 format!(
                     "{} {}",
-                    opencode_i18n::t!("ui.sessionTurn.goBalance.goTitle"),
-                    opencode_i18n::t!("ui.sessionTurn.goBalance.empty"),
+                    lm9_opencode_i18n::t!("ui.sessionTurn.goBalance.goTitle"),
+                    lm9_opencode_i18n::t!("ui.sessionTurn.goBalance.empty"),
                 )
             } else {
-                opencode_i18n::t!("ui.sessionTurn.goBalance.title").to_owned()
+                lm9_opencode_i18n::t!("ui.sessionTurn.goBalance.title").to_owned()
             };
             if meta.action.is_some() {
                 title
             } else {
-                format!("{title} {}", opencode_i18n::t!("ui.sessionTurn.goBalance.ownerOrAdmin"))
+                format!("{title} {}", lm9_opencode_i18n::t!("ui.sessionTurn.goBalance.ownerOrAdmin"))
             }
         }
-        GoAccessKind::Ended => opencode_i18n::t!("ui.sessionTurn.goAccess.ended", product = product),
-        GoAccessKind::Lapsed => opencode_i18n::t!("ui.sessionTurn.goAccess.lapsed", product = product),
+        GoAccessKind::Ended => lm9_opencode_i18n::t!("ui.sessionTurn.goAccess.ended", product = product),
+        GoAccessKind::Lapsed => lm9_opencode_i18n::t!("ui.sessionTurn.goAccess.lapsed", product = product),
         GoAccessKind::Paused => match meta.reset_at {
-            Some(at) => opencode_i18n::t!(
+            Some(at) => lm9_opencode_i18n::t!(
                 "ui.sessionTurn.goAccess.paused",
                 product = product,
                 date = month_day(LocalTime::at(at))
             ),
-            None => opencode_i18n::t!("ui.sessionTurn.goAccess.pausedUndated", product = product),
+            None => lm9_opencode_i18n::t!("ui.sessionTurn.goAccess.pausedUndated", product = product),
         },
     }
 }
@@ -416,13 +416,13 @@ pub(crate) fn step_error_impl<S: TimelineHost>(s: &S, p: &Pal, failure: Option<&
                     let product = go_product_name(meta.product);
                     let window = go_window_label(window);
                     match at {
-                        Some(at) => opencode_i18n::t!(
+                        Some(at) => lm9_opencode_i18n::t!(
                             "ui.sessionTurn.goLimit.lineWindowReset",
                             window = window,
                             time = reset_time(at, s.now_minute_ms()),
                             product = product
                         ),
-                        None => opencode_i18n::t!(
+                        None => lm9_opencode_i18n::t!(
                             "ui.sessionTurn.goLimit.titleWindow",
                             window = window,
                             product = product
@@ -434,13 +434,13 @@ pub(crate) fn step_error_impl<S: TimelineHost>(s: &S, p: &Pal, failure: Option<&
             let mut actions = Vec::with_capacity(2);
             if let Some(url) = meta.use_balance {
                 actions.push(InlineAction::External {
-                    label: opencode_i18n::t!("ui.sessionTurn.goLimit.useBalance").to_owned(),
+                    label: lm9_opencode_i18n::t!("ui.sessionTurn.goLimit.useBalance").to_owned(),
                     url,
                 });
             }
             if let Some(url) = meta.upgrade {
                 actions.push(InlineAction::External {
-                    label: opencode_i18n::t!("ui.sessionTurn.goLimit.upgrade").to_owned(),
+                    label: lm9_opencode_i18n::t!("ui.sessionTurn.goLimit.upgrade").to_owned(),
                     url,
                 });
             }
@@ -469,20 +469,20 @@ pub(crate) fn step_error_impl<S: TimelineHost>(s: &S, p: &Pal, failure: Option<&
 
 fn retry_copy_secs(r: &Retry, secs: i64) -> (String, String) {
     let message = if r.message.contains("exceeded your current quota") && r.message.contains("gemini") {
-        opencode_i18n::t!("ui.sessionTurn.retry.geminiHot").to_owned()
+        lm9_opencode_i18n::t!("ui.sessionTurn.retry.geminiHot").to_owned()
     } else {
         unwrap_error(&r.message)
     };
     let info = if secs > 0 {
-        opencode_i18n::plural!("ui.sessionTurn.retry.attemptWaiting", secs, attempt = r.attempt)
+        lm9_opencode_i18n::plural!("ui.sessionTurn.retry.attemptWaiting", secs, attempt = r.attempt)
     } else {
-        opencode_i18n::t!("ui.sessionTurn.retry.attemptRetryingNow", attempt = r.attempt)
+        lm9_opencode_i18n::t!("ui.sessionTurn.retry.attemptRetryingNow", attempt = r.attempt)
     };
     (message, info)
 }
 
 mod ops {
-    use opencode_kit::model::Transcript;
+    use lm9_opencode_kit::model::Transcript;
 
     use crate::TimelineHost;
     use crate::run_state::SessionRunState;
@@ -611,7 +611,7 @@ pub(crate) fn grouped_notice_impl<S: TimelineHost>(s: &S, p: &Pal, n: &Notice) -
 
 /// Like [`notice`], supporting paired agent+model switch dividers (`alongside`) and multi-switch
 /// model comparison from the first switch's `previous` (`from`, `packages/session-ui/src/timeline-next/row.tsx:894-955`,
-/// `separator.tsx:34-43`, `opencode#67519`).
+/// `separator.tsx:34-43`, `lm9-opencode#67519`).
 pub fn notice_with<S: TimelineHost>(
     s: &S,
     p: &Pal,
@@ -646,7 +646,7 @@ pub(crate) fn notice_in_row_impl<S: TimelineHost>(
                 .center_y()
                 .shrink()
                 .min_w(0.0)
-                .child(text(opencode_i18n::t!("ui.sessionTimeline.notice.movedTo")).key("label").font(UI).color(p.faint))
+                .child(text(lm9_opencode_i18n::t!("ui.sessionTimeline.notice.movedTo")).key("label").font(UI).color(p.faint))
                 .child(text(directory.as_str()).key("value").font(UI).color(p.faint).truncate_fade().shrink().min_w(0.0));
             crate::compaction::divider_of(s, p, words, run)
         }
@@ -696,8 +696,8 @@ fn switched_divider_inner(
     alongside: Option<&Notice>,
     from: Option<&Notice>,
     run: crate::compaction::Run,
-    model_name: &dyn Fn(&opencode_kit::model::ModelRef) -> String,
-    speed_switch_of: &dyn Fn(&opencode_kit::model::ModelRef, &opencode_kit::model::ModelRef) -> Option<Option<String>>,
+    model_name: &dyn Fn(&lm9_opencode_kit::model::ModelRef) -> String,
+    speed_switch_of: &dyn Fn(&lm9_opencode_kit::model::ModelRef, &lm9_opencode_kit::model::ModelRef) -> Option<Option<String>>,
 ) -> El {
     let pair = [Some(n), alongside];
     let agent = pair.iter().flatten().find_map(|x| match &x.kind {
@@ -708,7 +708,7 @@ fn switched_divider_inner(
         NoticeKind::Model { model, previous } => Some((model.as_ref(), previous.as_deref())),
         _ => None,
     });
-    let lead = agent.map(|a| opencode_i18n::t!("ui.timeline.notice.agentSwitched", agent = capitalize(a)));
+    let lead = agent.map(|a| lm9_opencode_i18n::t!("ui.timeline.notice.agentSwitched", agent = capitalize(a)));
     let dot = |key: &'static str| rune::el().key(key).size(2.25, 2.25).radius(2.0).fill(p.faint);
     let Some((model, own_previous)) = model else {
         let words = text(lead.unwrap_or_default()).key("label").font(UI).color(p.faint);
@@ -735,20 +735,20 @@ fn switched_divider_inner(
         };
         let (label, variant) = if variant_only {
             let label = if is_default_effort(&model.variant) {
-                Cow::Borrowed(opencode_i18n::t!("rune.notice.effortDefault"))
+                Cow::Borrowed(lm9_opencode_i18n::t!("rune.notice.effortDefault"))
             } else {
-                Cow::Owned(opencode_i18n::t!("rune.notice.effortSwitched", effort = effort_label(&model.variant)))
+                Cow::Owned(lm9_opencode_i18n::t!("rune.notice.effortSwitched", effort = effort_label(&model.variant)))
             };
             (label, None)
         } else if let Some(speed) = speed_switch {
             let label = match speed {
-                Some(id) => Cow::Owned(opencode_i18n::t!("ui.sessionTimeline.notice.speedSwitched", speed = id)),
-                None => Cow::Borrowed(opencode_i18n::t!("ui.sessionTimeline.notice.speedStandard")),
+                Some(id) => Cow::Owned(lm9_opencode_i18n::t!("ui.sessionTimeline.notice.speedSwitched", speed = id)),
+                None => Cow::Borrowed(lm9_opencode_i18n::t!("ui.sessionTimeline.notice.speedStandard")),
             };
             (label, None)
         } else {
             (
-                Cow::Owned(opencode_i18n::t!("ui.sessionTimeline.notice.modelSwitched", model = model_name(model))),
+                Cow::Owned(lm9_opencode_i18n::t!("ui.sessionTimeline.notice.modelSwitched", model = model_name(model))),
                 Some(model.variant.as_str()).filter(|v| !v.is_empty() && *v != "default"),
             )
         };
@@ -766,7 +766,7 @@ fn switched_divider_inner(
 }
 
 /// Renders an agent switch, model switch, or paired agent + model switch as a single separator
-/// (`timeline-next/row.tsx:894-955`, `separator.tsx:34-43`, `opencode#67519`).
+/// (`timeline-next/row.tsx:894-955`, `separator.tsx:34-43`, `lm9-opencode#67519`).
 #[inline]
 fn switched_divider<S: TimelineHost>(
     s: &S,

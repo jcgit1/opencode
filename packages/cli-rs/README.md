@@ -1,12 +1,12 @@
-# OpenCode native CLI
+# LM9 OpenCode native CLI
 
-The OpenCode CLI and TUI in Rust, built on OpenTUI's Rust crates. It is a client of the TypeScript `opencode`
-server and talks to it over HTTP. Its binary is `opencode-native`, and it does not ship yet.
+The LM9 OpenCode CLI and TUI in Rust, built on OpenTUI's Rust crates. It is a client of the TypeScript `lm9-opencode`
+server and talks to it over HTTP. Its binary is `lm9-opencode-native`, and it does not ship yet.
 
 ## Build and run
 
 ```sh
-bun run --cwd packages/cli-rs cargo build --release --bin opencode-native
+bun run --cwd packages/cli-rs cargo build --release --bin lm9-opencode-native
 ```
 
 Always run cargo through `bun run cargo`: it installs OpenTUI's native library first, and cargo reads
@@ -17,7 +17,7 @@ session there.
 
 ## Server
 
-The client runs the server from `OPENCODE_TS_BIN`, else the `opencode` beside its own executable, else `opencode` on
+The client runs the server from `LM9_OPENCODE_TS_BIN`, else the `lm9-opencode` beside its own executable, else `lm9-opencode` on
 `PATH`. It shares sessions, the background service, and `cli.json` with the TypeScript client.
 
 ## Editor

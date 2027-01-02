@@ -88,7 +88,7 @@ impl Ramp {
                     crest.l = endpoint;
                 }
                 // Themes such as `system` place `text.muted` almost on top of `text.base` (e.g. ΔL ≈ 0.03 vs 0.35 in
-                // the built-in `opencode` theme). Widen toward the 4.5:1 WCAG floor first, then toward `endpoint`, so
+                // the built-in `lm9-opencode` theme). Widen toward the 4.5:1 WCAG floor first, then toward `endpoint`, so
                 // the 3×3 mark and Quiet Ink label keep the workshop's contrast without altering themes with wide spans.
                 let bg_l = to_oklch(background).l;
                 let travel = (crest.l - base.l) * direction;
@@ -138,7 +138,7 @@ mod tests {
         assert!(widened.crest.l - widened.base.l >= 0.30 - 1e-6);
         assert!(contrast(widened.at(0.0), bg) >= MIN_CONTRAST);
 
-        // Wide opencode dark theme stays untouched.
+        // Wide lm9-opencode dark theme stays untouched.
         let dark_bg = Color::rgb(16, 16, 20);
         let wide_ink = Color::rgb(238, 238, 238);
         let wide_text = Color::rgb(138, 138, 138);

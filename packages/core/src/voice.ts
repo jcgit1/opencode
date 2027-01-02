@@ -1,6 +1,6 @@
 export * as Voice from "./voice.js"
 
-import { Secret, type AIError } from "@opencode/ai/effect"
+import { Secret, type AIError } from "@lm9opencode/ai/effect"
 import {
   Realtime,
   type RealtimeAuth,
@@ -9,8 +9,8 @@ import {
   type RealtimeTransport,
   type RealtimeTransportInput,
   type RealtimeTransportType,
-} from "@opencode/ai/experimental"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
+} from "@lm9opencode/ai/experimental"
+import { makeLocationNode } from "@lm9opencode/util/effect/app-node"
 import { Context, Effect, Layer, Schema } from "effect"
 import { HttpClient } from "effect/http"
 import { Credential } from "./credential.js"
@@ -55,7 +55,7 @@ export interface Interface {
   readonly session: (input: SessionInput) => Effect.Effect<RealtimeTransport, Error>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Voice") {}
+export class Service extends Context.Service<Service, Interface>()("@lm9opencode/Voice") {}
 
 export const layer = Layer.effect(
   Service,
@@ -268,7 +268,7 @@ export const node = makeLocationNode({
 })
 
 /** OpenCode hosts GPT-Live on its OpenAI account, billed to the workspace whose credential starts a session. */
-const openCodeLive = { provider: "opencode" } as const
+const openCodeLive = { provider: "lm9-opencode" } as const
 
 const configuredBaseURL = (model: Model.Info | undefined) => {
   const value = model?.settings?.baseURL
@@ -339,7 +339,7 @@ const sessionAccess = (
 }
 
 const missingLiveKeyMessage =
-  "GPT-Live needs an OpenAI API key (a stored key or OPENAI_API_KEY) or an OpenCode Console connection on the server. ChatGPT sign-in can't start voice sessions."
+  "GPT-Live needs an OpenAI API key (a stored key or OPENAI_API_KEY) or an LM9 OpenCode Console connection on the server. ChatGPT sign-in can't start voice sessions."
 
 const missingKeyMessage = {
   openai:

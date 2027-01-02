@@ -4,8 +4,8 @@
 
 #![deny(unsafe_code)]
 
-use opencode_i18n::t;
-use opencode_kernel::AppEnv;
+use lm9_opencode_i18n::t;
+use lm9_opencode_kernel::AppEnv;
 use rune::lazy::{LazyError, LazyView};
 use rune::split::SplitError;
 use rune::{Cx, El, Tx, col, el, row, text};

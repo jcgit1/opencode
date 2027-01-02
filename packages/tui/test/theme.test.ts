@@ -7,7 +7,7 @@ import { discoverThemes } from "../src/theme/discovery"
 import { configDirectories } from "../src/util/config-directories"
 import { terminalMode } from "../src/theme/system"
 import opencodeSource from "../src/theme/assets/opencode.json" with { type: "json" }
-import type { ThemeV1Json } from "@opencode/theme/tui/v1"
+import type { ThemeV1Json } from "@lm9opencode/theme/tui/v1"
 import { tmpdir } from "./fixture/fixture"
 
 const opencodeV1 = opencodeSource as ThemeV1Json
@@ -17,12 +17,12 @@ test("rejects unrecognized theme structures", () => {
   expect(() => parseTheme({ version: 3 })).toThrow("Invalid theme")
 })
 
-test("registers opencode as a native V2 theme", () => {
+test("registers lm9-opencode as a native V2 theme", () => {
   expect(allThemes().opencode).toBe(getOpenCodeTheme())
   expect(parseTheme(getOpenCodeClassicTheme()).base).toBeDefined()
 })
 
-test("keeps the experimental opencode2 theme out of the global theme list", () => {
+test("keeps the experimental lm9-opencode2 theme out of the global theme list", () => {
   expect(allThemes().opencode2).toBeUndefined()
   expect(hasTheme("opencode2")).toBe(false)
 })
@@ -77,7 +77,7 @@ test("replacement sources receive independent parse caches", () => {
 
 test("hasTheme checks theme presence", () => {
   expect(hasTheme("missing-theme")).toBe(false)
-  expect(hasTheme("opencode")).toBe(true)
+  expect(hasTheme("lm9-opencode")).toBe(true)
 })
 
 test("resolveTheme rejects circular color refs", () => {

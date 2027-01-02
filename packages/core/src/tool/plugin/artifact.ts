@@ -1,9 +1,9 @@
 export * as ArtifactTools from "./artifact.js"
 
-import { ToolFailure } from "@opencode/ai/effect"
-import type { Context } from "@opencode/plugin/effect/plugin"
-import { optional } from "@opencode/schema/schema"
-import { FSUtil } from "@opencode/util/fs-util"
+import { ToolFailure } from "@lm9opencode/ai/effect"
+import type { Context } from "@lm9opencode/plugin/effect/plugin"
+import { optional } from "@lm9opencode/schema/schema"
+import { FSUtil } from "@lm9opencode/util/fs-util"
 import path from "path"
 import { Effect, Schema, Stream } from "effect"
 import { Artifact } from "../../artifact.js"
@@ -70,7 +70,7 @@ const DeleteToolOutput = Schema.Struct({
 })
 
 export const Plugin = {
-  id: "opencode.tool.artifact",
+  id: "lm9-opencode.tool.artifact",
   effect: Effect.fn("ArtifactTools.Plugin")(function* (ctx: Context) {
     const artifacts = yield* Artifact.Service
     const access = yield* FileAccess.Service
@@ -217,7 +217,7 @@ export const Plugin = {
           description: promptSnapshot.text,
           input: CreateToolInput,
           output: PublishToolOutput,
-          options: { namespace: "opencode", codemode: true },
+          options: { namespace: "lm9-opencode", codemode: true },
           execute: (input, context) =>
             source(input, context)
               .pipe(
@@ -250,7 +250,7 @@ export const Plugin = {
             "Read an artifact's metadata and file contents so you can inspect or update it. Binary files and text past 64 KiB a file or 256 KiB in all are listed in omitted with their byte size instead.",
           input: ReadToolInput,
           output: Artifact.Content,
-          options: { namespace: "opencode", codemode: { idempotent: true } },
+          options: { namespace: "lm9-opencode", codemode: { idempotent: true } },
           execute: (input) =>
             artifacts.get(input.id).pipe(
               Effect.map((content) => {
@@ -272,7 +272,7 @@ export const Plugin = {
             "Replace an existing artifact's files at the same ID and URL. Files a read listed in omitted are kept unless you send that path, and can be overwritten but not deleted; text files you were shown and leave out are removed. A directory is the whole artifact, so a file it no longer has is removed.",
           input: UpdateToolInput,
           output: PublishToolOutput,
-          options: { namespace: "opencode", codemode: true },
+          options: { namespace: "lm9-opencode", codemode: true },
           execute: (input, context) =>
             source(input, context)
               .pipe(
@@ -298,7 +298,7 @@ export const Plugin = {
           description: "Delete an artifact and remove its stored copy.",
           input: DeleteToolInput,
           output: DeleteToolOutput,
-          options: { namespace: "opencode", codemode: true },
+          options: { namespace: "lm9-opencode", codemode: true },
           execute: (input) =>
             artifacts.remove(input.id).pipe(
               Effect.map(() => ({

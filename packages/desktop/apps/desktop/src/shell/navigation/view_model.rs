@@ -1,5 +1,5 @@
 //! Pure projection engine for New navigation's Sessions list
-//! (`packages/app/src/shell/navigation/view.ts`, `opencode#67793`).
+//! (`packages/app/src/shell/navigation/view.ts`, `lm9-opencode#67793`).
 
 pub(crate) mod dates;
 mod family;
@@ -8,7 +8,7 @@ mod sections;
 use std::cmp::Ordering;
 use std::rc::Rc;
 
-use opencode_feature_settings::new_navigation::{GroupBy, NavigationSettings};
+use lm9_opencode_feature_settings::new_navigation::{GroupBy, NavigationSettings};
 use rustc_hash::{FxHashMap, FxHashSet, FxHasher};
 
 use super::nav_key_in;
@@ -372,7 +372,7 @@ pub fn project(input: &ViewInput, settings: &NavigationSettings, prev: Option<&L
         GroupBy::Project => {
             struct ProjectBucket {
                 rank: usize,
-                server: Option<opencode_kit::servers::ServerKey>,
+                server: Option<lm9_opencode_kit::servers::ServerKey>,
                 project_id: Option<String>,
                 name: String,
                 list: Vec<usize>,
@@ -457,7 +457,7 @@ pub fn project(input: &ViewInput, settings: &NavigationSettings, prev: Option<&L
             }
         }
         GroupBy::Date => {
-            let section_of = date_sectioner(input.now, opencode_i18n::date::week_start());
+            let section_of = date_sectioner(input.now, lm9_opencode_i18n::date::week_start());
             let mut lists: [Vec<usize>; 6] = Default::default();
             for idx in body_sessions {
                 lists[section_of(input.sessions[idx].activity) as usize].push(idx);
@@ -737,7 +737,7 @@ pub(super) fn try_patch_drafts(prev_list: &ListView, next_drafts: &[NavDraft]) -
 }
 
 /// The newest `SUBAGENT_LIMIT` children, plus any that must show, preserving order
-/// (`capChildren`, `packages/app/src/shell/navigation/view.ts`, `opencode#68891`).
+/// (`capChildren`, `packages/app/src/shell/navigation/view.ts`, `lm9-opencode#68891`).
 fn cap_children(children: &[usize], must: impl Fn(usize) -> bool) -> Vec<usize> {
     if children.len() <= SUBAGENT_LIMIT {
         return children.to_vec();

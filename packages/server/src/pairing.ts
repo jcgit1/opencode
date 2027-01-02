@@ -1,7 +1,7 @@
 export * as ServerPairing from "./pairing"
 
 import { Cache, Clock, Context, Duration, Effect, Layer } from "effect"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
+import { makeGlobalNode } from "@lm9opencode/util/effect/app-node"
 import { createHash, randomBytes } from "node:crypto"
 
 export const TTL = Duration.minutes(5)
@@ -14,7 +14,7 @@ const TTL_MS = Duration.toMillis(TTL)
 const TTL_SECONDS = Duration.toSeconds(TTL)
 const JUST_REDEEMED_TTL_MS = Duration.toMillis(JUST_REDEEMED_TTL)
 const TERMINAL_STATUS_TTL_MS = Duration.toMillis(TERMINAL_STATUS_TTL)
-const CODE_HASH_DOMAIN = "opencode-pair.v1.code-hash"
+const CODE_HASH_DOMAIN = "lm9-opencode-pair.v1.code-hash"
 
 /** Canonical LF-terminated BIP-39 English wordlist SHA-256 hex digest. */
 export const BIP39_WORDLIST_SHA256 = "2f5eed53a4727b4bf8880d8f3f199efc90e58503646d9ff8eff3a2ed3b24dbda"
@@ -421,7 +421,7 @@ export interface Interface {
   readonly missCount: () => Effect.Effect<number>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/ServerPairing") {}
+export class Service extends Context.Service<Service, Interface>()("@lm9opencode/ServerPairing") {}
 
 interface ActiveInvitation {
   readonly id: string

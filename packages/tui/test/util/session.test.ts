@@ -1,4 +1,4 @@
-import type { JobInfo, SessionMessageInfo } from "@opencode/client"
+import type { JobInfo, SessionMessageInfo } from "@lm9opencode/client"
 import { describe, expect, test } from "bun:test"
 import { jobLabel, jobProgress, listedJobs, sessionFamily, ownedJobs, scriptLabel } from "../../src/util/session"
 

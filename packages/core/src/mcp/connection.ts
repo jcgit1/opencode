@@ -1,7 +1,7 @@
 export * as McpConnection from "./connection.js"
 
 import type { AuthProvider } from "@modelcontextprotocol/client"
-import type { Mcp } from "@opencode/schema/mcp"
+import type { Mcp } from "@lm9opencode/schema/mcp"
 import { absurd, Cause, Effect, Exit, Result, Scope } from "effect"
 import { FetchHttpClient } from "effect/http"
 import { Environment } from "../environment/index.js"

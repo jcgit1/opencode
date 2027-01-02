@@ -1,9 +1,9 @@
 ---
 title: "Introduction"
-description: "Installez OpenCode, l’agent de code open source, sous forme de CLI, d’application Desktop, d’application web ou d’image Docker, puis connectez un fournisseur de modèles."
+description: "Installez LM9 OpenCode, l’agent de code open source, sous forme de CLI, d’application Desktop, d’application web ou d’image Docker, puis connectez un fournisseur de modèles."
 ---
 
-OpenCode est un agent de code open source, disponible dans le terminal, dans une application Desktop ou dans une application web.
+LM9 OpenCode est un agent de code open source, disponible dans le terminal, dans une application Desktop ou dans une application web.
 
 
 ## CLI
@@ -14,17 +14,17 @@ OpenCode est un agent de code open source, disponible dans le terminal, dans une
   tabs={[
     { label: "curl", code: "curl -fsSL https://opencode.ai/v2/install | bash" },
     { label: "homebrew", code: "brew install anomalyco/tap/opencode-v2" },
-    { label: "npm", code: "npm install -g @opencode/cli" },
-    { label: "bun", code: "bun install -g --trust @opencode/cli" },
-    { label: "pnpm", code: "pnpm add -g --allow-build=@opencode/cli @opencode/cli" },
-    { label: "yarn", code: "yarn global add @opencode/cli" },
-    { label: "vite+", code: "vp install -g @opencode/cli" },
-    { label: "aur", code: "paru -S opencode-beta" },
-    { label: "mise", code: "mise use -g opencode" },
+    { label: "npm", code: "npm install -g @lm9opencode/cli" },
+    { label: "bun", code: "bun install -g --trust @lm9opencode/cli" },
+    { label: "pnpm", code: "pnpm add -g --allow-build=@lm9opencode/cli @lm9opencode/cli" },
+    { label: "yarn", code: "yarn global add @lm9opencode/cli" },
+    { label: "vite+", code: "vp install -g @lm9opencode/cli" },
+    { label: "aur", code: "paru -S lm9-opencode-beta" },
+    { label: "mise", code: "mise use -g lm9-opencode" },
   ]}
 />
 
-Le paquet npm utilise un script postinstall pour sélectionner le binaire natif `opencode` adapté à votre plateforme. Les commandes Bun et pnpm autorisent explicitement le script requis ; Vite+ ne nécessite aucune option supplémentaire. La commande mise nécessite la version 2026.10.9 ou une version ultérieure de mise ; les versions antérieures installent OpenCode 1.
+Le paquet npm utilise un script postinstall pour sélectionner le binaire natif `lm9-opencode` adapté à votre plateforme. Les commandes Bun et pnpm autorisent explicitement le script requis ; Vite+ ne nécessite aucune option supplémentaire. La commande mise nécessite la version 2026.10.9 ou une version ultérieure de mise ; les versions antérieures installent LM9 OpenCode 1.
 
 Les gestionnaires de paquets Windows ne sont pas pris en charge.
 
@@ -38,7 +38,7 @@ Téléchargez un binaire CLI autonome pour votre plateforme.
 
 ## Desktop
 
-Téléchargez la dernière version d’OpenCode Desktop pour votre plateforme.
+Téléchargez la dernière version d’LM9 OpenCode Desktop pour votre plateforme.
 
 - **macOS :** [Apple silicon](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-mac-arm64.dmg) · [Intel](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-mac-x64.dmg)
 - **Windows :** [x64](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-win-x64.exe) · [ARM64](https://opencode.ai/update/api/latest/desktop/opencode/opencode-desktop-win-arm64.exe)
@@ -49,10 +49,10 @@ Téléchargez la dernière version d’OpenCode Desktop pour votre plateforme.
 
 ## Web
 
-Accédez à l’interface web d’OpenCode avec la commande `opencode pair`.
+Accédez à l’interface web d’LM9 OpenCode avec la commande `lm9-opencode pair`.
 
 ```bash
-$ opencode pair
+$ lm9-opencode pair
 
   Open a link to connect. Links work once and expire in 5 minutes.
 
@@ -67,27 +67,27 @@ Les images Docker utilisent des tags de version, par exemple `ghcr.io/anomalyco/
 
 ## Connexion
 
-OpenCode prend en charge nativement de nombreux fournisseurs de LLM. Vous pouvez vous y
+LM9 OpenCode prend en charge nativement de nombreux fournisseurs de LLM. Vous pouvez vous y
 connecter directement [dans le TUI](/cli/providers) avec `/connect`.
 
 Consultez [Fournisseurs](/providers) pour configurer des fournisseurs personnalisés.
 
 Pour accéder facilement aux meilleurs modèles de code, essayez
-[OpenCode Console](/console).
+[LM9 OpenCode Console](/console).
 
-Vous pouvez aussi essayer [OpenCode Go](/console/go), un abonnement à 10 $/mois
+Vous pouvez aussi essayer [LM9 OpenCode Go](/console/go), un abonnement à 10 $/mois
 qui vous donne accès aux meilleurs modèles de code.
 
 ---
 
 ## Personnalisation
 
-Personnalisez OpenCode en modifiant le fichier de configuration ([OpenCode config](/config)), en [chargeant des plugins](/plugins), en [connectant des serveurs MCP](/mcp-servers) ou en [créant des commandes](/commands). Pour les thèmes et les raccourcis clavier du terminal, consultez les [réglages du CLI](/cli/config).
+Personnalisez LM9 OpenCode en modifiant le fichier de configuration ([LM9 OpenCode config](/config)), en [chargeant des plugins](/plugins), en [connectant des serveurs MCP](/mcp-servers) ou en [créant des commandes](/commands). Pour les thèmes et les raccourcis clavier du terminal, consultez les [réglages du CLI](/cli/config).
 
 ---
 
 ## Apprentissage
 
-Si vous cherchez une formation approfondie sur OpenCode, Boot.dev a consulté notre équipe pour créer son excellent cours [AI Coding with
-OpenCode](https://www.boot.dev/courses/learn-ai-coding). Tous les contenus écrits et les vidéos sont gratuits,
+Si vous cherchez une formation approfondie sur LM9 OpenCode, Boot.dev a consulté notre équipe pour créer son excellent cours [AI Coding with
+LM9 OpenCode](https://www.boot.dev/courses/learn-ai-coding). Tous les contenus écrits et les vidéos sont gratuits,
 mais certaines fonctionnalités interactives peuvent être payantes.

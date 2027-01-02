@@ -1,11 +1,11 @@
 import { expect } from "bun:test"
-import { AIHttpClient } from "@opencode/core/effect/app-node-platform"
-import { Credential } from "@opencode/core/credential"
-import { Integration } from "@opencode/core/integration"
-import { Model } from "@opencode/core/model"
-import { ModelsDev } from "@opencode/core/models-dev"
-import { Provider } from "@opencode/core/provider"
-import { Voice } from "@opencode/core/voice"
+import { AIHttpClient } from "@lm9opencode/core/effect/app-node-platform"
+import { Credential } from "@lm9opencode/core/credential"
+import { Integration } from "@lm9opencode/core/integration"
+import { Model } from "@lm9opencode/core/model"
+import { ModelsDev } from "@lm9opencode/core/models-dev"
+import { Provider } from "@lm9opencode/core/provider"
+import { Voice } from "@lm9opencode/core/voice"
 import { Effect, Layer } from "effect"
 import { HttpClient, type HttpClientRequest, HttpClientResponse } from "effect/http"
 import { TestClock } from "effect/testing"
@@ -25,7 +25,7 @@ const keys: Record<string, string> = {
   stored: "sk-stored",
   XAI_API_KEY: "xai-env-key",
   GEMINI_API_KEY: "gemini-env-key",
-  OPENCODE_API_KEY: "opencode-env-key",
+  LM9_OPENCODE_API_KEY: "lm9-opencode-env-key",
 }
 
 // A ChatGPT sign-in can't start voice sessions, so resolving one fails the test; an OpenCode Console sign-in can.
@@ -67,7 +67,7 @@ const modelsDev = Layer.mock(ModelsDev.Service, {
           id: Provider.ID.make(id),
           name: id,
           activation: "auto" as const,
-          package: "@opencode/ai/providers/openai",
+          package: "@lm9opencode/ai/providers/openai",
         },
         models: [],
         voices,
@@ -91,7 +91,7 @@ const onModels = [
   realtime("openai", "gpt-realtime-2.1", "GPT-Realtime-2.1"),
   realtime("xai", "grok-voice-3.0", "Grok Voice 3.0"),
   realtime("google", "gemini-3.8-live", "Gemini 3.8 Live"),
-  realtime("opencode", "gpt-live-1", "GPT-Live 1", "https://opencode.ai/inference/openai/v1"),
+  realtime("lm9-opencode", "gpt-live-1", "GPT-Live 1", "https://opencode.ai/inference/openai/v1"),
 ]
 
 const mockModels = (models: readonly Model.Info[] = onModels) =>
@@ -209,14 +209,14 @@ it.effect("uses the first key or env connection Integration lists and never a Ch
 )
 
 it.effect(
-  "starts GPT-Live on OpenCode's hosted endpoint with an OpenCode Console connection only without an OpenAI key",
+  "starts GPT-Live on LM9 OpenCode's hosted endpoint with an LM9 OpenCode Console connection only without an OpenAI key",
   () =>
     Effect.gen(function* () {
       const requests: HttpClientRequest.HttpClientRequest[] = []
       const opencode = { opencode: [credential("console", "oauth")] }
 
       yield* start("gpt-live-1", { openai: [credential("chatgpt", "oauth")], ...opencode }, requests)
-      yield* start("gpt-live-1", { opencode: [{ type: "env", name: "OPENCODE_API_KEY" }] }, requests)
+      yield* start("gpt-live-1", { opencode: [{ type: "env", name: "LM9_OPENCODE_API_KEY" }] }, requests)
       yield* start("gpt-live-1", { openai: [credential("active", "key")], ...opencode }, requests)
       expect(
         requests.map((req): (string | undefined)[] => [
@@ -226,7 +226,7 @@ it.effect(
         ]),
       ).toEqual([
         ["https://opencode.ai/inference/openai/v1/live/sessions", "Bearer console-access", "wrk_console"],
-        ["https://opencode.ai/inference/openai/v1/live/sessions", "Bearer opencode-env-key", undefined],
+        ["https://opencode.ai/inference/openai/v1/live/sessions", "Bearer lm9-opencode-env-key", undefined],
         ["https://api.openai.com/v1/live/sessions", "Bearer sk-active", undefined],
       ])
 
@@ -339,7 +339,7 @@ it.effect("lists voice models with availability and default without resolving cr
       yield* summary({ openai: [credential("chatgpt", "oauth")], opencode: [credential("console", "oauth")] }),
     ).toEqual({
       models: [
-        ["gpt-live-1", "opencode", true],
+        ["gpt-live-1", "lm9-opencode", true],
         ["gpt-realtime-2.1", "openai", false],
         ["grok-voice-3.0", "xai", false],
         ["gemini-3.8-live", "google", false],
@@ -364,17 +364,17 @@ it.effect("offers hosted GPT-Live only while its config leaves it on, at the URL
   Effect.gen(function* () {
     const requests: HttpClientRequest.HttpClientRequest[] = []
     const opencode = { opencode: [credential("console", "oauth")] }
-    const others = onModels.filter((model) => model.providerID !== "opencode")
+    const others = onModels.filter((model) => model.providerID !== "lm9-opencode")
     const list = (models: readonly Model.Info[]) =>
       Effect.flatMap(Voice.Service, (voice) => voice.models()).pipe(
-        Effect.map((result) => result.models.filter((item) => item.provider === "opencode").map((item) => item.model)),
+        Effect.map((result) => result.models.filter((item) => item.provider === "lm9-opencode").map((item) => item.model)),
         Effect.provide(
           Voice.layer.pipe(
             Layer.provide(
               Layer.mergeAll(
                 modelsDev,
                 mockModels(models),
-                mockIntegration((id) => (id === "opencode" ? opencode.opencode : [])),
+                mockIntegration((id) => (id === "lm9-opencode" ? opencode.opencode : [])),
                 Layer.succeed(
                   AIHttpClient,
                   HttpClient.make(() => Effect.die("Unexpected HTTP request")),
@@ -390,7 +390,7 @@ it.effect("offers hosted GPT-Live only while its config leaves it on, at the URL
     const off = yield* start("gpt-live-1", opencode, requests, others).pipe(Effect.flip)
     expect(off).toMatchObject({ _tag: "Voice.InvalidRequestError" })
 
-    const dev = realtime("opencode", "gpt-live-1", "GPT-Live 1", "https://console.dev.example/inference/openai/v1")
+    const dev = realtime("lm9-opencode", "gpt-live-1", "GPT-Live 1", "https://console.dev.example/inference/openai/v1")
     expect(yield* list([...others, dev])).toEqual(["gpt-live-1"])
     yield* start("gpt-live-1", opencode, requests, [...others, dev])
     expect(requests.map((req) => req.url)).toEqual(["https://console.dev.example/inference/openai/v1/live/sessions"])
@@ -537,7 +537,7 @@ it.effect("offers and connects custom gateway and keyless local realtime models"
 
     // OAuth credentials must never be forwarded under `auth: "direct"`.
     const oauthDirectModel: Model.Info = {
-      ...Model.Info.default(Provider.ID.make("opencode"), Model.ID.make("gpt-live-1")),
+      ...Model.Info.default(Provider.ID.make("lm9-opencode"), Model.ID.make("gpt-live-1")),
       type: "realtime",
       name: "GPT-Live 1",
       realtime: { protocol: "openai-live", transports: ["webrtc"], auth: "direct" },
@@ -600,11 +600,11 @@ it.effect("forwards configured baseURL and headers for built-in voice providers"
   }),
 )
 
-it.effect("does not let a local OpenAI key shadow OpenCode Console realtime models", () =>
+it.effect("does not let a local OpenAI key shadow LM9 OpenCode Console realtime models", () =>
   Effect.gen(function* () {
     const requests: HttpClientRequest.HttpClientRequest[] = []
     const consoleLive: Model.Info = {
-      ...Model.Info.default(Provider.ID.make("opencode"), Model.ID.make("gpt-live-1.1")),
+      ...Model.Info.default(Provider.ID.make("lm9-opencode"), Model.ID.make("gpt-live-1.1")),
       type: "realtime",
       name: "Console GPT-Live 1.1",
       realtime: { protocol: "openai-live", transports: ["webrtc"] },
@@ -644,10 +644,10 @@ it.effect("does not let a local OpenAI key shadow OpenCode Console realtime mode
         .filter((item) => item.engine === "openai-live")
         .map((item) => [item.model, item.provider, item.available]),
     ).toEqual([
-      ["opencode/gpt-live-1.1", "opencode", true],
+      ["opencode/gpt-live-1.1", "lm9-opencode", true],
       ["gpt-live-1.1", "openai", true],
       ["gpt-live-1", "openai", true],
-      ["opencode/gpt-live-1", "opencode", true],
+      ["opencode/gpt-live-1", "lm9-opencode", true],
     ])
 
     // Console's configured realtime model connects using Console OAuth and org header even when OpenAI key is set.

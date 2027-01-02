@@ -12,10 +12,10 @@ use std::ops::Deref;
 use std::sync::Arc;
 use std::time::Duration;
 
-use opencode_kernel::{CommandEntry, EscapeLayer, KernelBuilder, Slot};
-use opencode_ui::focus::FocusExt;
-use opencode_ui::glass::{self, GlassGuard, GlassScope, GlassTier, HudSurface};
-use opencode_ui::palette::{Elevate as _, Pal, PalGuard};
+use lm9_opencode_kernel::{CommandEntry, EscapeLayer, KernelBuilder, Slot};
+use lm9_opencode_ui::focus::FocusExt;
+use lm9_opencode_ui::glass::{self, GlassGuard, GlassScope, GlassTier, HudSurface};
+use lm9_opencode_ui::palette::{Elevate as _, Pal, PalGuard};
 use rune::{Cx, El, Spring, SpringPair, Tracked, Transition, Tx, el, icon, row};
 use session_view::TimelineHost as _;
 
@@ -38,7 +38,7 @@ pub(crate) fn register(builder: &mut KernelBuilder<App>) {
     builder.add_command(
         CommandEntry::<App>::from_key(
             "panel.focus",
-            opencode_i18n::key!("rune.focus.toggle"),
+            lm9_opencode_i18n::key!("rune.focus.toggle"),
             crate::commands::order::FOCUS_TOGGLE,
             toggle,
         )
@@ -49,7 +49,7 @@ pub(crate) fn register(builder: &mut KernelBuilder<App>) {
     builder.add_command(
         CommandEntry::<App>::from_key(
             "panel.focus.overlay",
-            opencode_i18n::key!("rune.focus.toggleStream"),
+            lm9_opencode_i18n::key!("rune.focus.toggleStream"),
             crate::commands::order::FOCUS_OVERLAY_TOGGLE,
             |s, tx| {
                 dispatch(s, Event::ToggleExpanded, tx);
@@ -62,7 +62,7 @@ pub(crate) fn register(builder: &mut KernelBuilder<App>) {
     builder.add_command(
         CommandEntry::<App>::from_key(
             "panel.chatOnly",
-            opencode_i18n::key!("rune.panel.chatOnly"),
+            lm9_opencode_i18n::key!("rune.panel.chatOnly"),
             crate::commands::order::PANEL_CHAT_ONLY,
             |s, tx| set_panel_layout(s, PanelLayout::Closed, tx),
         )
@@ -73,7 +73,7 @@ pub(crate) fn register(builder: &mut KernelBuilder<App>) {
     builder.add_command(
         CommandEntry::<App>::from_key(
             "panel.split",
-            opencode_i18n::key!("rune.panel.split"),
+            lm9_opencode_i18n::key!("rune.panel.split"),
             crate::commands::order::PANEL_SPLIT,
             |s, tx| set_panel_layout(s, PanelLayout::Split, tx),
         )
@@ -84,7 +84,7 @@ pub(crate) fn register(builder: &mut KernelBuilder<App>) {
     builder.add_command(
         CommandEntry::<App>::from_key(
             "panel.full",
-            opencode_i18n::key!("rune.panel.full"),
+            lm9_opencode_i18n::key!("rune.panel.full"),
             crate::commands::order::PANEL_FULL,
             |s, tx| set_panel_layout(s, PanelLayout::Expanded, tx),
         )
@@ -124,7 +124,7 @@ pub(crate) fn register(builder: &mut KernelBuilder<App>) {
 
 fn poll(s: &mut App, now: f64, tx: &mut Tx) -> bool {
     let full_panel = Tracked::untracked(&s.settings).full_panel();
-    opencode_ui::keymap::set_panel_layout_enabled(full_panel);
+    lm9_opencode_ui::keymap::set_panel_layout_enabled(full_panel);
     let aim_closed = poll_tray_aim(s, now, tx);
     if !full_panel
         && s.kernel.slots.try_untracked(&FOCUS_MODE).is_some_and(FocusState::is_active)
@@ -447,11 +447,11 @@ fn set_panel_layout_inner(s: &mut App, target: PanelLayout, from_toggle: bool, t
 /// Wraps the unpinned 28×28 `side-toggle` in a fixed-size pinned container so hovering reveals a
 /// trailing-aligned 3-icon layout picker (`Chat only`, `Split view`, `Full panel`) beneath it.
 pub(crate) fn wrap_side_toggle(s: &App, p: &Pal, cx: &Cx<App>, toggle: El, top: f32, right: f32, resizing: bool) -> El {
-    let sw = opencode_ui::style::settled_software();
+    let sw = lm9_opencode_ui::style::settled_software();
     let snap = sw || resizing;
     let apply_motion = |node: El| if snap { node.motion(Spring::NONE).instant_changes() } else { node.motion(crate::panels::view::SIDE_SPRING) };
     let full_panel = s.settings.full_panel();
-    opencode_ui::keymap::set_panel_layout_enabled(full_panel);
+    lm9_opencode_ui::keymap::set_panel_layout_enabled(full_panel);
     if !full_panel {
         return apply_motion(toggle.pin(None, Some(top), Some(right), None));
     }
@@ -492,7 +492,7 @@ pub(crate) fn wrap_side_toggle(s: &App, p: &Pal, cx: &Cx<App>, toggle: El, top: 
         let pill = if glass::is_active() {
             glass::apply(pill, GlassTier::Menu)
         } else {
-            pill.fill(opencode_ui::style::composer_fill(tp))
+            pill.fill(lm9_opencode_ui::style::composer_fill(tp))
                 .box_shadow(Pal::ring_out(tp.bg_base))
                 .elevate(tp.floating)
         }
@@ -502,9 +502,9 @@ pub(crate) fn wrap_side_toggle(s: &App, p: &Pal, cx: &Cx<App>, toggle: El, top: 
             let _ = step_tray_aim(app, state::AimEvent::TrayLayout(rect));
             tx.live_only();
         })
-        .child(item("panel-layout-closed", PanelLayout::Closed, &crate::panels::view::LAYOUT_RIGHT, opencode_i18n::t!("rune.panel.chatOnly"), Bind::PanelChatOnly, true))
-        .child(item("panel-layout-split", PanelLayout::Split, &crate::panels::view::LAYOUT_RIGHT_FULL, opencode_i18n::t!("rune.panel.split"), Bind::PanelSplit, true))
-        .child(item("panel-layout-full", PanelLayout::Expanded, &crate::panels::view::LAYOUT_FULL, opencode_i18n::t!("rune.panel.full"), Bind::PanelFull, false));
+        .child(item("panel-layout-closed", PanelLayout::Closed, &crate::panels::view::LAYOUT_RIGHT, lm9_opencode_i18n::t!("rune.panel.chatOnly"), Bind::PanelChatOnly, true))
+        .child(item("panel-layout-split", PanelLayout::Split, &crate::panels::view::LAYOUT_RIGHT_FULL, lm9_opencode_i18n::t!("rune.panel.split"), Bind::PanelSplit, true))
+        .child(item("panel-layout-full", PanelLayout::Expanded, &crate::panels::view::LAYOUT_FULL, lm9_opencode_i18n::t!("rune.panel.full"), Bind::PanelFull, false));
         el().key("side-toggle-tray-bridge")
             .pin(None, Some(28.0), Some(0.0), None)
             .pt(6.0)
@@ -611,7 +611,7 @@ fn resolve_hud(s: &App, st: &FocusState, app_dark: bool, forced: bool, reduced_t
         GlassScope {
             surface: HudSurface::Frosted,
             page_dark: panel_dark,
-            fallback_solid: reduced_transparency || opencode_ui::style::settled_software(),
+            fallback_solid: reduced_transparency || lm9_opencode_ui::style::settled_software(),
             dense: false,
         },
         panel_dark,

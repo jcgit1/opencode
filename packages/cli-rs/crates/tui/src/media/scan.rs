@@ -6,11 +6,11 @@
 use std::collections::HashSet;
 
 use futures_util::StreamExt;
-use opencode_api::client::Client;
-use opencode_api::error::Error;
-use opencode_api::generated::{LocationRef, SessionAssetInfo};
-use opencode_store::{AssetStatus, Changes, State, Touched};
-use opencode_tui_ui::prompt_input::attach::data_uri;
+use lm9_opencode_api::client::Client;
+use lm9_opencode_api::error::Error;
+use lm9_opencode_api::generated::{LocationRef, SessionAssetInfo};
+use lm9_opencode_store::{AssetStatus, Changes, State, Touched};
+use lm9_opencode_tui_ui::prompt_input::attach::data_uri;
 use opentui::app::TaskHandle;
 
 use super::model::{self, MediaItem};

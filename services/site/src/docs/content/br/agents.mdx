@@ -35,11 +35,11 @@ Um agente é um perfil de assistente com nome, prompt de sistema, preferência d
 Salve agentes Markdown globalmente para todos os projetos ou dentro de um projeto:
 
 ```text
-~/.config/opencode/agents/<name>.md
+~/.config/lm9-opencode/agents/<name>.md
 .opencode/agents/<name>.md
 ```
 
-Para encontrar os diretórios `.opencode` do projeto, o OpenCode procura a partir do diretório atual até a raiz do sistema de arquivos.
+Para encontrar os diretórios `.opencode` do projeto, o LM9 OpenCode procura a partir do diretório atual até a raiz do sistema de arquivos.
 Um caminho aninhado passa a fazer parte do ID do agente:
 
 ```text
@@ -65,9 +65,9 @@ Os campos de frontmatter da V1 estão obsoletos. Consulte [Arquivos de agente](/
 
 ### JSONC
 
-Defina agentes em `agents` em qualquer [arquivo de configuração do OpenCode](/config):
+Defina agentes em `agents` em qualquer [arquivo de configuração do LM9 OpenCode](/config):
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "agents": {
@@ -87,7 +87,7 @@ Defina agentes em `agents` em qualquer [arquivo de configuração do OpenCode](/
 
 Defina o agente principal usado quando uma sessão não selecionou nenhum:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "default_agent": "writer",
@@ -97,7 +97,7 @@ Defina o agente principal usado quando uma sessão não selecionou nenhum:
 }
 ```
 
-O padrão selecionado precisa existir, estar visível e aceitar uso como principal. Caso contrário, o OpenCode usa `build` e depois o primeiro agente visível que aceita uso como principal. Alterar essa configuração não substitui o agente armazenado em uma sessão existente.
+O padrão selecionado precisa existir, estar visível e aceitar uso como principal. Caso contrário, o LM9 OpenCode usa `build` e depois o primeiro agente visível que aceita uso como principal. Alterar essa configuração não substitui o agente armazenado em uma sessão existente.
 
 ## Modos
 
@@ -136,12 +136,12 @@ do agente pai determinam quais subagentes ele pode iniciar. Cada subagente usa a
 
 ## Agentes integrados
 
-O OpenCode inclui estes agentes visíveis:
+O LM9 OpenCode inclui estes agentes visíveis:
 
 | Agente | Modo | Finalidade |
 | --- | --- | --- |
 | **Build** (`build`) | `primary` | Agente de codificação padrão. Ferramentas e acesso fora do espaço de trabalho são permitidos por padrão; leituras sensíveis de arquivos de ambiente pedem aprovação. |
-| **Plan** (`plan`) | `primary` | Explora e planeja sem editar arquivos normais do projeto. Pode gravar arquivos de plano do OpenCode quando solicitado, e os comandos de shell continuam sujeitos a permissões. |
+| **Plan** (`plan`) | `primary` | Explora e planeja sem editar arquivos normais do projeto. Pode gravar arquivos de plano do LM9 OpenCode quando solicitado, e os comandos de shell continuam sujeitos a permissões. |
 | **General** (`general`) | `subagent` | Cuida de pesquisa e trabalho em várias etapas com acesso amplo a ferramentas, mas não pode iniciar mais subagentes. |
 | **Explore** (`explore`) | `subagent` | Pesquisa e lê código ou fontes da web sem editar arquivos. |
 
@@ -186,7 +186,7 @@ As `permissions` globais valem antes das regras específicas do agente, então r
 
 ### Descrição
 
-`description` explica a finalidade do agente. Adicione-a aos subagentes, porque o OpenCode a mostra ao modelo que escolhe qual agente iniciar:
+`description` explica a finalidade do agente. Adicione-a aos subagentes, porque o LM9 OpenCode a mostra ao modelo que escolhe qual agente iniciar:
 
 ```yaml
 description: Reviews database migrations for safety
@@ -275,7 +275,7 @@ A última regra correspondente vence, então coloque regras amplas antes das exc
 | `webfetch`, `websearch` | Ferramentas da web |
 | `skill` | Carregamento de skills |
 
-Para recursos `read`, `edit` e `external_directory`, o OpenCode expande `~` e `$HOME`:
+Para recursos `read`, `edit` e `external_directory`, o LM9 OpenCode expande `~` e `$HOME`:
 
 ```jsonc
 { "action": "read", "resource": "~/notes/**", "effect": "allow" }
@@ -291,7 +291,7 @@ Recursos de shell continuam como texto bruto do comando e não expandem esses va
 steps: 8
 ```
 
-Na etapa final, o OpenCode remove as ferramentas e pede ao modelo um resumo em texto. Uma nova entrada do usuário restaura a cota de etapas.
+Na etapa final, o LM9 OpenCode remove as ferramentas e pede ao modelo um resumo em texto. Uma nova entrada do usuário restaura a cota de etapas.
 
 ### Oculto
 

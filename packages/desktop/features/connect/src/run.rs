@@ -7,9 +7,9 @@ mod catalog_jobs;
 
 use std::time::Duration;
 
-use opencode_kit::client::Server;
-use opencode_kit::integration::{AttemptStatus, Method, MethodKind};
-use opencode_kit::servers::ServerKey;
+use lm9_opencode_kit::client::Server;
+use lm9_opencode_kit::integration::{AttemptStatus, Method, MethodKind};
+use lm9_opencode_kit::servers::ServerKey;
 use rune::Tx;
 use rune::machine::Attempt;
 use serde_json::Value;
@@ -201,7 +201,7 @@ const _: () = {
 };
 
 pub(crate) fn read_only() -> String {
-    opencode_i18n::t!("rune.jobs.readOnly").to_owned()
+    lm9_opencode_i18n::t!("rune.jobs.readOnly").to_owned()
 }
 
 fn dialog_result(session: u32, provider: String, event: Answer) -> ConnectReply {
@@ -239,9 +239,9 @@ pub async fn execute_request(srv: &Server, request: ConnectRequest) -> ConnectRe
                 MethodKind::Command => srv.command_connect(&provider, dir.as_deref(), &method_id).await.map(|id| Answer::CommandStarted { attempt, id }),
                 MethodKind::External => srv.connect_external(&provider, dir.as_deref(), &method_id, answer.as_ref()).await.map(|()| Answer::ExternalSaved { attempt }),
                 _ => srv.oauth_connect(&provider, dir.as_deref(), &method_id, answer.as_ref()).await.map(|mut auth| {
-                    // Only ask Console to redirect back via `opencode://console/authorized` on
-                    // native builds that actually register the `opencode` URL scheme (not
-                    // dev/beta/local/wasm32, where `opencode://` would hijack into another app).
+                    // Only ask Console to redirect back via `lm9-opencode://console/authorized` on
+                    // native builds that actually register the `lm9-opencode` URL scheme (not
+                    // dev/beta/local/wasm32, where `lm9-opencode://` would hijack into another app).
                     if console && desktop_return && !cfg!(target_arch = "wasm32") {
                         append_console_desktop_params(&mut auth.url, &window_id);
                     }
@@ -347,10 +347,10 @@ pub fn apply_reply_on(host: &mut dyn ConnectHost, reply_server: &ServerKey, repl
             let AccountOpReply { session, attempt, dir, provider_name, account_label, result, .. } = *reply;
             match result {
                 Ok(()) => host.toast_succeed(
-                    opencode_i18n::t!("settings.providers.account.switched.title", provider = provider_name),
-                    opencode_i18n::t!("settings.providers.account.switched.description", account = account_label),
+                    lm9_opencode_i18n::t!("settings.providers.account.switched.title", provider = provider_name),
+                    lm9_opencode_i18n::t!("settings.providers.account.switched.description", account = account_label),
                 ),
-                Err(e) => host.toast_fail(opencode_i18n::t!("common.requestFailed").to_owned(), e),
+                Err(e) => host.toast_fail(lm9_opencode_i18n::t!("common.requestFailed").to_owned(), e),
             }
             settle_account(host, reply_server, dir, session, attempt);
         }
@@ -358,20 +358,20 @@ pub fn apply_reply_on(host: &mut dyn ConnectHost, reply_server: &ServerKey, repl
             let AccountOpReply { session, attempt, dir, provider_name, account_label, last, result } = *reply;
             match result {
                 Ok(()) if last => host.toast_succeed(
-                    opencode_i18n::t!("provider.disconnect.toast.disconnected.title", provider = provider_name),
-                    opencode_i18n::t!("provider.disconnect.toast.disconnected.description", provider = provider_name),
+                    lm9_opencode_i18n::t!("provider.disconnect.toast.disconnected.title", provider = provider_name),
+                    lm9_opencode_i18n::t!("provider.disconnect.toast.disconnected.description", provider = provider_name),
                 ),
                 Ok(()) => host.toast_succeed(
-                    opencode_i18n::t!("settings.providers.account.removed.title", account = account_label),
-                    opencode_i18n::t!("settings.providers.account.removed.description", provider = provider_name),
+                    lm9_opencode_i18n::t!("settings.providers.account.removed.title", account = account_label),
+                    lm9_opencode_i18n::t!("settings.providers.account.removed.description", provider = provider_name),
                 ),
-                Err(e) => host.toast_fail(opencode_i18n::t!("common.requestFailed").to_owned(), e),
+                Err(e) => host.toast_fail(lm9_opencode_i18n::t!("common.requestFailed").to_owned(), e),
             }
             settle_account(host, reply_server, dir, session, attempt);
         }
         ConnectReply::AccountRenamed { dir, result } => {
             if let Err(e) = result {
-                host.toast_fail(opencode_i18n::t!("common.requestFailed").to_owned(), e);
+                host.toast_fail(lm9_opencode_i18n::t!("common.requestFailed").to_owned(), e);
             }
             catalog::sync_catalogs_on(host, reply_server, dir);
         }
@@ -423,10 +423,10 @@ pub(crate) fn run_effect(host: &mut dyn ConnectHost, server: &ServerKey, dir: Op
             let description = if crate::connection_models(host, &provider).is_empty() {
                 String::new()
             } else {
-                opencode_i18n::t!("provider.connect.toast.connected.description", provider = name)
+                lm9_opencode_i18n::t!("provider.connect.toast.connected.description", provider = name)
             };
             host.toast_succeed(
-                opencode_i18n::t!("provider.connect.toast.connected.title", provider = name),
+                lm9_opencode_i18n::t!("provider.connect.toast.connected.title", provider = name),
                 description,
             );
         }
@@ -451,10 +451,10 @@ fn run_account_op(host: &mut dyn ConnectHost, server: &ServerKey, dir: Option<&s
     spawn_server_on(host, server, req);
 }
 
-/// Activates a stored credential outside an open Connect dialog (`opencode#66848`).
+/// Activates a stored credential outside an open Connect dialog (`lm9-opencode#66848`).
 pub(crate) fn activate_account(host: &mut dyn ConnectHost, provider_name: &str, account_id: &str, account_label: &str) {
     if !host.can_write() {
-        host.toast_fail(opencode_i18n::t!("common.requestFailed").to_owned(), opencode_i18n::t!("rune.jobs.readOnly").to_owned());
+        host.toast_fail(lm9_opencode_i18n::t!("common.requestFailed").to_owned(), lm9_opencode_i18n::t!("rune.jobs.readOnly").to_owned());
         return;
     }
     let server = host.server_key();
@@ -482,10 +482,10 @@ fn run_sign_in(host: &mut dyn ConnectHost, server: &ServerKey, dir: Option<&str>
                 return;
             }
             let (window_id, desktop_return) = (host.window_id().to_owned(), host.console_desktop_return());
-            // Match `append_console_desktop_params`: only advertise `opencode-desktop` on native
-            // builds that register `opencode://`, since OpenCode Console offers the return handoff for it.
+            // Match `append_console_desktop_params`: only advertise `lm9-opencode-desktop` on native
+            // builds that register `lm9-opencode://`, since LM9 OpenCode Console offers the return handoff for it.
             if console && desktop_return && !cfg!(target_arch = "wasm32") && method_id == "device" && method.form.iter().any(|f| f.key == "client_id") {
-                answer.get_or_insert_default().insert("client_id".to_owned(), Value::String("opencode-desktop".to_owned()));
+                answer.get_or_insert_default().insert("client_id".to_owned(), Value::String("lm9-opencode-desktop".to_owned()));
             }
             let answer = answer.map(Value::Object);
             spawn_server_on(host, server, ConnectRequest::StartSignIn(Box::new(StartSignInRequest { session, provider, dir, attempt, method_id, kind, answer, window_id, desktop_return })));
@@ -544,7 +544,7 @@ fn start_failed_event(attempt: u32, console: bool, kind: MethodKind, error: Stri
     Answer::StartFailed {
         attempt,
         error: if console && kind == MethodKind::Oauth {
-            opencode_i18n::t!("provider.connect.console.startFailed").into()
+            lm9_opencode_i18n::t!("provider.connect.console.startFailed").into()
         } else {
             error
         },
@@ -554,7 +554,7 @@ fn start_failed_event(attempt: u32, console: bool, kind: MethodKind, error: Stri
 fn submit_result_event(attempt: u32, code: bool, result: Result<(), String>) -> Answer {
     match result {
         Ok(()) => Answer::SubmitSucceeded { attempt },
-        Err(e) if e.is_empty() && code => Answer::SubmitFailed { attempt, error: opencode_i18n::t!("provider.connect.oauth.code.invalid").into() },
+        Err(e) if e.is_empty() && code => Answer::SubmitFailed { attempt, error: lm9_opencode_i18n::t!("provider.connect.oauth.code.invalid").into() },
         Err(error) => Answer::SubmitFailed { attempt, error },
     }
 }
@@ -563,14 +563,14 @@ fn key_method() -> Method {
     Method {
         kind: MethodKind::Key,
         id: None,
-        label: Some(opencode_i18n::t!("provider.connect.method.apiKey").into()),
+        label: Some(lm9_opencode_i18n::t!("provider.connect.method.apiKey").into()),
         form: vec![],
     }
 }
 
-/// Sets `client_id=opencode-desktop` (and `window` when set) on `url`, replacing any existing
+/// Sets `client_id=lm9-opencode-desktop` (and `window` when set) on `url`, replacing any existing
 /// `client_id`, `window`, or legacy `return_window` parameter (such as the sidecar's
-/// `client_id=opencode-cli`) and inserting before any `#fragment`.
+/// `client_id=lm9-opencode-cli`) and inserting before any `#fragment`.
 fn append_console_desktop_params(url: &mut String, window_id: &str) {
     let (base, frag) = match url.split_once('#') {
         Some((b, f)) => (b, Some(f)),
@@ -590,7 +590,7 @@ fn append_console_desktop_params(url: &mut String, window_id: &str) {
         })
         .map(str::to_owned)
         .collect();
-    params.push("client_id=opencode-desktop".to_owned());
+    params.push("client_id=lm9-opencode-desktop".to_owned());
     if !window_id.is_empty() {
         params.push(format!("window={}", encode_query(window_id)));
     }
@@ -653,7 +653,7 @@ async fn poll(srv: &Server, provider: &str, dir: Option<&str>, signin: &Signin, 
             Ok(AttemptStatus::Pending(output)) => Outcome::Pending(output),
             Ok(AttemptStatus::Complete) => Outcome::Complete,
             Ok(AttemptStatus::Failed(message)) => Outcome::Failed(message),
-            Ok(AttemptStatus::Expired) => Outcome::Failed(opencode_i18n::t!("provider.connect.command.expired").into()),
+            Ok(AttemptStatus::Expired) => Outcome::Failed(lm9_opencode_i18n::t!("provider.connect.command.expired").into()),
             Err(e) => Outcome::Failed(e),
         };
     }
@@ -662,9 +662,9 @@ async fn poll(srv: &Server, provider: &str, dir: Option<&str>, signin: &Signin, 
         _ => return Outcome::Failed(String::new()),
     };
     let expired = if console {
-        opencode_i18n::t!("provider.connect.console.expired")
+        lm9_opencode_i18n::t!("provider.connect.console.expired")
     } else {
-        opencode_i18n::t!("provider.connect.oauth.expired")
+        lm9_opencode_i18n::t!("provider.connect.oauth.expired")
     };
     match srv.oauth_status(provider, &attempt, dir).await {
         Ok(AttemptStatus::Pending(_)) => Outcome::Pending(String::new()),
@@ -672,10 +672,10 @@ async fn poll(srv: &Server, provider: &str, dir: Option<&str>, signin: &Signin, 
         Ok(AttemptStatus::Expired) => Outcome::Failed(expired.into()),
         Ok(AttemptStatus::Failed(m)) if console && m.contains("expired_token") => Outcome::Failed(expired.into()),
         Ok(AttemptStatus::Failed(m)) if console && m.contains("access_denied") => {
-            Outcome::Failed(opencode_i18n::t!("provider.connect.console.denied").into())
+            Outcome::Failed(lm9_opencode_i18n::t!("provider.connect.console.denied").into())
         }
         Ok(AttemptStatus::Failed(m)) => Outcome::Failed(m),
-        Err(_) if console => Outcome::Unreachable(opencode_i18n::t!("provider.connect.console.statusFailed").into()),
+        Err(_) if console => Outcome::Unreachable(lm9_opencode_i18n::t!("provider.connect.console.statusFailed").into()),
         Err(e) => Outcome::Unreachable(e),
     }
 }

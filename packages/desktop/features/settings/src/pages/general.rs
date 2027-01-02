@@ -1,10 +1,10 @@
 //! Settings › General: display language, spellcheck, app lifecycle (background service, Windows
 //! tray), and plugin-contributed app sections (`Updates`).
 
-use opencode_i18n::{key, t};
-use opencode_ui::focus::FocusExt;
-use opencode_ui::palette::Pal;
-use opencode_ui::popup::PopupHost;
+use lm9_opencode_i18n::{key, t};
+use lm9_opencode_ui::focus::FocusExt;
+use lm9_opencode_ui::palette::Pal;
+use lm9_opencode_ui::popup::PopupHost;
 use rune::{El, Tx, col, row, text};
 
 use super::{header_with, page_with};
@@ -12,10 +12,10 @@ use crate::host::SettingsHost;
 use crate::list;
 use crate::preferences::{self, ChoiceCurrent, ChoiceWrite, PreferenceKey, PreferencePage, PreferenceRow, RowDescription};
 
-const APP: opencode_i18n::Key = key!("rune.settings.general.section.app");
+const APP: lm9_opencode_i18n::Key = key!("rune.settings.general.section.app");
 
 fn current_locale(_: &dyn SettingsHost) -> &str {
-    opencode_i18n::locale().id()
+    lm9_opencode_i18n::locale().id()
 }
 
 /// Static preference descriptors hosted on Settings › General.
@@ -25,7 +25,7 @@ pub(crate) const PREFERENCES: &[PreferenceRow] = &[
         PreferenceKey::new("settings-language", "settings-language-select"),
         key!("settings.general.row.language.title"),
         RowDescription::Static(key!("settings.general.row.language.description")),
-        |_| opencode_i18n::locales().iter().map(|l| (l.id().to_owned(), l.label().to_owned())).collect(),
+        |_| lm9_opencode_i18n::locales().iter().map(|l| (l.id().to_owned(), l.label().to_owned())).collect(),
         ChoiceCurrent::Borrowed(current_locale),
         ChoiceWrite::Host(|s, id, _| s.set_language(id)),
     )
@@ -107,9 +107,9 @@ pub fn view<H: SettingsHost + PopupHost + 'static>(s: &H, p: &Pal) -> El {
     let shared_inputs = (
         super::pal_key(p),
         (crate::rows_wrap(), crate::compact()),
-        opencode_i18n::locale().id(),
-        opencode_ui::scroller::device_scale().to_bits(),
-        (opencode_ui::style::touch_controls(), opencode_ui::style::hover_none(), opencode_ui::style::settled_software()),
+        lm9_opencode_i18n::locale().id(),
+        lm9_opencode_ui::scroller::device_scale().to_bits(),
+        (lm9_opencode_ui::style::touch_controls(), lm9_opencode_ui::style::hover_none(), lm9_opencode_ui::style::settled_software()),
     );
     let app = rune::region_with("settings-general-section", shared_inputs, || {
         let rows = preferences::render_rows(s, p, PREFERENCES);

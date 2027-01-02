@@ -2,11 +2,11 @@
 
 use std::marker::PhantomData;
 
-use opencode_i18n::date::{self, Width};
-use opencode_i18n::t;
-use opencode_kit::model::AutomationTrigger;
-use opencode_ui::palette::{Pal, kit};
-use opencode_ui::widgets::button;
+use lm9_opencode_i18n::date::{self, Width};
+use lm9_opencode_i18n::t;
+use lm9_opencode_kit::model::AutomationTrigger;
+use lm9_opencode_ui::palette::{Pal, kit};
+use lm9_opencode_ui::widgets::button;
 use rune::{Direction, El, Tx, row, text};
 use rune_kit::{
     Button, ButtonVariant, ControlSize, DateTimeField, DateTimeFieldState, Kit, NumberField,
@@ -98,7 +98,7 @@ pub(super) fn build_date_time_field<H: 'static>(
     let with_host = bind.with_host;
     let field = DateTimeField::new(state)
         .key(spec.key)
-        .locale(opencode_i18n::locale().tag())
+        .locale(lm9_opencode_i18n::locale().tag())
         .hour_cycle(k.hour_cycle())
         .large()
         .label(spec.label)

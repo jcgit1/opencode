@@ -2,10 +2,10 @@
 
 use std::borrow::Cow;
 
-use opencode_i18n::{key, t};
-use opencode_ui::keymap::Bind;
-use opencode_ui::palette::Pal;
-use opencode_ui::popup::PopupHost;
+use lm9_opencode_i18n::{key, t};
+use lm9_opencode_ui::keymap::Bind;
+use lm9_opencode_ui::palette::Pal;
+use lm9_opencode_ui::popup::PopupHost;
 use rune::{El, Tx, col};
 
 use super::{header, page_with};
@@ -13,8 +13,8 @@ use crate::host::SettingsHost;
 use crate::preferences::{self, ChoiceCurrent, ChoiceWrite, PreferenceKey, PreferencePage, PreferenceRow, RowDescription};
 use crate::{BackgroundActivity, Choice as _, FollowUp, Settings, StartIn, Worktree, change_settings, list};
 
-const DEFAULTS: opencode_i18n::Key = key!("rune.settings.chat.section.defaults");
-const COMPOSER: opencode_i18n::Key = key!("rune.settings.chat.section.composer");
+const DEFAULTS: lm9_opencode_i18n::Key = key!("rune.settings.chat.section.defaults");
+const COMPOSER: lm9_opencode_i18n::Key = key!("rune.settings.chat.section.composer");
 
 fn start_in_description(st: &Settings, s: &dyn SettingsHost) -> Cow<'static, str> {
     match (st.start_in, s.server_directory()) {
@@ -37,7 +37,7 @@ fn follow_up_description(_: &Settings, _: &dyn SettingsHost) -> Cow<'static, str
     if strokes.is_empty() {
         return Cow::Borrowed(t!("rune.settings.followUp.unbound"));
     }
-    let alternate = opencode_ui::keymap::sequence::sentence(&strokes);
+    let alternate = lm9_opencode_ui::keymap::sequence::sentence(&strokes);
     Cow::Owned(t!("settings.general.row.followUpBehavior.description", keybind = alternate))
 }
 

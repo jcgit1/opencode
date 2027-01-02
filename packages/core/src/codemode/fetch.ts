@@ -1,8 +1,8 @@
 export * as CodeModeFetch from "./fetch.js"
 
-import { Extension, Host } from "@opencode/codemode"
-import { FSUtil } from "@opencode/util/fs-util"
-import { isRecord } from "@opencode/util/record"
+import { Extension, Host } from "@lm9opencode/codemode"
+import { FSUtil } from "@lm9opencode/util/fs-util"
+import { isRecord } from "@lm9opencode/util/record"
 import { Effect, Option, Result, Schema } from "effect"
 import path from "path"
 import { Environment } from "../environment/index.js"
@@ -53,7 +53,7 @@ const fetch = (input: string | URL, given: Init = {}) =>
     // matching.
     const url = String(input).split("#")[0]
     const parsed = URL.parse(url)
-    if (parsed?.protocol === "opencode:" || /^opencode:/i.test(url.replace(/[\t\n\r]/g, "").trim())) {
+    if (parsed?.protocol === "lm9-opencode:" || /^opencode:/i.test(url.replace(/[\t\n\r]/g, "").trim())) {
       if (given.signal !== undefined && given.signal !== null && !(given.signal instanceof AbortSignal))
         return yield* Effect.fail(new TypeError("fetch signal must be an AbortSignal."))
       if (parsed?.username || parsed?.password)
@@ -204,7 +204,7 @@ const authorizeDirectories = (
     // reject non-absolute paths instead of resolving them against the session directory.
     const relative = directories.find((dir) => !path.isAbsolute(dir))
     if (relative !== undefined)
-      return yield* Effect.fail(new TypeError(`opencode:// directory must be an absolute path: "${relative}".`))
+      return yield* Effect.fail(new TypeError(`lm9-opencode:// directory must be an absolute path: "${relative}".`))
     const resolved = yield* Effect.forEach(directories, (dir) =>
       access.value.resolve({
         path: dir,
@@ -255,11 +255,11 @@ const fetchOpencode = (url: string, init: Init) =>
     const target = new URL(`${CodeModeApi.origin}${path}`)
     // The server lets `?auth_token=` override the injected `authorization` header.
     if (target.searchParams.has("auth_token"))
-      return yield* Effect.fail(new TypeError("opencode:// URLs cannot include the auth_token query parameter."))
+      return yield* Effect.fail(new TypeError("lm9-opencode:// URLs cannot include the auth_token query parameter."))
     const method = typeof init.method === "string" ? init.method.toUpperCase() : init.method === undefined ? "GET" : ""
     // Match `opencode api`'s methods: wildcards would widen the saved rule, and Bun's Request turns unknown methods into GET.
     if (!apiMethods.has(method))
-      return yield* Effect.fail(new TypeError(`Unsupported HTTP method "${String(init.method)}" for opencode:// URLs.`))
+      return yield* Effect.fail(new TypeError(`Unsupported HTTP method "${String(init.method)}" for lm9-opencode:// URLs.`))
     const api = Option.getOrElse(yield* Effect.serviceOption(CodeModeApi.Service), () => CodeModeApi.unavailable)
     if (!CodeModeApi.isAvailable(api)) return streamingResponse(yield* api.fetch(new Request(target.href)), false)
     const signal = init.signal ? AbortSignal.any([execution.signal, init.signal]) : execution.signal
@@ -283,7 +283,7 @@ const fetchOpencode = (url: string, init: Init) =>
         ? yield* readJsonRecord(body)
         : undefined
     if (sessionWrite && json && Object.hasOwn(json, "permissions"))
-      return yield* Effect.fail(new Error("opencode:// cannot set session permissions."))
+      return yield* Effect.fail(new Error("lm9-opencode:// cannot set session permissions."))
     const bodyDirectory =
       method === "POST" && target.pathname === "/api/session" && json && isRecord(json.location)
         ? json.location.directory
@@ -292,7 +292,7 @@ const fetchOpencode = (url: string, init: Init) =>
           : projectUpdate && json
             ? json.canonical
             : undefined
-    const canonical = `opencode://${path}`
+    const canonical = `lm9-opencode://${path}`
     const queryDirectories = target.searchParams.getAll("location[directory]").filter((value) => value.length > 0)
     const headerDirectory = headers.get("x-opencode-directory")
     const decodedHeaderDirectory = headerDirectory

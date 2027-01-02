@@ -12,10 +12,10 @@ use std::future::poll_fn;
 use std::pin::{Pin, pin};
 use std::task::{Context, Poll};
 
-use opencode_kit::client::Server;
-use opencode_kit::model::SessionInfo;
-use opencode_kit::project::WireProject;
-use opencode_kit::wire_error::WireError;
+use lm9_opencode_kit::client::Server;
+use lm9_opencode_kit::model::SessionInfo;
+use lm9_opencode_kit::project::WireProject;
+use lm9_opencode_kit::wire_error::WireError;
 
 use super::optional_index;
 

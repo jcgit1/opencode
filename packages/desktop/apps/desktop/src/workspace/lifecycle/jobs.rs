@@ -12,7 +12,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{Receiver, Sender, TryRecvError, channel};
 use std::time::Duration;
 
-use opencode_kit::{async_task::BoxFuture, client::Server};
+use lm9_opencode_kit::{async_task::BoxFuture, client::Server};
 use rune::{Tx, Waker};
 use rune::time::Instant;
 
@@ -283,8 +283,8 @@ impl JobSink {
 #[inline(never)]
 fn run_server_job_boxed(sink: JobSink, caller: &'static Location<'static>, delay: Option<Duration>, fut: BoxFuture<'static, Apply>) {
     let wrapped: BoxFuture<'static, ()> = Box::pin(async move { sink.deliver(fut.await, caller); });
-    if let Some(delay) = delay { opencode_kit::async_task::spawn_boxed_after("opencode-job", delay, wrapped).ok(); return; }
-    opencode_kit::async_task::spawn_boxed("opencode-job", wrapped).ok();
+    if let Some(delay) = delay { lm9_opencode_kit::async_task::spawn_boxed_after("lm9-opencode-job", delay, wrapped).ok(); return; }
+    lm9_opencode_kit::async_task::spawn_boxed("lm9-opencode-job", wrapped).ok();
 }
 
 /// Prepared live-server handle and reply sink shared across outlined server-job entrypoints.
@@ -343,7 +343,7 @@ impl App {
             ServerJobTarget::Inline(server) => self.deliver_headless_job(work(server), caller),
             ServerJobTarget::Spawn(PreparedServerJob { server, sink }) => {
                 let run = move || { let apply = work(&server); sink.deliver(apply, caller); };
-                rune::task::spawn_after("opencode-job", delay, run).ok();
+                rune::task::spawn_after("lm9-opencode-job", delay, run).ok();
             }
         }
     }
@@ -352,7 +352,7 @@ impl App {
     #[inline(never)]
     fn dispatch_server_job_boxed(&self, sink: Option<JobSink>, caller: &'static Location<'static>, fut: BoxFuture<'static, Apply>) {
         if let Some(sink) = sink { run_server_job_boxed(sink, caller, None, fut); return; }
-        self.deliver_headless_job(opencode_kit::async_task::block_on_fast(fut), caller);
+        self.deliver_headless_job(lm9_opencode_kit::async_task::block_on_fast(fut), caller);
     }
 
     /// Runs async `work` against the live server without blocking the browser thread; nothing in a fixture run.
@@ -607,7 +607,7 @@ impl App {
         (ran, changed, more)
     }
 
-    fn picker_sync_stamp(&self, active_srv: &opencode_kit::servers::ServerKey) -> crate::connect::SyncActiveStamp {
+    fn picker_sync_stamp(&self, active_srv: &lm9_opencode_kit::servers::ServerKey) -> crate::connect::SyncActiveStamp {
         let checkout_ver = self.checkout.version();
         let source_id = rune::Tracked::id(&self.source);
         let active_server_hash = match self.jobs.active_server_hash.get() {

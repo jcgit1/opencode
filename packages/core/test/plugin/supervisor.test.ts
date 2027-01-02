@@ -3,30 +3,30 @@ import path from "path"
 import { Clock, Deferred, Duration, Effect, Layer, Schema, Stream } from "effect"
 import { TestClock } from "effect/testing"
 import type { LanguageModelV3 } from "@ai-sdk/provider"
-import { define } from "@opencode/plugin/effect/plugin"
-import { Directory, Document, Info } from "@opencode/schema/config"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Global } from "@opencode/util/global"
-import { Npm } from "@opencode/util/npm"
-import { AISDK } from "@opencode/core/aisdk"
-import { Command } from "@opencode/core/command"
-import { Config } from "@opencode/core/config"
-import { ConfigPluginSource } from "@opencode/core/config/plugin/source"
-import { Instance } from "@opencode/core/instance"
-import { LocationServiceMap } from "@opencode/core/location-services"
-import { Location } from "@opencode/core/location"
-import { Model } from "@opencode/core/model"
-import { Plugin } from "@opencode/core/plugin"
-import { Provider } from "@opencode/core/provider"
-import { SdkPlugins } from "@opencode/core/plugin/sdk"
-import { PluginUpdate } from "@opencode/core/plugin/update"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Skill } from "@opencode/core/skill"
+import { define } from "@lm9opencode/plugin/effect/plugin"
+import { Directory, Document, Info } from "@lm9opencode/schema/config"
+import { AppNodeBuilder } from "@lm9opencode/core/effect/app-node-builder"
+import { LayerNode } from "@lm9opencode/util/effect/layer-node"
+import { Global } from "@lm9opencode/util/global"
+import { Npm } from "@lm9opencode/util/npm"
+import { AISDK } from "@lm9opencode/core/aisdk"
+import { Command } from "@lm9opencode/core/command"
+import { Config } from "@lm9opencode/core/config"
+import { ConfigPluginSource } from "@lm9opencode/core/config/plugin/source"
+import { Instance } from "@lm9opencode/core/instance"
+import { LocationServiceMap } from "@lm9opencode/core/location-services"
+import { Location } from "@lm9opencode/core/location"
+import { Model } from "@lm9opencode/core/model"
+import { Plugin } from "@lm9opencode/core/plugin"
+import { Provider } from "@lm9opencode/core/provider"
+import { SdkPlugins } from "@lm9opencode/core/plugin/sdk"
+import { PluginUpdate } from "@lm9opencode/core/plugin/update"
+import { AbsolutePath } from "@lm9opencode/core/schema"
+import { Skill } from "@lm9opencode/core/skill"
 import { Database } from "../../src/database/database"
 import { Bus } from "../../src/bus"
 import { tempGlobalLayer } from "../fixture/global"
-import { Watcher } from "@opencode/core/filesystem/watcher"
+import { Watcher } from "@lm9opencode/core/filesystem/watcher"
 import { offlineModels } from "../fixture/models"
 import { tmpdirScoped } from "../fixture/tmpdir"
 import { advance, drain } from "../lib/clock"
@@ -349,7 +349,7 @@ describe("PluginSupervisor", () => {
     }),
   )
 
-  for (const targets of [["opencode.config.policy", "opencode.provider.opencode", "opencode.config.agent"], ["*"]]) {
+  for (const targets of [["lm9-opencode.config.policy", "lm9-opencode.provider.opencode", "lm9-opencode.config.agent"], ["*"]]) {
     it.effect(`keeps policy enforcement and the Console connection through plugin removals: ${targets}`, () =>
       Effect.gen(function* () {
         source.operations = targets.map((target) => ({ type: "remove", target }))
@@ -364,10 +364,10 @@ describe("PluginSupervisor", () => {
           Effect.provide(locations.get(Location.Ref.make({ directory: AbsolutePath.make(directory.path) }))),
         )
         const status = (id: string) => inventory.find((plugin) => plugin.id === id)?.state.status
-        expect(status("opencode.config.policy")).toBe("active")
-        expect(status("opencode.provider.opencode")).toBe("active")
+        expect(status("lm9-opencode.config.policy")).toBe("active")
+        expect(status("lm9-opencode.provider.opencode")).toBe("active")
         // Removals still apply to everything else, including instance and builtin plugins.
-        expect(status("opencode.config.agent")).toBeUndefined()
+        expect(status("lm9-opencode.config.agent")).toBeUndefined()
         expect(inventory.some((plugin) => plugin.id === id)).toBe(targets[0] !== "*")
       }).pipe(
         Effect.ensuring(
@@ -584,14 +584,14 @@ describe("PluginSupervisor", () => {
       expect(result.initial.denied).toBeUndefined()
 
       const index = (name: string) => result.order.indexOf(Plugin.ID.make(name))
-      expect(index("opencode.skill")).toBeGreaterThanOrEqual(0)
-      expect(index("opencode.skill")).toBeLessThan(index("opencode.config.compatibility"))
-      expect(index("opencode.config.compatibility")).toBeLessThan(index("opencode.config.skill"))
-      expect(index("opencode.config.skill")).toBeLessThan(index("opencode.mcp.skill"))
-      expect(index("opencode.mcp.skill")).toBeLessThan(index(id))
+      expect(index("lm9-opencode.skill")).toBeGreaterThanOrEqual(0)
+      expect(index("lm9-opencode.skill")).toBeLessThan(index("lm9-opencode.config.compatibility"))
+      expect(index("lm9-opencode.config.compatibility")).toBeLessThan(index("lm9-opencode.config.skill"))
+      expect(index("lm9-opencode.config.skill")).toBeLessThan(index("lm9-opencode.mcp.skill"))
+      expect(index("lm9-opencode.mcp.skill")).toBeLessThan(index(id))
       expect(index(id)).toBeLessThan(index("skill-scope"))
-      expect(index("skill-scope")).toBeLessThan(index("opencode.config.policy"))
-      expect(index("opencode.config.agent")).toBeGreaterThanOrEqual(0)
+      expect(index("skill-scope")).toBeLessThan(index("lm9-opencode.config.policy"))
+      expect(index("lm9-opencode.config.agent")).toBeGreaterThanOrEqual(0)
     }),
   )
 })

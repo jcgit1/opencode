@@ -3,30 +3,30 @@ import { mkdir } from "node:fs/promises"
 import { join } from "node:path"
 import { Schema } from "effect"
 import { tmpdir } from "../../core/test/fixture/tmpdir"
-import { OpenCode, Session, SessionMessage } from "../src"
+import { LM9OpenCode, Session, SessionMessage } from "../src"
 
 const metadata = Schema.decodeUnknownSync(Schema.Struct({ account: Schema.String }))
 const hostOptions = (directory: string) => ({
-  database: { path: join(directory, "opencode.sqlite") },
+  database: { path: join(directory, "lm9-opencode.sqlite") },
   config: { directory, project: false, content: "{}" },
   models: { fetch: false },
   fs: { filewatcher: false },
 })
 
 test("Promise instances are lazy, share by key and Location, and stay isolated between hosts", async () => {
-  await using directory = await tmpdir("opencode-promise-instances-")
+  await using directory = await tmpdir("lm9-opencode-promise-instances-")
   const otherDirectory = join(directory.path, "other")
   await mkdir(otherDirectory)
   const configured: string[] = []
   const setups: string[] = []
   const cleanups: string[] = []
   const createHost = (name: string) => {
-    const instances: OpenCode.InstanceOptions = {
+    const instances: LM9OpenCode.InstanceOptions = {
       key(session) {
         expect(typeof session.time.created).toBe("number")
         return metadata(session.metadata).account
       },
-      configure(key): OpenCode.InstanceConfiguration {
+      configure(key): LM9OpenCode.InstanceConfiguration {
         configured.push(`${name}:${key}`)
         return {
           plugins: [
@@ -47,7 +47,7 @@ test("Promise instances are lazy, share by key and Location, and stay isolated b
         }
       },
     }
-    return OpenCode.create({
+    return LM9OpenCode.create({
       ...hostOptions(directory.path),
       database: { path: join(directory.path, `${name}.sqlite`) },
       instances,
@@ -146,9 +146,9 @@ test("Promise instances are lazy, share by key and Location, and stay isolated b
 }, 20_000)
 
 test("a throwing fork hook still returns the saved fork", async () => {
-  await using directory = await tmpdir("opencode-fork-hook-")
+  await using directory = await tmpdir("lm9-opencode-fork-hook-")
   const seen: string[] = []
-  await using host = await OpenCode.create({
+  await using host = await LM9OpenCode.create({
     ...hostOptions(directory.path),
     plugins: [
       {
@@ -172,11 +172,11 @@ test("a throwing fork hook still returns the saved fork", async () => {
 test.each(["configuration", "plugin setup"])(
   "Promise instance %s failure admits nothing, preserves healthy instances, and can be retried",
   async (failure) => {
-    await using directory = await tmpdir("opencode-promise-instance-failure-")
+    await using directory = await tmpdir("lm9-opencode-promise-instance-failure-")
     const configured: string[] = []
     const setups: string[] = []
     const cleanups: string[] = []
-    await using opencode = await OpenCode.create({
+    await using opencode = await LM9OpenCode.create({
       ...hostOptions(directory.path),
       instances: {
         key: (session) => metadata(session.metadata).account,
@@ -248,12 +248,12 @@ test.each(["configuration", "plugin setup"])(
 )
 
 test("Promise instances reconstruct callbacks for persisted Sessions only on a cold prompt", async () => {
-  await using directory = await tmpdir("opencode-promise-instance-restart-")
+  await using directory = await tmpdir("lm9-opencode-promise-instance-restart-")
   const sessionID = Session.ID.create()
   const configured: string[] = []
   const setups: number[] = []
   const cleanups: number[] = []
-  const options: OpenCode.CreateOptions = {
+  const options: LM9OpenCode.CreateOptions = {
     ...hostOptions(directory.path),
     instances: {
       key: (session) => metadata(session.metadata).account,
@@ -279,7 +279,7 @@ test("Promise instances reconstruct callbacks for persisted Sessions only on a c
       },
     },
   }
-  await using first = await OpenCode.create(options)
+  await using first = await LM9OpenCode.create(options)
   const created = await first.sessions.create({
     id: sessionID,
     location: { directory: directory.path },
@@ -290,7 +290,7 @@ test("Promise instances reconstruct callbacks for persisted Sessions only on a c
   await first.close()
   expect(cleanups).toEqual([1])
 
-  await using second = await OpenCode.create(options)
+  await using second = await LM9OpenCode.create(options)
   expect(await second.sessions.get({ sessionID })).toMatchObject({
     id: sessionID,
     location: created.location,
@@ -322,11 +322,11 @@ test("Promise instances reconstruct callbacks for persisted Sessions only on a c
 }, 20_000)
 
 test("Promise instance plugin ID collisions reject admission and reconstruct on retry", async () => {
-  await using directory = await tmpdir("opencode-promise-instance-collision-")
+  await using directory = await tmpdir("lm9-opencode-promise-instance-collision-")
   const configured: string[] = []
   const setups: string[] = []
   const cleanups: string[] = []
-  await using opencode = await OpenCode.create({
+  await using opencode = await LM9OpenCode.create({
     ...hostOptions(directory.path),
     plugins: [
       {

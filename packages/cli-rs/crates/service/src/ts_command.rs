@@ -1,30 +1,30 @@
-//! Resolves the server binary from `OPENCODE_TS_BIN`, the bundled `opencode-server` / `opencode` beside the client,
+//! Resolves the server binary from `LM9_OPENCODE_TS_BIN`, the bundled `lm9-opencode-server` / `lm9-opencode` beside the client,
 //! or `PATH`, in that order, skipping any entry that refers to this executable.
 
 use std::cell::Cell;
 use std::ffi::OsString;
 use std::path::{Path, PathBuf};
 
-use opencode_util::bundle;
+use lm9_opencode_util::bundle;
 
 /// No distinct TypeScript companion binary could be resolved.
 #[derive(Clone, Debug, PartialEq, Eq, thiserror::Error)]
 pub enum Error {
     #[error(
-        "Refusing to run {0} as the companion server because it is this executable. Install opencode-server or set \
-         {var} to the TypeScript opencode binary.",
+        "Refusing to run {0} as the companion server because it is this executable. Install lm9-opencode-server or set \
+         {var} to the TypeScript lm9-opencode binary.",
         var = TsCommand::VAR
     )]
     SelfExecutable(String),
     #[error(
-        "Could not find a distinct opencode-server or opencode binary beside this executable or on PATH (only this \
-         executable was found). Install opencode-server or set {var} to the TypeScript opencode binary.",
+        "Could not find a distinct lm9-opencode-server or lm9-opencode binary beside this executable or on PATH (only this \
+         executable was found). Install lm9-opencode-server or set {var} to the TypeScript lm9-opencode binary.",
         var = TsCommand::VAR
     )]
     OnlySelf,
     #[error(
-        "Could not find opencode-server or opencode beside this executable or on PATH. Install opencode-server or set \
-         {var} to the TypeScript opencode binary.",
+        "Could not find lm9-opencode-server or lm9-opencode beside this executable or on PATH. Install lm9-opencode-server or set \
+         {var} to the TypeScript lm9-opencode binary.",
         var = TsCommand::VAR
     )]
     NotFound,
@@ -39,14 +39,14 @@ pub struct TsCommand {
 
 impl TsCommand {
     /// The variable that names the TypeScript binary.
-    pub const VAR: &str = "OPENCODE_TS_BIN";
+    pub const VAR: &str = "LM9_OPENCODE_TS_BIN";
 
     pub fn from_env() -> Result<Self, Error> {
         Self::from_vars(|name| std::env::var_os(name))
     }
 
-    /// `OPENCODE_TS_BIN` (one executable path; an empty value counts as unset), else the companion
-    /// installed beside this executable ([`bundle::server`]), else `opencode-server` or `opencode` on `PATH`.
+    /// `LM9_OPENCODE_TS_BIN` (one executable path; an empty value counts as unset), else the companion
+    /// installed beside this executable ([`bundle::server`]), else `lm9-opencode-server` or `lm9-opencode` on `PATH`.
     /// Entries referring to this executable are skipped so delegating or starting a server cannot self-exec.
     pub fn from_vars(var: impl Fn(&str) -> Option<OsString>) -> Result<Self, Error> {
         Self::resolve(var, cfg!(windows), bundle::server(), bundle::executable())
@@ -109,12 +109,12 @@ impl TsCommand {
         Self { program: program.into(), args: Vec::new() }
     }
 
-    /// `opencode serve --service`.
+    /// `lm9-opencode serve --service`.
     pub fn service(&self) -> Vec<OsString> {
         self.with(&["serve", "--service"])
     }
 
-    /// `opencode serve --stdio --port 0`.
+    /// `lm9-opencode serve --stdio --port 0`.
     pub fn standalone(&self) -> Vec<OsString> {
         self.with(&["serve", "--stdio", "--port", "0"])
     }
@@ -245,7 +245,7 @@ mod tests {
     #[test]
     fn the_variable_wins_and_empty_means_unset() {
         let from = |value: Option<&str>| {
-            TsCommand::from_vars(|name| (name == "OPENCODE_TS_BIN").then_some(value).flatten().map(OsString::from))
+            TsCommand::from_vars(|name| (name == "LM9_OPENCODE_TS_BIN").then_some(value).flatten().map(OsString::from))
         };
         assert_eq!(from(None).unwrap_err(), Error::NotFound);
         assert_eq!(from(Some("")).unwrap_err(), Error::NotFound);
@@ -270,12 +270,12 @@ mod tests {
     }
 
     // What `cmd-shim` (npm 10) writes for a native and for a JavaScript `bin`.
-    const EXE_SHIM: &str = "@ECHO off\r\nGOTO start\r\n:find_dp0\r\nSET dp0=%~dp0\r\nEXIT /b\r\n:start\r\nSETLOCAL\r\nCALL :find_dp0\r\n\"%dp0%\\node_modules\\@opencode\\cli\\bin\\opencode.exe\"   %*\r\n";
+    const EXE_SHIM: &str = "@ECHO off\r\nGOTO start\r\n:find_dp0\r\nSET dp0=%~dp0\r\nEXIT /b\r\n:start\r\nSETLOCAL\r\nCALL :find_dp0\r\n\"%dp0%\\node_modules\\@lm9-opencode\\cli\\bin\\opencode.exe\"   %*\r\n";
     const NODE_SHIM: &str = "@ECHO off\r\nGOTO start\r\n:find_dp0\r\nSET dp0=%~dp0\r\nEXIT /b\r\n:start\r\nSETLOCAL\r\nCALL :find_dp0\r\n\r\nIF EXIST \"%dp0%\\node.exe\" (\r\n  SET \"_prog=%dp0%\\node.exe\"\r\n) ELSE (\r\n  SET \"_prog=node\"\r\n  SET PATHEXT=%PATHEXT:;.JS;=;%\r\n)\r\n\r\nendLocal & goto #_undefined_# 2>NUL || title %COMSPEC% & \"%_prog%\"  \"%dp0%\\node_modules\\x\\cli.js\" %*\r\n";
 
     #[test]
     fn a_shim_names_its_exe() {
-        assert_eq!(shim_target(EXE_SHIM), Some("\\node_modules\\@opencode\\cli\\bin\\opencode.exe"));
+        assert_eq!(shim_target(EXE_SHIM), Some("\\node_modules\\@lm9-opencode\\cli\\bin\\opencode.exe"));
         assert_eq!(shim_target("\"%~dp0\\bin\\Opencode.EXE\" %*"), Some("\\bin\\Opencode.EXE"));
         assert_eq!(shim_target(NODE_SHIM), None);
         assert_eq!(shim_target("\"%dp0%\\bin\\opencode.js\" %*"), None);
@@ -288,18 +288,18 @@ mod tests {
     #[test]
     fn the_search_follows_path_then_extensions_with_exe_first() {
         let npm = Path::new("npm");
-        let shim_exe = ["npm", "node_modules", "@opencode", "cli", "bin", "opencode.exe"].iter().collect::<PathBuf>();
+        let shim_exe = ["npm", "node_modules", "@lm9-opencode", "cli", "bin", "lm9-opencode.exe"].iter().collect::<PathBuf>();
         let find = |pathext: Option<&str>, files: &[PathBuf], shim: &str| {
             search(
                 std::ffi::OsStr::new("\"npm\";;winget"),
                 pathext.map(std::ffi::OsStr::new),
-                "opencode",
+                "lm9-opencode",
                 |path| files.iter().any(|file| file == path),
                 |path| (path.extension().is_some_and(|ext| ext == "cmd")).then(|| shim.to_owned()),
             )
         };
-        let winget = Path::new("winget").join("opencode.exe");
-        let cmd = npm.join("opencode.cmd");
+        let winget = Path::new("winget").join("lm9-opencode.exe");
+        let cmd = npm.join("lm9-opencode.cmd");
         let cases = [
             // A `.cmd` that names an existing `.exe` resolves to it.
             (None, vec![cmd.clone(), shim_exe.clone(), winget.clone()], EXE_SHIM, Some(shim_exe.clone())),
@@ -307,12 +307,12 @@ mod tests {
             (None, vec![cmd.clone(), winget.clone()], EXE_SHIM, Some(cmd.clone())),
             (None, vec![cmd.clone(), shim_exe.clone()], NODE_SHIM, Some(cmd.clone())),
             // An earlier directory wins over a later `.exe`; within one, `.exe` wins over PATHEXT's order.
-            (Some(".CMD;.EXE"), vec![cmd.clone(), npm.join("opencode.exe")], NODE_SHIM, Some(npm.join("opencode.exe"))),
+            (Some(".CMD;.EXE"), vec![cmd.clone(), npm.join("lm9-opencode.exe")], NODE_SHIM, Some(npm.join("lm9-opencode.exe"))),
             (None, vec![winget.clone()], "", Some(winget.clone())),
             // Only PATHEXT's extensions count, and the extensionless sh shim never does.
             (Some(".EXE"), vec![cmd.clone()], EXE_SHIM, None),
-            (None, vec![npm.join("opencode"), npm.join("opencode.ps1")], "", None),
-            (Some(".BAT"), vec![npm.join("opencode.bat")], "", Some(npm.join("opencode.bat"))),
+            (None, vec![npm.join("lm9-opencode"), npm.join("lm9-opencode.ps1")], "", None),
+            (Some(".BAT"), vec![npm.join("lm9-opencode.bat")], "", Some(npm.join("lm9-opencode.bat"))),
         ];
         for (pathext, files, shim, expected) in cases {
             assert_eq!(find(pathext, &files, shim), expected, "{pathext:?} {files:?}");
@@ -323,9 +323,9 @@ mod tests {
     #[cfg(windows)]
     #[test]
     fn a_found_cmd_shim_spawns_with_its_arguments() {
-        let dir = opencode_util::temp::tempdir().unwrap();
-        std::fs::write(dir.path().join("opencode"), "#!/bin/sh\n").unwrap();
-        std::fs::write(dir.path().join("opencode.cmd"), "@ECHO off\r\nECHO %*\r\n").unwrap();
+        let dir = lm9_opencode_util::temp::tempdir().unwrap();
+        std::fs::write(dir.path().join("lm9-opencode"), "#!/bin/sh\n").unwrap();
+        std::fs::write(dir.path().join("lm9-opencode.cmd"), "@ECHO off\r\nECHO %*\r\n").unwrap();
         let ts = TsCommand::resolve(
             |name| match name {
                 "PATH" => Some(dir.path().into()),
@@ -337,7 +337,7 @@ mod tests {
             None,
         )
         .unwrap();
-        assert_eq!(ts.program, dir.path().join("opencode.cmd"));
+        assert_eq!(ts.program, dir.path().join("lm9-opencode.cmd"));
         let command = ts.with(&["serve", "--stdio", "a b"]);
         let output = std::process::Command::new(&command[0]).args(&command[1..]).output().unwrap();
         assert!(output.status.success(), "{output:?}");
@@ -346,22 +346,22 @@ mod tests {
 
     #[test]
     fn a_quoted_directory_keeps_its_semicolon() {
-        let shim = Path::new("tool;cache").join("opencode.cmd");
+        let shim = Path::new("tool;cache").join("lm9-opencode.cmd");
         let found =
-            search(std::ffi::OsStr::new("C:\\x;\"tool;cache\";D:\\y"), None, "opencode", |path| path == shim, |_| None);
+            search(std::ffi::OsStr::new("C:\\x;\"tool;cache\";D:\\y"), None, "lm9-opencode", |path| path == shim, |_| None);
         assert_eq!(found, Some(shim));
     }
 
     #[cfg(unix)]
     #[test]
     fn resolve_skips_current_exe_on_path_and_errors_when_only_self_exists() {
-        let dir = opencode_util::temp::tempdir().unwrap();
+        let dir = lm9_opencode_util::temp::tempdir().unwrap();
         let (first, second) = (dir.path().join("a"), dir.path().join("b"));
         std::fs::create_dir_all(&first).unwrap();
         std::fs::create_dir_all(&second).unwrap();
         let self_exe = dir.path().join("self-bin");
         write_script(&self_exe, "#!/bin/sh\n");
-        std::os::unix::fs::symlink(&self_exe, first.join("opencode")).unwrap();
+        std::os::unix::fs::symlink(&self_exe, first.join("lm9-opencode")).unwrap();
         let resolve = |entries: &[&Path], ts_bin: Option<&Path>| {
             let path = std::env::join_paths(entries).unwrap();
             TsCommand::resolve(
@@ -376,27 +376,27 @@ mod tests {
             )
         };
         assert_eq!(resolve(&[&first], None).unwrap_err(), Error::OnlySelf);
-        assert!(matches!(resolve(&[], Some(&first.join("opencode"))).unwrap_err(), Error::SelfExecutable(_)));
-        write_script(&second.join("opencode"), "#!/bin/sh\n");
-        assert_eq!(resolve(&[&first, &second], None).unwrap().program, second.join("opencode"));
-        write_script(&second.join("opencode-server"), "#!/bin/sh\n");
-        assert_eq!(resolve(&[&first, &second], None).unwrap().program, second.join("opencode-server"));
+        assert!(matches!(resolve(&[], Some(&first.join("lm9-opencode"))).unwrap_err(), Error::SelfExecutable(_)));
+        write_script(&second.join("lm9-opencode"), "#!/bin/sh\n");
+        assert_eq!(resolve(&[&first, &second], None).unwrap().program, second.join("lm9-opencode"));
+        write_script(&second.join("lm9-opencode-server"), "#!/bin/sh\n");
+        assert_eq!(resolve(&[&first, &second], None).unwrap().program, second.join("lm9-opencode-server"));
     }
 
     #[test]
     fn windows_resolve_skips_shim_targeting_current_exe() {
-        let dir = opencode_util::temp::tempdir().unwrap();
+        let dir = lm9_opencode_util::temp::tempdir().unwrap();
         let (npm, other) = (dir.path().join("npm"), dir.path().join("other"));
-        let self_exe = npm.join("node_modules").join("@opencode").join("cli").join("bin").join("opencode.exe");
+        let self_exe = npm.join("node_modules").join("@lm9-opencode").join("cli").join("bin").join("lm9-opencode.exe");
         std::fs::create_dir_all(self_exe.parent().unwrap()).unwrap();
         std::fs::create_dir_all(&other).unwrap();
         std::fs::write(&self_exe, "MZ").unwrap();
-        std::fs::write(npm.join("opencode.cmd"), EXE_SHIM).unwrap();
+        std::fs::write(npm.join("lm9-opencode.cmd"), EXE_SHIM).unwrap();
         let path = format!("{};{}", npm.display(), other.display());
         let run =
             || TsCommand::resolve(|name| (name == "PATH").then(|| path.clone().into()), true, None, Some(&self_exe));
         assert_eq!(run().unwrap_err(), Error::OnlySelf);
-        std::fs::write(other.join("opencode.exe"), "MZ").unwrap();
-        assert_eq!(run().unwrap().program, other.join("opencode.exe"));
+        std::fs::write(other.join("lm9-opencode.exe"), "MZ").unwrap();
+        assert_eq!(run().unwrap().program, other.join("lm9-opencode.exe"));
     }
 }

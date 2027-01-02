@@ -73,7 +73,7 @@ export default {
       ]).catch((error) => console.error("Failed to send update request event to the data lake", error)),
     )
 
-    if (pathname === "/") return json({ service: "opencode-update" })
+    if (pathname === "/") return json({ service: "lm9-opencode-update" })
     if (pathname === "/admin" || pathname.startsWith("/admin/")) {
       const email = await verifyAccess(request)
       if (!email) return json({ error: "Forbidden" }, 403)
@@ -377,7 +377,7 @@ async function admin(request: Request, env: Env) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OpenCode Update</title>
+  <title>LM9 OpenCode Update</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basecoat-css@1.0.2/dist/basecoat.cdn.min.css">
   <style>
     body { min-height: 100vh; background: var(--background); }

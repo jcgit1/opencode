@@ -169,22 +169,22 @@ export function architectLayout(coverConcept: CoverConcept, interiorConcept: Int
 
 /** The default labels and static text the editor can change. */
 export const defaultText = {
-  kicker: "OpenCode legal",
+  kicker: "LM9 OpenCode legal",
   project: "Project",
   number: "Number",
   name: "Name",
   date: "Date",
   versionLabel: "Version",
   sections: "Sections",
-  projectValue: "OpenCode",
-  headerLeft: "opencode",
+  projectValue: "LM9 OpenCode",
+  headerLeft: "lm9-opencode",
 }
 
 export type TextKey = keyof typeof defaultText
 export const label = (layout: ArchitectLayout, key: TextKey) => layout.text[key] ?? defaultText[key]
 
 /** Where the editor keeps a custom layout; the print style uses it when present. */
-export const layoutKey = "opencode-legal-architect-layout-v1"
+export const layoutKey = "lm9-opencode-legal-architect-layout-v1"
 
 export function savedLayout(): ArchitectLayout | undefined {
   try {

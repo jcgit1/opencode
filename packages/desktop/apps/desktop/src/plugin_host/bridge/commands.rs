@@ -6,8 +6,8 @@ use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 use std::rc::Rc;
 
-use opencode_kit::client_mcp::{McpCall, McpResult, McpTool};
-use opencode_plugin_runtime::js::{
+use lm9_opencode_kit::client_mcp::{McpCall, McpResult, McpTool};
+use lm9_opencode_plugin_runtime::js::{
     Data, HostCtx, JsError, JsFn, JsResult, Val, arg_opt_str, arg_u64, arg_val, json_to_data, map,
 };
 use rune::{Keybind, Tx};
@@ -209,7 +209,7 @@ pub(in crate::plugin_host) fn run_with_on_ran(
 ) -> SlashRun {
     // The palette's and Settings' Check for Updates run the host's own check with its progress
     // toast, as the app menu's does, without waking `updater`'s VM.
-    if id == "updater.check" && services::app::channel() != opencode_plugin_spec::Channel::Beta && crate::updater::shared_enabled() {
+    if id == "updater.check" && services::app::channel() != lm9_opencode_plugin_spec::Channel::Beta && crate::updater::shared_enabled() {
         crate::updater::check_with_dialog(app);
         // Its toast shows in this frame, not at the worker's next wake.
         tx.animated();
@@ -373,7 +373,7 @@ pub fn current_tool_scope(ctx: &HostCtx<'_>) -> (Option<Option<String>>, Vec<Str
 }
 
 fn pin_wrapper(ctx: &mut HostCtx<'_>, chunk: &'static str, src: &'static str, args: &[Val]) -> JsResult<JsFn> {
-    let f_val = opencode_plugin_runtime::chunk::eval_call(ctx, chunk, src, args)?;
+    let f_val = lm9_opencode_plugin_runtime::chunk::eval_call(ctx, chunk, src, args)?;
     JsFn::pin(ctx, f_val)
         .ok_or_else(|| JsError::runtime(format!("{}: wrapper not callable", chunk.trim_start_matches('='))))
 }
@@ -388,7 +388,7 @@ fn command_wrapper(ctx: &mut HostCtx<'_>) -> JsResult<JsFn> {
     if let Some(w) = ctx.get_user_data::<CommandWrapper>() {
         return Ok(w.0);
     }
-    let declined = ctx.new_local_fn("opencode.command.declined", |_, _| {
+    let declined = ctx.new_local_fn("lm9-opencode.command.declined", |_, _| {
         DECLINED.set(true);
         Ok(Val::UNDEFINED)
     });
@@ -403,7 +403,7 @@ fn tool_wrapper(ctx: &mut HostCtx<'_>) -> JsResult<JsFn> {
     }
     let scopes = ctx.with_user_data_or_default::<ToolScopes, _>(|s| s.clone()).unwrap_or_default();
     let enter_scopes = scopes.clone();
-    let enter = ctx.new_local_fn("opencode.tool.enter", move |ctx, args| {
+    let enter = ctx.new_local_fn("lm9-opencode.tool.enter", move |ctx, args| {
         let (id, target, caller) = (
             arg_u64(args, 0).map_err(|e| e.to_val(ctx))?,
             arg_opt_str(ctx, args, 1).map_err(|e| e.to_val(ctx))?,
@@ -415,11 +415,11 @@ fn tool_wrapper(ctx: &mut HostCtx<'_>) -> JsResult<JsFn> {
         Ok(Val::UNDEFINED)
     });
     let leave_scopes = scopes.clone();
-    let leave_sync = ctx.new_local_fn("opencode.tool.leaveSync", move |ctx, args| {
+    let leave_sync = ctx.new_local_fn("lm9-opencode.tool.leaveSync", move |ctx, args| {
         pop_active(&mut leave_scopes.0.borrow_mut().active, arg_u64(args, 0).map_err(|e| e.to_val(ctx))?);
         Ok(Val::UNDEFINED)
     });
-    let finish = ctx.new_local_fn("opencode.tool.finish", move |ctx, args| {
+    let finish = ctx.new_local_fn("lm9-opencode.tool.finish", move |ctx, args| {
         let id = arg_u64(args, 0).map_err(|e| e.to_val(ctx))?;
         let (ok, value) = (args.get(1).as_bool().unwrap_or(false), arg_val(args, 2));
         {
@@ -601,10 +601,10 @@ pub struct MenubarRow {
 }
 
 #[cfg(not(target_arch = "wasm32"))]
-fn menubar_row(key: &'static str, s: &opencode_plugin_spec::MenubarItemSpec, enabled: bool) -> MenubarRow {
+fn menubar_row(key: &'static str, s: &lm9_opencode_plugin_spec::MenubarItemSpec, enabled: bool) -> MenubarRow {
     // Check for Updates… names the updater's discrete phase: Downloading Update…, Restart to Update.
     // Beta keeps its check-only item (`run_menubar`), so its words stay Check for Updates….
-    let phased = key == "updater.check" && services::app::channel() != opencode_plugin_spec::Channel::Beta;
+    let phased = key == "updater.check" && services::app::channel() != lm9_opencode_plugin_spec::Channel::Beta;
     let label = phased.then(|| crate::updater::menu_label(&crate::updater::menu_item())).flatten().unwrap_or_else(|| s.label.clone());
     MenubarRow { key, menu: s.menu.as_str().to_owned(), label, order: s.order.unwrap_or(0), enabled, after: s.after.clone(), bind: s.bind.clone() }
 }
@@ -642,7 +642,7 @@ pub fn menubar_items_in(app: Option<&App>) -> Vec<MenubarRow> {
 
 #[cfg(not(target_arch = "wasm32"))]
 pub fn run_menubar(app: &mut App, key: &str, tx: &mut Tx) -> bool {
-    if key == "updater.check" && services::app::channel() != opencode_plugin_spec::Channel::Beta {
+    if key == "updater.check" && services::app::channel() != lm9_opencode_plugin_spec::Channel::Beta {
         crate::updater::run_menu(app);
         // Its toast shows in this frame, not at the worker's next wake.
         tx.animated();

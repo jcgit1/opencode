@@ -1,5 +1,5 @@
-import { CrossSpawnSpawner } from "@opencode/util/cross-spawn-spawner"
-import { LayerNode } from "@opencode/util/effect/layer-node"
+import { CrossSpawnSpawner } from "@lm9opencode/util/cross-spawn-spawner"
+import { LayerNode } from "@lm9opencode/util/effect/layer-node"
 import { Deferred, Duration, Effect, Schema, Stream } from "effect"
 import { ChildProcess, ChildProcessSpawner } from "effect/process"
 import { randomBytes } from "node:crypto"
@@ -22,13 +22,13 @@ function command(password: string, options: Options) {
   return ChildProcess.make(executable, [...args, "--stdio", "--port", "0"], {
     cwd: startupDirectory,
     // Explicit entry wins over anything inherited, so a user-exported
-    // OPENCODE_PASSWORD cannot shadow the child's lease credential.
-    env: { OPENCODE_PASSWORD: password },
+    // LM9_OPENCODE_PASSWORD cannot shadow the child's lease credential.
+    env: { LM9_OPENCODE_PASSWORD: password },
     extendEnv: true,
     // The server treats EOF on this pipe as the end of its ownership lease.
     // The OS closes it even when the TUI is killed before Effect finalizers run.
     stdin: "pipe",
-    stderr: process.env.OPENCODE_PRINT_LOGS === "1" ? "inherit" : "ignore",
+    stderr: process.env.LM9_OPENCODE_PRINT_LOGS === "1" ? "inherit" : "ignore",
     killSignal: "SIGTERM",
     forceKillAfter: "3 seconds",
   })
@@ -57,7 +57,7 @@ const makeEndpoint = Effect.fn("cli.standalone.endpoint")(
           Effect.fail(
             new Error(
               `Standalone server did not report readiness within ${Duration.format(timeout)}; ` +
-                "set OPENCODE_PRINT_LOGS=1 to see its logs",
+                "set LM9_OPENCODE_PRINT_LOGS=1 to see its logs",
             ),
           ),
       }),
@@ -65,7 +65,7 @@ const makeEndpoint = Effect.fn("cli.standalone.endpoint")(
     const ready = yield* Effect.tryPromise(() => decodeReady(output))
     return {
       url: ready.url,
-      auth: { type: "basic" as const, username: "opencode", password },
+      auth: { type: "basic" as const, username: "lm9-opencode", password },
       pid: proc.pid,
       exited: proc.exitCode,
     }

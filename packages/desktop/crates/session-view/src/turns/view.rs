@@ -8,7 +8,7 @@ mod chrome;
 use std::collections::HashSet;
 use std::rc::Rc;
 
-use opencode_ui::virtual_key::{format_u64, with_prefixed_key};
+use lm9_opencode_ui::virtual_key::{format_u64, with_prefixed_key};
 use rune::{El, col};
 
 use super::blocks::{
@@ -25,7 +25,7 @@ use crate::palette::Pal;
 /// Between an open group's label and its first step, and between items inside an open group:
 /// 16 from text to text (`--tool-content-gap: var(--timeline-gap-s)`,
 /// `context-tool-group-list { gap: var(--timeline-gap-s) }`, `timeline-next.css:416,426-427,475-486`,
-/// `opencode#67760`).
+/// `lm9-opencode#67760`).
 const GROUP_GAP: f32 = crate::timeline::rhythm::S;
 const STEP_INSET: f32 = 14.0;
 /// A 28 pt trigger's empty vertical overhang on each side of its 16 pt line
@@ -52,7 +52,7 @@ struct GroupCall<'a, 'b> {
 }
 struct PlannedGroupCall<'a> {
     session: &'a str, key: &'a str, plan: &'a Rc<GroupPlan>,
-    messages: &'a [opencode_kit::model::Message], turn: std::ops::Range<usize>, live: bool, fade: f32,
+    messages: &'a [lm9_opencode_kit::model::Message], turn: std::ops::Range<usize>, live: bool, fade: f32,
 }
 struct DrawGroupCall<'a> {
     session: &'a str, key: &'a str, heading: &'a Heading, plan: Option<&'a Rc<GroupPlan>>,
@@ -116,7 +116,7 @@ mod ops {
     use std::collections::HashMap;
     use std::rc::Rc;
 
-    use opencode_kit::model::{Notice, Transcript};
+    use lm9_opencode_kit::model::{Notice, Transcript};
     use rune::El;
     use rune_knobs::Knobs;
 
@@ -374,7 +374,7 @@ fn planned_group_inner(s: &dyn ops::GroupOps, p: &Pal, a: PlannedGroupCall<'_>) 
     let apps = plan.deps.mcp_apps.then(|| {
         crate::timeline::group_hash::steps_from_locs(&plan.at, &messages[turn.clone()])
     }).flatten();
-    let start_id = messages.get(turn.start).map(opencode_kit::model::Message::id);
+    let start_id = messages.get(turn.start).map(lm9_opencode_kit::model::Message::id);
     let row = draw_group(s, p, DrawGroupCall { session, key, heading: &plan.heading, plan: Some(plan), turn, start_id, live, fade });
     match apps {
         Some(steps) => with_apps(s, p, session, row, &steps),
@@ -386,7 +386,7 @@ fn planned_group_inner(s: &dyn ops::GroupOps, p: &Pal, a: PlannedGroupCall<'_>) 
 #[allow(clippy::too_many_arguments)]
 pub(crate) fn planned_group<S: TimelineHost>(
     s: &S, p: &Pal, session: &str, key: &str, plan: &Rc<GroupPlan>,
-    messages: &[opencode_kit::model::Message], turn: std::ops::Range<usize>, live: bool, fade: f32,
+    messages: &[lm9_opencode_kit::model::Message], turn: std::ops::Range<usize>, live: bool, fade: f32,
 ) -> El {
     planned_group_inner(s, p, PlannedGroupCall { session, key, plan, messages, turn, live, fade })
 }
@@ -506,7 +506,7 @@ impl<'a> StepMemoCtx<'a> {
         let mut h = DefaultHasher::new();
         (
             scope, (p.theme, p.generation, p.dark, p.forced, p.readable, rune::theme::blends_srgb()),
-            (opencode_ui::readability::stamp(), rune::text::font_epoch(), opencode_i18n::locale().id(), opencode_i18n::direction() as u8),
+            (lm9_opencode_ui::readability::stamp(), rune::text::font_epoch(), lm9_opencode_i18n::locale().id(), lm9_opencode_i18n::direction() as u8),
             (crate::scroller::device_scale().to_bits(), crate::style::hover_none(), crate::style::content_w().to_bits(), crate::style::narrow()),
             (snap.flags, snap.detail, snap.source_id, snap.session_dir),
             (top.to_bits(), live, fade.to_bits()),

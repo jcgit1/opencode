@@ -17,10 +17,10 @@
     ],
     "types": [],
     "paths": {
-      "@opencode/plugin": [
+      "@lm9opencode/plugin": [
         "./types/plugin.d.ts"
       ],
-      "@opencode/ui": [
+      "@lm9opencode/ui": [
         "./types/ui.d.ts"
       ],
       "@rune/ui": [

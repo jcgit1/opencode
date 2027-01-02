@@ -7,7 +7,7 @@
 set -eu
 OUT=${1:-captures/status-traces}
 mkdir -p "$OUT"
-cargo build --locked -p opencode-desktop
+cargo build --locked -p lm9-opencode-desktop
 TARGET=$(cargo metadata --format-version 1 --no-deps | python3 -c 'import json,sys; print(json.load(sys.stdin)["target_directory"])')
 BIN="$TARGET/debug/opencode-desktop"
 run() { # variant tag theme seconds [extra...]

@@ -9,9 +9,9 @@ import {
 } from "../registry"
 import "./icon.css"
 
-const spriteID = "opencode-v2-icon-sprite"
+const spriteID = "lm9-opencode-v2-icon-sprite"
 
-const symbol = (name: string) => `opencode-v2-icon-${name}`
+const symbol = (name: string) => `lm9-opencode-v2-icon-${name}`
 
 let spriteInserted = false
 

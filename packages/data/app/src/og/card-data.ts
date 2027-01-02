@@ -1,4 +1,4 @@
-import { statModel } from "@opencode/data-core/domain/model-normalization"
+import { statModel } from "@lm9opencode/data-core/domain/model-normalization"
 import { formatPrice, formatTokens, fromFirstUsage } from "../lib/format"
 import { baseUrl } from "../lib/language"
 import { modelNameOverride, publicModelName } from "../lib/model-name"
@@ -129,10 +129,10 @@ export function ogImageAlt(card: OgCard) {
   const tokens = `${formatTokens(card.tokens)} tokens in the last 2 months`
   if (card.kind === "lab") {
     const models = `${card.models} ${card.models === 1 ? "model" : "models"}`
-    if (card.tokens === 0) return `${card.name} on OpenCode Data, with ${models}.`
-    return `${card.name} on OpenCode Data, with ${tokens} across ${models}.`
+    if (card.tokens === 0) return `${card.name} on LM9 OpenCode Data, with ${models}.`
+    return `${card.name} on LM9 OpenCode Data, with ${tokens} across ${models}.`
   }
-  const subject = card.lab ? `${card.name} by ${card.lab.name} on OpenCode Data` : `${card.name} on OpenCode Data`
+  const subject = card.lab ? `${card.name} by ${card.lab.name} on LM9 OpenCode Data` : `${card.name} on LM9 OpenCode Data`
   if (card.tokens === 0) return `${subject}.`
   if (!card.rank) return `${subject}, with ${tokens}.`
   return `${subject}, ranked #${card.rank} last week with ${tokens}.`
@@ -149,7 +149,7 @@ function compareImageAlt(card: Extract<OgCard, { kind: "compare" }>) {
     ]
     return facts.length ? `${model.name} (${facts.join(", ")})` : model.name
   }
-  return `${describe(card.models[0])} vs ${describe(card.models[1])} on OpenCode Data.`
+  return `${describe(card.models[0])} vs ${describe(card.models[1])} on LM9 OpenCode Data.`
 }
 
 function icon(lab: string) {

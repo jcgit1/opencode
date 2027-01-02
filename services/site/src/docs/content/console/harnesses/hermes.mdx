@@ -3,23 +3,23 @@ title: "Hermes"
 description: "Use Console and Go models from Hermes Agent."
 ---
 
-[Hermes Agent](https://hermes-agent.nousresearch.com) includes OpenCode providers for pay-as-you-go and Go. It picks the
-right API for each paid or Go model. Free-tier chat models require OpenCode and return HTTP `403` from Hermes.
+[Hermes Agent](https://hermes-agent.nousresearch.com) includes LM9 OpenCode providers for pay-as-you-go and Go. It picks the
+right API for each paid or Go model. Free-tier chat models require LM9 OpenCode and return HTTP `403` from Hermes.
 
 <Callout>
   The [Console CLI](/console/harnesses#console-cli) sets up Hermes with one command, including the workspace's policies,
-  MCP servers, skills and instructions. It needs Hermes v0.22.6 or later. Run `npx @opencode/console setup hermes`, then
+  MCP servers, skills and instructions. It needs Hermes v0.22.6 or later. Run `npx @lm9opencode/console setup hermes`, then
   `hermes gateway restart`. The steps below set it up by hand.
 </Callout>
 
 | Provider       | Plan          | Key variable           |
 | -------------- | ------------- | ---------------------- |
-| `opencode-zen` | Pay-as-you-go | `OPENCODE_ZEN_API_KEY` |
-| `opencode-go`  | Go            | `OPENCODE_GO_API_KEY`  |
+| `lm9-opencode-zen` | Pay-as-you-go | `LM9_OPENCODE_ZEN_API_KEY` |
+| `lm9-opencode-go`  | Go            | `LM9_OPENCODE_GO_API_KEY`  |
 
 ## Configure
 
-Run the model setup and select **OpenCode Zen** for pay-as-you-go or **OpenCode Go** for Go.
+Run the model setup and select **LM9 OpenCode Zen** for pay-as-you-go or **LM9 OpenCode Go** for Go.
 
 ```bash
 hermes model
@@ -30,7 +30,7 @@ key to `~/.hermes/.env` and the selection to `~/.hermes/config.yaml`.
 
 ```yaml title="~/.hermes/config.yaml"
 model:
-  provider: opencode-go
+  provider: lm9-opencode-go
   default: kimi-k3
 ```
 
@@ -42,7 +42,7 @@ Use model IDs from the [Console](/console/models#endpoints) or [Go](/console/go#
 Switch models in a session with `/model`, or pick one for a single run.
 
 ```bash
-hermes chat --provider opencode-zen --model claude-sonnet-5-5
+hermes chat --provider lm9-opencode-zen --model claude-sonnet-5-5
 ```
 
 ## Console MCP
@@ -51,14 +51,14 @@ Add the [Console MCP](/console/harnesses#console-mcp) server with OAuth, then si
 
 ```bash
 hermes mcp add opencode-console --url https://opencode.ai/console/mcp --auth oauth
-hermes mcp login opencode-console
+hermes mcp login lm9-opencode-console
 ```
 
 Or add it to `~/.hermes/config.yaml` and run `/reload mcp` in a session.
 
 ```yaml title="~/.hermes/config.yaml"
 mcp_servers:
-  opencode-console:
+  lm9-opencode-console:
     url: https://opencode.ai/console/mcp
     auth: oauth
 ```

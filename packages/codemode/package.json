@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@opencode/codemode",
+  "name": "@lm9opencode/codemode",
   "version": "2.7.0",
   "description": "Effect-native confined code execution over schema-described tools",
   "type": "module",

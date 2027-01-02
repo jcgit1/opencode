@@ -1,5 +1,5 @@
-import { Plugin } from "@opencode/plugin/tui"
-import type { PanelInput } from "@opencode/plugin/tui/context"
+import { Plugin } from "@lm9opencode/plugin/tui"
+import type { PanelInput } from "@lm9opencode/plugin/tui/context"
 import { TextAttributes, type ScrollBoxRenderable } from "@opentui/core"
 import { useKeyboard } from "@opentui/solid"
 import { useTerminalDimensions } from "../../util/terminal-dimensions"
@@ -39,7 +39,7 @@ const instructions = [
 ].join(" ")
 
 export default Plugin.define({
-  id: "opencode.btw",
+  id: "lm9-opencode.btw",
   setup(context) {
     const [pending, setPending] = createSignal(0)
     const [unread, setUnread] = createStore<Record<string, boolean | undefined>>({})

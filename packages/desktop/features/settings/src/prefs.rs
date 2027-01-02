@@ -30,7 +30,7 @@ macro_rules! choice {
         impl $crate::prefs::Choice for $ty {
             const ALL: &'static [Self] = &[$($ty::$v),+];
             fn name(self) -> &'static str { match self { $($ty::$v => $name),+ } }
-            fn label(self) -> &'static str { match self { $($ty::$v => opencode_i18n::t!($label)),+ } }
+            fn label(self) -> &'static str { match self { $($ty::$v => lm9_opencode_i18n::t!($label)),+ } }
         }
     };
 }
@@ -50,7 +50,7 @@ macro_rules! named_enum {
         impl $ty {
             pub const ALL: [Self; $crate::prefs::named_enum!(@count $($v)+)] = [$(Self::$v),+];
             pub fn name(self) -> &'static str { match self { $(Self::$v => $name),+ } }
-            pub fn label(self) -> &'static str { match self { $(Self::$v => opencode_i18n::t!($label)),+ } }
+            pub fn label(self) -> &'static str { match self { $(Self::$v => lm9_opencode_i18n::t!($label)),+ } }
         }
     };
     ($(#[$doc:meta])* $ty:ident { $($body:tt)+ } default $d:ident) => {
@@ -124,11 +124,11 @@ choice! {
 }
 
 impl TimelineWidth {
-    pub fn width(self) -> opencode_ui::style::Width {
+    pub fn width(self) -> lm9_opencode_ui::style::Width {
         match self {
-            TimelineWidth::Focused => opencode_ui::style::Width::Focused,
-            TimelineWidth::Comfortable => opencode_ui::style::Width::Comfortable,
-            TimelineWidth::Wide => opencode_ui::style::Width::Wide,
+            TimelineWidth::Focused => lm9_opencode_ui::style::Width::Focused,
+            TimelineWidth::Comfortable => lm9_opencode_ui::style::Width::Comfortable,
+            TimelineWidth::Wide => lm9_opencode_ui::style::Width::Wide,
         }
     }
 }
@@ -156,10 +156,10 @@ impl Choice for FileLinks {
 
     fn label(self) -> &'static str {
         match self {
-            FileLinks::SidePanel => opencode_i18n::t!("rune.settings.timeline.row.fileLinks.sidePanel"),
-            FileLinks::FileManager if cfg!(target_os = "macos") => opencode_i18n::t!("session.header.reveal.finder"),
-            FileLinks::FileManager if cfg!(windows) => opencode_i18n::t!("session.header.reveal.fileExplorer"),
-            FileLinks::FileManager => opencode_i18n::t!("session.header.reveal.containingFolder"),
+            FileLinks::SidePanel => lm9_opencode_i18n::t!("rune.settings.timeline.row.fileLinks.sidePanel"),
+            FileLinks::FileManager if cfg!(target_os = "macos") => lm9_opencode_i18n::t!("session.header.reveal.finder"),
+            FileLinks::FileManager if cfg!(windows) => lm9_opencode_i18n::t!("session.header.reveal.fileExplorer"),
+            FileLinks::FileManager => lm9_opencode_i18n::t!("session.header.reveal.containingFolder"),
         }
     }
 }
@@ -199,20 +199,20 @@ impl crate::Settings {
         self.snooze_tabs.unwrap_or(false)
     }
 
-    /// Experimental › New Code Mode timeline (`general.newCodeModeTimeline`, `opencode#67515`):
+    /// Experimental › New Code Mode timeline (`general.newCodeModeTimeline`, `lm9-opencode#67515`):
     /// flatten Code Mode scripts into native timeline rows instead of flat `Execute` blocks (on by
     /// default unless turned off).
     pub fn new_code_mode_timeline(&self) -> bool {
         self.new_code_mode_timeline.unwrap_or(true)
     }
 
-    /// Experimental › Media in the timeline (`general.transcriptMedia`, `opencode#68464`):
+    /// Experimental › Media in the timeline (`general.transcriptMedia`, `lm9-opencode#68464`):
     /// show images, video, and audio a reply names in inline code (off by default).
     pub fn transcript_media(&self) -> bool {
         self.transcript_media.unwrap_or(false)
     }
 
-    /// Experimental › Model roles (`general.modelRoles`, `opencode#69420`): dedicated Settings ›
+    /// Experimental › Model roles (`general.modelRoles`, `lm9-opencode#69420`): dedicated Settings ›
     /// Roles page for subagent and background task models (off by default).
     pub fn model_roles(&self) -> bool {
         self.model_roles.unwrap_or(false)
@@ -238,38 +238,38 @@ impl crate::Settings {
     /// Experimental › Unified search (`unifiedSearch`): one Search dialog with type tabs. On by
     /// default in dev builds, off in stable and beta until it graduates.
     pub fn unified_search(&self) -> bool {
-        self.unified_search.unwrap_or(!matches!(option_env!("OPENCODE_RUNE_BUILD_CHANNEL"), Some("stable" | "beta")))
+        self.unified_search.unwrap_or(!matches!(option_env!("LM9_OPENCODE_RUNE_BUILD_CHANNEL"), Some("stable" | "beta")))
     }
 
     /// Experimental › Project and model mentions affects discovery only. Saved pills always resolve.
     pub fn catalog_mentions(&self) -> bool {
-        self.catalog_mentions.unwrap_or(!matches!(option_env!("OPENCODE_RUNE_BUILD_CHANNEL"), Some("stable" | "beta")))
+        self.catalog_mentions.unwrap_or(!matches!(option_env!("LM9_OPENCODE_RUNE_BUILD_CHANNEL"), Some("stable" | "beta")))
     }
 
     /// Experimental › Home folder (`homeFolder`): Home pinned in the project picker and the default
     /// for new sessions. On by default in dev builds, off in stable and beta until it graduates.
     pub fn home_folder(&self) -> bool {
-        self.home_folder.unwrap_or(!matches!(option_env!("OPENCODE_RUNE_BUILD_CHANNEL"), Some("stable" | "beta")))
+        self.home_folder.unwrap_or(!matches!(option_env!("LM9_OPENCODE_RUNE_BUILD_CHANNEL"), Some("stable" | "beta")))
     }
 
     /// Experimental › Full panel (`fullPanel`): the side panel fills the session row with a
     /// floating composer. On by default in dev builds, off in stable and beta until it graduates.
     pub fn full_panel(&self) -> bool {
-        self.full_panel.unwrap_or(!matches!(option_env!("OPENCODE_RUNE_BUILD_CHANNEL"), Some("stable" | "beta")))
+        self.full_panel.unwrap_or(!matches!(option_env!("LM9_OPENCODE_RUNE_BUILD_CHANNEL"), Some("stable" | "beta")))
     }
 }
 
 /// Desktop's sound effects (`shell/notifications/sound.ts`), by id and label key.
-pub const SOUNDS: &[(&str, opencode_i18n::Key)] = &[
-    ("alert-01", opencode_i18n::key!("sound.option.alert01")), ("alert-02", opencode_i18n::key!("sound.option.alert02")), ("alert-03", opencode_i18n::key!("sound.option.alert03")), ("alert-04", opencode_i18n::key!("sound.option.alert04")), ("alert-05", opencode_i18n::key!("sound.option.alert05")),
-    ("alert-06", opencode_i18n::key!("sound.option.alert06")), ("alert-07", opencode_i18n::key!("sound.option.alert07")), ("alert-08", opencode_i18n::key!("sound.option.alert08")), ("alert-09", opencode_i18n::key!("sound.option.alert09")), ("alert-10", opencode_i18n::key!("sound.option.alert10")),
-    ("bip-bop-01", opencode_i18n::key!("sound.option.bipbop01")), ("bip-bop-02", opencode_i18n::key!("sound.option.bipbop02")), ("bip-bop-03", opencode_i18n::key!("sound.option.bipbop03")), ("bip-bop-04", opencode_i18n::key!("sound.option.bipbop04")), ("bip-bop-05", opencode_i18n::key!("sound.option.bipbop05")),
-    ("bip-bop-06", opencode_i18n::key!("sound.option.bipbop06")), ("bip-bop-07", opencode_i18n::key!("sound.option.bipbop07")), ("bip-bop-08", opencode_i18n::key!("sound.option.bipbop08")), ("bip-bop-09", opencode_i18n::key!("sound.option.bipbop09")), ("bip-bop-10", opencode_i18n::key!("sound.option.bipbop10")),
-    ("staplebops-01", opencode_i18n::key!("sound.option.staplebops01")), ("staplebops-02", opencode_i18n::key!("sound.option.staplebops02")), ("staplebops-03", opencode_i18n::key!("sound.option.staplebops03")), ("staplebops-04", opencode_i18n::key!("sound.option.staplebops04")),
-    ("staplebops-05", opencode_i18n::key!("sound.option.staplebops05")), ("staplebops-06", opencode_i18n::key!("sound.option.staplebops06")), ("staplebops-07", opencode_i18n::key!("sound.option.staplebops07")),
-    ("nope-01", opencode_i18n::key!("sound.option.nope01")), ("nope-02", opencode_i18n::key!("sound.option.nope02")), ("nope-03", opencode_i18n::key!("sound.option.nope03")), ("nope-04", opencode_i18n::key!("sound.option.nope04")), ("nope-05", opencode_i18n::key!("sound.option.nope05")), ("nope-06", opencode_i18n::key!("sound.option.nope06")),
-    ("nope-07", opencode_i18n::key!("sound.option.nope07")), ("nope-08", opencode_i18n::key!("sound.option.nope08")), ("nope-09", opencode_i18n::key!("sound.option.nope09")), ("nope-10", opencode_i18n::key!("sound.option.nope10")), ("nope-11", opencode_i18n::key!("sound.option.nope11")), ("nope-12", opencode_i18n::key!("sound.option.nope12")),
-    ("yup-01", opencode_i18n::key!("sound.option.yup01")), ("yup-02", opencode_i18n::key!("sound.option.yup02")), ("yup-03", opencode_i18n::key!("sound.option.yup03")), ("yup-04", opencode_i18n::key!("sound.option.yup04")), ("yup-05", opencode_i18n::key!("sound.option.yup05")), ("yup-06", opencode_i18n::key!("sound.option.yup06")),
+pub const SOUNDS: &[(&str, lm9_opencode_i18n::Key)] = &[
+    ("alert-01", lm9_opencode_i18n::key!("sound.option.alert01")), ("alert-02", lm9_opencode_i18n::key!("sound.option.alert02")), ("alert-03", lm9_opencode_i18n::key!("sound.option.alert03")), ("alert-04", lm9_opencode_i18n::key!("sound.option.alert04")), ("alert-05", lm9_opencode_i18n::key!("sound.option.alert05")),
+    ("alert-06", lm9_opencode_i18n::key!("sound.option.alert06")), ("alert-07", lm9_opencode_i18n::key!("sound.option.alert07")), ("alert-08", lm9_opencode_i18n::key!("sound.option.alert08")), ("alert-09", lm9_opencode_i18n::key!("sound.option.alert09")), ("alert-10", lm9_opencode_i18n::key!("sound.option.alert10")),
+    ("bip-bop-01", lm9_opencode_i18n::key!("sound.option.bipbop01")), ("bip-bop-02", lm9_opencode_i18n::key!("sound.option.bipbop02")), ("bip-bop-03", lm9_opencode_i18n::key!("sound.option.bipbop03")), ("bip-bop-04", lm9_opencode_i18n::key!("sound.option.bipbop04")), ("bip-bop-05", lm9_opencode_i18n::key!("sound.option.bipbop05")),
+    ("bip-bop-06", lm9_opencode_i18n::key!("sound.option.bipbop06")), ("bip-bop-07", lm9_opencode_i18n::key!("sound.option.bipbop07")), ("bip-bop-08", lm9_opencode_i18n::key!("sound.option.bipbop08")), ("bip-bop-09", lm9_opencode_i18n::key!("sound.option.bipbop09")), ("bip-bop-10", lm9_opencode_i18n::key!("sound.option.bipbop10")),
+    ("staplebops-01", lm9_opencode_i18n::key!("sound.option.staplebops01")), ("staplebops-02", lm9_opencode_i18n::key!("sound.option.staplebops02")), ("staplebops-03", lm9_opencode_i18n::key!("sound.option.staplebops03")), ("staplebops-04", lm9_opencode_i18n::key!("sound.option.staplebops04")),
+    ("staplebops-05", lm9_opencode_i18n::key!("sound.option.staplebops05")), ("staplebops-06", lm9_opencode_i18n::key!("sound.option.staplebops06")), ("staplebops-07", lm9_opencode_i18n::key!("sound.option.staplebops07")),
+    ("nope-01", lm9_opencode_i18n::key!("sound.option.nope01")), ("nope-02", lm9_opencode_i18n::key!("sound.option.nope02")), ("nope-03", lm9_opencode_i18n::key!("sound.option.nope03")), ("nope-04", lm9_opencode_i18n::key!("sound.option.nope04")), ("nope-05", lm9_opencode_i18n::key!("sound.option.nope05")), ("nope-06", lm9_opencode_i18n::key!("sound.option.nope06")),
+    ("nope-07", lm9_opencode_i18n::key!("sound.option.nope07")), ("nope-08", lm9_opencode_i18n::key!("sound.option.nope08")), ("nope-09", lm9_opencode_i18n::key!("sound.option.nope09")), ("nope-10", lm9_opencode_i18n::key!("sound.option.nope10")), ("nope-11", lm9_opencode_i18n::key!("sound.option.nope11")), ("nope-12", lm9_opencode_i18n::key!("sound.option.nope12")),
+    ("yup-01", lm9_opencode_i18n::key!("sound.option.yup01")), ("yup-02", lm9_opencode_i18n::key!("sound.option.yup02")), ("yup-03", lm9_opencode_i18n::key!("sound.option.yup03")), ("yup-04", lm9_opencode_i18n::key!("sound.option.yup04")), ("yup-05", lm9_opencode_i18n::key!("sound.option.yup05")), ("yup-06", lm9_opencode_i18n::key!("sound.option.yup06")),
 ];
 
 /// What each event plays (`sounds`): a sound id, or `None` for none.

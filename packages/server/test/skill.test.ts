@@ -8,7 +8,7 @@ import { serveRoutes } from "./fixture/routes"
 
 it.live("lists configured skills and reads their files", () =>
   Effect.gen(function* () {
-    const tmp = yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("opencode-skill-endpoint-")))
+    const tmp = yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("lm9-opencode-skill-endpoint-")))
     yield* Effect.promise(() => fs.mkdir(path.join(tmp.path, "skills", "demo"), { recursive: true }))
     yield* Effect.promise(() =>
       fs.writeFile(
@@ -17,7 +17,7 @@ it.live("lists configured skills and reads their files", () =>
       ),
     )
     yield* Effect.promise(() =>
-      fs.writeFile(path.join(tmp.path, "opencode.json"), JSON.stringify({ skills: [path.join(tmp.path, "skills")] })),
+      fs.writeFile(path.join(tmp.path, "lm9-opencode.json"), JSON.stringify({ skills: [path.join(tmp.path, "skills")] })),
     )
     const server = yield* serveRoutes({
       database: { path: ":memory:" },

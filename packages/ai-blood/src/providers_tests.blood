@@ -285,16 +285,16 @@ test "to_config matches transport constructors, respects custom base_url, and dr
     let .Some(oai) = provider_preset("openai") else { assert false; return }
     assert aip_cfg_eq(oai.to_config("sk-test", "test-reason-1"), provider_openai_responses("sk-test"))
 
-    let .Some(oc_chat) = provider_preset("opencode") else { assert false; return }
+    let .Some(oc_chat) = provider_preset("lm9-opencode") else { assert false; return }
     assert aip_cfg_eq(oc_chat.to_config("sk-test", "test-chat-1"), provider_opencode("sk-test"))
 
-    let .Some(oc_rsp) = provider_preset_for("opencode", .OpenAiResponses) else { assert false; return }
+    let .Some(oc_rsp) = provider_preset_for("lm9-opencode", .OpenAiResponses) else { assert false; return }
     assert aip_cfg_eq(oc_rsp.to_config("sk-test", "test-reason-1"), provider_opencode_for(.OpenAiResponses, "sk-test"))
 
-    let .Some(oc_ant) = provider_preset_for("opencode", .Anthropic) else { assert false; return }
+    let .Some(oc_ant) = provider_preset_for("lm9-opencode", .Anthropic) else { assert false; return }
     assert aip_cfg_eq(oc_ant.to_config("sk-test", "test-long-1"), provider_opencode_for(.Anthropic, "sk-test"))
 
-    let .Some(oc_ggl) = provider_preset_for("opencode", .Google) else { assert false; return }
+    let .Some(oc_ggl) = provider_preset_for("lm9-opencode", .Google) else { assert false; return }
     assert aip_cfg_eq(oc_ggl.to_config("sk-test", "test-model"), provider_opencode_for(.Google, "sk-test"))
 
     let proxied = ProviderPreset {
@@ -335,7 +335,7 @@ test "anthropic presets emit exact per-preset version and beta headers and match
     assert aip_has_header(ant_hs, "anthropic-version", "2023-06-01")
     assert aip_has_header(ant_hs, "anthropic-beta", "interleaved-thinking-2025-05-14")
 
-    let .Some(oc) = provider_preset_for("opencode", .Anthropic) else { assert false; return }
+    let .Some(oc) = provider_preset_for("lm9-opencode", .Anthropic) else { assert false; return }
     let oc_hs: Vec<Header> = oc.to_config("sk-test", "m").build_headers()
     assert aip_has_header(oc_hs, "anthropic-version", "2023-06-01")
     assert aip_has_header(oc_hs, "anthropic-beta", "interleaved-thinking-2025-05-14")

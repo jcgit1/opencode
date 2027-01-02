@@ -1,18 +1,18 @@
 import { describe, expect, test } from "bun:test"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Bus } from "@opencode/core/bus"
-import { LayerNode } from "@opencode/util/effect/layer-node"
+import { AppNodeBuilder } from "@lm9opencode/core/effect/app-node-builder"
+import { Bus } from "@lm9opencode/core/bus"
+import { LayerNode } from "@lm9opencode/util/effect/layer-node"
 import { drain } from "./lib/clock"
-import { App } from "@opencode/core/app"
-import { Config } from "@opencode/core/config"
-import { Flag } from "@opencode/core/flag"
-import { FlagResolve } from "@opencode/core/flag/resolve"
-import { Document, Event, Info } from "@opencode/schema/config"
-import { ConfigExperimental } from "@opencode/schema/config/experimental"
-import { ConfigFlag } from "@opencode/schema/config/flag"
-import { Model } from "@opencode/schema/model"
-import { Provider } from "@opencode/schema/provider"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
+import { App } from "@lm9opencode/core/app"
+import { Config } from "@lm9opencode/core/config"
+import { Flag } from "@lm9opencode/core/flag"
+import { FlagResolve } from "@lm9opencode/core/flag/resolve"
+import { Document, Event, Info } from "@lm9opencode/schema/config"
+import { ConfigExperimental } from "@lm9opencode/schema/config/experimental"
+import { ConfigFlag } from "@lm9opencode/schema/config/flag"
+import { Model } from "@lm9opencode/schema/model"
+import { Provider } from "@lm9opencode/schema/provider"
+import { makeLocationNode } from "@lm9opencode/util/effect/app-node"
 import { Effect, Layer, Record, Stream } from "effect"
 import { testEffect } from "./lib/effect"
 
@@ -53,7 +53,7 @@ describe("Flag.resolve", () => {
   })
 
   test.each(["todo", "model_speeds", "remote_gui_plugins"] as const)(
-    "%s is opt-in only: on only when named in OPENCODE_FLAGS or experimental.%s",
+    "%s is opt-in only: on only when named in LM9_OPENCODE_FLAGS or experimental.%s",
     (key) => {
       expect(Flag.resolve({ entries: [], channel: "dev", overrides: "all" })[key]).toEqual({
         enabled: false,
@@ -135,7 +135,7 @@ describe("Flag.resolve", () => {
       expect(on("latest", model(id, family))).toBe(false)
     }
 
-    // Explicit booleans, all_flags, and OPENCODE_FLAGS win for every model.
+    // Explicit booleans, all_flags, and LM9_OPENCODE_FLAGS win for every model.
     expect([on("latest", grok, true), on("dev", gpt, false)]).toEqual([true, false])
     expect(FlagResolve.fullCodeMode({ entries: [document({ all_flags: true })], channel: "latest" }, grok)).toBe(true)
     expect(on("latest", grok, { "grok-*": false }, "full_codemode")).toBe(true)
@@ -204,7 +204,7 @@ describe("Flag.resolve", () => {
     },
   )
 
-  test("config overrides the default and OPENCODE_FLAGS overrides config", () => {
+  test("config overrides the default and LM9_OPENCODE_FLAGS overrides config", () => {
     const entries = [document({ full_codemode: true, devices: false })]
     const flags = Flag.resolve({ entries, channel: "dev", overrides: " media_blob , -full_codemode,unknown_flag" })
     expect(
@@ -244,7 +244,7 @@ describe("Flag.resolve", () => {
     expect(dev.todo).toEqual({ enabled: true, source: "config" })
   })
 
-  test("OPENCODE_FLAGS=all turns every flag on, and a -key in the same list still wins", () => {
+  test("LM9_OPENCODE_FLAGS=all turns every flag on, and a -key in the same list still wins", () => {
     const entries = [document({ media_blob: false })]
     expect(Flag.resolve({ entries, channel: "latest", overrides: "all" })).toEqual(
       every({ enabled: true, source: "env" }),
@@ -258,7 +258,7 @@ describe("Flag.resolve", () => {
     )
   })
 
-  test("experimental.all_flags turns every flag on below OPENCODE_FLAGS and below a per-flag setting", () => {
+  test("experimental.all_flags turns every flag on below LM9_OPENCODE_FLAGS and below a per-flag setting", () => {
     const entries = [document({ all_flags: true, media_blob: false })]
     expect(Flag.resolve({ entries, channel: "latest", overrides: "-artifacts" })).toEqual({
       ...every({ enabled: true, source: "config" }),
@@ -267,7 +267,7 @@ describe("Flag.resolve", () => {
     })
   })
 
-  test("experimental.all_flags: false is not a kill switch, and all_flags in OPENCODE_FLAGS does nothing", () => {
+  test("experimental.all_flags: false is not a kill switch, and all_flags in LM9_OPENCODE_FLAGS does nothing", () => {
     expect(Flag.resolve({ entries: [document({ all_flags: false })], channel: "dev" })).toEqual(
       every({ enabled: true, source: "default" }),
     )
@@ -327,7 +327,7 @@ describe("Flag.enabled", () => {
     }),
   )
 
-  it.effect("reads the Config, channel and OPENCODE_FLAGS in scope and follows config updates", () =>
+  it.effect("reads the Config, channel and LM9_OPENCODE_FLAGS in scope and follows config updates", () =>
     Effect.gen(function* () {
       const config = yield* Config.Test
       const bus = yield* Bus.Service

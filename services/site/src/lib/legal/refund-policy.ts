@@ -3,15 +3,15 @@ import type { LegalDocumentContent } from "~/lib/legal"
 export const refundPolicy: LegalDocumentContent = {
   path: "/legal/refund-policy",
   title: "Refund Policy",
-  metaTitle: "OpenCode | Refund Policy for Go and OpenCode Models",
+  metaTitle: "LM9 OpenCode | Refund Policy for Go and LM9 OpenCode Models",
   effective: "Effective date: Nov 25, 2026",
   description:
-    "When you can get a refund for OpenCode Go subscriptions and OpenCode Models credits, how to ask for one, how to cancel and how refunds are paid.",
+    "When you can get a refund for LM9 OpenCode Go subscriptions and LM9 OpenCode Models credits, how to ask for one, how to cancel and how refunds are paid.",
   body: [
     [
       "p",
       {},
-      "This policy covers payments to Anomaly Innovations, Inc. for OpenCode Go subscriptions and OpenCode Models credits.",
+      "This policy covers payments to Anomaly Innovations, Inc. for LM9 OpenCode Go subscriptions and LM9 OpenCode Models credits.",
     ],
     ["h2", { id: "requesting-a-refund" }, "Requesting a refund"],
     [
@@ -19,9 +19,9 @@ export const refundPolicy: LegalDocumentContent = {
       {},
       "Email ",
       ["a", { href: "mailto:help@anoma.ly" }, "help@anoma.ly"],
-      " from the email address on the OpenCode account that made the payment. For a workspace, write from the workspace owner's email address. Include the invoice or receipt number, or the date of the charge, if you have it.",
+      " from the email address on the LM9 OpenCode account that made the payment. For a workspace, write from the workspace owner's email address. Include the invoice or receipt number, or the date of the charge, if you have it.",
     ],
-    ["h2", { id: "opencode-go-and-go-plus" }, "OpenCode Go and Go Plus"],
+    ["h2", { id: "lm9-opencode-go-and-go-plus" }, "LM9 OpenCode Go and Go Plus"],
     [
       "p",
       {},
@@ -39,7 +39,7 @@ export const refundPolicy: LegalDocumentContent = {
       ["a", { href: "#your-legal-rights" }, "Your legal rights"],
       ").",
     ],
-    ["h2", { id: "opencode-models-credits" }, "OpenCode Models credits"],
+    ["h2", { id: "lm9-opencode-models-credits" }, "LM9 OpenCode Models credits"],
     [
       "p",
       {},

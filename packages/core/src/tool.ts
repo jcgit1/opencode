@@ -10,7 +10,7 @@ export {
   isIdempotent,
   RegistrationError,
   TextContent,
-} from "@opencode/schema/tool"
+} from "@lm9opencode/schema/tool"
 export type {
   Calls,
   Context,
@@ -23,15 +23,15 @@ export type {
   Namespace,
   Options,
   Result,
-} from "@opencode/schema/tool"
+} from "@lm9opencode/schema/tool"
 
-import { ToolDefinition, type ToolCallEvent } from "@opencode/ai/effect"
-import { CodeMode } from "@opencode/codemode"
-import { RegistrationError, Tool } from "@opencode/schema/tool"
-import { Identifier } from "@opencode/schema/identifier"
-import { isRecord } from "@opencode/util/record"
+import { ToolDefinition, type ToolCallEvent } from "@lm9opencode/ai/effect"
+import { CodeMode } from "@lm9opencode/codemode"
+import { RegistrationError, Tool } from "@lm9opencode/schema/tool"
+import { Identifier } from "@lm9opencode/schema/identifier"
+import { isRecord } from "@lm9opencode/util/record"
 import { Context, Effect, Exit, Layer, Option, Ref, Result, Schema, SchemaIssue, Stream, Types } from "effect"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
+import { makeLocationNode } from "@lm9opencode/util/effect/app-node"
 import type { Agent } from "./agent.js"
 import { App } from "./app.js"
 import { Bus } from "./bus.js"
@@ -104,7 +104,7 @@ export interface SnapshotOptions {
   readonly mode?: CodeModeTool.Mode
   /** The session's Location and file services, which full Code Mode's `Bun` global acts through. */
   readonly services?: Context.Context<CodeModeTool.Services>
-  /** What `opencode://` fetch sends requests through; gated by the `opencode_api` permission. */
+  /** What `lm9-opencode://` fetch sends requests through; gated by the `opencode_api` permission. */
   readonly api?: Context.Context<CodeModeTool.Api>
   /** What runs Code Mode's agent() and llm() with `mode.agents`. */
   readonly agents?: CodeModeAgents.Interface
@@ -188,7 +188,7 @@ export interface Snapshot {
   }) => Effect.Effect<Option.Option<Effect.Effect<NormalizedResult, Tool.Error>>>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Tool") {}
+export class Service extends Context.Service<Service, Interface>()("@lm9opencode/Tool") {}
 
 const layer = Layer.effect(
   Service,
@@ -926,7 +926,7 @@ function commit(editor: Data, id: string, input: RegisteredTool) {
 
 const wrappedExecutes = new WeakSet<Tool.Execute>()
 
-// Built-ins fail with `@opencode/ai`'s standalone `ToolFailure`; convert it at registration so plugins wrapping a tool
+// Built-ins fail with `@lm9opencode/ai`'s standalone `ToolFailure`; convert it at registration so plugins wrapping a tool
 // via `editor.update` (or reading `editor.get`) always catch a real `Tool.Error` with its `error` and `metadata`.
 function wrapExecute(execute: Tool.Execute): Tool.Execute {
   if (wrappedExecutes.has(execute)) return execute

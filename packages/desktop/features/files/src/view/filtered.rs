@@ -3,9 +3,9 @@
 use std::collections::HashMap;
 use std::rc::Rc;
 
-use opencode_ui::palette::Pal;
-use opencode_ui::panel_chrome as chrome;
-use opencode_ui::style::{UI_MED, UI_SMALL};
+use lm9_opencode_ui::palette::Pal;
+use lm9_opencode_ui::panel_chrome as chrome;
+use lm9_opencode_ui::style::{UI_MED, UI_SMALL};
 use rune::{Color, ColorSpan, Direction, El, GrowthSpec, Tx, col, icon, row, text};
 use rune_theme_opencode::tree_icons;
 
@@ -71,7 +71,7 @@ fn filtered_empty(p: &Pal) -> El {
         .grow(1.0)
         .px(16.0)
         .pt(18.0)
-        .child(text(opencode_i18n::t!("palette.empty")).font(UI_SMALL).color(p.muted))
+        .child(text(lm9_opencode_i18n::t!("palette.empty")).font(UI_SMALL).color(p.muted))
 }
 
 #[inline(never)]
@@ -83,7 +83,7 @@ fn filtered_list_shell() -> El {
         .pb(12.0)
         .growth(GrowthSpec::default())
         .role("listbox")
-        .label_static(opencode_i18n::t!("rune.files.tree"))
+        .label_static(lm9_opencode_i18n::t!("rune.files.tree"))
 }
 
 #[inline(never)]
@@ -98,8 +98,8 @@ fn render_filtered_row(
     let highlighted = ctx.matched_path.map_or(i == 0, |hp| hp == path);
     let active = ctx.active_path == Some(path.as_str());
     let on = active || highlighted;
-    let trimmed = opencode_kit::path::trim(path);
-    let (dir, name) = opencode_kit::path::split(path);
+    let trimmed = lm9_opencode_kit::path::trim(path);
+    let (dir, name) = lm9_opencode_kit::path::split(path);
     let id: Rc<str> = Rc::from(path.as_str());
     let t = tree_icons::file(name);
     // `file-tree-v2-row` (`packages/gui-plugins/src/file/list.tsx:201-206`): 28 tall,
@@ -108,9 +108,9 @@ fn render_filtered_row(
     // which sat dimmer than v2 `pal.muted` in both themes and inverted folder/filename contrast.
     // Single head-elided rich text keeps the filename whole and flush against `dir/`
     // instead of crushing `name` beside an un-shrunk directory prefix.
-    let shown = opencode_ui::one_line::one_line(trimmed);
+    let shown = lm9_opencode_ui::one_line::one_line(trimmed);
     let label = if !dir.is_empty() && !name.is_empty() {
-        let dir_len = opencode_ui::one_line::one_line(dir).len();
+        let dir_len = lm9_opencode_ui::one_line::one_line(dir).len();
         let shown_len = shown.len();
         let base = text(shown).font(LIST_LABEL).color(pal.muted).truncate_head();
         if dir_len < shown_len
@@ -175,7 +175,7 @@ pub fn filtered_files_view_with_pick<H: FilesHost + 'static>(
         .virtual_rows_key_with(
             count,
             LIST_ROW_H,
-            move |_s: &H, i, emit| opencode_ui::virtual_key::emit_prefixed_key("ff:", &keys_vec[i], emit),
+            move |_s: &H, i, emit| lm9_opencode_ui::virtual_key::emit_prefixed_key("ff:", &keys_vec[i], emit),
             move |_s: &H, i| {
                 let ctx = FilteredRowCtx {
                     pal: &pal,
@@ -203,6 +203,6 @@ pub fn filtered_files_view_with_pick<H: FilesHost + 'static>(
     // The filter's flat list isn't Pierre's tree: it scrolls in the sidebar's own viewport
     // (`padding: 4px 8px 12px; overflow: auto`, session-ui `session-review-v2.css`), with
     // `scrollbar.css`'s bar, so its rows reach the pane's 8 px inset.
-    let scroll = opencode_ui::scroller::scroller("files-filter-scroll").build::<H>(p, col().w_full().grow(1.0).min_h(0.0), list);
+    let scroll = lm9_opencode_ui::scroller::scroller("files-filter-scroll").build::<H>(p, col().w_full().grow(1.0).min_h(0.0), list);
     col().w_full().grow(1.0).min_h(0.0).child(scroll)
 }

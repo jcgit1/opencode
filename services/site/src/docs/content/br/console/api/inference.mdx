@@ -21,7 +21,7 @@ curl -X POST "https://opencode.ai/inference/openai/v1/chat/completions" \
 ## Autenticação
 
 Substitua `<token>` por uma [chave de API pessoal](/console/api#personal-api-keys) ou uma [chave de conta de serviço](/console/api#service-accounts) criada no [Console](https://opencode.ai/console). Modelos pagos
-exigem o cabeçalho. Os modelos de chat grátis só estão disponíveis dentro do OpenCode; outros clientes recebem HTTP `403`,
+exigem o cabeçalho. Os modelos de chat grátis só estão disponíveis dentro do LM9 OpenCode; outros clientes recebem HTTP `403`,
 mesmo com uma chave de API. Use modelos pagos ou uma assinatura [Go](/console/go) em outros clientes.
 
 ```text
@@ -162,7 +162,7 @@ trecho de uso final para Chat Completions com `stream_options.include_usage`, `r
   "prompt_tokens": 1200,
   "completion_tokens": 300,
   "cost": 0.00412,
-  "opencode": {
+  "lm9-opencode": {
     "billing_source": "balance",
     "list_cost": 0.00412,
     "tokens": { "input": 1200, "output": 300, "reasoning": 120, "cache_read": 8000, "cache_write_5m": 0, "cache_write_1h": 0 }
@@ -175,7 +175,7 @@ trecho de uso final para Chat Completions com `stream_options.include_usage`, `r
 | `cost`                    | Dólares americanos cobrados do seu saldo. `0` para modelos grátis e para uso do [Go](/console/go) dentro dos limites. Com a chave do seu próprio provedor, uma estimativa do que o provedor cobra, a menos que ele informe o próprio valor; ausente quando o modelo não tem preço. |
 | `opencode.billing_source` | `free`, `balance`, `go`, `go-plus` ou `byok` (a chave do seu próprio provedor).                                                       |
 | `opencode.list_cost`      | Dólares americanos pelo preço do modelo, incluindo horários de pico e preço de contexto longo.                                              |
-| `opencode.estimated`      | `true` quando `cost` é uma estimativa pelo preço do modelo, não um valor cobrado pelo OpenCode. Definido apenas com a chave do seu próprio provedor. |
+| `opencode.estimated`      | `true` quando `cost` é uma estimativa pelo preço do modelo, não um valor cobrado pelo LM9 OpenCode. Definido apenas com a chave do seu próprio provedor. |
 | `opencode.allowance`      | Apenas no Go: quanto a requisição consumiu dos seus [limites de uso](/console/go#usage-limits), em dólares do limite mensal do plano. |
 | `opencode.tokens`         | Os tokens pelos quais você foi cobrado. `input` exclui leituras e gravações de cache; `output` inclui `reasoning`.                      |
 

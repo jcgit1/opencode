@@ -6,7 +6,7 @@
 #[path = "support/terminal_fixture.rs"]
 mod terminal_fixture;
 
-use opencode_pty::service::TerminalService;
+use lm9_opencode_pty::service::TerminalService;
 use terminal_fixture::{Command, Deadline, Fixture};
 
 #[test]

@@ -1,23 +1,23 @@
 import { describe, expect } from "bun:test"
 import { DateTime, Effect, Layer, Schema } from "effect"
-import { Bus } from "@opencode/core/bus"
-import { Config } from "@opencode/core/config"
-import { Database } from "@opencode/core/database/database"
-import { Location } from "@opencode/core/location"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHost } from "@opencode/core/plugin/host"
-import { Project } from "@opencode/core/project"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Session } from "@opencode/core/session"
-import { SessionMessage } from "@opencode/core/session/message"
-import { SessionSearch } from "@opencode/core/session/search"
-import { SessionSearchIndex } from "@opencode/core/session/search-index"
-import { SessionMessageTable, SessionTable } from "@opencode/core/session/sql"
-import { Tool } from "@opencode/core/tool"
-import { SessionSearchTools } from "@opencode/core/tool/plugin/session-search"
-import { Document, Event, Info } from "@opencode/schema/config"
-import { ConfigExperimental } from "@opencode/schema/config/experimental"
+import { Bus } from "@lm9opencode/core/bus"
+import { Config } from "@lm9opencode/core/config"
+import { Database } from "@lm9opencode/core/database/database"
+import { Location } from "@lm9opencode/core/location"
+import { Plugin } from "@lm9opencode/core/plugin"
+import { PluginHost } from "@lm9opencode/core/plugin/host"
+import { Project } from "@lm9opencode/core/project"
+import { ProjectTable } from "@lm9opencode/core/project/sql"
+import { AbsolutePath } from "@lm9opencode/core/schema"
+import { Session } from "@lm9opencode/core/session"
+import { SessionMessage } from "@lm9opencode/core/session/message"
+import { SessionSearch } from "@lm9opencode/core/session/search"
+import { SessionSearchIndex } from "@lm9opencode/core/session/search-index"
+import { SessionMessageTable, SessionTable } from "@lm9opencode/core/session/sql"
+import { Tool } from "@lm9opencode/core/tool"
+import { SessionSearchTools } from "@lm9opencode/core/tool/plugin/session-search"
+import { Document, Event, Info } from "@lm9opencode/schema/config"
+import { ConfigExperimental } from "@lm9opencode/schema/config/experimental"
 import { testEffect } from "./lib/effect"
 import { drain } from "./lib/clock"
 import { codeModeListings, executeTool, toolIdentity } from "./lib/tool"
@@ -61,25 +61,25 @@ describe("SessionSearchTools", () => {
       yield* config.setEntries(documents(false))
       yield* SessionSearchTools.Plugin.effect(yield* PluginHost.make(plugins, "test"))
 
-      expect(yield* paths(tools)).not.toContain("opencode.session.search")
-      expect(yield* paths(tools)).not.toContain("opencode.session.read")
+      expect(yield* paths(tools)).not.toContain("lm9-opencode.session.search")
+      expect(yield* paths(tools)).not.toContain("lm9-opencode.session.read")
 
       yield* config.setEntries(documents(true))
       yield* bus.publish(Event.Updated, {})
       const deadline = Date.now() + 5_000
-      while (!(yield* paths(tools)).includes("opencode.session.search") && Date.now() < deadline) {
+      while (!(yield* paths(tools)).includes("lm9-opencode.session.search") && Date.now() < deadline) {
         yield* Effect.sleep("5 millis")
       }
 
-      expect(yield* paths(tools)).toContain("opencode.session.search")
-      expect(yield* paths(tools)).toContain("opencode.session.read")
+      expect(yield* paths(tools)).toContain("lm9-opencode.session.search")
+      expect(yield* paths(tools)).toContain("lm9-opencode.session.read")
 
       const listed = yield* tools.list()
       const searchTool = listed.find((def) => def.name === "search")
       const readTool = listed.find((def) => def.name === "read")
-      expect(searchTool?.options?.namespace).toBe("opencode.session")
+      expect(searchTool?.options?.namespace).toBe("lm9-opencode.session")
       expect(searchTool?.options?.codemode).toEqual({ idempotent: true })
-      expect(readTool?.options?.namespace).toBe("opencode.session")
+      expect(readTool?.options?.namespace).toBe("lm9-opencode.session")
       expect(readTool?.options?.codemode).toEqual({ idempotent: true })
     }),
   )

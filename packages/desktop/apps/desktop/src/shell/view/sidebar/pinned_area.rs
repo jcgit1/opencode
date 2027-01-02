@@ -37,7 +37,7 @@ macro_rules! split_call {
 }
 
 /// `sessions-stack` (`packages/ui/src/icons/catalog.ts:393`): Home's glyph in every layout
-/// (`packages/app/src/shell/titlebar/titlebar.tsx:427,438`, `opencode#66594`).
+/// (`packages/app/src/shell/titlebar/titlebar.tsx:427,438`, `lm9-opencode#66594`).
 pub(crate) static SESSIONS_STACK: Icon = Icon {
     name: "sessions-stack",
     view: 16.0,
@@ -107,7 +107,7 @@ pub(crate) fn horizontal(s: &App, p: &Pal) -> Option<El> {
 
 /// A header's chevron that shows immediately with the pointer over the header's row or with the
 /// keyboard's focus on its toggle (the ancestor keyed `toggle`), and always where the pointer
-/// cannot hover (`pinned-area.tsx:376`, `recent-sessions.tsx:1222-1225`, opencode#66265).
+/// cannot hover (`pinned-area.tsx:376`, `recent-sessions.tsx:1222-1225`, lm9-opencode#66265).
 /// It rotates over 150 ms when toggled.
 pub(super) fn group_chevron(p: &Pal, open: bool, toggle: &str) -> El {
     split_call!(group_chevron, p, open, toggle)
@@ -129,9 +129,9 @@ pub(crate) fn on_close(s: &mut App) {
 mod lazy {
     use std::cell::Cell;
 
-    use opencode_i18n::t;
-    use opencode_kernel::Slot;
-    use opencode_ui::focus::FocusExt as _;
+    use lm9_opencode_i18n::t;
+    use lm9_opencode_kernel::Slot;
+    use lm9_opencode_ui::focus::FocusExt as _;
     use rune::{El, Tx, WakeKey, Waker, col, el, row, spacer, text};
     use session_view::style::UI;
 

@@ -149,7 +149,7 @@ Chaque réponse indique ce que la requête vous a coûté, en plus des données 
   "prompt_tokens": 1200,
   "completion_tokens": 300,
   "cost": 0.00412,
-  "opencode": {
+  "lm9-opencode": {
     "billing_source": "balance",
     "list_cost": 0.00412,
     "tokens": { "input": 1200, "output": 300, "reasoning": 120, "cache_read": 8000, "cache_write_5m": 0, "cache_write_1h": 0 }
@@ -162,7 +162,7 @@ Chaque réponse indique ce que la requête vous a coûté, en plus des données 
 | `cost` | Dollars américains débités de votre solde. `0` pour les modèles gratuits et pour l’utilisation [Go](/console/go) dans ses limites. Avec votre propre clé de fournisseur, une estimation de ce que votre fournisseur facture, sauf s’il indique son propre montant ; absent lorsque le modèle n’a pas de prix. |
 | `opencode.billing_source` | `free`, `balance`, `go`, `go-plus` ou `byok` (votre propre clé de fournisseur). |
 | `opencode.list_cost` | Dollars américains au prix du modèle, heures de pointe et tarification de contexte long comprises. |
-| `opencode.estimated` | `true` lorsque `cost` est une estimation au prix du modèle plutôt qu’un montant débité par OpenCode. Défini uniquement avec votre propre clé de fournisseur. |
+| `opencode.estimated` | `true` lorsque `cost` est une estimation au prix du modèle plutôt qu’un montant débité par LM9 OpenCode. Défini uniquement avec votre propre clé de fournisseur. |
 | `opencode.allowance` | Go uniquement : part imputée à vos [limites d’utilisation](/console/go#usage-limits), exprimée en dollars déduits de la limite mensuelle de l’offre. |
 | `opencode.tokens` | Les tokens qui vous ont été facturés. `input` exclut les lectures et écritures de cache ; `output` inclut `reasoning`. |
 

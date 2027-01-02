@@ -2,16 +2,16 @@ import fs from "fs/promises"
 import path from "path"
 import { describe, expect } from "bun:test"
 import { Effect, Layer, Schema } from "effect"
-import { Config } from "@opencode/core/config"
-import { ConfigPluginSource } from "@opencode/core/config/plugin/source"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Watcher } from "@opencode/core/filesystem/watcher"
-import { Location } from "@opencode/core/location"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Document, Info } from "@opencode/schema/config"
-import { FSUtil } from "@opencode/util/fs-util"
-import { Global } from "@opencode/util/global"
-import { LayerNode } from "@opencode/util/effect/layer-node"
+import { Config } from "@lm9opencode/core/config"
+import { ConfigPluginSource } from "@lm9opencode/core/config/plugin/source"
+import { AppNodeBuilder } from "@lm9opencode/core/effect/app-node-builder"
+import { Watcher } from "@lm9opencode/core/filesystem/watcher"
+import { Location } from "@lm9opencode/core/location"
+import { AbsolutePath } from "@lm9opencode/core/schema"
+import { Document, Info } from "@lm9opencode/schema/config"
+import { FSUtil } from "@lm9opencode/util/fs-util"
+import { Global } from "@lm9opencode/util/global"
+import { LayerNode } from "@lm9opencode/util/effect/layer-node"
 import { location } from "../fixture/location"
 import { tmpdir } from "../fixture/tmpdir"
 import { testEffect } from "../lib/effect"
@@ -58,16 +58,16 @@ describe("ConfigPluginSource", () => {
     Effect.acquireDisposable(Effect.promise(() => tmpdir())).pipe(
       Effect.flatMap((tmp) =>
         Effect.gen(function* () {
-          const win = yield* load(tmp.path, "C:\\Users\\opencode-nonexistent", [
+          const win = yield* load(tmp.path, "C:\\Users\\lm9-opencode-nonexistent", [
             { package: "~\\rel\\p" },
             { package: "~/rel/p" },
             { package: "~" },
             { package: "~other\\p" },
           ])
           expect(win).toEqual([
-            expect.objectContaining({ type: "add", target: "C:\\Users\\opencode-nonexistent\\rel\\p" }),
-            expect.objectContaining({ type: "add", target: "C:\\Users\\opencode-nonexistent\\rel\\p" }),
-            expect.objectContaining({ type: "add", target: "C:\\Users\\opencode-nonexistent" }),
+            expect.objectContaining({ type: "add", target: "C:\\Users\\lm9-opencode-nonexistent\\rel\\p" }),
+            expect.objectContaining({ type: "add", target: "C:\\Users\\lm9-opencode-nonexistent\\rel\\p" }),
+            expect.objectContaining({ type: "add", target: "C:\\Users\\lm9-opencode-nonexistent" }),
             expect.objectContaining({ type: "add", target: "~other\\p" }),
           ])
 

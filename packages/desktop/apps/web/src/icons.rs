@@ -1,5 +1,5 @@
 //! Lazy post-Frame-0 loader for the extended provider marks (`icons/provider-icons.json`) and
-//! file-type badges (`icons/file-icons.json`) omitted from `opencode-web` under
+//! file-type badges (`icons/file-icons.json`) omitted from `lm9-opencode-web` under
 //! `rune-theme-opencode/slim-web-icons`.
 //!
 //! Fetches run concurrently after Frame 0 paints using browser-native `fetch` anchored to
@@ -11,7 +11,7 @@
 
 use std::cell::RefCell;
 
-use opencode_desktop::App;
+use lm9_opencode_desktop::App;
 use rune::AppHandle;
 use wasm_bindgen::{JsCast, JsValue, closure::Closure, prelude::wasm_bindgen};
 
@@ -202,7 +202,7 @@ fn dispatch(event: IconsEvent) -> IconsEffect {
 }
 
 fn warn_pack(kind: PackKind, detail: &str) {
-    let msg = format!("opencode: lazy icon pack {} unavailable ({detail}); keeping fallback icons", kind.url());
+    let msg = format!("lm9-opencode: lazy icon pack {} unavailable ({detail}); keeping fallback icons", kind.url());
     web_sys::console::warn_1(&JsValue::from_str(&msg));
 }
 

@@ -34,7 +34,7 @@ use crate::wire::{CookieSameSite as WireSameSite, EngineMsg, WireCookie};
 use self::digest::CookieDigest;
 
 pub const PROBE_COOKIE_HOST: &str = "cookie-check.opencode.invalid";
-pub const PROBE_COOKIE_NAME: &str = "opencode_cookie_check";
+pub const PROBE_COOKIE_NAME: &str = "lm9_opencode_cookie_check";
 
 /// Seconds between 1601-01-01 (Chromium's `base::Time` epoch) and 1970-01-01 (Unix epoch).
 const WINDOWS_EPOCH_OFFSET_SECS: f64 = 11_644_473_600.0;

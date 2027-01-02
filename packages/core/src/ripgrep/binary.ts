@@ -4,11 +4,11 @@ import { Context, Effect, Layer, Stream } from "effect"
 import { HttpClient, HttpClientRequest } from "effect/http"
 import { ChildProcess } from "effect/process"
 import { ChildProcessSpawner } from "effect/process/ChildProcessSpawner"
-import { CrossSpawnSpawner } from "@opencode/util/cross-spawn-spawner"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
-import { httpClient } from "@opencode/util/effect/app-node-platform"
-import { FSUtil } from "@opencode/util/fs-util"
-import { Global } from "@opencode/util/global"
+import { CrossSpawnSpawner } from "@lm9opencode/util/cross-spawn-spawner"
+import { makeGlobalNode } from "@lm9opencode/util/effect/app-node"
+import { httpClient } from "@lm9opencode/util/effect/app-node-platform"
+import { FSUtil } from "@lm9opencode/util/fs-util"
+import { Global } from "@lm9opencode/util/global"
 import { install, privateDirectory, sha256, write } from "../util/private-executable.js"
 import { which } from "../util/which.js"
 import bundled from "./bundled.js"
@@ -21,7 +21,7 @@ export namespace RipgrepBinary {
     readonly installed: Effect.Effect<string | undefined>
   }
 
-  export class Service extends Context.Service<Service, Interface>()("@opencode/RipgrepBinary") {}
+  export class Service extends Context.Service<Service, Interface>()("@lm9opencode/RipgrepBinary") {}
 
   const toError = (cause: unknown) => (cause instanceof Error ? cause : new Error(String(cause)))
 
@@ -92,13 +92,13 @@ export namespace RipgrepBinary {
       const existing = Effect.gen(function* () {
         const system = yield* Effect.sync(() => which(executable))
         if (system && (yield* fs.isFile(system).pipe(Effect.orDie))) return system
-        // The Node build ships rg as an executable asset its prelude unpacks, like opencode-pty.
-        const shipped = process.env.OPENCODE_RIPGREP_PATH
+        // The Node build ships rg as an executable asset its prelude unpacks, like lm9-opencode-pty.
+        const shipped = process.env.LM9_OPENCODE_RIPGREP_PATH
         if (shipped && (yield* fs.isFile(shipped).pipe(Effect.orDie))) return shipped
         if (bundled) return
         if (yield* fs.isFile(target).pipe(Effect.orDie)) return target
       })
-      // Like opencode-pty: `<root>/<version>-<sha16>/rg`, checked against the embedded hash, reinstalled if it differs.
+      // Like lm9-opencode-pty: `<root>/<version>-<sha16>/rg`, checked against the embedded hash, reinstalled if it differs.
       const installBundled = (asset: NonNullable<typeof bundled>) =>
         Effect.tryPromise({
           try: () =>

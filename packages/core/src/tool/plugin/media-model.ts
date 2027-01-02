@@ -1,7 +1,7 @@
 export * as MediaModel from "./media-model.js"
 
-import { ToolFailure } from "@opencode/ai/effect"
-import type { Context } from "@opencode/plugin/effect/plugin"
+import { ToolFailure } from "@lm9opencode/ai/effect"
+import type { Context } from "@lm9opencode/plugin/effect/plugin"
 import { Effect, Stream } from "effect"
 import { Model } from "../../model.js"
 import { BackgroundResult } from "../../session/background-result.js"

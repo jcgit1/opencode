@@ -8,10 +8,10 @@ use std::collections::HashSet;
 use std::path::PathBuf;
 
 #[cfg(not(target_arch = "wasm32"))]
-use opencode_plugin_runtime::hot::DirResyncWatcher;
+use lm9_opencode_plugin_runtime::hot::DirResyncWatcher;
 #[cfg(not(target_arch = "wasm32"))]
-use opencode_plugin_runtime::sources::Found;
-use opencode_plugin_runtime::sources::Tier;
+use lm9_opencode_plugin_runtime::sources::Found;
+use lm9_opencode_plugin_runtime::sources::Tier;
 #[cfg(not(target_arch = "wasm32"))]
 use rune::Tx;
 

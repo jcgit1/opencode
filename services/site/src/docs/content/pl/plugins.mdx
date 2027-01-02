@@ -1,19 +1,19 @@
 ---
 title: "Pluginy"
-description: "Dodawaj pakiety npm lub lokalne katalogi pluginów do OpenCode w opencode.json i włączaj lub wyłączaj pluginy według ID albo symbolu wieloznacznego."
+description: "Dodawaj pakiety npm lub lokalne katalogi pluginów do LM9 OpenCode w lm9-opencode.json i włączaj lub wyłączaj pluginy według ID albo symbolu wieloznacznego."
 ---
 
 Dodawaj opublikowane pakiety, pakiety ze wskazaną wersją, pakiety z prefiksem zakresu lub lokalne katalogi pluginów do
-`opencode.json(c)`.
+`lm9-opencode.json(c)`.
 
 ## Konfiguracja
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "plugins": [
-    "opencode-acme-plugin",
-    "opencode-acme-plugin@1.2.0",
+    "lm9-opencode-acme-plugin",
+    "lm9-opencode-acme-plugin@1.2.0",
     "@acme/opencode-plugin",
     "./plugins/local",
     "../shared/plugin",
@@ -39,14 +39,14 @@ Tablice pluginów z obowiązujących plików konfiguracji są stosowane od najni
 się zastępować.
 
 ```text
-~/.config/opencode/opencode.jsonc
-./opencode.jsonc
-./.opencode/opencode.jsonc
+~/.config/lm9-opencode/lm9-opencode.jsonc
+./lm9-opencode.jsonc
+./.opencode/lm9-opencode.jsonc
 ```
 
 ## Odkrywanie
 
-OpenCode wczytuje też bezpośrednie pliki `.ts` i `.js` oraz bezpośrednie katalogi pakietów pluginów z każdego odkrytego
+LM9 OpenCode wczytuje też bezpośrednie pliki `.ts` i `.js` oraz bezpośrednie katalogi pakietów pluginów z każdego odkrytego
 katalogu `.opencode/plugins/`.
 
 ```text
@@ -57,16 +57,16 @@ katalogu `.opencode/plugins/`.
     └── acme-package/
 ```
 
-Globalne pluginy używają tego samego układu odkrywania w katalogu konfiguracji OpenCode.
+Globalne pluginy używają tego samego układu odkrywania w katalogu konfiguracji LM9 OpenCode.
 
 ```text
-~/.config/opencode/plugins/
+~/.config/lm9-opencode/plugins/
 ```
 
-Katalog `plugins/` obok `opencode.json(c)` w katalogu głównym projektu nie jest odkrywany automatycznie; skonfiguruj
+Katalog `plugins/` obok `lm9-opencode.json(c)` w katalogu głównym projektu nie jest odkrywany automatycznie; skonfiguruj
 jawnie jego katalogi pluginów albo przenieś go do `.opencode/`.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "plugins": ["./plugins/local"]
 }
@@ -77,9 +77,9 @@ jawnie jego katalogi pluginów albo przenieś go do `.opencode/`.
 Wpisy pluginów są przetwarzane po kolei. Poprzedź ID lub symbol wieloznaczny znakiem `-`, aby go wyłączyć; użyj `*` dla
 wszystkich pluginów, a `.*` do dopasowania prefiksu ID. Późniejsze ID ponownie włącza plugin.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
-  "plugins": ["*", "-opencode.provider.*", "opencode.provider.openai", "-acme.reviewer"]
+  "plugins": ["*", "-opencode.provider.*", "lm9-opencode.provider.openai", "-acme.reviewer"]
 }
 ```
 
@@ -93,13 +93,13 @@ Dwa wbudowane pluginy ignorują usunięcia, aby repozytorium nie mogło wyłącz
 Instaluj, wyświetlaj, sprawdzaj, aktualizuj i usuwaj globalne pluginy pakietowe w CLI.
 
 ```sh
-opencode plugin add opencode-acme-plugin@1.2.0
-opencode plugin list
-opencode plugin list --builtin
-opencode plugin check
-opencode plugin update
-opencode plugin update opencode-acme-plugin
-opencode plugin remove opencode-acme-plugin@1.2.0
+lm9-opencode plugin add lm9-opencode-acme-plugin@1.2.0
+lm9-opencode plugin list
+lm9-opencode plugin list --builtin
+lm9-opencode plugin check
+lm9-opencode plugin update
+lm9-opencode plugin update lm9-opencode-acme-plugin
+lm9-opencode plugin remove lm9-opencode-acme-plugin@1.2.0
 ```
 
 `plugin check` sprawdza aktualizacje pluginów pakietowych serwera, tylko GUI i tylko TUI. `plugin update` aktualizuje
@@ -108,7 +108,7 @@ pluginy i dokładne wersje pakietów są pomijane.
 
 Pakiet aktualizuje się sam, gdy wskazuje, za czym podążać: `name@latest`, zakres wersji taki jak `name@^1.2.0`,
 `name@~1.2.0`, `name@1.x` lub `name@>=1.2.0 <2`, gałąź Git taką jak `github:acme/plugin#main` albo zakres `semver:` Git.
-OpenCode sprawdza go przy starcie i co 24 godziny, instaluje nowszą wersję i przeładowuje. Zakres przechodzi tylko na
+LM9 OpenCode sprawdza go przy starcie i co 24 godziny, instaluje nowszą wersję i przeładowuje. Zakres przechodzi tylko na
 wersje w jego obrębie. Jeśli nowa wersja nie wczyta się, poprzednia nadal działa i pozostaje zainstalowana.
 
 Sama nazwa (`name`) lub repozytorium (`github:acme/plugin`) pozostaje przy zainstalowanej wersji. Podobnie inne tagi
@@ -120,10 +120,10 @@ Repozytoria Git mogą używać skrótów hostingowych, HTTPS lub SSH, w tym pryw
 istniejące poświadczenia Git.
 
 ```sh
-opencode plugin add @acme/opencode-plugin@latest
-opencode plugin add github:acme/opencode-plugin
-opencode plugin add git+ssh://git@github.com/acme/opencode-plugin.git#main
-opencode plugin add 'github:acme/plugins#main::path:packages/opencode-plugin'
+lm9-opencode plugin add @acme/opencode-plugin@latest
+lm9-opencode plugin add github:acme/opencode-plugin
+lm9-opencode plugin add git+ssh://git@github.com/acme/opencode-plugin.git#main
+lm9-opencode plugin add 'github:acme/plugins#main::path:packages/opencode-plugin'
 ```
 
 Obsługiwane są gałęzie, tagi, pełne hashe commitów i selektory podkatalogów repozytorium `::path:` npm. Ścieżki lokalne
@@ -134,22 +134,22 @@ konfiguruj bezpośrednio; cele tarball i aliasy npm nie są akceptowane przez `p
 Zmiany w obserwowanych katalogach konfiguracji przeładowują się automatycznie. Start serwera natychmiast wczytuje
 zapisane w cache pluginy pakietowe, instaluje brakujące pakiety w tle i sprawdza aktualizacje nieprzypiętych pluginów
 npm i Git. Dokładne wersje npm i pełne hashe commitów Git pozostają przypięte. Zmiany w nieobserwowanych zależnościach
-lokalnych nadal mogą wymagać restartu OpenCode.
+lokalnych nadal mogą wymagać restartu LM9 OpenCode.
 
 ```sh
 touch .opencode/plugins/concise/index.ts
-opencode service restart
+lm9-opencode service restart
 ```
 
 ## Desktop
 
-Plugin eksportujący `./gui-experimental` dodaje też panele, polecenia lub ustawienia do OpenCode Desktop. Aplikacja
-wczytuje pluginy z serwera, który uruchamia, więc skonfiguruj plugin w globalnym `opencode.json(c)`, aby używać go
+Plugin eksportujący `./gui-experimental` dodaje też panele, polecenia lub ustawienia do LM9 OpenCode Desktop. Aplikacja
+wczytuje pluginy z serwera, który uruchamia, więc skonfiguruj plugin w globalnym `lm9-opencode.json(c)`, aby używać go
 w każdym oknie.
 
-```jsonc title="~/.config/opencode/opencode.jsonc"
+```jsonc title="~/.config/lm9-opencode/lm9-opencode.jsonc"
 {
-  "plugins": ["opencode-acme-plugin"],
+  "plugins": ["lm9-opencode-acme-plugin"],
 }
 ```
 
@@ -163,7 +163,7 @@ Pluginy tylko TUI konfiguruje się osobno i pozostają aktywne po połączeniu z
 
 ```json title="cli.json"
 {
-  "plugins": ["opencode-acme-cli"]
+  "plugins": ["lm9-opencode-acme-cli"]
 }
 ```
 

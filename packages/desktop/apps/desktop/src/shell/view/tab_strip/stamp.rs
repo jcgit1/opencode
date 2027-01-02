@@ -10,8 +10,8 @@
 use std::cell::RefCell;
 use std::hash::{Hash, Hasher};
 
-use opencode_kit::model::SessionInfo;
-use opencode_kit::servers::ServerKey;
+use lm9_opencode_kit::model::SessionInfo;
+use lm9_opencode_kit::servers::ServerKey;
 use rune::Tracked;
 use rustc_hash::FxHasher;
 

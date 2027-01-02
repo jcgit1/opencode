@@ -9,7 +9,7 @@ use crate::fuzzy;
 use crate::keymap::{Bind, KeymapLayer, TuiCommand};
 use crate::locale::{string_width, take_width, truncate_width};
 use crate::theme::Surface;
-use opencode_api_types::js;
+use lm9_opencode_api_types::js;
 use opentui::prelude::*;
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
@@ -49,7 +49,7 @@ pub enum Detail {
 }
 
 /// `DialogSelectChoice`: the trailing value of a row that can be changed. The selected row shows how: `‹ dark ›`
-/// cycles with ←/→, `opencode ↵` opens a picker. Other rows pad the value to the same width so it does not shift
+/// cycles with ←/→, `lm9-opencode ↵` opens a picker. Other rows pad the value to the same width so it does not shift
 /// as the selection moves. The value extends two cells into the row's right padding, so it ends where plain
 /// footers do.
 #[derive(Clone, Debug, PartialEq)]

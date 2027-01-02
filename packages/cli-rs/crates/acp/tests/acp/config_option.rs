@@ -1,8 +1,8 @@
 use std::collections::HashMap;
 
-use opencode_acp::catalog::{Catalog, Mode};
-use opencode_acp::config_option::{Selection, config_options, parse_model_selection};
-use opencode_api::generated::{ModelInfo, ModelRef, ProviderID};
+use lm9_opencode_acp::catalog::{Catalog, Mode};
+use lm9_opencode_acp::config_option::{Selection, config_options, parse_model_selection};
+use lm9_opencode_api::generated::{ModelInfo, ModelRef, ProviderID};
 use serde_json::json;
 
 fn model(provider: &str, id: &str, name: &str, variants: &[&str]) -> ModelInfo {

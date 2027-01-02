@@ -74,7 +74,7 @@ describe("encodeFilePath", () => {
     ["//path//to///file.txt", "//path//to///file.txt"],
     ["src/components/App.tsx", "src/components/App.tsx"],
     ["src\\components\\App.tsx", "src/components/App.tsx"],
-    ["D:\\dev\\projects\\opencode\\README.bs.md", "/D:/dev/projects/opencode/README.bs.md"],
+    ["D:\\dev\\projects\\lm9-opencode\\README.bs.md", "/D:/dev/projects/opencode/README.bs.md"],
     ["D:\\dev\\projects\\opencode/README.bs.md", "/D:/dev/projects/opencode/README.bs.md"],
     ["C:\\Program Files\\MyApp\\file with spaces.txt", "/C:/Program%20Files/MyApp/file%20with%20spaces.txt"],
     ["D:\\projects\\file#name with ?marks.txt", "/D:/projects/file%23name%20with%20%3Fmarks.txt"],

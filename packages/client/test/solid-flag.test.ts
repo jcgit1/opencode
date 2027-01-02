@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test"
 import { createRoot, createSignal } from "solid-js"
 import { createData, type CreateDataInput } from "../src/solid"
-import { OpenCode, type OpenCodeEvent } from "../src/promise"
+import { LM9OpenCode, type OpenCodeEvent } from "../src/promise"
 import { turn, until } from "./fixture/turn"
 
 type Listener = Parameters<CreateDataInput["event"]["listen"]>[0]
@@ -13,7 +13,7 @@ function setup(
 ) {
   const listeners = new Set<Listener>()
   const requests: string[] = []
-  const api = OpenCode.make({
+  const api = LM9OpenCode.make({
     baseUrl: "http://opencode.local",
     fetch: async (input, init) => {
       const request = input instanceof Request ? input : new Request(input, init)

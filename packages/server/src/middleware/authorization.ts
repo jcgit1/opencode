@@ -1,25 +1,25 @@
 import { NodeHttpServerRequest } from "@effect/platform-node"
-import { Devices } from "@opencode/core/device"
-import { P2p } from "@opencode/core/machine/p2p"
-import { UnauthorizedError } from "@opencode/protocol/errors"
+import { Devices } from "@lm9opencode/core/device"
+import { P2p } from "@lm9opencode/core/machine/p2p"
+import { UnauthorizedError } from "@lm9opencode/protocol/errors"
 import {
   DEVICE_FILE_READ_PATH,
   DEVICE_FILE_TICKET_QUERY,
   DEVICE_LINK_PATH,
   isWebSocketUpgrade,
-} from "@opencode/protocol/groups/device"
-import { BROWSER_TUNNEL_PATH, hasBrowserTunnelUpgrade } from "@opencode/protocol/groups/experimental/browser-tunnel"
-import { MCP_CLIENT_PATH } from "@opencode/protocol/groups/mcp"
-import { PERSISTENT_PTY_CONNECT_PATH } from "@opencode/protocol/groups/persistent-pty"
-import { PTY_CONNECT_PATH, PTY_CONNECT_TICKET_QUERY } from "@opencode/protocol/groups/pty"
-import { PAIRING_CONNECT_PATH } from "@opencode/protocol/groups/server"
-import { Authorization } from "@opencode/protocol/middleware/authorization"
+} from "@lm9opencode/protocol/groups/device"
+import { BROWSER_TUNNEL_PATH, hasBrowserTunnelUpgrade } from "@lm9opencode/protocol/groups/experimental/browser-tunnel"
+import { MCP_CLIENT_PATH } from "@lm9opencode/protocol/groups/mcp"
+import { PERSISTENT_PTY_CONNECT_PATH } from "@lm9opencode/protocol/groups/persistent-pty"
+import { PTY_CONNECT_PATH, PTY_CONNECT_TICKET_QUERY } from "@lm9opencode/protocol/groups/pty"
+import { PAIRING_CONNECT_PATH } from "@lm9opencode/protocol/groups/server"
+import { Authorization } from "@lm9opencode/protocol/middleware/authorization"
 import { Context, Effect, Layer, Option, Redacted } from "effect"
 import { Base64 } from "effect/encoding"
 import { HttpEffect, HttpRouter, HttpServerRequest, HttpServerResponse } from "effect/http"
 import { ServerAuth } from "../auth"
 
-export { Authorization } from "@opencode/protocol/middleware/authorization"
+export { Authorization } from "@lm9opencode/protocol/middleware/authorization"
 
 export const AUTH_TOKEN_QUERY = "auth_token"
 const WWW_AUTHENTICATE = 'Basic realm="Secure Area"'
@@ -234,7 +234,7 @@ export const authorizationLayer = Layer.effect(
     const devices = Option.getOrUndefined(yield* Effect.serviceOption(Devices.Service))
     const devicesFlag = Option.getOrUndefined(
       yield* Effect.serviceOption(
-        Context.Service<unknown, { readonly enabled: Effect.Effect<boolean> }>("@opencode/DevicesFlag"),
+        Context.Service<unknown, { readonly enabled: Effect.Effect<boolean> }>("@lm9opencode/DevicesFlag"),
       ),
     )
     return Authorization.of((effect) =>

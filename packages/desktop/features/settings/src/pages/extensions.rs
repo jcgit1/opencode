@@ -1,5 +1,5 @@
 //! Settings › Extensions (`packages/app/src/settings/providers/extensions.tsx`): the server's
-//! MCPs (with OpenCode Console manage/connect links, override badges, status dots, and switches),
+//! MCPs (with LM9 OpenCode Console manage/connect links, override badges, status dots, and switches),
 //! package/local plugins (with explicit Check for updates / per-plugin Update controls that hide
 //! quietly on older servers), and skills (with Console links for virtual `skill://` skills),
 //! under pill tabs (`anomalyco/opencode#63125`, `#64511`, `#64525`, `#64527`).
@@ -13,16 +13,16 @@ use std::collections::HashSet;
 #[cfg(target_arch = "wasm32")]
 use std::marker::PhantomData;
 
-use opencode_i18n::t;
-use opencode_kit::integration::McpServer;
-use opencode_kit::model::{PluginInfo, PluginSource, SkillInfo};
-use opencode_kit::servers::ServerKey;
-use opencode_ui::focus::FocusExt;
-use opencode_ui::palette::{Pal, kit};
-use opencode_ui::popup::PopupHost;
-use opencode_ui::style::UI_SMALL;
-use opencode_ui::virtual_key::with_prefixed_key;
-use opencode_ui::widgets;
+use lm9_opencode_i18n::t;
+use lm9_opencode_kit::integration::McpServer;
+use lm9_opencode_kit::model::{PluginInfo, PluginSource, SkillInfo};
+use lm9_opencode_kit::servers::ServerKey;
+use lm9_opencode_ui::focus::FocusExt;
+use lm9_opencode_ui::palette::{Pal, kit};
+use lm9_opencode_ui::popup::PopupHost;
+use lm9_opencode_ui::style::UI_SMALL;
+use lm9_opencode_ui::virtual_key::with_prefixed_key;
+use lm9_opencode_ui::widgets;
 use rune::{El, TextStyle, Tx, col, icon, row, rule, text};
 use rune_kit::{Button, ButtonVariant, ControlSize};
 use rune_theme_opencode::icons as ic;
@@ -225,7 +225,7 @@ pub fn on_plugin_updated(s: &mut dyn SettingsHost) {
 }
 
 /// Called on `skill.updated` SSE: refreshes the skill list when Settings › Extensions is open
-/// (`packages/client/src/solid/data.ts:1522-1540`, `opencode#66813`).
+/// (`packages/client/src/solid/data.ts:1522-1540`, `lm9-opencode#66813`).
 pub fn on_skill_updated(s: &mut dyn SettingsHost) {
     if !on_extensions_page(s) || s.settings_pages().extensions.server != s.active_server_key() {
         return;
@@ -727,12 +727,12 @@ fn plugins_body(s: &dyn SettingsHost, ops: &dyn ExtensionsOps, p: &Pal, has_extr
             let can_update = plugin_update::supported(&st.updates);
             for pl in list.iter().filter(|pl| !pl.is_builtin()) {
                 let local_path = match &pl.source {
-                    PluginSource::Local { path } if !path.is_empty() => Some(opencode_kit::path::trim(path)),
+                    PluginSource::Local { path } if !path.is_empty() => Some(lm9_opencode_kit::path::trim(path)),
                     _ => None,
                 };
                 let matched = pl.id.as_deref().filter(|id| !id.is_empty())
                     .and_then(|pid| gui_rows.iter().position(|g| g.server_id.as_deref() == Some(pid)))
-                    .or_else(|| local_path.and_then(|lp| gui_rows.iter().position(|g| g.local_dir.as_deref().is_some_and(|d| opencode_kit::path::same(opencode_kit::path::trim(d), lp)))))
+                    .or_else(|| local_path.and_then(|lp| gui_rows.iter().position(|g| g.local_dir.as_deref().is_some_and(|d| lm9_opencode_kit::path::same(lm9_opencode_kit::path::trim(d), lp)))))
                     .map(|pos| gui_rows.swap_remove(pos));
                 if let Some(g) = matched {
                     let update = can_update.then(|| plugin_update_button(st, ops, p, pl, &g.name)).flatten();

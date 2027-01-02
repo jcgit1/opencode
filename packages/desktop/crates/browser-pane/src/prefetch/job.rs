@@ -383,7 +383,7 @@ fn wait_warm_child(mut child: std::process::Child, timeout: Duration) -> (String
     let slot = Arc::new(Mutex::new(Some(child)));
     let watcher = slot.clone();
     let (tx, rx) = mpsc::channel();
-    let spawned = std::thread::Builder::new().name("opencode-browser-warm".into()).spawn(move || {
+    let spawned = std::thread::Builder::new().name("lm9-opencode-browser-warm".into()).spawn(move || {
         wait_unreaped(pid);
         let result = loop {
             let next = {

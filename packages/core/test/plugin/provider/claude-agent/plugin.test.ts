@@ -1,32 +1,32 @@
-import { AI, ai, Message, SystemPart } from "@opencode/ai/effect"
+import { AI, ai, Message, SystemPart } from "@lm9opencode/ai/effect"
 import type { LanguageModelV3, LanguageModelV3Prompt } from "@ai-sdk/provider"
 import type { AccountInfo } from "@anthropic-ai/claude-agent-sdk"
-import { AISDK } from "@opencode/core/aisdk"
-import { Agent } from "@opencode/core/agent"
-import { Bus } from "@opencode/core/bus"
-import type { ClaudeIO } from "@opencode/core/plugin/provider/claude-agent/claude/io"
-import { ClaudeSessions } from "@opencode/core/plugin/provider/claude-agent/claude/sessions"
-import { RequestKind } from "@opencode/core/plugin/provider/claude-agent/language-model/request-kind"
-import { ClaudeSystemPrompt } from "@opencode/core/plugin/provider/claude-agent/language-model/system-prompt"
-import { ClaudeIntegration } from "@opencode/core/plugin/provider/claude-agent/integration"
-import { ClaudeProvider } from "@opencode/core/plugin/provider/claude-agent/provider"
-import { ClaudeContextCapsPlugin } from "@opencode/core/plugin/provider/claude-context-caps"
-import { Config } from "@opencode/core/config"
-import { Credential } from "@opencode/core/credential"
-import { Database } from "@opencode/core/database/database"
-import { Environment } from "@opencode/core/environment/index"
-import { Integration } from "@opencode/core/integration"
-import { KV } from "@opencode/core/kv"
-import { Location } from "@opencode/core/location"
-import { Model } from "@opencode/core/model"
-import { Money } from "@opencode/schema/money"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHooks } from "@opencode/core/plugin/hooks"
-import { PluginHost } from "@opencode/core/plugin/host"
-import { ID, make } from "@opencode/core/plugin/provider/claude-agent/index"
-import { Provider } from "@opencode/core/provider"
-import { Session } from "@opencode/core/session"
-import { SessionInbox } from "@opencode/core/session/inbox"
+import { AISDK } from "@lm9opencode/core/aisdk"
+import { Agent } from "@lm9opencode/core/agent"
+import { Bus } from "@lm9opencode/core/bus"
+import type { ClaudeIO } from "@lm9opencode/core/plugin/provider/claude-agent/claude/io"
+import { ClaudeSessions } from "@lm9opencode/core/plugin/provider/claude-agent/claude/sessions"
+import { RequestKind } from "@lm9opencode/core/plugin/provider/claude-agent/language-model/request-kind"
+import { ClaudeSystemPrompt } from "@lm9opencode/core/plugin/provider/claude-agent/language-model/system-prompt"
+import { ClaudeIntegration } from "@lm9opencode/core/plugin/provider/claude-agent/integration"
+import { ClaudeProvider } from "@lm9opencode/core/plugin/provider/claude-agent/provider"
+import { ClaudeContextCapsPlugin } from "@lm9opencode/core/plugin/provider/claude-context-caps"
+import { Config } from "@lm9opencode/core/config"
+import { Credential } from "@lm9opencode/core/credential"
+import { Database } from "@lm9opencode/core/database/database"
+import { Environment } from "@lm9opencode/core/environment/index"
+import { Integration } from "@lm9opencode/core/integration"
+import { KV } from "@lm9opencode/core/kv"
+import { Location } from "@lm9opencode/core/location"
+import { Model } from "@lm9opencode/core/model"
+import { Money } from "@lm9opencode/schema/money"
+import { Plugin } from "@lm9opencode/core/plugin"
+import { PluginHooks } from "@lm9opencode/core/plugin/hooks"
+import { PluginHost } from "@lm9opencode/core/plugin/host"
+import { ID, make } from "@lm9opencode/core/plugin/provider/claude-agent/index"
+import { Provider } from "@lm9opencode/core/provider"
+import { Session } from "@lm9opencode/core/session"
+import { SessionInbox } from "@lm9opencode/core/session/inbox"
 import { describe, expect } from "bun:test"
 import { Effect, Option, Stream } from "effect"
 import os from "node:os"
@@ -120,7 +120,7 @@ const sonnetCost = Effect.fn(function* (account: AccountInfo, env?: Record<strin
 })
 
 describe("ClaudeAgentPlugin", () => {
-  it.live("skips where opencode cannot start local processes", () =>
+  it.live("skips where lm9-opencode cannot start local processes", () =>
     Effect.gen(function* () {
       const claude = FakeClaude.make([])
       yield* addPlugin(FakeIO.make({ claude })).pipe(Effect.provideService(Environment.Service, Environment.bare()))
@@ -746,7 +746,7 @@ describe("ClaudeAgentPlugin session hooks", () => {
     }),
   )
 
-  it.live("passes opencode's instructions to Claude, except the date and environment Claude Code writes itself", () =>
+  it.live("passes lm9-opencode's instructions to Claude, except the date and environment Claude Code writes itself", () =>
     Effect.gen(function* () {
       const claude = FakeClaude.make([
         FakeClaude.expectStartup(),

@@ -1,6 +1,6 @@
 name: check-ai-rs
 
-# Checks packages/ai-rs, the Rust port of @opencode/ai. Pull requests and dev pushes run it when they change
+# Checks packages/ai-rs, the Rust port of @lm9opencode/ai. Pull requests and dev pushes run it when they change
 # packages/ai-rs, packages/ai/src, shared TS test fixtures (recordings, media, conformance), the catalog generator, or
 # http-recorder so cross-language drift is caught before merging.
 on:
@@ -51,16 +51,16 @@ jobs:
       - run: cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
       - run: cargo test --locked --workspace --all-features --no-fail-fast
       - run: cargo test --locked --workspace --all-features --examples --no-fail-fast
-      - run: cargo test --locked -p opencode-ai --no-fail-fast
-      - run: cargo test --locked -p opencode-ai --examples --no-fail-fast
+      - run: cargo test --locked -p lm9-opencode-ai --no-fail-fast
+      - run: cargo test --locked -p lm9-opencode-ai --examples --no-fail-fast
       - name: Verify rustdoc (all features & minimal)
         env:
           RUSTDOCFLAGS: -D warnings
         run: |
-          cargo doc --locked -p opencode-ai --all-features --no-deps
-          cargo doc --locked -p opencode-ai --no-default-features --no-deps
+          cargo doc --locked -p lm9-opencode-ai --all-features --no-deps
+          cargo doc --locked -p lm9-opencode-ai --no-default-features --no-deps
       - name: Print cassette coverage & verify guards
-        run: cargo test --locked -p opencode-ai-replay --test cassette_guards -- --nocapture
+        run: cargo test --locked -p lm9-opencode-ai-replay --test cassette_guards -- --nocapture
       - uses: ./.github/actions/setup-bun
       - name: Verify differential cassette parity
         run: bun script/diff-cassettes.ts
@@ -88,13 +88,13 @@ jobs:
         run: |
           set -euo pipefail
           echo "::group::check --no-default-features"
-          cargo check --locked -p opencode-ai --no-default-features --lib
+          cargo check --locked -p lm9-opencode-ai --no-default-features --lib
           echo "::endgroup::"
           count=0
           while IFS= read -r feat; do
             count=$((count + 1))
             echo "::group::check --no-default-features --features $feat"
-            cargo check --locked -p opencode-ai --no-default-features --features "$feat" --lib
+            cargo check --locked -p lm9-opencode-ai --no-default-features --features "$feat" --lib
             echo "::endgroup::"
           done < <(
             awk '
@@ -108,4 +108,4 @@ jobs:
           )
           echo "Checked $count individual features."
       - name: Verify crates.io package dry-run
-        run: cargo publish -p opencode-ai --dry-run --locked
+        run: cargo publish -p lm9-opencode-ai --dry-run --locked

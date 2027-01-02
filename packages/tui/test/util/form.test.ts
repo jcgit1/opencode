@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import type { FormField, FormValue } from "@opencode/client"
+import type { FormField, FormValue } from "@lm9opencode/client"
 import {
   formCustom,
   formDisplayValue,

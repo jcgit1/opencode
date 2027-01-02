@@ -1,20 +1,20 @@
 import { describe, expect } from "bun:test"
-import { AI, ai, type Model as AIModel, Message } from "@opencode/ai/effect"
-import { ChatCompletions } from "@opencode/ai/apis"
+import { AI, ai, type Model as AIModel, Message } from "@lm9opencode/ai/effect"
+import { ChatCompletions } from "@lm9opencode/ai/apis"
 import { compileRequest } from "../../ai/test/lib/testing"
 import { ConfigProvider, Effect, Exit, Layer } from "effect"
 import { FetchHttpClient, HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http"
 import { createOpenAICompatible } from "@ai-sdk/openai-compatible"
-import { AISDKNative } from "@opencode/core/aisdk-native"
-import { Credential } from "@opencode/core/credential"
-import { Identity } from "@opencode/core/identity"
-import { Integration } from "@opencode/core/integration"
-import { Compatibility, ID, Info, Model, VariantID } from "@opencode/core/model"
-import { Provider } from "@opencode/core/provider"
-import { Variant } from "@opencode/core/variant"
-import { ModelResolver } from "@opencode/core/model-resolver"
-import { AISDK } from "@opencode/core/aisdk"
-import { Npm } from "@opencode/util/npm"
+import { AISDKNative } from "@lm9opencode/core/aisdk-native"
+import { Credential } from "@lm9opencode/core/credential"
+import { Identity } from "@lm9opencode/core/identity"
+import { Integration } from "@lm9opencode/core/integration"
+import { Compatibility, ID, Info, Model, VariantID } from "@lm9opencode/core/model"
+import { Provider } from "@lm9opencode/core/provider"
+import { Variant } from "@lm9opencode/core/variant"
+import { ModelResolver } from "@lm9opencode/core/model-resolver"
+import { AISDK } from "@lm9opencode/core/aisdk"
+import { Npm } from "@lm9opencode/util/npm"
 import { withEnv } from "./fixture/env"
 import { noIdentities } from "./fixture/identity"
 import { it } from "./lib/effect"
@@ -131,7 +131,7 @@ describe("ModelResolver", () => {
   it.effect("gives the AI model the effort and system update flags, and leaves them unset otherwise", () =>
     Effect.gen(function* () {
       const flags = (compatibility?: Compatibility) =>
-        ModelResolver.fromCatalogModel(model("@opencode/ai/providers/anthropic", { compatibility })).pipe(
+        ModelResolver.fromCatalogModel(model("@lm9opencode/ai/providers/anthropic", { compatibility })).pipe(
           Effect.map((resolved) => ({
             effort: resolved.capabilities?.reasoning?.updates,
             system: resolved.capabilities?.systemUpdates,
@@ -440,13 +440,13 @@ describe("ModelResolver", () => {
         settings: { baseURL: "https://mistral.example.com/v1" },
         headers: { "cf-access-token": "access-token" },
       }),
-      model("@opencode/ai/providers/mistral", {
+      model("@lm9opencode/ai/providers/mistral", {
         providerID: Provider.ID.make("gateway"),
         settings: { baseURL: "https://native-mistral.example.com/v1" },
         headers: { "cf-access-token": "access-token" },
       }),
       ...["baseten", "cloudflare-ai-gateway", "cloudflare-workers-ai", "deepseek", "fireworks"].map((name) =>
-        model(`@opencode/ai/providers/${name}`, {
+        model(`@lm9opencode/ai/providers/${name}`, {
           providerID: Provider.ID.make("gateway"),
           settings: { baseURL: `https://${name}.example.com/v1` },
           headers: { "cf-access-token": "access-token" },
@@ -582,9 +582,9 @@ describe("ModelResolver", () => {
         ),
       )
     const packages = [
-      "@opencode/ai/providers/openai-compatible",
-      "@opencode/ai/providers/anthropic",
-      "@opencode/ai/providers/google",
+      "@lm9opencode/ai/providers/openai-compatible",
+      "@lm9opencode/ai/providers/anthropic",
+      "@lm9opencode/ai/providers/google",
     ]
     const native = packages.map((name) =>
       model(name, {
@@ -794,10 +794,10 @@ describe("ModelResolver", () => {
   it.effect("applies AI SDK settings to native packages instead of passing them as provider options", () =>
     Effect.gen(function* () {
       const chat = yield* ModelResolver.fromCatalogModel(
-        model("@opencode/ai/providers/openai-compatible", { settings: { baseURL: "https://compatible.example/v1" } }),
+        model("@lm9opencode/ai/providers/openai-compatible", { settings: { baseURL: "https://compatible.example/v1" } }),
       )
       yield* ModelResolver.fromCatalogModel(
-        model("@opencode/ai/providers/custom", {
+        model("@lm9opencode/ai/providers/custom", {
           settings: {
             region: "test",
             extraBody: { extra: 1, custom: false },
@@ -825,7 +825,7 @@ describe("ModelResolver", () => {
       )
       const usage = (options: RequestOptions) =>
         ModelResolver.fromCatalogModel(
-          model("@opencode/ai/providers/openai-compatible", {
+          model("@lm9opencode/ai/providers/openai-compatible", {
             ...options,
             settings: { baseURL: "https://compatible.example/v1", apiKey: "key", ...options.settings },
           }),
@@ -973,7 +973,7 @@ describe("ModelResolver", () => {
 
   it.effect("sends xAI Responses effort variants with reasoning summaries", () =>
     Effect.gen(function* () {
-      const base = model("@opencode/ai/providers/xai", { providerID: Provider.ID.make("xai"), modelID: "grok-4.6" })
+      const base = model("@lm9opencode/ai/providers/xai", { providerID: Provider.ID.make("xai"), modelID: "grok-4.6" })
       const catalog = Info.make({
         ...base,
         variants: Variant.resolve(base, [{ type: "effort", values: ["low", "high"] }]),
@@ -1128,7 +1128,7 @@ describe("ModelResolver", () => {
   it.effect("keeps Azure's resource settings out of its models on other packages", () =>
     Effect.gen(function* () {
       const resolved = yield* ModelResolver.fromCatalogModel(
-        model("@opencode/ai/providers/anthropic-compatible", {
+        model("@lm9opencode/ai/providers/anthropic-compatible", {
           providerID: Provider.ID.azure,
           settings: {
             baseURL: "https://configured-resource.services.ai.azure.com/anthropic/v1",
@@ -1149,7 +1149,7 @@ describe("ModelResolver", () => {
   it.effect("keeps Vertex's connection settings out of a canonical google-vertex provider's other packages", () =>
     Effect.gen(function* () {
       const resolved = yield* ModelResolver.fromCatalogModel(
-        model("@opencode/ai/providers/anthropic", {
+        model("@lm9opencode/ai/providers/anthropic", {
           providerID: Provider.ID.make("model-garden"),
           canonical: Provider.ID.googleVertex,
           settings: { baseURL: "https://proxy.example.com/v1", project: "my-project", location: "global" },
@@ -1183,7 +1183,7 @@ describe("ModelResolver", () => {
       const mistral = yield* body(Provider.aisdk("@ai-sdk/mistral"), "mistral-large", { promptCacheKey: "configured" })
       const groq = yield* body(Provider.aisdk("@ai-sdk/groq"), "openai/gpt-oss-120b", { reasoningFormat: "hidden" })
       // `user` is a Chat Completions field, so it's sent as written though the API doesn't type it.
-      const chat = yield* body("@opencode/ai/providers/openai/chat", "gpt-4o", { user: "configured-user" })
+      const chat = yield* body("@lm9opencode/ai/providers/openai/chat", "gpt-4o", { user: "configured-user" })
 
       expect(responses).toMatchObject({ reasoning: { effort: "high" } })
       expect(Object.keys(responses as object)).not.toContainEqual(
@@ -1251,7 +1251,7 @@ describe("ModelResolver", () => {
   it.effect("applies plugin-projected OpenAI endpoint and headers", () =>
     Effect.gen(function* () {
       const resolved = yield* ModelResolver.fromCatalogModel(
-        model("@opencode/ai/providers/openai", {
+        model("@lm9opencode/ai/providers/openai", {
           settings: { baseURL: "https://chatgpt.com/backend-api/codex" },
           headers: { "chatgpt-account-id": "acct_123" },
           body: {},
@@ -1296,7 +1296,7 @@ describe("ModelResolver", () => {
   it.effect("does not route native OpenAI-compatible packages to the codex backend", () =>
     Effect.gen(function* () {
       const resolved = yield* ModelResolver.fromCatalogModel(
-        model("@opencode/ai/providers/openai-compatible", {
+        model("@lm9opencode/ai/providers/openai-compatible", {
           settings: { baseURL: "https://compatible.example/v1" },
         }),
         Credential.OAuth.make({
@@ -1362,7 +1362,7 @@ describe("ModelResolver", () => {
         }),
       )
       const resolved = yield* ModelResolver.fromCatalogModel(
-        model("@opencode/ai/providers/custom", {
+        model("@lm9opencode/ai/providers/custom", {
           settings: { region: "test" },
           headers: { "x-package": "header" },
           body: { custom: true },
@@ -1370,7 +1370,7 @@ describe("ModelResolver", () => {
         undefined,
         {
           loadPackage: (specifier) => {
-            expect(specifier).toBe("@opencode/ai/providers/custom")
+            expect(specifier).toBe("@lm9opencode/ai/providers/custom")
             return Effect.succeed({
               model: (modelID, settings) => {
                 expect(modelID).toBe("api-test-model")
@@ -1406,14 +1406,14 @@ describe("ModelResolver", () => {
         metadata: { server: "https://console.example", orgID: "org_123", orgName: "Acme" },
       })
       const packages = [
-        ["@opencode/ai/providers/google-vertex", "accessToken"],
-        ["@opencode/ai/providers/google-vertex/gemini", "accessToken"],
-        ["@opencode/ai/providers/google-vertex/interactions", "accessToken"],
-        ["@opencode/ai/providers/google-vertex/chat", "accessToken"],
-        ["@opencode/ai/providers/google-vertex/responses", "accessToken"],
-        ["@opencode/ai/providers/google-vertex/messages", "accessToken"],
-        ["@opencode/ai/providers/anthropic", "authToken"],
-        ["@opencode/ai/providers/anthropic-compatible", "authToken"],
+        ["@lm9opencode/ai/providers/google-vertex", "accessToken"],
+        ["@lm9opencode/ai/providers/google-vertex/gemini", "accessToken"],
+        ["@lm9opencode/ai/providers/google-vertex/interactions", "accessToken"],
+        ["@lm9opencode/ai/providers/google-vertex/chat", "accessToken"],
+        ["@lm9opencode/ai/providers/google-vertex/responses", "accessToken"],
+        ["@lm9opencode/ai/providers/google-vertex/messages", "accessToken"],
+        ["@lm9opencode/ai/providers/anthropic", "authToken"],
+        ["@lm9opencode/ai/providers/anthropic-compatible", "authToken"],
       ] as const
 
       yield* Effect.forEach(packages, ([specifier, key]) =>
@@ -1440,7 +1440,7 @@ describe("ModelResolver", () => {
       const packages = [
         [
           "@ai-sdk/openai",
-          "@opencode/ai/providers/openai",
+          "@lm9opencode/ai/providers/openai",
           {
             reasoningEffort: "xhigh",
             reasoningSummary: "auto",
@@ -1454,55 +1454,55 @@ describe("ModelResolver", () => {
         ],
         [
           "@ai-sdk/anthropic",
-          "@opencode/ai/providers/anthropic",
+          "@lm9opencode/ai/providers/anthropic",
           { thinking: { type: "adaptive", display: "summarized" }, effort: "high" },
           { thinking: { type: "adaptive", display: "summarized" }, effort: "high" },
         ],
         [
           "@ai-sdk/cerebras",
-          "@opencode/ai/providers/cerebras",
+          "@lm9opencode/ai/providers/cerebras",
           { reasoningEffort: "high" },
           { reasoningEffort: "high" },
         ],
         [
           "@ai-sdk/deepinfra",
-          "@opencode/ai/providers/deepinfra",
+          "@lm9opencode/ai/providers/deepinfra",
           { reasoningEffort: "none" },
           { reasoningEffort: "none" },
         ],
         [
           "@ai-sdk/openai-compatible",
-          "@opencode/ai/providers/openai-compatible",
+          "@lm9opencode/ai/providers/openai-compatible",
           { reasoningEffort: "high" },
           { reasoningEffort: "high" },
         ],
         [
           "@ai-sdk/google",
-          "@opencode/ai/providers/google",
+          "@lm9opencode/ai/providers/google",
           { thinkingConfig: { thinkingLevel: "high" } },
           { thinkingConfig: { thinkingLevel: "high" } },
         ],
         [
           "@ai-sdk/google-vertex",
-          "@opencode/ai/providers/google-vertex",
+          "@lm9opencode/ai/providers/google-vertex",
           { thinkingConfig: { thinkingLevel: "high" } },
           { thinkingConfig: { thinkingLevel: "high" } },
         ],
         [
           "@openrouter/ai-sdk-provider",
-          "@opencode/ai/providers/openrouter",
+          "@lm9opencode/ai/providers/openrouter",
           { reasoning: { effort: "high" } },
           { reasoning: { effort: "high" } },
         ],
         [
           "@ai-sdk/groq",
-          "@opencode/ai/providers/groq",
+          "@lm9opencode/ai/providers/groq",
           { reasoningEffort: "high", parallelToolCalls: false },
           { reasoningEffort: "high", parallelToolCalls: false },
         ],
         [
           "@ai-sdk/mistral",
-          "@opencode/ai/providers/mistral",
+          "@lm9opencode/ai/providers/mistral",
           {
             safePrompt: true,
             documentImageLimit: 4,
@@ -1520,11 +1520,11 @@ describe("ModelResolver", () => {
         ],
         [
           "@ai-sdk/togetherai",
-          "@opencode/ai/providers/togetherai",
+          "@lm9opencode/ai/providers/togetherai",
           { reasoningEffort: "high" },
           { reasoningEffort: "high" },
         ],
-        ["@ai-sdk/xai", "@opencode/ai/providers/xai", { reasoningEffort: "high" }, { reasoningEffort: "high" }],
+        ["@ai-sdk/xai", "@lm9opencode/ai/providers/xai", { reasoningEffort: "high" }, { reasoningEffort: "high" }],
       ] as const
 
       yield* Effect.forEach(packages, ([catalogPackage, nativePackage, sourceOptions, providerOptions]) =>
@@ -1563,25 +1563,25 @@ describe("ModelResolver", () => {
   it.effect("never loads the AI SDK for packages with native implementations", () =>
     Effect.gen(function* () {
       const packages = [
-        ["@ai-sdk/alibaba", "@opencode/ai/providers/alibaba/chat", "api-model"],
-        ["@ai-sdk/anthropic", "@opencode/ai/providers/anthropic", "api-model"],
-        ["@ai-sdk/amazon-bedrock", "@opencode/ai/providers/amazon-bedrock", "api-model"],
-        ["@ai-sdk/amazon-bedrock/mantle", "@opencode/ai/providers/amazon-bedrock/mantle/chat", "openai.gpt-oss-120b"],
-        ["@ai-sdk/azure", "@opencode/ai/providers/azure/responses", "api-model"],
-        ["@ai-sdk/cerebras", "@opencode/ai/providers/cerebras", "api-model"],
-        ["@ai-sdk/deepinfra", "@opencode/ai/providers/deepinfra", "api-model"],
-        ["@ai-sdk/google", "@opencode/ai/providers/google", "api-model"],
-        ["@ai-sdk/google-vertex", "@opencode/ai/providers/google-vertex", "api-model"],
-        ["@ai-sdk/google-vertex/anthropic", "@opencode/ai/providers/google-vertex/messages", "claude-sonnet-4-6"],
-        ["@ai-sdk/groq", "@opencode/ai/providers/groq", "api-model"],
-        ["@ai-sdk/mistral", "@opencode/ai/providers/mistral", "api-model"],
-        ["@ai-sdk/openai", "@opencode/ai/providers/openai", "api-model"],
-        ["@ai-sdk/openai-compatible", "@opencode/ai/providers/openai-compatible", "api-model"],
-        ["@openrouter/ai-sdk-provider", "@opencode/ai/providers/openrouter", "api-model"],
-        ["@ai-sdk/togetherai", "@opencode/ai/providers/togetherai", "api-model"],
-        ["@ai-sdk/gateway", "@opencode/ai/providers/vercel-ai-gateway", "openai/gpt-5.4"],
-        ["@ai-sdk/xai", "@opencode/ai/providers/xai", "api-model"],
-        ["ai-gateway-provider", "@opencode/ai/providers/cloudflare-ai-gateway", "xai/grok-4.6"],
+        ["@ai-sdk/alibaba", "@lm9opencode/ai/providers/alibaba/chat", "api-model"],
+        ["@ai-sdk/anthropic", "@lm9opencode/ai/providers/anthropic", "api-model"],
+        ["@ai-sdk/amazon-bedrock", "@lm9opencode/ai/providers/amazon-bedrock", "api-model"],
+        ["@ai-sdk/amazon-bedrock/mantle", "@lm9opencode/ai/providers/amazon-bedrock/mantle/chat", "openai.gpt-oss-120b"],
+        ["@ai-sdk/azure", "@lm9opencode/ai/providers/azure/responses", "api-model"],
+        ["@ai-sdk/cerebras", "@lm9opencode/ai/providers/cerebras", "api-model"],
+        ["@ai-sdk/deepinfra", "@lm9opencode/ai/providers/deepinfra", "api-model"],
+        ["@ai-sdk/google", "@lm9opencode/ai/providers/google", "api-model"],
+        ["@ai-sdk/google-vertex", "@lm9opencode/ai/providers/google-vertex", "api-model"],
+        ["@ai-sdk/google-vertex/anthropic", "@lm9opencode/ai/providers/google-vertex/messages", "claude-sonnet-4-6"],
+        ["@ai-sdk/groq", "@lm9opencode/ai/providers/groq", "api-model"],
+        ["@ai-sdk/mistral", "@lm9opencode/ai/providers/mistral", "api-model"],
+        ["@ai-sdk/openai", "@lm9opencode/ai/providers/openai", "api-model"],
+        ["@ai-sdk/openai-compatible", "@lm9opencode/ai/providers/openai-compatible", "api-model"],
+        ["@openrouter/ai-sdk-provider", "@lm9opencode/ai/providers/openrouter", "api-model"],
+        ["@ai-sdk/togetherai", "@lm9opencode/ai/providers/togetherai", "api-model"],
+        ["@ai-sdk/gateway", "@lm9opencode/ai/providers/vercel-ai-gateway", "openai/gpt-5.4"],
+        ["@ai-sdk/xai", "@lm9opencode/ai/providers/xai", "api-model"],
+        ["ai-gateway-provider", "@lm9opencode/ai/providers/cloudflare-ai-gateway", "xai/grok-4.6"],
       ] as const
 
       yield* Effect.forEach(packages, ([catalogPackage, nativePackage, modelID]) =>
@@ -1634,7 +1634,7 @@ describe("ModelResolver", () => {
         credential,
         {
           loadPackage: (specifier) => {
-            expect(specifier).toBe("@opencode/ai/providers/google-vertex/messages")
+            expect(specifier).toBe("@lm9opencode/ai/providers/google-vertex/messages")
             return Effect.succeed({
               model: (modelID, settings) => {
                 expect(modelID).toBe("claude-sonnet-4-6")
@@ -1661,7 +1661,7 @@ describe("ModelResolver", () => {
     ModelResolver.fromCatalogModel(
       model(Provider.aisdk("@openrouter/ai-sdk-provider"), {
         settings: {
-          appName: "OpenCode",
+          appName: "LM9 OpenCode",
           appUrl: "https://opencode.ai",
           extraBody: { transforms: ["middle-out"], provider: { sort: "price" } },
         },
@@ -1773,7 +1773,7 @@ describe("ModelResolver", () => {
         }),
       )
       const workers = yield* ModelResolver.fromCatalogModel(
-        model("@opencode/ai/providers/cloudflare-workers-ai", {
+        model("@lm9opencode/ai/providers/cloudflare-workers-ai", {
           modelID: "@cf/meta/llama-3.1-8b-instruct",
           settings: { accountId: "account" },
         }),
@@ -1962,7 +1962,7 @@ describe("ModelResolver", () => {
         _tag: "SessionRunnerModel.ModelConfigurationError",
         providerID: "azure",
         modelID: "test-model",
-        package: "@opencode/ai/providers/azure/responses",
+        package: "@lm9opencode/ai/providers/azure/responses",
         detail: "Azure requires resourceName or baseURL",
       })
       expect(failure.message).toBe("Cannot initialize azure/test-model: Azure requires resourceName or baseURL")
@@ -1971,7 +1971,7 @@ describe("ModelResolver", () => {
 
   it.effect("distinguishes unexpected constructor failures from configuration errors", () =>
     Effect.gen(function* () {
-      const failure = yield* ModelResolver.fromCatalogModel(model("@opencode/ai/providers/custom"), undefined, {
+      const failure = yield* ModelResolver.fromCatalogModel(model("@lm9opencode/ai/providers/custom"), undefined, {
         loadPackage: () =>
           Effect.succeed({
             model: () => {
@@ -1990,7 +1990,7 @@ describe("ModelResolver", () => {
 
   it.effect("reports package load and AISDK initialization failures with their causes", () =>
     Effect.gen(function* () {
-      const load = yield* ModelResolver.fromCatalogModel(model("@opencode/ai/providers/custom"), undefined, {
+      const load = yield* ModelResolver.fromCatalogModel(model("@lm9opencode/ai/providers/custom"), undefined, {
         loadPackage: (specifier) =>
           Effect.fail(
             new Provider.LoadError({ package: specifier, cause: new Error(`Provider package ${specifier} is broken`) }),
@@ -1999,7 +1999,7 @@ describe("ModelResolver", () => {
       expect(load).toMatchObject({
         _tag: "SessionRunnerModel.ModelInitializationError",
         phase: "load",
-        detail: "Provider package @opencode/ai/providers/custom is broken",
+        detail: "Provider package @lm9opencode/ai/providers/custom is broken",
       })
 
       const init = yield* ModelResolver.fromCatalogModel(model(Provider.aisdk("@ai-sdk/perplexity")), undefined, {
@@ -2046,14 +2046,14 @@ describe("ModelResolver", () => {
       const providerID = Provider.ID.make("timed")
       const canonical = Provider.ID.make("console-timed")
       const entries = [
-        model("@opencode/ai/providers/openai/images", { providerID, canonical, modelID: "gpt-image-2", settings }),
-        model("@opencode/ai/providers/xai/videos", {
+        model("@lm9opencode/ai/providers/openai/images", { providerID, canonical, modelID: "gpt-image-2", settings }),
+        model("@lm9opencode/ai/providers/xai/videos", {
           providerID,
           canonical,
           modelID: "grok-imagine-video-1.5",
           settings,
         }),
-        model("@opencode/ai/providers/google/decisions", {
+        model("@lm9opencode/ai/providers/google/decisions", {
           providerID,
           canonical,
           modelID: "gemini-2.5-flash",
@@ -2140,7 +2140,7 @@ describe("ModelResolver", () => {
     Effect.gen(function* () {
       const timeout = (providerID: string, family: string | undefined, settings: Info["settings"] = {}) =>
         ModelResolver.fromCatalogModel(
-          model("@opencode/ai/providers/openai-compatible", {
+          model("@lm9opencode/ai/providers/openai-compatible", {
             providerID: Provider.ID.make(providerID),
             family,
             settings: { baseURL: "https://compatible.example/v1", apiKey: "secret", ...settings },
@@ -2148,29 +2148,29 @@ describe("ModelResolver", () => {
         ).pipe(Effect.map((resolved) => resolved.options?.http?.timeout))
 
       expect(yield* timeout("google-vertex", "gemini")).toMatchObject({ headers: 600_000 })
-      expect(yield* timeout("opencode", "gemini-pro")).toMatchObject({ headers: 600_000 })
+      expect(yield* timeout("lm9-opencode", "gemini-pro")).toMatchObject({ headers: 600_000 })
       expect(yield* timeout("deepseek", "deepseek-flash")).toMatchObject({ headers: 600_000 })
-      expect(yield* timeout("opencode-go", "deepseek-pro")).toMatchObject({ headers: 600_000 })
-      expect(yield* timeout("opencode", "claude-sonnet")).toMatchObject({ headers: 300_000 })
-      expect(yield* timeout("opencode", undefined)).toMatchObject({ headers: 300_000 })
+      expect(yield* timeout("lm9-opencode-go", "deepseek-pro")).toMatchObject({ headers: 600_000 })
+      expect(yield* timeout("lm9-opencode", "claude-sonnet")).toMatchObject({ headers: 300_000 })
+      expect(yield* timeout("lm9-opencode", undefined)).toMatchObject({ headers: 300_000 })
       expect(yield* timeout("google-vertex", "gemini", { headerTimeout: 120_000 })).toMatchObject({ headers: 120_000 })
       expect(yield* timeout("deepseek", "deepseek-flash", { headerTimeout: false })).toMatchObject({ headers: false })
     }),
   )
 
-  it.effect("defaults opencode and opencode-go models on https opencode.ai hosts to gzip", () =>
-    withEnv({ OPENCODE_DISABLE_GZIP: undefined }, () =>
+  it.effect("defaults lm9-opencode and lm9-opencode-go models on https opencode.ai hosts to gzip", () =>
+    withEnv({ LM9_OPENCODE_DISABLE_GZIP: undefined }, () =>
       Effect.gen(function* () {
-        const go = Provider.ID.make("opencode-go")
+        const go = Provider.ID.make("lm9-opencode-go")
         const hosted = yield* ModelResolver.fromCatalogModel(
-          model("@opencode/ai/providers/openai-compatible", {
+          model("@lm9opencode/ai/providers/openai-compatible", {
             providerID: Provider.ID.opencode,
             modelID: "chat",
             settings: { baseURL: "https://opencode.ai/inference/openai/v1", apiKey: "secret" },
           }),
         )
         const goHosted = yield* ModelResolver.fromCatalogModel(
-          model("@opencode/ai/providers/openai-compatible", {
+          model("@lm9opencode/ai/providers/openai-compatible", {
             providerID: go,
             modelID: "go-chat",
             settings: { baseURL: "https://dev.opencode.ai/inference/go/openai/v1", apiKey: "secret" },
@@ -2183,22 +2183,22 @@ describe("ModelResolver", () => {
   )
 
   it.effect("skips default gzip for non-opencode hosts, variant proxies, and other providers", () =>
-    withEnv({ OPENCODE_DISABLE_GZIP: undefined }, () =>
+    withEnv({ LM9_OPENCODE_DISABLE_GZIP: undefined }, () =>
       Effect.gen(function* () {
         const localModel = yield* ModelResolver.fromCatalogModel(
-          model("@opencode/ai/providers/openai-compatible", {
+          model("@lm9opencode/ai/providers/openai-compatible", {
             providerID: Provider.ID.opencode,
             settings: { baseURL: "http://127.0.0.1:8080/v1", apiKey: "secret" },
           }),
         )
         const insecureHost = yield* ModelResolver.fromCatalogModel(
-          model("@opencode/ai/providers/openai-compatible", {
+          model("@lm9opencode/ai/providers/openai-compatible", {
             providerID: Provider.ID.opencode,
             settings: { baseURL: "http://opencode.ai/inference/openai/v1", apiKey: "secret" },
           }),
         )
         const variantProxy = yield* ModelResolver.resolveModel(
-          model("@opencode/ai/providers/openai-compatible", {
+          model("@lm9opencode/ai/providers/openai-compatible", {
             providerID: Provider.ID.opencode,
             settings: { baseURL: "https://opencode.ai/inference/openai/v1", apiKey: "secret" },
             variants: [
@@ -2213,21 +2213,21 @@ describe("ModelResolver", () => {
           VariantID.make("local"),
         )
         const canonicalHosted = yield* ModelResolver.fromCatalogModel(
-          model("@opencode/ai/providers/openai-compatible", {
+          model("@lm9opencode/ai/providers/openai-compatible", {
             providerID: Provider.ID.make("my-zen"),
             canonical: Provider.ID.opencode,
             settings: { baseURL: "https://opencode.ai/inference/openai/v1", apiKey: "secret" },
           }),
         )
         const canonicalProxy = yield* ModelResolver.fromCatalogModel(
-          model("@opencode/ai/providers/openai-compatible", {
+          model("@lm9opencode/ai/providers/openai-compatible", {
             providerID: Provider.ID.make("my-zen"),
             canonical: Provider.ID.opencode,
             settings: { baseURL: "https://proxy.internal/v1", apiKey: "secret" },
           }),
         )
         const otherProvider = yield* ModelResolver.fromCatalogModel(
-          model("@opencode/ai/providers/openai", {
+          model("@lm9opencode/ai/providers/openai", {
             providerID: Provider.ID.openai,
             settings: { baseURL: "https://api.openai.com/v1", apiKey: "secret" },
           }),
@@ -2243,17 +2243,17 @@ describe("ModelResolver", () => {
     ),
   )
 
-  it.effect("respects explicit encoding overrides and OPENCODE_DISABLE_GZIP", () =>
-    withEnv({ OPENCODE_DISABLE_GZIP: undefined }, () =>
+  it.effect("respects explicit encoding overrides and LM9_OPENCODE_DISABLE_GZIP", () =>
+    withEnv({ LM9_OPENCODE_DISABLE_GZIP: undefined }, () =>
       Effect.gen(function* () {
         const disabled = yield* ModelResolver.fromCatalogModel(
-          model("@opencode/ai/providers/openai-compatible", {
+          model("@lm9opencode/ai/providers/openai-compatible", {
             providerID: Provider.ID.opencode,
             settings: { baseURL: "https://opencode.ai/inference/openai/v1", encoding: "none", apiKey: "secret" },
           }),
         )
         const variantDisabled = yield* ModelResolver.resolveModel(
-          model("@opencode/ai/providers/openai-compatible", {
+          model("@lm9opencode/ai/providers/openai-compatible", {
             providerID: Provider.ID.opencode,
             settings: { baseURL: "https://opencode.ai/inference/openai/v1", apiKey: "secret" },
             variants: [
@@ -2272,16 +2272,16 @@ describe("ModelResolver", () => {
       }),
     ).pipe(
       Effect.andThen(
-        withEnv({ OPENCODE_DISABLE_GZIP: "1" }, () =>
+        withEnv({ LM9_OPENCODE_DISABLE_GZIP: "1" }, () =>
           Effect.gen(function* () {
             const envDisabled = yield* ModelResolver.fromCatalogModel(
-              model("@opencode/ai/providers/openai-compatible", {
+              model("@lm9opencode/ai/providers/openai-compatible", {
                 providerID: Provider.ID.opencode,
                 settings: { baseURL: "https://opencode.ai/inference/openai/v1", apiKey: "secret" },
               }),
             )
             const explicitGzip = yield* ModelResolver.fromCatalogModel(
-              model("@opencode/ai/providers/openai-compatible", {
+              model("@lm9opencode/ai/providers/openai-compatible", {
                 providerID: Provider.ID.opencode,
                 settings: { baseURL: "https://opencode.ai/inference/openai/v1", encoding: "gzip", apiKey: "secret" },
               }),
@@ -2303,14 +2303,14 @@ describe("ModelResolver", () => {
           baseURL: "https://responses.example.test/v1",
           reasoningEffort: "low",
         },
-        headers: { "x-application": "opencode" },
+        headers: { "x-application": "lm9-opencode" },
         body: { service_tier: "priority" },
       }
       const legacy = yield* ModelResolver.fromCatalogModel(
-        model("@opencode/ai/providers/openai-compatible-responses", options),
+        model("@lm9opencode/ai/providers/openai-compatible-responses", options),
       )
       const nested = yield* ModelResolver.fromCatalogModel(
-        model("@opencode/ai/providers/openai-compatible/responses", options),
+        model("@lm9opencode/ai/providers/openai-compatible/responses", options),
       )
 
       expect(legacy.api.name).toBe("responses")
@@ -2341,7 +2341,7 @@ describe("ModelResolver", () => {
   it.effect("reports whether a catalog model declares a provider package", () =>
     Effect.sync(() => {
       expect(ModelResolver.hasPackage(model(Provider.aisdk("@ai-sdk/openai")))).toBe(true)
-      expect(ModelResolver.hasPackage(model("@opencode/ai/providers/custom"))).toBe(true)
+      expect(ModelResolver.hasPackage(model("@lm9opencode/ai/providers/custom"))).toBe(true)
       expect(ModelResolver.hasPackage(model(undefined))).toBe(false)
     }),
   )

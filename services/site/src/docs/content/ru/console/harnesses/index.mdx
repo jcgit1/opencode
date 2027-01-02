@@ -14,7 +14,7 @@ Console работает и с другими агентами для прогр
 | [Pi](/console/harnesses/pi)                   | Встроено        | Встроено | Да  |
 | [Raycast](/console/harnesses/raycast)         | Расширение      | Расширение | Да  |
 
-Чат-модели бесплатного уровня доступны только внутри OpenCode. Другие harness получают для этих моделей HTTP `403`, даже с API-ключом Console. Используйте платные модели или подписку Go.
+Чат-модели бесплатного уровня доступны только внутри LM9 OpenCode. Другие harness получают для этих моделей HTTP `403`, даже с API-ключом Console. Используйте платные модели или подписку Go.
 
 ## Console CLI
 
@@ -22,12 +22,12 @@ Console работает и с другими агентами для прогр
 
 | Harness          | Команда                                        |
 | ---------------- | ---------------------------------------------- |
-| Claude Code      | `npx @opencode/console setup claude-code`      |
-| Codex            | `npx @opencode/console setup codex`            |
-| Hermes           | `npx @opencode/console setup hermes`           |
-| OpenClaw         | `npx @opencode/console setup openclaw`         |
-| Pi               | `npx @opencode/console setup pi`               |
-| DeepSeek Harness | `npx @opencode/console setup deepseek-harness` |
+| Claude Code      | `npx @lm9opencode/console setup claude-code`      |
+| Codex            | `npx @lm9opencode/console setup codex`            |
+| Hermes           | `npx @lm9opencode/console setup hermes`           |
+| OpenClaw         | `npx @lm9opencode/console setup openclaw`         |
+| Pi               | `npx @lm9opencode/console setup pi`               |
+| DeepSeek Harness | `npx @lm9opencode/console setup deepseek-harness` |
 
 В браузере открывается Console. Подтвердите вход и выберите рабочее пространство. После этого harness получает:
 
@@ -40,7 +40,7 @@ Console CLI синхронизирует настройки harness с рабо�
 Чтобы сохранить текущий способ входа и модели harness, например подписку Claude или ChatGPT, добавьте `--keep-provider`. Политики, MCP-серверы, навыки и инструкции рабочего пространства при этом всё равно применяются. Флаг работает с Claude Code, Codex, Hermes и OpenClaw.
 
 ```bash
-npx @opencode/console setup codex --keep-provider
+npx @lm9opencode/console setup codex --keep-provider
 ```
 
 Чтобы настроить harness вручную или тот, который не покрывает CLI, используйте API-ключ и базовые URL ниже.
@@ -102,4 +102,4 @@ Console также распознаёт нативные заголовки се
 https://opencode.ai/console/mcp
 ```
 
-Инструкции по добавлению сервера есть на странице каждого harness. Когда сервер включён в рабочем пространстве, OpenCode автоматически добавляет его как `opencode_console` и при первом использовании просит войти в браузере.
+Инструкции по добавлению сервера есть на странице каждого harness. Когда сервер включён в рабочем пространстве, LM9 OpenCode автоматически добавляет его как `opencode_console` и при первом использовании просит войти в браузере.
