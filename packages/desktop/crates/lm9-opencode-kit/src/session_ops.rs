@@ -209,7 +209,7 @@ impl Server {
     /// pages of 200. Shrinks page `limit` (`200 -> 50 -> 10 -> 1`, raising the single-message
     /// inline budget to `SINGLE_MESSAGE_INLINE_LIMIT` at `limit == 1`) when a screenshot-heavy
     /// page exceeds `MESSAGE_INLINE_LIMIT` (32 MiB), without sending
-    /// `X-LM9 OpenCode-Capabilities: experimental-media-uri` so exports stay self-contained.
+    /// `X-OpenCode-Capabilities: experimental-media-uri` so exports stay self-contained.
     pub async fn export_payload(&self, session: &str) -> Result<(Value, Vec<Value>), WireError> {
         self.export_payload_boxed(session).await
     }

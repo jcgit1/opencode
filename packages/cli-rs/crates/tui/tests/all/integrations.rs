@@ -206,7 +206,7 @@ impl Kit {
         let log = fake.log();
         let deps = Deps {
             directory: DIRECTORY.into(),
-            config: support::config(support::decode(r#"{ "theme": { "name": "lm9-opencode", "mode": "dark" } }"#)),
+            config: support::config(support::decode(r#"{ "theme": { "name": "opencode", "mode": "dark" } }"#)),
             roots: support::roots(support::home_paths(home.path()), "test"),
             route: Route::Home,
             ..support::deps(Arc::new(fake))
@@ -974,7 +974,7 @@ fn lm9_opencode_device_sign_in_sends_tui_client_id_only_when_declared() {
             ]),
             json!({
                 "methodID": "device",
-                "answer": { "server": "https://opencode.ai/console", "client_id": "opencode-tui" },
+                "answer": { "server": "https://opencode.ai/console", "client_id": "lm9-opencode-tui" },
             }),
         ),
         (
@@ -995,7 +995,7 @@ fn lm9_opencode_device_sign_in_sends_tui_client_id_only_when_declared() {
         kit.wait_for("Waiting for authorization");
         assert_eq!(
             kit.writes(),
-            [write("POST", &format!("/api/integration/opencode/connect/oauth?{QUERY}"), want.clone())]
+            [write("POST", &format!("/api/integration/lm9-opencode/connect/oauth?{QUERY}"), want.clone())]
         );
 
         let upsell = Kit::with(list, "auto");
@@ -1005,7 +1005,7 @@ fn lm9_opencode_device_sign_in_sends_tui_client_id_only_when_declared() {
         );
         upsell.app.press("return");
         upsell.wait_for("Waiting for authorization");
-        assert_eq!(upsell.writes(), [write("POST", &format!("/api/integration/opencode/connect/oauth?{QUERY}"), want)]);
+        assert_eq!(upsell.writes(), [write("POST", &format!("/api/integration/lm9-opencode/connect/oauth?{QUERY}"), want)]);
     }
 }
 
@@ -1228,7 +1228,7 @@ fn connecting_an_integration_lists_every_provider_it_serves() {
                 ]),
             ),
         ),
-        ("POST", "/api/integration/opencode/connect/key") => (204, Value::Null),
+        ("POST", "/api/integration/lm9-opencode/connect/key") => (204, Value::Null),
         _ => support::base(seen, DIRECTORY),
     });
     let home = lm9_opencode_util::temp::tempdir().unwrap();

@@ -1028,7 +1028,7 @@ mod tests {
 
     #[test]
     fn has_connected_provider_matches_typescript() {
-        let lm9-opencode = model("lm9-opencode", "active");
+        let lm9_opencode = model("lm9-opencode", "active");
         let ollama = model("ollama", "active");
         let deprecated = model("ollama", "deprecated");
         let providers = vec![provider("lm9-opencode"), provider("ollama")];
@@ -1044,7 +1044,7 @@ mod tests {
                 "only LM9 OpenCode's keyless models",
                 vec![integration(json!([]))],
                 providers.clone(),
-                vec![opencode.clone()],
+                vec![lm9_opencode.clone()],
                 false,
             ),
             (
@@ -1063,7 +1063,7 @@ mod tests {
                 vec![],
                 true,
             ),
-            ("a provider declared only in config", vec![], providers.clone(), vec![lm9-opencode, ollama.clone()], true),
+            ("a provider declared only in config", vec![], providers.clone(), vec![lm9_opencode, ollama.clone()], true),
             ("only deprecated models", vec![], providers, vec![deprecated], false),
             ("models of a provider that is not listed", vec![], vec![provider("lm9-opencode")], vec![ollama], false),
             ("only an MCP connection", vec![mcp], vec![], vec![], false),

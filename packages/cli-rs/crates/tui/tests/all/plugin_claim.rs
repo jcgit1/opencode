@@ -415,7 +415,7 @@ impl World {
             Command::Enable(on) => self.enable(on, expected),
             Command::Theme(dark) => {
                 let tui = &self.harness.tui;
-                tui.theme.borrow_mut().set(if dark { "lm9-opencode" } else { "tokyonight" });
+                tui.theme.borrow_mut().set(if dark { "opencode" } else { "tokyonight" });
                 tui.theme_changed();
                 // Markdown builds a claimed fence again in a new theme: a new mount, claimed afresh.
                 if dark != expected.dark {
@@ -1144,7 +1144,7 @@ impl World {
     /// Switches to the dark default theme or another one, as the theme dialog does.
     fn switch_theme(&self, dark: bool) {
         let tui = &self.harness.tui;
-        tui.theme.borrow_mut().set(if dark { "lm9-opencode" } else { "tokyonight" });
+        tui.theme.borrow_mut().set(if dark { "opencode" } else { "tokyonight" });
         tui.theme_changed();
         self.settle();
     }

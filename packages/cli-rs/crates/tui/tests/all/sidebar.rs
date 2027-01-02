@@ -106,7 +106,7 @@ fn dismissing_the_card_stores_the_new_value() {
     let h = mount(&[], true);
     h.click("✕");
     h.wait_gone("Getting started");
-    let key = "plugin.opencode.sidebar.footer.getting-started";
+    let key = "plugin.lm9-opencode.sidebar.footer.getting-started";
     let stored: Value = serde_json::from_str(&h.tui.storage_read(key).unwrap()).unwrap();
     assert_eq!(stored, json!({ "dismissed": true }));
     let storage = h.tui.storage().unwrap();
@@ -114,8 +114,8 @@ fn dismissing_the_card_stores_the_new_value() {
     assert!(written, "{:?}", storage.load(key, &Value::Null));
 }
 
-const VIEW: &str = "plugin.opencode.sidebar.mcp.view";
-const CARD: &str = "plugin.opencode.sidebar.footer.getting-started";
+const VIEW: &str = "plugin.lm9-opencode.sidebar.mcp.view";
+const CARD: &str = "plugin.lm9-opencode.sidebar.footer.getting-started";
 
 impl Sidebar {
     fn write(&self, key: &str, value: Value) {

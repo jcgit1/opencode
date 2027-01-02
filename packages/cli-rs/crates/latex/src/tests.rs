@@ -92,7 +92,7 @@ fn styled(layout: &crate::Layout) -> Vec<String> {
 
 /// Match the oracle's screen background.
 fn app(width: u16, height: u16) -> (TestApp, Theme) {
-    let theme = Catalog::default().load("lm9-opencode", ThemeMode::Dark).unwrap().theme;
+    let theme = Catalog::default().load("opencode", ThemeMode::Dark).unwrap().theme;
     let options = AppOptions {
         theme: opentui::theme::Theme {
             background: theme.background.base,

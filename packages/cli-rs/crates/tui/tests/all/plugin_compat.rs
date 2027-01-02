@@ -1941,7 +1941,7 @@ fn the_bundled_opencode_as_bun_installs_nothing_either() {
     if config().is_none() {
         return;
     }
-    let Some(lm9-opencode) = lm9_opencode_plugin::pipe::find("lm9-opencode") else {
+    let Some(lm9_opencode) = lm9_opencode_plugin::pipe::find("lm9-opencode") else {
         assert!(std::env::var_os("LM9_OPENCODE_RS_REQUIRE_TS").is_none(), "LM9_OPENCODE_RS_REQUIRE_TS is set: needs lm9-opencode");
         return;
     };
@@ -1952,14 +1952,14 @@ fn the_bundled_opencode_as_bun_installs_nothing_either() {
     };
     let work = lm9_opencode_util::temp::tempdir().unwrap();
     let Some(found) =
-        Config::find(var, work.path().to_path_buf(), &lm9_opencode_plugin::pipe::Server::Remote, Some(opencode.clone()))
+        Config::find(var, work.path().to_path_buf(), &lm9_opencode_plugin::pipe::Server::Remote, Some(lm9_opencode.clone()))
     else {
-        panic!("{} does not run as Bun", opencode.display())
+        panic!("{} does not run as Bun", lm9_opencode.display())
     };
-    assert!(found.opencode, "{found:?}");
+    assert!(found.lm9_opencode, "{found:?}");
     let mut config = config().unwrap();
     config.bun = found.bun;
-    config.opencode = true;
+    config.lm9_opencode = true;
     config.bun_version = found.bun_version;
     assert_installs_nothing(missing_package(config));
 }

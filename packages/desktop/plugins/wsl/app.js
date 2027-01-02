@@ -503,7 +503,7 @@ module.exports = plugin.defineApp((ctx) => {
     });
 
     // A distro's OpenCode server: find its CLI, prefer adopting/starting WSL's shared
-    // `opencode serve --service`, and fall back to a standalone `opencode serve` when disabled
+    // `lm9-opencode serve --service`, and fall back to a standalone `lm9-opencode serve` when disabled
     // or unreachable from Windows.
     async function spawnSidecar(distro, attempt) {
         if (shuttingDown) return;

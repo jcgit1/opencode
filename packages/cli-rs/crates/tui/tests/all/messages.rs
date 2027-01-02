@@ -371,12 +371,12 @@ fn errors_notices_and_retries_follow_the_footer_rules() {
     let words = screen.split_whitespace().collect::<Vec<_>>().join(" ");
     assert!(words.contains("You've used today's free messages."), "{screen}");
     assert!(!words.contains("reset at"), "{screen}");
-    assert!(screen.contains("   Upgrade to OpenCode Go → opencode.ai/go"), "{screen}");
+    assert!(screen.contains("   Upgrade to LM9 OpenCode Go → opencode.ai/go"), "{screen}");
     assert!(screen.contains("   Sign in → /connect → LM9 OpenCode · Switch model → /models"), "{screen}");
     let (x, y) = h.find("opencode.ai/go");
     assert_eq!(
         lm9_opencode_tui::features::links::link_at(h.app.app(), x, y).as_deref(),
-        Some("https://opencode.ai/go?utm_source=opencode-tui&utm_medium=app&utm_campaign=free-limit-notice"),
+        Some("https://opencode.ai/go?utm_source=lm9-opencode-tui&utm_medium=app&utm_campaign=free-limit-notice"),
     );
     // A usage limit is a bordered notice with the model-list key.
     assert!(screen.contains("  ┃ Usage limit reached"), "{screen}");

@@ -109,7 +109,7 @@ mod tests {
     #[test]
     fn removed_diagrams_leave_no_kinds() {
         let app = TestApp::new(80, 200);
-        let theme = Catalog::default().load("lm9-opencode", ThemeMode::Dark).unwrap().theme;
+        let theme = Catalog::default().load("opencode", ThemeMode::Dark).unwrap().theme;
         let shown = Shown::default();
         let mut registered = lm9_opencode_plugin_abi::Registered::new(ID, None);
         register(&mut registered.setup(), shown.clone());

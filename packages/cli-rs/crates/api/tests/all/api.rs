@@ -194,7 +194,7 @@ async fn with_header_replaces_a_client_header() {
     client.with_header("X-Call", "call").session_remove(&input).await.unwrap();
     let request = script.requests.lock().unwrap().pop().unwrap();
     let header = |name: &str| request.headers.iter().find(|(key, _)| key == name).map(|(_, value)| value.as_str());
-    assert_eq!(header("authorization"), Some("Basic b3BlbmNvZGU6c2VjcmV0"));
+    assert_eq!(header("authorization"), Some("Basic bG05LW9wZW5jb2RlOnNlY3JldA=="));
     assert_eq!(header("x-client"), Some("a"));
     assert_eq!(header("x-call"), Some("call"));
     assert_eq!(request.headers.iter().filter(|(key, _)| key == "x-call").count(), 1);
@@ -207,7 +207,7 @@ async fn query_auth_puts_the_token_in_the_url() {
     let input = SessionRemoveInput { session_id: "ses_1".into() };
     client.session_remove(&input).await.unwrap();
     let request = script.requests.lock().unwrap().pop().unwrap();
-    assert_eq!(request.url.query(), Some("auth_token=b3BlbmNvZGU6c2VjcmV0"));
+    assert_eq!(request.url.query(), Some("auth_token=bG05LW9wZW5jb2RlOnNlY3JldA%3D%3D"));
     assert!(!request.headers.iter().any(|(key, _)| key == "authorization"));
 }
 

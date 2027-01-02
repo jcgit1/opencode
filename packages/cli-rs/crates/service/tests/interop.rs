@@ -95,15 +95,15 @@ fn stop(pid: u32) {
 async fn typescript_service_status_sees_a_service_rust_started() {
     let Some(ts_root) = ts_root() else { return };
     let isolation = Isolation { root: lm9_opencode_util::temp::tempdir().unwrap() };
-    for dir in ["home", "state/opencode", "config/opencode", "data", "cache"] {
+    for dir in ["home", "state/lm9-opencode", "config/opencode", "data", "cache"] {
         std::fs::create_dir_all(isolation.path(dir)).unwrap();
     }
     let port = free_port();
     // A source build is channel `local`: its service config is `service-local.json`.
     std::fs::write(isolation.path("config/opencode/service-local.json"), format!("{{\"port\":{port}}}\n")).unwrap();
     let wrapper = isolation.wrapper(&ts_root);
-    let state = isolation.path("state/opencode");
-    let mut options = Options::new(state.join("service.json"), state.clone(), &TsCommand::new(&wrapper));
+    let state = isolation.path("state/lm9-opencode");
+    let mut options = Options::new(state.join("service-local.json"), state.clone(), &TsCommand::new(&wrapper));
     options.timing = Timing { deadline: Duration::from_secs(60), ..Timing::default() };
     let mut started = 0;
     let ensured = ensure::ensure(Arc::new(Reqwest::default()), &options, &mut |_| started += 1).await.unwrap();

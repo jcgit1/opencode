@@ -15,7 +15,7 @@ machine.REMOTE_READ_RETRIES = 3;
 // Turning remote access on the first time creates the tunnel, which can take a minute.
 machine.REMOTE_CHANGE_TIMEOUT = 180;
 // The service attaches the tunnel after it starts: asked again this many times, a second apart,
-// as `opencode pair --remote` waits.
+// as `lm9-opencode pair --remote` waits.
 machine.TUNNEL_RETRIES = 180;
 machine.TUNNEL_RETRY_DELAY = 1;
 machine.TUNNEL_TIMEOUT = 10;

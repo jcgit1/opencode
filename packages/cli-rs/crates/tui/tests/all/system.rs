@@ -98,15 +98,15 @@ fn theme_list_matches_typescript_and_previews_in_the_dialog() {
     assert_dialog(&app, "E.18b/themes", "Search themes");
 
     app.press("down");
-    app.wait_until(WAIT, || theme(&tui) == "lm9-opencode-classic");
+    app.wait_until(WAIT, || theme(&tui) == "opencode-classic");
     app.render();
     assert_dialog(&app, "E.18b/themes-down", "Search themes");
 
     // Escape restores the opening theme and writes nothing.
     app.press("escape");
     assert!(!app.text().contains("Search themes"), "{}", app.text());
-    assert_eq!(theme(&tui), "lm9-opencode");
-    assert_eq!(configured_theme(&tui).as_deref(), Some("lm9-opencode"));
+    assert_eq!(theme(&tui), "opencode");
+    assert_eq!(configured_theme(&tui).as_deref(), Some("opencode"));
 
     // A filter previews its first match; Enter keeps it and writes `theme.name`.
     theme_list::show(&tui, None);
@@ -132,8 +132,8 @@ fn clearing_the_filter_previews_the_opening_theme_again() {
     for _ in 0.."nord".len() {
         app.press("backspace");
     }
-    app.wait_until(WAIT, || theme(&tui) == "lm9-opencode");
-    assert_eq!(theme(&tui), "lm9-opencode");
+    app.wait_until(WAIT, || theme(&tui) == "opencode");
+    assert_eq!(theme(&tui), "opencode");
     wait_for(&app, "Search themes");
 }
 
@@ -161,25 +161,25 @@ fn settings_theme_opens_the_list_and_comes_back() {
     let app = TestApp::new(80, 30);
     let tui = mount(&app, support::component_info(json!({})));
     settings::show(&tui, Some("theme.name"));
-    wait_for(&app, "lm9-opencode ↵");
+    wait_for(&app, "opencode ↵");
     app.press("enter");
     wait_for(&app, "Search themes");
 
     app.press("down");
-    app.wait_until(WAIT, || theme(&tui) == "lm9-opencode-classic");
+    app.wait_until(WAIT, || theme(&tui) == "opencode-classic");
     app.press("escape");
     wait_for(&app, "Search settings");
-    assert_eq!(theme(&tui), "lm9-opencode");
-    wait_for(&app, "lm9-opencode ↵");
+    assert_eq!(theme(&tui), "opencode");
+    wait_for(&app, "opencode ↵");
 
     app.press("enter");
     wait_for(&app, "Search themes");
     app.press("down");
-    app.wait_until(WAIT, || theme(&tui) == "lm9-opencode-classic");
+    app.wait_until(WAIT, || theme(&tui) == "opencode-classic");
     app.press("enter");
-    wait_for(&app, "lm9-opencode-classic ↵");
-    assert_eq!(configured_theme(&tui).as_deref(), Some("lm9-opencode-classic"));
-    assert_eq!(theme(&tui), "lm9-opencode-classic");
+    wait_for(&app, "opencode-classic ↵");
+    assert_eq!(configured_theme(&tui).as_deref(), Some("opencode-classic"));
+    assert_eq!(theme(&tui), "opencode-classic");
 }
 
 fn location() -> Value {

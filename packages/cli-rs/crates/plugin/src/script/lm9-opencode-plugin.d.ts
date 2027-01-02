@@ -1,8 +1,8 @@
-// OpenCode plugin contract 2.0: the types of a script plugin, as the module `opencode:plugin`.
+// LM9 OpenCode plugin contract 2.0: the types of a script plugin, as the module `lm9-opencode:plugin`.
 // Generated from crates/plugin-abi/schema/v2.json by `bun run generate` (script/gen/plugin-types-ts.ts). Do not edit.
 //
 // The host registers the real module; this file only types it for `tsc` and editors. Place it beside your plugin
-// (or run `opencode-native plugin types <dir>`) and check with `opencode-native plugin check <dir>`.
+// (or run `lm9-opencode-native plugin types <dir>`) and check with `lm9-opencode-native plugin check <dir>`.
 //
 // Handlers that act may be `async`: `await host.confirm({ ... })` and `await host.fetch({ ... })` wait in a
 // straight line, and the plugin goes on with other calls meanwhile. A failed wait rejects with an `Error` named
@@ -4715,7 +4715,7 @@ declare module "lm9-opencode:plugin" {
     models(location?: LocationRef): ModelInfo[] | undefined
     /** The providers of `location`, or where the TUI works; `undefined` while they are not loaded. */
     providers(location?: LocationRef): ProviderInfo[] | undefined
-    /** The OpenCode Console workspace's usage limits; `undefined` while they are not loaded. */
+    /** The LM9 OpenCode Console workspace's usage limits; `undefined` while they are not loaded. */
     limits(): UsageLimitsInfo | undefined
     model(): ModelRef | undefined
     info(): Info

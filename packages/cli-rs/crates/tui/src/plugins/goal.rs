@@ -13,7 +13,9 @@ use super::fetch::fetch_of;
 use crate::prelude::*;
 
 const RPC: &str = "lm9-opencode.goal";
-const CHANGED: &str = "rpc.opencode.goal.changed";
+// 2027-01-02: the event type derives from the plugin id (`rpc.${id}.${event}` in core/src/rpc.ts), so it
+// follows the rebrand to `lm9-opencode.goal`.
+const CHANGED: &str = "rpc.lm9-opencode.goal.changed";
 const PANEL: &str = "goal";
 /// The hidden commands of the status and the panel. Each takes the session as its input.
 const SHOW: &str = "prompt.goal.show";

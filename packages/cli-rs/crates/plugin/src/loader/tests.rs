@@ -191,7 +191,7 @@ impl Host for TestHost {
     }
 
     fn theme(&self) -> Theme {
-        Catalog::default().load("lm9-opencode", ThemeMode::Dark).unwrap().theme
+        Catalog::default().load("opencode", ThemeMode::Dark).unwrap().theme
     }
 
     fn theme_mode(&self) -> ThemeMode {

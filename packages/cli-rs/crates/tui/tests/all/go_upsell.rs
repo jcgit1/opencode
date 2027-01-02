@@ -64,17 +64,17 @@ fn mount(initial: State) -> (Harness, Arc<Mutex<State>>, Rc<Cell<usize>>, lm9_op
                 }
                 ok(json!(list))
             }
-            ("POST", "/api/integration/opencode/connect/oauth") if s.fail_connect => {
+            ("POST", "/api/integration/lm9-opencode/connect/oauth") if s.fail_connect => {
                 (503, json!({ "message": "Service unavailable" }))
             }
-            ("POST", "/api/integration/opencode/connect/oauth") => ok(json!({
+            ("POST", "/api/integration/lm9-opencode/connect/oauth") => ok(json!({
                 "attemptID": "att_retry", "mode": "auto", "time": { "created": 1, "expires": 2 },
                 "url": "https://opencode.ai/console/device?user_code=RTRY-9999", "instructions": "Enter code: RTRY-9999",
             })),
-            ("GET", "/api/integration/opencode/connect/oauth/att_retry") => {
+            ("GET", "/api/integration/lm9-opencode/connect/oauth/att_retry") => {
                 ok(json!({ "status": "pending", "time": { "created": 1, "expires": 2 } }))
             }
-            ("DELETE", "/api/integration/opencode/connect/oauth/att_retry") => (204, json!(null)),
+            ("DELETE", "/api/integration/lm9-opencode/connect/oauth/att_retry") => (204, json!(null)),
             _ => support::base(seen, DIR),
         }
     });

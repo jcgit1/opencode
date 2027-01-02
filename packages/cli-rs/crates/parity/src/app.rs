@@ -556,8 +556,8 @@ mod tests {
         assert!(result.writes_differ.unwrap().contains("+ rs | POST /api/a {\"n\":2}"));
         assert_eq!(result.unmatched, ["GET /api/nope"]);
 
-        assert!(is_read("POST", "/api/rpc/opencode.goal/get"));
-        assert!(!is_read("POST", "/api/rpc/opencode.goal/set"));
+        assert!(is_read("POST", "/api/rpc/lm9-opencode.goal/get"));
+        assert!(!is_read("POST", "/api/rpc/lm9-opencode.goal/set"));
         assert!(!is_read("POST", "/api/rpc//get"));
     }
 }

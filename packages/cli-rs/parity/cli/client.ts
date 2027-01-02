@@ -28,7 +28,7 @@ export function command(side: Side, args: string[]) {
       path.join(cli, "src/index.ts"),
       ...args,
     ]
-  return [process.env.LM9_OPENCODE_RS_BIN ?? path.join(rs, "target/debug/opencode-native"), ...args]
+  return [process.env.LM9_OPENCODE_RS_BIN ?? path.join(rs, "target/debug/lm9-opencode-native"), ...args]
 }
 
 // Builds the debug `opencode-native` (and the other debug binaries scenarios run) once per run, unless

@@ -19,7 +19,7 @@ fn scratch<'a>(command: &'a mut Command, home: &Path) -> &'a mut Command {
 #[test]
 fn a_command_runs_with_an_argument_that_is_not_utf8() {
     let home = lm9_opencode_util::temp::tempdir().unwrap();
-    let output = scratch(Command::new(env!("CARGO_BIN_EXE_opencode-native")).args(["auth", "login"]), home.path())
+    let output = scratch(Command::new(env!("CARGO_BIN_EXE_lm9-opencode-native")).args(["auth", "login"]), home.path())
         .arg(OsStr::from_bytes(b"a\xff"))
         .args(["--server", "http://127.0.0.1:1"])
         .env("LM9_OPENCODE_TS_BIN", "/bin/false")
@@ -37,7 +37,7 @@ fn a_command_runs_with_an_argument_that_is_not_utf8() {
 fn the_root_command_ignores_a_stale_pwd() {
     let home = lm9_opencode_util::temp::tempdir().unwrap();
     let output = scratch(
-        Command::new(env!("CARGO_BIN_EXE_opencode-native")).args(["--server", "http://127.0.0.1:1"]),
+        Command::new(env!("CARGO_BIN_EXE_lm9-opencode-native")).args(["--server", "http://127.0.0.1:1"]),
         home.path(),
     )
     .current_dir(home.path())
@@ -57,7 +57,7 @@ fn the_root_command_shows_help_for_a_missing_directory() {
     std::fs::write(&file, "").unwrap();
     for argument in [OsStr::new("missing-directory-not-a-command"), file.as_os_str()] {
         let output = scratch(
-            Command::new(env!("CARGO_BIN_EXE_opencode-native")).arg(argument).args(["--server", "http://127.0.0.1:1"]),
+            Command::new(env!("CARGO_BIN_EXE_lm9-opencode-native")).arg(argument).args(["--server", "http://127.0.0.1:1"]),
             home.path(),
         )
         .current_dir(home.path())
@@ -78,11 +78,11 @@ fn the_root_command_shows_help_for_a_missing_directory() {
 fn the_log_file_follows_the_run_time_channel() {
     for (channel, file) in [("local", "lm9-opencode-local.log"), ("oc-x", "lm9-opencode.log")] {
         let home = lm9_opencode_util::temp::tempdir().unwrap();
-        let mut command = Command::new(env!("CARGO_BIN_EXE_opencode-native"));
+        let mut command = Command::new(env!("CARGO_BIN_EXE_lm9-opencode-native"));
         command.args(["debug", "paths"]).env_clear().env("PATH", std::env::var_os("PATH").unwrap_or_default());
         let output = scratch(&mut command, home.path()).env("LM9_OPENCODE_CHANNEL", channel).output().unwrap();
         assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stderr));
-        let log = home.path().join("data/opencode/log").join(file);
+        let log = home.path().join("data/lm9-opencode/log").join(file);
         let text = std::fs::read_to_string(&log).unwrap_or_else(|error| panic!("{}: {error}", log.display()));
         assert!(text.contains(&format!("channel={channel}")), "{text}");
     }

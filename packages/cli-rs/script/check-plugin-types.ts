@@ -1,4 +1,4 @@
-// Type-checks every script plugin in packages/cli-rs with `tsc` (@typescript/native) against `opencode-plugin.d.ts`
+// Type-checks every script plugin in packages/cli-rs with `tsc` (@typescript/native) against `lm9-opencode-plugin.d.ts`
 // and psychoscript's globals, `psychoscript.d.ts` (written by `opencode-native plugin types`), and checks
 // `script/script-expect/*.ts`.
 //

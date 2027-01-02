@@ -16,7 +16,7 @@ use crate::local::Local;
 use crate::prelude::*;
 
 pub const GO_URL: &str = "https://opencode.ai/go";
-pub const GO_UPSELL_URL: &str = "https://opencode.ai/go?utm_source=opencode-tui&utm_medium=app&utm_campaign=go-upsell";
+pub const GO_UPSELL_URL: &str = "https://opencode.ai/go?utm_source=lm9-opencode-tui&utm_medium=app&utm_campaign=go-upsell";
 const ACTIONS: [&str; 3] = ["don't show again", "dismiss", "subscribe"];
 const DAY_MS: f64 = 86_400_000.0;
 const WAIT_POLL: Duration = Duration::from_secs(5);

@@ -10,7 +10,7 @@ use std::collections::BTreeMap;
 
 use serde_json::{Value, json};
 
-/// Matches `browse`'s `LM9 OpenCode-Browser-Session` validator (`1..=128` bytes, `[A-Za-z0-9_.:-]`).
+/// Matches `browse`'s `OpenCode-Browser-Session` validator (`1..=128` bytes, `[A-Za-z0-9_.:-]`).
 #[inline]
 pub fn is_valid_session_id(sid: &str) -> bool {
     !sid.is_empty()

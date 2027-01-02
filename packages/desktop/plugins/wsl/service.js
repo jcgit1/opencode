@@ -1,4 +1,4 @@
-// Shared WSL `opencode serve --service` adoption and probing for the WSL plugin's app half
+// Shared WSL `lm9-opencode serve --service` adoption and probing for the WSL plugin's app half
 // (mirrors `packages/desktop/plugins/ssh/bootstrap.js`). Runs `runtime.serviceSidecarScript`,
 // strips registration sentinel blocks across streaming chunks so passwords never reach logs,
 // probes `/api/info` within `runtime.SERVICE_PROBE_TIMEOUT` with a PID match guard against

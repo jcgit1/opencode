@@ -29,7 +29,7 @@ impl Fake {
     }
 
     fn run(&self, args: &[&str], stdin: &str, exit: u8) -> (Output, u32) {
-        let mut child = Command::new(env!("CARGO_BIN_EXE_opencode-native"))
+        let mut child = Command::new(env!("CARGO_BIN_EXE_lm9-opencode-native"))
             .args(args)
             .env("LM9_OPENCODE_TS_BIN", self.dir.path().join("lm9-opencode"))
             .env("XDG_DATA_HOME", self.dir.path())
@@ -104,7 +104,7 @@ echo "TUI plugin \"$3\" installed and added to $LM9_OPENCODE_CONFIG_DIR/cli.json
     );
     let run = |package: &str, js: Option<&str>| {
         std::fs::write(config.join("cli.json"), r#"{ "plugins": ["old-tui@1.0.0"] }"#).unwrap();
-        let mut command = Command::new(env!("CARGO_BIN_EXE_opencode-native"));
+        let mut command = Command::new(env!("CARGO_BIN_EXE_lm9-opencode-native"));
         command
             .args(["plugin", "add", package])
             .env("LM9_OPENCODE_TS_BIN", &bin)
@@ -183,8 +183,8 @@ fn upgrade_runs_no_opencode() {
     let install = Install::new();
     let client = install.path().join("lm9-opencode-native");
     // A hard link, as the client finds what is beside its own real path; a copy where the link cannot be made.
-    std::fs::hard_link(env!("CARGO_BIN_EXE_opencode-native"), &client)
-        .or_else(|_| std::fs::copy(env!("CARGO_BIN_EXE_opencode-native"), &client).map(drop))
+    std::fs::hard_link(env!("CARGO_BIN_EXE_lm9-opencode-native"), &client)
+        .or_else(|_| std::fs::copy(env!("CARGO_BIN_EXE_lm9-opencode-native"), &client).map(drop))
         .unwrap();
     // It records into `bundled`, the separate install into `args`, both in `DELEGATE_DIR`.
     write_script(&install.path().join("lm9-opencode"), &FAKE.replace("/args", "/bundled"));
@@ -212,8 +212,8 @@ fn upgrade_runs_no_opencode() {
         (&client, &["upgrade", "v1.2.3", "-m", "npm"], true, true, method),
         (&client, &["update", "--method=brew"], true, true, method),
         // `PATH` alone and `LM9_OPENCODE_TS_BIN` alone, with nothing beside the binary.
-        (Path::new(env!("CARGO_BIN_EXE_opencode-native")), &["upgrade"], false, true, source),
-        (Path::new(env!("CARGO_BIN_EXE_opencode-native")), &["upgrade"], true, false, source),
+        (Path::new(env!("CARGO_BIN_EXE_lm9-opencode-native")), &["upgrade"], false, true, source),
+        (Path::new(env!("CARGO_BIN_EXE_lm9-opencode-native")), &["upgrade"], true, false, source),
     ];
     for (client, args, ts_bin, path, expected) in rows {
         let output = run(client, args, ts_bin, path);
@@ -237,8 +237,8 @@ fn unified_upgrade_delegates_to_sibling_only_without_version_marker() {
     let decoy = Fake::new();
     let install = Install::new();
     let client = install.path().join("lm9-opencode");
-    std::fs::hard_link(env!("CARGO_BIN_EXE_opencode-native"), &client)
-        .or_else(|_| std::fs::copy(env!("CARGO_BIN_EXE_opencode-native"), &client).map(drop))
+    std::fs::hard_link(env!("CARGO_BIN_EXE_lm9-opencode-native"), &client)
+        .or_else(|_| std::fs::copy(env!("CARGO_BIN_EXE_lm9-opencode-native"), &client).map(drop))
         .unwrap();
     write_script(
         &install.path().join("lm9-opencode-server"),
@@ -316,7 +316,7 @@ impl Drop for Install {
 #[test]
 fn a_missing_binary_says_how_to_fix_it() {
     let data = lm9_opencode_util::temp::tempdir().unwrap();
-    let output = Command::new(env!("CARGO_BIN_EXE_opencode-native"))
+    let output = Command::new(env!("CARGO_BIN_EXE_lm9-opencode-native"))
         .args(["uninstall", "--dry-run"])
         .env("LM9_OPENCODE_TS_BIN", "/nonexistent/opencode")
         .env("XDG_DATA_HOME", data.path())
@@ -342,7 +342,7 @@ fn an_interrupt_waits_for_the_remote_access_command() {
         &bin,
         "#!/bin/sh\ntrap 'sleep 0.5; echo done > \"$DELEGATE_DIR/teardown\"; exit 130' INT\necho > \"$DELEGATE_DIR/started\"\nwhile :; do sleep 0.05; done\n",
     );
-    let mut child = Command::new(env!("CARGO_BIN_EXE_opencode-native"))
+    let mut child = Command::new(env!("CARGO_BIN_EXE_lm9-opencode-native"))
         .args(["service", "set", "remote", "true"])
         .env("LM9_OPENCODE_TS_BIN", &bin)
         .env("HOME", dir.path())

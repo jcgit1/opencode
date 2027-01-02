@@ -695,7 +695,7 @@ fn toggling_a_summary_never_moves_it() {
 /// closing.
 #[test]
 fn an_open_group_shows_its_header_on_the_first_line() {
-    for theme in ["system", "lm9-opencode"] {
+    for theme in ["system", "opencode"] {
         let h = mount_tall(48, 1, 9, json!({ "name": theme }));
         let (x, top) = support::at(&h.app.text(), "+ 24 commands").unwrap();
         for (steps, command) in [1, 10, 30, 60].into_iter().flat_map(|steps| [(steps, false), (steps, true)]) {

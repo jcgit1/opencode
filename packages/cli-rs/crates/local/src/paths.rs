@@ -151,14 +151,14 @@ mod tests {
     #[test]
     fn defaults_follow_home() {
         let p = paths(&[("HOME", "/h")]);
-        assert_eq!(p.data, PathBuf::from("/h/.local/share/opencode"));
-        assert_eq!(p.cache, PathBuf::from("/h/.cache/opencode"));
-        assert_eq!(p.config, PathBuf::from("/h/.config/opencode"));
-        assert_eq!(p.state, PathBuf::from("/h/.local/state/opencode"));
-        assert_eq!(p.bin, PathBuf::from("/h/.cache/opencode/bin"));
-        assert_eq!(p.log, PathBuf::from("/h/.local/share/opencode/log"));
-        assert_eq!(p.repos, PathBuf::from("/h/.local/share/opencode/repos"));
-        assert_eq!(p.locks(), PathBuf::from("/h/.local/state/opencode/locks"));
+        assert_eq!(p.data, PathBuf::from("/h/.local/share/lm9-opencode"));
+        assert_eq!(p.cache, PathBuf::from("/h/.cache/lm9-opencode"));
+        assert_eq!(p.config, PathBuf::from("/h/.config/lm9-opencode"));
+        assert_eq!(p.state, PathBuf::from("/h/.local/state/lm9-opencode"));
+        assert_eq!(p.bin, PathBuf::from("/h/.cache/lm9-opencode/bin"));
+        assert_eq!(p.log, PathBuf::from("/h/.local/share/lm9-opencode/log"));
+        assert_eq!(p.repos, PathBuf::from("/h/.local/share/lm9-opencode/repos"));
+        assert_eq!(p.locks(), PathBuf::from("/h/.local/state/lm9-opencode/locks"));
         assert_eq!(p.home, PathBuf::from("/h"));
     }
 
@@ -168,7 +168,7 @@ mod tests {
         let (tmp, expected_tmp) = if cfg!(windows) {
             (("TEMP", "C:\\Temp\\"), "C:\\Temp\\lm9-opencode")
         } else {
-            (("TMPDIR", "/var/tmp/"), "/var/tmp/opencode")
+            (("TMPDIR", "/var/tmp/"), "/var/tmp/lm9-opencode")
         };
         let p = paths(&[
             ("HOME", "/h"),
@@ -181,11 +181,11 @@ mod tests {
             ("LM9_OPENCODE_TEST_HOME", "/t"),
             tmp,
         ]);
-        assert_eq!(p.data, PathBuf::from("/d/opencode"));
-        assert_eq!(p.cache, PathBuf::from("/c/opencode"));
+        assert_eq!(p.data, PathBuf::from("/d/lm9-opencode"));
+        assert_eq!(p.cache, PathBuf::from("/c/lm9-opencode"));
         assert_eq!(p.config, PathBuf::from("/custom"));
         // An empty XDG value is unset.
-        assert_eq!(p.state, PathBuf::from("/h/.local/state/opencode"));
+        assert_eq!(p.state, PathBuf::from("/h/.local/state/lm9-opencode"));
         assert_eq!(p.home, PathBuf::from("/t"));
         assert_eq!(p.tmp, PathBuf::from(expected_tmp));
     }
@@ -218,7 +218,7 @@ mod tests {
     #[test]
     fn empty_config_dir_is_unset() {
         let p = paths(&[("HOME", "/h"), ("XDG_CONFIG_HOME", "/x"), ("LM9_OPENCODE_CONFIG_DIR", "")]);
-        assert_eq!(p.config, PathBuf::from("/x/opencode"));
+        assert_eq!(p.config, PathBuf::from("/x/lm9-opencode"));
     }
 
     #[test]
@@ -230,10 +230,10 @@ mod tests {
             ("XDG_CONFIG_HOME", ""),
             ("XDG_STATE_HOME", ""),
         ]);
-        assert_eq!(p.data, PathBuf::from("/h/.local/share/opencode"));
-        assert_eq!(p.cache, PathBuf::from("/h/.cache/opencode"));
-        assert_eq!(p.config, PathBuf::from("/h/.config/opencode"));
-        assert_eq!(p.state, PathBuf::from("/h/.local/state/opencode"));
+        assert_eq!(p.data, PathBuf::from("/h/.local/share/lm9-opencode"));
+        assert_eq!(p.cache, PathBuf::from("/h/.cache/lm9-opencode"));
+        assert_eq!(p.config, PathBuf::from("/h/.config/lm9-opencode"));
+        assert_eq!(p.state, PathBuf::from("/h/.local/state/lm9-opencode"));
     }
 
     #[test]

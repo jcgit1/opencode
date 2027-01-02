@@ -166,7 +166,7 @@ impl Kit {
         let state = paths.state.clone();
         let fake = fake(mode, lm9_opencode_tui::dialogs::session_list::now_ms(), delete_status);
         let log = fake.log();
-        let info = support::decode(r#"{ "tabs": { "mode": "off" }, "theme": { "name": "lm9-opencode", "mode": "dark" } }"#);
+        let info = support::decode(r#"{ "tabs": { "mode": "off" }, "theme": { "name": "opencode", "mode": "dark" } }"#);
         let deps = Deps {
             directory: DIRECTORY.into(),
             config: support::config(info),

@@ -240,11 +240,11 @@ fn the_palette_lists_settings_while_filtering_and_opens_the_one_chosen() {
 fn experiments_toggle_and_new_designs_graduated() {
     let app = TestApp::new(80, 24);
     let tui = support::mount_empty(&app, support::component_info(json!({})), None);
-    // The new designs are the only ones: `lm9-opencode` is the new theme, `lm9-opencode-classic` the old one, and the
-    // experiment is gone.
+    // The new designs are the only ones: `opencode` is the new theme, `opencode-classic` the old one, and the
+    // experiment is gone. (2027-01-02: theme ids kept at their upstream names post-rebrand.)
     let names = tui.theme.borrow().names();
     assert!(!names.iter().any(|name| name == "opencode2"));
-    assert!(names.iter().any(|name| name == "lm9-opencode-classic"));
+    assert!(names.iter().any(|name| name == "opencode-classic"));
     experiments::show(&tui);
     wait_for(&app, "TUI tools");
     assert!(!app.text().contains("New designs"));
@@ -370,7 +370,7 @@ fn the_devtools_bar_follows_the_setting_and_opens_panels() {
     let row = app.size().1 - 1;
     app.click(column(bar, "Theme"), row);
     let panel = wait_for(&app, "Name");
-    assert!(panel.contains("lm9-opencode"), "{panel}");
+    assert!(panel.contains("opencode"), "{panel}");
     assert!(panel.contains("Switch to light"), "{panel}");
     app.press("escape");
     assert!(!app.text().contains("Switch to light"));
@@ -645,7 +645,7 @@ fn an_outside_theme_change_restyles_each_kind_of_open_dialog_in_place() {
         }),
     ];
     let info =
-        || lm9_opencode_local::cli_config::merge(&[Some(json!({ "theme": { "name": "lm9-opencode" }, "animations": false }))]);
+        || lm9_opencode_local::cli_config::merge(&[Some(json!({ "theme": { "name": "opencode" }, "animations": false }))]);
     let rows = |screen: &opentui::native::Capture| -> Vec<Vec<opentui::native::Cell>> {
         (0..screen.height)
             .filter(|&y| !screen.row(y).contains("Ask anything"))

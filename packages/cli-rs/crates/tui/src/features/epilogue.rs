@@ -157,7 +157,7 @@ mod tests {
 
     #[test]
     fn the_session_title_cannot_write_escape_sequences() {
-        let text = render(Some(("x\x1b]52;c;cHduZWQ=\x07y\u{9b}", "ses_b")), None, "lm9-opencode").unwrap();
+        let text = render(Some(("x\x1b]52;c;cHduZWQ=\x07y\u{9b}", "ses_b")), None, "opencode").unwrap();
         assert!(text.contains("\x1b[1mxy\x1b[0m"), "{text:?}");
     }
 

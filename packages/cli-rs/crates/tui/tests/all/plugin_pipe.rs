@@ -2877,7 +2877,7 @@ fn a_hostile_project_loads_nothing_into_the_js_host_on_opencodes_bun() {
             _ => std::env::var_os(name),
         };
         let found =
-            Config::from_vars(var, project.to_path_buf(), &pipe::Server::Local(None)).filter(|found| found.opencode);
+            Config::from_vars(var, project.to_path_buf(), &pipe::Server::Local(None)).filter(|found| found.lm9_opencode);
         let Some(mut found) = found else {
             assert_ne!(std::env::var("LM9_OPENCODE_RS_REQUIRE_TS").as_deref(), Ok("1"), "no lm9-opencode binary runs as Bun");
             return None;

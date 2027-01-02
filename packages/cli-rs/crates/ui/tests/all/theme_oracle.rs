@@ -134,8 +134,8 @@ fn v1_migration_matches_the_typescript_migration() {
     let mut checked = 0;
     for (key, expected) in fixture["builtins"].as_object().unwrap() {
         let [name, requested] = key.splitn(2, '/').collect::<Vec<_>>()[..] else { panic!("{key}") };
-        // The built-in lm9-opencode theme is the V2 document; assets/lm9-opencode.json is an unused V1 copy.
-        if name == "lm9-opencode" {
+        // The built-in opencode theme is the V2 document; assets/opencode.json is an unused V1 copy.
+        if name == "opencode" {
             continue;
         }
         let Ok(raw) = std::fs::read_to_string(format!("{ASSETS}/{name}.json")) else { continue };
@@ -216,7 +216,7 @@ fn broken_custom_themes_fail_with_the_typescript_message() {
 #[test]
 fn text_selection_defaults_to_focused_primary_action_unless_set() {
     let mut catalog = Catalog::default();
-    let fallback = catalog.load("lm9-opencode", ThemeMode::Dark).unwrap().theme;
+    let fallback = catalog.load("opencode", ThemeMode::Dark).unwrap().theme;
     assert_eq!(fallback.text.selection, fallback.text.action.primary.focused);
     assert_eq!(fallback.background.selection, fallback.background.action.primary.focused);
     assert_ne!(fallback.background.selection, fallback.text.selection);
@@ -226,7 +226,7 @@ fn text_selection_defaults_to_focused_primary_action_unless_set() {
         .as_array_mut()
         .unwrap()
         .iter()
-        .find(|entry| entry["name"] == "lm9-opencode")
+        .find(|entry| entry["name"] == "opencode")
         .unwrap()["document"]
         .clone();
     custom["base"]["text"]["selection"] = serde_json::json!("#123456");
@@ -240,7 +240,7 @@ fn text_selection_defaults_to_focused_primary_action_unless_set() {
 #[test]
 fn find_tokens_default_to_raised_and_focused_unless_set() {
     let mut catalog = Catalog::default();
-    let fallback = catalog.load("lm9-opencode", ThemeMode::Dark).unwrap().theme;
+    let fallback = catalog.load("opencode", ThemeMode::Dark).unwrap().theme;
     assert_eq!(fallback.find.text.current, fallback.text.action.primary.focused);
     assert_eq!(fallback.find.background.r#match, fallback.background.raised.max);
     assert_eq!(fallback.find.background.current, fallback.background.action.primary.focused);
@@ -250,7 +250,7 @@ fn find_tokens_default_to_raised_and_focused_unless_set() {
         .as_array_mut()
         .unwrap()
         .iter()
-        .find(|entry| entry["name"] == "lm9-opencode")
+        .find(|entry| entry["name"] == "opencode")
         .unwrap()["document"]
         .clone();
     custom["base"]["find"] = serde_json::json!({

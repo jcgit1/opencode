@@ -8,7 +8,7 @@ import { home, homeMasks } from "./home"
 const config = JSON.stringify({
   experimental: { "new-designs": true },
   debug: { devtools: false },
-  keybinds: { "opencode.settings": "shift+f3" },
+  keybinds: { "lm9-opencode.settings": "shift+f3" },
 })
 
 export default definePty({

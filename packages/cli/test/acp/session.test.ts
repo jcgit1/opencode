@@ -380,7 +380,7 @@ describe("acp session lifecycle over the wire", () => {
     const changed = (sessionID: string, value: typeof goal | null) => ({
       id: "",
       created: 0,
-      type: "rpc.opencode.goal.changed" as const,
+      type: "rpc.lm9-opencode.goal.changed" as const,
       location: { directory: "/workspace" },
       data: { sessionID, goal: value },
     })

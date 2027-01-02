@@ -343,7 +343,7 @@ pub fn store(app: &App, client: Client, options: lm9_opencode_store::Options) ->
 
 pub fn dark_app(width: u16, height: u16) -> TestApp {
     let theme = lm9_opencode_tui_ui::theme::Catalog::default()
-        .load("lm9-opencode", lm9_opencode_tui_ui::theme::ThemeMode::Dark)
+        .load("opencode", lm9_opencode_tui_ui::theme::ThemeMode::Dark)
         .unwrap()
         .theme;
     TestApp::with_options(
@@ -413,7 +413,7 @@ pub fn bun_json(command: &mut std::process::Command, input: Option<&Value>) -> V
 
 pub fn component_info(extra: Value) -> Info {
     cli_config::merge(&[
-        Some(json!({ "theme": { "name": "lm9-opencode", "mode": "dark" }, "animations": false })),
+        Some(json!({ "theme": { "name": "opencode", "mode": "dark" }, "animations": false })),
         Some(extra),
     ])
 }

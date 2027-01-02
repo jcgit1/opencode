@@ -50,7 +50,7 @@ fn help_matches_the_typescript_cli() {
     assert_eq!(paths.len(), 54);
     for path in paths {
         let name = parse::command_path(&path, PROGRAM).join(" ");
-        // The writer joins the names below the root with "." (`auth.export.txt`); the root is `opencode.txt`.
+        // The writer joins the names below the root with "." (`auth.export.txt`); the root is `lm9-opencode.txt`.
         let file = if path.len() == 1 {
             PROGRAM.to_string()
         } else {

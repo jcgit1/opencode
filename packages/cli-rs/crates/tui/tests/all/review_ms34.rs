@@ -259,7 +259,7 @@ impl Harness {
     fn writes(&self) -> Vec<String> {
         self.log()
             .into_iter()
-            .filter(|line| !line.starts_with("GET ") && !line.ends_with("/opencode.goal/get"))
+            .filter(|line| !line.starts_with("GET ") && !line.ends_with("/lm9-opencode.goal/get"))
             .collect()
     }
 

@@ -2,7 +2,7 @@
   List paired devices
 
 [1mUSAGE[0m
-  [36mopencode device list [flags][0m
+  [36mlm9-opencode device list [flags][0m
 
 [1mGLOBAL FLAGS[0m
   [32m--help[0m, [32m-h[0m                                                          Show help information

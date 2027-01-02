@@ -270,12 +270,12 @@ mod tests {
     }
 
     // What `cmd-shim` (npm 10) writes for a native and for a JavaScript `bin`.
-    const EXE_SHIM: &str = "@ECHO off\r\nGOTO start\r\n:find_dp0\r\nSET dp0=%~dp0\r\nEXIT /b\r\n:start\r\nSETLOCAL\r\nCALL :find_dp0\r\n\"%dp0%\\node_modules\\@lm9-opencode\\cli\\bin\\opencode.exe\"   %*\r\n";
+    const EXE_SHIM: &str = "@ECHO off\r\nGOTO start\r\n:find_dp0\r\nSET dp0=%~dp0\r\nEXIT /b\r\n:start\r\nSETLOCAL\r\nCALL :find_dp0\r\n\"%dp0%\\node_modules\\@lm9-opencode\\cli\\bin\\lm9-opencode.exe\"   %*\r\n";
     const NODE_SHIM: &str = "@ECHO off\r\nGOTO start\r\n:find_dp0\r\nSET dp0=%~dp0\r\nEXIT /b\r\n:start\r\nSETLOCAL\r\nCALL :find_dp0\r\n\r\nIF EXIST \"%dp0%\\node.exe\" (\r\n  SET \"_prog=%dp0%\\node.exe\"\r\n) ELSE (\r\n  SET \"_prog=node\"\r\n  SET PATHEXT=%PATHEXT:;.JS;=;%\r\n)\r\n\r\nendLocal & goto #_undefined_# 2>NUL || title %COMSPEC% & \"%_prog%\"  \"%dp0%\\node_modules\\x\\cli.js\" %*\r\n";
 
     #[test]
     fn a_shim_names_its_exe() {
-        assert_eq!(shim_target(EXE_SHIM), Some("\\node_modules\\@lm9-opencode\\cli\\bin\\opencode.exe"));
+        assert_eq!(shim_target(EXE_SHIM), Some("\\node_modules\\@lm9-opencode\\cli\\bin\\lm9-opencode.exe"));
         assert_eq!(shim_target("\"%~dp0\\bin\\Opencode.EXE\" %*"), Some("\\bin\\Opencode.EXE"));
         assert_eq!(shim_target(NODE_SHIM), None);
         assert_eq!(shim_target("\"%dp0%\\bin\\opencode.js\" %*"), None);

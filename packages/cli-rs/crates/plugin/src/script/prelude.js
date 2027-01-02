@@ -1,4 +1,4 @@
-// opencode:plugin: the plugin API module. The entry imports it before the plugin's modules, so it takes the host's
+// lm9-opencode:plugin: the plugin API module. The entry imports it before the plugin's modules, so it takes the host's
 // functions from the run's global and seals them (`seal`) before any of the plugin's code runs: the plugin reaches them
 // only through what this module exports.
 const host = __opencode_host

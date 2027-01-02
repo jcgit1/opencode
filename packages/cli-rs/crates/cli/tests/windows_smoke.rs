@@ -30,7 +30,7 @@ fn the_tui_reaches_home_and_ctrl_c_restores_the_terminal() {
     let mut command = sandbox.command("cmd.exe");
     command
         .args(["/d", "/q", "/c", "smoke.cmd"])
-        .env("LM9_OPENCODE_SMOKE_EXE", env!("CARGO_BIN_EXE_opencode-native"))
+        .env("LM9_OPENCODE_SMOKE_EXE", env!("CARGO_BIN_EXE_lm9-opencode-native"))
         .env("LM9_OPENCODE_SMOKE_SERVER", server);
     let run = Run::start(command, 100, 30);
     run.wait(Some("Ask anything"), 500, 30_000).unwrap();
@@ -207,7 +207,7 @@ fn the_prompts_run_the_c_p_scenarios() {
         .iter()
         .filter_map(|case| {
             let sandbox = Sandbox::new();
-            let mut command = sandbox.command(env!("CARGO_BIN_EXE_opencode-prompt-demo"));
+            let mut command = sandbox.command(env!("CARGO_BIN_EXE_lm9-opencode-prompt-demo"));
             command.arg(case.demo);
             let run = Run::start(command, case.cols, case.rows);
             let mut checkpoints = serde_json::Map::new();

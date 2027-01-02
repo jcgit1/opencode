@@ -6,8 +6,8 @@
 // prompt, Life confirm asks whether to flip the line, and Life alert flips it once it closes. With the option fail its
 // setup throws, for the views machine. crates/tui/tests/all/plugin_machines.rs copies this file and rewrites `BUILD`
 // to reload it.
-import { define, show, text } from "opencode:plugin"
-/** @import { CommandSpec } from "opencode:plugin" */
+import { define, show, text } from "lm9-opencode:plugin"
+/** @import { CommandSpec } from "lm9-opencode:plugin" */
 
 const BUILD = 1
 

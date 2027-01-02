@@ -104,13 +104,13 @@ export const server = {
     model("openai", "gpt-5", "GPT-5", 1.25),
     model("openai", "gpt-4", "GPT-4", 30, { status: "deprecated" }),
     model("openai", "gpt-5-mini", "GPT-5 mini", 0.25),
-    model("opencode", "big-pickle", "Big Pickle", 0),
-    model("opencode", "grok-code", "Grok Code", 2, { context: 2_000_000 }),
+    model("lm9-opencode", "big-pickle", "Big Pickle", 0),
+    model("lm9-opencode", "grok-code", "Grok Code", 2, { context: 2_000_000 }),
   ],
   "/api/provider": [
     provider("anthropic", "Anthropic"),
     provider("openai", "OpenAI"),
-    provider("opencode", "OpenCode", "opencode"),
+    provider("lm9-opencode", "LM9 OpenCode", "lm9-opencode"),
   ],
   "/api/agent": [
     agent("build", "The default agent", { model: { providerID: "anthropic", id: "claude-sonnet", variant: "high" } }),
@@ -119,9 +119,9 @@ export const server = {
   ],
   "/api/integration": [
     {
-      id: "opencode",
-      name: "OpenCode Console",
-      methods: [{ id: "device", type: "oauth", label: "Sign in with OpenCode" }],
+      id: "lm9-opencode",
+      name: "LM9 OpenCode Console",
+      methods: [{ id: "device", type: "oauth", label: "Sign in with LM9 OpenCode" }],
       connections: [{ type: "credential", id: "cred_1", label: "Acme", method: "oauth" }],
     },
   ],

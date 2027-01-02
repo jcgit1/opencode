@@ -1,4 +1,4 @@
-// Writes crates/plugin/src/script/opencode-plugin.d.ts: the ambient declaration of `opencode:plugin`.
+// Writes crates/plugin/src/script/lm9-opencode-plugin.d.ts: the ambient declaration of `lm9-opencode:plugin`.
 // Emits only the contract definitions (crates/plugin-abi/schema/v2.json) and HTTP API schemas (openapi.json)
 // reachable from the script plugin surface; `Setup`, `Read`, `Host` and `View` match crates/plugin/src/bindings.rs.
 type Schema = {
@@ -671,7 +671,7 @@ declare module "lm9-opencode:plugin" {
 `
 
 await Bun.write(
-  `${root}crates/plugin/src/script/opencode-plugin.d.ts`,
+  `${root}crates/plugin/src/script/lm9-opencode-plugin.d.ts`,
   `${header}\n${generated.join("\n")}\n  // The HTTP API's types (packages/protocol/openapi.json) ${"-".repeat(55)}\n\n${served.join("\n")}\n${api}}\n`,
 )
 console.log(`plugin-types-ts: ${writtenDefs.size} definitions, ${written.size} of the API's schemas`)

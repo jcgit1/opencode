@@ -356,7 +356,7 @@ fn a_pane_focus_switch_dims_the_footer_hints_without_remounting_the_footer() {
     lm9_opencode_tui::plugins::host::add(&h.tui, abi::Plugin { id: "probe", setup: probe }.into());
     h.wait_for("probe claim");
     h.wait_for("ctrl+p commands");
-    let reads = || h.memory.requests().iter().filter(|logged| logged.path == "/api/rpc/opencode.goal/get").count();
+    let reads = || h.memory.requests().iter().filter(|logged| logged.path == "/api/rpc/lm9-opencode.goal/get").count();
     h.wait("the goal read", || reads() >= 1);
     let fg = || {
         h.app.advance(Duration::from_millis(1));

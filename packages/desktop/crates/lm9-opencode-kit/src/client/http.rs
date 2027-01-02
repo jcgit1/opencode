@@ -407,7 +407,7 @@ impl Server {
     #[cfg(not(target_arch = "wasm32"))] #[inline(never)]
     fn read_message_page_sync(&self, path: &str, explicit_open: bool, single_message: bool, timeout: Duration) -> MessagePageResult {
         let caps;
-        let headers: &[(&str, &str)] = if self.media_refs || explicit_open { caps = [("X-LM9 OpenCode-Capabilities", crate::client::MEDIA_CAPABILITY)]; &caps } else { &[] };
+        let headers: &[(&str, &str)] = if self.media_refs || explicit_open { caps = [("X-OpenCode-Capabilities", crate::client::MEDIA_CAPABILITY)]; &caps } else { &[] };
         let limit = if single_message { SINGLE_MESSAGE_INLINE_LIMIT } else { MESSAGE_INLINE_LIMIT };
         decode_message_page(path, self.exchange_with_limit_sync("GET", path, None, Some(timeout), headers, limit)?)
     }
@@ -415,7 +415,7 @@ impl Server {
     fn read_message_page_boxed<'a>(&'a self, path: &'a str, explicit_open: bool, single_message: bool, timeout: Duration) -> BoxFuture<'a, MessagePageResult> {
         Box::pin(async move {
             let caps;
-            let headers: &[(&str, &str)] = if self.media_refs || explicit_open { caps = [("X-LM9 OpenCode-Capabilities", crate::client::MEDIA_CAPABILITY)]; &caps } else { &[] };
+            let headers: &[(&str, &str)] = if self.media_refs || explicit_open { caps = [("X-OpenCode-Capabilities", crate::client::MEDIA_CAPABILITY)]; &caps } else { &[] };
             let limit = if single_message { SINGLE_MESSAGE_INLINE_LIMIT } else { MESSAGE_INLINE_LIMIT };
             decode_message_page(path, self.exchange_with_limit_boxed("GET", path, None, Some(timeout), headers, limit).await?)
         })
@@ -424,14 +424,14 @@ impl Server {
     #[cfg(not(target_arch = "wasm32"))] #[inline(never)]
     pub(crate) fn get_json_sync(&self, path: &str, capabilities: Option<&str>, timeout: Duration) -> Result<(Value, crate::client::ReadTiming), WireError> {
         let caps;
-        let headers: &[(&str, &str)] = match capabilities { Some(c) => { caps = [("X-LM9 OpenCode-Capabilities", c)]; &caps } None => &[] };
+        let headers: &[(&str, &str)] = match capabilities { Some(c) => { caps = [("X-OpenCode-Capabilities", c)]; &caps } None => &[] };
         decode_get_json(path, self.exchange_with_limit_sync("GET", path, None, Some(timeout), headers, inline_limit(path))?)
     }
     #[cfg(target_arch = "wasm32")] #[inline(never)]
     pub(crate) fn get_json_boxed<'a>(&'a self, path: &'a str, capabilities: Option<&'a str>, timeout: Duration) -> BoxFuture<'a, Result<(Value, crate::client::ReadTiming), WireError>> {
         Box::pin(async move {
             let caps;
-            let headers: &[(&str, &str)] = match capabilities { Some(c) => { caps = [("X-LM9 OpenCode-Capabilities", c)]; &caps } None => &[] };
+            let headers: &[(&str, &str)] = match capabilities { Some(c) => { caps = [("X-OpenCode-Capabilities", c)]; &caps } None => &[] };
             decode_get_json(path, self.exchange_with_limit_boxed("GET", path, None, Some(timeout), headers, inline_limit(path)).await?)
         })
     }
@@ -541,7 +541,7 @@ impl Server {
     }
 
     /// Non-speculative message/inbox read for an explicitly opened session: always attaches
-    /// `X-LM9 OpenCode-Capabilities: experimental-media-uri` so the server may return `media:<hash>`
+    /// `X-OpenCode-Capabilities: experimental-media-uri` so the server may return `media:<hash>`
     /// refs instead of multi-megabyte inline payloads (`packages/client/src/solid/data.ts`,
     /// matching `read_message_page(..., explicit_open = true, ...)`).
     pub async fn read_media_refs(&self, path: &str) -> Result<Value, WireError> {

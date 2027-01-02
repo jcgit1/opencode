@@ -1906,10 +1906,10 @@ mod tests {
         );
         let out = format_connections(&[oc.clone(), single.clone()]);
         let lines: Vec<&str> = out.split('\n').collect();
-        assert_eq!(lines[0], format!("LM9 OpenCode   {}stored (active)", pad_end("Acme", 32)));
-        assert_eq!(lines[1], format!("LM9 OpenCode   {long}  stored (re-auth required: Session expired)"));
-        assert_eq!(lines[2], format!("LM9 OpenCode   {}environment (re-auth required)", pad_end("OC_KEY", 32)));
-        assert_eq!(lines[3], format!("Anthropic  {}stored", pad_end("Anthropic", 32)));
+        assert_eq!(lines[0], format!("LM9 OpenCode  {}stored (active)", pad_end("Acme", 32)));
+        assert_eq!(lines[1], format!("LM9 OpenCode  {long}  stored (re-auth required: Session expired)"));
+        assert_eq!(lines[2], format!("LM9 OpenCode  {}environment (re-auth required)", pad_end("OC_KEY", 32)));
+        assert_eq!(lines[3], format!("Anthropic     {}stored", pad_end("Anthropic", 32)));
         assert_eq!(format_connections(&[]), "No authenticated integrations");
         assert_eq!(format_connected("LM9 OpenCode", Some(&oc)), "Connected to LM9 OpenCode (Acme)");
         assert_eq!(format_connected("Anthropic", Some(&single)), "Connected to Anthropic");

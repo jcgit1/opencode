@@ -117,7 +117,7 @@ pub fn min_level(flag: Option<LogLevel>, env: Option<&str>) -> LevelFilter {
     }
 }
 
-/// Release channels share `opencode.log`; local builds log per channel.
+/// Release channels share `lm9-opencode.log`; local builds log per channel.
 pub fn file_name(channel: &str) -> String {
     if channel != "local" {
         return "lm9-opencode.log".to_owned();
@@ -126,7 +126,7 @@ pub fn file_name(channel: &str) -> String {
         .chars()
         .map(|c| if c.is_ascii_alphanumeric() || matches!(c, '.' | '_' | '-') { c } else { '-' })
         .collect();
-    format!("opencode-{safe}.log")
+    format!("lm9-opencode-{safe}.log")
 }
 
 /// Run ID shared by every record from this process.
@@ -172,7 +172,7 @@ impl Logger {
 impl Log for Logger {
     fn enabled(&self, metadata: &Metadata) -> bool {
         // Other crates' debug and trace records (HTTP connections, TLS) would drown the client's own.
-        metadata.level() <= self.level && (metadata.level() <= Level::Info || metadata.target().starts_with("lm9-opencode"))
+        metadata.level() <= self.level && (metadata.level() <= Level::Info || metadata.target().starts_with("lm9-opencode") || metadata.target().starts_with("lm9_opencode"))
     }
 
     fn log(&self, record: &Record) {
@@ -627,10 +627,10 @@ mod tests {
         record(Level::Info, "lm9_opencode_cli", "kept");
         record(Level::Debug, "lm9_opencode_cli", "below the level");
         record(Level::Warn, "hyper", "other crate warning");
-        let text = std::fs::read_to_string(dir.path().join("log/opencode-local.log")).unwrap();
+        let text = std::fs::read_to_string(dir.path().join("log/lm9-opencode-local.log")).unwrap();
         let messages: Vec<&str> = text.lines().map(|line| line.split(" message=").nth(1).unwrap()).collect();
         assert_eq!(messages, [r#"kept role=cli"#, r#""other crate warning" role=cli"#]);
-        assert_eq!(logger.path.as_deref(), Some(dir.path().join("log/opencode-local.log").as_path()));
+        assert_eq!(logger.path.as_deref(), Some(dir.path().join("log/lm9-opencode-local.log").as_path()));
     }
 
     #[test]

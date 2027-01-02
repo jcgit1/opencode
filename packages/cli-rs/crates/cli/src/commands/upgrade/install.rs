@@ -243,7 +243,7 @@ pub fn check_dir(executable: &Path, dir: &Path) -> error::Result<()> {
     let server = fs::symlink_metadata(dir.join(SERVER)).is_ok_and(|meta| meta.is_file());
     if !server || !dir.join(SERVER_VERSION).is_file() {
         bail!(
-            "{} is not an lm9-opencode-native release folder, which has its own lm9-opencode and opencode.version beside \
+            "{} is not an lm9-opencode-native release folder, which has its own lm9-opencode and lm9-opencode.version beside \
              lm9-opencode-native. Unpack a release into a folder of its own and link lm9-opencode-native from there",
             dir.display()
         );
@@ -372,7 +372,7 @@ mod tests {
         let dir = tempdir().unwrap();
         let incomplete: Vec<Entry> = release().into_iter().filter(|entry| !entry.0.ends_with(SERVER_VERSION)).collect();
         let error = unpack_in(dir.path(), &incomplete, None, false).unwrap_err();
-        assert!(error.to_string().contains("has no opencode.version"), "{error}");
+        assert!(error.to_string().contains("has no lm9-opencode.version"), "{error}");
     }
 
     #[test]
@@ -428,7 +428,7 @@ mod tests {
         let refused = |dir: &Path| check_dir(&client, dir).unwrap_err().to_string().contains("not an lm9-opencode-native");
         assert!(refused(dir.path()), "a lone lm9-opencode-native, as in ~/.local/bin");
         write(dir.path(), &[(SERVER, "a separate TypeScript install")]);
-        assert!(refused(dir.path()), "no opencode.version");
+        assert!(refused(dir.path()), "no lm9-opencode.version");
         write(dir.path(), &[(SERVER_VERSION, "1.0.0")]);
         check_dir(&client, dir.path()).unwrap();
         #[cfg(unix)]

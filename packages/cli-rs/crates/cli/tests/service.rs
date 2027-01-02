@@ -47,7 +47,7 @@ impl Sandbox {
             return None;
         }
         let sandbox = Self { root: lm9_opencode_util::temp::tempdir().unwrap() };
-        for dir in ["home", "state/opencode", "config/opencode", "data", "cache", "work"] {
+        for dir in ["home", "state/lm9-opencode", "config/opencode", "data", "cache", "work"] {
             std::fs::create_dir_all(sandbox.path(dir)).unwrap();
         }
         std::fs::write(sandbox.path("service.ts"), SERVICE).unwrap();
@@ -71,7 +71,7 @@ esac
 "#,
             log = sandbox.path("log").display(),
             service = sandbox.path("service.ts").display(),
-            registration = sandbox.path("state/opencode/service-local.json").display(),
+            registration = sandbox.path("state/lm9-opencode/service-local.json").display(),
             data = sandbox.path("data").display(),
             config = sandbox.path("config/opencode/service-local.json").display(),
         );
@@ -84,7 +84,7 @@ esac
     }
 
     fn run(&self, args: &[&str], env: &[(&str, &str)]) -> Output {
-        let mut command = Command::new(env!("CARGO_BIN_EXE_opencode-native"));
+        let mut command = Command::new(env!("CARGO_BIN_EXE_lm9-opencode-native"));
         command
             .args(args)
             .env_clear()
@@ -110,7 +110,7 @@ esac
     }
 
     fn registration(&self) -> Option<serde_json::Value> {
-        let text = std::fs::read_to_string(self.path("state/opencode/service-local.json")).ok()?;
+        let text = std::fs::read_to_string(self.path("state/lm9-opencode/service-local.json")).ok()?;
         serde_json::from_str(&text).ok()
     }
 
@@ -229,7 +229,7 @@ fn invalid_service_config_is_not_overwritten_while_status_and_stop_still_work() 
     let start = sandbox.run(&["service", "start"], &[]);
     assert!(start.status.success(), "{}", text(&start.stderr));
     let url = text(&start.stdout);
-    let registration_before = std::fs::read_to_string(sandbox.path("state/opencode/service-local.json")).unwrap();
+    let registration_before = std::fs::read_to_string(sandbox.path("state/lm9-opencode/service-local.json")).unwrap();
 
     let file = sandbox.path("config/opencode/service-local.json");
     let raw = "{\"hostname\":\"127.0.0.1\",\"port\":\"4096\",\"password\":\"keep-me\",\"env\":{\"KEEP\":\"1\"}}\n";
@@ -254,7 +254,7 @@ fn invalid_service_config_is_not_overwritten_while_status_and_stop_still_work() 
         assert!(stderr.contains(r#"["port"]"#), "{args:?}: {stderr}");
         assert_eq!(std::fs::read_to_string(&file).unwrap(), raw, "{args:?}");
         assert_eq!(
-            std::fs::read_to_string(sandbox.path("state/opencode/service-local.json")).unwrap(),
+            std::fs::read_to_string(sandbox.path("state/lm9-opencode/service-local.json")).unwrap(),
             registration_before,
             "{args:?}"
         );

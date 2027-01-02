@@ -60,26 +60,26 @@ const PLUGINS = [
     features: { server: true },
     state: { status: "failed", error: "Cannot find module 'zod' from audit.ts", ref: "err_audit" },
   },
-  { id: "opencode.core", source: { type: "builtin" }, features: { server: true }, state: { status: "active" } },
+  { id: "lm9-opencode.core", source: { type: "builtin" }, features: { server: true }, state: { status: "active" } },
   { id: "theme.pack", source: { type: "package", target: "theme-pack" }, features: { tui: true }, state: { status: "active" } },
 ]
 
 // The Rust built-ins (crates/tui/src/plugins/host.rs) and the plugin crates/tui/tests/all/system.rs adds.
 const BUILTINS = [
-  "opencode.home.footer",
-  "opencode.prompt.footer",
-  "opencode.btw",
-  "opencode.sidebar.context",
-  "opencode.sidebar.limit",
-  "opencode.sidebar.mcp",
-  "opencode.sidebar.todo",
-  "opencode.sidebar.footer",
-  "opencode.notifications",
-  "opencode.plugins",
-  "opencode.stats",
-  "opencode.merman",
-  "opencode.latex",
-  "opencode.diffs",
+  "lm9-opencode.home.footer",
+  "lm9-opencode.prompt.footer",
+  "lm9-opencode.btw",
+  "lm9-opencode.sidebar.context",
+  "lm9-opencode.sidebar.limit",
+  "lm9-opencode.sidebar.mcp",
+  "lm9-opencode.sidebar.todo",
+  "lm9-opencode.sidebar.footer",
+  "lm9-opencode.notifications",
+  "lm9-opencode.plugins",
+  "lm9-opencode.stats",
+  "lm9-opencode.merman",
+  "lm9-opencode.latex",
+  "lm9-opencode.diffs",
 ]
 
 const INFO = {
@@ -237,7 +237,7 @@ await render("E.18b/update-failed", update({ type: "failed", message: "npm exite
 await render("E.18b/update-current", update(undefined), updated)
 await render(
   "E.18b/update-unavailable",
-  update(undefined, async () => "OpenCode was installed with Homebrew. Run `brew upgrade opencode` to update."),
+  update(undefined, async () => "LM9 OpenCode was installed with Homebrew. Run `brew upgrade lm9-opencode` to update."),
   (f) => f.includes("Homebrew"),
 )
 await render(

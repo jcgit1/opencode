@@ -30,7 +30,7 @@ use crate::help::{ARTIFACT, CHANNEL, VERSION};
 const CHECK_TIMEOUT: Duration = Duration::from_secs(10);
 const WINGET_TIMEOUT: Duration = Duration::from_secs(60);
 const POLL_INTERVAL: Duration = Duration::from_secs(600);
-const WINGET_PACKAGE: &str = "Anomaly.LM9 OpenCode";
+const WINGET_PACKAGE: &str = "Anomaly.OpenCode";
 const WINGET_ARGS: &[&str] = &[
     "search",
     "--id",
@@ -406,14 +406,14 @@ fn classify(executable: &Path, home: &Path) -> Option<InstallKind> {
     for window in inner.windows(3) {
         if window[0] == "Cellar" && !window[2].is_empty() {
             match window[1] {
-                "lm9-opencode" => return Some(InstallKind::HomebrewCore),
-                "lm9-opencode-beta" | "lm9-opencode-v2" => return Some(InstallKind::HomebrewTap),
+                "opencode" => return Some(InstallKind::HomebrewCore),
+                "opencode-beta" | "opencode-v2" => return Some(InstallKind::HomebrewTap),
                 _ => {}
             }
         }
         if window[0].eq_ignore_ascii_case("winget")
             && window[1].eq_ignore_ascii_case("packages")
-            && window[2].to_ascii_lowercase().starts_with("anomaly.lm9_opencode_")
+            && window[2].to_ascii_lowercase().starts_with("anomaly.opencode_")
         {
             return Some(InstallKind::Winget);
         }
@@ -493,7 +493,7 @@ fn release_request(kind: InstallKind) -> Result<reqwest::RequestBuilder, String>
     }
     let distribution = if kind == InstallKind::HomebrewTap { "homebrew" } else { "npm" };
     let channel = sanitize_channel(CHANNEL);
-    let mut url = opencode_api::js::parse_url("https://opencode.ai/update/api").map_err(|error| error.to_string())?;
+    let mut url = lm9_opencode_api::js::parse_url("https://opencode.ai/update/api").map_err(|error| error.to_string())?;
     url.path_segments_mut().expect("update URL is a base").extend([channel.as_str(), ARTIFACT, distribution]);
     url.query_pairs_mut().append_pair("current", VERSION);
     Ok(http_client().get(url).header(reqwest::header::USER_AGENT, format!("opencode/{channel}/{VERSION}/{ARTIFACT}")))
@@ -692,7 +692,7 @@ mod tests {
         assert!(has_update("2.1.0", "2.0.0"));
         assert!(!has_update("local", "2.0.0"));
         assert!(!has_update("2.0.0", "cli-rs-v2.0.1"));
-        assert_eq!(parse_winget_version("LM9 OpenCode Anomaly.LM9 OpenCode 2.3.4\n"), Some("2.3.4".to_owned()));
+        assert_eq!(parse_winget_version("OpenCode Anomaly.OpenCode 2.3.4\n"), Some("2.3.4".to_owned()));
         assert_eq!(concise_detail("\x1b[31mboom\x1b[0m\r\n").as_deref(), Some("boom"));
     }
 

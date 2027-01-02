@@ -18,7 +18,7 @@ struct Kit {
 }
 
 fn theme() -> Theme {
-    Catalog::default().load("lm9-opencode", ThemeMode::Dark).unwrap().theme
+    Catalog::default().load("opencode", ThemeMode::Dark).unwrap().theme
 }
 
 // Clear the test app to the page color so translucent dialog backdrops blend against the right background.
@@ -917,7 +917,7 @@ fn multi_line_titles_scroll_by_the_rows_they_draw() {
 
 #[test]
 fn a_theme_change_restyles_the_open_dialog_in_place() {
-    let light = Catalog::default().load("lm9-opencode", ThemeMode::Light).unwrap().theme;
+    let light = Catalog::default().load("opencode", ThemeMode::Light).unwrap().theme;
     type Open = fn(&Kit);
     let cases: [(&str, Open); 3] = [
         ("select", |kit| {
@@ -957,7 +957,7 @@ fn a_theme_change_restyles_the_open_dialog_in_place() {
 // and does not submit twice.
 #[test]
 fn a_prompt_rebuilt_while_saving_stays_busy() {
-    let light = Catalog::default().load("lm9-opencode", ThemeMode::Light).unwrap().theme;
+    let light = Catalog::default().load("opencode", ThemeMode::Light).unwrap().theme;
     let kit = kit(72, 30);
     let submitted = Rc::new(RefCell::new(0));
     let count = submitted.clone();

@@ -29,7 +29,7 @@ fn renderer(theme: &Theme) -> impl Fn(&CodeBlock<'_>) -> Option<AnyWidget> + use
 #[test]
 fn streaming_fence_keeps_its_last_diagram() {
     let app = TestApp::new(80, 20);
-    let theme = Catalog::default().load("lm9-opencode", ThemeMode::Dark).unwrap().theme;
+    let theme = Catalog::default().load("opencode", ThemeMode::Dark).unwrap().theme;
     let shown = renderer(&theme);
     let block = |code: &'static str, previous| opentui::widget::CodeBlock {
         app: &app,
@@ -58,7 +58,7 @@ fn streaming_fence_keeps_its_last_diagram() {
 #[test]
 fn dragging_scrolls_a_wide_diagram() {
     let app = TestApp::new(30, 6);
-    let theme = Catalog::default().load("lm9-opencode", ThemeMode::Dark).unwrap().theme;
+    let theme = Catalog::default().load("opencode", ThemeMode::Dark).unwrap().theme;
     let source = "flowchart LR\n  A[Alpha] --> B[Bravo] --> C[Charlie]";
     // Laid out for a wide terminal, so it stays horizontal in the narrow view.
     let palette = Palette::read(&Reader::new(&theme, ThemeMode::Dark));
@@ -80,7 +80,7 @@ fn dragging_scrolls_a_wide_diagram() {
 fn markdown_diagrams_match_typescript() {
     let corpus: serde_json::Value =
         serde_json::from_str(include_str!("../../../../parity/fixtures/P.3/message.json")).unwrap();
-    let theme = Catalog::default().load("lm9-opencode", ThemeMode::Dark).unwrap().theme;
+    let theme = Catalog::default().load("opencode", ThemeMode::Dark).unwrap().theme;
     let app = TestApp::with_options(
         80,
         30,
@@ -117,7 +117,7 @@ fn markdown_diagrams_match_typescript() {
 /// A diagram of the lines before an unsupported last statement folds to a new width, as a whole one does.
 #[test]
 fn a_resize_folds_a_partial_diagram() {
-    let theme = Catalog::default().load("lm9-opencode", ThemeMode::Dark).unwrap().theme;
+    let theme = Catalog::default().load("opencode", ThemeMode::Dark).unwrap().theme;
     let shown = |widths: &[u16]| {
         let app = TestApp::new(widths[0], 20);
         let mut renderers = markdown::CodeBlockRenderers::default();

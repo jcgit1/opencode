@@ -83,7 +83,7 @@ async function register(home: string) {
   writeFileSync(join(dir, "service.json"), JSON.stringify({ id: "lm9-opencode-rune-bench", version, url: SERVER, pid, password: PASSWORD }))
 }
 
-/** Windows runs a plugin's `opencode`, `ssh` and `wsl` from the app's own folder first: a bench exe has stand-ins there. */
+/** Windows runs a plugin's `lm9-opencode`, `ssh` and `wsl` from the app's own folder first: a bench exe has stand-ins there. */
 function sealed(exe: string) {
   if (process.platform !== "win32") return
   for (const name of ["lm9-opencode.exe", "ssh.exe", "wsl.exe"]) if (!existsSync(join(dirname(exe), name))) throw new Error(`${dirname(exe)} has no stand-in ${name}: the app's plugins would run this machine's own`)

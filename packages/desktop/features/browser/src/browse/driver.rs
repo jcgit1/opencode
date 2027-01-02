@@ -180,7 +180,7 @@ pub(super) fn handle_mail(app: &mut dyn BrowseHost, mail: WindowMail, now: Insta
 
 /// Checks `callerSessionId` matches `owned`'s open Desktop root session (subagents included).
 /// `None` is allowed only for relay-internal lifecycle calls; the relay rejects MCP tool calls
-/// targeting `in-app` without `LM9 OpenCode-Browser-Session`.
+/// targeting `in-app` without `OpenCode-Browser-Session`.
 fn verify_caller(app: &dyn BrowseHost, owned: &OwnedTab, caller: Option<&str>) -> Result<(), &'static str> {
     let Some(caller_sid) = caller else { return Ok(()) };
     if caller_sid.is_empty() {

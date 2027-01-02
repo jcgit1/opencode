@@ -10,7 +10,7 @@ export function demo(name: string) {
   return (side: Side) =>
     side === "ts"
       ? ["bun", path.join(rs, "parity/oracle/C.p-prompts.ts"), name]
-      : [path.join(rs, "target/debug/opencode-prompt-demo"), name]
+      : [path.join(rs, "target/debug/lm9-opencode-prompt-demo"), name]
 }
 
 // One key (or chunk of typed text), then a checkpoint once the screen has settled.

@@ -266,7 +266,7 @@ fn has_verified_info(server: &Server) -> bool {
 }
 
 /// The page, as it starts: adopts `window.opencodeStarted` (including any `boot.js` `?session=`
-/// prefetch carrying `X-LM9 OpenCode-Capabilities: experimental-media-uri`) and ensures Tier-0 GETs
+/// prefetch carrying `X-OpenCode-Capabilities: experimental-media-uri`) and ensures Tier-0 GETs
 /// are in flight while the module starts and draws its first frame.
 #[cfg(target_arch = "wasm32")]
 pub fn start_first_reads() {
@@ -381,7 +381,7 @@ pub struct Ready {
 pub(super) fn newest_page(id: &str) -> String { format!("/api/session/{id}/message?limit={}&order=desc", session_pages::LATEST) }
 
 /// Asks `server` for the restored session's newest page (`page`, its path) without waiting for
-/// it. On `wasm32`, `Pages::live` reads with `X-LM9 OpenCode-Capabilities: experimental-media-uri`
+/// it. On `wasm32`, `Pages::live` reads with `X-OpenCode-Capabilities: experimental-media-uri`
 /// (or adopts `boot.js`'s `?session=` prefetch), so headerless `start_gets` is never used here.
 #[cfg(not(target_arch = "wasm32"))]
 fn ask_page(server: &Server, page: Option<String>) -> Option<session_pages::Early> {

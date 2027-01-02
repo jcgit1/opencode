@@ -24,7 +24,7 @@ if (process.env.F7_BROWSER !== "1") {
 
 const { createRoot } = await import("solid-js")
 const { createData } = await import("@lm9opencode/client/solid")
-const { OpenCode } = await import("@lm9opencode/client/promise")
+const { LM9OpenCode } = await import("@lm9opencode/client/promise")
 
 type Schema = Record<string, unknown> & {
   $ref?: string
@@ -333,7 +333,7 @@ const cases = [
 
 async function run(event: OpenCodeEvent, loaded: boolean) {
   const requests: string[] = []
-  const api = OpenCode.make({
+  const api = LM9OpenCode.make({
     baseUrl: "http://opencode.local",
     fetch: async (input, init) => {
       const request = input instanceof Request ? input : new Request(input, init)

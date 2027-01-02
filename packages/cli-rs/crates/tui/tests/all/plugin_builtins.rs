@@ -25,7 +25,7 @@ fn session(plugins: &[&str], extra: Vec<lm9_opencode_plugin::Builtin>) -> Harnes
     };
     let harness = support::mount_still(170, 34, deps);
     // The card shows once the integrations loaded; without the footer that draws it, the location stands in.
-    harness.wait_for(match plugins.contains(&"-opencode.sidebar.footer") {
+    harness.wait_for(match plugins.contains(&"-lm9-opencode.sidebar.footer") {
         true => "Fix the parser",
         false => "Getting started",
     });

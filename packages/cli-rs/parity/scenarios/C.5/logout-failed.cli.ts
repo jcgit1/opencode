@@ -23,7 +23,7 @@ export default defineCli({
           location,
           data:
             reads(requests, entry.query["location[directory]"]?.[0] ?? "") > 1
-              ? [{ id: "opencode.core", source: { type: "builtin" }, features: {}, state: { status: "active" } }]
+              ? [{ id: "lm9-opencode.core", source: { type: "builtin" }, features: {}, state: { status: "active" } }]
               : [],
         }),
       },

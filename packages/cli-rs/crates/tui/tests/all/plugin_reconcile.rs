@@ -44,7 +44,7 @@ impl Host for TestHost {
 
 fn theme(index: usize) -> Theme {
     let (name, mode) =
-        [("lm9-opencode", ThemeMode::Dark), ("lm9-opencode", ThemeMode::Light), ("tokyonight", ThemeMode::Dark)][index % 3];
+        [("opencode", ThemeMode::Dark), ("opencode", ThemeMode::Light), ("tokyonight", ThemeMode::Dark)][index % 3];
     Catalog::default().load(name, mode).unwrap().theme
 }
 

@@ -69,7 +69,7 @@ fn diagrams_match_typescript() {
     let corpus: serde_json::Value = serde_json::from_str(CORPUS).unwrap();
     let styles: Vec<String> =
         corpus["styles"].as_array().unwrap().iter().map(|s| s.as_str().unwrap().to_string()).collect();
-    let theme = Catalog::default().load("lm9-opencode", ThemeMode::Dark).unwrap().theme;
+    let theme = Catalog::default().load("opencode", ThemeMode::Dark).unwrap().theme;
     let palette = Palette::read(&Reader::new(&theme, ThemeMode::Dark));
     let only = std::env::var("MERMAID_ONLY").ok();
     let mut failures: Vec<String> = Vec::new();

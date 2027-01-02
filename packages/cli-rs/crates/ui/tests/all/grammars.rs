@@ -9,7 +9,7 @@ const CORPUS: &str = include_str!("../../../../parity/fixtures/U.4b/corpus.json"
 #[test]
 fn default_grammars_match_typescript() {
     let corpus: serde_json::Map<String, serde_json::Value> = serde_json::from_str(CORPUS).unwrap();
-    let theme = Catalog::default().load("lm9-opencode", ThemeMode::Dark).unwrap().theme;
+    let theme = Catalog::default().load("opencode", ThemeMode::Dark).unwrap().theme;
     let syntax = code::syntax_theme(&theme);
     let mut failed = Vec::new();
     for (filetype, source) in &corpus {

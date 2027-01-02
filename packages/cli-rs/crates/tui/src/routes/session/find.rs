@@ -516,7 +516,7 @@ mod tests {
 
     #[test]
     fn paints_ranges_across_span_boundaries() {
-        let theme = Catalog::default().load("lm9-opencode", ThemeMode::Dark).unwrap().theme;
+        let theme = Catalog::default().load("opencode", ThemeMode::Dark).unwrap().theme;
         let spans = vec![Span::raw("Hello "), Span::styled("world", Style::new().bold())];
         let painted = paint_spans(spans, &[FindRange { start: 4, end: 8 }], 0, None, &theme);
         let summary: Vec<(&str, bool, bool)> = painted

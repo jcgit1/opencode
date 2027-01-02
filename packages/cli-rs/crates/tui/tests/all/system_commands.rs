@@ -196,7 +196,7 @@ fn a_plain_click_opens_a_link_and_modified_clicks_and_drags_do_not() {
     app.mouse(MouseEventKind::Up(MouseButton::Left), 1, y);
     app.drag((0, y), (3, y));
     assert!(capture.0.opened.borrow().is_empty());
-    assert_eq!(opencode_tui::features::links::link_at(app.app(), 1, y).as_deref(), Some("https://opencode.ai/docs"));
+    assert_eq!(lm9_opencode_tui::features::links::link_at(app.app(), 1, y).as_deref(), Some("https://opencode.ai/docs"));
     app.advance(Duration::from_millis(600));
     app.click(1, y);
     assert_eq!(*capture.0.opened.borrow(), ["https://opencode.ai/docs"]);

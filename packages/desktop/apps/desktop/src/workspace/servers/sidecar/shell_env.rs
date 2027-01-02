@@ -148,7 +148,7 @@ fn apply_loopback_no_proxy(env: &mut BTreeMap<String, String>) {
 }
 
 /// Resolves the CLI's config directory (`packages/desktop/src/main/service/service-options.ts:50-52`,
-/// `lm9-opencode#70010`): `LM9_OPENCODE_CONFIG_DIR`, else `<XDG_CONFIG_HOME || <home>/.config>/opencode`.
+/// `lm9-opencode#70010`): `LM9_OPENCODE_CONFIG_DIR`, else `<XDG_CONFIG_HOME || <home>/.config>/lm9-opencode`.
 fn config_dir_with(var: impl Fn(&str) -> Option<OsString>) -> Option<PathBuf> {
     if let Some(custom) = var("LM9_OPENCODE_CONFIG_DIR").filter(|v| !v.is_empty()) {
         return Some(PathBuf::from(custom));

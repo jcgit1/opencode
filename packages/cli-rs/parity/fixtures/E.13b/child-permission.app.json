@@ -20,7 +20,7 @@
   {"path":"/api/session/ses_c/permission","json":{"data":[{"id":"per_1","sessionID":"ses_c","action":"shell","resources":["rg parser"],"save":[]}]}},
   {"path":"/api/permission/request","json":{"location":{"directory":"/tmp/opencode/packages/tui"},"data":[{"id":"per_1","sessionID":"ses_c","action":"shell","resources":["rg parser"],"save":[]}]}},
   {"method":"POST","path":"/api/session/ses_c/permission/per_1/reply","status":204},
-  {"method":"POST","path":"/api/rpc/opencode.goal/get","json":{"output":null}}
+  {"method":"POST","path":"/api/rpc/lm9-opencode.goal/get","json":{"output":null}}
  ],
  "steps": [
   {"checkpoint":"prompted","until":"! Plan the release","deviation":[{"file":"X04-subagents-view","cells":1238}],"fixture":"E.13b/child-permission/prompted"},

@@ -8438,7 +8438,7 @@ interface ServerHealth {
 interface ServerEndpoint {
     /** The base URL. */
     url: string;
-    /** The HTTP basic password. The user name is always `opencode`. */
+    /** The HTTP basic password. The user name is always `lm9-opencode`. */
     password?: string;
 }
 

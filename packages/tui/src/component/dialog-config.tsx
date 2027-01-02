@@ -33,7 +33,7 @@ export const settings: Setting[] = [
     category: "Appearance",
     path: ["theme", "name"],
     description: "Color theme used across the interface",
-    default: "lm9-opencode",
+    default: "opencode",
     keywords: ["color scheme", "colors"],
     open: (dialog) =>
       dialog.replace(() => (

@@ -18,7 +18,7 @@ const recorded: Array<Recorded> = []
 let current = ""
 const client = make({
   baseUrl: "http://127.0.0.1:4096/prefix",
-  headers: { authorization: "Basic b3BlbmNvZGU6c2VjcmV0" },
+  headers: { authorization: "Basic bG05LW9wZW5jb2RlOnNlY3JldA==" },
   fetch: Object.assign(
     async (url: RequestInfo | URL, init: RequestInit = {}): Promise<Response> => {
       const headers = Object.fromEntries(new Headers(init.headers))

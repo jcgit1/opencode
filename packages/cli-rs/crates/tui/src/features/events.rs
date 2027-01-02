@@ -159,7 +159,8 @@ pub fn deltas(tui: &Tui) {
 }
 
 pub fn sync(tui: &Tui, changes: &Changes) {
-    if tui.data.read(|state| changes.location(state.default_location())) {
+    let loc_changed = tui.data.read(|state| changes.location(state.default_location()));
+    if loc_changed {
         mcp_toasts(tui);
     }
     // The alerts follow the local selections and catalogs on their own ([`crate::local::Local::sync`] tells of a

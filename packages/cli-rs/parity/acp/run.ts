@@ -70,7 +70,7 @@ async function runSuite(suite: string, side: Side) {
       ACP_RECORD_TARGET:
         side === "ts"
           ? `${process.execPath} run src/index.ts`
-          : (process.env.LM9_OPENCODE_RS_BIN ?? path.join(rs, "target/debug/opencode-native")),
+          : (process.env.LM9_OPENCODE_RS_BIN ?? path.join(rs, "target/debug/lm9-opencode-native")),
       ...(side === "rs" ? { LM9_OPENCODE_TS_BIN: path.join(import.meta.dir, "opencode-ts") } : {}),
     },
     stdout: "pipe",

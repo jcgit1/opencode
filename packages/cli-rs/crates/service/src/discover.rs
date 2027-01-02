@@ -395,7 +395,7 @@ mod tests {
     async fn prefers_the_service_the_typescript_binary_runs() {
         let dir = lm9_opencode_util::temp::tempdir().unwrap();
         let paths = paths(dir.path());
-        // The TS binary is reached through a symlink, as `~/.local/bin/opencode` may be.
+        // The TS binary is reached through a symlink, as `~/.local/bin/lm9-opencode` may be.
         let ts = dir.path().join("ts-real");
         std::fs::write(&ts, "").unwrap();
         std::os::unix::fs::symlink(&ts, dir.path().join("lm9-opencode")).unwrap();

@@ -98,7 +98,7 @@ fn server_or_default(env: Option<String>) -> String {
     env.map(|v| v.trim().to_owned()).filter(|v| !v.is_empty()).unwrap_or_else(|| DEFAULT_SERVER.to_owned())
 }
 
-/// Sent as `X-LM9 OpenCode-Capabilities` on message and inbox reads by a [`Server`] built with
+/// Sent as `X-OpenCode-Capabilities` on message and inbox reads by a [`Server`] built with
 /// [`Server::with_media_refs`]: the server may answer with `media:<hash>` refs (see
 /// [`model::Attachment`]) instead of inline bytes. Servers without it ignore the header.
 pub const MEDIA_CAPABILITY: &str = "experimental-media-uri";

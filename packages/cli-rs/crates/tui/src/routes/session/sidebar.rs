@@ -8,6 +8,12 @@ use crate::prelude::*;
 
 const WIDE: i64 = 120;
 
+/// The content's width: the panel's room beside its two-side padding, minus the column the scroll bar takes when it
+/// shows, so text wraps at TypeScript's width whether the bar shows or not.
+fn content_width(panel: u16) -> u16 {
+    panel.saturating_sub(5)
+}
+
 pub struct Sidebar {
     inner: Rc<Inner>,
 }
@@ -21,6 +27,7 @@ struct Inner {
     overlay: View,
     content: View,
     footer: View,
+    scroll: ScrollBox,
     /// Keep claims mounted only while the sidebar is visible.
     slots: RefCell<Vec<SlotMount>>,
     open: Cell<bool>,
@@ -52,13 +59,16 @@ enum Place {
 
 pub fn mount(tui: &Tui, row: &View, session: &SessionID) -> Sidebar {
     let app = &tui.app;
+    let width = crate::frame::sidebar_width(tui);
     let title = Text::new(app, "").bold();
-    let content = View::new(app).column().shrink(0.0).gap(1).padding_edge(Edge::Right, 1);
-    let scroll = ScrollBox::new(app).axes(false, true).scrollbars(false).grow(1.0).min_height(0);
+    // The built-in bar takes its column out of the box when it shows, while TypeScript overlays its bar on the
+    // content's reserved right padding. An explicit content width — the panel's room minus its padding and the bar's
+    // column — keeps the wrap width the same whether the bar shows or not.
+    let content = View::new(app).column().shrink(0.0).gap(1).width(content_width(width));
+    let scroll = ScrollBox::new(app).axes(false, true).scrollbars(true).grow(1.0).min_height(0);
     lm9_opencode_tui_ui::scroll::apply(&scroll, crate::dialogs::scroll_config(&tui.settings.info()));
     scroll.add(&content);
     let footer = View::new(app).column().shrink(0.0).gap(1).padding_edge(Edge::Top, 1);
-    let width = crate::frame::sidebar_width(tui);
     let panel = View::new(app)
         .column()
         .width(width)
@@ -91,6 +101,7 @@ pub fn mount(tui: &Tui, row: &View, session: &SessionID) -> Sidebar {
         overlay,
         content,
         footer,
+        scroll,
         slots: RefCell::default(),
         open: Cell::new(false),
         configured: Cell::new(crate::frame::configured_sidebar(tui)),
@@ -201,6 +212,8 @@ impl Inner {
     fn paint(&self, theme: &Theme) {
         self.title.fg(theme.text.base);
         self.panel.bg(theme.background.raised.base);
+        // The sidebar's bar overlays like TypeScript's absolute-positioned one: the scrollbar hue on the panel.
+        self.scroll.scrollbar_colors(theme.scrollbar.base, theme.background.raised.base);
     }
 
     fn mount_slots(&self, tui: &Tui) -> Vec<SlotMount> {
@@ -270,6 +283,7 @@ impl Inner {
         if self.width.replace(width) != width {
             self.panel.width(width);
             self.docked.width(width);
+            self.content.width(content_width(width));
             tui.app.request_redraw();
         }
         crate::frame::sidebar_placed(tui, &self.session, place != Place::Hidden, place == Place::Docked);

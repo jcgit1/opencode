@@ -2,7 +2,7 @@
   Remove a paired device
 
 [1mUSAGE[0m
-  [36mopencode device remove [flags] <id>[0m
+  [36mlm9-opencode device remove [flags] <id>[0m
 
 [1mARGUMENTS[0m
   [32mid[0m [2mstring[0m    ID of the device to remove

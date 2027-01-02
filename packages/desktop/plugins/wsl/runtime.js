@@ -1,6 +1,6 @@
 // WSL's commands and what they print (Desktop's `runtime.ts`, `remote-cli.ts`): `wsl.exe`'s
 // arguments, the scripts run inside a distro, and the parsers for `--list --verbose`,
-// `--list --online` and `opencode --version`.
+// `--list --online` and `lm9-opencode --version`.
 
 const decode = require("./decode");
 
@@ -68,10 +68,13 @@ function isAllowedServiceEnv(key, value) {
 }
 
 // The managed CLI's path, falling back to non-Windows-interop PATH entries and standard
-// install locations (so package-managed installs like `/usr/bin/opencode` are discovered).
+// install locations (so package-managed installs like `/usr/bin/lm9-opencode` are discovered).
+// The fork's `lm9-opencode` binary wins; a plain `opencode` install still works as a fallback.
 runtime.DISCOVER_SCRIPT = [
     'cli=""',
-    'if [ -n "${HOME:-}" ] && [ -f "$HOME/.opencode/bin/opencode" ] && [ -x "$HOME/.opencode/bin/opencode" ]; then',
+    'if [ -n "${HOME:-}" ] && [ -f "$HOME/.opencode/bin/lm9-opencode" ] && [ -x "$HOME/.opencode/bin/lm9-opencode" ]; then',
+    '  cli="$HOME/.opencode/bin/lm9-opencode"',
+    'elif [ -n "${HOME:-}" ] && [ -f "$HOME/.opencode/bin/opencode" ] && [ -x "$HOME/.opencode/bin/opencode" ]; then',
     '  cli="$HOME/.opencode/bin/opencode"',
     'fi',
     'if [ -z "$cli" ]; then',
@@ -85,6 +88,10 @@ runtime.DISCOVER_SCRIPT = [
     '      *) continue ;;',
     '    esac',
     '    __oc_dir="${__oc_dir%/}"',
+    '    if [ -f "$__oc_dir/lm9-opencode" ] && [ -x "$__oc_dir/lm9-opencode" ]; then',
+    '      cli="$__oc_dir/lm9-opencode"',
+    '      break',
+    '    fi',
     '    if [ -f "$__oc_dir/opencode" ] && [ -x "$__oc_dir/opencode" ]; then',
     '      cli="$__oc_dir/opencode"',
     '      break',
@@ -92,10 +99,16 @@ runtime.DISCOVER_SCRIPT = [
     '  done',
     'fi',
     'if [ -z "$cli" ]; then',
-    '  if [ -n "${HOME:-}" ] && [ -f "$HOME/.local/bin/opencode" ] && [ -x "$HOME/.local/bin/opencode" ]; then',
+    '  if [ -n "${HOME:-}" ] && [ -f "$HOME/.local/bin/lm9-opencode" ] && [ -x "$HOME/.local/bin/lm9-opencode" ]; then',
+    '    cli="$HOME/.local/bin/lm9-opencode"',
+    '  elif [ -n "${HOME:-}" ] && [ -f "$HOME/.local/bin/opencode" ] && [ -x "$HOME/.local/bin/opencode" ]; then',
     '    cli="$HOME/.local/bin/opencode"',
+    '  elif [ -f /usr/local/bin/lm9-opencode ] && [ -x /usr/local/bin/lm9-opencode ]; then',
+    '    cli=/usr/local/bin/lm9-opencode',
     '  elif [ -f /usr/local/bin/opencode ] && [ -x /usr/local/bin/opencode ]; then',
     '    cli=/usr/local/bin/opencode',
+    '  elif [ -f /usr/bin/lm9-opencode ] && [ -x /usr/bin/lm9-opencode ]; then',
+    '    cli=/usr/bin/lm9-opencode',
     '  elif [ -f /usr/bin/opencode ] && [ -x /usr/bin/opencode ]; then',
     '    cli=/usr/bin/opencode',
     '  fi',
@@ -107,11 +120,11 @@ runtime.DISCOVER_SCRIPT = [
 // Prints the saved `service.json` (or `service-local.json` falling back to `service.json` for
 // local builds) inside a format-split sentinel so login-shell startup output cannot corrupt JSON
 // parsing. Matches `shell_env.rs` config-dir resolution: `LM9_OPENCODE_CONFIG_DIR`, else
-// `<XDG_CONFIG_HOME || $HOME/.config>/opencode`. Prints nothing when absent or unreadable.
+// `<XDG_CONFIG_HOME || $HOME/.config>/lm9-opencode`. Prints nothing when absent or unreadable.
 runtime.serviceConfigScript = function serviceConfigScript(packaged, marker) {
     const lines = [
         '__oc_d="${LM9_OPENCODE_CONFIG_DIR:-}"',
-        '[ -n "$__oc_d" ] || [ -z "${XDG_CONFIG_HOME:-}" ] || __oc_d="$XDG_CONFIG_HOME/opencode"',
+        '[ -n "$__oc_d" ] || [ -z "${XDG_CONFIG_HOME:-}" ] || __oc_d="$XDG_CONFIG_HOME/lm9-opencode"',
         '[ -n "$__oc_d" ] || [ -z "${HOME:-}" ] || __oc_d="$HOME/.config/lm9-opencode"',
         packaged ? '__oc_f="$__oc_d/service.json"' : '__oc_f="$__oc_d/service-local.json"',
     ];
@@ -200,7 +213,7 @@ runtime.installScript = function installScript(version) {
 
 // Shared bash environment prelude: bounded login-shell PATH probe (merged ahead of inherited
 // PATH and deduplicated), standard user bin dirs, Windows `/mnt/*` stripped, saved
-// `opencode service set env` applied before loopback `NO_PROXY`/`no_proxy` merge and
+// `lm9-opencode service set env` applied before loopback `NO_PROXY`/`no_proxy` merge and
 // sidecar-authoritative overrides.
 function envPreludeLines(serviceEnv) {
     const envLines = [];
@@ -326,7 +339,7 @@ function envPreludeLines(serviceEnv) {
     ];
 }
 
-// Standalone sidecar fallback script: runs `opencode serve` directly on `port`.
+// Standalone sidecar fallback script: runs `lm9-opencode serve` directly on `port`.
 runtime.sidecarScript = function sidecarScript(opencode, password, port, packaged, serviceEnv) {
     return [
         ...envPreludeLines(serviceEnv),
@@ -468,7 +481,7 @@ function serviceFilename(channel) {
     return `service-${ch.replace(/[^a-zA-Z0-9._-]/g, "-")}.json`;
 }
 
-// Adopts a running WSL `opencode serve --service` (or starts it via `service start` when none
+// Adopts a running WSL `lm9-opencode serve --service` (or starts it via `service start` when none
 // is live), selects a single winning registration per scan (avoiding re-reading from disk),
 // prints `watcher_pid=<N>` and that exact payload inside format-split random sentinels, then
 // holds the WSL session open while the selected daemon PID stays alive.
@@ -680,7 +693,7 @@ runtime.firstLine = function firstLine(value) {
     return null;
 };
 
-// `opencode --version`'s version: the word after its last ` v`, or the line.
+// `lm9-opencode --version`'s version: the word after its last ` v`, or the line.
 // Reject error text that wsl.exe prints to stdout when a distro is missing.
 runtime.parseVersion = function parseVersion(output) {
     const line = runtime.firstLine(output);

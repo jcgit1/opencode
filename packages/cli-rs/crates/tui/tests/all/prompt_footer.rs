@@ -11,7 +11,7 @@ use lm9_opencode_tui::Deps;
 use opentui::prelude::MousePointer;
 use serde_json::{Value, json};
 
-const GET: &str = "/api/rpc/opencode.goal/get";
+const GET: &str = "/api/rpc/lm9-opencode.goal/get";
 
 /// The in-memory server, which holds each goal read until [`Gated::release`], and counts the reads asked for.
 #[derive(Clone)]
@@ -41,7 +41,7 @@ impl Gated {
 
     fn paused(&self) {
         self.memory.emit(&json!({
-            "id": "evt_goal", "created": 3, "type": "rpc.opencode.goal.changed",
+            "id": "evt_goal", "created": 3, "type": "rpc.lm9-opencode.goal.changed",
             "location": { "directory": DIRECTORY },
             "data": { "sessionID": "ses_a", "goal": goal("paused", Some("Paused by the user")) },
         }));

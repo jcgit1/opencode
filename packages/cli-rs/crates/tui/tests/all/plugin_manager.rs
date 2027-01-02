@@ -86,7 +86,7 @@ fn a_disabled_manager_holds_nothing_and_matches_one_never_enabled() {
     assert!(with.contains("plugins.list") && with.contains("lm9-opencode.plugins.check"), "{with:?}");
     toggle(&harness, ID, false);
     assert!(!harness.tui.dialogs.is_open(), "the manager's list stayed:\n{}", screen(&harness));
-    let (twin, _) = open(&["-opencode.plugins"]);
+    let (twin, _) = open(&["-lm9-opencode.plugins"]);
     assert_eq!(commands(&harness), commands(&twin));
     assert_eq!(screen(&harness), screen(&twin));
     harness.tui.plugins.tell_plugins();

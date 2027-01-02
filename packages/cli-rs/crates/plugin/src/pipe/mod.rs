@@ -53,7 +53,7 @@ pub struct Config {
     /// The Bun executable, or an lm9-opencode binary run as the Bun it embeds.
     pub bun: PathBuf,
     /// `bun` is an lm9-opencode binary, which runs as Bun with `BUN_BE_BUN=1`.
-    pub lm9-opencode: bool,
+    pub lm9_opencode: bool,
     /// The version `bun` reported as Bun's, when it was asked.
     pub bun_version: Option<String>,
     /// Bun's arguments before the script.
@@ -95,7 +95,7 @@ impl Config {
     pub fn new(bun: PathBuf) -> Self {
         Self {
             bun,
-            lm9-opencode: false,
+            lm9_opencode: false,
             bun_version: None,
             args: Vec::new(),
             limits: Limits::default(),
@@ -150,15 +150,15 @@ impl Config {
     ) -> Option<Self> {
         let home = var("HOME").map(PathBuf::from);
         let path = var("PATH").unwrap_or_default();
-        let lm9-opencode =
-            |binary: &Path| outside(binary, &directory, home.as_deref()).then(|| Self::lm9-opencode(binary)).flatten();
+        let lm9_opencode =
+            |binary: &Path| outside(binary, &directory, home.as_deref()).then(|| Self::lm9_opencode(binary)).flatten();
         let config = match var("LM9_OPENCODE_BUN") {
             Some(bun) => Some(PathBuf::from(bun)).filter(|bun| bun.is_absolute()).map(Self::new),
             None => match server {
-                Server::Local(Some(executable)) => lm9-opencode(executable),
+                Server::Local(Some(executable)) => lm9_opencode(executable),
                 Server::Local(None) | Server::Remote => None,
             }
-            .or_else(|| bundled.as_deref().and_then(lm9-opencode))
+            .or_else(|| bundled.as_deref().and_then(lm9_opencode))
             .or_else(|| match server {
                 Server::Local(None) => lm9_opencode_util::bundle::NAMES
                     .into_iter()
@@ -167,7 +167,7 @@ impl Config {
                         !lm9_opencode_util::bundle::executable()
                             .is_some_and(|exe| lm9_opencode_util::bundle::same_file(found, exe))
                     })
-                    .find_map(|found| Self::lm9-opencode(&found)),
+                    .find_map(|found| Self::lm9_opencode(&found)),
                 Server::Local(Some(_)) | Server::Remote => None,
             })
             .or_else(|| {
@@ -181,7 +181,7 @@ impl Config {
             );
             return None;
         };
-        let kind = if config.opencode { "lm9-opencode's Bun" } else { "Bun" };
+        let kind = if config.lm9_opencode { "lm9-opencode's Bun" } else { "Bun" };
         let version = config.bun_version.as_deref().unwrap_or("unknown");
         log::info!("the JS host runs on {} ({kind} {version})", config.bun.display());
         Some(Self { directory, ..config })
@@ -190,14 +190,14 @@ impl Config {
     /// `binary`, an lm9-opencode build, run as the Bun it embeds (`BUN_BE_BUN=1`), when that Bun says its version and it is
     /// [`OLDEST_BUN`] or newer. Its real path is what is asked and run: `lm9-opencode` on the path may be a `mise` shim, a
     /// link to `mise`, which then answers for itself and is not taken.
-    pub fn lm9-opencode(binary: &Path) -> Option<Self> {
+    pub fn lm9_opencode(binary: &Path) -> Option<Self> {
         let binary = std::fs::canonicalize(binary).ok()?;
         let version = bun_version(&binary)?;
         if semver(&version)? < OLDEST_BUN {
             log::info!("{} embeds Bun {version}, older than the JS host runs on", binary.display());
             return None;
         }
-        Some(Self { lm9-opencode: true, bun_version: Some(version), ..Self::new(binary) })
+        Some(Self { lm9_opencode: true, bun_version: Some(version), ..Self::new(binary) })
     }
 }
 
@@ -285,7 +285,7 @@ fn outside(path: &Path, directory: &Path, home: Option<&Path>) -> bool {
 fn command(config: &Config, dir: &Path) -> std::process::Command {
     let mut command = std::process::Command::new(&config.bun);
     command.current_dir(dir).env_clear().envs(std::env::vars_os().filter(|(name, _)| inherited(name)));
-    if config.opencode {
+    if config.lm9_opencode {
         command.env("BUN_BE_BUN", "1");
     }
     command.arg("--no-env-file").arg("--no-install").arg(format!("--config={}", dir.join("bunfig.toml").display()));
@@ -1683,7 +1683,7 @@ impl Scripts {
             None => Some(self.config.clone()),
             Some(find) => (find.0)().map(|found| Config {
                 bun: found.bun,
-                lm9-opencode: found.opencode,
+                lm9_opencode: found.lm9_opencode,
                 bun_version: found.bun_version,
                 find: None,
                 ..self.config.clone()
@@ -3402,9 +3402,9 @@ mod tests {
                 .map(ToOwned::to_owned)
         };
         assert_eq!(be_bun(&config), None);
-        let lm9-opencode = Config { lm9-opencode: true, ..config.clone() };
-        assert_eq!(be_bun(&lm9-opencode), Some("1".into()));
-        assert_eq!(super::command(&lm9-opencode, dir).get_current_dir(), Some(dir));
+        let lm9_opencode = Config { lm9_opencode: true, ..config.clone() };
+        assert_eq!(be_bun(&lm9_opencode), Some("1".into()));
+        assert_eq!(super::command(&lm9_opencode, dir).get_current_dir(), Some(dir));
     }
 
     #[test]
@@ -3434,17 +3434,17 @@ mod tests {
                 .unwrap();
             assert!(status.success());
         };
-        let lm9-opencode = |bun: &str| {
+        let lm9_opencode = |bun: &str| {
             format!("#!/bin/sh\nif [ \"$BUN_BE_BUN\" = 1 ]; then echo {bun}; else echo lm9-opencode v0.0.0-dev; fi\n")
         };
         let (server, old, tools, shims) =
             (root.join("server"), root.join("old"), root.join("tools"), root.join("shims"));
         let work = root.join("work");
-        script(&server.join("lm9-opencode"), &lm9-opencode("1.4.4"));
-        script(&old.join("lm9-opencode"), &lm9-opencode("1.3.9"));
+        script(&server.join("lm9-opencode"), &lm9_opencode("1.4.4"));
+        script(&old.join("lm9-opencode"), &lm9_opencode("1.3.9"));
         let failing = root.join("failing");
         script(&failing.join("lm9-opencode"), "#!/bin/sh\necho 1.4.4\nexit 1\n");
-        script(&work.join("bin/opencode"), &lm9-opencode("1.4.4"));
+        script(&work.join("bin/opencode"), &lm9_opencode("1.4.4"));
         script(&work.join("bin/bun"), "#!/bin/sh\necho 1.4.4\n");
         script(&tools.join("bun"), "#!/bin/sh\necho 1.4.2\n");
         // `mise`'s shims are links to it: run by the shim's name it runs the tool, by its own it answers for itself.
@@ -3461,12 +3461,12 @@ mod tests {
                 _ => None,
             };
             Config::find(var, work.clone(), &server, bundled)
-                .map(|config| (config.bun, config.opencode, config.bun_version))
+                .map(|config| (config.bun, config.lm9_opencode, config.bun_version))
         };
         let from = |server: Server, entries: &[&Path], bun: Option<&str>| with(server, entries, bun, None);
         let relative = [Path::new("bin"), Path::new("")];
         let chosen =
-            |bun: &Path, lm9-opencode, version: &str| Some((bun.to_path_buf(), lm9-opencode, Some(version.to_owned())));
+            |bun: &Path, lm9_opencode, version: &str| Some((bun.to_path_buf(), lm9_opencode, Some(version.to_owned())));
         let all = [&relative[..], &[&shims, &old, &failing, &server, &tools]].concat();
         // The server's binary is known.
         let known = Server::Local(Some(server.join("lm9-opencode")));
@@ -3487,7 +3487,7 @@ mod tests {
         // Expected (the bundled layout): the lm9-opencode installed beside the client comes after the server's binary and before
         // the path, for a remote server too; an old one, or one inside the project, is passed over.
         let bundle = root.join("bundle");
-        script(&bundle.join("lm9-opencode"), &lm9-opencode("1.4.5"));
+        script(&bundle.join("lm9-opencode"), &lm9_opencode("1.4.5"));
         let bundled = || Some(bundle.join("lm9-opencode"));
         let ours = chosen(&bundle.join("lm9-opencode"), true, "1.4.5");
         assert_eq!(

@@ -1,5 +1,5 @@
 // The Pairing plugin's app half (Desktop's `main.ts`): once per process. Remote access is a
-// setting of the background service, so it changes through `opencode service` as `opencode
+// setting of the background service, so it changes through `lm9-opencode service` as `lm9-opencode
 // pair --remote` changes it, one command at a time (`service.js`). Keep screen active holds the
 // display awake (`Power.KeepAwake`) while the app runs, from launch when the remembered setting
 // is on. Windows reach it through the `pairing` contract: a request returns a call id, and its

@@ -847,10 +847,10 @@ fn key_prompt(flow: &Flow, integration: IntegrationInfo, title: String, answer: 
                 let opener = flow.clone();
                 let link = link_row(
                     cx,
-                    LM9_OPENCODE_CONSOLE_URL,
-                    LM9_OPENCODE_CONSOLE_URL,
+                    OPENCODE_CONSOLE_URL,
+                    OPENCODE_CONSOLE_URL,
                     Some(Rc::new(move || {
-                        opener.open(LM9_OPENCODE_CONSOLE_URL);
+                        opener.open(OPENCODE_CONSOLE_URL);
                     })),
                 );
                 let hint = View::new(&cx.app)

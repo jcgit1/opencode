@@ -191,7 +191,7 @@
       {
         "id": "big-pickle",
         "modelID": "big-pickle",
-        "providerID": "opencode",
+        "providerID": "lm9-opencode",
         "name": "Big Pickle",
         "status": "active",
         "enabled": true,
@@ -227,7 +227,7 @@
       {
         "id": "grok-code",
         "modelID": "grok-code",
-        "providerID": "opencode",
+        "providerID": "lm9-opencode",
         "name": "Grok Code",
         "status": "active",
         "enabled": true,
@@ -275,9 +275,9 @@
         "package": "@ai-sdk/test"
       },
       {
-        "id": "opencode",
-        "name": "OpenCode",
-        "integrationID": "opencode",
+        "id": "lm9-opencode",
+        "name": "LM9 OpenCode",
+        "integrationID": "lm9-opencode",
         "activation": "auto",
         "package": "@ai-sdk/test"
       }
@@ -330,13 +330,13 @@
     ],
     "/api/integration": [
       {
-        "id": "opencode",
-        "name": "OpenCode Console",
+        "id": "lm9-opencode",
+        "name": "LM9 OpenCode Console",
         "methods": [
           {
             "id": "device",
             "type": "oauth",
-            "label": "Sign in with OpenCode"
+            "label": "Sign in with LM9 OpenCode"
           }
         ],
         "connections": [

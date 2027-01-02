@@ -247,7 +247,7 @@ pub(crate) fn build_linux_config(
         .with_url_scheme(linux_url_scheme())
         .with_stage_root_prefix("lm9-opencode-rune")
         .with_version_banner_prefix("lm9-opencode-rune")
-        .with_managed_desktop_marker("X-LM9 OpenCode-Managed=true")
+        .with_managed_desktop_marker("X-OpenCode-Managed=true")
         .with_legacy_stage_warm_env("LM9_OPENCODE_STAGE_WARM")
         .with_appimage_inner_bin(Some(pkg.to_owned()))
         .with_user_data_sentinel("storage")
@@ -271,7 +271,7 @@ pub(crate) fn build_linux_config(
     if build_ch == "beta" {
         linux = linux.with_legacy_channel_alias("dev", "beta");
     }
-    linux.desktop_prefix_key = "X-LM9 OpenCode-Prefix".to_owned();
+    linux.desktop_prefix_key = "X-OpenCode-Prefix".to_owned();
     linux.extra_share_files = vec![
         format!("{pkg}/opencode-cli.version"),
         format!("{pkg}/apparmor-profile"),

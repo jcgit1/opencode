@@ -11,7 +11,7 @@ use crate::prelude::*;
 
 const DAY_MS: f64 = 86_400_000.0;
 const FREE_LIMIT_GO_URL: &str =
-    "https://opencode.ai/go?utm_source=opencode-tui&utm_medium=app&utm_campaign=free-limit-notice";
+    "https://opencode.ai/go?utm_source=lm9-opencode-tui&utm_medium=app&utm_campaign=free-limit-notice";
 
 pub fn message(error: &SessionStructuredError) -> String {
     if !error.message.is_empty() {

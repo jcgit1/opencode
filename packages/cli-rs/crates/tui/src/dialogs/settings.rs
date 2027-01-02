@@ -142,7 +142,7 @@ pub const SETTINGS: &[Setting] = &[
         "Appearance",
         &["theme", "name"],
         "Color theme used across the interface",
-        S("lm9-opencode"),
+        S("opencode"),
         &[],
         &[],
         &["color scheme", "colors"],
@@ -664,7 +664,7 @@ fn apply(tui: &Tui, info: Info) {
     {
         let mut state = tui.theme.borrow_mut();
         if new.name != old.name {
-            state.config_name(new.name.as_deref().unwrap_or("lm9-opencode"));
+            state.config_name(new.name.as_deref().unwrap_or("opencode"));
             changed = true;
         }
         if new.mode != old.mode

@@ -52,7 +52,8 @@ import {
 } from "../util/form"
 
 const INTEGRATION_PRIORITY: Record<string, number> = {
-  opencode: 0,
+  // 2027-01-02: the rebrand renamed the go key but missed this one; the integration id is `lm9-opencode`.
+  "lm9-opencode": 0,
   "lm9-opencode-go": 1,
   "google-ai-plan": 2,
   openai: 3,
@@ -72,7 +73,8 @@ const CLAUDE_CHECK_TIMEOUT_MS = 65_000
 const LISTED_UNDER: Record<string, string> = { [CLAUDE_AGENT]: "anthropic" }
 // Extra search terms for integrations people look up by a related product name, without changing the displayed label.
 const SEARCH_TERMS: Record<string, string[]> = {
-  opencode: ["console", "go", "zen", "plus", "account"],
+  // 2027-01-02: keyed by integration id, which the rebrand moved to `lm9-opencode`.
+  "lm9-opencode": ["console", "go", "zen", "plus", "account"],
   "google-ai-plan": ["antigravity", "agy", "gemini"],
 }
 const OPENCODE_CONSOLE_URL = "https://opencode.ai/console"

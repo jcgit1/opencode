@@ -115,7 +115,7 @@ fn preferences() -> Value {
 }
 
 fn theme() -> Theme {
-    Catalog::default().load("lm9-opencode", ThemeMode::Dark).unwrap().theme
+    Catalog::default().load("opencode", ThemeMode::Dark).unwrap().theme
 }
 
 /// A temporary state directory holding the fixture's `model.json`.

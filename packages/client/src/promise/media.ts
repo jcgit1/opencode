@@ -3,7 +3,9 @@ import type { MessageListInput, SessionInboxListInput, SessionMessageGetInput } 
 
 const MEDIA_URI_CAPABILITY = "experimental-media-uri"
 
-const CAPABILITIES_HEADER = "X-LM9 OpenCode-Capabilities"
+// Wire-compatible with the server's `x-opencode-capabilities` (case-insensitive); keep the upstream
+// header name — the rebrand must not rename protocol headers the server reads. (2027-01-02)
+const CAPABILITIES_HEADER = "X-OpenCode-Capabilities"
 
 const MEDIA_REF = /^media:([0-9a-f]{64})$/
 

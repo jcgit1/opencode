@@ -1187,7 +1187,7 @@ fn plain() -> Plain {
             lm9_opencode_tui_ui::keymap::Options::default(),
         ),
         theme: lm9_opencode_tui_ui::theme::Catalog::default()
-            .load("lm9-opencode", lm9_opencode_tui_ui::theme::ThemeMode::Dark)
+            .load("opencode", lm9_opencode_tui_ui::theme::ThemeMode::Dark)
             .unwrap()
             .theme,
     }

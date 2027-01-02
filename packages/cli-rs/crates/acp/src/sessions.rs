@@ -152,7 +152,8 @@ impl Sessions {
                 }
                 // ACP has no goal update, so each change to a session's goal is sent as `session_info_update`
                 // metadata, `null` once the goal is cleared.
-                "rpc.opencode.goal.changed" => {
+                // 2027-01-02: event type follows the plugin-id rebrand to `lm9-opencode.goal`.
+                "rpc.lm9-opencode.goal.changed" => {
                     let Some((session_id, update)) = goal_update(data) else { continue };
                     let target = lock(&self.entries).get(session_id).map(|entry| entry.attached.id.clone());
                     if let Some(target) = target {
@@ -560,7 +561,7 @@ impl Sessions {
     }
 }
 
-/// The session and the ACP update of an `rpc.opencode.goal.changed` event: its goal under `_meta["opencode/goal"]`,
+/// The session and the ACP update of an `rpc.lm9-opencode.goal.changed` event: its goal under `_meta["opencode/goal"]`,
 /// `null` once cleared. An event with no session ID, or a goal that is neither an object nor `null`, gives none.
 fn goal_update(data: &Value) -> Option<(&str, Value)> {
     let session_id = data.get("sessionID")?.as_str()?;

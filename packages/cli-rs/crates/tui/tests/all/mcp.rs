@@ -94,7 +94,7 @@ impl Kit {
         let log = fake.log();
         let deps = Deps {
             directory: DIRECTORY.into(),
-            config: support::config(support::decode(r#"{ "theme": { "name": "lm9-opencode", "mode": "dark" } }"#)),
+            config: support::config(support::decode(r#"{ "theme": { "name": "opencode", "mode": "dark" } }"#)),
             roots: support::roots(support::home_paths(home.path()), "test"),
             route: Route::Home,
             ..support::deps(Arc::new(fake))
@@ -441,7 +441,7 @@ fn mcp_skill_load_error_shows_its_message_on_prompt_submit() {
     let home = lm9_opencode_util::temp::tempdir().unwrap();
     let deps = Deps {
         directory: DIRECTORY.into(),
-        config: support::config(support::decode(r#"{ "theme": { "name": "lm9-opencode", "mode": "dark" } }"#)),
+        config: support::config(support::decode(r#"{ "theme": { "name": "opencode", "mode": "dark" } }"#)),
         roots: support::roots(support::home_paths(home.path()), "test"),
         route: support::session_route("ses_skill"),
         ..support::deps(Arc::new(fake))

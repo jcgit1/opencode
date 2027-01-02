@@ -765,7 +765,7 @@ function startFirstReads(base, token) {
   for (const path of paths) {
     const url = key + path;
     const headers = auth ? { Authorization: auth } : {};
-    if (path === sessionPath) headers['X-LM9 OpenCode-Capabilities'] = 'experimental-media-uri';
+    if (path === sessionPath) headers['X-OpenCode-Capabilities'] = 'experimental-media-uri';
     const controller = new AbortController();
     firstReadControllers.push(controller);
     const entry = { auth, controller, promise: null, done: undefined };

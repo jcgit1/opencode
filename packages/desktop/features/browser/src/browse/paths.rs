@@ -420,7 +420,7 @@ impl ExtensionStatus {
 }
 
 /// Queries `GET http://127.0.0.1:<port>/extension/status` with `Authorization: Bearer <token>`.
-/// Pass `include_in_app = true` to send `LM9 OpenCode-Browser-Client: lm9-opencode-desktop` so `in-app`
+/// Pass `include_in_app = true` to send `OpenCode-Browser-Client: opencode-desktop` so `in-app`
 /// and its tabs are included in `browsers[]` and `targets[]`.
 pub fn fetch_extension_status(
     port: u16,
@@ -430,7 +430,7 @@ pub fn fetch_extension_status(
     fetch_extension_status_for(port, token, include_in_app, None)
 }
 
-/// Like [`fetch_extension_status`], also forwarding `LM9 OpenCode-Browser-Session` when `session_id`
+/// Like [`fetch_extension_status`], also forwarding `OpenCode-Browser-Session` when `session_id`
 /// is a valid session identifier so the relay includes `in-app` and its tabs for that caller.
 pub fn fetch_extension_status_for(
     port: u16,
@@ -445,9 +445,9 @@ pub fn fetch_extension_status_for(
         .header("Host", &format!("127.0.0.1:{port}"))
         .header("Authorization", &format!("Bearer {token}"));
     if include_in_app {
-        req = req.header("LM9 OpenCode-Browser-Client", "lm9-opencode-desktop");
+        req = req.header("OpenCode-Browser-Client", "opencode-desktop");
         if let Some(sid) = session_id.filter(|s| super::sessions::is_valid_session_id(s)) {
-            req = req.header("LM9 OpenCode-Browser-Session", sid);
+            req = req.header("OpenCode-Browser-Session", sid);
         }
     }
     let mut resp = req.call().map_err(|e| e.to_string())?;

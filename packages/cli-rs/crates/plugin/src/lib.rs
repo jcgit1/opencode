@@ -37,7 +37,7 @@ pub mod slot;
 pub mod source;
 
 /// Generated TypeScript declarations for `lm9-opencode:plugin` (`script/gen/plugin-types-ts.ts`).
-pub const SCRIPT_TYPES: &str = include_str!("script/opencode-plugin.d.ts");
+pub const SCRIPT_TYPES: &str = include_str!("script/lm9-opencode-plugin.d.ts");
 /// Psychoscript's ambient global library, used with `noLib: true`: the lm9-opencode-carrier-0.2 build's `GLOBALS_DTS`,
 /// vendored, which a test holds to `psychoscript::global_names()`.
 #[cfg(script)]
