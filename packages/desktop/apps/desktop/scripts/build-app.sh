@@ -672,7 +672,7 @@ if [ "$LEGACY_MACOS_TRAMPOLINE" = 1 ] && [ "$EXE_NAME" != lm9-opencode-desktop ]
   "${CC:-clang}" -arch "$expected_arch" -mmacosx-version-min=12.0 -O2 -Wall -Wextra -Wwrite-strings -Werror \
     -Wl,-dead_strip \
     -DLEGACY_MACOS_EXE_TRAMPOLINE \
-    "-DOPENCODE_LEGACY_TRAMPOLINE_TARGET=\"$EXE_NAME\"" \
+    "-DLM9_OPENCODE_LEGACY_TRAMPOLINE_TARGET=\"$EXE_NAME\"" \
     "$shim_src" -o "$legacy_exe"
   if [ "${LM9_OPENCODE_RUNE_KEEP_SYMBOLS:-0}" != "1" ]; then
     strip "$legacy_exe" 2>&1 | grep -v 'will invalidate the code signature' >&2 || true

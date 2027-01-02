@@ -3,7 +3,7 @@
 // 1. `-DSQUIRREL_FRAMEWORK_STUB`:
 //    Minimal dynamic library stub for `Contents/Frameworks/Squirrel.framework/Versions/A/Squirrel`.
 //
-// 2. `-DLEGACY_MACOS_EXE_TRAMPOLINE -DOPENCODE_LEGACY_TRAMPOLINE_TARGET="\"LM9 OpenCode Dev\""`:
+// 2. `-DLEGACY_MACOS_EXE_TRAMPOLINE -DLM9_OPENCODE_LEGACY_TRAMPOLINE_TARGET="\"LM9 OpenCode Dev\""`:
 //    Signed regular-file Mach-O exec trampoline at `Contents/MacOS/opencode-desktop` for dev-channel
 //    installs migrating off Rune builds that shipped `CFBundleExecutable = lm9-opencode-desktop` (e.g.
 //    0.0.0-dev-1450). Pinned `rune-update` inspects `staged_app.join(&self.exe_rel)` as a regular

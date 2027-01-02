@@ -147,12 +147,12 @@ export function DocsSamples(props: {
                 variant="terminal"
                 kind="terminal"
                 label="Terminal"
-                copy="$ OPENCODE_DISABLE_PROJECT_CONFIG=1 lm9-opencode"
+                copy="$ LM9_OPENCODE_DISABLE_PROJECT_CONFIG=1 lm9-opencode"
               >
                 <pre data-component="code-block">
                   <code>
                     <span data-token="prompt">$ </span>
-                    <span data-token="flag">OPENCODE_DISABLE_PROJECT_CONFIG=1</span>{" "}
+                    <span data-token="flag">LM9_OPENCODE_DISABLE_PROJECT_CONFIG=1</span>{" "}
                     <span data-token="command">lm9-opencode</span>
                   </code>
                 </pre>
