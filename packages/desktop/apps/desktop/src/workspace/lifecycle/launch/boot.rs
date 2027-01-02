@@ -109,12 +109,12 @@ pub fn unwind_check_if_asked() {
     std::process::exit(if caught && alone && dropped == 34 { 0 } else { 1 });
 }
 
-/// Window title (`"LM9 OpenCode"` on stable, `"LM9 OpenCode Dev"` on dev/local, or `LM9_OPENCODE_RUNE_WINDOW_TITLE`).
+/// Window title (`"LM9-OpenCode"`, `"LM9-OpenCode Beta"` on the beta channel, or `LM9_OPENCODE_RUNE_WINDOW_TITLE`).
 pub fn window_title() -> &'static str {
     #[cfg(not(target_arch = "wasm32"))]
     let fallback = win_install::default_name(option_env!("LM9_OPENCODE_RUNE_BUILD_CHANNEL"));
     #[cfg(target_arch = "wasm32")]
-    let fallback = match option_env!("LM9_OPENCODE_RUNE_BUILD_CHANNEL") { Some("stable") => "LM9 OpenCode", Some("beta") => "LM9 OpenCode (Rune) Beta", _ => "LM9 OpenCode Dev" };
+    let fallback = match option_env!("LM9_OPENCODE_RUNE_BUILD_CHANNEL") { Some("stable") => "LM9-OpenCode", Some("beta") => "LM9-OpenCode Beta", _ => "LM9-OpenCode" };
     option_env!("LM9_OPENCODE_RUNE_WINDOW_TITLE").unwrap_or(fallback)
 }
 
