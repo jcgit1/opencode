@@ -59,7 +59,7 @@ all-providers = [
   "moonshot",
   "openai",
   "openai-compatible",
-  "lm9-opencode",
+  "opencode",
   "openrouter",
   "togetherai",
   "typesafe-ai",
@@ -142,7 +142,7 @@ moonshot = []
 openai-responses = []
 openai = ["openai-responses"]
 openai-compatible = []
-lm9-opencode = ["anthropic", "google", "mistral", "openai-responses"]
+opencode = ["anthropic", "google", "mistral", "openai-responses"]
 openrouter = []
 togetherai = []
 typesafe-ai = ["decision"]
