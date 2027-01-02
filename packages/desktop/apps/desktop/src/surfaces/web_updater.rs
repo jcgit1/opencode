@@ -5,9 +5,9 @@
 
 use std::cell::{Cell, RefCell};
 
-use opencode_i18n::t;
-use opencode_kernel::{Feature, KernelBuilder, Slot};
-use opencode_ui::toast::ToastButton;
+use lm9_opencode_i18n::t;
+use lm9_opencode_kernel::{Feature, KernelBuilder, Slot};
+use lm9_opencode_ui::toast::ToastButton;
 use rune::Tx;
 use wasm_bindgen::{JsCast, JsValue, closure::Closure};
 

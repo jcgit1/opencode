@@ -335,7 +335,7 @@ export const brandAssetActionStyles = [
   "text links",
   "hover reveal",
 ] as const
-// The /font film plate's poster: white "opencode" on black (default) or the light grid frame.
+// The /font film plate's poster: white "lm9-opencode" on black (default) or the light grid frame.
 export const filmPosters = ["inverted", "light"] as const
 // The agent rules button once it has copied: the same label with a check (default), or "Rules copied".
 export const agentButtonCopiedStyles = ["check only", "copied text"] as const
@@ -399,7 +399,7 @@ export const architectPatterns = [
   "grid",
   "aligned-grid",
   "lines",
-  "opencode-grid",
+  "lm9-opencode-grid",
   "molnar-squares",
   "rotating-ticks",
   "moire-grids",
@@ -1110,7 +1110,7 @@ function withPreset(settings: SiteSettings): SiteSettings {
 }
 
 // Bump the version when defaults change so old saved values do not mask them.
-const key = "opencode-site-settings-v3"
+const key = "lm9-opencode-site-settings-v3"
 let schema: ReturnType<typeof createSchema> | undefined
 // For tests that walk every setting (test/preload-settings.test.ts).
 export function siteSettingsSchema() {

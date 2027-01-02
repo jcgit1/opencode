@@ -1,7 +1,7 @@
 import type { install } from "./console-api"
 
 /** Set when a visitor quits OpenCode Lite: it no longer starts on its own in this browser until opencode.try(). */
-export const liteQuitKey = "opencode-lite-quit"
+export const liteQuitKey = "lm9-opencode-lite-quit"
 
 /**
  * window.opencode before anyone uses it: one line in the console, and a getter that loads the console
@@ -11,7 +11,7 @@ export const liteQuitKey = "opencode-lite-quit"
  * the console (console-api.ts).
  */
 export function installConsoleStub() {
-  if (Object.hasOwn(window, "opencode")) return
+  if (Object.hasOwn(window, "lm9-opencode")) return
   let loading: Promise<ReturnType<typeof install>> | undefined
   const load = () =>
     (loading ??= import("./console-api").then((module) => {
@@ -38,21 +38,21 @@ export function installConsoleStub() {
           )(...args),
         ),
     })
-  Object.defineProperty(window, "opencode", {
+  Object.defineProperty(window, "lm9-opencode", {
     configurable: true,
     get: () => {
       greet()
       return later([])
     },
   })
-  console.log("Type opencode to install, download or try OpenCode from here.")
+  console.log("Type lm9-opencode to install, download or try LM9 OpenCode from here.")
   if (matchMedia("(hover: none) and (pointer: coarse)").matches || localStorage.getItem(liteQuitKey)) return
   void import("@textjs/core/experimental").then((textjs) =>
     textjs.onConsoleIntent(
       // Settings › Other › Console API removes window.opencode when it's turned off, and Lite may have
       // been started by hand and quit since this page loaded. If Lite can't load, the greeting shows.
       (event) =>
-        Object.hasOwn(window, "opencode") &&
+        Object.hasOwn(window, "lm9-opencode") &&
         !localStorage.getItem(liteQuitKey) &&
         void load().then((loaded) => loaded.startLite(event.reason).catch(greet)),
       { engageSelector: false },

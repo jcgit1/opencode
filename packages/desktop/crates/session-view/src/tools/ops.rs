@@ -2,7 +2,7 @@
 
 use std::hash::{DefaultHasher, Hash, Hasher};
 
-use opencode_kit::model::ToolSummary;
+use lm9_opencode_kit::model::ToolSummary;
 use rune_knobs::Knobs;
 
 use super::{
@@ -148,7 +148,7 @@ pub(super) fn classify_tool(s: &dyn ToolsOps, c: &Call<'_>, is_shell_msg: bool) 
         "shell" if is_shell_msg => ToolRoute::ShellMessage,
         "shell" | "bash" => ToolRoute::Shell,
         // Without flattening, keep scripts as one flat Execute block (`tool-display.tsx:84,102`,
-        // `opencode#67434`); a stopped flat script draws as completed rather than failed.
+        // `lm9-opencode#67434`); a stopped flat script draws as completed rather than failed.
         "execute" if !s.flatten_code_mode() => ToolRoute::FlatExecute,
         "execute" => ToolRoute::ScriptTool,
         crate::turns::codemode::CODEMODE_SEARCH_TOOL => ToolRoute::CodemodeSearch,

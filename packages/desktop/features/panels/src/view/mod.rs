@@ -5,9 +5,9 @@ mod pane;
 mod region;
 mod strip;
 
-use opencode_ui::focus::FocusExt;
-use opencode_ui::keymap::Bind;
-use opencode_ui::palette::Pal;
+use lm9_opencode_ui::focus::FocusExt;
+use lm9_opencode_ui::keymap::Bind;
+use lm9_opencode_ui::palette::Pal;
 use rune::{Anim, Cursor, Drag, El, Icon, Phase, Spring, Tx, el, icon};
 
 use crate::SessionPane;
@@ -81,7 +81,7 @@ static LAYOUT_FULL_TINT: Icon = Icon {
 };
 
 /// The split's `ResizeHandle` (`direction="vertical" edge="start"`, `resize-handle.css`,
-/// `opencode#67765`): 8 tall across the lower pane's top edge, sizing it between `SPLIT_MIN_H`
+/// `lm9-opencode#67765`): 8 tall across the lower pane's top edge, sizing it between `SPLIT_MIN_H`
 /// and the column less `SPLIT_MIN_H`.
 fn split_handle<H: PanelsHost + 'static>(col_h: f32, split_h: f32, anchor_h: f32) -> El {
     el().key("side-split-resize")
@@ -97,7 +97,7 @@ fn split_handle<H: PanelsHost + 'static>(col_h: f32, split_h: f32, anchor_h: f32
 /// inside `side-region-clip` while its glyph cross-fades `LAYOUT_RIGHT` <-> `LAYOUT_RIGHT_FULL`.
 /// Pressing toggles the side region (hovering also opens the layout tray when enabled); while the open strip owns the toggle
 /// (`toggle_in_strip`), `side-toggle-slot` holds the Tab stop right after the strip's `+`
-/// (`opencode#65213`, `UP-131`) and `side-toggle` draws its focus ring. The host pins the unpinned
+/// (`lm9-opencode#65213`, `UP-131`) and `side-toggle` draws its focus ring. The host pins the unpinned
 /// 28×28 button at its `(top, right)` anchor insets in `window`.
 pub struct SideToggle {
     pub el: El,
@@ -120,7 +120,7 @@ fn side_toggle_shown(host: &dyn PanelsHost) -> bool {
 }
 
 /// Whether the open side region's first strip reserves the toggle's slot and Tab stop instead of
-/// the chat header (`opencode#65213`, `UP-131`). Returns `false` when the open `Side` pane is a
+/// the chat header (`lm9-opencode#65213`, `UP-131`). Returns `false` when the open `Side` pane is a
 /// chromeless sole-tab compact strip so the chat header reserves `header-side-slot` beside the
 /// sliding toggle.
 /// Like [`toggle_in_strip`], ignoring `side_open(host)` so retained closed side bodies hash and
@@ -154,12 +154,12 @@ fn side_toggle_shell(host: &dyn PanelsHost, p: &Pal) -> Option<SideToggle> {
     };
     let top = host.panel_chrome().top + 10.0;
     let right = 20.0 + side_offset;
-    let sw = opencode_ui::style::settled_software();
+    let sw = lm9_opencode_ui::style::settled_software();
     let resizing = host.side().is_resizing() || host.sidebar_resizing();
     let icon_fade: Anim = if sw { INSTANT } else { SIDE_SPRING.into() };
     let tray = host.layout_tray();
     let (split_glyph, closed_glyph) = if tray { (&LAYOUT_RIGHT_FULL, &LAYOUT_RIGHT) } else { (&REVIEW_RIGHT_FULL, &REVIEW_RIGHT) };
-    let label = if tray { opencode_i18n::t!("rune.panel.toggle") } else { opencode_i18n::t!("command.review.toggle") };
+    let label = if tray { lm9_opencode_i18n::t!("rune.panel.toggle") } else { lm9_opencode_i18n::t!("command.review.toggle") };
     let toggle = el()
         .key("side-toggle")
         .size(28.0, 28.0)
@@ -174,7 +174,7 @@ fn side_toggle_shell(host: &dyn PanelsHost, p: &Pal) -> Option<SideToggle> {
         toggle
             .focusable(false)
             .a11y_hidden()
-            .focus_ring_for("side-toggle-slot", opencode_ui::focus::WIDTH, opencode_ui::focus::INSET, opencode_ui::focus::color(p))
+            .focus_ring_for("side-toggle-slot", lm9_opencode_ui::focus::WIDTH, lm9_opencode_ui::focus::INSET, lm9_opencode_ui::focus::color(p))
     } else {
         toggle
             .role("button")
@@ -379,7 +379,7 @@ fn on_chat_resize_drag(host: &mut dyn PanelsHost, chat: f32, max: f32, d: &Drag,
             }
         }
     }
-    let rtl = opencode_i18n::direction() == opencode_i18n::Direction::Rtl;
+    let rtl = lm9_opencode_i18n::direction() == lm9_opencode_i18n::Direction::Rtl;
     let event = match d.phase {
         Phase::Down => ResizeEvent::Down { size: chat, min: lo_w, max: hi_w, stored, clicks: d.clicks },
         // The chat grows toward the side region: right, or left in a right-to-left window.

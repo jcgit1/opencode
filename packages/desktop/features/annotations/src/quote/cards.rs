@@ -2,7 +2,7 @@
 //! comment editor (`quote-comment.tsx`) or reveals a file comment in the view it was written in
 //! (`toggleContext`, `openComment`), and in the user bubble that sent them.
 
-use opencode_ui::focus::FocusExt as _;
+use lm9_opencode_ui::focus::FocusExt as _;
 use rune::{El, Tx, el};
 use session_view::composer::attachments::remove_button;
 use session_view::palette::Pal;
@@ -47,7 +47,7 @@ fn chip<H: QuoteHost + 'static>(s: &H, p: &Pal, item: &Pending) -> El {
     let active = s.quotes().comment.key() == Some(key);
     let body = card(p, &item.comment, true, active, false)
         .role("button")
-        .label_static(opencode_i18n::t!("session.quote.add"))
+        .label_static(lm9_opencode_i18n::t!("session.quote.add"))
         .hover(p.hover)
         .press(p.pressed)
         .focus_default(p)

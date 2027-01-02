@@ -7,10 +7,10 @@ import { isolatedEnv } from "./fixture/environment"
 
 test("standalone server exits when its owner is killed", async () => {
   // Windows can hold the server's files briefly after it exits; the fixture retries removal on EBUSY.
-  await using root = await tmpdir("opencode-cli-standalone-")
+  await using root = await tmpdir("lm9-opencode-cli-standalone-")
   const owner = Bun.spawn([process.execPath, path.join(import.meta.dir, "fixture/standalone-owner.ts")], {
     cwd: path.join(import.meta.dir, ".."),
-    env: isolatedEnv(root.path, { OPENCODE_SERVER_USERNAME: "custom" }),
+    env: isolatedEnv(root.path, { LM9_OPENCODE_SERVER_USERNAME: "custom" }),
     stdin: "ignore",
     stdout: "pipe",
     stderr: "pipe",
@@ -37,7 +37,7 @@ test("standalone server exits when its owner is killed", async () => {
 })
 
 test("standalone start fails when the server never reports readiness", async () => {
-  await using root = await tmpdir("opencode-cli-standalone-")
+  await using root = await tmpdir("lm9-opencode-cli-standalone-")
   const pidFile = path.join(root.path, "pid")
   const tmpFile = path.join(root.path, "pid.tmp")
   const script = `const fs = require("fs"); fs.writeFileSync(${JSON.stringify(tmpFile)}, String(process.pid)); fs.renameSync(${JSON.stringify(tmpFile)}, ${JSON.stringify(pidFile)}); setInterval(() => {}, 1000)`
@@ -58,7 +58,7 @@ test("standalone start fails when the server never reports readiness", async () 
     expect(pid).toBeGreaterThan(0)
     const error = await early
     expect(error.message).toBe(
-      "Standalone server did not report readiness within 2s; set OPENCODE_PRINT_LOGS=1 to see its logs",
+      "Standalone server did not report readiness within 2s; set LM9_OPENCODE_PRINT_LOGS=1 to see its logs",
     )
     expect(await waitForExit(pid)).toBe(true)
   } finally {

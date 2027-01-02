@@ -14,17 +14,17 @@
 
 use std::collections::HashSet;
 
-use opencode_api::generated::{
+use lm9_opencode_api::generated::{
     JobCodeMode, JobInfo, JobProgress, JobStatus, LocationQueryInput, SessionMessageAssistantContentItem,
     SessionMessageAssistantTool, SessionMessageAssistantToolState, SessionMessageShellStatus, ShellRemoveInput,
 };
-use opencode_tui_ui::dialog::{DIALOG_INSET, DIALOG_LIST_INSET, DialogCx};
-use opencode_tui_ui::locale::{string_width, truncate_width};
-use opencode_tui_ui::motion::{
+use lm9_opencode_tui_ui::dialog::{DIALOG_INSET, DIALOG_LIST_INSET, DialogCx};
+use lm9_opencode_tui_ui::locale::{string_width, truncate_width};
+use lm9_opencode_tui_ui::motion::{
     ActivityColors, ActivitySprites, ActivityState, ActivityTick, SPINNER_FRAMES_LOW, SPINNER_INTERVAL,
     resolve_spinner_ink,
 };
-use opencode_tui_ui::tool_info::{ToolInput, tool_metadata};
+use lm9_opencode_tui_ui::tool_info::{ToolInput, tool_metadata};
 use opentui::widget::Input;
 
 use super::tree::{Key, Row, Show, Tone, Tree};
@@ -413,7 +413,7 @@ impl Popup {
             })
             .collect();
         let footer = View::new(app);
-        let root = opencode_tui_ui::dialog::layout_view(cx, &head, &body, Some(&footer), DIALOG_INSET, 1);
+        let root = lm9_opencode_tui_ui::dialog::layout_view(cx, &head, &body, Some(&footer), DIALOG_INSET, 1);
         self.register(cx);
         *self.view.borrow_mut() = Some(Widgets {
             cx: cx.clone(),
@@ -877,7 +877,7 @@ impl Popup {
         let Some(view) = view.as_ref() else { return };
         let theme = &view.cx.theme;
         let cap = self.cap();
-        let animations = opencode_tui_ui::motion::enabled(tui.config().info.animations);
+        let animations = lm9_opencode_tui_ui::motion::enabled(tui.config().info.animations);
         // The low frames sit on the text's line, where the usual ones float above it.
         let frames = SPINNER_FRAMES_LOW;
         // Held still, `⋯` as the footer's pill and the child strip show.
@@ -930,7 +930,7 @@ impl Popup {
         let has_working = state.rows.iter().skip(state.offset).take(cap).any(|row| row.glyph == Some(Glyph::Working));
         let popup_state = if tab == Tab::Subagents { ActivityState::Thinking } else { ActivityState::Running };
         let target = if has_working { crate::frame::ring::activity_placeholders(&tui).0 } else { None };
-        let kitty: Option<(Rc<ActivitySprites>, f64, Color, Color, opencode_tui_ui::motion::KittyTarget)> =
+        let kitty: Option<(Rc<ActivitySprites>, f64, Color, Color, lm9_opencode_tui_ui::motion::KittyTarget)> =
             if let Some(target) = target {
                 self.acquire_sprites(&tui);
                 let sprites = tui.frame.activity.clone();
@@ -1101,7 +1101,7 @@ impl Popup {
                 let weak = self.this.clone();
                 *self.kitty_tick.borrow_mut() = Some(sprites.subscribe(move |_| {
                     let Some(popup) = weak.upgrade() else { return false };
-                    if !opencode_tui_ui::motion::running() {
+                    if !lm9_opencode_tui_ui::motion::running() {
                         let old = popup.kitty_tick.borrow_mut().take();
                         drop(old);
                         return false;
@@ -1208,7 +1208,7 @@ impl Popup {
         }
     }
 
-    /// The raised band `dialog::footer` draws, flush with the bottom, in OpenCode's `key label` grammar: the
+    /// The raised band `dialog::footer` draws, flush with the bottom, in LM9 OpenCode's `key label` grammar: the
     /// Subagents views on the left, lit while they show; on the right the few actions the selected row has. It is built
     /// again only when it says something new, and not at all with nothing to say.
     fn draw_footer(self: &Rc<Self>, view: &Widgets, theme: &Theme, parts: FooterParts) {
@@ -1354,7 +1354,7 @@ fn footer_parts(state: &State, tab: Tab, width: usize) -> FooterParts {
 }
 
 /// The session's running shells, newest last.
-fn shell_rows(state: &opencode_store::State, session: &SessionID) -> Vec<Row> {
+fn shell_rows(state: &lm9_opencode_store::State, session: &SessionID) -> Vec<Row> {
     state
         .session_shells(session)
         .into_iter()
@@ -1395,13 +1395,13 @@ fn cancel_job(tui: &Tui, id: &str) {
 }
 
 /// The running scripts and image/video jobs the session itself owns (TS `listedJobs`).
-fn listed_jobs(state: &opencode_store::State, session: &SessionID) -> Vec<JobInfo> {
+fn listed_jobs(state: &lm9_opencode_store::State, session: &SessionID) -> Vec<JobInfo> {
     state.jobs(session).into_iter().filter(|job| crate::plugins::host::is_listed_job(job, session)).cloned().collect()
 }
 
 /// A job's row (TS `jobLabel` / `jobProgress`): scripts use the first line of their code (else title), while
 /// images and videos show the output file's basename, with the model inline for images.
-fn job_rows(state: &opencode_store::State, session: &SessionID, jobs: &[JobInfo]) -> Vec<Row> {
+fn job_rows(state: &lm9_opencode_store::State, session: &SessionID, jobs: &[JobInfo]) -> Vec<Row> {
     let messages = state.messages(session);
     jobs.iter()
         .map(|job| {
@@ -1429,7 +1429,7 @@ fn job_rows(state: &opencode_store::State, session: &SessionID, jobs: &[JobInfo]
         .collect()
 }
 
-pub(super) fn script_row_title(state: &opencode_store::State, session: &SessionID, job: &JobCodeMode) -> String {
+pub(super) fn script_row_title(state: &lm9_opencode_store::State, session: &SessionID, job: &JobCodeMode) -> String {
     single_line(script_label(state.messages(session), &job.id, job.title.as_deref()))
 }
 
@@ -1711,7 +1711,7 @@ mod tests {
 
     #[test]
     fn script_label_skips_leading_input_heredocs() {
-        use opencode_api::generated::{SessionMessageAssistant, SessionMessageToolStateCompleted};
+        use lm9_opencode_api::generated::{SessionMessageAssistant, SessionMessageToolStateCompleted};
 
         let label = |code: &str, title: Option<&str>| {
             let messages = [SessionMessageInfo::Assistant(SessionMessageAssistant {

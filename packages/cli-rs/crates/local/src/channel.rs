@@ -4,14 +4,14 @@ use std::ffi::OsString;
 
 use crate::lock;
 
-/// The fallback channel when `OPENCODE_CHANNEL` is unset or empty at both run time and compile time.
+/// The fallback channel when `LM9_OPENCODE_CHANNEL` is unset or empty at both run time and compile time.
 const FALLBACK: &str = "latest";
 
-/// The default channel when `OPENCODE_CHANNEL` is unset or empty at run time: the non-empty
-/// `OPENCODE_CHANNEL` baked in at compile time, else `latest`. `latest` shares `service.json` and
+/// The default channel when `LM9_OPENCODE_CHANNEL` is unset or empty at run time: the non-empty
+/// `LM9_OPENCODE_CHANNEL` baked in at compile time, else `latest`. `latest` shares `service.json` and
 /// port `0xC0DE` with `dev`, `beta`, and `next`, so an unconfigured build finds a released client's
 /// service.
-pub const DEFAULT: &str = resolve_default(option_env!("OPENCODE_CHANNEL"));
+pub const DEFAULT: &str = resolve_default(option_env!("LM9_OPENCODE_CHANNEL"));
 
 const fn resolve_default(built: Option<&str>) -> &str {
     match built {
@@ -34,7 +34,7 @@ impl Channels {
         Self::from_vars(|name| std::env::var_os(name))
     }
 
-    /// `OPENCODE_CHANNEL` defaults to [`DEFAULT`]. `OPENCODE_TUI_CHANNEL` overrides it for storage only.
+    /// `LM9_OPENCODE_CHANNEL` defaults to [`DEFAULT`]. `LM9_OPENCODE_TUI_CHANNEL` overrides it for storage only.
     pub fn from_vars(var: impl Fn(&str) -> Option<OsString>) -> Self {
         Self::from_vars_with_default(var, DEFAULT)
     }
@@ -42,8 +42,8 @@ impl Channels {
     fn from_vars_with_default(var: impl Fn(&str) -> Option<OsString>, default: &str) -> Self {
         let set =
             |name: &str| var(name).filter(|value| !value.is_empty()).map(|value| value.to_string_lossy().into_owned());
-        let channel = set("OPENCODE_CHANNEL").unwrap_or_else(|| default.to_string());
-        Self { storage: set("OPENCODE_TUI_CHANNEL").unwrap_or_else(|| channel.clone()), channel }
+        let channel = set("LM9_OPENCODE_CHANNEL").unwrap_or_else(|| default.to_string());
+        Self { storage: set("LM9_OPENCODE_TUI_CHANNEL").unwrap_or_else(|| channel.clone()), channel }
     }
 }
 
@@ -127,18 +127,18 @@ mod tests {
 
     #[test]
     fn channel_from_env() {
-        assert_eq!(DEFAULT, option_env!("OPENCODE_CHANNEL").filter(|c| !c.is_empty()).unwrap_or("latest"));
+        assert_eq!(DEFAULT, option_env!("LM9_OPENCODE_CHANNEL").filter(|c| !c.is_empty()).unwrap_or("latest"));
         assert_eq!((resolve_default(None), resolve_default(Some(""))), ("latest", "latest"));
         assert_eq!(resolve_default(Some("dev")), "dev");
         assert_eq!(Channels::from_vars(|_| None), Channels { channel: DEFAULT.into(), storage: DEFAULT.into() });
         assert_eq!(channels(&[], "dev"), Channels { channel: "dev".into(), storage: "dev".into() });
-        assert_eq!(channels(&[("OPENCODE_CHANNEL", "")], "dev").channel, "dev");
+        assert_eq!(channels(&[("LM9_OPENCODE_CHANNEL", "")], "dev").channel, "dev");
         assert_eq!(
-            channels(&[("OPENCODE_CHANNEL", "beta")], "dev"),
+            channels(&[("LM9_OPENCODE_CHANNEL", "beta")], "dev"),
             Channels { channel: "beta".into(), storage: "beta".into() }
         );
         assert_eq!(
-            channels(&[("OPENCODE_CHANNEL", "oc-x"), ("OPENCODE_TUI_CHANNEL", "dev")], "latest"),
+            channels(&[("LM9_OPENCODE_CHANNEL", "oc-x"), ("LM9_OPENCODE_TUI_CHANNEL", "dev")], "latest"),
             Channels { channel: "oc-x".into(), storage: "dev".into() }
         );
         assert_eq!(filename("a b/ü😀"), "service-a-b----.json");

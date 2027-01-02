@@ -49,10 +49,10 @@ import {
   Stream,
   type Types,
 } from "effect"
-import { ConfigMCP } from "@opencode/schema/config/mcp"
-import { Mcp } from "@opencode/schema/mcp"
-import type { Session } from "@opencode/schema/session"
-import { isRecord } from "@opencode/util/record"
+import { ConfigMCP } from "@lm9opencode/schema/config/mcp"
+import { Mcp } from "@lm9opencode/schema/mcp"
+import type { Session } from "@lm9opencode/schema/session"
+import { isRecord } from "@lm9opencode/util/record"
 import { codecFor } from "../tool/runtime.js"
 import { McpStdio } from "./stdio.js"
 import { McpTarget } from "./target.js"
@@ -75,7 +75,7 @@ const DEFAULT_EXECUTION_TIMEOUT = 12 * 60 * 60 * 1_000 // 12 hours
 const ATTACHED_EXECUTION_TIMEOUT = 10 * 60 * 1_000 // 10 minutes
 const TERMINATE_TIMEOUT = 1_000
 /** How long a server has to answer the version probe before it is taken for a legacy one. */
-export const ProbeTimeout = Context.Reference<number>("@opencode/McpClient/ProbeTimeout", {
+export const ProbeTimeout = Context.Reference<number>("@lm9opencode/McpClient/ProbeTimeout", {
   defaultValue: () => 5_000,
 })
 // SEP-2243 HeaderMismatch; the SDK does not export the constant.
@@ -492,7 +492,7 @@ export const connect = Effect.fnUntraced(function* (options: ConnectOptions) {
     const runFork = Effect.runForkWith(context)
     const runPromise = Effect.runPromiseWith(context)
     const cache = new InMemoryResponseCacheStore()
-    const client = new Client(options.clientInfo ?? { name: "opencode", version: "unknown" }, {
+    const client = new Client(options.clientInfo ?? { name: "lm9-opencode", version: "unknown" }, {
       responseCacheStore: cache,
       capabilities: {
         ...(elicitation ? { elicitation: { form: {}, url: {} } } : {}),
@@ -646,7 +646,7 @@ export const connect = Effect.fnUntraced(function* (options: ConnectOptions) {
           args: target.args,
           cwd: McpStdio.resolveCwd(options.directory, target.config.cwd),
           environment: {
-            ...(command === "opencode" ? { BUN_BE_BUN: "1" } : {}),
+            ...(command === "lm9-opencode" ? { BUN_BE_BUN: "1" } : {}),
             ...target.config.environment,
           },
         }).pipe(Effect.flatMap((transport) => initialize(transport, protocol)))

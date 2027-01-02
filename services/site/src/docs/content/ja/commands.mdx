@@ -15,14 +15,14 @@ TUI から対象を指定して実行します。
 /review src/auth.ts
 ```
 
-OpenCode は `Review src/auth.ts for bugs and missing tests.` をユーザープロンプトとして送信します。
+LM9 OpenCode は `Review src/auth.ts for bugs and missing tests.` をユーザープロンプトとして送信します。
 
 ## Markdown
 
-グローバルのコマンドは `~/.config/opencode/commands/` に、プロジェクトのコマンドは `.opencode/commands/` に置きます。
+グローバルのコマンドは `~/.config/lm9-opencode/commands/` に、プロジェクトのコマンドは `.opencode/commands/` に置きます。
 
 ```text
-~/.config/opencode/commands/review.md
+~/.config/lm9-opencode/commands/review.md
 .opencode/commands/review.md
 ```
 
@@ -48,9 +48,9 @@ Review $ARGUMENTS. Report bugs first.
 
 ## JSON
 
-任意の OpenCode JSON または JSONC の[設定ファイル](/config)の `commands` の下にコマンドを定義します。各コマンドには `template` が必要です。
+任意の LM9 OpenCode JSON または JSONC の[設定ファイル](/config)の `commands` の下にコマンドを定義します。各コマンドには `template` が必要です。
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "commands": {
@@ -77,7 +77,7 @@ Markdown の frontmatter と JSON のエントリは同じフィールドを受�
 
 たとえば、次の JSON コマンドは現在の任意フィールドをすべて設定しています。
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "commands": {
     "audit": {
@@ -119,11 +119,11 @@ Check $1. Focus on $2.
 Compare $1 with $2.
 ```
 
-`/compare api stable branch` の場合、OpenCode は `Compare api with stable branch.` を送信します。
+`/compare api stable branch` の場合、LM9 OpenCode は `Compare api with stable branch.` を送信します。
 
 ## フォールバック
 
-テンプレートに `$ARGUMENTS` も位置プレースホルダーもない場合、OpenCode は空行の後に空でない引数を追加します。
+テンプレートに `$ARGUMENTS` も位置プレースホルダーもない場合、LM9 OpenCode は空行の後に空でない引数を追加します。
 
 ```md title=".opencode/commands/explain.md"
 Explain this code clearly.
@@ -147,7 +147,7 @@ Review this diff:
 !`git diff --stat && git diff`
 ```
 
-OpenCode は各ブロックを、アクティブなプロジェクトの場所で設定済みのシェルを使って実行し、結合した出力を挿入します。引数のプレースホルダーは先に展開されます。
+LM9 OpenCode は各ブロックを、アクティブなプロジェクトの場所で設定済みのシェルを使って実行し、結合した出力を挿入します。引数のプレースホルダーは先に展開されます。
 
 ```md title=".opencode/commands/history.md"
 Summarize these commits:
@@ -158,7 +158,7 @@ Summarize these commits:
 `/history 5` の場合、シェルは `git log --oneline -5` を受け取ります。信頼できない引数をシェルブロック内に置かないでください。
 
 <Callout type="warning">
-  シェルブロックは、OpenCode がコマンドを評価するときに、エージェントのツール権限の流れの外で実行されます。信頼できるソースのコマンドだけを使用してください。
+  シェルブロックは、LM9 OpenCode がコマンドを評価するときに、エージェントのツール権限の流れの外で実行されます。信頼できるソースのコマンドだけを使用してください。
 </Callout>
 
 ## 添付ファイル
@@ -169,7 +169,7 @@ Summarize these commits:
 Review @README.md.
 ```
 
-ファイルを添付するには、コマンドを実行するときに入力欄から追加します。OpenCode は、展開されたプロンプトを送信するときに、入力欄での添付ファイルを保持します。
+ファイルを添付するには、コマンドを実行するときに入力欄から追加します。LM9 OpenCode は、展開されたプロンプトを送信するときに、入力欄での添付ファイルを保持します。
 
 ## 実行
 
@@ -216,7 +216,7 @@ subagent: true
 Audit $ARGUMENTS for bugs and missing tests.
 ```
 
-親セッションは引き続き利用でき、エージェントとモデルも変わりません。子セッションが終了すると、OpenCode は結果または失敗を親セッションに通知します。
+親セッションは引き続き利用でき、エージェントとモデルも変わりません。子セッションが終了すると、LM9 OpenCode は結果または失敗を親セッションに通知します。
 
 | 値       | 動作                                                                                     |
 | -------- | ---------------------------------------------------------------------------------------- |
@@ -238,14 +238,14 @@ subtask: true
 Markdown と JSON のコマンドは 1 つのレジストリを共有します。後のソースが、同じ名前の以前のコマンドを置き換えます。
 
 ```text
-~/.config/opencode/commands/review.md   # Lower priority
+~/.config/lm9-opencode/commands/review.md   # Lower priority
 .opencode/commands/review.md           # Replaces the global command
 ```
 
-プロジェクトのソースはグローバルのソースより優先されます。プロジェクト内では、カレントディレクトリに近いソースが上位ディレクトリのソースより優先されます。カスタム定義で、先に読み込まれた組み込みコマンドを上書きすることもできます。OpenCode はコマンドファイルや設定が変わると自動で読み込み直します。
+プロジェクトのソースはグローバルのソースより優先されます。プロジェクト内では、カレントディレクトリに近いソースが上位ディレクトリのソースより優先されます。カスタム定義で、先に読み込まれた組み込みコマンドを上書きすることもできます。LM9 OpenCode はコマンドファイルや設定が変わると自動で読み込み直します。
 
 ```md title=".opencode/commands/review.md"
 Review only the staged changes: !`git diff --cached`
 ```
 
-このファイルを保存すると、OpenCode を再起動せずに `/review` が更新されます。
+このファイルを保存すると、LM9 OpenCode を再起動せずに `/review` が更新されます。

@@ -681,7 +681,7 @@ const readPluginBuf = (rel, full) => {
 // ── 4. Plugin contract bindings: opencode-plugin-spec -- --check ──────────────
 
 // The one step here that starts cargo, and so a compiler whenever the spec crate or its contract
-// changed since its last run. OPENCODE_GUARDRAILS_NO_CARGO=1 skips it on a machine that must not
+// changed since its last run. LM9_OPENCODE_GUARDRAILS_NO_CARGO=1 skips it on a machine that must not
 // compile; CI never sets it, so the check on a pull request's head always runs.
 // Canonical SHA-256 of opencode-plugin-spec inputs/outputs (plus optional build.rs and
 // rust-toolchain.toml), its sorted Cargo.lock closure, [workspace.package], and matched
@@ -701,25 +701,25 @@ const PLUGIN_SPEC_PATHS = [
   "plugins/types/ui.d.ts",
   "rust-toolchain.toml",
 ];
-const skipCargo = process.env.OPENCODE_GUARDRAILS_NO_CARGO === "1";
+const skipCargo = process.env.LM9_OPENCODE_GUARDRAILS_NO_CARGO === "1";
 
 if (skipCargo) {
   console.log("  SKIP   step 4 skipped locally (plugin-spec check runs in CI)");
 } else {
-  const digest = hashPluginSpecDigest(root, "opencode-plugin-spec", PLUGIN_SPEC_PATHS);
+  const digest = hashPluginSpecDigest(root, "lm9-opencode-plugin-spec", PLUGIN_SPEC_PATHS);
   if (digest === PLUGIN_SPEC_SHA256) {
     summaries.push(`plugin spec: ok (sha256 ${digest.slice(0, 12)} unchanged)`);
   } else {
-    const res = spawnSync("cargo", ["run", "-q", "-p", "opencode-plugin-spec", "--", "--check"], {
+    const res = spawnSync("cargo", ["run", "-q", "-p", "lm9-opencode-plugin-spec", "--", "--check"], {
       cwd: root,
       encoding: "utf8",
       maxBuffer: 16 * 1024 * 1024,
     });
     if (res.error) {
-      errors.push(`opencode-plugin-spec --check: failed to run cargo (${res.error.message})`);
+      errors.push(`lm9-opencode-plugin-spec --check: failed to run cargo (${res.error.message})`);
     } else if (res.status !== 0) {
       const detail = (res.stderr || res.stdout || "").trim().replace(/\r?\n/g, " | ");
-      errors.push(`opencode-plugin-spec --check failed (exit ${res.status}): ${detail}`);
+      errors.push(`lm9-opencode-plugin-spec --check failed (exit ${res.status}): ${detail}`);
     } else {
       const out = (res.stdout || "").trim();
       const hint = digest ? ` (update PLUGIN_SPEC_SHA256 to ${digest} to skip cargo)` : "";

@@ -2,8 +2,8 @@
 
 export * as SkillPlugin from "./skill.js"
 
-import { define, type Context } from "@opencode/plugin/effect/plugin"
-import { Document } from "@opencode/schema/config"
+import { define, type Context } from "@lm9opencode/plugin/effect/plugin"
+import { Document } from "@lm9opencode/schema/config"
 import { Effect } from "effect"
 import { AbsolutePath } from "../schema.js"
 import { Skill } from "../skill.js"
@@ -11,7 +11,7 @@ import { CodeModeApi } from "../codemode/api.js"
 import { Config } from "../config.js"
 import { Environment } from "../environment/index.js"
 import { PermissionPolicy } from "../permission/policy.js"
-import { Global } from "@opencode/util/global"
+import { Global } from "@lm9opencode/util/global"
 import os from "os"
 import opencodeContent from "./skill/opencode.md" with { type: "text" }
 import reportContent from "./skill/report.md" with { type: "text" }
@@ -22,12 +22,12 @@ export const OpencodeContent = opencodeContent
 export const ReportContent = reportContent
 
 export const OpencodeDescription =
-  "Use this skill for any question about OpenCode itself, including how OpenCode works, using or configuring it, migrating from V1 to V2, troubleshooting it, developing plugins or integrations, using the OpenCode SDK, clients, server, or API, and contributing to the OpenCode codebase. Also use it for OpenCode agents, commands, skills, tools, permissions, MCP servers, providers, models, themes, keybinds, formatters, the CLI, TUI, desktop app, and web app."
+  "Use this skill for any question about LM9 OpenCode itself, including how LM9 OpenCode works, using or configuring it, migrating from V1 to V2, troubleshooting it, developing plugins or integrations, using the LM9 OpenCode SDK, clients, server, or API, and contributing to the LM9 OpenCode codebase. Also use it for LM9 OpenCode agents, commands, skills, tools, permissions, MCP servers, providers, models, themes, keybinds, formatters, the CLI, TUI, desktop app, and web app."
 const REPORT_DESCRIPTION =
-  "Use when the user wants to report an opencode issue or bug. Collect standard diagnostics, add user-specific reproduction context, and publish the issue with GitHub CLI."
+  "Use when the user wants to report an lm9-opencode issue or bug. Collect standard diagnostics, add user-specific reproduction context, and publish the issue with GitHub CLI."
 
 export const Plugin = define({
-  id: "opencode.skill",
+  id: "lm9-opencode.skill",
   effect: Effect.fn(function* (ctx) {
     const reportContent = yield* reportContentWithDiagnostics(ctx.app)
     const environment = yield* Environment.Service
@@ -38,7 +38,7 @@ export const Plugin = define({
         .filter((entry): entry is Document => entry.type === "document")
         .flatMap((entry) => entry.info.permissions ?? []),
     )
-    // The API section and its files describe `opencode://` fetch, which only a local server environment provides.
+    // The API section and its files describe `lm9-opencode://` fetch, which only a local server environment provides.
     const api =
       environment.id === Environment.localID &&
       CodeModeApi.isAvailable(codeModeApi) &&
@@ -49,10 +49,10 @@ export const Plugin = define({
     yield* skills.transform((editor) => {
       editor.add(
         Skill.Info.make({
-          id: Skill.ID.make("opencode"),
-          name: Skill.Name.make("OpenCode"),
+          id: Skill.ID.make("lm9-opencode"),
+          name: Skill.Name.make("LM9 OpenCode"),
           description: OpencodeDescription,
-          path: AbsolutePath.make("skill://opencode/SKILL.md"),
+          path: AbsolutePath.make("skill://lm9-opencode/SKILL.md"),
           content: api ? OpencodeContent.replace("## [Client]", `${apiContent}\n## [Client]`) : OpencodeContent,
         }),
         api ? files : undefined,
@@ -84,7 +84,7 @@ const reportContentWithDiagnostics = Effect.fn("SkillPlugin.reportContentWithDia
     "",
     "These values were captured when the built-in report skill was registered. Verify them before publishing.",
     "",
-    `- opencode version: ${app.version}`,
+    `- lm9-opencode version: ${app.version}`,
     `- install/channel: ${app.channel}`,
     `- OS: ${os.type()} ${os.release()} (${os.platform()} ${os.arch()}${emulated ? ", emulated on ARM64" : ""})`,
     `- Terminal: ${terminal()}`,

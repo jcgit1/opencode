@@ -1,11 +1,11 @@
 export * as PluginHost from "./host.js"
 
-import { Plugin } from "@opencode/plugin/effect"
-import type { AISDKHooks } from "@opencode/plugin/effect/aisdk"
-import type { IntegrationMethodRegistration } from "@opencode/plugin/effect/integration"
-import { EventManifest } from "@opencode/schema/event-manifest"
-import type { Event } from "@opencode/schema/event"
-import { ServerConfig } from "@opencode/schema/mcp"
+import { Plugin } from "@lm9opencode/plugin/effect"
+import type { AISDKHooks } from "@lm9opencode/plugin/effect/aisdk"
+import type { IntegrationMethodRegistration } from "@lm9opencode/plugin/effect/integration"
+import { EventManifest } from "@lm9opencode/schema/event-manifest"
+import type { Event } from "@lm9opencode/schema/event"
+import { ServerConfig } from "@lm9opencode/schema/mcp"
 import { App } from "../app.js"
 import { Clock, Effect, Schema, Stream } from "effect"
 import { Agent } from "../agent.js"
@@ -44,7 +44,7 @@ import { Generate } from "../generate.js"
 import { Permission } from "../permission.js"
 import { PluginHooks } from "./hooks.js"
 import { type Interface, Service } from "./service.js"
-import { LayerNode } from "@opencode/util/effect/layer-node"
+import { LayerNode } from "@lm9opencode/util/effect/layer-node"
 
 const mutable = <T>(value: T) => value as DeepMutable<T>
 type RpcEvent = Event.Payload & {
@@ -361,7 +361,7 @@ export const makeFactory = Effect.fn("PluginHost.makeFactory")(function* (plugin
             sessionID: session.id,
             directory: session.location.directory,
             time: yield* Clock.currentTimeMillis,
-            title: input.title ?? (session.title || "OpenCode"),
+            title: input.title ?? (session.title || "LM9 OpenCode"),
             body: input.body,
             data: {},
             attention: input.attention ?? false,

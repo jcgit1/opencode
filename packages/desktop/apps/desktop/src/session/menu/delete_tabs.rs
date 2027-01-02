@@ -5,12 +5,12 @@ mod index;
 use std::borrow::Cow;
 use std::collections::{HashMap, HashSet};
 
-use opencode_kernel::Slot;
-use opencode_kit::model::SessionInfo;
-use opencode_kit::servers::ServerKey;
+use lm9_opencode_kernel::Slot;
+use lm9_opencode_kit::model::SessionInfo;
+use lm9_opencode_kit::servers::ServerKey;
 use rune::Tx;
 
-use opencode_feature_session_menu::{send_delete, send_deletes, undelete};
+use lm9_opencode_feature_session_menu::{send_delete, send_deletes, undelete};
 use crate::archive_trail::TabWas;
 use crate::pickers::PickerHost as _;
 use crate::tabs::{ClosedTab, Tab};
@@ -685,7 +685,7 @@ impl App {
             gone.push(DeletedEntry { server, session: id, hidden, tabs });
         }
         let n = gone.len();
-        let label = if n == 1 { opencode_i18n::t!("rune.undo.sessionDeleted").to_owned() } else { opencode_i18n::t!("rune.undo.sessionsDeleted", count = n) };
+        let label = if n == 1 { lm9_opencode_i18n::t!("rune.undo.sessionDeleted").to_owned() } else { lm9_opencode_i18n::t!("rune.undo.sessionsDeleted", count = n) };
         crate::undo::offer(self, &label, crate::undo::Undoable::DeletedMany(gone));
     }
 }

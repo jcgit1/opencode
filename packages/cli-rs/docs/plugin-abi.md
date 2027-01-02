@@ -1,6 +1,6 @@
 # The plugin contract
 
-This is the reference for the contract between `opencode-native` and its plugins: its messages, what a plugin
+This is the reference for the contract between `lm9-opencode-native` and its plugins: its messages, what a plugin
 registers and draws, what each callback may do, and how the host runs a plugin on each carrier. Read [`plugins.md`](plugins.md)
 first. The contract is the crate `crates/plugin-abi`, whose rustdoc documents every type; the host side is
 `crates/plugin`. Paths are relative to `packages/cli-rs`.
@@ -546,8 +546,8 @@ every clone of the waker, waiting for wakes in progress, before `on_dispose` run
 ## The JS host
 
 The JS host (`crates/plugin/src/pipe`) is one Bun process for every TypeScript TUI plugin, found and started as
-[TypeScript plugins](plugins.md#typescript-plugins) describes. The cargo feature `ts` (of `opencode-plugin`,
-`opencode-tui` and `opencode-cli`) gates it, with the compatibility layer and the embedded `host.ts` and `compat.js`.
+[TypeScript plugins](plugins.md#typescript-plugins) describes. The cargo feature `ts` (of `lm9-opencode-plugin`,
+`lm9-opencode-tui` and `lm9-opencode-cli`) gates it, with the compatibility layer and the embedded `host.ts` and `compat.js`.
 
 Bun's `bunfig.toml` holds only `[install] auto = "disable"`, and `--no-install` wins over a user's bunfig. The
 environment allowlist keeps what locates the user, the language, the proxy, the terminal (`TERM`, `TERM_PROGRAM`,
@@ -562,7 +562,7 @@ The JS host loads a directory's TUI module as the TypeScript client does (`packa
 - Each load imports the plugin's modules afresh. A reload's setup runs on a candidate, and the running version answers
   until the candidate's setup returns, and stays if it throws.
 - A missing package fails the load: "it imports the package '<name>', which is not installed with the plugin, and
-  opencode-native installs nothing".
+  lm9-opencode-native installs nothing".
 - An npm entry resolves as the TypeScript client's `Npm.resolve` does (`crates/plugin/src/loader/npm.rs`):
   `<cache>/npm/<key>/<newest generation>/node_modules/<name>`, keyed by the spec's text (`name@latest` for a bare
   name). It is not watched.
@@ -574,7 +574,7 @@ The JS host loads a directory's TUI module as the TypeScript client does (`packa
 ### The compatibility layer
 
 `crates/plugin/src/pipe/compat`, bundled into `compat.js` by `script/gen/js-host.ts`, gives setup the TypeScript
-client's context. Imports of `@opencode/plugin/tui`, `solid-js`, `solid-js/store`, `@opentui/solid` (and its JSX
+client's context. Imports of `@lm9opencode/plugin/tui`, `solid-js`, `solid-js/store`, `@opentui/solid` (and its JSX
 runtimes) and `@opentui/core` get the layer's, also from a package's own `node_modules`.
 
 - A slot claim, a route and the session panel are surfaces. Each mount renders the JSX with Solid's universal
@@ -593,7 +593,7 @@ What does not map warns once in a toast and does nothing, or throws in the rende
 first wait; what it and its components register after that arrives as a new manifest, taken as a reload of the
 registrations.
 
-Under `Symbol.for("opencode.carrier")` the context also exposes the carrier itself:
+Under `Symbol.for("lm9-opencode.carrier")` the context also exposes the carrier itself:
 
 - `surface(name, place, view, { palette, notify, on, layers, mounts, unmount })`, whose views return contract trees
   (`memo`, `content`, `release`, `visible`, a keep of the root). A view's input has no `changed`: the JS host views
@@ -664,13 +664,13 @@ No frame waits for the JS host.
 
 The script carrier (`crates/plugin/src/script`) runs each activation in its own psychoscript VM on the UI thread
 ([Script plugins](plugins.md#script-plugins)). Cargo feature `script` (on by default) gates it and
-`OPENCODE_PLUGIN_SCRIPT=0` disables it at run time; `source.rs`, `bindings.rs` and `client.rs` hold manifests,
+`LM9_OPENCODE_PLUGIN_SCRIPT=0` disables it at run time; `source.rs`, `bindings.rs` and `client.rs` hold manifests,
 read/effect tables and the typed client.
 
 - **One run per activation (`vm.rs`).** Because psychoscript has no host-to-JS call, the entry module runs `setup`
   and then awaits an inbox host function in a loop; `Activation::call` pushes one call and polls until the VM parks
   on the inbox again.
-- **Handlers cross as integer IDs (`prelude.js`).** `opencode:plugin` stores plugin closures in a table, registers
+- **Handlers cross as integer IDs (`prelude.js`).** `lm9-opencode:plugin` stores plugin closures in a table, registers
   their IDs with the host, and returns results via a sync host function. Sync-only callbacks (renders, views, fences,
   `onDispose`) fail if they return a pending promise.
 - **Waits are module promises.** `host.fetch` / `foreground` / timers return a promise keyed by request ID and settled
@@ -683,7 +683,7 @@ read/effect tables and the typed client.
 - **`view.memo` replay.** Because host functions cannot call back into JS, `prelude.js` checks `View::memo_same`,
   builds on a miss, and emits a placeholder that the carrier replays through `View::memo`.
 - **Compile-time linking and limits.** A `script-compile` thread links all `.js` sources; the entry and
-  `opencode:plugin` are marked host frames (hidden from tracebacks) and are the only importers of `opencode:host`.
+  `lm9-opencode:plugin` are marked host frames (hidden from tracebacks) and are the only importers of `lm9-opencode:host`.
   CPU slice (`Limits::overrun`), heap cap and crossing bounds are enforced per run
   ([What stops a script plugin](plugins.md#what-stops-a-script-plugin), [`script-gates.md`](script-gates.md)); an ended
   run fails the plugin and drops its VM immediately.
@@ -695,7 +695,7 @@ Its `Host` trait is what every carrier's adapter calls. The TUI implements it on
 `crates/tui/src/plugins/host.rs`, the only code of the crate that sees the TUI.
 
 - **Built-ins.** `Registry::new` takes `Builtin::Plugin(abi::Plugin)`. The TUI's built-ins are in the TypeScript
-  client's order, the diff viewer last. Mermaid and LaTeX come from the binary crate, so `opencode-tui` does not depend
+  client's order, the diff viewer last. Mermaid and LaTeX come from the binary crate, so `lm9-opencode-tui` does not depend
   on them, and none of them depends on OpenTUI. The linked host serves every optional feature (`abi::FEATURES`).
 - **Mounts.** `host::slot(tui, parent, path, input, content)` mounts a slot: before, prepend, the host's own content
   (skipped when a claim replaces it), append, after. A `SlotMount` or `RouteMount` syncs with `abi::Changed`, built

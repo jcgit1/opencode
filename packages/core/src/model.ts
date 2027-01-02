@@ -1,11 +1,11 @@
-import { Model } from "@opencode/schema/model"
+import { Model } from "@lm9opencode/schema/model"
 import { inheritedSettings } from "./model/inherit.js"
 import { Provider } from "./provider.js"
 import { ProviderPackages, type PackageKind } from "./provider-packages.js"
 import type { DeepMutable } from "./schema.js"
 import { Context, Effect, Layer, Schema, Stream } from "effect"
 import { and, desc, isNotNull, isNull } from "drizzle-orm"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
+import { makeLocationNode } from "@lm9opencode/util/effect/app-node"
 import { Bus } from "./bus.js"
 import { State } from "./state.js"
 import { Location } from "./location.js"
@@ -69,7 +69,7 @@ export type RuntimeInfo = Omit<Info, "settings"> & { readonly settings?: Provide
 
 export type MutableInfo = DeepMutable<Info>
 
-export { Event } from "@opencode/schema/model"
+export { Event } from "@lm9opencode/schema/model"
 
 export interface Editor {
   /** Includes disabled candidates so later transforms can re-enable them. */
@@ -97,7 +97,7 @@ export interface Interface extends State.Transformable<Editor> {
   readonly small: (providerID: Provider.ID) => Effect.Effect<Info | undefined>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Model") {}
+export class Service extends Context.Service<Service, Interface>()("@lm9opencode/Model") {}
 
 export class ResolveRefError extends Schema.TaggedError<ResolveRefError>()("Model.ResolveRefError", {
   reason: Schema.String,
@@ -149,7 +149,7 @@ const layer = Layer.effect(
     const bus = yield* Bus.Service
     const location = yield* Location.Service
     const { db } = yield* Database.Service
-    const disableFree = ["1", "true"].includes(process.env.OPENCODE_DISABLE_FREE_MODELS?.toLowerCase() ?? "")
+    const disableFree = ["1", "true"].includes(process.env.LM9_OPENCODE_DISABLE_FREE_MODELS?.toLowerCase() ?? "")
     let input: Provider.Snapshot | undefined
     const state: State.Interface<Data, Editor> = State.create<Data, Editor>({
       name: "model",
@@ -305,7 +305,7 @@ const layer = Layer.effect(
           }),
         )
         if (disableFree)
-          for (const providerID of [Provider.ID.opencode, Provider.ID.make("opencode-go")])
+          for (const providerID of [Provider.ID.opencode, Provider.ID.make("lm9-opencode-go")])
             byProvider.get(providerID)?.forEach((model, id, models) => {
               if (isFree(model)) models.delete(id)
             })
@@ -476,15 +476,15 @@ export function parse(input: string): { providerID: Provider.ID; modelID: ID } {
 
 export * as Model from "./model.js"
 
-const OPENAI_COMPATIBLE = "@opencode/ai/providers/openai-compatible"
+const OPENAI_COMPATIBLE = "@lm9opencode/ai/providers/openai-compatible"
 
 const OPENAI_COMPATIBLE_BY_TYPE: Partial<Record<Model.Type, string>> = {
   chat: OPENAI_COMPATIBLE,
-  decision: "@opencode/ai/providers/openai-compatible/decisions",
-  embedding: "@opencode/ai/providers/openai-compatible/embeddings",
-  image: "@opencode/ai/providers/openai-compatible/images",
-  speech: "@opencode/ai/providers/openai-compatible/speech",
-  transcription: "@opencode/ai/providers/openai-compatible/transcriptions",
+  decision: "@lm9opencode/ai/providers/openai-compatible/decisions",
+  embedding: "@lm9opencode/ai/providers/openai-compatible/embeddings",
+  image: "@lm9opencode/ai/providers/openai-compatible/images",
+  speech: "@lm9opencode/ai/providers/openai-compatible/speech",
+  transcription: "@lm9opencode/ai/providers/openai-compatible/transcriptions",
 }
 
 const EXPECTED_KIND: Partial<Record<Model.Type, PackageKind>> = {

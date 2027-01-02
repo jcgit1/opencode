@@ -1,20 +1,20 @@
-//! First-quit notice that the OpenCode background service keeps running, plus the quit-policy
+//! First-quit notice that the LM9 OpenCode background service keeps running, plus the quit-policy
 //! check that stops the local service when "Keep running in the background" is turned off
 //! (packages/desktop/src/main/lifecycle/background-notice-machine.ts, background-notice.ts,
-//! packages/desktop/src/main/service/keep-running.ts, lifecycle/machine.ts:107, opencode#66499).
+//! packages/desktop/src/main/service/keep-running.ts, lifecycle/machine.ts:107, lm9-opencode#66499).
 
 #[cfg(not(target_arch = "wasm32"))]
 use std::sync::atomic::{AtomicBool, AtomicU8, Ordering};
 
 #[cfg(not(target_arch = "wasm32"))]
-use opencode_i18n::t;
-use opencode_kernel::{Feature, KernelBuilder};
+use lm9_opencode_i18n::t;
+use lm9_opencode_kernel::{Feature, KernelBuilder};
 #[cfg(not(target_arch = "wasm32"))]
-use opencode_kernel::{OverlayRegistration, Slot};
+use lm9_opencode_kernel::{OverlayRegistration, Slot};
 #[cfg(not(target_arch = "wasm32"))]
-use opencode_ui::palette::{Elevate as _, Pal, kit};
+use lm9_opencode_ui::palette::{Elevate as _, Pal, kit};
 #[cfg(not(target_arch = "wasm32"))]
-use opencode_ui::widgets::{self, DialogSize, Fit, dialog_window, sized};
+use lm9_opencode_ui::widgets::{self, DialogSize, Fit, dialog_window, sized};
 #[cfg(not(target_arch = "wasm32"))]
 use rune::{Cx, El, Key, KeyEvent, TextStyle, Tx, col, row, spacer, text};
 #[cfg(not(target_arch = "wasm32"))]

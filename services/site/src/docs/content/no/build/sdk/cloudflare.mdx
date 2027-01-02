@@ -1,23 +1,23 @@
 ---
 title: "Cloudflare"
-description: "Kjør OpenCode inne i et Cloudflare Durable Object med @opencode/sdk/workerd, støttet av objektets SQLite-lagring."
+description: "Kjør LM9 OpenCode inne i et Cloudflare Durable Object med @lm9opencode/sdk/workerd, støttet av objektets SQLite-lagring."
 ---
 
-Bruk `@opencode/sdk/workerd` inne i et Cloudflare Durable Object. Denne profilen bruker objektets SQLite-lagring,
+Bruk `@lm9opencode/sdk/workerd` inne i et Cloudflare Durable Object. Denne profilen bruker objektets SQLite-lagring,
 bevarer varige hendelser for gjenoppretting etter utkastelse og erstatter utilgjengelige lokale filsystem- og prosesstjenester.
 
 ```sh
-bun add @opencode/sdk
+bun add @lm9opencode/sdk
 ```
 
 Bruk samme vert så lenge Durable Object-forekomsten lever, i stedet for å opprette en ny vert for hver forespørsel.
 
 ```ts
-import { OpenCodeWorkerd } from "@opencode/sdk/workerd"
+import { OpenCodeWorkerd } from "@lm9opencode/sdk/workerd"
 import myPlugin from "./my-plugin"
 
 export class OpenCodeDO {
-  private readonly opencode: Promise<OpenCodeWorkerd.Interface>
+  private readonly lm9-opencode: Promise<OpenCodeWorkerd.Interface>
 
   constructor(state: DurableObjectState) {
     this.opencode = state.blockConcurrencyWhile(() =>
@@ -30,7 +30,7 @@ export class OpenCodeDO {
   }
 
   async fetch() {
-    const opencode = await this.opencode
+    const lm9-opencode = await this.opencode
     return Response.json(await opencode.server.info())
   }
 }
@@ -58,7 +58,7 @@ et Durable Object uten å kjøre opprydding, så korrektheten avhenger ikke av a
 
 ## Rut utgående forespørsler
 
-Send `fetch` for å rute OpenCodes utgående HTTP-forespørsler (OpenCode Console-konfigurasjon, modellforespørsler, webhenting og
+Send `fetch` for å rute OpenCodes utgående HTTP-forespørsler (LM9 OpenCode Console-konfigurasjon, modellforespørsler, webhenting og
 -søk, well-known-konfigurasjon og eksterne MCP-servere) gjennom en egendefinert behandler som en Service Binding. Agentkode i
 Code Mode fortsetter å bruke `globalThis.fetch`.
 
@@ -74,13 +74,13 @@ OpenCodeWorkerd.create({
 
 ## Tilpass
 
-Tilpass OpenCode-forekomsten din ved å registrere plugins som er pakket sammen med
+Tilpass LM9 OpenCode-forekomsten din ved å registrere plugins som er pakket sammen med
 Workeren. Send plugins til `OpenCodeWorkerd.create()` for å tilpasse agenter, modeller,
 verktøy og annen atferd:
 
 ```ts
-import { Plugin } from "@opencode/plugin"
-import { OpenCodeWorkerd } from "@opencode/sdk/workerd"
+import { Plugin } from "@lm9opencode/plugin"
+import { OpenCodeWorkerd } from "@lm9opencode/sdk/workerd"
 
 const plugin = Plugin.define({
   id: "customize-agent",

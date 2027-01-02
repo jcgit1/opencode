@@ -5,7 +5,7 @@
 use std::cell::Cell;
 use std::hash::{DefaultHasher, Hash, Hasher};
 
-use opencode_kit::servers::ServerKey;
+use lm9_opencode_kit::servers::ServerKey;
 use rune::{Tx, WakeKey};
 use rune::machine::{Attempt, Effects, Seq};
 
@@ -248,7 +248,7 @@ impl App {
 }
 
 pub(crate) fn choices_failed(s: &mut App) {
-    crate::status_toast::say(s, opencode_i18n::t!("rune.send.failed"), opencode_i18n::t!("rune.send.choicesFailed"));
+    crate::status_toast::say(s, lm9_opencode_i18n::t!("rune.send.failed"), lm9_opencode_i18n::t!("rune.send.choicesFailed"));
 }
 
 #[cfg(not(all(target_arch = "wasm32", rune_wasm_split)))]
@@ -290,7 +290,7 @@ fn poll_commands_hold(s: &mut App, current_stamp: ComposerStamp, tx: &mut Tx) ->
     if !pending || *s.clock >= deadline || !s.server_connected() {
         s.queue.submit.step(Event::Cancel);
         cancel_wake(s, tx);
-        crate::status_toast::fail(s, opencode_i18n::t!("rune.send.failed"), opencode_i18n::t!("common.requestFailed"));
+        crate::status_toast::fail(s, lm9_opencode_i18n::t!("rune.send.failed"), lm9_opencode_i18n::t!("common.requestFailed"));
         return Some(true);
     }
     sync_wake(s, tx);

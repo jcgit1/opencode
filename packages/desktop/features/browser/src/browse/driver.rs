@@ -4,7 +4,7 @@
 use std::time::Duration;
 
 use browser_pane::EngineStatus;
-use opencode_kit::servers::ServerKey;
+use lm9_opencode_kit::servers::ServerKey;
 use rune::Tx;
 use rune::time::Instant;
 use serde_json::{Value, json};
@@ -180,19 +180,19 @@ pub(super) fn handle_mail(app: &mut dyn BrowseHost, mail: WindowMail, now: Insta
 
 /// Checks `callerSessionId` matches `owned`'s open Desktop root session (subagents included).
 /// `None` is allowed only for relay-internal lifecycle calls; the relay rejects MCP tool calls
-/// targeting `in-app` without `OpenCode-Browser-Session`.
+/// targeting `in-app` without `LM9 OpenCode-Browser-Session`.
 fn verify_caller(app: &dyn BrowseHost, owned: &OwnedTab, caller: Option<&str>) -> Result<(), &'static str> {
     let Some(caller_sid) = caller else { return Ok(()) };
     if caller_sid.is_empty() {
-        return Err("This session isn't open in OpenCode Desktop.");
+        return Err("This session isn't open in LM9 OpenCode Desktop.");
     }
     let Some((srv, root, _)) = app.find_session_owner(caller_sid) else {
-        return Err("This session isn't open in OpenCode Desktop.");
+        return Err("This session isn't open in LM9 OpenCode Desktop.");
     };
     if srv == owned.server_key && root == owned.root_sid {
         Ok(())
     } else {
-        Err("This browser tab belongs to a different OpenCode Desktop session.")
+        Err("This browser tab belongs to a different LM9 OpenCode Desktop session.")
     }
 }
 

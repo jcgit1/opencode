@@ -2,19 +2,19 @@ import { expect } from "bun:test"
 import { Deferred, Effect, Exit, Fiber, Layer, Queue, Scope, Sink, Stream } from "effect"
 import { ChildProcessSpawner } from "effect/process"
 import { ExitCode, makeHandle, ProcessId } from "effect/process/ChildProcessSpawner"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Config } from "@opencode/core/config"
-import { Environment } from "@opencode/core/environment/index"
-import { Location } from "@opencode/core/location"
-import { PluginHooks } from "@opencode/core/plugin/hooks"
-import { AbsolutePath } from "@opencode/core/schema"
-import { SessionEnvironment } from "@opencode/core/session/environment"
-import { SessionSchema } from "@opencode/core/session/schema"
-import { Shell } from "@opencode/core/shell"
-import { Workspace } from "@opencode/core/workspace"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Global } from "@opencode/util/global"
-import { PersistentPty } from "@opencode/core/persistent-pty"
+import { AppNodeBuilder } from "@lm9opencode/core/effect/app-node-builder"
+import { Config } from "@lm9opencode/core/config"
+import { Environment } from "@lm9opencode/core/environment/index"
+import { Location } from "@lm9opencode/core/location"
+import { PluginHooks } from "@lm9opencode/core/plugin/hooks"
+import { AbsolutePath } from "@lm9opencode/core/schema"
+import { SessionEnvironment } from "@lm9opencode/core/session/environment"
+import { SessionSchema } from "@lm9opencode/core/session/schema"
+import { Shell } from "@lm9opencode/core/shell"
+import { Workspace } from "@lm9opencode/core/workspace"
+import { LayerNode } from "@lm9opencode/util/effect/layer-node"
+import { Global } from "@lm9opencode/util/global"
+import { PersistentPty } from "@lm9opencode/core/persistent-pty"
 import { disabledPersistentPtyLayer } from "./fixture/persistent-pty"
 import { daemonShells, until } from "./fixture/shell-daemon"
 import { withEnv } from "./fixture/env"
@@ -174,7 +174,7 @@ it.live("does not inherit host process.env when creating a shell in a workspace-
       CARGO_TERM_PROGRESS_WHEN: "never",
       PIP_NO_INPUT: "1",
       PIP_PROGRESS_BAR: "off",
-      OPENCODE_TERMINAL: "1",
+      LM9_OPENCODE_TERMINAL: "1",
     })
   }),
 )
@@ -197,7 +197,7 @@ it.live("applies non-interactive defaults over process and session env while all
             COLORTERM: "24bit",
             PAGER: "most",
             GIT_PAGER: "delta",
-            OPENCODE_CUSTOM_SESSION_VAR: "preserved",
+            LM9_OPENCODE_CUSTOM_SESSION_VAR: "preserved",
           })
           yield* shell.create({
             shell: "/bin/sh",
@@ -223,14 +223,14 @@ it.live("applies non-interactive defaults over process and session env while all
           const [fromProcess, fromSession, fromHook] = env.created()
           expect(fromProcess?.env).toMatchObject({ TERM: "dumb", COLORTERM: "", PAGER: "cat" })
           expect(fromSession?.env).toMatchObject({
-            OPENCODE_CUSTOM_SESSION_VAR: "preserved",
+            LM9_OPENCODE_CUSTOM_SESSION_VAR: "preserved",
             TERM: "dumb",
             COLORTERM: "",
             PAGER: "cat",
             GIT_PAGER: "cat",
           })
           expect(fromHook?.env).toMatchObject({
-            OPENCODE_CUSTOM_SESSION_VAR: "preserved",
+            LM9_OPENCODE_CUSTOM_SESSION_VAR: "preserved",
             TERM: "xterm-256color",
             PAGER: "less",
             GIT_PAGER: "cat",

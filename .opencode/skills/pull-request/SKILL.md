@@ -22,7 +22,7 @@ Inspect `git diff --stat origin/dev...HEAD` before opening:
 ## 3. Pre-Push Verification
 
 - **UI TypeScript packages** (`packages/ui/`): run `bun run lint:changed`. `bun run check` does not run it, while CI's `typecheck` job runs `bun run lint:changed HEAD^1` and fails on warn-level `anti-slop` oxlint rules across any touched file.
-- **`packages/desktop/` (OpenCode Rune)**: run `cd packages/desktop && bash scripts/guardrails.sh` (or `pwsh scripts/guardrails.ps1` on Windows), matching `.github/workflows/check-desktop.yml`.
+- **`packages/desktop/` (LM9 OpenCode Rune)**: run `cd packages/desktop && bash scripts/guardrails.sh` (or `pwsh scripts/guardrails.ps1` on Windows), matching `.github/workflows/check-desktop.yml`.
 - Run `bun run lint` and `bun run typecheck:tsc` for affected packages (CI uses `tsc`, not `bun check`).
 - After changing the public Protocol or Server `HttpApi`, run `bun run generate` from `packages/client`.
 - Run relevant tests from the affected package directory (never from repo root).

@@ -1,18 +1,18 @@
 ---
 title: "플러그인"
-description: "opencode.json에 npm 패키지나 로컬 플러그인 디렉터리를 추가하고 ID나 와일드카드로 플러그인을 활성화하거나 비활성화하세요."
+description: "lm9-opencode.json에 npm 패키지나 로컬 플러그인 디렉터리를 추가하고 ID나 와일드카드로 플러그인을 활성화하거나 비활성화하세요."
 ---
 
-게시된 패키지, 버전이 지정된 패키지, 스코프 패키지, 로컬 플러그인 디렉터리를 `opencode.json(c)`에 추가하세요.
+게시된 패키지, 버전이 지정된 패키지, 스코프 패키지, 로컬 플러그인 디렉터리를 `lm9-opencode.json(c)`에 추가하세요.
 
 ## 구성
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "plugins": [
-    "opencode-acme-plugin",
-    "opencode-acme-plugin@1.2.0",
+    "lm9-opencode-acme-plugin",
+    "lm9-opencode-acme-plugin@1.2.0",
     "@acme/opencode-plugin",
     "./plugins/local",
     "../shared/plugin",
@@ -37,9 +37,9 @@ description: "opencode.json에 npm 패키지나 로컬 플러그인 디렉터리
 적용되는 구성 파일의 플러그인 배열은 서로 교체되지 않고 우선순위가 낮은 것부터 높은 것 순서로 적용됩니다.
 
 ```text
-~/.config/opencode/opencode.jsonc
-./opencode.jsonc
-./.opencode/opencode.jsonc
+~/.config/lm9-opencode/lm9-opencode.jsonc
+./lm9-opencode.jsonc
+./.opencode/lm9-opencode.jsonc
 ```
 
 ## 탐색
@@ -55,16 +55,16 @@ OpenCode는 `.ts`, `.js` 파일과 바로 아래의 플러그인 패키지 디�
     └── acme-package/
 ```
 
-전역 플러그인은 OpenCode 구성 디렉터리 아래에서 같은 탐색 레이아웃을 사용합니다.
+전역 플러그인은 LM9 OpenCode 구성 디렉터리 아래에서 같은 탐색 레이아웃을 사용합니다.
 
 ```text
-~/.config/opencode/plugins/
+~/.config/lm9-opencode/plugins/
 ```
 
-`plugins/` 디렉터리가 프로젝트 루트의 `opencode.json(c)` 옆에 있으면 자동으로 발견되지 않습니다. 플러그인
+`plugins/` 디렉터리가 프로젝트 루트의 `lm9-opencode.json(c)` 옆에 있으면 자동으로 발견되지 않습니다. 플러그인
 디렉터리를 명시적으로 구성하거나 `.opencode/` 아래로 옮기세요.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "plugins": ["./plugins/local"]
 }
@@ -75,9 +75,9 @@ OpenCode는 `.ts`, `.js` 파일과 바로 아래의 플러그인 패키지 디�
 플러그인 항목은 순서대로 처리됩니다. ID나 와일드카드 앞에 `-`를 붙이면 비활성화되고, `*`는 모든 플러그인,
 `.*`는 ID 접두사와 일치합니다. 뒤에 나오는 ID는 플러그인을 다시 활성화합니다.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
-  "plugins": ["*", "-opencode.provider.*", "opencode.provider.openai", "-acme.reviewer"]
+  "plugins": ["*", "-opencode.provider.*", "lm9-opencode.provider.openai", "-acme.reviewer"]
 }
 ```
 
@@ -91,13 +91,13 @@ OpenCode는 `.ts`, `.js` 파일과 바로 아래의 플러그인 패키지 디�
 CLI로 전역 패키지 플러그인을 설치, 조회, 확인, 업데이트, 제거하세요.
 
 ```sh
-opencode plugin add opencode-acme-plugin@1.2.0
-opencode plugin list
-opencode plugin list --builtin
-opencode plugin check
-opencode plugin update
-opencode plugin update opencode-acme-plugin
-opencode plugin remove opencode-acme-plugin@1.2.0
+lm9-opencode plugin add lm9-opencode-acme-plugin@1.2.0
+lm9-opencode plugin list
+lm9-opencode plugin list --builtin
+lm9-opencode plugin check
+lm9-opencode plugin update
+lm9-opencode plugin update lm9-opencode-acme-plugin
+lm9-opencode plugin remove lm9-opencode-acme-plugin@1.2.0
 ```
 
 `plugin check`는 서버, GUI 전용, TUI 전용 패키지 플러그인의 업데이트를 확인합니다. `plugin update`는 오래된
@@ -116,10 +116,10 @@ opencode plugin remove opencode-acme-plugin@1.2.0
 표기, HTTPS, SSH를 사용할 수 있으며, 기존 Git 자격 증명으로 접근할 수 있는 비공개 저장소도 포함됩니다.
 
 ```sh
-opencode plugin add @acme/opencode-plugin@latest
-opencode plugin add github:acme/opencode-plugin
-opencode plugin add git+ssh://git@github.com/acme/opencode-plugin.git#main
-opencode plugin add 'github:acme/plugins#main::path:packages/opencode-plugin'
+lm9-opencode plugin add @acme/opencode-plugin@latest
+lm9-opencode plugin add github:acme/opencode-plugin
+lm9-opencode plugin add git+ssh://git@github.com/acme/opencode-plugin.git#main
+lm9-opencode plugin add 'github:acme/plugins#main::path:packages/opencode-plugin'
 ```
 
 브랜치, 태그, 전체 커밋 해시, npm의 `::path:` 저장소 하위 디렉터리 선택자를 지원합니다. 로컬 경로는 직접
@@ -134,16 +134,16 @@ opencode plugin add 'github:acme/plugins#main::path:packages/opencode-plugin'
 
 ```sh
 touch .opencode/plugins/concise/index.ts
-opencode service restart
+lm9-opencode service restart
 ```
 
 ## Desktop
 
-`./gui-experimental`을 내보내는 플러그인은 OpenCode Desktop에 패널, 명령어, 설정도 추가합니다. 앱은 자체적으로 실행하는 서버에서 플러그인을 로드하므로, 모든 창에서 사용하려면 전역 `opencode.json(c)`에 플러그인을 구성하세요.
+`./gui-experimental`을 내보내는 플러그인은 LM9 OpenCode Desktop에 패널, 명령어, 설정도 추가합니다. 앱은 자체적으로 실행하는 서버에서 플러그인을 로드하므로, 모든 창에서 사용하려면 전역 `lm9-opencode.json(c)`에 플러그인을 구성하세요.
 
-```jsonc title="~/.config/opencode/opencode.jsonc"
+```jsonc title="~/.config/lm9-opencode/lm9-opencode.jsonc"
 {
-  "plugins": ["opencode-acme-plugin"],
+  "plugins": ["lm9-opencode-acme-plugin"],
 }
 ```
 
@@ -157,7 +157,7 @@ TUI 전용 플러그인은 별도로 구성하며 원격 서버에 연결해도 
 
 ```json title="cli.json"
 {
-  "plugins": ["opencode-acme-cli"]
+  "plugins": ["lm9-opencode-acme-cli"]
 }
 ```
 

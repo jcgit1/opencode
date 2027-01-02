@@ -5,7 +5,7 @@ description: "xAI, OpenRouter ve Google modelleriyle Console'un inference hizmet
 
 Video oluşturma bir job'dur. Bir oluşturma isteği hemen bir job kimliği döndürür ve video, sağlayıcı bitirdikten sonra yapılan bir sorguyla gelir. Oluşturma istekleri hiçbir zaman video baytları döndürmez. [Görseller API'si](/console/api/images) bunun yerine tek istekte yanıt verir.
 
-Örnekler OpenCode Models içindeki ücretli modelleri kullanır. Video job'ları çalışma alanı bakiyesinden faturalandırılır. Örneklerdeki model JSON değerleri temsilidir. [Model kataloğu](/console/models#video-models) xAI video modellerini ve fiyatlarını listeler. [Canlı model listesi](/console/api/models#inference-model-lists) her video modelini ve `api` girdisini döndürür.
+Örnekler LM9 OpenCode Models içindeki ücretli modelleri kullanır. Video job'ları çalışma alanı bakiyesinden faturalandırılır. Örneklerdeki model JSON değerleri temsilidir. [Model kataloğu](/console/models#video-models) xAI video modellerini ve fiyatlarını listeler. [Canlı model listesi](/console/api/models#inference-model-lists) her video modelini ve `api` girdisini döndürür.
 
 ## Kimlik doğrulama
 
@@ -57,7 +57,7 @@ xAI'nin Grok Imagine API'si bir job çalıştırır ve job `done` durumuna ulaş
 
 ```bash
 curl -X POST "https://opencode.ai/inference/xai/v1/videos/generations" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "grok-imagine-video-1.5",
@@ -104,7 +104,7 @@ Grok Imagine Video 1.5 belgelerinde referanstan videoya ve ses referansları yer
 
 ```bash
 curl "https://opencode.ai/inference/xai/v1/videos/req-9f2c1a8b" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY"
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY"
 ```
 
 Sorgu, job'ın kendisidir; düzdür ve zarf içermez. Job çalışırken bir durum ve ilerleme bildirir.
@@ -127,7 +127,7 @@ Tamamlanan job, video URL'sini ve teslim edilen saniye sayısını taşır. URL'
   },
   "usage": {
     "cost": 0.84,
-    "opencode": {
+    "lm9-opencode": {
       "billing_source": "balance",
       "list_cost": 0.84,
       "tokens": {
@@ -171,7 +171,7 @@ OpenRouter, Seedance ve Veo job'ları çalıştırır. Oluşturma bir kimlik ve 
 
 ```bash
 curl -X POST "https://opencode.ai/inference/openrouter/api/v1/videos" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "veo-3.1",
@@ -229,7 +229,7 @@ Kareler ve görsel referansları satır içi veri veya genel bir HTTPS URL'si ol
 
 ```bash
 curl "https://opencode.ai/inference/openrouter/api/v1/videos/gen-vid-01HZX9Q2R7" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY"
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY"
 ```
 
 Çalışan bir job durumunu bildirir; ilerleme ve bir durum ayrıntısı da bildirebilir.
@@ -254,7 +254,7 @@ Tamamlanmış bir job, `unsigned_urls` içinde ağ geçidi içerik URL'lerini ve
   "expires_at": 1787086400,
   "usage": {
     "cost": 3.2,
-    "opencode": {
+    "lm9-opencode": {
       "billing_source": "balance",
       "list_cost": 3.2,
       "tokens": {
@@ -271,11 +271,11 @@ Tamamlanmış bir job, `unsigned_urls` içinde ağ geçidi içerik URL'lerini ve
 }
 ```
 
-`usage`, faturalandırılan maliyeti ve xAI örneğindeki aynı `opencode` bloğunu bildirir. Bir çıktıyı aynı anahtarla indirin. İçerik yolu, job'ın ücreti kesinleşene kadar `404` döndürür; bu nedenle sorgu `usage` bildirdikten sonra yeniden deneyin.
+`usage`, faturalandırılan maliyeti ve xAI örneğindeki aynı `lm9-opencode` bloğunu bildirir. Bir çıktıyı aynı anahtarla indirin. İçerik yolu, job'ın ücreti kesinleşene kadar `404` döndürür; bu nedenle sorgu `usage` bildirdikten sonra yeniden deneyin.
 
 ```bash
 curl -L "$CONTENT_URL" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -o clip.mp4
 ```
 
@@ -301,7 +301,7 @@ Gemini Omni, Interactions görev API'sini kullanır. Oluşturma arka planda bir 
 
 ```bash
 curl -X POST "https://opencode.ai/inference/google/v1beta/interactions" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gemini-omni-1.2-flash",
@@ -350,7 +350,7 @@ Ağ geçidi `background: true` ve `store: true` değerlerini zorunlu kılar ve b
 
 ```bash
 curl "https://opencode.ai/inference/google/v1beta/interactions/v1_ChdhcDcyYXFYWkRKLXN6N0lQdktTNTRRYx" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY"
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY"
 ```
 
 Sorgu yerel interaction'ı döndürür. Tamamlanan bir interaction videosunu bir `model_output` adımında taşır.
@@ -381,7 +381,7 @@ Sorgu yerel interaction'ı döndürür. Tamamlanan bir interaction videosunu bir
     "total_thought_tokens": 1223,
     "output_tokens_by_modality": [{ "modality": "video", "tokens": 23168 }],
     "cost": 0.29,
-    "opencode": {
+    "lm9-opencode": {
       "billing_source": "balance",
       "list_cost": 0.29,
       "tokens": {
@@ -397,7 +397,7 @@ Sorgu yerel interaction'ı döndürür. Tamamlanan bir interaction videosunu bir
 }
 ```
 
-Kesinleşmiş bir sorgu `usage` içine `cost` ve `opencode` ekler. Bir video job'ı için `opencode.tokens` sıfırdır ve modelin kendi token sayımları yukarıdadır. `steps[].content[].data` değerini base64'ten çözün ve `mime_type` değerini koruyun.
+Kesinleşmiş bir sorgu `usage` içine `cost` ve `lm9-opencode` ekler. Bir video job'ı için `opencode.tokens` sıfırdır ve modelin kendi token sayımları yukarıdadır. `steps[].content[].data` değerini base64'ten çözün ve `mime_type` değerini koruyun.
 
 ```ts
 import { writeFile } from "node:fs/promises"
@@ -431,7 +431,7 @@ Başarısız veya tamamlanmamış bir interaction, sağlayıcı sağladığında
 
 ```bash
 curl -X POST "https://opencode.ai/inference/google/v1beta/interactions/v1_ChdhcDcyYXFYWkRKLXN6N0lQdktTNTRRYx/cancel" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY"
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY"
 ```
 
 ```json
@@ -483,5 +483,5 @@ Oluşturmadan sonra başarısız olan bir job HTTP hatası değildir. Sonraki so
 
 - [Model kataloğu](/console/models#video-models) xAI video modellerini ve fiyatlarını listeler.
 - [Canlı model listesi](/console/api/models#inference-model-lists) her video modelini ve `api` girdisini döndürür.
-- [Inference API](/console/api/inference) kimlik doğrulamayı ve paylaşılan `cost` ile `opencode` alanlarını kapsar.
+- [Inference API](/console/api/inference) kimlik doğrulamayı ve paylaşılan `cost` ile `lm9-opencode` alanlarını kapsar.
 - [Görseller API'si](/console/api/images) eşzamanlı görsel isteklerini kapsar.

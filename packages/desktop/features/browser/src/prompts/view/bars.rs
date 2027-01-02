@@ -1,16 +1,16 @@
 //! In-pane notices for blocked actions, pop-ups, and site permission requests.
 
 use browser_pane::{PermissionDecision, PermissionKind};
-use opencode_i18n::t;
-use opencode_ui::focus::FocusExt;
+use lm9_opencode_i18n::t;
+use lm9_opencode_ui::focus::FocusExt;
 use rune::{El, Tx, col, el, icon, row, text};
 use rune_kit::ButtonVariant;
 use rune_theme_opencode::icons as ic;
 
 use super::super::pane_modal_key;
 use super::{short_host, starts_with_ascii_icase, waiting_badge};
-use opencode_ui::palette::{Pal, kit};
-use opencode_ui::style::{UI, UI_MED, UI_SMALL};
+use lm9_opencode_ui::palette::{Pal, kit};
+use lm9_opencode_ui::style::{UI, UI_MED, UI_SMALL};
 use super::super::super::host::BrowserSurfaceHost;
 use super::super::super::openers::browser_tab_owner;
 
@@ -70,7 +70,7 @@ fn on_open_blocked_popup(app: &mut dyn BrowserSurfaceHost, tab_id: u64) {
 
 mod ops {
     use browser_pane::PermissionDecision;
-    use opencode_ui::palette::Pal;
+    use lm9_opencode_ui::palette::Pal;
     use rune::{El, Tx};
     use rune_kit::ButtonVariant;
 
@@ -107,7 +107,7 @@ mod ops {
     impl<H: BrowserSurfaceHost + 'static> BarsOps for H {
         #[allow(deprecated)]
         fn import_btn(&self, k: &rune_kit::Kit, label: &str, key: String, tab_id: u64) -> El {
-            opencode_ui::widgets::button(label, ButtonVariant::Neutral)
+            lm9_opencode_ui::widgets::button(label, ButtonVariant::Neutral)
                 .size(rune_kit::ButtonSize::Small)
                 // The import opens on the page's site, chosen already only in a tab of the person's;
                 // the notice stays until an import brings cookies (`panel.tsx:603-618`).
@@ -117,7 +117,7 @@ mod ops {
         }
         #[allow(deprecated)]
         fn reopen_btn(&self, k: &rune_kit::Kit, label: &str, key: String, tab_id: u64, url: String) -> El {
-            opencode_ui::widgets::button(label, ButtonVariant::Neutral)
+            lm9_opencode_ui::widgets::button(label, ButtonVariant::Neutral)
                 .size(rune_kit::ButtonSize::Small)
                 .on_press(move |app: &mut H| on_reopen_controlled(app, tab_id, &url))
                 .build(k)
@@ -130,7 +130,7 @@ mod ops {
         }
         #[allow(deprecated)]
         fn popup_open_btn(&self, k: &rune_kit::Kit, label: &str, key: String, tab_id: u64) -> El {
-            opencode_ui::widgets::button(label, ButtonVariant::Neutral)
+            lm9_opencode_ui::widgets::button(label, ButtonVariant::Neutral)
                 .size(rune_kit::ButtonSize::Small)
                 .on_press(move |app: &mut H| on_open_blocked_popup(app, tab_id))
                 .build(k)
@@ -151,7 +151,7 @@ mod ops {
         }
         #[allow(deprecated)]
         fn pair_connect_btn(&self, k: &rune_kit::Kit, label: &str, key: String) -> El {
-            opencode_ui::widgets::button(label, ButtonVariant::Contrast)
+            lm9_opencode_ui::widgets::button(label, ButtonVariant::Contrast)
                 .size(rune_kit::ButtonSize::Small)
                 .on_press(|app: &mut H| crate::browse::pairing::start_pairing(app))
                 .build(k)
@@ -159,7 +159,7 @@ mod ops {
         }
         #[allow(deprecated)]
         fn pair_dismiss_btn(&self, k: &rune_kit::Kit, label: &str, key: String) -> El {
-            opencode_ui::widgets::button(label, ButtonVariant::Ghost)
+            lm9_opencode_ui::widgets::button(label, ButtonVariant::Ghost)
                 .size(rune_kit::ButtonSize::Small)
                 .on_press(|app: &mut H| crate::browse::pairing::dismiss_pairing(app))
                 .build(k)
@@ -291,7 +291,7 @@ fn view_bars_inner(s: &dyn BrowserSurfaceHost, ops: &dyn ops::BarsOps, p: &Pal, 
             && !starts_with_ascii_icase(&queued.request.origin, "oc-preview:");
         // Official `site-permissions.ts:116-120` & `prompts.tsx:522-555`:
         // - `Default` profile (non-agent, non-preview, trustworthy): persistent "Never allow" / "Always allow"
-        // - `RemoteServer` (non-agent, non-preview, trustworthy): RAM-only "Block" / "Allow until you quit OpenCode"
+        // - `RemoteServer` (non-agent, non-preview, trustworthy): RAM-only "Block" / "Allow until you quit LM9 OpenCode"
         // - Agent, Preview, Artifact, Private, untrustworthy: visit-only "Block" / "Allow this time"
         let keep_profile = !agent && tab.preview.is_none() && tab.context.is_default() && trustworthy;
         let keep_session = !agent
@@ -368,17 +368,17 @@ fn view_bars_inner(s: &dyn BrowserSurfaceHost, ops: &dyn ops::BarsOps, p: &Pal, 
     out
 }
 
-/// 20×20 OpenCode monolith badge matching the OpenCode Browse extension icon
+/// 20×20 LM9 OpenCode monolith badge matching the LM9 OpenCode Browse extension icon
 /// (`anomalyco/browse/public/icons/logo.svg`, `#131010` tile + white mark) and the cookie-import
 /// banner's 20×20 browser icon slot (`plugins/browser/signins.js`).
-fn opencode_badge(p: &Pal) -> El {
+fn lm9_opencode_badge(p: &Pal) -> El {
     el().size(20.0, 20.0)
         .radius(4.0)
         .fill(rune::Color::srgb(0x131010))
         .border(0.5, p.border_muted)
         .center()
         .a11y_hidden()
-        .child(icon(&opencode_ui::widgets::OPENCODE_LOGO, 14.0).color(rune::Color::WHITE))
+        .child(icon(&lm9_opencode_ui::widgets::LM9_OPENCODE_LOGO, 14.0).color(rune::Color::WHITE))
 }
 
 fn pairing_bar(
@@ -446,7 +446,7 @@ fn pairing_bar(
             .gap(12.0)
             .center_y()
             .fill(p.layer1)
-            .child(opencode_badge(p))
+            .child(lm9_opencode_badge(p))
             .child(text(msg).font(UI_SMALL).color(p.text).grow(1.0).shrink().min_w(0.0).wrap())
             .child(actions),
     ))
@@ -466,7 +466,7 @@ fn perm_btn<H: BrowserSurfaceHost + 'static>(
     req_id: u64,
     decision: PermissionDecision,
 ) -> El {
-    opencode_ui::widgets::button(label, variant)
+    lm9_opencode_ui::widgets::button(label, variant)
         .size(rune_kit::ButtonSize::Small)
         .on_press(move |app: &mut H| {
             if app.browser().host.tab(tab_id).is_some_and(|t| t.prompts.permission.armed()) {

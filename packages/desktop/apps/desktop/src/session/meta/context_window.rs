@@ -1,16 +1,16 @@
 //! Which of a session's messages Desktop holds. Desktop adapter over
-//! `opencode_runtime::machines::context_window`.
+//! `lm9_opencode_runtime::machines::context_window`.
 
-pub use opencode_kit::model::MessageStub as Stub;
-use opencode_kit::servers::ServerKey;
-pub(crate) use opencode_runtime::machines::context_window::oldest_position;
-pub use opencode_runtime::machines::context_window::Held;
-use opencode_runtime::machines::context_window as machine;
+pub use lm9_opencode_kit::model::MessageStub as Stub;
+use lm9_opencode_kit::servers::ServerKey;
+pub(crate) use lm9_opencode_runtime::machines::context_window::oldest_position;
+pub use lm9_opencode_runtime::machines::context_window::Held;
+use lm9_opencode_runtime::machines::context_window as machine;
 use rune::time::Instant;
 
 use crate::App;
 
-/// Desktop wrapper over `opencode_runtime::machines::context_window::Windows` binding alias-aware peer-key checks on `wasm32`.
+/// Desktop wrapper over `lm9_opencode_runtime::machines::context_window::Windows` binding alias-aware peer-key checks on `wasm32`.
 #[derive(Default)]
 pub struct Windows(machine::Windows);
 

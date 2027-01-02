@@ -8,7 +8,7 @@
   </a>
 </p>
 
-<h3 align="center">OpenCode (Rune)</h3>
+<h3 align="center">LM9 OpenCode (Rune)</h3>
 
 <p align="center">
   OpenCode Desktop, rewritten from scratch in Rust on <a href="https://github.com/anomalyco/rune">Rune</a>.<br>
@@ -25,7 +25,7 @@
   <picture>
     <source srcset="docs/assets/app-hero-dark.png" media="(prefers-color-scheme: dark)">
     <source srcset="docs/assets/app-hero-light.png" media="(prefers-color-scheme: light)">
-    <img src="docs/assets/app-hero-light.png" alt="OpenCode (Rune) session with native GPU generative UI, vector flowchart, and split diff review" width="100%">
+    <img src="docs/assets/app-hero-light.png" alt="LM9 OpenCode (Rune) session with native GPU generative UI, vector flowchart, and split diff review" width="100%">
   </picture>
 </p>
 
@@ -40,7 +40,7 @@ No Electron, no DOM, no Chromium at startup. Download the latest `dev` build:
 | **Linux x64** | [AppImage](https://opencode.ai/update/api/dev/desktop/opencode/opencode-desktop-linux-x86_64.AppImage) · [DEB](https://opencode.ai/update/api/dev/desktop/opencode/opencode-desktop-linux-amd64.deb) · [RPM](https://opencode.ai/update/api/dev/desktop/opencode/opencode-desktop-linux-x86_64.rpm) |
 | **Linux arm64** | [AppImage](https://opencode.ai/update/api/dev/desktop/opencode/opencode-desktop-linux-arm64.AppImage) · [DEB](https://opencode.ai/update/api/dev/desktop/opencode/opencode-desktop-linux-arm64.deb) · [RPM](https://opencode.ai/update/api/dev/desktop/opencode/opencode-desktop-linux-aarch64.rpm) |
 
-<sub>Set <code>chmod +x</code> on Linux AppImage files. macOS, Windows, and Linux AppImage <code>dev</code> builds (blue **OpenCode Dev** app) auto-update in the background. Want to test a pull request alongside <code>dev</code>? See <a href="docs/trying-opencode-rune.md">docs/trying-opencode-rune.md</a>. Release channels and signing: <a href="docs/releasing.md">docs/releasing.md</a>.</sub>
+<sub>Set <code>chmod +x</code> on Linux AppImage files. macOS, Windows, and Linux AppImage <code>dev</code> builds (blue **LM9 OpenCode Dev** app) auto-update in the background. Want to test a pull request alongside <code>dev</code>? See <a href="docs/trying-opencode-rune.md">docs/trying-opencode-rune.md</a>. Release channels and signing: <a href="docs/releasing.md">docs/releasing.md</a>.</sub>
 
 ## What's inside
 
@@ -55,7 +55,7 @@ No Electron, no DOM, no Chromium at startup. Download the latest `dev` build:
 
 - **Windfoil GPU text.** Draws each glyph's exact coverage directly from its vector outline on the GPU, so text stays sharp while zooming or moving.
 - **Zero Chromium at startup.** The built-in browser pane (`⌃⌘B` / `Ctrl+Alt+B`) fetches an isolated CEF sidecar (`apps/browser-engine`) lazily on demand. If you never open it, you never pay for it.
-- **Real native engines.** **Ghostty-VT** (`libghostty-vt`) terminal tabs, virtualized syntax-highlighted code and split diffs (`opencode-code-view`), native GPU ```` ```ui ```` generative UI and vector diagrams (`rune-parts`), lazy-downloaded Word/Excel/PowerPoint previews (`apps/office-engine` + `office-protocol`), local **Hex** voice dictation (`hex-client`), crash-safe SQLite with an mmap draft journal (`opencode-storage`), and 64 locales with RTL.
+- **Real native engines.** **Ghostty-VT** (`libghostty-vt`) terminal tabs, virtualized syntax-highlighted code and split diffs (`lm9-opencode-code-view`), native GPU ```` ```ui ```` generative UI and vector diagrams (`rune-parts`), lazy-downloaded Word/Excel/PowerPoint previews (`apps/office-engine` + `office-protocol`), local **Hex** voice dictation (`hex-client`), crash-safe SQLite with an mmap draft journal (`lm9-opencode-storage`), and 64 locales with RTL.
 - **0 ms UI iteration.** Built-in Psychoscript JS plugins (`plugins/*`) reload live in place with `--plugin-hot` without touching `rustc`.
 - **Headless eyes, zero tests.** By policy, this workspace (`packages/desktop`) has no automated tests or mocks (*"Application code is truth"*, see [AGENTS.md](AGENTS.md)). The binary renders any scene or 111-story playground view offscreen to PNG (`--snap`), dumps its live element tree (`--tree`), and replays scripted input (`--script`).
 - **Weird things built right in.** Pull on the final `e` of the wordmark on a new-session tab — something lives inside it, and pulling it out pops the letters into an 800-pin 3D GPU board and Brick Breaker with synthesized sound (`features/egg`). Press `⌘⇧⌥R` (`Dev › Rewind`) to enable Rewind recording (off by default), then press it again to freeze the last minute of layout frames and scrub a glitch frame by frame.
@@ -66,7 +66,7 @@ Run all `cargo` and `scripts/*` commands below with `packages/desktop` as the wo
 
 ```sh
 cd packages/desktop
-cargo run -p opencode-desktop -- --live
+cargo run -p lm9-opencode-desktop -- --live
 ```
 
 For fast local iteration (skips debuginfo, Office fonts, and standalone story modules, and enables Psychoscript JS `--plugin-hot` live reload):
@@ -83,7 +83,7 @@ To scaffold a new Psychoscript JS plugin (`plugins/<id>/`) or decoupled Rust fea
 | Target | Command |
 | --- | --- |
 | **Standalone `session-view` playground** (no server) | `cargo run -p session-view --example read_only` |
-| **Local macOS `.app`** (`~/Applications/OpenCode (Rune).app`) | `apps/desktop/scripts/dev.sh` (or `--release`) |
+| **Local macOS `.app`** (`~/Applications/LM9 OpenCode (Rune).app`) | `apps/desktop/scripts/dev.sh` (or `--release`) |
 | **Browser `wasm32`/WebGPU** (`apps/web`) | `pwsh scripts/web.ps1` |
 
 > **Release builds:** `--profile release` is what ships — fat LTO, one codegen unit, plus the PGO profiles in `apps/desktop/pgo/` via `pwsh apps/desktop/scripts/release.ps1` (Windows x64) and `apps/desktop/scripts/build-app.sh` (Apple Silicon macOS). A plain `cargo build --release` omits the PGO profile and takes 25–60 minutes and ~10 GB RAM for one `rustc`. Use `--profile release-quick` or `--profile release-thin` for fast optimized iteration ([docs/fast-builds.md](docs/fast-builds.md)).
@@ -96,16 +96,16 @@ Organized by **progressive disclosure** across four tiers: start at Tier 1 and s
   <picture>
     <source srcset="docs/assets/architecture-dark.svg" media="(prefers-color-scheme: dark)">
     <source srcset="docs/assets/architecture-light.svg" media="(prefers-color-scheme: light)">
-    <img src="docs/assets/architecture-light.svg" alt="OpenCode (Rune) four-tier progressive disclosure architecture" width="100%">
+    <img src="docs/assets/architecture-light.svg" alt="LM9 OpenCode (Rune) four-tier progressive disclosure architecture" width="100%">
   </picture>
 </p>
 
 | Tier | Path | Purpose |
 | --- | --- | --- |
 | **Tier 1** | `plugins/*` | Built-in Psychoscript JS plugins (panels, dialogs, commands, server sources); hot-reloads without touching Rust |
-| **Tier 2** | `features/*` | Decoupled Rust feature crates (`opencode-feature-*`) with zero cross-feature deps and non-generic `&mut dyn *Host` boundaries |
-| **Tier 3** | `crates/*` | Shell kernel (`opencode-kernel`), UI foundation (`opencode-ui`), headless runtime (`opencode-runtime`), platform/storage/search/i18n/plugin-runtime libraries, and embeddable crates (`session-view`, `opencode-code-view`, `opencode-kit`, `rune-parts`, `terminal`, `browser-pane`, `office-preview`, `project-icon`, `hex-client`, `otlp-lite`) |
-| **Tier 4** | `apps/*` | Host shells and packaging: `apps/desktop` (`opencode-desktop` lib + native bin), `apps/web` (`opencode-web` wasm32/WebGPU), `apps/installer` (`opencode-rune-setup`), and `apps/browser-engine` (on-demand CEF sidecar, excluded from workspace) |
+| **Tier 2** | `features/*` | Decoupled Rust feature crates (`lm9-opencode-feature-*`) with zero cross-feature deps and non-generic `&mut dyn *Host` boundaries |
+| **Tier 3** | `crates/*` | Shell kernel (`lm9-opencode-kernel`), UI foundation (`lm9-opencode-ui`), headless runtime (`lm9-opencode-runtime`), platform/storage/search/i18n/plugin-runtime libraries, and embeddable crates (`session-view`, `lm9-opencode-code-view`, `lm9-opencode-kit`, `rune-parts`, `terminal`, `browser-pane`, `office-preview`, `project-icon`, `hex-client`, `otlp-lite`) |
+| **Tier 4** | `apps/*` | Host shells and packaging: `apps/desktop` (`lm9-opencode-desktop` lib + native bin), `apps/web` (`lm9-opencode-web` wasm32/WebGPU), `apps/installer` (`lm9-opencode-rune-setup`), and `apps/browser-engine` (on-demand CEF sidecar, excluded from workspace) |
 
 <details>
 <summary><strong>Embedding <code>session-view</code> in another Rune app</strong></summary>

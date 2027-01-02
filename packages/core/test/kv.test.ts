@@ -1,10 +1,10 @@
 import { describe, expect } from "bun:test"
 import { Effect } from "effect"
-import { Database } from "@opencode/core/database/database"
-import { KV } from "@opencode/core/kv"
-import { LeaderLease } from "@opencode/core/kv/lease"
-import { Identity } from "@opencode/core/machine/identity"
-import { LayerNode } from "@opencode/util/effect/layer-node"
+import { Database } from "@lm9opencode/core/database/database"
+import { KV } from "@lm9opencode/core/kv"
+import { LeaderLease } from "@lm9opencode/core/kv/lease"
+import { Identity } from "@lm9opencode/core/machine/identity"
+import { LayerNode } from "@lm9opencode/util/effect/layer-node"
 import { testEffect } from "./lib/effect"
 
 const it = testEffect(LayerNode.compile(LayerNode.group([KV.node, Database.node])))

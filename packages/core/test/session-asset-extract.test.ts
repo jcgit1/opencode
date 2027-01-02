@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test"
 import { DateTime, Schema } from "effect"
-import { SessionMessage } from "@opencode/schema/session-message"
-import { SessionAsset } from "@opencode/core/session/asset"
+import { SessionMessage } from "@lm9opencode/schema/session-message"
+import { SessionAsset } from "@lm9opencode/core/session/asset"
 
 const png = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
 const created = { created: 100 }

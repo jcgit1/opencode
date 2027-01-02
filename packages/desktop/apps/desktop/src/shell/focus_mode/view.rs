@@ -3,8 +3,8 @@
 
 use std::rc::Rc;
 
-use opencode_ui::palette::Pal;
-use opencode_ui::style::{CODE, UI_SMALL};
+use lm9_opencode_ui::palette::Pal;
+use lm9_opencode_ui::style::{CODE, UI_SMALL};
 use rune::{El, GrowthSpec, Spring, SpringPair, StreamEdge, Transition, Tx, Vec2, col, el, icon, row, spacer, text};
 use rune_theme_opencode::icons as ic;
 use session_view::TimelineHost as _;
@@ -58,7 +58,7 @@ pub(super) fn render_floating(
     let chrome = crate::view::chrome();
     let dock_pad = session_view::style::DOCK_SIDE;
     let bottom = (chrome.foot() + b.bottom_reserve + PANEL_MARGIN).max(0.0);
-    let sw = opencode_ui::style::settled_software();
+    let sw = lm9_opencode_ui::style::settled_software();
     let (pane_left, pane_w, inset_x) = match state {
         LayerState::Active { .. } => (b.main_x, (b.total_w - b.main_x).max(280.0), PANEL_MARGIN + dock_pad),
         LayerState::Leaving { hold_w } => (b.main_x + PANEL_MARGIN, hold_w, dock_pad),
@@ -203,8 +203,8 @@ fn render_expanded_card(
             p.dark,
             p.forced,
             p.readable,
-            opencode_ui::readability::stamp(),
-            opencode_ui::glass::stamp(),
+            lm9_opencode_ui::readability::stamp(),
+            lm9_opencode_ui::glass::stamp(),
         ),
         content_w.to_bits(),
         quiet,

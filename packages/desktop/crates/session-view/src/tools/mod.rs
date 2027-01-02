@@ -27,7 +27,7 @@ pub(crate) mod save;
 pub mod script;
 mod trigger_inner;
 
-use opencode_kit::model::{ToolPayload, ToolStatus, ToolSummary};
+use lm9_opencode_kit::model::{ToolPayload, ToolStatus, ToolSummary};
 use rune::{El, col};
 
 use crate::TimelineHost;
@@ -165,7 +165,7 @@ impl<'a> Call<'a> {
         self.name == "execute" && !self.is_stopped() && execute::has_error(self)
     }
 
-    // Interrupted calls keep their own row (opencode#68000).
+    // Interrupted calls keep their own row (lm9-opencode#68000).
     fn shows_error_card(&self) -> bool {
         *self.status == ToolStatus::Error
             && (self.name != "execute" || self.is_script_error())
@@ -282,7 +282,7 @@ pub(crate) fn write_script_file_disclosure_key<'a>(
 
 /// Whether call `c` shows a body below its 28 pt trigger line (so its visual foot sits at its
 /// box's bottom rather than 6 pt inside the trigger), with `after_changes` indicating whether a
-/// flat `execute` call's Output row moved after its script file changes (`opencode#66509`).
+/// flat `execute` call's Output row moved after its script file changes (`lm9-opencode#66509`).
 #[inline]
 pub fn shows_body_with<S: TimelineHost>(s: &S, cx: Ctx, c: &Call, after_changes: bool) -> bool {
     ops::shows_body_inner(s, cx, c, after_changes)
@@ -296,7 +296,7 @@ pub fn view<S: TimelineHost>(s: &S, p: &Pal, cx: Ctx, c: &Call) -> El {
 }
 
 /// Like [`view`]; `after_changes` moves a flat `execute` script's Output row after its file
-/// changes (`opencode#66509`).
+/// changes (`lm9-opencode#66509`).
 pub fn view_with<S: TimelineHost>(s: &S, p: &Pal, cx: Ctx, c: &Call, after_changes: bool) -> El {
     view_in(s, p, cx, c, after_changes, 0.0)
 }
@@ -494,7 +494,7 @@ pub(crate) fn as_flat_execute<'a>(c: &'a Call<'a>) -> Call<'a> {
 
 /// Hover-only `</>` button that opens `ExecuteDetails` for the parent `execute` script of a
 /// flattened row when `flatten_code_mode` is enabled, or a script error in either timeline (`ExecuteCodeAction`,
-/// `packages/session-ui/src/timeline-next/tools/script.tsx:52-97`, `opencode#67515`).
+/// `packages/session-ui/src/timeline-next/tools/script.tsx:52-97`, `lm9-opencode#67515`).
 pub(super) fn source_execute_code_action<S: TimelineHost>(
     s: &S,
     p: &Pal,

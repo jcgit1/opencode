@@ -5,10 +5,10 @@ use std::rc::Rc;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use opencode_local::model_pref::Model;
-use opencode_tui::dialogs::go_upsell::{self, GO_UPSELL_URL, GO_URL, Offer};
-use opencode_tui::features::links;
-use opencode_tui::{Deps, Route};
+use lm9_opencode_local::model_pref::Model;
+use lm9_opencode_tui::dialogs::go_upsell::{self, GO_UPSELL_URL, GO_URL, Offer};
+use lm9_opencode_tui::features::links;
+use lm9_opencode_tui::{Deps, Route};
 use serde_json::json;
 
 use crate::support::{self, Harness, WAIT};
@@ -24,7 +24,7 @@ struct State {
     order: Vec<&'static str>,
 }
 
-fn mount(initial: State) -> (Harness, Arc<Mutex<State>>, Rc<Cell<usize>>, opencode_util::temp::TempDir) {
+fn mount(initial: State) -> (Harness, Arc<Mutex<State>>, Rc<Cell<usize>>, lm9_opencode_util::temp::TempDir) {
     let state = Arc::new(Mutex::new(initial));
     let shared = state.clone();
     let fake = support::Fake::new(move |seen| {
@@ -39,28 +39,28 @@ fn mount(initial: State) -> (Harness, Arc<Mutex<State>>, Rc<Cell<usize>>, openco
             ("GET", "/api/integration") => {
                 let mut methods = vec![json!({ "type": "key", "label": "API key" })];
                 if s.device {
-                    methods.insert(0, json!({ "id": "device", "type": "oauth", "label": "OpenCode Console account" }));
+                    methods.insert(0, json!({ "id": "device", "type": "oauth", "label": "LM9 OpenCode Console account" }));
                 }
                 let conns = if s.connected {
                     json!([{ "type": "credential", "method": "oauth", "id": "cred_1", "label": "Personal" }])
                 } else {
                     json!([])
                 };
-                ok(json!([{ "id": "opencode", "name": "OpenCode Console", "methods": methods, "connections": conns }]))
+                ok(json!([{ "id": "lm9-opencode", "name": "LM9 OpenCode Console", "methods": methods, "connections": conns }]))
             }
             ("GET", "/api/provider") => {
-                let p = |id, name| json!({ "id": id, "name": name, "activation": "enabled", "package": "opencode" });
-                let mut list = vec![p("opencode", "OpenCode Zen")];
+                let p = |id, name| json!({ "id": id, "name": name, "activation": "enabled", "package": "lm9-opencode" });
+                let mut list = vec![p("lm9-opencode", "LM9 OpenCode Zen")];
                 if s.go {
-                    list.push(p("opencode-go", "OpenCode Go"));
+                    list.push(p("lm9-opencode-go", "LM9 OpenCode Go"));
                 }
                 ok(json!(list))
             }
             ("GET", "/api/model") => {
                 s.order.push("model");
-                let mut list = vec![support::model("opencode", "big-pickle", "Big Pickle")];
+                let mut list = vec![support::model("lm9-opencode", "big-pickle", "Big Pickle")];
                 if s.go {
-                    list.insert(0, support::model("opencode-go", "glm-5-go", "GLM-5 Go"));
+                    list.insert(0, support::model("lm9-opencode-go", "glm-5-go", "GLM-5 Go"));
                 }
                 ok(json!(list))
             }
@@ -78,7 +78,7 @@ fn mount(initial: State) -> (Harness, Arc<Mutex<State>>, Rc<Cell<usize>>, openco
             _ => support::base(seen, DIR),
         }
     });
-    let home = opencode_util::temp::tempdir().unwrap();
+    let home = lm9_opencode_util::temp::tempdir().unwrap();
     let deps = Deps {
         directory: DIR.into(),
         roots: support::roots(support::home_paths(home.path()), "test"),
@@ -106,7 +106,7 @@ fn waits_for_go_refreshes_usage_first_and_tags_links() {
 
     state.lock().unwrap().order.clear();
     h.app.press("return");
-    let waiting = h.wait_for("Waiting for OpenCode Go");
+    let waiting = h.wait_for("Waiting for LM9 OpenCode Go");
     assert!(waiting.contains(GO_URL) && !waiting.contains("utm_source"), "{waiting}");
     assert!(waiting.contains("check again r") && waiting.contains("open link enter"), "{waiting}");
     let order = state.lock().unwrap().order.clone();
@@ -122,7 +122,7 @@ fn waits_for_go_refreshes_usage_first_and_tags_links() {
     h.app.press("r");
     assert!(h.app.wait_until(WAIT, || subscribed.get() == 1));
     assert!(!h.tui.dialogs.is_open());
-    assert_eq!(h.tui.local.current(), Some(Model::new("opencode-go", "glm-5-go")));
+    assert_eq!(h.tui.local.current(), Some(Model::new("lm9-opencode-go", "glm-5-go")));
 }
 
 #[test]
@@ -141,7 +141,7 @@ fn backs_off_polling_pauses_after_ten_minutes_and_restarts_on_r() {
         h.app.advance(Duration::from_secs(secs));
     };
     h.app.press("return");
-    h.wait_for("Waiting for OpenCode Go");
+    h.wait_for("Waiting for LM9 OpenCode Go");
     let start = polls();
 
     quiet(4);

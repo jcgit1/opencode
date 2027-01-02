@@ -1,6 +1,6 @@
 // /btw opens a durable side thread when enabled, otherwise a one-shot question.
 
-const plugin = require("@opencode/plugin");
+const plugin = require("@lm9opencode/plugin");
 
 let _controller = null;
 

@@ -350,7 +350,7 @@ pub fn prune_panel_surface_tab(app: &dyn BrowserSurfaceHost, id: u64) {
     }
 }
 
-fn active_server_owns_visible_tab(app: &dyn BrowserSurfaceHost, active_srv: &opencode_kit::servers::ServerKey, pane: Option<BrowserPaneTarget>, id: u64) -> bool {
+fn active_server_owns_visible_tab(app: &dyn BrowserSurfaceHost, active_srv: &lm9_opencode_kit::servers::ServerKey, pane: Option<BrowserPaneTarget>, id: u64) -> bool {
     match super::openers::browser_tab_owner(app, id) {
         Some((srv, _)) => *srv == *active_srv,
         None => pane.is_none(),
@@ -688,7 +688,7 @@ fn poll_browser_inner(app: &mut dyn BrowserSurfaceHost, now: Instant, frame_cloc
                     app.persists(), "error", "browser tab closed by fatal proxy failure",
                     Some(closed_id), serde_json::json!({ "fatalClose": true }),
                 );
-                app.toast_fail(opencode_i18n::t!("rune.browser.proxy.closed").to_owned(), String::new());
+                app.toast_fail(lm9_opencode_i18n::t!("rune.browser.proxy.closed").to_owned(), String::new());
                 changed = true;
             }
         }

@@ -1,23 +1,23 @@
 ---
 title: "Cloudflare"
-description: "Execute o OpenCode em um Cloudflare Durable Object com @opencode/sdk/workerd e use o armazenamento SQLite do objeto."
+description: "Execute o LM9 OpenCode em um Cloudflare Durable Object com @lm9opencode/sdk/workerd e use o armazenamento SQLite do objeto."
 ---
 
-Use `@opencode/sdk/workerd` dentro de um Cloudflare Durable Object. Este perfil usa o armazenamento SQLite do objeto,
+Use `@lm9opencode/sdk/workerd` dentro de um Cloudflare Durable Object. Este perfil usa o armazenamento SQLite do objeto,
 persiste eventos duráveis para permitir a recuperação se a instância for removida da memória e substitui os serviços locais de sistema de arquivos e de processos que não estão disponíveis.
 
 ```sh
-bun add @opencode/sdk
+bun add @lm9opencode/sdk
 ```
 
 Mantenha um host durante toda a vida da instância do Durable Object em vez de criar um a cada requisição.
 
 ```ts
-import { OpenCodeWorkerd } from "@opencode/sdk/workerd"
+import { OpenCodeWorkerd } from "@lm9opencode/sdk/workerd"
 import myPlugin from "./my-plugin"
 
 export class OpenCodeDO {
-  private readonly opencode: Promise<OpenCodeWorkerd.Interface>
+  private readonly lm9-opencode: Promise<OpenCodeWorkerd.Interface>
 
   constructor(state: DurableObjectState) {
     this.opencode = state.blockConcurrencyWhile(() =>
@@ -30,7 +30,7 @@ export class OpenCodeDO {
   }
 
   async fetch() {
-    const opencode = await this.opencode
+    const lm9-opencode = await this.opencode
     return Response.json(await opencode.server.info())
   }
 }
@@ -47,7 +47,7 @@ constructor(state: DurableObjectState) {
 }
 ```
 
-O Wrangler seleciona as implementações do OpenCode compatíveis com Workerd pela condição de pacote `workerd`. A Cloudflare pode remover
+O Wrangler seleciona as implementações do LM9 OpenCode compatíveis com Workerd pela condição de pacote `workerd`. A Cloudflare pode remover
 um Durable Object da memória sem executar a limpeza. Por isso, o funcionamento correto não depende de uma chamada a `close()`.
 
 ```jsonc title="wrangler.jsonc"
@@ -58,7 +58,7 @@ um Durable Object da memória sem executar a limpeza. Por isso, o funcionamento 
 
 ## Encaminhar requisições de saída
 
-Passe `fetch` para encaminhar as requisições HTTP de saída do OpenCode (configuração do OpenCode Console, requisições de modelo, web fetch e
+Passe `fetch` para encaminhar as requisições HTTP de saída do LM9 OpenCode (configuração do LM9 OpenCode Console, requisições de modelo, web fetch e
 pesquisa, configuração well-known e servidores MCP remotos) por um handler personalizado, como um Service Binding. O código de agente no
 Code Mode continua usando `globalThis.fetch`.
 
@@ -74,13 +74,13 @@ OpenCodeWorkerd.create({
 
 ## Personalizar
 
-Personalize a sua instância do OpenCode registrando plugins empacotados com o seu
+Personalize a sua instância do LM9 OpenCode registrando plugins empacotados com o seu
 Worker. Passe plugins para `OpenCodeWorkerd.create()` para personalizar agentes, modelos,
 ferramentas e outros comportamentos:
 
 ```ts
-import { Plugin } from "@opencode/plugin"
-import { OpenCodeWorkerd } from "@opencode/sdk/workerd"
+import { Plugin } from "@lm9opencode/plugin"
+import { OpenCodeWorkerd } from "@lm9opencode/sdk/workerd"
 
 const plugin = Plugin.define({
   id: "customize-agent",

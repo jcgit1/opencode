@@ -4,7 +4,7 @@ import os from "os"
 import path from "path"
 import { execFile } from "child_process"
 import { promisify } from "util"
-import { isRecord } from "@opencode/util/record"
+import { isRecord } from "@lm9opencode/util/record"
 
 /** Without `bun:ffi` (the Node build), assume Windows' default directory rather than trust the environment. */
 export const windowsDirectory = () => "C:\\Windows"
@@ -19,7 +19,7 @@ export const userName = () => os.userInfo().username
 export async function registryConfig() {
   const result = await promisify(execFile)(
     path.win32.join(windowsDirectory(), "System32", "reg.exe"),
-    ["query", "HKLM\\SOFTWARE\\Policies\\opencode", "/v", "Config", "/reg:64"],
+    ["query", "HKLM\\SOFTWARE\\Policies\\lm9-opencode", "/v", "Config", "/reg:64"],
     { timeout: 10_000, windowsHide: true },
   ).catch((error: unknown) => {
     // reg.exe exits 1 when the key or value is missing, which means no policy is deployed.

@@ -7,14 +7,14 @@ use std::time::Duration;
 
 use futures_util::stream::{self, StreamExt};
 use indexmap::IndexMap;
-use opencode_api::client::Client;
-use opencode_api::error::Error as ApiError;
-use opencode_api::generated::{
+use lm9_opencode_api::client::Client;
+use lm9_opencode_api::error::Error as ApiError;
+use lm9_opencode_api::generated::{
     ConflictError, DeviceInfo, DeviceNotFoundError, DeviceStatus, DeviceTransport, DeviceUpdateResult,
     ExperimentalDeviceAddInput, ExperimentalDeviceRemoveInput, ExperimentalDeviceUpdateInput, ForbiddenError,
     InvalidRequestError, MachineRefusal, MachineUpdateMode, MachineUpdateState, ServiceUnavailableError,
 };
-use opencode_util::{bail, error};
+use lm9_opencode_util::{bail, error};
 
 use super::Context;
 use super::client::{Connected, block_on, connect};
@@ -198,7 +198,7 @@ async fn client(context: &Context) -> error::Result<Connected> {
         bail!("--standalone starts a server for this command only; devices need one that keeps running.");
     }
     if context.server.server.is_none() && Local::from_env()?.config().read()?.disabled == Some(true) {
-        bail!("Managing devices requires the background service; run `opencode service unset disabled` first.");
+        bail!("Managing devices requires the background service; run `lm9-opencode service unset disabled` first.");
     }
     connect(context).await
 }
@@ -253,13 +253,13 @@ fn details(status: &DeviceStatus) -> Option<String> {
                 reason.worker,
                 reason.server,
                 if reason.worker < reason.server {
-                    "update opencode-worker on that device"
+                    "update lm9-opencode-worker on that device"
                 } else {
-                    "update OpenCode on this server"
+                    "update LM9 OpenCode on this server"
                 }
             )),
             MachineRefusal::ProtocolError(_) => {
-                Some("worker sent a first message this server can't read; update opencode-worker on that device".into())
+                Some("worker sent a first message this server can't read; update lm9-opencode-worker on that device".into())
             }
             MachineRefusal::Unknown(_) => None,
         },
@@ -304,7 +304,7 @@ fn api_message(api: &ApiError, id: Option<&str>) -> String {
     let Some(declared) = api.declared() else { return api.error_message() };
     let quote = |text: &str| serde_json::to_string(text).unwrap_or_default();
     if declared.is::<ForbiddenError>() {
-        return "Devices are experimental and disabled on this server. Turn them on with OPENCODE_FLAGS=devices or experimental.devices: true in your config.".into();
+        return "Devices are experimental and disabled on this server. Turn them on with LM9_OPENCODE_FLAGS=devices or experimental.devices: true in your config.".into();
     }
     if declared.decode::<InvalidRequestError>().is_ok_and(|invalid| invalid.kind.as_deref() == Some("invalid_name")) {
         let label = id.map_or_else(|| "That name".to_string(), quote);

@@ -1,11 +1,11 @@
 //! Inline row action buttons and session context menu for New navigation rows
-//! (`packages/app/src/shell/navigation/row-actions.tsx`, `opencode#67793`).
+//! (`packages/app/src/shell/navigation/row-actions.tsx`, `lm9-opencode#67793`).
 
-use opencode_feature_settings::new_navigation::{HideAction, RowAction};
-use opencode_i18n::t;
-use opencode_ui::focus::FocusExt;
-use opencode_ui::palette::Pal;
-use opencode_ui::popup::{self, Item, Menu};
+use lm9_opencode_feature_settings::new_navigation::{HideAction, RowAction};
+use lm9_opencode_i18n::t;
+use lm9_opencode_ui::focus::FocusExt;
+use lm9_opencode_ui::palette::Pal;
+use lm9_opencode_ui::popup::{self, Item, Menu};
 use rune::{El, Tx, el, icon, row};
 use rune_theme_opencode::icons as ic;
 
@@ -43,7 +43,7 @@ impl ArchiveAction {
 
 /// The session an action button acts on: a Recent row's, or a side tab's in the Sidebar sorted by Manual.
 pub(crate) struct ActionRow<'a> {
-    pub server: &'a opencode_kit::servers::ServerKey,
+    pub server: &'a lm9_opencode_kit::servers::ServerKey,
     pub id: &'a str,
     pub uid: &'a str,
     pub activity: i64,
@@ -109,7 +109,7 @@ pub(crate) static EYE: rune::Icon = rune::Icon {
 /// Resolves the live `recent_page` activity time (derived from `time.idle`) for `(server, id)` at
 /// click time so cached sidebar rows never write a stale build-time `hidden_at` timestamp into
 /// "Hide until reply".
-pub(super) fn live_activity(s: &mut App, server: &opencode_kit::servers::ServerKey, id: &str, fallback: i64) -> i64 {
+pub(super) fn live_activity(s: &mut App, server: &lm9_opencode_kit::servers::ServerKey, id: &str, fallback: i64) -> i64 {
     crate::servers::runtime::with_server(s, server, |s| {
         s.session_untracked(id)
             .or_else(|| s.inbox_archived().iter().find(|a| a.id == id))
@@ -150,7 +150,7 @@ pub(crate) fn hide_menu(title: &str, verb: bool) -> Menu {
 
 /// Hides `(server, id)` on a middle click: uses the configured quick-hide choice when the Hide
 /// row action is enabled with a specific choice, otherwise hides until the next reply.
-pub(crate) fn quick_hide(s: &mut App, server: &opencode_kit::servers::ServerKey, id: &str, activity: i64, tx: &mut Tx) {
+pub(crate) fn quick_hide(s: &mut App, server: &lm9_opencode_kit::servers::ServerKey, id: &str, activity: i64, tx: &mut Tx) {
     tx.instant();
     let before = (*s.route).clone();
     let nav = &s.settings.new_navigation;
@@ -171,7 +171,7 @@ pub(crate) fn quick_hide(s: &mut App, server: &opencode_kit::servers::ServerKey,
 }
 
 /// Applies a `hide:<choice>` pick to `(server, id)`; `false` when `picked` isn't one.
-pub(crate) fn apply_hide(s: &mut App, server: &opencode_kit::servers::ServerKey, id: &str, activity: i64, picked: &str, tx: &mut Tx) -> bool {
+pub(crate) fn apply_hide(s: &mut App, server: &lm9_opencode_kit::servers::ServerKey, id: &str, activity: i64, picked: &str, tx: &mut Tx) -> bool {
     let Some(choice) = picked.strip_prefix("hide:") else { return false };
     super::archive::select_next_if_current(s, &crate::tabs::session_uid(server, id), tx);
     match choice {
@@ -272,7 +272,7 @@ pub(crate) fn action_bar(p: &Pal, target: &ActionRow<'_>, actions: &[RowAction])
 #[allow(clippy::too_many_arguments)]
 pub(super) fn open_session_menu(
     s: &mut App,
-    server: &opencode_kit::servers::ServerKey,
+    server: &lm9_opencode_kit::servers::ServerKey,
     id: &str,
     uid: &str,
     activity: i64,

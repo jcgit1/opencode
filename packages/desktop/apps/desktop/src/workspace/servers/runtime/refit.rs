@@ -4,8 +4,8 @@
 
 use std::collections::HashSet;
 
-use opencode_kit::client::Server;
-use opencode_kit::servers::ServerKey;
+use lm9_opencode_kit::client::Server;
+use lm9_opencode_kit::servers::ServerKey;
 
 use super::super::host::ServerRuntimeHost;
 use super::{INDEX_THRESHOLD, Listed, Listing, Meta, key_index, listed, new_half, own_server, set_sidecar};

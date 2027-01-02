@@ -1,11 +1,11 @@
 ---
 title: "CLI-plugins"
-description: "Indlæs TUI-plugins fra din OpenCode-konfiguration i CLI'en, og tilføj plugins, der kun gælder CLI'en, samt deres indstillinger i cli.json."
+description: "Indlæs TUI-plugins fra din LM9 OpenCode-konfiguration i CLI'en, og tilføj plugins, der kun gælder CLI'en, samt deres indstillinger i cli.json."
 ---
 
-CLI'en indlæser automatisk plugins, der er konfigureret i `opencode.json(c)` og stiller en TUI-komponent til rådighed. Se
+CLI'en indlæser automatisk plugins, der er konfigureret i `lm9-opencode.json(c)` og stiller en TUI-komponent til rådighed. Se
 [Sådan bygger du plugins](/build/plugins) for en vejledning. Du behøver ikke tilføje den samme pakke til `cli.json`. CLI'en
-henter listen over aktive plugins fra den tilsluttede OpenCode-server, så det virker også, når serveren er ekstern.
+henter listen over aktive plugins fra den tilsluttede LM9 OpenCode-server, så det virker også, når serveren er ekstern.
 
 Brug `cli.json` til plugins, der kun gælder CLI'en. De kører lokalt i terminalen og forbliver aktive, når CLI'en forbinder
 til en ekstern server:
@@ -13,8 +13,8 @@ til en ekstern server:
 ```json title="cli.json"
 {
   "plugins": [
-    "opencode.example",
-    "opencode.example@1.0.0",
+    "lm9-opencode.example",
+    "lm9-opencode.example@1.0.0",
     "@example/opencode-tui",
     "@example/opencode-tui@1.0.0",
     "./plugins/status",
@@ -48,7 +48,7 @@ Angiv pluginindstillinger med objektformen:
 }
 ```
 
-OpenCode finder også plugins i den globale konfigurationsmappe og i projektets `.opencode`-mapper. Hvert plugin bruger
+LM9 OpenCode finder også plugins i den globale konfigurationsmappe og i projektets `.opencode`-mapper. Hvert plugin bruger
 samme struktur som en publiceret pakke, med server- og TUI-entrypoints samlet.
 
 ```text title="Stier, hvor plugins findes"
@@ -58,5 +58,5 @@ samme struktur som en publiceret pakke, med server- og TUI-entrypoints samlet.
 <project>/.opencode/plugins/status/tui.ts
 ```
 
-De plugins, OpenCode finder, kan importere `@opencode/plugin/tui` direkte; OpenCode finder pakken, når plugin'et kører. Se
+De plugins, LM9 OpenCode finder, kan importere `@lm9opencode/plugin/tui` direkte; LM9 OpenCode finder pakken, når plugin'et kører. Se
 [Byg TUI-plugins](/build/plugins/cli) for eksempler.

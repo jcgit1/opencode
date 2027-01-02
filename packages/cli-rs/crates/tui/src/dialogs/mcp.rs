@@ -1,10 +1,10 @@
 //! MCP server status and actions.
 
-use opencode_api::generated::{
+use lm9_opencode_api::generated::{
     ExperimentalMcpConnectInput, ExperimentalMcpDisconnectInput, LocationQueryInput, McpServer, McpServerStatus,
 };
-use opencode_store::{Catalog, Location};
-use opencode_tui_ui::select::{FooterHint, Group, Select, SelectAction};
+use lm9_opencode_store::{Catalog, Location};
+use lm9_opencode_tui_ui::select::{FooterHint, Group, Select, SelectAction};
 use std::collections::HashSet;
 
 use super::error_details;

@@ -1,8 +1,8 @@
 import { expect } from "bun:test"
-import { Integration } from "@opencode/core/integration"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
-import { Location } from "@opencode/schema/location"
-import { AbsolutePath } from "@opencode/schema/schema"
+import { Integration } from "@lm9opencode/core/integration"
+import { LocationServiceMap } from "@lm9opencode/core/location-service-map"
+import { Location } from "@lm9opencode/schema/location"
+import { AbsolutePath } from "@lm9opencode/schema/schema"
 import { Context, Effect, Exit, Scope } from "effect"
 import { tmpdirScoped } from "../../core/test/fixture/tmpdir"
 import { it } from "../../core/test/lib/effect"
@@ -12,7 +12,7 @@ it.live(
   "answers an OAuth attempt's status after its integration's registration goes away",
   () =>
     Effect.gen(function* () {
-      const tmp = yield* tmpdirScoped("opencode-integration-oauth-")
+      const tmp = yield* tmpdirScoped("lm9-opencode-integration-oauth-")
       const server = yield* serveRoutes({
         password: "secret",
         database: { path: ":memory:" },
@@ -54,7 +54,7 @@ it.live(
           const response = await server.fetch(url, {
             method,
             headers: {
-              authorization: `Basic ${btoa("opencode:secret")}`,
+              authorization: `Basic ${btoa("lm9-opencode:secret")}`,
               ...(body === undefined ? {} : { "content-type": "application/json" }),
             },
             body: body === undefined ? undefined : JSON.stringify(body),

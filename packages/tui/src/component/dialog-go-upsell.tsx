@@ -1,8 +1,8 @@
 import { RGBA, TextAttributes, type Renderable } from "@opentui/core"
 import { useTerminalDimensions } from "../util/terminal-dimensions"
-import type { FormAnswer, IntegrationOauthConnectOutput, IntegrationOAuthMethod } from "@opencode/client"
-import * as Open from "@opencode/util/open"
-import { firstAllowedGoModel } from "@opencode/util/go-models"
+import type { FormAnswer, IntegrationOauthConnectOutput, IntegrationOAuthMethod } from "@lm9opencode/client"
+import * as Open from "@lm9opencode/util/open"
+import { firstAllowedGoModel } from "@lm9opencode/util/go-models"
 import { createEffect, createMemo, createSignal, For, Match, onCleanup, Show, Switch } from "solid-js"
 import { useConfig } from "../config"
 import { useClient } from "../context/client"
@@ -22,7 +22,7 @@ import { DialogModel } from "./dialog-model"
 import "./go-upsell-art"
 
 export const GO_URL = "https://opencode.ai/go"
-export const GO_UPSELL_URL = "https://opencode.ai/go?utm_source=opencode-tui&utm_medium=app&utm_campaign=go-upsell"
+export const GO_UPSELL_URL = "https://opencode.ai/go?utm_source=lm9-opencode-tui&utm_medium=app&utm_campaign=go-upsell"
 const ACTIONS = ["don't show again", "dismiss", "subscribe"] as const
 type Action = (typeof ACTIONS)[number]
 type IntegrationAttempt = IntegrationOauthConnectOutput["data"]
@@ -33,8 +33,8 @@ const WAIT_POLL_MS = 5_000
 const WAIT_POLL_SLOW_MS = 15_000
 const WAIT_POLL_BACKOFF_MS = 2 * 60_000
 const WAIT_POLL_MAX_MS = 10 * 60_000
-const MISSING_INTEGRATION = "OpenCode Console integration is unavailable. Retry to check again."
-const MISSING_METHOD = "OpenCode Console device sign-in is unavailable. Retry or connect with /connect."
+const MISSING_INTEGRATION = "LM9 OpenCode Console integration is unavailable. Retry to check again."
+const MISSING_METHOD = "LM9 OpenCode Console device sign-in is unavailable. Retry or connect with /connect."
 
 let inflightConnect: Promise<void> = Promise.resolve()
 function trackConnect(task: Promise<void>) {
@@ -181,7 +181,7 @@ export function DialogGoUpsell(props: {
                 You've used today's free messages.
               </text>
               <text fg={theme.text.muted} bg={textBg()} wrapMode="word">
-                OpenCode Go gives you reliable access to the best open-source models for $10/month.
+                LM9 OpenCode Go gives you reliable access to the best open-source models for $10/month.
               </text>
               <Link href={GO_UPSELL_URL} fg={primary()} bg={textBg()} wrapMode="none">
                 {GO_URL}
@@ -194,7 +194,7 @@ export function DialogGoUpsell(props: {
               You've used today's free messages.
             </text>
             <text fg={theme.text.muted} bg={textBg()} wrapMode="word">
-              OpenCode Go gives you reliable access to the best open-source models for $10/month.
+              LM9 OpenCode Go gives you reliable access to the best open-source models for $10/month.
             </text>
           </box>
           <box ref={setAnchor} height={7} paddingBottom={1} alignItems="center" justifyContent="flex-end">
@@ -247,7 +247,7 @@ export function DialogGoUpsellConnect(props: {
   const [pollingPaused, setPollingPaused] = createSignal(false)
 
   const integrations = createMemo(() => data.location.integration.list(location))
-  const integration = createMemo(() => integrations()?.find((item) => item.id === "opencode"))
+  const integration = createMemo(() => integrations()?.find((item) => item.id === "lm9-opencode"))
   const method = createMemo(() =>
     integration()?.methods.find(
       (item): item is IntegrationOAuthMethod => item.type === "oauth" && item.id === "device",
@@ -381,7 +381,7 @@ export function DialogGoUpsellConnect(props: {
     if (closed || dialog.stack.length === 0) return false
     if (!valid()) return null
     if (options.announce) {
-      toast.show({ variant: "success", message: `Connected ${integration()?.name ?? "OpenCode Console"}` })
+      toast.show({ variant: "success", message: `Connected ${integration()?.name ?? "LM9 OpenCode Console"}` })
     }
     if (finish()) return true
     if (options.source === "manual") setCheckedOnce(true)
@@ -396,7 +396,7 @@ export function DialogGoUpsellConnect(props: {
       (async () => {
         try {
           const result = await client.api.integration.oauth.status({
-            integrationID: "opencode",
+            integrationID: "lm9-opencode",
             attemptID: current.attemptID,
             location: { directory: location.directory },
           })
@@ -444,13 +444,13 @@ export function DialogGoUpsellConnect(props: {
       }
     }
     if (oauthMethod.id === "device" && oauthMethod.form?.some((field) => field.key === "client_id")) {
-      answer.client_id = "opencode-tui"
+      answer.client_id = "lm9-opencode-tui"
     }
     trackConnect(
       (async () => {
         try {
           const base = {
-            integrationID: "opencode",
+            integrationID: "lm9-opencode",
             location: { directory: location.directory },
             methodID: oauthMethod.id,
           }
@@ -459,7 +459,7 @@ export function DialogGoUpsellConnect(props: {
           )
           if (closed) {
             void client.api.integration.oauth.cancel({
-              integrationID: "opencode",
+              integrationID: "lm9-opencode",
               attemptID: result.data.attemptID,
               location: { directory: location.directory },
             })
@@ -530,7 +530,7 @@ export function DialogGoUpsellConnect(props: {
     clearTimer()
     if (settled || !pendingAttemptID) return
     void client.api.integration.oauth.cancel({
-      integrationID: "opencode",
+      integrationID: "lm9-opencode",
       attemptID: pendingAttemptID,
       location: { directory: location.directory },
     })
@@ -611,7 +611,7 @@ export function DialogGoUpsellConnect(props: {
     mode: "modal",
     enabled: () => phase() === "waiting",
     commands: [
-      { bind: "return", title: subscribed() ? "Browse models" : "Open OpenCode Go", group: "Dialog", run: open },
+      { bind: "return", title: subscribed() ? "Browse models" : "Open LM9 OpenCode Go", group: "Dialog", run: open },
       { bind: "r", title: "Check Go subscription", group: "Dialog", run: checkAgain },
     ],
   }))
@@ -623,8 +623,8 @@ export function DialogGoUpsellConnect(props: {
   }))
 
   const title = () => {
-    if (phase() === "waiting") return subscribed() ? "OpenCode Go is active" : "Waiting for OpenCode Go"
-    if (phase() === "error") return method()?.label ?? "Connect OpenCode Console"
+    if (phase() === "waiting") return subscribed() ? "LM9 OpenCode Go is active" : "Waiting for LM9 OpenCode Go"
+    if (phase() === "error") return method()?.label ?? "Connect LM9 OpenCode Console"
     return method()?.label ?? "Connect an integration"
   }
 
@@ -678,7 +678,7 @@ export function DialogGoUpsellConnect(props: {
             <text fg={theme.text.muted} wrapMode="word">
               {subscribed()
                 ? "No Go model can be selected automatically yet."
-                : "Finish subscribing to OpenCode Go in your browser, then check again."}
+                : "Finish subscribing to LM9 OpenCode Go in your browser, then check again."}
             </text>
             <Show when={!subscribed()}>
               <Link href={GO_UPSELL_URL} fg={theme.markdown.link}>

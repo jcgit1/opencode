@@ -2,10 +2,10 @@
 //! (`Rewind`). `PREFERENCES` stays a single flat slice so the live Knobs panel keeps mirroring
 //! every client-side flag automatically.
 
-use opencode_i18n::{key, t};
-use opencode_kit::servers::ServerKey;
-use opencode_ui::palette::Pal;
-use opencode_ui::popup::PopupHost;
+use lm9_opencode_i18n::{key, t};
+use lm9_opencode_kit::servers::ServerKey;
+use lm9_opencode_ui::palette::Pal;
+use lm9_opencode_ui::popup::PopupHost;
 use rune::{El, col};
 
 use super::{header, page_with};
@@ -14,9 +14,9 @@ use crate::jobs::{SettingsJob, SettingsRequest};
 use crate::preferences::{self, PreferenceKey, PreferencePage, PreferenceRow};
 use crate::{Settings, list};
 
-const SEC_CHAT: opencode_i18n::Key = key!("rune.settings.tab.chat");
-const SEC_NAV: opencode_i18n::Key = key!("rune.settings.experimental.section.navigation");
-const SEC_TOOLS: opencode_i18n::Key = key!("rune.settings.experimental.section.modelsTools");
+const SEC_CHAT: lm9_opencode_i18n::Key = key!("rune.settings.tab.chat");
+const SEC_NAV: lm9_opencode_i18n::Key = key!("rune.settings.experimental.section.navigation");
+const SEC_TOOLS: lm9_opencode_i18n::Key = key!("rune.settings.experimental.section.modelsTools");
 
 /// Explicit save state machine for a server-backed boolean feature-flag toggle.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -87,11 +87,11 @@ fn toggle_mcp_apps(host: &mut dyn SettingsHost) {
 
 #[allow(clippy::too_many_arguments)]
 const fn exp_switch(
-    section: opencode_i18n::Key,
+    section: lm9_opencode_i18n::Key,
     target: &'static str,
     control: &'static str,
-    title: opencode_i18n::Key,
-    description: opencode_i18n::Key,
+    title: lm9_opencode_i18n::Key,
+    description: lm9_opencode_i18n::Key,
     get: fn(&Settings) -> bool,
     write: fn(&mut Settings, bool),
     keywords: &'static str,
@@ -123,7 +123,7 @@ pub const PREFERENCES: &[PreferenceRow] = &[
     exp_switch(SEC_TOOLS, "settings-model-roles", "model-roles-switch", key!("settings.experimental.row.modelRoles.title"), key!("settings.experimental.row.modelRoles.description"), Settings::model_roles, |x, on| x.model_roles = Some(on), "roles subagents general explore title model overrides"),
 ];
 
-fn rows_for<H: SettingsHost + PopupHost + 'static>(s: &H, p: &Pal, sec: opencode_i18n::Key) -> Vec<(&'static str, El)> {
+fn rows_for<H: SettingsHost + PopupHost + 'static>(s: &H, p: &Pal, sec: lm9_opencode_i18n::Key) -> Vec<(&'static str, El)> {
     let mut out = Vec::new();
     for r in PREFERENCES {
         if r.section == Some(sec) {

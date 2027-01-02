@@ -4,16 +4,16 @@
  */
 import { NodeHttpServerRequest } from "@effect/platform-node"
 import { type WebSocket, WebSocketServer } from "@effect/platform-node-shared/NodeWS"
-import { BrowserTunnelGateway } from "@opencode/core/experimental/browser-tunnel/index"
-import { ForbiddenError, ServiceUnavailableError } from "@opencode/protocol/errors"
+import { BrowserTunnelGateway } from "@lm9opencode/core/experimental/browser-tunnel/index"
+import { ForbiddenError, ServiceUnavailableError } from "@lm9opencode/protocol/errors"
 import {
   BROWSER_TUNNEL_CONNECTION_HEADER,
   BROWSER_TUNNEL_PROTOCOL_HEADER,
   BROWSER_TUNNEL_PROTOCOL_VERSION,
   BROWSER_TUNNEL_TICKET_HEADER,
-} from "@opencode/protocol/groups/experimental/browser-tunnel"
-import { isWebSocketUpgrade } from "@opencode/protocol/groups/device"
-import { PTY_CONNECT_TOKEN_HEADER, PTY_CONNECT_TOKEN_HEADER_VALUE } from "@opencode/protocol/groups/pty"
+} from "@lm9opencode/protocol/groups/experimental/browser-tunnel"
+import { isWebSocketUpgrade } from "@lm9opencode/protocol/groups/device"
+import { PTY_CONNECT_TOKEN_HEADER, PTY_CONNECT_TOKEN_HEADER_VALUE } from "@lm9opencode/protocol/groups/pty"
 import { Effect, Option, Scope } from "effect"
 import { HttpMiddleware, type HttpServerRequest, HttpServerResponse } from "effect/http"
 import { IncomingMessage } from "node:http"

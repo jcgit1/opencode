@@ -14,20 +14,20 @@
 use std::sync::OnceLock;
 
 #[cfg(all(target_arch = "wasm32", rune_wasm_split))]
-use opencode_feature_history::fork::FORK_OVERLAY_ID;
-use opencode_feature_history::fork::{self, ForkState};
+use lm9_opencode_feature_history::fork::FORK_OVERLAY_ID;
+use lm9_opencode_feature_history::fork::{self, ForkState};
 #[cfg(all(target_arch = "wasm32", rune_wasm_split))]
-use opencode_feature_history::message_nav::JUMP_OVERLAY_ID;
-use opencode_feature_history::message_nav::{self, JumpState, MessageNav};
-use opencode_feature_history::rewind::{self, RewindState, UndoRewind};
+use lm9_opencode_feature_history::message_nav::JUMP_OVERLAY_ID;
+use lm9_opencode_feature_history::message_nav::{self, JumpState, MessageNav};
+use lm9_opencode_feature_history::rewind::{self, RewindState, UndoRewind};
 #[cfg(all(target_arch = "wasm32", rune_wasm_split))]
-use opencode_i18n::t;
-use opencode_kernel::Slot;
+use lm9_opencode_i18n::t;
+use lm9_opencode_kernel::Slot;
 #[cfg(all(target_arch = "wasm32", rune_wasm_split))]
-use opencode_kernel::{AppEnv, AppOverlays};
-use opencode_kit::model::SessionInfo;
-use opencode_kit::wire_error::WireError;
-use opencode_ui::popup::Menu;
+use lm9_opencode_kernel::{AppEnv, AppOverlays};
+use lm9_opencode_kit::model::SessionInfo;
+use lm9_opencode_kit::wire_error::WireError;
+use lm9_opencode_ui::popup::Menu;
 #[cfg(all(target_arch = "wasm32", rune_wasm_split))]
 use rune::lazy::{LazyError, LazyView};
 #[cfg(all(target_arch = "wasm32", rune_wasm_split))]

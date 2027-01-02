@@ -5,9 +5,9 @@
 
 use std::sync::Weak;
 
-use opencode_kernel::AppOverlays;
-use opencode_kit::model::Project;
-use opencode_kit::servers::ServerKey;
+use lm9_opencode_kernel::AppOverlays;
+use lm9_opencode_kit::model::Project;
+use lm9_opencode_kit::servers::ServerKey;
 use rune::tracked::Paused;
 use rune::{Key, KeyEvent, Tracked, Tx};
 

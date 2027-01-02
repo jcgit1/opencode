@@ -3,7 +3,7 @@
 
 use std::collections::HashMap;
 
-use opencode_search::query::Highlight;
+use lm9_opencode_search::query::Highlight;
 
 use crate::Entry;
 

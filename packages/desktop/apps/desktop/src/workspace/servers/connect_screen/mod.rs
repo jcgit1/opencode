@@ -41,7 +41,7 @@ fn next_scan_attempt() -> u64 {
     NEXT_SCAN_ATTEMPT.fetch_add(1, Ordering::Relaxed)
 }
 
-use opencode_i18n::t;
+use lm9_opencode_i18n::t;
 use rune::{SecretInput, TextEdit, Tx};
 
 use self::camera::{CAMERA_PROBE_TIMEOUT_MS, CameraState, CameraSupport, ScanError, ScanState};
@@ -320,7 +320,7 @@ impl Drop for ConnectScreen {
     }
 }
 
-pub(crate) static CONNECT_SCREEN: opencode_kernel::Slot<ConnectScreen> = opencode_kernel::Slot::new();
+pub(crate) static CONNECT_SCREEN: lm9_opencode_kernel::Slot<ConnectScreen> = lm9_opencode_kernel::Slot::new();
 
 #[inline]
 pub(crate) fn is_open_direct(s: &App) -> bool {
@@ -361,17 +361,17 @@ fn sync_stamp(s: &App) -> SyncStamp {
         super::runtime::version(),
         super::runtime::sidecar_stamp(),
         super::local_server_version(),
-        opencode_kit::servers::probe::intercepted_version(),
+        lm9_opencode_kit::servers::probe::intercepted_version(),
     )
 }
 
 /// Evaluates the official route fallback condition (`routes.tsx:125-138`): when this run has no
-/// local server slot (web builds or explicit `--server` / `OPENCODE_SERVER_URL` launches), inspect
+/// local server slot (web builds or explicit `--server` / `LM9_OPENCODE_SERVER_URL` launches), inspect
 /// the FULL configured server registry (`registry::list`, not `visible`): show when zero servers
 /// are configured or when the lone configured HTTP server is signed out (`401`).
 ///
 /// Native Desktop runs that own a local server slot stay inside `shell()` even when the local
-/// server is disabled (including `--no-local-server` / `OPENCODE_NO_LOCAL_SERVER`), so
+/// server is disabled (including `--no-local-server` / `LM9_OPENCODE_NO_LOCAL_SERVER`), so
 /// `no_servers_connected_home` (`Enable local server` / `Add server`), the Windows titlebar menu
 /// (`Help → Export Logs…`), and `Ctrl+,` Settings (rendered inside `shell()`) remain reachable.
 fn needs_screen(s: &App) -> Option<Option<String>> {
@@ -392,13 +392,13 @@ fn needs_screen(s: &App) -> Option<Option<String>> {
     // Match official `routes.tsx:125-130`: only HTTP servers (and the explicit page/remote
     // sidecar) fall back to `ConnectServerScreen`; never hijack a lone plugin server's recovery UI.
     let url = match &only.conn {
-        opencode_servers::ServerConn::Http { http, .. }
-        | opencode_servers::ServerConn::Sidecar { http, .. } => http.url.clone(),
-        opencode_servers::ServerConn::Plugin { .. } => return None,
+        lm9_opencode_servers::ServerConn::Http { http, .. }
+        | lm9_opencode_servers::ServerConn::Sidecar { http, .. } => http.url.clone(),
+        lm9_opencode_servers::ServerConn::Plugin { .. } => return None,
     };
     // Leave SSO/reverse-proxy interceptions on the session/server "Sign in / Reload" recovery UI
     // instead of dropping the user onto the password/pairing Connect screen.
-    (super::runtime::signed_out(&only.key()) && !opencode_kit::servers::probe::is_intercepted(&url))
+    (super::runtime::signed_out(&only.key()) && !lm9_opencode_kit::servers::probe::is_intercepted(&url))
         .then_some(Some(url))
 }
 

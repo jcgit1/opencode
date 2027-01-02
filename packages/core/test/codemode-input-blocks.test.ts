@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { CodeModeInputBlocks } from "@opencode/core/codemode/input-blocks"
+import { CodeModeInputBlocks } from "@lm9opencode/core/codemode/input-blocks"
 
 describe("CodeModeInputBlocks.parse", () => {
   test("ignores trailing spaces and tabs on closing tags and collisions", () => {

@@ -1,6 +1,6 @@
-import type { Context } from "@opencode/plugin/effect/plugin"
-import { define } from "@opencode/plugin/effect/plugin"
-import { Model } from "@opencode/schema/model"
+import type { Context } from "@lm9opencode/plugin/effect/plugin"
+import { define } from "@lm9opencode/plugin/effect/plugin"
+import { Model } from "@lm9opencode/schema/model"
 import { Clock, Effect, Option, Schema } from "effect"
 import { HttpClient, HttpClientRequest } from "effect/http"
 import { Credential } from "../../credential.js"
@@ -30,7 +30,7 @@ const tokenURL = "https://oauth2.googleapis.com/token"
 const revokeURL = "https://oauth2.googleapis.com/revoke"
 const quotaScope = "https://www.googleapis.com/auth/generative-language.peruserquota"
 const baseURL = "https://generativelanguage.googleapis.com/v1beta"
-const modelPackage = "@opencode/ai/providers/google/interactions"
+const modelPackage = "@lm9opencode/ai/providers/google/interactions"
 // Google sends a refresh token only with fresh consent, so a sign-in that got none asks for consent next time.
 const reconsentKey = "google-ai-plan-reconsent"
 // The release models with Google's official names, Google's default first. Other IDs fail on the per-user quota
@@ -101,7 +101,7 @@ const Metadata = Schema.Struct({
 const decodeMetadata = Schema.decodeUnknownOption(Metadata)
 
 export const GoogleAIPlanPlugin = define({
-  id: "opencode.provider.google-ai-plan",
+  id: "lm9-opencode.provider.google-ai-plan",
   effect: Effect.fn(function* (ctx) {
     const http = yield* HttpClient.HttpClient
     const integrations = yield* Integration.Service

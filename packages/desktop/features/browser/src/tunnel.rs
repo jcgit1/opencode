@@ -9,7 +9,7 @@
 //!
 //! Invariants:
 //! - Every remote tunnel binds strictly to IP literal `127.0.0.1` with fresh 384-bit OS-CSPRNG
-//!   Basic credentials (`realm = "OpenCode Browser Proxy"`).
+//!   Basic credentials (`realm = "LM9 OpenCode Browser Proxy"`).
 //! - On rotation, the new proxy binds while the prior listener is still open (so the OS cannot
 //!   recycle the port), updates `BrowserHost::set_partition_proxy(server_id, Some(new_cfg))`
 //!   atomically, and only then closes the prior proxy.
@@ -23,9 +23,9 @@ use std::sync::mpsc::{Receiver, Sender, channel};
 use std::time::Duration;
 
 use browser_pane::{ContextKind, RemoteProxyConfig};
-use opencode_kit::browser_rpc::{PROXY_REALM, TunnelProxy, TunnelTarget, new_connection_id};
-use opencode_kit::client::Server;
-use opencode_kit::servers::ServerKey;
+use lm9_opencode_kit::browser_rpc::{PROXY_REALM, TunnelProxy, TunnelTarget, new_connection_id};
+use lm9_opencode_kit::client::Server;
+use lm9_opencode_kit::servers::ServerKey;
 use rune::Waker;
 use rune::time::Instant;
 
@@ -503,7 +503,7 @@ pub fn sync_remote_tunnels(app: &mut dyn BrowseHost) {
                         serde_json::json!({
                             "port": cur.proxy.port,
                             "replaced": replaced,
-                            "reason": opencode_kit::browser_rpc::sanitize_token(&reason, 160),
+                            "reason": lm9_opencode_kit::browser_rpc::sanitize_token(&reason, 160),
                         }),
                     );
                 }
@@ -658,7 +658,7 @@ pub fn sync_remote_tunnels(app: &mut dyn BrowseHost) {
                     "error",
                     "tunnel proxy start failed",
                     key.as_str(),
-                    serde_json::json!({ "error": opencode_kit::browser_rpc::sanitize_token(&e, 160) }),
+                    serde_json::json!({ "error": lm9_opencode_kit::browser_rpc::sanitize_token(&e, 160) }),
                 );
                 app.browser_mut().host.set_partition_proxy(key.as_str(), None);
                 if let Some(mut prev) = mgr.tunnels.remove(&key) {

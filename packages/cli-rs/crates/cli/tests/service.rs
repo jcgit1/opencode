@@ -4,7 +4,7 @@
 use std::path::PathBuf;
 use std::process::{Command, Output};
 
-use opencode_service::ts_command::write_script;
+use lm9_opencode_service::ts_command::write_script;
 
 const SERVICE: &str = r#"
 import { appendFile, rename, writeFile } from "node:fs/promises"
@@ -33,20 +33,20 @@ await rename(registration + ".tmp", registration)
 "#;
 
 struct Sandbox {
-    root: opencode_util::temp::TempDir,
+    root: lm9_opencode_util::temp::TempDir,
 }
 
 impl Sandbox {
     fn new() -> Option<Self> {
         if Command::new("bun").arg("--version").output().is_err() {
             assert!(
-                std::env::var_os("OPENCODE_RS_REQUIRE_TS").is_none(),
-                "OPENCODE_RS_REQUIRE_TS is set, but skipped: bun is not on PATH"
+                std::env::var_os("LM9_OPENCODE_RS_REQUIRE_TS").is_none(),
+                "LM9_OPENCODE_RS_REQUIRE_TS is set, but skipped: bun is not on PATH"
             );
             eprintln!("skipped: bun is not on PATH");
             return None;
         }
-        let sandbox = Self { root: opencode_util::temp::tempdir().unwrap() };
+        let sandbox = Self { root: lm9_opencode_util::temp::tempdir().unwrap() };
         for dir in ["home", "state/opencode", "config/opencode", "data", "cache", "work"] {
             std::fs::create_dir_all(sandbox.path(dir)).unwrap();
         }
@@ -75,7 +75,7 @@ esac
             data = sandbox.path("data").display(),
             config = sandbox.path("config/opencode/service-local.json").display(),
         );
-        write_script(&sandbox.path("opencode-ts"), &script);
+        write_script(&sandbox.path("lm9-opencode-ts"), &script);
         Some(sandbox)
     }
 
@@ -94,15 +94,15 @@ esac
             .env("XDG_CONFIG_HOME", self.path("config"))
             .env("XDG_DATA_HOME", self.path("data"))
             .env("XDG_CACHE_HOME", self.path("cache"))
-            .env("OPENCODE_CONFIG_DIR", self.path("config/opencode"))
-            .env("OPENCODE_CHANNEL", "local")
-            .env("OPENCODE_CLI_NAME", "opencode")
-            .env("OPENCODE_TS_BIN", self.path("opencode-ts"))
+            .env("LM9_OPENCODE_CONFIG_DIR", self.path("config/opencode"))
+            .env("LM9_OPENCODE_CHANNEL", "local")
+            .env("LM9_OPENCODE_CLI_NAME", "lm9-opencode")
+            .env("LM9_OPENCODE_TS_BIN", self.path("lm9-opencode-ts"))
             .current_dir(self.path("work"));
         for (name, value) in env {
             command.env(name, value);
         }
-        command.output().unwrap_or_else(|error| panic!("opencode-native {args:?}: {error}"))
+        command.output().unwrap_or_else(|error| panic!("lm9-opencode-native {args:?}: {error}"))
     }
 
     fn log(&self) -> String {
@@ -293,7 +293,7 @@ fn set_remote_true_runs_the_typescript_command() {
     assert_eq!(sandbox.log(), "service set remote true\n");
     assert_eq!(text(&sandbox.run(&["service", "get", "remote"], &[]).stdout), "true\n");
     // A failure of the TS command is the exit code.
-    write_script(&sandbox.path("opencode-ts"), "#!/bin/sh\necho tunnel failed >&2\nexit 4\n");
+    write_script(&sandbox.path("lm9-opencode-ts"), "#!/bin/sh\necho tunnel failed >&2\nexit 4\n");
     let failed = sandbox.run(&["service", "set", "remote", "true"], &[]);
     assert_eq!(failed.status.code(), Some(4));
     assert_eq!(text(&failed.stderr), "tunnel failed\n");
@@ -306,7 +306,7 @@ fn pair_remote_enables_remote_access_and_waits_for_the_tunnel() {
     assert!(pair.status.success(), "{}", text(&pair.stderr));
     let stdout = text(&pair.stdout);
     // `--yes` still shows the warning, then the tunnel link with its QR code.
-    assert!(stdout.contains("This will expose your OpenCode server to the internet."), "{stdout}");
+    assert!(stdout.contains("This will expose your LM9 OpenCode server to the internet."), "{stdout}");
     assert!(stdout.contains("expire in 5 minutes."), "{stdout}");
     assert!(stdout.contains("  https://r0ute.t1.tunnel.test/auth/connect/CODE7\n\n  ██"), "{stdout}");
     assert!(!stdout.contains("127.0.0.1"), "{stdout}");
@@ -348,19 +348,19 @@ fn pair_prints_links_and_the_ssh_hint() {
 
 // Interop with the real TS CLI from source, in the same sandbox: a service TS started is seen, stopped, and
 // restarted by Rust, and the other way round. The TS CLI runs under `env -i` with only the sandbox's variables,
-// on a free port from its service config. Needs a TS checkout with `node_modules` (`OPENCODE_TS_ROOT`, else this
+// on a free port from its service config. Needs a TS checkout with `node_modules` (`LM9_OPENCODE_TS_ROOT`, else this
 // repository); without one the test passes with a note.
 #[test]
 fn interop_with_a_typescript_service() {
-    let root = std::env::var_os("OPENCODE_TS_ROOT")
+    let root = std::env::var_os("LM9_OPENCODE_TS_ROOT")
         .map(PathBuf::from)
         .unwrap_or_else(|| PathBuf::from(concat!(env!("CARGO_MANIFEST_DIR"), "/../../../..")));
     if !root.join("node_modules").is_dir() || !root.join("packages/cli/src/index.ts").is_file() {
         assert!(
-            std::env::var_os("OPENCODE_RS_REQUIRE_TS").is_none(),
-            "OPENCODE_RS_REQUIRE_TS is set, but skipped: no TypeScript checkout with node_modules; set OPENCODE_TS_ROOT"
+            std::env::var_os("LM9_OPENCODE_RS_REQUIRE_TS").is_none(),
+            "LM9_OPENCODE_RS_REQUIRE_TS is set, but skipped: no TypeScript checkout with node_modules; set LM9_OPENCODE_TS_ROOT"
         );
-        eprintln!("skipped: no TypeScript checkout with node_modules; set OPENCODE_TS_ROOT");
+        eprintln!("skipped: no TypeScript checkout with node_modules; set LM9_OPENCODE_TS_ROOT");
         return;
     }
     let Some(sandbox) = Sandbox::new() else { return };
@@ -370,15 +370,15 @@ fn interop_with_a_typescript_service() {
         ("XDG_CONFIG_HOME", "config"),
         ("XDG_DATA_HOME", "data"),
         ("XDG_CACHE_HOME", "cache"),
-        ("OPENCODE_CONFIG_DIR", "config/opencode"),
+        ("LM9_OPENCODE_CONFIG_DIR", "config/opencode"),
     ]
     .map(|(name, dir)| format!("{name}='{}'", sandbox.path(dir).display()))
     .join(" ");
-    let wrapper = sandbox.path("opencode-ts-source");
+    let wrapper = sandbox.path("lm9-opencode-ts-source");
     write_script(
         &wrapper,
         &format!(
-            "#!/bin/sh\ncd '{}/packages/cli' || exit 1\nexec env -i PATH=\"$PATH\" {vars} OPENCODE_DISABLE_MODELS_FETCH=1 OPENCODE_DISABLE_AUTOUPDATE=1 bun run --silent src/index.ts \"$@\"\n",
+            "#!/bin/sh\ncd '{}/packages/cli' || exit 1\nexec env -i PATH=\"$PATH\" {vars} LM9_OPENCODE_DISABLE_MODELS_FETCH=1 LM9_OPENCODE_DISABLE_AUTOUPDATE=1 bun run --silent src/index.ts \"$@\"\n",
             root.display()
         ),
     );
@@ -391,7 +391,7 @@ fn interop_with_a_typescript_service() {
     };
     let ts_bin = wrapper.to_str().unwrap();
     let rs = |args: &[&str]| {
-        let output = sandbox.run(args, &[("OPENCODE_TS_BIN", ts_bin)]);
+        let output = sandbox.run(args, &[("LM9_OPENCODE_TS_BIN", ts_bin)]);
         assert!(output.status.success(), "rs {args:?}: {}", text(&output.stderr));
         text(&output.stdout)
     };

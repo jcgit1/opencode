@@ -8,10 +8,10 @@ mod response;
 use std::rc::Rc;
 use std::time::Duration;
 
-use opencode_plugin_runtime::bindings::{TypedCompleter, services::{http as http_binding, server as server_binding}};
-use opencode_plugin_spec as spec;
+use lm9_opencode_plugin_runtime::bindings::{TypedCompleter, services::{http as http_binding, server as server_binding}};
+use lm9_opencode_plugin_spec as spec;
 
-use opencode_plugin_runtime::js::{Completer, Data, DirectArgs, HostCtx, JsError, JsResult, Val, arg_str, arg_val, async_method, encode_uri};
+use lm9_opencode_plugin_runtime::js::{Completer, Data, DirectArgs, HostCtx, JsError, JsResult, Val, arg_str, arg_val, async_method, encode_uri};
 
 pub use super::fs_net_adapter::build_http as build;
 pub(super) use super::fs_net_adapter::{attach_server_asyncs, pair_spec, rpc_spec};
@@ -44,7 +44,7 @@ pub(super) fn relative_path(path: String, directory: String) -> JsResult<Option<
     let verified = with_host("Workspace.Relative", |host| {
         #[cfg(not(target_arch = "wasm32"))]
         if host.can_reveal_outside() && host.live() {
-            let abs = opencode_kit::path::absolute(&directory, &rel);
+            let abs = lm9_opencode_kit::path::absolute(&directory, &rel);
             return Ok(browser_policy::verify_within_root(&abs, &directory, false).is_some());
         }
         let _ = host;
@@ -110,7 +110,7 @@ fn decode_server_opts(
         None
     } else {
         Some(
-            opencode_plugin_runtime::js::decode_data(&Data::from_val(ctx, options))
+            lm9_opencode_plugin_runtime::js::decode_data(&Data::from_val(ctx, options))
                 .map_err(|e| JsError::runtime(format!("ServerRequestOptions: {e}")))?,
         )
     };
@@ -120,7 +120,7 @@ fn decode_server_opts(
 pub(super) fn is_local_alias(target: &str) -> bool {
     matches!(
         target,
-        opencode_kit::servers::ServerScope::LOCAL | opencode_kit::servers::ServerKey::SIDECAR
+        lm9_opencode_kit::servers::ServerScope::LOCAL | lm9_opencode_kit::servers::ServerKey::SIDECAR
     )
 }
 
@@ -128,7 +128,7 @@ fn dispatch_server(
     app_half: bool,
     explicit_server: Option<String>,
     path: String,
-    work: impl FnOnce(opencode_kit::client::Server, String) -> opencode_kit::async_task::BoxFuture<'static, ()> + Send + 'static,
+    work: impl FnOnce(lm9_opencode_kit::client::Server, String) -> lm9_opencode_kit::async_task::BoxFuture<'static, ()> + Send + 'static,
     on_unavailable: impl FnOnce(String) + Send + 'static,
 ) -> JsResult<()> {
     if let Err(msg) = validate_server_path(&path) {
@@ -183,7 +183,7 @@ fn dispatch_server(
             }
         };
         let resolve_own = resolve_local.then_some(fs_net_env().resolve_own_server);
-        opencode_plugin_runtime::tasks::run_async(async move {
+        lm9_opencode_plugin_runtime::tasks::run_async(async move {
             let srv = match resolve_own {
                 Some(resolve) => match resolve(Some(srv)) {
                     Ok(srv) => srv,
@@ -328,7 +328,7 @@ pub(super) fn save_download_spec(
 ) {
     let persists = with_host_opt(|host| host.persists()).unwrap_or(false);
     let saved = if persists {
-        opencode_kit::client::save_download(&name, &content)
+        lm9_opencode_kit::client::save_download(&name, &content)
     } else {
         Err("This window doesn't save files".to_owned())
     };

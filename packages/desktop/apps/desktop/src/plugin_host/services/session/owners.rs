@@ -1,11 +1,11 @@
 //! Per-window session ownership annotations (`Sessions.SetOwner`), stored in
-//! `opencode_kernel::StateSlots` (zero `struct App` fields), indexed by `session_id` for O(1)
+//! `lm9_opencode_kernel::StateSlots` (zero `struct App` fields), indexed by `session_id` for O(1)
 //! lookups and deterministic `plugin_id`-ordered badge selection.
 
 use std::collections::BTreeMap;
 
-use opencode_kernel::Slot;
-use opencode_plugin_spec::SessionOwnerSpec;
+use lm9_opencode_kernel::Slot;
+use lm9_opencode_plugin_spec::SessionOwnerSpec;
 use rustc_hash::FxHashMap;
 
 use crate::App;

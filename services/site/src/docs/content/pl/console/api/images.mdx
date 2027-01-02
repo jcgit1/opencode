@@ -10,7 +10,7 @@ natomiast zadaniem, więc gdy wynikiem ma być wideo, zacznij od [API wideo](/co
 
 ```bash
 curl https://opencode.ai/inference/openai/v1/images/generations \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gpt-image-2.5-sunburst",
@@ -22,7 +22,7 @@ curl https://opencode.ai/inference/openai/v1/images/generations \
 ## Uwierzytelnianie
 
 Wyślij [osobisty klucz API](/console/api#personal-api-keys) lub [klucz konta usługowego](/console/api#service-accounts)
-jako token bearer. Modele obrazów to płatne OpenCode Models i obciążają saldo obszaru roboczego. Subskrypcja Go ani
+jako token bearer. Modele obrazów to płatne LM9 OpenCode Models i obciążają saldo obszaru roboczego. Subskrypcja Go ani
 darmowy plan ich nie obejmują.
 
 ```text
@@ -56,7 +56,7 @@ ukończenia zawiera dane o użyciu.
 
 ```bash
 curl -X POST "https://opencode.ai/inference/openai/v1/images/generations" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gpt-image-2.5-sunburst",
@@ -71,7 +71,7 @@ event: image_generation.partial_image
 data: {"type":"image_generation.partial_image","partial_image_index":0,"b64_json":"..."}
 
 event: image_generation.completed
-data: {"type":"image_generation.completed","b64_json":"...","output_format":"png","usage":{"input_tokens":20,"output_tokens":10,"total_tokens":30,"cost":1.00046,"opencode":{"billing_source":"balance","list_cost":1.00046,"tokens":{"input":20,"output":10,"reasoning":0,"cache_read":0,"cache_write_5m":0,"cache_write_1h":0}}}}
+data: {"type":"image_generation.completed","b64_json":"...","output_format":"png","usage":{"input_tokens":20,"output_tokens":10,"total_tokens":30,"cost":1.00046,"lm9-opencode":{"billing_source":"balance","list_cost":1.00046,"tokens":{"input":20,"output":10,"reasoning":0,"cache_read":0,"cache_write_5m":0,"cache_write_1h":0}}}}
 ```
 
 Edycja strumieniuje zamiast tego `image_edit.partial_image` i `image_edit.completed`.
@@ -81,7 +81,7 @@ fragmentami kandydatów. Odczytaj dane inline i końcowe `usageMetadata`.
 
 ```bash
 curl -X POST "https://opencode.ai/inference/google/v1beta/models/gemini-nano-banana-3:streamGenerateContent" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "contents": [{ "role": "user", "parts": [{ "text": "A paper-plane icon on a blue background" }] }],
@@ -92,7 +92,7 @@ curl -X POST "https://opencode.ai/inference/google/v1beta/models/gemini-nano-ban
 ```text
 data: {"candidates":[{"content":{"parts":[{"inlineData":{"mimeType":"image/png","data":"..."}}]}}]}
 data: {"candidates":[{"finishReason":"STOP","content":{"parts":[{"inlineData":{"mimeType":"image/png","data":"..."}}]}}]}
-data: {"usageMetadata":{"promptTokenCount":7,"candidatesTokenCount":1667,"totalTokenCount":1674,"candidatesTokensDetails":[{"modality":"IMAGE","tokenCount":1667}],"cost":0.0500205,"opencode":{"billing_source":"balance","list_cost":0.0500205,"tokens":{"input":7,"output":1667,"reasoning":0,"cache_read":0,"cache_write_5m":0,"cache_write_1h":0}}}}
+data: {"usageMetadata":{"promptTokenCount":7,"candidatesTokenCount":1667,"totalTokenCount":1674,"candidatesTokensDetails":[{"modality":"IMAGE","tokenCount":1667}],"cost":0.0500205,"lm9-opencode":{"billing_source":"balance","list_cost":0.0500205,"tokens":{"input":7,"output":1667,"reasoning":0,"cache_read":0,"cache_write_5m":0,"cache_write_1h":0}}}}
 ```
 
 Zdarzenie ukończenia lub końcowy fragment Google zawiera też pola rozliczeń opisane w sekcji [Rozliczenia](#billing).
@@ -107,7 +107,7 @@ Modele obrazów OpenAI zwracają bajty `b64_json`. Console nigdy nie zwraca adre
 
 ```bash
 curl -X POST "https://opencode.ai/inference/openai/v1/images/generations" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gpt-image-2.5-sunburst",
@@ -143,7 +143,7 @@ curl -X POST "https://opencode.ai/inference/openai/v1/images/generations" \
     "output_tokens": 4160,
     "total_tokens": 4172,
     "cost": 1.124896,
-    "opencode": {
+    "lm9-opencode": {
       "billing_source": "balance",
       "list_cost": 1.124896,
       "tokens": {
@@ -169,7 +169,7 @@ jedną opcjonalną maską PNG w `mask`.
 
 ```bash
 curl -X POST "https://opencode.ai/inference/openai/v1/images/edits" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -F model=gpt-image-2.5-sunburst \
   -F "image[]=@living-room.png" \
   -F "mask=@window-mask.png" \
@@ -190,7 +190,7 @@ Google i zwraca natywnych kandydatów z osadzonymi częściami obrazu w base64.
 
 ```bash
 curl -X POST "https://opencode.ai/inference/google/v1beta/models/gemini-nano-banana-3:generateContent" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "contents": [{ "role": "user", "parts": [{ "text": "A paper-plane icon on a blue background" }] }],
@@ -239,7 +239,7 @@ wyślij kolejne żądanie.
     "totalTokenCount": 1674,
     "candidatesTokensDetails": [{ "modality": "IMAGE", "tokenCount": 1667 }],
     "cost": 0.0500205,
-    "opencode": {
+    "lm9-opencode": {
       "billing_source": "balance",
       "list_cost": 0.0500205,
       "tokens": {
@@ -291,7 +291,7 @@ Modele xAI zwracają JSON z wierszami base64, niezależnie od żądanego formatu
 
 ```bash
 curl -X POST "https://opencode.ai/inference/xai/v1/images/generations" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "grok-imagine-image-2.0",
@@ -323,7 +323,7 @@ curl -X POST "https://opencode.ai/inference/xai/v1/images/generations" \
   "usage": {
     "cost_in_usd_ticks": 800000000,
     "cost": 0.08,
-    "opencode": {
+    "lm9-opencode": {
       "billing_source": "balance",
       "list_cost": 0.08,
       "tokens": { "input": 0, "output": 0, "reasoning": 0, "cache_read": 0, "cache_write_5m": 0, "cache_write_1h": 0 }
@@ -334,7 +334,7 @@ curl -X POST "https://opencode.ai/inference/xai/v1/images/generations" \
 
 xAI może wstrzymać obraz z powodu moderacji. Wstrzymany wiersz ma `respect_moderation: false` i nie zawiera bajtów.
 Rozliczane są tylko dostarczone wiersze. `cost_in_usd_ticks` to metadane opłaty raportowane przez xAI, a nie kwota
-rozliczana przez Console; pola `cost` i `opencode` to pola rozliczeń Console.
+rozliczana przez Console; pola `cost` i `lm9-opencode` to pola rozliczeń Console.
 
 ### Edycja obrazu xAI
 
@@ -343,7 +343,7 @@ HTTPS lub data URL w base64.
 
 ```bash
 curl -X POST "https://opencode.ai/inference/xai/v1/images/edits" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "grok-imagine-image-2.0",
@@ -365,7 +365,7 @@ adresie OpenRouter. Console udostępnia też zgodną z OpenAI ścieżkę `/image
 
 ```bash
 curl -X POST "https://opencode.ai/inference/openrouter/api/v1/images" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "seedream-5.5",
@@ -396,7 +396,7 @@ curl -X POST "https://opencode.ai/inference/openrouter/api/v1/images" \
     "completion_tokens": 4096,
     "total_tokens": 4108,
     "cost": 0.02,
-    "opencode": {
+    "lm9-opencode": {
       "billing_source": "balance",
       "list_cost": 0.02,
       "tokens": {
@@ -504,5 +504,5 @@ odpowiedzi.
 ## Zobacz też
 
 - [API wsadowe](/console/api/batches#generate-images) generuje obrazy z promptów na modelach obrazów z obsługą partii, w cenie wsadowej.
-- [`generate_image`](/tools#image-generate) używa modelu obrazów z sesji OpenCode.
+- [`generate_image`](/tools#image-generate) używa modelu obrazów z sesji LM9 OpenCode.
 - [API wideo](/console/api/videos) tworzy asynchroniczne zadania wideo.

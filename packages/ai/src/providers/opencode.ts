@@ -26,7 +26,7 @@ import catalog from "./catalog/opencode.json" with { type: "json" }
 import { statelessResponses } from "./open-responses-options.js"
 import { openAIDefaultOptions, type OpenAINativeOptionsInput } from "./openai-options.js"
 
-const env = "OPENCODE_API_KEY"
+const env = "LM9_OPENCODE_API_KEY"
 const anthropic = {
   baseURL: "https://opencode.ai/inference/anthropic/v1",
   auth: Provider.apiKey(env, { header: "x-api-key" }),

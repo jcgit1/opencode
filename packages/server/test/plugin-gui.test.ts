@@ -1,7 +1,7 @@
 import fs from "node:fs/promises"
 import path from "node:path"
 import { expect } from "bun:test"
-import { Flag } from "@opencode/core/flag"
+import { Flag } from "@lm9opencode/core/flag"
 import { Effect, Schedule } from "effect"
 import { tmpdirScoped } from "../../core/test/fixture/tmpdir"
 import { it } from "../../core/test/lib/effect"
@@ -84,9 +84,9 @@ it.live(
           await fs.symlink(outside, path.join(pluginDir, "escape.js"))
           await fs.symlink(path.join(pluginDir, ".hidden", "secret.js"), path.join(pluginDir, "leak.js"))
         }
-        await fs.writeFile(path.join(projectOff, "opencode.json"), JSON.stringify({ plugin: [pluginDir] }))
+        await fs.writeFile(path.join(projectOff, "lm9-opencode.json"), JSON.stringify({ plugin: [pluginDir] }))
         await fs.writeFile(
-          path.join(projectOn, "opencode.json"),
+          path.join(projectOn, "lm9-opencode.json"),
           JSON.stringify({ plugin: [pluginDir], experimental: { remote_gui_plugins: true } }),
         )
       })
@@ -127,7 +127,7 @@ it.live(
       const descBody = (yield* Effect.promise(() => desc.json())) as { data: Record<string, unknown> }
       expect(Object.keys(descBody.data).sort()).toEqual(["directory", "manifest", "options", "revision"])
 
-      // Opt-in-only: stays off even with OPENCODE_FLAGS=all.
+      // Opt-in-only: stays off even with LM9_OPENCODE_FLAGS=all.
       const gated = yield* get(projectOff, `/api/experimental/plugin/${encodedID}/gui/bundle`)
       expect(gated.status).toBe(404)
       expect(((yield* Effect.promise(() => gated.json())) as { _tag?: string })._tag).toBe("PluginNotFoundError")

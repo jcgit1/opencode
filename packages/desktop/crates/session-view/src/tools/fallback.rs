@@ -176,8 +176,8 @@ fn view_inner(
         }
         ScriptFileFallback::Text(content) => {
             if content.is_empty() {
-                let open = can_open.then(|| s.open_btn(p, "open-file", opencode_i18n::t!("rune.file.open"), session, path));
-                return round_bottom(status_strip(p, "fallback-empty", opencode_i18n::t!("rune.diff.empty"), open));
+                let open = can_open.then(|| s.open_btn(p, "open-file", lm9_opencode_i18n::t!("rune.file.open"), session, path));
+                return round_bottom(status_strip(p, "fallback-empty", lm9_opencode_i18n::t!("rune.diff.empty"), open));
             }
             let (shown, truncated) = slice_inline_preview(content);
             let mut h = FxHasher::default();
@@ -192,20 +192,20 @@ fn view_inner(
             let mut out = col().key("fallback-text").w_full();
             if kind == Kind::Update {
                 let open = (!truncated && can_open)
-                    .then(|| s.open_btn(p, "open-file", opencode_i18n::t!("rune.file.open"), session, path));
+                    .then(|| s.open_btn(p, "open-file", lm9_opencode_i18n::t!("rune.file.open"), session, path));
                 out = out.child(bar_strip(
                     p,
                     "fallback-note",
                     [0.0, 0.0, 1.0, 0.0],
-                    opencode_i18n::t!("rune.file.patchOmitted"),
+                    lm9_opencode_i18n::t!("rune.file.patchOmitted"),
                     open,
                 ));
             }
             out = out.child(diff_el);
             if truncated {
                 let open = can_open
-                    .then(|| s.open_btn(p, "open-full", opencode_i18n::t!("rune.file.openFull"), session, path));
-                let note = opencode_i18n::t!(
+                    .then(|| s.open_btn(p, "open-full", lm9_opencode_i18n::t!("rune.file.openFull"), session, path));
+                let note = lm9_opencode_i18n::t!(
                     "rune.file.truncated",
                     shown = format_bytes(shown.len()),
                     total = format_bytes(content.len()),
@@ -215,44 +215,44 @@ fn view_inner(
             out
         }
         ScriptFileFallback::Loading => {
-            round_bottom(status_strip(p, "fallback-loading", opencode_i18n::t!("rune.file.loading"), None))
+            round_bottom(status_strip(p, "fallback-loading", lm9_opencode_i18n::t!("rune.file.loading"), None))
         }
         ScriptFileFallback::Unloaded => {
-            let load = s.load_btn(p, "load-file", opencode_i18n::t!("rune.file.load"), session, path);
-            round_bottom(status_strip(p, "fallback-unloaded", opencode_i18n::t!("rune.file.notLoaded"), Some(load)))
+            let load = s.load_btn(p, "load-file", lm9_opencode_i18n::t!("rune.file.load"), session, path);
+            round_bottom(status_strip(p, "fallback-unloaded", lm9_opencode_i18n::t!("rune.file.notLoaded"), Some(load)))
         }
         ScriptFileFallback::Binary(size) => {
-            let open = can_open.then(|| s.open_btn(p, "open-file", opencode_i18n::t!("rune.file.open"), session, path));
+            let open = can_open.then(|| s.open_btn(p, "open-file", lm9_opencode_i18n::t!("rune.file.open"), session, path));
             round_bottom(status_strip(
                 p,
                 "fallback-binary",
-                opencode_i18n::t!("rune.file.binary", size = size),
+                lm9_opencode_i18n::t!("rune.file.binary", size = size),
                 open,
             ))
         }
         ScriptFileFallback::Image => {
-            let open = can_open.then(|| s.open_btn(p, "open-file", opencode_i18n::t!("rune.file.open"), session, path));
-            round_bottom(status_strip(p, "fallback-image", opencode_i18n::t!("rune.file.image"), open))
+            let open = can_open.then(|| s.open_btn(p, "open-file", lm9_opencode_i18n::t!("rune.file.open"), session, path));
+            round_bottom(status_strip(p, "fallback-image", lm9_opencode_i18n::t!("rune.file.image"), open))
         }
         ScriptFileFallback::Pdf => {
-            let open = can_open.then(|| s.open_btn(p, "open-file", opencode_i18n::t!("rune.file.open"), session, path));
-            round_bottom(status_strip(p, "fallback-pdf", opencode_i18n::t!("rune.file.pdf"), open))
+            let open = can_open.then(|| s.open_btn(p, "open-file", lm9_opencode_i18n::t!("rune.file.open"), session, path));
+            round_bottom(status_strip(p, "fallback-pdf", lm9_opencode_i18n::t!("rune.file.pdf"), open))
         }
         ScriptFileFallback::Missing => {
-            let retry = s.load_btn(p, "retry-file", opencode_i18n::t!("rune.send.retry"), session, path);
+            let retry = s.load_btn(p, "retry-file", lm9_opencode_i18n::t!("rune.send.retry"), session, path);
             round_bottom(status_strip(
                 p,
                 "fallback-missing",
-                opencode_i18n::t!("rune.files.link.notFound"),
+                lm9_opencode_i18n::t!("rune.files.link.notFound"),
                 Some(retry),
             ))
         }
         ScriptFileFallback::Failed => {
-            let retry = s.load_btn(p, "retry-file", opencode_i18n::t!("rune.send.retry"), session, path);
+            let retry = s.load_btn(p, "retry-file", lm9_opencode_i18n::t!("rune.send.retry"), session, path);
             round_bottom(status_strip(
                 p,
                 "fallback-failed",
-                opencode_i18n::t!("rune.file.readFailed", path = super::file_name(path)),
+                lm9_opencode_i18n::t!("rune.file.readFailed", path = super::file_name(path)),
                 Some(retry),
             ))
         }

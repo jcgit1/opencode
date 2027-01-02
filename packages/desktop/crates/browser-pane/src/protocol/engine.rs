@@ -248,7 +248,7 @@ define_type_tagged_deserialize_enum! {
         /// A download started, moved on or ended (agent-driven tabs only). An engine from before it sends none.
         "download" => Download { tab_id: u64, file: DownloadFile },
         /// A human-initiated download (or right-click "Save image as…") awaiting a native OS Save
-        /// dialog path outside the engine profile and `opencode-page-downloads`.
+        /// dialog path outside the engine profile and `lm9-opencode-page-downloads`.
         "download_save_request" => DownloadSaveRequest {
             tab_id: u64,
             id: u64,

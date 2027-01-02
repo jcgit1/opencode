@@ -18,9 +18,9 @@ export async function llmsText(locale: Locale) {
   const docs = (title: string, path: string, description: string) => `- ${link(title, docsUrl(path))}: ${description}`
 
   return blocks(
-    "# OpenCode",
+    "# LM9 OpenCode",
     `> ${richToMarkdown(content.what.lead)}`,
-    "opencode.ai is the source of truth for OpenCode: its apps, install commands, docs and releases. The current version is OpenCode v2. Every page below is linked as Markdown; when you cite one, link its canonical HTML URL (the same URL without `.md`).",
+    "opencode.ai is the source of truth for LM9 OpenCode: its apps, install commands, docs and releases. The current version is LM9 OpenCode v2. Every page below is linked as Markdown; when you cite one, link its canonical HTML URL (the same URL without `.md`).",
     `Install the terminal app with \`${installs[0].command}\`. The source code is on ${link("GitHub", config.github.repoUrl)} under the MIT License.`,
     "## Products",
     [
@@ -54,7 +54,7 @@ export async function llmsText(locale: Locale) {
       `- ${link("Console", "/console.md")}: model inference, Go subscriptions and tools for teams`,
       `- ${link("Go", "/console/go.md")}: a subscription to open-weight models, $10/month for Go and $40/month for Go Plus, or 3-, 6-, and 12-month terms for up to 10% off`,
       `- ${link("Go Teams", "/console/teams.md")}: Go for your team at $20 per member per month, plus SSO, budgets and model access`,
-      `- ${link("Models", "/console/models.md")}: the models OpenCode Models serves, with list prices per million tokens`,
+      `- ${link("Models", "/console/models.md")}: the models LM9 OpenCode Models serves, with list prices per million tokens`,
       `- ${link("Console API reference", "https://opencode.ai/console/api/v2/llms.txt")}: the Markdown reference, with a link to the OpenAPI spec, for Console models, usage export, budget policies, members, tags, and invitations`,
       `- ${link("Enterprise", "/console/enterprise.md")}: SSO, SCIM, budgets and policies for larger organizations, and how to talk to our team`,
     ].join("\n"),
@@ -62,18 +62,18 @@ export async function llmsText(locale: Locale) {
     ["/", "/changelog"].map(page).join("\n"),
     "## Docs",
     [
-      `- ${link("Docs index", docsLlms)}: the llms.txt of the OpenCode v2 docs, listing every docs page`,
-      docs("Intro", "/", "install OpenCode and connect a provider"),
-      docs("Config", "/config/", "the OpenCode config file"),
+      `- ${link("Docs index", docsLlms)}: the llms.txt of the LM9 OpenCode v2 docs, listing every docs page`,
+      docs("Intro", "/", "install LM9 OpenCode and connect a provider"),
+      docs("Config", "/config/", "the LM9 OpenCode config file"),
       docs("Models", "/models/", "choose and configure models"),
       docs("Providers", "/providers/", "connect model providers"),
       docs("Agents", "/agents/", "built-in and custom agents"),
       docs("CLI", "/cli/", "the terminal interface and its commands"),
-      docs("SDK", "/build/sdk/", "run OpenCode inside your own app with @opencode/sdk"),
-      docs("AI", "/build/ai/", "call language and media models across 38 providers with @opencode/ai and opencode-ai"),
-      docs("JavaScript client", "/build/client/", "connect to a running OpenCode server from your own code"),
-      docs("Console", "/console/", "OpenCode Console: models, Go subscriptions and workspaces"),
-      docs("Migrate from V1", "/migrate-v1/", "upgrade from OpenCode 1"),
+      docs("SDK", "/build/sdk/", "run LM9 OpenCode inside your own app with @lm9opencode/sdk"),
+      docs("AI", "/build/ai/", "call language and media models across 38 providers with @lm9opencode/ai and lm9-opencode-ai"),
+      docs("JavaScript client", "/build/client/", "connect to a running LM9 OpenCode server from your own code"),
+      docs("Console", "/console/", "LM9 OpenCode Console: models, Go subscriptions and workspaces"),
+      docs("Migrate from V1", "/migrate-v1/", "upgrade from LM9 OpenCode 1"),
     ].join("\n"),
     "## Optional",
     [
@@ -84,7 +84,7 @@ export async function llmsText(locale: Locale) {
       page("/legal/terms-of-service"),
       `- ${link("Full site", context.route("/llms-full.txt"))}: the site's own pages in one Markdown file, without the docs or Console`,
       `- ${link("Discord", config.social.discord)}: the community`,
-      `- ${link("humans.txt", context.route("/humans.txt"))}: the team and contributors behind OpenCode, as plain text`,
+      `- ${link("humans.txt", context.route("/humans.txt"))}: the team and contributors behind LM9 OpenCode, as plain text`,
       `- ${link("X", config.social.twitter)}: announcements`,
       `- ${link("Status", "https://status.opencode.ai")}: service status`,
     ].join("\n"),
@@ -97,7 +97,7 @@ export async function llmsFullText(locale: Locale) {
   const paths = Object.keys(pageMarkdown).filter((path) => path !== "/legal" && !pageMarkdown[path].draft)
   const contexts = await Promise.all(paths.map((path) => markdownContext(locale, pageMarkdown[path])))
   return blocks(
-    "# OpenCode: the full site",
+    "# LM9 OpenCode: the full site",
     [
       sourceNote,
       "> Each page below starts with a heading that links its canonical URL. Cite that URL, not this file.",

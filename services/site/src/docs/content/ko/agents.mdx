@@ -35,7 +35,7 @@ Use the reviewer subagent to review my current changes.
 Markdown 에이전트를 모든 프로젝트에 적용되는 전역으로 저장하거나 프로젝트 안에 저장하세요.
 
 ```text
-~/.config/opencode/agents/<name>.md
+~/.config/lm9-opencode/agents/<name>.md
 .opencode/agents/<name>.md
 ```
 
@@ -64,9 +64,9 @@ V1 프런트매터 필드는 더 이상 권장하지 않습니다. 여전히 이
 
 ### JSONC
 
-[OpenCode 구성 파일](/config) 중 원하는 곳의 `agents` 아래에 에이전트를 정의하세요.
+[LM9 OpenCode 구성 파일](/config) 중 원하는 곳의 `agents` 아래에 에이전트를 정의하세요.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "agents": {
@@ -86,7 +86,7 @@ V1 프런트매터 필드는 더 이상 권장하지 않습니다. 여전히 이
 
 세션이 아직 선택하지 않았을 때 사용할 기본 에이전트를 설정하세요.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "default_agent": "writer",
@@ -140,7 +140,7 @@ OpenCode에는 다음 표시 에이전트가 포함되어 있습니다.
 | 에이전트 | 모드 | 용도 |
 | --- | --- | --- |
 | **Build** (`build`) | `primary` | 기본 코딩 에이전트. 도구와 워크스페이스 밖 접근이 기본으로 허용되며, 민감한 환경 파일 읽기는 승인을 요청합니다. |
-| **Plan** (`plan`) | `primary` | 일반 프로젝트 파일을 편집하지 않고 탐색하고 계획합니다. 요청 시 OpenCode 계획 파일을 쓸 수 있으며, 셸 명령은 계속 권한 제어를 받습니다. |
+| **Plan** (`plan`) | `primary` | 일반 프로젝트 파일을 편집하지 않고 탐색하고 계획합니다. 요청 시 LM9 OpenCode 계획 파일을 쓸 수 있으며, 셸 명령은 계속 권한 제어를 받습니다. |
 | **General** (`general`) | `subagent` | 폭넓은 도구 접근으로 조사와 여러 단계 작업을 처리하지만 서브에이전트를 더 실행할 수는 없습니다. |
 | **Explore** (`explore`) | `subagent` | 파일을 편집하지 않고 코드나 웹 소스를 검색하고 읽습니다. |
 

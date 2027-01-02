@@ -5,7 +5,7 @@
 
 use std::ops::ControlFlow;
 
-use opencode_kit::model::Pending;
+use lm9_opencode_kit::model::Pending;
 use rune::{Color, El, KeyEvent, Shadow, SpringPair, TextStyle, Transition, Tx, row, text};
 
 use crate::composer::ComposerHost;
@@ -87,7 +87,7 @@ pub trait DockHost: ComposerHost {
     }
     /// Anchor the host's approval menu to the split button for this request.
     fn dock_permission_menu(&self, id: &str, trigger: El) -> El;
-    fn dock_automation_schedule(&self, trigger: &opencode_kit::model::AutomationTrigger) -> String;
+    fn dock_automation_schedule(&self, trigger: &lm9_opencode_kit::model::AutomationTrigger) -> String;
     /// Answers permission `id` with `decision` (`once`, `always`, `reject`).
     fn dock_reply_permission(&mut self, id: &str, decision: &str);
     /// Sends form `id`'s answer (`Dock::answer`).
@@ -204,13 +204,13 @@ fn question_key_impl<S: DockHost>(s: &mut S, ev: &KeyEvent, tx: &mut Tx) -> bool
 }
 
 /// Whether the face draws its own surfaces instead of the composer's card: the composer-integrated
-/// question dock (`opencode#66825`) and the permission dock draw their own cards.
+/// question dock (`lm9-opencode#66825`) and the permission dock draw their own cards.
 #[inline]
 pub fn bare<S: DockHost>(s: &S) -> bool {
     ops::bare(s)
 }
 
-pub use opencode_ui::palette::flat;
+pub use lm9_opencode_ui::palette::flat;
 
 /// What stands in the composer's place, by id: the question's form, else a permission.
 #[inline]
@@ -257,7 +257,7 @@ pub(super) fn submit_hover(p: &Pal) -> Color {
 pub(super) fn submit_chrome(b: El, p: &Pal, submit: bool) -> El {
     let lit = if submit && p.dark { 0.6 } else { 0.2 };
     let mut b = b.gradient(Color::WHITE.alpha(lit), Color::WHITE.alpha(0.0));
-    if !opencode_ui::style::settled_software() {
+    if !lm9_opencode_ui::style::settled_software() {
         let (y, blur, drop) = if p.dark { (1.0, 2.0, 0.4) } else { (1.0, 1.5, 0.2) };
         b = b.shadow(y, blur, Color::BLACK.alpha(drop));
     }
@@ -278,7 +278,7 @@ pub fn button(p: &Pal, key: &str, label: &str, variant: Variant, hint: Option<&s
         Variant::Ghost => (Color::TRANSPARENT, p.text),
         // Dark's neutral fill is translucent (`alpha-light-6`), and the theme flattens it over
         // `bg-base`; the docks it sits on are `layer-01`, so it's laid over that instead.
-        Variant::Neutral if opencode_ui::glass::is_active() => (p.q.neutral, p.text),
+        Variant::Neutral if lm9_opencode_ui::glass::is_active() => (p.q.neutral, p.text),
         Variant::Neutral if p.dark && p.theme == 0 => (flat(Color::WHITE.alpha(0.06), p.layer1), p.text),
         Variant::Neutral => (p.q.neutral, p.text),
         Variant::Submit => (p.q.submit, p.q.submit_text),
@@ -308,7 +308,7 @@ pub fn button(p: &Pal, key: &str, label: &str, variant: Variant, hint: Option<&s
     b = if live { b.focus_default(p).hover(hover).press(pressed) } else { b.opacity(dim).disabled(true).focusable(false).hit().cursor(rune::Cursor::NotAllowed) };
     match variant {
         Variant::Ghost => {}
-        Variant::Neutral => b = b.elevate(opencode_ui::toast::neutral_lift(p)),
+        Variant::Neutral => b = b.elevate(lm9_opencode_ui::toast::neutral_lift(p)),
         // `--v2-elevation-button-contrast` under the top-lit highlight (`--submit-highlight`,
         // brighter on dark's light Submit fill).
         Variant::Submit | Variant::Contrast => b = submit_chrome(b, p, variant == Variant::Submit),

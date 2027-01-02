@@ -1,13 +1,13 @@
 import { NodeFileSystem } from "@effect/platform-node"
-import { Global } from "@opencode/util/global"
-import { Npm } from "@opencode/util/npm"
+import { Global } from "@lm9opencode/util/global"
+import { Npm } from "@lm9opencode/util/npm"
 import { expect, test } from "bun:test"
 import { Effect, Option } from "effect"
 import path from "node:path"
 import { Server } from "../src/commands/commands"
 import { inspect } from "../src/commands/handlers/plugin/inventory"
 import { Config } from "../src/config"
-import { OPENCODE_VERSION } from "../src/version"
+import { LM9_OPENCODE_VERSION } from "../src/version"
 import { tmpdir } from "./fixture/tmpdir"
 
 test("reports a TUI plugin without an install directory as outdated without checking it", async () => {
@@ -18,7 +18,7 @@ test("reports a TUI plugin without an install directory as outdated without chec
     port: 0,
     fetch: (request) =>
       new URL(request.url).pathname === "/api/info"
-        ? Response.json({ version: OPENCODE_VERSION, pid: process.pid, urls: [] })
+        ? Response.json({ version: LM9_OPENCODE_VERSION, pid: process.pid, urls: [] })
         : Response.json({ location: { directory: root.path }, data: [] }),
   })
 

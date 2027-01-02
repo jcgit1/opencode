@@ -12,7 +12,7 @@ import { bench, fixture, native } from "@hona/strobe"
 import { BUSY_ACTIVE_SESSION_ID } from "./busy-fixture"
 
 const BENCH_PASSWORD = "parity-harness"
-const AUTH_HEADER = `Basic ${Buffer.from(`opencode:${BENCH_PASSWORD}`).toString("base64")}`
+const AUTH_HEADER = `Basic ${Buffer.from(`lm9-opencode:${BENCH_PASSWORD}`).toString("base64")}`
 
 async function waitForSseClient(baseUrl: string, timeoutMs: number): Promise<void> {
   const deadline = Date.now() + timeoutMs
@@ -36,18 +36,18 @@ export default bench({
     ready: "http://127.0.0.1:{port}/__bench/health",
     timeout: 15_000,
     env: {
-      OPENCODE_SERVER_PASSWORD: BENCH_PASSWORD,
+      LM9_OPENCODE_SERVER_PASSWORD: BENCH_PASSWORD,
     },
   }),
   targets: {
-    desktop: native("opencode-rune", {
-      name: "OpenCode (Rune), live streaming",
+    desktop: native("lm9-opencode-rune", {
+      name: "LM9 OpenCode (Rune), live streaming",
       output: true,
       viewport: { width: 1280, height: 820 },
       args: ["--server", "{fixture.url}", "--session", BUSY_ACTIVE_SESSION_ID],
       env: {
-        OPENCODE_SERVER_PASSWORD: BENCH_PASSWORD,
-        OPENCODE_RUNE_HOLD_UPDATER_DORMANT: "1",
+        LM9_OPENCODE_SERVER_PASSWORD: BENCH_PASSWORD,
+        LM9_OPENCODE_RUNE_HOLD_UPDATER_DORMANT: "1",
         RUNE_PERF_WARN: "0",
       },
     }),

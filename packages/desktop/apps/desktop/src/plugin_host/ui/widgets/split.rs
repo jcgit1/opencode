@@ -40,10 +40,10 @@ mod imp {
 mod imp {
     use std::cell::Cell;
 
-    use opencode_i18n::t;
-    use opencode_kernel::Slot;
-    use opencode_ui::style::UI_SMALL;
-    use opencode_ui::widgets;
+    use lm9_opencode_i18n::t;
+    use lm9_opencode_kernel::Slot;
+    use lm9_opencode_ui::style::UI_SMALL;
+    use lm9_opencode_ui::widgets;
     use rune::tracked::Paused;
     use rune::{El, Tracked, Tx, WakeKey, row, text};
     use rune_kit::ButtonVariant;

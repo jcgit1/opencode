@@ -1,13 +1,13 @@
 ---
 title: "SDK Effect"
-description: "Osadź OpenCode w programie Effect przez @opencode/sdk/effect, natywny dla Effect osadzony SDK."
+description: "Osadź LM9 OpenCode w programie Effect przez @lm9opencode/sdk/effect, natywny dla Effect osadzony SDK."
 ---
 
-`@opencode/sdk/effect` to SDK do osadzania OpenCode w aplikacjach Effect. Operacje zwracają typowane wartości Effect
+`@lm9opencode/sdk/effect` to SDK do osadzania LM9 OpenCode w aplikacjach Effect. Operacje zwracają typowane wartości Effect
 i Stream. Zamknięcie Scope, w którym działa host, zwalnia router, usługi Location, fibry i rejestracje pluginów.
 
 ```sh
-bun add @opencode/sdk effect@4.0.1
+bun add @lm9opencode/sdk effect@4.0.1
 ```
 
 ## Tworzenie hosta
@@ -15,12 +15,12 @@ bun add @opencode/sdk effect@4.0.1
 Utwórz host w `Effect.scoped`, a następnie używaj jego wygenerowanych grup API lub aliasu `sessions`.
 
 ```ts
-import { AbsolutePath, Location, OpenCode } from "@opencode/sdk/effect"
+import { AbsolutePath, Location, LM9 OpenCode } from "@lm9opencode/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.scoped(
   Effect.gen(function* () {
-    const opencode = yield* OpenCode.create()
+    const lm9-opencode = yield* LM9 OpenCode.create()
     const session = yield* opencode.sessions.create({
       location: Location.Ref.make({ directory: AbsolutePath.make("/workspace") }),
     })
@@ -36,7 +36,7 @@ const session = await Effect.runPromise(program)
 ```
 
 Osadzony host używa tych samych wartości schematów, deklarowanych błędów, opcji żądań i strumieni co
-`@opencode/client/effect`.
+`@lm9opencode/client/effect`.
 
 ```ts
 const info = yield* opencode.server.info()
@@ -52,18 +52,18 @@ w Scope hosta.
 import { Effect, Stream } from "effect"
 
 yield* opencode.events.subscribe().pipe(
-  Stream.runForEach((event) => Effect.logInfo("OpenCode event", { type: event.type })),
+  Stream.runForEach((event) => Effect.logInfo("LM9 OpenCode event", { type: event.type })),
   Effect.forkScoped,
 )
 ```
 
 ## Dostosowywanie
 
-Dostosuj instancję OpenCode, rejestrując pluginy Effect. Użyj osadzonego hosta, aby dostosować agentów, modele,
+Dostosuj instancję LM9 OpenCode, rejestrując pluginy Effect. Użyj osadzonego hosta, aby dostosować agentów, modele,
 narzędzia i inne zachowania:
 
 ```ts
-import { Plugin } from "@opencode/plugin/effect"
+import { Plugin } from "@lm9opencode/plugin/effect"
 import { Effect } from "effect"
 
 const plugin = Plugin.define({
@@ -87,16 +87,16 @@ Pełną dokumentację hooków, transformacji, narzędzi i kontekstu pluginów Ef
 
 ## Warstwa
 
-Użyj `OpenCode.layer()`, gdy osadzony host ma być usługą aplikacji.
+Użyj `LM9 OpenCode.layer()`, gdy osadzony host ma być usługą aplikacji.
 
 ```ts
-import { OpenCode } from "@opencode/sdk/effect"
+import { LM9 OpenCode } from "@lm9opencode/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.gen(function* () {
-  const opencode = yield* OpenCode.Service
+  const lm9-opencode = yield* LM9 OpenCode.Service
   return yield* opencode.server.info()
 })
 
-const health = await Effect.runPromise(program.pipe(Effect.provide(OpenCode.layer())))
+const health = await Effect.runPromise(program.pipe(Effect.provide(LM9 OpenCode.layer())))
 ```

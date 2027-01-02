@@ -159,14 +159,14 @@ const schedule = (options?: RetryOptions): Schedule.Schedule<Duration.Duration, 
   )
 }
 
-/** Retry schedule helpers for `@opencode/ai/effect`. */
+/** Retry schedule helpers for `@lm9opencode/ai/effect`. */
 export const Retry = { schedule } as const
 
 /**
  * Internal fallback retry setting (not part of the public API). Used by Promise `AI.make({ retry })` and the shared
  * test harness; an explicit per-call `options.retry` always wins.
  */
-export const CurrentRetry = Context.Reference<RetryInput | undefined>("@opencode/ai/CurrentRetry", {
+export const CurrentRetry = Context.Reference<RetryInput | undefined>("@lm9opencode/ai/CurrentRetry", {
   defaultValue: () => undefined,
 })
 

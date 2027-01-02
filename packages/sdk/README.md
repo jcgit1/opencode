@@ -1,11 +1,11 @@
-# @opencode/sdk
+# @lm9opencode/sdk
 
-In-process OpenCode host for Promise and Effect applications. The SDK executes Server's assembled HTTP router in memory, opening no listener and adding no network hop.
+In-process LM9 OpenCode host for Promise and Effect applications. The SDK executes Server's assembled HTTP router in memory, opening no listener and adding no network hop.
 
 ```ts
-import { OpenCode } from "@opencode/sdk"
+import { LM9 OpenCode } from "@lm9opencode/sdk"
 
-await using opencode = await OpenCode.create()
+await using lm9-opencode = await LM9 OpenCode.create()
 const session = await opencode.sessions.create({
   location: { directory: "/workspace" },
 })
@@ -13,12 +13,12 @@ const session = await opencode.sessions.create({
 
 Pass imported Promise plugins in `plugins`, or register one later with `await opencode.plugin(plugin)`.
 
-The Promise API uses the same values, errors, request options, and `AsyncIterable` streams as `@opencode/client`.
+The Promise API uses the same values, errors, request options, and `AsyncIterable` streams as `@lm9opencode/client`.
 
 Embedded hosts are silent by default. Set `log` to receive structured log entries:
 
 ```ts
-await using opencode = await OpenCode.create({
+await using lm9-opencode = await LM9 OpenCode.create({
   log: {
     level: "warn",
     emit: (entry) => console.error(entry.message, entry.attributes, entry.cause),
@@ -33,11 +33,11 @@ await using opencode = await OpenCode.create({
 Use `instances` when Sessions in the same directory need different application plugins. The application selects a stable key from Session metadata; the SDK constructs and caches an instance for that key and the Session's current Location.
 
 ```ts
-import { OpenCode } from "@opencode/sdk"
+import { LM9 OpenCode } from "@lm9opencode/sdk"
 import { threads } from "./threads"
 import { slackPlugin } from "./slack-plugin"
 
-await using opencode = await OpenCode.create({
+await using lm9-opencode = await LM9 OpenCode.create({
   database: { path: "./sessions.db" },
   instances: {
     key(session) {
@@ -69,7 +69,7 @@ await opencode.sessions.prompt({ sessionID: session.id, text: "Review the change
 
 ### Restart and Lifetime
 
-The selector is installed before automatic recovery starts. Its callbacks must be able to load application data without depending on the returned `opencode` handle or a later registration call. Functions are reconstructed, not serialized.
+The selector is installed before automatic recovery starts. Its callbacks must be able to load application data without depending on the returned `lm9-opencode` handle or a later registration call. Functions are reconstructed, not serialized.
 
 Use a persistent `database.path` to recover Sessions after restart; the default database is in memory. Workerd uses its injected Durable Object storage. After restart, the next capability-dependent operation or recovery drain rebuilds the selected instance from saved Session metadata and application data.
 
@@ -80,11 +80,11 @@ Promise plugin resources should be acquired in `setup` and released by its clean
 Use the Workerd entrypoint inside a Cloudflare Durable Object. Hold one host for the lifetime of the object instance rather than creating one per request.
 
 ```ts
-import { OpenCodeWorkerd } from "@opencode/sdk/workerd"
+import { OpenCodeWorkerd } from "@lm9opencode/sdk/workerd"
 import myPlugin from "./my-plugin"
 
 export class OpenCodeDO {
-  private readonly opencode: Promise<OpenCodeWorkerd.Interface>
+  private readonly lm9-opencode: Promise<OpenCodeWorkerd.Interface>
 
   constructor(state: DurableObjectState) {
     this.opencode = state.blockConcurrencyWhile(() =>
@@ -97,12 +97,12 @@ export class OpenCodeDO {
   }
 
   async fetch() {
-    const opencode = await this.opencode
+    const lm9-opencode = await this.opencode
     return Response.json(await opencode.server.info())
   }
 
   async alarm() {
-    const opencode = await this.opencode
+    const lm9-opencode = await this.opencode
     await opencode.alarm()
   }
 }
@@ -112,27 +112,27 @@ export class OpenCodeDO {
 
 ## Effect
 
-The Effect-native API remains available from `@opencode/sdk/effect`:
+The Effect-native API remains available from `@lm9opencode/sdk/effect`:
 
 ```ts
-import { OpenCode } from "@opencode/sdk/effect"
+import { LM9 OpenCode } from "@lm9opencode/sdk/effect"
 
-const opencode = yield * OpenCode.create()
+const lm9-opencode = yield * LM9 OpenCode.create()
 const session = yield * opencode.sessions.get({ sessionID })
 ```
 
-The Effect Workerd entrypoint is `@opencode/sdk/workerd/effect` (forward the Durable Object's `alarm()` method to `opencode.alarm`, or `opencode.workspace.suspendIdle()` when consuming `OpenCodeWorkerd.layer`).
+The Effect Workerd entrypoint is `@lm9opencode/sdk/workerd/effect` (forward the Durable Object's `alarm()` method to `opencode.alarm`, or `opencode.workspace.suspendIdle()` when consuming `OpenCodeWorkerd.layer`).
 
-Effect configuration uses the same keys and lifetime rules, with canonical `Session.Info` values and an Effect-returning factory. `configure` may require services; `OpenCode.create` and `OpenCode.layer` carry those requirements, so the application satisfies them where it builds the SDK, as with any other Effect callback:
+Effect configuration uses the same keys and lifetime rules, with canonical `Session.Info` values and an Effect-returning factory. `configure` may require services; `LM9 OpenCode.create` and `LM9 OpenCode.layer` carry those requirements, so the application satisfies them where it builds the SDK, as with any other Effect callback:
 
 ```ts
-import { OpenCode } from "@opencode/sdk/effect"
+import { LM9 OpenCode } from "@lm9opencode/sdk/effect"
 import { Effect, Layer, Schema } from "effect"
 import { Threads } from "./threads-effect"
 import { slackPlugin } from "./slack-plugin-effect"
 
 const threadMetadata = Schema.decodeUnknownSync(Schema.Struct({ threadID: Schema.String }))
-const opencode = OpenCode.layer({
+const lm9-opencode = LM9 OpenCode.layer({
   database: { path: "./sessions.db" },
   instances: {
     key: (session) => threadMetadata(session.metadata).threadID,
@@ -145,4 +145,4 @@ const opencode = OpenCode.layer({
 }).pipe(Layer.provide(Threads.layer))
 ```
 
-Resources acquired in `configure` still belong to the instance, not to the Scope the SDK was built in. Both Workerd entrypoints also accept `instances`. The public `OpenCode.InstanceOptions` and `OpenCode.InstanceConfiguration` types describe the corresponding Promise or Effect callbacks.
+Resources acquired in `configure` still belong to the instance, not to the Scope the SDK was built in. Both Workerd entrypoints also accept `instances`. The public `LM9 OpenCode.InstanceOptions` and `LM9 OpenCode.InstanceConfiguration` types describe the corresponding Promise or Effect callbacks.

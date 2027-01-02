@@ -1,4 +1,4 @@
-//! OpenCode (Rune)'s per-channel Windows install identity and mapping to
+//! LM9 OpenCode (Rune)'s per-channel Windows install identity and mapping to
 //! `rune_update::win_install::ProductSpec`.
 
 #![forbid(unsafe_code)]
@@ -8,14 +8,14 @@ use rune_update::win_install::ProductSpec;
 use rune_update::win_install::folder_of;
 
 /// The app's executable in the install root.
-pub const EXE: &str = "opencode-desktop.exe";
+pub const EXE: &str = "lm9-opencode-desktop.exe";
 /// The app's packaged library beside [`EXE`] (`apps/desktop-thin` + `apps/desktop-library`).
-pub const DLL: &str = "opencode-desktop.dll";
+pub const DLL: &str = "lm9-opencode-desktop.dll";
 /// Display publisher name shown in Apps & features and PE `CompanyName`.
-pub const PUBLISHER: &str = "OpenCode";
+pub const PUBLISHER: &str = "LM9 OpenCode";
 pub const HOMEPAGE: &str = "https://opencode.ai";
 /// The official scheme and channel app IDs from `packages/desktop/electron-builder.config.ts`.
-pub const OPENCODE_SCHEME: &str = "opencode";
+pub const LM9_OPENCODE_SCHEME: &str = "lm9-opencode";
 pub const STABLE_ID: &str = "ai.opencode.desktop";
 pub const DEV_ID: &str = "ai.opencode.desktop.dev";
 pub const LOCAL_ID: &str = "ai.opencode.desktop.local";
@@ -38,9 +38,9 @@ pub fn side_by_side(channel: Option<&str>) -> Option<&'static str> {
 /// The name a build of `channel` shows when its title isn't set.
 pub fn default_name(channel: Option<&str>) -> &'static str {
     match side_by_side(channel) {
-        Some("stable") => "OpenCode",
-        Some(_) => "OpenCode (Rune) Beta",
-        None => "OpenCode Dev",
+        Some("stable") => "LM9 OpenCode",
+        Some(_) => "LM9 OpenCode (Rune) Beta",
+        None => "LM9 OpenCode Dev",
     }
 }
 
@@ -57,16 +57,16 @@ fn default_linux_id(channel: Option<&str>) -> &'static str {
     match channel {
         Some("stable") => STABLE_ID,
         Some("dev") => DEV_ID,
-        Some("beta") => "opencode-rune",
+        Some("beta") => "lm9-opencode-rune",
         _ => LOCAL_ID,
     }
 }
 
 fn default_scheme(channel: Option<&str>) -> &'static str {
     match channel {
-        Some("stable" | "dev") => OPENCODE_SCHEME,
-        Some("beta") => "opencode-rune-beta",
-        _ => "opencode-local",
+        Some("stable" | "dev") => LM9_OPENCODE_SCHEME,
+        Some("beta") => "lm9-opencode-rune-beta",
+        _ => "lm9-opencode-local",
     }
 }
 
@@ -158,10 +158,10 @@ impl Product {
         self.folder.clone()
     }
 
-    /// Converts this OpenCode channel identity into a generic `rune_update::win_install::ProductSpec`.
+    /// Converts this LM9 OpenCode channel identity into a generic `rune_update::win_install::ProductSpec`.
     #[cfg(feature = "runtime")]
     pub fn to_spec(&self) -> ProductSpec {
-        let build_channel = option_env!("OPENCODE_RUNE_BUILD_CHANNEL")
+        let build_channel = option_env!("LM9_OPENCODE_RUNE_BUILD_CHANNEL")
             .filter(|s| !s.is_empty())
             .unwrap_or("local");
         let feed_channel = if build_channel == "stable" {
@@ -199,14 +199,14 @@ impl Product {
             )
             .with_scheme(&self.scheme)
             .with_companion_dll(DLL)
-            .with_app_artifact("opencode", "desktop")
+            .with_app_artifact("lm9-opencode", "desktop")
             .with_channels(build_channel, feed_channel)
             .with_publisher(PUBLISHER)
             .with_homepage(HOMEPAGE)
             .with_accepted_artifacts(vec!["desktop-rune".to_owned(), "desktop".to_owned()])
             .with_allowed_existing_exes(vec![
-                "OpenCode.exe".to_owned(),
-                "OpenCode Dev.exe".to_owned(),
+                "LM9 OpenCode.exe".to_owned(),
+                "LM9 OpenCode Dev.exe".to_owned(),
             ])
             .with_protected_data_dirs(protected_data_dirs);
         if self.id == LOCAL_ID {

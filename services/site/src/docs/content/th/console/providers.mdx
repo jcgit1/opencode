@@ -1,13 +1,13 @@
 ---
 title: "ผู้ให้บริการของ Console"
-description: "เชื่อมต่อบัญชีผู้ให้บริการโมเดลของคุณเองเข้ากับเวิร์กสเปซของ OpenCode Console และเลือกโมเดลที่สมาชิกใช้ได้"
+description: "เชื่อมต่อบัญชีผู้ให้บริการโมเดลของคุณเองเข้ากับเวิร์กสเปซของ LM9 OpenCode Console และเลือกโมเดลที่สมาชิกใช้ได้"
 ---
 
 เชื่อมต่อบัญชีผู้ให้บริการที่คุณจ่ายอยู่แล้ว เช่น Anthropic, OpenAI หรือ AWS Bedrock แล้วแชร์โมเดลให้ทุกคนในเวิร์กสเปซ
 Console เก็บข้อมูลรับรองและให้บริการแต่ละผู้ให้บริการผ่านเกตเวย์ สมาชิกจึงใช้โมเดลได้โดยไม่เห็นคีย์ของผู้ให้บริการ
 เกตเวย์เดียวกันใช้ได้จากเครื่องมือของคุณเองผ่าน [Providers API](/console/api/providers)
 
-เจ้าของและผู้ดูแลจัดการผู้ให้บริการจากแท็บ **Providers** สมาชิกจะได้รับโมเดลที่เปิดใช้งานใน OpenCode หลังจาก
+เจ้าของและผู้ดูแลจัดการผู้ให้บริการจากแท็บ **Providers** สมาชิกจะได้รับโมเดลที่เปิดใช้งานใน LM9 OpenCode หลังจาก
 รัน `/connect`
 
 ## เชื่อมต่อผู้ให้บริการ
@@ -82,7 +82,7 @@ OpenAI ให้แทนที่ราคาภายใต้ **Cost Tiers** 
 คลิก **Add Model** เพื่อเพิ่มโมเดลที่ไม่มีในแคตตาล็อก พร้อม **Display name** และ **Model ID** ใช้
 **⋯ › Duplicate...** ที่โมเดลที่มีอยู่เพื่อเริ่มจากค่าตั้งของโมเดลนั้น
 
-## โมเดลของ OpenCode
+## โมเดลของ LM9 OpenCode
 
 แท็บ **Models** จัดการ[โมเดล](/console/models)ที่ Console ให้บริการ ซึ่งจ่ายจากเครดิตของเวิร์กสเปซ ทำงาน
 เหมือนหน้าผู้ให้บริการ
@@ -93,7 +93,7 @@ OpenAI ให้แทนที่ราคาภายใต้ **Cost Tiers** 
 
 หากต้องการใช้เฉพาะผู้ให้บริการของคุณเอง ให้เลือก **⋯ › Disable** เพื่อปิดผู้ให้บริการโมเดลของ Console ทั้งราย
 
-## ใช้ใน OpenCode
+## ใช้ใน LM9 OpenCode
 
 สมาชิกรัน `/connect` แล้วเลือกเวิร์กสเปซ ผู้ให้บริการที่เปิดใช้งานแต่ละรายจะปรากฏเป็นชื่อเวิร์กสเปซตามด้วย
 ชื่อผู้ให้บริการ และ `/models` แสดงโมเดลที่เปิดใช้งาน
@@ -102,7 +102,7 @@ OpenAI ให้แทนที่ราคาภายใต้ **Cost Tiers** 
 Acme Inc. / Anthropic
 ```
 
-เปิด **Managed providers only** ใน **Settings › General** เพื่อจำกัด OpenCode ให้ใช้เฉพาะผู้ให้บริการของเวิร์กสเปซ
+เปิด **Managed providers only** ใน **Settings › General** เพื่อจำกัด LM9 OpenCode ให้ใช้เฉพาะผู้ให้บริการของเวิร์กสเปซ
 สำหรับทุกคน
 
 ## ส่งข้อมูลระบุตัวตน
@@ -130,7 +130,7 @@ x-opencode-actor: eyJhbGciOiJFUzI1NiIsInR5cCI6Im9wZW5jb2RlLWFjdG9yK2p3dCIsImtpZC
 | ฟิลด์        | ค่า                                            |
 | ------------ | ------------------------------------------------ |
 | `alg`        | `ES256`                                          |
-| `typ`        | `opencode-actor+jwt`                             |
+| `typ`        | `lm9-opencode-actor+jwt`                             |
 | `iss`        | `https://opencode.ai/inference`                  |
 | `aud`        | base URL ของผู้ให้บริการโดยไม่มีเครื่องหมายทับปิดท้าย |
 | `iat`, `exp` | `exp` คือ 120 วินาทีหลัง `iat`                 |
@@ -179,7 +179,7 @@ export async function sender(request: Request) {
     issuer: "https://opencode.ai/inference",
     audience: "https://llm.example.com/v1",
     algorithms: ["ES256"],
-    typ: "opencode-actor+jwt",
+    typ: "lm9-opencode-actor+jwt",
     maxTokenAge: "120s",
     clockTolerance: "5s",
   })
@@ -207,4 +207,4 @@ ID เวิร์กสเปซจาก Console URL ของคุณ Consol
 ผู้ให้บริการเรียกเก็บค่าโทเคนจากคุณโดยตรง Console จะไม่หักเครดิตสำหรับค่าโทเคน แต่ยังบันทึกทุกคำขอและ
 ค่าใช้จ่ายตามราคาของโมเดล รายงานการใช้งานและ[งบประมาณ](/console/budgets)จึงรวมไว้ด้วย
 
-หากต้องการเรียกผู้ให้บริการจากเครื่องมือของคุณเองแทน OpenCode ให้ใช้ [Providers API](/console/api/providers)
+หากต้องการเรียกผู้ให้บริการจากเครื่องมือของคุณเองแทน LM9 OpenCode ให้ใช้ [Providers API](/console/api/providers)

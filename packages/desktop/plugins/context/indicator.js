@@ -2,7 +2,7 @@
 // that leads the Context tab's title. The session header button itself is rendered natively by
 // the desktop shell and wakes this plugin on click.
 
-const ui = require("@opencode/ui");
+const ui = require("@lm9opencode/ui");
 
 const indicator = {};
 
@@ -33,7 +33,7 @@ indicator.usage = function (env, s, unmeasured) {
     }
     let showCost = s.cost > 0;
     if (!showCost) {
-        if (provider === "opencode-go") {
+        if (provider === "lm9-opencode-go") {
             showCost = false;
         } else if (model == null || model === "") {
             showCost = true;

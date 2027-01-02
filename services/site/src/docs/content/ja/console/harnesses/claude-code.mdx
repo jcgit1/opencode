@@ -6,7 +6,7 @@ description: "Claude Code から Console と Go のモデルを使用します�
 Claude Code は Anthropic Messages API に対応しています。2 つの環境変数を設定して Console に接続すると、GPT、Gemini、オープンモデルを含む、すべての有料モデルと Go のモデルを利用できます。Anthropic Messages に対応していないモデル向けには、Console がリクエストを変換します。
 
 <Callout>
-  [Console CLI](/console/harnesses#console-cli) を使えば、1 つのコマンドで Claude Code を設定できます。ワークスペースのポリシー、MCP サーバー、スキル、指示も含まれます。`npx @opencode/console setup claude-code` を実行してください。以下の手順は手動で設定する方法です。
+  [Console CLI](/console/harnesses#console-cli) を使えば、1 つのコマンドで Claude Code を設定できます。ワークスペースのポリシー、MCP サーバー、スキル、指示も含まれます。`npx @lm9opencode/console setup claude-code` を実行してください。以下の手順は手動で設定する方法です。
 </Callout>
 
 ```bash
@@ -70,4 +70,4 @@ claude --model gpt-6.1-sol
 claude mcp add --transport http --scope user opencode-console https://opencode.ai/console/mcp
 ```
 
-Claude Code で `/mcp` を実行し、`opencode-console` を選択して、ブラウザからサインインします。
+Claude Code で `/mcp` を実行し、`lm9-opencode-console` を選択して、ブラウザからサインインします。

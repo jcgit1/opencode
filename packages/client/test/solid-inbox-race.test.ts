@@ -1,7 +1,7 @@
 import { afterEach, expect, jest, test } from "bun:test"
 import { createRoot } from "solid-js"
 import { createData, type CreateDataInput } from "../src/solid"
-import { OpenCode, type OpenCodeEvent, type SessionInboxItem } from "../src/promise"
+import { LM9OpenCode, type OpenCodeEvent, type SessionInboxItem } from "../src/promise"
 import { turn } from "./fixture/turn"
 
 const item: SessionInboxItem = {
@@ -15,7 +15,7 @@ const item: SessionInboxItem = {
 
 function fixture(fetch: (request: Request) => Promise<Response>) {
   const listeners = new Set<Parameters<CreateDataInput["event"]["listen"]>[0]>()
-  const api = OpenCode.make({
+  const api = LM9OpenCode.make({
     baseUrl: "http://opencode.local",
     fetch: (input, init) => fetch(input instanceof Request ? input : new Request(input, init)),
   })

@@ -160,7 +160,7 @@ den sidste del med forbrugsdata fra Chat Completions med `stream_options.include
   "prompt_tokens": 1200,
   "completion_tokens": 300,
   "cost": 0.00412,
-  "opencode": {
+  "lm9-opencode": {
     "billing_source": "balance",
     "list_cost": 0.00412,
     "tokens": { "input": 1200, "output": 300, "reasoning": 120, "cache_read": 8000, "cache_write_5m": 0, "cache_write_1h": 0 }
@@ -173,7 +173,7 @@ den sidste del med forbrugsdata fra Chat Completions med `stream_options.include
 | `cost`                    | Beløbet i amerikanske dollars, der trækkes fra din saldo. `0` for gratis modeller og for [Go](/console/go)-forbrug inden for grænserne. Med din egen udbydernøgle er beløbet et skøn over, hvad udbyderen opkræver, medmindre udbyderen selv angiver beløbet. Feltet udelades, når modellen ikke har en pris. |
 | `opencode.billing_source` | `free`, `balance`, `go`, `go-plus` eller `byok` (din egen udbydernøgle).                                                                                                                                                                                                                                      |
 | `opencode.list_cost`      | Beløbet i amerikanske dollars til modellens listepris, inklusive priser i spidsbelastningsperioder og for lang kontekst.                                                                                                                                                                                      |
-| `opencode.estimated`      | `true`, når `cost` er et skøn til modellens pris og ikke et beløb, som OpenCode har opkrævet. Sættes kun med din egen udbydernøgle.                                                                                                                                                                           |
+| `opencode.estimated`      | `true`, når `cost` er et skøn til modellens pris og ikke et beløb, som LM9 OpenCode har opkrævet. Sættes kun med din egen udbydernøgle.                                                                                                                                                                           |
 | `opencode.allowance`      | Kun Go: hvor meget anmodningen tæller med i dine [forbrugsgrænser](/console/go#usage-limits), udtrykt i dollars af abonnementets månedlige grænse.                                                                                                                                                            |
 | `opencode.tokens`         | De tokens, du blev faktureret for. `input` udelukker cache-læsninger og -skrivninger; `output` omfatter `reasoning`.                                                                                                                                                                                          |
 

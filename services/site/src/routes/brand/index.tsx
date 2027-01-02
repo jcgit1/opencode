@@ -725,7 +725,7 @@ export default function Brand() {
         <PageTitle title={content().hero.title} />
         <p>{content().hero.body}</p>
         <div data-slot="hero-actions">
-          <a href={content().hero.all.href} download="opencode-brand-assets.zip" data-component="site-button">
+          <a href={content().hero.all.href} download="lm9-opencode-brand-assets.zip" data-component="site-button">
             {content().hero.all.text}
             <DownloadIcon />
           </a>
@@ -774,7 +774,7 @@ export default function Brand() {
                           // The files' own sizes: the logo 240 × 300 (square 300 × 300), the wordmarks 640 × 115.
                           width={family.kind === "logo" ? (asset.file.endsWith("-square") ? 300 : 240) : 640}
                           height={family.kind === "logo" ? 300 : 115}
-                          alt={`OpenCode ${lower(family.title)}, ${lower(asset.name)}`}
+                          alt={`LM9 OpenCode ${lower(family.title)}, ${lower(asset.name)}`}
                         />
                       </div>
                       <div data-slot="meta">
@@ -864,7 +864,7 @@ export default function Brand() {
                                   src={tile.svg}
                                   width={tile.file.includes("-logo-") ? 240 : 640}
                                   height={tile.file.includes("-logo-") ? 300 : 115}
-                                  alt={`OpenCode ${lower(row.title)}, ${lower(group.name)}, ${lower(tile.name)}`}
+                                  alt={`LM9 OpenCode ${lower(row.title)}, ${lower(group.name)}, ${lower(tile.name)}`}
                                 />
                               </div>
                               <div data-slot="meta">
@@ -1144,7 +1144,7 @@ export default function Brand() {
                         <Match when={example.id === "lockup"}>
                           <div data-slot="lockup">
                             <Mark code="var(--logo-code)" inner="var(--logo-inner)" />
-                            <span>OpenCode Pro</span>
+                            <span>LM9 OpenCode Pro</span>
                           </div>
                         </Match>
                         <Match when={example.id === "color"}>

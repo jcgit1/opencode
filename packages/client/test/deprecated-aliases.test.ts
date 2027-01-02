@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import { compile } from "@opencode/httpapi-codegen"
+import { compile } from "@lm9opencode/httpapi-codegen"
 import {
   ClientApi,
   clientNamespace,
@@ -7,11 +7,11 @@ import {
   effectOmitEndpoints,
   groupNames,
   promiseOmitEndpoints,
-} from "@opencode/protocol/client"
+} from "@lm9opencode/protocol/client"
 import { Effect } from "effect"
 import { HttpClient } from "effect/http"
-import { OpenCode as EffectOpenCode } from "../src/effect/index"
-import { OpenCode as PromiseOpenCode } from "../src/promise/index"
+import { LM9OpenCode as EffectOpenCode } from "../src/effect/index"
+import { LM9OpenCode as PromiseOpenCode } from "../src/promise/index"
 
 // The pre-experimental paths stay until the next minor.
 const aliases = (omitEndpoints: ReadonlySet<string>) =>

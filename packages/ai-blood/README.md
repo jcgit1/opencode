@@ -4,7 +4,7 @@ Standalone, pure Sans-I/O streaming multi-provider LLM SDK written in Blood (`na
 
 - `ai` (repository root) has zero dependencies and zero capabilities (Model B manifest, no `caps`/`test_caps`, `deps: []`).
 - `ai_http` (`http_adapter/`) is an optional streaming SSE adapter over upstream `pkg/http` (`http.HttpStream`, `std.tasks.CancelToken` / `CancelSource`, bounded `std.compress.gzip`, and retry/backoff), keeping root `ai` zero-dependency.
-- `ai_replay` (`replay/`) depends on `ai` and upstream `http` (`http.SseParser` and `http.write_sse_event` only) to replay `@opencode/http-recorder` v1 cassettes across fragmented read sizes.
+- `ai_replay` (`replay/`) depends on `ai` and upstream `http` (`http.SseParser` and `http.write_sse_event` only) to replay `@lm9opencode/http-recorder` v1 cassettes across fragmented read sizes.
 - See [INTERFACE.md](INTERFACE.md) for the locked contract and [AGENTS.md](AGENTS.md) for in-tree sync and check instructions.
 
 ## Layout
@@ -14,7 +14,7 @@ Standalone, pure Sans-I/O streaming multi-provider LLM SDK written in Blood (`na
 - `http_adapter/` — optional `ai_http` streaming SSE adapter (`AdapterConfig`, `post_sse`) and loopback tests (run under `BLOOD_RT_SCRUB=1 BLOOD_RT_NOCACHE=1` in CI).
 - `replay/` — `ai_replay` cassette parser, `ai_replay.main` oracle runner, and protocol replay tests.
 - `oracle/` — generated `index.jsonl` and `recordings.sha256` referencing the shared `../ai/test/fixtures/recordings` corpus (no copied cassette or catalog JSON files are committed; catalogs are validated directly from `../ai/src/providers/catalog/*.json`).
-- `tools/` — the TypeScript-vs-Blood differential cassette runner (`diff_cassettes.ts`, run via Bun against `@opencode/ai`) and stdlib-only Python scripts (`index_recordings.py`, `sync_catalog.py`, `summarize_oracle.py`, `check_noncore_parity.py`, and `check_provider_parity.py`) plus their `test_*.py` unit tests.
+- `tools/` — the TypeScript-vs-Blood differential cassette runner (`diff_cassettes.ts`, run via Bun against `@lm9opencode/ai`) and stdlib-only Python scripts (`index_recordings.py`, `sync_catalog.py`, `summarize_oracle.py`, `check_noncore_parity.py`, and `check_provider_parity.py`) plus their `test_*.py` unit tests.
 - `scripts/` — `pins.env`, `bootstrap.sh`, and `remote-gate.sh`.
 
 ## Quickstart
@@ -49,7 +49,7 @@ Optional overrides: `BLOOD_REMOTE_DIR` (default `\$HOME/work/blood-ai`), `BLOOD_
 
 ## Recording oracle index
 
-Regenerate or verify the deterministic index against a read-only `@opencode/http-recorder` v1 directory:
+Regenerate or verify the deterministic index against a read-only `@lm9opencode/http-recorder` v1 directory:
 
 ```sh
 python3 tools/index_recordings.py \

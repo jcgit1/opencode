@@ -3,25 +3,25 @@ import fs from "fs/promises"
 import path from "path"
 import { Deferred, Duration, Effect, Fiber, Layer, Logger, Schedule } from "effect"
 import { TestClock } from "effect/testing"
-import { define } from "@opencode/plugin/effect/plugin"
-import { Event } from "@opencode/schema/config"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Config } from "@opencode/core/config"
-import { Integration } from "@opencode/core/integration"
-import { Global } from "@opencode/util/global"
-import { Npm } from "@opencode/util/npm"
-import { Bus } from "@opencode/core/bus"
-import { Command } from "@opencode/core/command"
-import { Database } from "@opencode/core/database/database"
-import { Watcher } from "@opencode/core/filesystem/watcher"
-import { Instance } from "@opencode/core/instance"
-import { LocationServiceMap } from "@opencode/core/location-services"
-import { Location } from "@opencode/core/location"
-import { Plugin } from "@opencode/core/plugin"
-import { Rpc } from "@opencode/core/rpc"
-import { SdkPlugins } from "@opencode/core/plugin/sdk"
-import { AbsolutePath } from "@opencode/core/schema"
+import { define } from "@lm9opencode/plugin/effect/plugin"
+import { Event } from "@lm9opencode/schema/config"
+import { AppNodeBuilder } from "@lm9opencode/core/effect/app-node-builder"
+import { LayerNode } from "@lm9opencode/util/effect/layer-node"
+import { Config } from "@lm9opencode/core/config"
+import { Integration } from "@lm9opencode/core/integration"
+import { Global } from "@lm9opencode/util/global"
+import { Npm } from "@lm9opencode/util/npm"
+import { Bus } from "@lm9opencode/core/bus"
+import { Command } from "@lm9opencode/core/command"
+import { Database } from "@lm9opencode/core/database/database"
+import { Watcher } from "@lm9opencode/core/filesystem/watcher"
+import { Instance } from "@lm9opencode/core/instance"
+import { LocationServiceMap } from "@lm9opencode/core/location-services"
+import { Location } from "@lm9opencode/core/location"
+import { Plugin } from "@lm9opencode/core/plugin"
+import { Rpc } from "@lm9opencode/core/rpc"
+import { SdkPlugins } from "@lm9opencode/core/plugin/sdk"
+import { AbsolutePath } from "@lm9opencode/core/schema"
 import { git, initRepo } from "../fixture/git"
 import { tempGlobalLayer } from "../fixture/global"
 import { organizationPolicy } from "../fixture/policy"
@@ -155,7 +155,7 @@ describe("PluginSupervisor reload", () => {
         yield* Effect.promise(async () => {
           await Bun.write(file, entry)
           await Bun.write(helper, source(1))
-          await Bun.write(path.join(directory.path, ".opencode/opencode.json"), JSON.stringify({ plugins: [root] }))
+          await Bun.write(path.join(directory.path, ".opencode/lm9-opencode.json"), JSON.stringify({ plugins: [root] }))
         })
         const watcher = yield* Watcher.Test
         const locations = yield* LocationServiceMap.Service
@@ -217,7 +217,7 @@ describe("PluginSupervisor reload", () => {
           await fs.utimes(file, new Date(0), new Date(0))
           if (mode === "configured") {
             await Bun.write(
-              path.join(directory.path, ".opencode/opencode.json"),
+              path.join(directory.path, ".opencode/lm9-opencode.json"),
               JSON.stringify({ plugins: [path.dirname(file)] }),
             )
           }
@@ -323,7 +323,7 @@ describe("PluginSupervisor reload", () => {
         for (const file of ["package.json", "server.js", "gui/plugin.toml"])
           await fs.utimes(path.join(plugin, file), old, old)
         await Bun.write(
-          path.join(directory.path, ".opencode/opencode.json"),
+          path.join(directory.path, ".opencode/lm9-opencode.json"),
           JSON.stringify({ plugins: ["../gui-plugin"] }),
         )
       })
@@ -373,7 +373,7 @@ describe("PluginSupervisor reload", () => {
         await Bun.write(path.join(plugin, "tui.js"), "export default {}\n")
         await Bun.write(path.join(plugin, "gui-experimental.cjs"), "module.exports = {}\n")
         await Bun.write(
-          path.join(directory.path, ".opencode/opencode.json"),
+          path.join(directory.path, ".opencode/lm9-opencode.json"),
           JSON.stringify({ plugins: ["../legacy-tui-plugin"] }),
         )
       })
@@ -513,7 +513,7 @@ describe("PluginSupervisor reload", () => {
         await Bun.write(path.join(configured, "plugin.toml"), 'id = "native.configured"\ncontract = "2.0"\n')
         await Bun.write(path.join(configured, "init.ts"), "export default {}\n")
         await Bun.write(
-          path.join(directory.path, ".opencode/opencode.json"),
+          path.join(directory.path, ".opencode/lm9-opencode.json"),
           JSON.stringify({ plugins: ["../native-configured"] }),
         )
       })
@@ -544,7 +544,7 @@ describe("PluginSupervisor reload", () => {
       )
       yield* Effect.promise(() => Bun.write(path.join(npm.directory, "server.ts"), greeter("greet-pkg")))
       yield* Effect.promise(() =>
-        Bun.write(path.join(directory.path, ".opencode/opencode.json"), JSON.stringify({ plugins: ["fixture-pkg"] })),
+        Bun.write(path.join(directory.path, ".opencode/lm9-opencode.json"), JSON.stringify({ plugins: ["fixture-pkg"] })),
       )
       const bus = yield* Bus.Service
       const locations = yield* LocationServiceMap.Service
@@ -607,7 +607,7 @@ describe("PluginSupervisor reload", () => {
         )
         await Bun.write(path.join(repo, ".opencode/plugins/tui-pkg/index.ts"), plugin("acme.tui", "tui-canonical"))
         await Bun.write(path.join(repo, "explicit-plugin/index.ts"), plugin("acme.explicit", "explicit-cmd"))
-        await Bun.write(path.join(repo, ".opencode/opencode.json"), JSON.stringify({ plugins: ["../explicit-plugin"] }))
+        await Bun.write(path.join(repo, ".opencode/lm9-opencode.json"), JSON.stringify({ plugins: ["../explicit-plugin"] }))
         await git(repo, "worktree", "add", "sessions/dev", "-b", "dev")
         await Bun.write(worktreeDemo, plugin("acme.demo", "demo-worktree"))
         await fs.mkdir(path.join(worktree, ".opencode/plugins/empty-pkg"), { recursive: true })
@@ -654,7 +654,7 @@ it.live("applies organization integration changes to running external plugins", 
     const directory = yield* tmpdirScoped()
     const root = path.join(directory.path, "external/policy-fixture")
     const entered = path.join(directory.path, "entered")
-    const configuration = path.join(directory.path, ".opencode/opencode.json")
+    const configuration = path.join(directory.path, ".opencode/lm9-opencode.json")
     yield* Effect.promise(async () => {
       await Bun.write(
         path.join(root, "index.ts"),
@@ -685,7 +685,7 @@ it.live("applies organization integration changes to running external plugins", 
       )
       expect(yield* Effect.promise(() => Bun.file(entered).exists())).toBe(true)
       yield* config.integration?.(
-        Integration.ID.make("opencode"),
+        Integration.ID.make("lm9-opencode"),
         organizationPolicy([{ action: "plugin.use", resource: root, effect: "deny" }]),
       ) ?? Effect.void
       yield* commands.get("policy-greet").pipe(
@@ -694,7 +694,7 @@ it.live("applies organization integration changes to running external plugins", 
       )
       yield* plugins.awaitActivation
       expect((yield* plugins.list()).some((plugin) => plugin.id === "greeter")).toBe(false)
-      yield* config.integration?.(Integration.ID.make("opencode"), undefined) ?? Effect.void
+      yield* config.integration?.(Integration.ID.make("lm9-opencode"), undefined) ?? Effect.void
       yield* commands.get("policy-greet").pipe(
         Effect.flatMap((command) => (command ? Effect.void : Effect.fail("pending"))),
         Effect.retry({ times: 200, schedule: Schedule.spaced("10 millis") }),

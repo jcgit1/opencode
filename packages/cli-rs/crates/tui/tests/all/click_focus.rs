@@ -7,12 +7,12 @@ use std::rc::Rc;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use opencode_api::memory::{Memory, Route as MemoryRoute};
-use opencode_api::pty::{self, Incoming, Remote};
-use opencode_plugin::abi;
-use opencode_tui::{Args, Deps};
-use opencode_tui_ui::keymap::{Bind, KeymapLayer, TuiCommand};
-use opencode_tui_ui::toast::{ToastOptions, Variant};
+use lm9_opencode_api::memory::{Memory, Route as MemoryRoute};
+use lm9_opencode_api::pty::{self, Incoming, Remote};
+use lm9_opencode_plugin::abi;
+use lm9_opencode_tui::{Args, Deps};
+use lm9_opencode_tui_ui::keymap::{Bind, KeymapLayer, TuiCommand};
+use lm9_opencode_tui_ui::toast::{ToastOptions, Variant};
 use opentui::AppOptions;
 use opentui::prelude::*;
 use opentui::testing::TestApp;
@@ -99,7 +99,7 @@ fn mount_with(config: &str, first: Vec<MemoryRoute>) -> Focus {
         events: true,
         ..support::deps(Arc::new(memory.clone()))
     };
-    let options = AppOptions { capture_stderr: false, ..opencode_tui::app::options() };
+    let options = AppOptions { capture_stderr: false, ..lm9_opencode_tui::app::options() };
     let harness = support::mount_on(TestApp::with_options(160, 30, options), deps, Args::default());
     let remotes: Arc<Mutex<Vec<Remote>>> = Arc::default();
     let opened = remotes.clone();
@@ -271,7 +271,7 @@ fn a_click_on_the_background_hint_takes_the_input_back_first() {
         r#"{"animations":false}"#,
         vec![MemoryRoute::json("GET", "/api/session/ses_a/message", 200, &messages)],
     );
-    h.tui.data.set_status(&opencode_api::generated::SessionID("ses_a".into()), opencode_store::SessionStatus::Running);
+    h.tui.data.set_status(&lm9_opencode_api::generated::SessionID("ses_a".into()), lm9_opencode_store::SessionStatus::Running);
     let hint = h.find("Press ctrl+b", 0);
     let at = h.open_terminal();
     h.app.click(at.0, at.1);
@@ -310,8 +310,8 @@ fn ctrl_b_in_a_focused_panel_leaves_the_session_alone() {
     h.app.click(x, y + 2);
     assert!(!h.prompt_focused());
     for running in [false, true] {
-        let status = if running { opencode_store::SessionStatus::Running } else { opencode_store::SessionStatus::Idle };
-        h.tui.data.set_status(&opencode_api::generated::SessionID("ses_a".into()), status);
+        let status = if running { lm9_opencode_store::SessionStatus::Running } else { lm9_opencode_store::SessionStatus::Idle };
+        h.tui.data.set_status(&lm9_opencode_api::generated::SessionID("ses_a".into()), status);
         h.app.render();
         assert!(!claimed(), "a session binding took Ctrl+B from the panel (running: {running})");
     }
@@ -353,7 +353,7 @@ fn probe(setup: &mut abi::Setup) -> Result<(), String> {
 #[test]
 fn a_pane_focus_switch_dims_the_footer_hints_without_remounting_the_footer() {
     let h = mount();
-    opencode_tui::plugins::host::add(&h.tui, abi::Plugin { id: "probe", setup: probe }.into());
+    lm9_opencode_tui::plugins::host::add(&h.tui, abi::Plugin { id: "probe", setup: probe }.into());
     h.wait_for("probe claim");
     h.wait_for("ctrl+p commands");
     let reads = || h.memory.requests().iter().filter(|logged| logged.path == "/api/rpc/opencode.goal/get").count();

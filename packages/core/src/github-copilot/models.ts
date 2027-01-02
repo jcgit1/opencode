@@ -1,6 +1,6 @@
 export * as CopilotModels from "./models.js"
 
-import { Money } from "@opencode/schema/money"
+import { Money } from "@lm9opencode/schema/money"
 import { Effect, Option, Schema } from "effect"
 import { Headers, HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http"
 import { Model } from "../model.js"
@@ -331,10 +331,10 @@ function build(id: Model.ID, remote: UsableModel, baseURL: string, previous?: Mo
 type Endpoint = "messages" | "responses" | "chat" | "images"
 
 const PACKAGES = {
-  messages: "@opencode/ai/providers/anthropic",
-  responses: "@opencode/ai/providers/openai-compatible-responses",
-  chat: "@opencode/ai/providers/openai-compatible",
-  images: "@opencode/ai/providers/openai-compatible/images",
+  messages: "@lm9opencode/ai/providers/anthropic",
+  responses: "@lm9opencode/ai/providers/openai-compatible-responses",
+  chat: "@lm9opencode/ai/providers/openai-compatible",
+  images: "@lm9opencode/ai/providers/openai-compatible/images",
 } as const satisfies Record<Endpoint, string>
 
 /** The native package and base URL for the Copilot API that serves a model. */

@@ -10,8 +10,8 @@ use std::any::Any;
 use std::cell::Cell;
 use std::rc::Rc;
 
-use opencode_i18n::t;
-use opencode_ui::virtual_key::with_prefixed_key;
+use lm9_opencode_i18n::t;
+use lm9_opencode_ui::virtual_key::with_prefixed_key;
 use rune::{El, KeyEvent, Tracked, Tx, row, spacer, text};
 
 use super::{DockHost, ops, question};
@@ -22,7 +22,7 @@ use crate::style::UI;
 
 const ROW_H: f32 = 28.0;
 
-/// Load lifecycle mirrored from `opencode-desktop`'s `approval_dock` split driver.
+/// Load lifecycle mirrored from `lm9-opencode-desktop`'s `approval_dock` split driver.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
 pub enum DockLoadState {
     #[default]
@@ -165,8 +165,8 @@ fn placeholder_bar<S: 'static>(p: &Pal, title: &'static str, state: DockLoadStat
         .w_full().h(ROW_H).px(12.0).center_y().gap(8.0)
         .radius(RADIUS)
         .child(text(title).key("title").font(UI).color(p.muted));
-    let base = if opencode_ui::glass::is_active() {
-        opencode_ui::glass::apply(base, opencode_ui::glass::GlassTier::Composer)
+    let base = if lm9_opencode_ui::glass::is_active() {
+        lm9_opencode_ui::glass::apply(base, lm9_opencode_ui::glass::GlassTier::Composer)
     } else {
         base.fill(composer_fill(p)).box_shadow(Pal::ring_out(p.bg_base)).elevate(p.raised)
     };

@@ -4,17 +4,17 @@ description: "List the models a workspace can use, with their limits, prices, ca
 ---
 
 There are two kinds of model list. The [Console list](#console-model-list) returns everything a workspace can use,
-including the providers it connected. The [inference lists](#inference-model-lists) return the public OpenCode Models and
+including the providers it connected. The [inference lists](#inference-model-lists) return the public LM9 OpenCode Models and
 Go catalogs in OpenAI's list shape.
 
 | List                                                | Returns                                                                                        | Key      |
 | --------------------------------------------------- | ---------------------------------------------------------------------------------------------- | -------- |
 | [`/console/api/v1/models`](#console-model-list)     | Every provider and model the caller can use, with the workspace's edits applied.               | Required |
-| [`/inference/v1/models`](#inference-model-lists)    | OpenCode Models. Every public model without a key; with one, the models its workspace can use. | Optional |
+| [`/inference/v1/models`](#inference-model-lists)    | LM9 OpenCode Models. Every public model without a key; with one, the models its workspace can use. | Optional |
 | [`/inference/go/v1/models`](#inference-model-lists) | [Go](/console/go) models, in the same shapes.                                                  | Optional |
 
-Use the Console list when your client should offer the same models OpenCode does, connected providers included. Use an
-inference list when you only need OpenCode Models or Go, or when you have no key yet and want the public catalog.
+Use the Console list when your client should offer the same models LM9 OpenCode does, connected providers included. Use an
+inference list when you only need LM9 OpenCode Models or Go, or when you have no key yet and want the public catalog.
 
 ## Console model list
 
@@ -26,22 +26,22 @@ curl --fail-with-body "https://opencode.ai/console/api/v1/models" \
   --header "Authorization: Bearer oc_sk_..."
 ```
 
-Any workspace member can call it: from a browser session, an OpenCode login, a [personal API key](/console/api#personal-api-keys),
-or a [service account key](/console/api#service-accounts) with **Models › Read**. It uses the same rules as the OpenCode
-config Console generates, so the list matches what `/models` shows in OpenCode. The response is never cached
+Any workspace member can call it: from a browser session, an LM9 OpenCode login, a [personal API key](/console/api#personal-api-keys),
+or a [service account key](/console/api#service-accounts) with **Models › Read**. It uses the same rules as the LM9 OpenCode
+config Console generates, so the list matches what `/models` shows in LM9 OpenCode. The response is never cached
 (`Cache-Control: private, no-store`).
 
 ### Providers
 
-The response is an object keyed by provider ID, which is the ID OpenCode uses.
+The response is an object keyed by provider ID, which is the ID LM9 OpenCode uses.
 
 | Provider ID                 | Provider                                                                                                                         |
 | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `opencode`                  | [OpenCode Models](/console/models), paid from workspace credits.                                                                 |
-| `opencode-go`               | [Go](/console/go) models. Only present with a Go subscription.                                                                   |
+| `lm9-opencode`                  | [LM9 OpenCode Models](/console/models), paid from workspace credits.                                                                 |
+| `lm9-opencode-go`               | [Go](/console/go) models. Only present with a Go subscription.                                                                   |
 | `console-<connection slug>` | A [connection](/console/providers) the workspace added, such as `console-openai`, `console-anthropic`, or `console-aws-bedrock`. |
 
-Each provider has `id`, `name`, and `models`. `name` is the name OpenCode shows, usually the workspace name followed by
+Each provider has `id`, `name`, and `models`. `name` is the name LM9 OpenCode shows, usually the workspace name followed by
 the provider name. `models` is an object keyed by model ID.
 
 ### Example
@@ -50,9 +50,9 @@ Trimmed to one provider and one model:
 
 ```json
 {
-  "opencode": {
-    "id": "opencode",
-    "name": "Acme Inc. / OpenCode",
+  "lm9-opencode": {
+    "id": "lm9-opencode",
+    "name": "Acme Inc. / LM9 OpenCode",
     "models": {
       "claude-sonnet-5-5": {
         "type": "chat",
@@ -94,7 +94,7 @@ Trimmed to one provider and one model:
             "base_url": "https://opencode.ai/inference/anthropic/v1",
             "sdk": {
               "aisdk": "@ai-sdk/anthropic",
-              "opencodeai": "@opencode/ai/providers/anthropic"
+              "opencodeai": "@lm9opencode/ai/providers/anthropic"
             }
           }
         }
@@ -134,7 +134,7 @@ models.dev entry with the vendor's URL replaced by Console's, and the other prot
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `base_url`       | Where to send requests for this model. OpenCode Models use `https://opencode.ai/inference/...`, Go uses `https://opencode.ai/inference/go/...`, and a connection uses its Console API URL, `https://opencode.ai/inference/custom/<connection_id>`. |
 | `sdk.aisdk`      | The AI SDK package for the protocol, the same one in the [model endpoints](/console/models#endpoints) table.                                                                                                                                       |
-| `sdk.opencodeai` | The matching provider module OpenCode loads.                                                                                                                                                                                                       |
+| `sdk.opencodeai` | The matching provider module LM9 OpenCode loads.                                                                                                                                                                                                       |
 
 A model on a connection you added looks like this. Append the protocol's path, such as `/chat/completions` or
 `/responses`, as described in the [Providers API](/console/api/providers#endpoints).
@@ -145,7 +145,7 @@ A model on a connection you added looks like this. Append the protocol's path, s
     "base_url": "https://opencode.ai/inference/custom/conn_...",
     "sdk": {
       "aisdk": "@ai-sdk/openai",
-      "opencodeai": "@opencode/ai/providers/openai/responses"
+      "opencodeai": "@lm9opencode/ai/providers/openai/responses"
     }
   }
 }
@@ -170,7 +170,7 @@ Trimmed to one model and its common fields:
       "id": "claude-sonnet-5-5",
       "object": "model",
       "created": 1795006281,
-      "owned_by": "opencode",
+      "owned_by": "lm9-opencode",
       "name": "Claude Sonnet 5.5",
       "type": "chat",
       "limit": { "context": 1000000, "output": 128000 },

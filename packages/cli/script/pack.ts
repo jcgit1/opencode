@@ -1,8 +1,8 @@
 #!/usr/bin/env bun
 import { $ } from "bun"
 import pkg from "../package.json"
-import { Script } from "@opencode/script"
-import { archiveDir as defaultArchiveDir, npmDir as defaultNpmDir } from "@opencode/script/pack"
+import { Script } from "@lm9opencode/script"
+import { archiveDir as defaultArchiveDir, npmDir as defaultNpmDir } from "@lm9opencode/script/pack"
 import { existsSync } from "fs"
 import { chmod, mkdir, rm, utimes } from "node:fs/promises"
 import path from "node:path"
@@ -24,25 +24,25 @@ if (!nodeOnly) {
   await packDistribution({
     root,
     name: pkg.name,
-    command: "opencode",
-    legacyCommand: "opencode2",
-    binary: "opencode",
-    packagePrefix: "@opencode/cli-",
+    command: "lm9-opencode",
+    legacyCommand: "lm9-opencode2",
+    binary: "lm9-opencode",
+    packagePrefix: "@lm9opencode/cli-",
     archive: (target) => target.startsWith("linux-"),
   })
 }
 if (nodeOnly || existsSync(path.join(root, "node"))) {
-  const writeWrapper = !nodeOnly || !process.env.OPENCODE_TARGET || process.env.OPENCODE_TARGET === "linux-x64"
+  const writeWrapper = !nodeOnly || !process.env.LM9_OPENCODE_TARGET || process.env.LM9_OPENCODE_TARGET === "linux-x64"
   await packDistribution({
     root: path.join(root, "node"),
-    name: "@opencode/cli-node",
-    command: "opencode2-node",
-    binary: "opencode2-node",
-    packagePrefix: "@opencode/cli-node-",
+    name: "@lm9opencode/cli-node",
+    command: "lm9-opencode2-node",
+    binary: "lm9-opencode2-node",
+    packagePrefix: "@lm9opencode/cli-node-",
     archive: () => true,
     writeWrapper,
     wrapperDependencies: nodeOnly
-      ? Object.fromEntries(NODE_TARGETS.map((target) => [`@opencode/cli-node-${target}`, Script.version]))
+      ? Object.fromEntries(NODE_TARGETS.map((target) => [`@lm9opencode/cli-node-${target}`, Script.version]))
       : undefined,
   })
 }
@@ -71,14 +71,14 @@ async function packDistribution(input: {
   if (!version) throw new Error(`No binary packages found for ${input.name}`)
   if (version !== Script.version) throw new Error(`Expected ${Script.version}, got ${version} for ${input.name}`)
 
-  await Promise.all(Object.keys(binaries).map((name) => pack(`${input.root}/${name.replace("@opencode/", "")}`)))
+  await Promise.all(Object.keys(binaries).map((name) => pack(`${input.root}/${name.replace("@lm9opencode/", "")}`)))
   await Promise.all(
     Object.keys(binaries)
       .map((name) => name.slice(input.packagePrefix.length))
       .filter(input.archive)
       .map((target) =>
         archive(
-          path.join(input.root, `${input.packagePrefix.replace("@opencode/", "")}${target}`, "bin"),
+          path.join(input.root, `${input.packagePrefix.replace("@lm9opencode/", "")}${target}`, "bin"),
           target,
           input.binary,
         ),

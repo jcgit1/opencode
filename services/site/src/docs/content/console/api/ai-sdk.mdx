@@ -1,21 +1,21 @@
 ---
 title: "AI SDK"
-description: "Call OpenCode models from the AI SDK with @opencode/ai-sdk-provider, and read what each request cost."
+description: "Call LM9 OpenCode models from the AI SDK with @lm9opencode/ai-sdk-provider, and read what each request cost."
 ---
 
-[`@opencode/ai-sdk-provider`](https://www.npmjs.com/package/@opencode/ai-sdk-provider) calls OpenCode models from the
+[`@lm9opencode/ai-sdk-provider`](https://www.npmjs.com/package/@lm9opencode/ai-sdk-provider) calls LM9 OpenCode models from the
 [AI SDK](https://ai-sdk.dev). It sends each model's requests in that model's own API and returns what the request cost.
 
 ```bash
-npm install @opencode/ai-sdk-provider ai
+npm install @lm9opencode/ai-sdk-provider ai
 ```
 
 ```ts
-import { opencode } from "@opencode/ai-sdk-provider"
+import { lm9-opencode } from "@lm9opencode/ai-sdk-provider"
 import { generateText } from "ai"
 
 const { text } = await generateText({
-  model: opencode("kimi-k3"),
+  model: lm9-opencode("kimi-k3"),
   prompt: "Say hi",
 })
 ```
@@ -23,25 +23,25 @@ const { text } = await generateText({
 ## Authentication
 
 The provider reads a [personal API key](/console/api#personal-api-keys) or a
-[service account key](/console/api#service-accounts) from `OPENCODE_API_KEY`. To pass one yourself, create a provider
+[service account key](/console/api#service-accounts) from `LM9_OPENCODE_API_KEY`. To pass one yourself, create a provider
 with `createOpenCode`.
 
 ```ts
-import { createOpenCode } from "@opencode/ai-sdk-provider"
+import { createOpenCode } from "@lm9opencode/ai-sdk-provider"
 
-const opencode = createOpenCode({ apiKey: process.env.MY_OPENCODE_KEY })
+const lm9-opencode = createOpenCode({ apiKey: process.env.MY_OPENCODE_KEY })
 ```
 
 ## Models
 
-`opencode(model)` takes any model ID from the [model list](/console/api/models). The package calls Claude models
+`lm9-opencode(model)` takes any model ID from the [model list](/console/api/models). The package calls Claude models
 through Messages, GPT models through Responses, Gemini models through `generateContent`, and other models through Chat
 Completions, the same [endpoints](/console/api/inference#endpoints) you'd call yourself.
 
 ```ts
-opencode("glm-5.3")
-opencode("deepseek-v4.1-flash")
-opencode("claude-sonnet-5-5")
+lm9-opencode("glm-5.3")
+lm9-opencode("deepseek-v4.1-flash")
+lm9-opencode("claude-sonnet-5-5")
 ```
 
 Embedding, image and decision models have their own methods.
@@ -61,7 +61,7 @@ ID for each conversation: pass it as `sessionId`.
 await generateText({
   model: opencode.go("glm-5.3"),
   prompt: "Say hi",
-  providerOptions: { opencode: { sessionId: conversationID } },
+  providerOptions: { lm9-opencode: { sessionId: conversationID } },
 })
 ```
 
@@ -84,10 +84,10 @@ Every response carries what the request cost at `providerMetadata.opencode.usage
 [Inference API's cost](/console/api/inference#cost) in camelCase. A stream reports it when it finishes.
 
 ```ts
-const { providerMetadata } = await generateText({ model: opencode("kimi-k3"), prompt: "Say hi" })
+const { providerMetadata } = await generateText({ model: lm9-opencode("kimi-k3"), prompt: "Say hi" })
 
 providerMetadata?.opencode?.usage
 // { cost: 0.00041, listCost: 0.00041, billingSource: "balance", tokens: { input: 12, output: 24, ... } }
 ```
 
-`providerMetadata.opencode.requestId` is the ID OpenCode logged the request under. Include it when you contact support.
+`providerMetadata.opencode.requestId` is the ID LM9 OpenCode logged the request under. Include it when you contact support.

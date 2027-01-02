@@ -6,7 +6,7 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::thread;
 
-use opencode_pty::service::{CreatePipe, CreatePty, TerminalService};
+use lm9_opencode_pty::service::{CreatePipe, CreatePty, TerminalService};
 
 #[test]
 fn a_command_gets_no_descriptor_of_a_terminal() {

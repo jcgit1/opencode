@@ -148,7 +148,7 @@ Messages、Chat Completions、Responses、Embeddings、または画像生成の�
   "prompt_tokens": 1200,
   "completion_tokens": 300,
   "cost": 0.00412,
-  "opencode": {
+  "lm9-opencode": {
     "billing_source": "balance",
     "list_cost": 0.00412,
     "tokens": { "input": 1200, "output": 300, "reasoning": 120, "cache_read": 8000, "cache_write_5m": 0, "cache_write_1h": 0 }
@@ -161,7 +161,7 @@ Messages、Chat Completions、Responses、Embeddings、または画像生成の�
 | `cost`                    | 残高から請求される米ドル。無料モデルと、上限内の [Go](/console/go) の使用量では `0`。自分のプロバイダーキーを使う場合は、プロバイダーが独自に報告しない限り、プロバイダーが請求する額の見積もり。モデルに価格がない場合は含まれません。 |
 | `opencode.billing_source` | `free`、`balance`、`go`、`go-plus`、`byok`（自分のプロバイダーキー）。                                                     |
 | `opencode.list_cost`      | モデルの料金での米ドル。ピーク時間と長いコンテキストの料金を含みます。                                                    |
-| `opencode.estimated`      | `cost` が OpenCode の請求額ではなくモデルの料金に基づく見積もりである場合に `true`。自分のプロバイダーキーを使う場合にのみ設定されます。 |
+| `opencode.estimated`      | `cost` が LM9 OpenCode の請求額ではなくモデルの料金に基づく見積もりである場合に `true`。自分のプロバイダーキーを使う場合にのみ設定されます。 |
 | `opencode.allowance`      | Go のみ。そのリクエストが[使用量の上限](/console/go#usage-limits)にどれだけ計上されたか（プランの月間上限のドル額）。     |
 | `opencode.tokens`         | 請求対象になったトークン。`input` はキャッシュの読み取りと書き込みを除き、`output` は `reasoning` を含みます。            |
 

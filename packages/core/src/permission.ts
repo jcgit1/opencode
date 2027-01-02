@@ -1,11 +1,11 @@
 export * as Permission from "./permission.js"
 
-import { makeLocationNode } from "@opencode/util/effect/app-node"
-import { isRecord } from "@opencode/util/record"
+import { makeLocationNode } from "@lm9opencode/util/effect/app-node"
+import { isRecord } from "@lm9opencode/util/record"
 import path from "node:path"
 import { Context, Deferred, Effect, Exit, Layer, Option, Schema, Scope, Stream } from "effect"
-import { Permission } from "@opencode/schema/permission"
-import type { Tool } from "@opencode/schema/tool"
+import { Permission } from "@lm9opencode/schema/permission"
+import type { Tool } from "@lm9opencode/schema/tool"
 import { Bus } from "./bus.js"
 import { Config } from "./config.js"
 import { Environment } from "./environment/index.js"
@@ -29,7 +29,7 @@ import { PluginHooks } from "./plugin/hooks.js"
 export * as Policy from "./permission/policy.js"
 const PermissionEffect = Permission.Effect
 export { PermissionEffect as Effect }
-export { Rule, Ruleset } from "@opencode/schema/permission"
+export { Rule, Ruleset } from "@lm9opencode/schema/permission"
 const missingAgentPermissions: Permission.Ruleset = [{ action: "*", resource: "*", effect: "deny" }]
 
 export const ID = Permission.ID
@@ -76,13 +76,13 @@ export interface AskResult {
   readonly effect: Permission.Effect
 }
 
-export { Event } from "@opencode/schema/permission"
+export { Event } from "@lm9opencode/schema/permission"
 
 /**
  * Rules that settle a request which would otherwise ask, for work nobody is present to answer, such as a schedule's
  * check. A request they do not allow is denied. Configured denies still win, as they are evaluated first.
  */
-export const Unattended = Context.Reference<Permission.Ruleset | undefined>("@opencode/Permission/Unattended", {
+export const Unattended = Context.Reference<Permission.Ruleset | undefined>("@lm9opencode/Permission/Unattended", {
   defaultValue: () => undefined,
 })
 
@@ -204,7 +204,7 @@ export interface Interface {
   readonly nested: (call: Tool.CallID, parent: Tool.CallID) => Effect.Effect<void, never, Scope.Scope>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Permission") {}
+export class Service extends Context.Service<Service, Interface>()("@lm9opencode/Permission") {}
 
 interface Pending {
   readonly request: Request

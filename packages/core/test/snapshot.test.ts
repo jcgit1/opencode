@@ -3,14 +3,14 @@ import { describe, expect } from "bun:test"
 import fs from "fs/promises"
 import path from "path"
 import { Deferred, Effect, Fiber, Layer, Logger } from "effect"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Environment } from "@opencode/core/environment/index"
-import { Git } from "@opencode/core/git"
-import { Global } from "@opencode/util/global"
-import { Location } from "@opencode/core/location"
-import { AbsolutePath, RelativePath } from "@opencode/core/schema"
-import { Snapshot } from "@opencode/core/snapshot"
-import { Hash } from "@opencode/util/hash"
+import { AppNodeBuilder } from "@lm9opencode/core/effect/app-node-builder"
+import { Environment } from "@lm9opencode/core/environment/index"
+import { Git } from "@lm9opencode/core/git"
+import { Global } from "@lm9opencode/util/global"
+import { Location } from "@lm9opencode/core/location"
+import { AbsolutePath, RelativePath } from "@lm9opencode/core/schema"
+import { Snapshot } from "@lm9opencode/core/snapshot"
+import { Hash } from "@lm9opencode/util/hash"
 import { withTempDir } from "./fixture/tmpdir"
 import { testEffect } from "./lib/effect"
 
@@ -81,16 +81,16 @@ describe.concurrent("Snapshot", () => {
   )
 
   testEffect(Layer.empty).live(
-    "doesn't snapshot a home folder, or a folder that holds OpenCode's data, as a Git worktree",
+    "doesn't snapshot a home folder, or a folder that holds LM9 OpenCode's data, as a Git worktree",
     () =>
       withTempDir((tmp) =>
         Effect.gen(function* () {
           const home = path.join(tmp.path, "home")
           const data = path.join(tmp.path, "data")
           const plain = path.join(tmp.path, "plain")
-          // A project that holds the data folder, as a home folder holds ~/.local/share/opencode.
+          // A project that holds the data folder, as a home folder holds ~/.local/share/lm9-opencode.
           const holder = path.join(tmp.path, "holder")
-          const held = path.join(holder, ".local", "share", "opencode")
+          const held = path.join(holder, ".local", "share", "lm9-opencode")
           yield* Effect.promise(async () => {
             for (const directory of [home, plain, holder]) {
               await fs.mkdir(directory, { recursive: true })

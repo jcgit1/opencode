@@ -6,10 +6,10 @@ use std::rc::Rc;
 use std::sync::Arc;
 use std::time::Duration;
 
-use opencode_local::cli_config::{CliConfig, Info};
-use opencode_tui::app::Roots;
-use opencode_tui::features::links::testing;
-use opencode_tui::{Deps, Route, Tui};
+use lm9_opencode_local::cli_config::{CliConfig, Info};
+use lm9_opencode_tui::app::Roots;
+use lm9_opencode_tui::features::links::testing;
+use lm9_opencode_tui::{Deps, Route, Tui};
 use opentui::prelude::*;
 use opentui::testing::TestApp;
 use serde_json::{Value, json};
@@ -30,7 +30,7 @@ fn mount(app: &TestApp, info: Info, roots: Option<Roots>) -> Rc<Tui> {
         "/api/location/reload" => (204, Value::Null),
         _ => support::not_found(),
     });
-    opencode_tui::mount(
+    lm9_opencode_tui::mount(
         app,
         Deps { config: support::config(info), roots, route: Route::Home, ..support::deps(Arc::new(fake)) },
     )
@@ -140,10 +140,10 @@ fn copies_drop_nul() {
     let capture = testing::capture();
     let app = TestApp::new(80, 24);
     let tui = mount(&app, support::component_info(json!({})), None);
-    assert!(opencode_tui::features::selection::copy(&tui, "a\0b", "Copied to clipboard"));
+    assert!(lm9_opencode_tui::features::selection::copy(&tui, "a\0b", "Copied to clipboard"));
     assert_eq!(*capture.0.copied.borrow(), ["ab"]);
-    assert!(opencode_tui::features::selection::put_primary(app.app(), "a\0b"));
-    assert!(!opencode_tui::features::selection::put_primary(app.app(), "\0"));
+    assert!(lm9_opencode_tui::features::selection::put_primary(app.app(), "a\0b"));
+    assert!(!lm9_opencode_tui::features::selection::put_primary(app.app(), "\0"));
     assert_eq!(*capture.0.primary.borrow(), ["ab"]);
 }
 
@@ -265,7 +265,7 @@ fn toggles_write_cli_json_as_typescript_does_and_typescript_reads_them() {
         "{{\n  // my settings\n  \"keybinds\": {},\n  \"prompt\": {{ \"image_preview\": true }}\n}}\n",
         keybinds()
     );
-    let home = opencode_util::temp::tempdir().unwrap();
+    let home = lm9_opencode_util::temp::tempdir().unwrap();
     let paths = support::xdg_paths(home.path());
     std::fs::create_dir_all(&paths.config).unwrap();
     let file = paths.config.join("cli.json");
@@ -308,7 +308,7 @@ fn toggles_write_cli_json_as_typescript_does_and_typescript_reads_them() {
         assert_eq!(title(id).as_deref(), Some(expected), "{id}");
     }
 
-    let twin = opencode_util::temp::tempdir().unwrap();
+    let twin = lm9_opencode_util::temp::tempdir().unwrap();
     let twin_file = support::xdg_paths(twin.path()).config.join("cli.json");
     std::fs::create_dir_all(twin_file.parent().unwrap()).unwrap();
     std::fs::write(&twin_file, &original).unwrap();
@@ -332,7 +332,7 @@ fn toggles_write_cli_json_as_typescript_does_and_typescript_reads_them() {
 
 #[test]
 fn service_restart_only_registers_when_managed_and_reports_outcome() {
-    use opencode_api::transport::{BoxFuture, Request, Response, Transport};
+    use lm9_opencode_api::transport::{BoxFuture, Request, Response, Transport};
     use std::sync::atomic::{AtomicUsize, Ordering};
 
     struct Restart(AtomicUsize);
@@ -355,7 +355,7 @@ fn service_restart_only_registers_when_managed_and_reports_outcome() {
     let app = TestApp::new(100, 30);
     let calls = Arc::new(Restart(AtomicUsize::new(0)));
     let deps = Deps { route: Route::Home, ..support::deps(calls.clone()) };
-    let tui = opencode_tui::mount_with(&app, deps, opencode_tui::Args { managed: true, ..Default::default() });
+    let tui = lm9_opencode_tui::mount_with(&app, deps, lm9_opencode_tui::Args { managed: true, ..Default::default() });
     let cmd = tui.keymap.commands().into_iter().find(|c| c.id == "service.restart").unwrap();
     assert_eq!(
         (cmd.title.as_deref(), cmd.palette, cmd.slash.map(|s| s.name)),

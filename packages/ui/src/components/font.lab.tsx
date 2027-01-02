@@ -41,8 +41,8 @@ export const Basic = {
   render: () => (
     <div style={{ display: "grid", gap: "8px" }}>
       <mod.Font />
-      <div style={{ "font-family": "var(--font-family-sans)" }}>OpenCode Sans Sample</div>
-      <div style={{ "font-family": "var(--font-family-mono)" }}>OpenCode Mono Sample</div>
+      <div style={{ "font-family": "var(--font-family-sans)" }}>LM9 OpenCode Sans Sample</div>
+      <div style={{ "font-family": "var(--font-family-mono)" }}>LM9 OpenCode Mono Sample</div>
     </div>
   ),
 }

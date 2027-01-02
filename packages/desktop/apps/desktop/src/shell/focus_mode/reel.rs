@@ -1,15 +1,15 @@
 //! Single-line rolling `Drum` reel for Focus Mode.
 //!
-//! Mirrors the session timeline's rolling status/thought-heading motion (`opencode_ui::drum::Drum`,
-//! `opencode_ui::roll::{SLIDE, HEADING_STAGGER, WORD_PAD, EDGE_X}`, and
+//! Mirrors the session timeline's rolling status/thought-heading motion (`lm9_opencode_ui::drum::Drum`,
+//! `lm9_opencode_ui::roll::{SLIDE, HEADING_STAGGER, WORD_PAD, EDGE_X}`, and
 //! `session_view::working::shimmer`): only one calm line shows at a time, rolling vertically
 //! upward as each step, tool call, or response sentence replaces the previous one, and gliding
 //! smoothly to match its text width (strictly capped at the composer's width).
 
 use std::cell::Cell;
 
-use opencode_kit::model::{CollapsedCallStatus, CollapsedCallSummary, Message, Part, ToolPart, ToolStatus};
-use opencode_ui::drum;
+use lm9_opencode_kit::model::{CollapsedCallStatus, CollapsedCallSummary, Message, Part, ToolPart, ToolStatus};
+use lm9_opencode_ui::drum;
 use rune::{Tracked, Tx, WakeKey};
 use session_view::TimelineHost as _;
 use session_view::run_state::{LiveActivity, SessionRunState};
@@ -205,7 +205,7 @@ pub(super) fn on_prompt_sent(s: &mut App, tx: &mut Tx) {
     };
     reel.phase = ReelPhase::Live(ReelCue {
         tone: ReelTone::Active,
-        verb: opencode_i18n::t!("ui.sessionTurn.status.thinking").to_owned(),
+        verb: lm9_opencode_i18n::t!("ui.sessionTurn.status.thinking").to_owned(),
         ..ReelCue::default()
     });
     reel.sync_wake(tx);
@@ -304,7 +304,7 @@ fn poll_inner(s: &mut App, sid: &str, now: f64, tx: &mut Tx) -> bool {
                 ReelPhase::Live(c) => ReelPhase::Live(c.clone()),
                 _ => ReelPhase::Live(ReelCue {
                     tone: ReelTone::Active,
-                    verb: opencode_i18n::t!("ui.sessionTurn.status.thinking").to_owned(),
+                    verb: lm9_opencode_i18n::t!("ui.sessionTurn.status.thinking").to_owned(),
                     ..ReelCue::default()
                 }),
             },
@@ -418,7 +418,7 @@ fn extract_latest_cue(s: &App, sid: &str, from_msg: usize, busy: bool) -> Option
                 return Some(ReelCue {
                     tone: if still { ReelTone::Active } else { ReelTone::Done },
                     verb: if still {
-                        opencode_i18n::t!("ui.sessionTurn.status.thinking").to_owned()
+                        lm9_opencode_i18n::t!("ui.sessionTurn.status.thinking").to_owned()
                     } else {
                         "Thought".to_owned()
                     },
@@ -433,7 +433,7 @@ fn extract_latest_cue(s: &App, sid: &str, from_msg: usize, busy: bool) -> Option
     if live {
         Some(ReelCue {
             tone: ReelTone::Active,
-            verb: opencode_i18n::t!("session.timeline.status.working").to_owned(),
+            verb: lm9_opencode_i18n::t!("session.timeline.status.working").to_owned(),
             ..ReelCue::default()
         })
     } else {
@@ -444,7 +444,7 @@ fn extract_latest_cue(s: &App, sid: &str, from_msg: usize, busy: bool) -> Option
 fn turn_elapsed_badge(slice: &[Message], completed: Option<i64>) -> String {
     let Some(end) = completed else { return String::new() };
     let start = slice.iter().find_map(|m| match m {
-        Message::User { id, .. } => opencode_kit::model::user_created(id).filter(|&at| at > 0),
+        Message::User { id, .. } => lm9_opencode_kit::model::user_created(id).filter(|&at| at > 0),
         Message::Assistant(a) => (a.created > 0).then_some(a.created),
         _ => None,
     });

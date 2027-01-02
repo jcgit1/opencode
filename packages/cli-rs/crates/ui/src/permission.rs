@@ -150,7 +150,7 @@ pub fn presentation(
                 ..Presentation::default()
             }
         }
-        _ if action == "opencode_api" => {
+        _ if action == "lm9_opencode_api" => {
             let req = dict(metadata.get("input").unwrap_or(&Value::Null));
             let (method, url) = (text(&req, "method"), text(&req, "url"));
             let target = if !method.is_empty() && !url.is_empty() { format!("{method} {url}") } else { first };
@@ -164,7 +164,7 @@ pub fn presentation(
             .collect();
             Presentation {
                 icon: "%",
-                title: if target.is_empty() { "OpenCode API".to_owned() } else { format!("OpenCode API {target}") },
+                title: if target.is_empty() { "LM9 OpenCode API".to_owned() } else { format!("LM9 OpenCode API {target}") },
                 lines,
                 ..Presentation::default()
             }

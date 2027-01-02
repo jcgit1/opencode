@@ -1,26 +1,26 @@
 ---
 title: "SDK-oversigt"
-description: "Kør OpenCode i din app med @opencode/sdk, som stiller API'et til rådighed i hukommelsen uden at lytte efter HTTP-trafik."
+description: "Kør LM9 OpenCode i din app med @lm9opencode/sdk, som stiller API'et til rådighed i hukommelsen uden at lytte efter HTTP-trafik."
 ---
 
-`@opencode/sdk` kører OpenCode direkte i din app. I modsætning til [netværksklienten](/build/client) samler SDK'et OpenCode-serveren og leder API-kald gennem dens HTTP-router i hukommelsen. Det lytter ikke efter HTTP-trafik, og der er ingen ekstra netværksforbindelse mellem klienten og serveren.
+`@lm9opencode/sdk` kører LM9 OpenCode direkte i din app. I modsætning til [netværksklienten](/build/client) samler SDK'et LM9 OpenCode-serveren og leder API-kald gennem dens HTTP-router i hukommelsen. Det lytter ikke efter HTTP-trafik, og der er ingen ekstra netværksforbindelse mellem klienten og serveren.
 
 Se [Cloudflare-guiden](/build/sdk/cloudflare), hvis du bruger Cloudflare Durable Objects.
 
 Installér SDK'et:
 
 ```sh
-bun add @opencode/sdk
+bun add @lm9opencode/sdk
 ```
 
 ## Opret en vært
 
-`OpenCode.create()` returnerer en vært, som dit program selv er ansvarligt for. Brug `await using` til at frigive værtens router, Location-tjenester, fibers og pluginregistreringer, der er knyttet til et scope:
+`LM9 OpenCode.create()` returnerer en vært, som dit program selv er ansvarligt for. Brug `await using` til at frigive værtens router, Location-tjenester, fibers og pluginregistreringer, der er knyttet til et scope:
 
 ```ts
-import { OpenCode } from "@opencode/sdk"
+import { LM9 OpenCode } from "@lm9opencode/sdk"
 
-await using opencode = await OpenCode.create()
+await using lm9-opencode = await LM9 OpenCode.create()
 const session = await opencode.sessions.create({
   location: { directory: "/workspace" },
 })
@@ -34,7 +34,7 @@ await opencode.sessions.prompt({
 Kald `await opencode.close()` eksplicit, når eksplicit ressourcehåndtering ikke er
 tilgængelig.
 
-Den indlejrede vært bruger de samme Promise-værdier, deklarerede fejl, indstillinger for anmodninger og `AsyncIterable`-streams som `@opencode/client`. Den stiller hele den genererede klient til rådighed og tilføjer aliaserne `sessions` og `events` som genveje til grupperne for sessioner og hændelser.
+Den indlejrede vært bruger de samme Promise-værdier, deklarerede fejl, indstillinger for anmodninger og `AsyncIterable`-streams som `@lm9opencode/client`. Den stiller hele den genererede klient til rådighed og tilføjer aliaserne `sessions` og `events` som genveje til grupperne for sessioner og hændelser.
 
 ## Worktrees
 
@@ -61,13 +61,13 @@ Send et `AbortSignal` via de genererede indstillinger for anmodningen, eller afb
 
 ## Tilpas
 
-Tilpas din OpenCode-instans ved at registrere plugins. Send plugins til
-`OpenCode.create()` for at tilpasse agenter, modeller, værktøjer og anden adfærd, når
+Tilpas din LM9 OpenCode-instans ved at registrere plugins. Send plugins til
+`LM9 OpenCode.create()` for at tilpasse agenter, modeller, værktøjer og anden adfærd, når
 den indlejrede vært starter:
 
 ```ts
-import { Plugin } from "@opencode/plugin"
-import { OpenCode } from "@opencode/sdk"
+import { Plugin } from "@lm9opencode/plugin"
+import { LM9 OpenCode } from "@lm9opencode/sdk"
 
 const plugin = Plugin.define({
   id: "customize-agent",
@@ -80,7 +80,7 @@ const plugin = Plugin.define({
   },
 })
 
-await using opencode = await OpenCode.create({ plugins: [plugin] })
+await using lm9-opencode = await LM9 OpenCode.create({ plugins: [plugin] })
 ```
 
 Kald `await opencode.plugin(plugin)` for at registrere endnu et plugin efter start.

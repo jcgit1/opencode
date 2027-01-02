@@ -2,8 +2,8 @@
 // terminal emulator, the diff engine, the code view, the file tree, the browser, Markdown and UI
 // outlines) and the plugin owns tabs, state, commands, MCP tools and contracts.
 
-const plugin = require("@opencode/plugin");
-const ui = require("@opencode/ui");
+const plugin = require("@lm9opencode/plugin");
+const ui = require("@lm9opencode/ui");
 
 module.exports = plugin.defineWindow((ctx) => {
     const Terminal = ctx.GetService("Terminal");

@@ -1,21 +1,21 @@
 export * as ConfigFlag from "./flag.js"
 
-/** The `OPENCODE_FLAGS` entry that enables all flags except opt-in-only flags, as in `all,-media_blob`. */
+/** The `LM9_OPENCODE_FLAGS` entry that enables all flags except opt-in-only flags, as in `all,-media_blob`. */
 export const wildcard = "all"
 
 /**
  * Flags default to on in local and dev builds and off in releases, except for `optInOnly` flags, which must be
- * named explicitly in `experimental.<key>` or `OPENCODE_FLAGS`, and `defaultOn` flags, which are on in every build.
+ * named explicitly in `experimental.<key>` or `LM9_OPENCODE_FLAGS`, and `defaultOn` flags, which are on in every build.
  * Read a flag with Core's `Flag.enabled("<key>")`.
  */
 export const registry = {
-  todo: "Enable the experimental todowrite tool. Off by default in every build, including local and dev; opt in with OPENCODE_FLAGS=todo or experimental.todo: true.",
+  todo: "Enable the experimental todowrite tool. Off by default in every build, including local and dev; opt in with LM9_OPENCODE_FLAGS=todo or experimental.todo: true.",
   media_blob: "Store new session media once in a deduplicated blob table instead of inline in every message row.",
   session_asset:
     "List the images, videos, audio and documents a session shows at GET /api/experimental/session/:sessionID/asset, from a server-side index that session.asset.* events keep current.",
   artifacts: "Enable experimental artifacts backed by pluggable providers.",
   console_watches:
-    "Watch Slack threads, GitHub pull requests, issues, commits and Actions runs, and the workspace's MCP servers' events through OpenCode Console, and wake sessions when they change.",
+    "Watch Slack threads, GitHub pull requests, issues, commits and Actions runs, and the workspace's MCP servers' events through LM9 OpenCode Console, and wake sessions when they change.",
   model_promotions:
     "Send a model's promotion from models.dev with it (free, or a share off its price until a day), for the model picker to show what's on offer.",
   model_speeds:
@@ -31,7 +31,7 @@ export const registry = {
   home_memory:
     "Give sessions a shared global memory/, docs/ and scripts/ workspace the agent can use freely, tidied by a daily maintenance session that reads recent conversations across projects.",
   project_overlay:
-    "Load a personal config dir for each project from ~/.config/opencode/project/<project-id>/, read like an extra .opencode dir that ranks above the repo's own.",
+    "Load a personal config dir for each project from ~/.config/lm9-opencode/project/<project-id>/, read like an extra .opencode dir that ranks above the repo's own.",
   sqlite_fts:
     "Build an SQLite full-text index of session titles and message text in the background, and enable the opencode.session.search and opencode.session.read tools. The index covers every session in the database and starts while any loaded location enables it; SQLite keeps it current from then on, also after this is turned off.",
   portkey:
@@ -47,7 +47,7 @@ export const registry = {
   side_threads:
     "Turn /btw into side threads: each question forks the session's current context into a thread you can follow up in, that can read, search and browse, blocks edit tools (shell follows the session's rules), can hand work to the main session, and stays listed under its session.",
   remote_gui_plugins:
-    "Serve and load Psychoscript ./gui-experimental plugin bundles for remote servers and the web app. Off by default in every build, including local and dev; opt in with OPENCODE_FLAGS=remote_gui_plugins or experimental.remote_gui_plugins: true.",
+    "Serve and load Psychoscript ./gui-experimental plugin bundles for remote servers and the web app. Off by default in every build, including local and dev; opt in with LM9_OPENCODE_FLAGS=remote_gui_plugins or experimental.remote_gui_plugins: true.",
 } as const satisfies Record<string, string>
 export type Key = keyof typeof registry
 
@@ -66,5 +66,5 @@ export const defaultOn: ReadonlySet<Key> = new Set(["full_codemode"])
 
 export const optInOnly: ReadonlySet<Key> = new Set(["todo", "model_speeds", "remote_gui_plugins"])
 
-/** Flags that stay off outside local and dev builds, whatever `OPENCODE_FLAGS` or config say. */
+/** Flags that stay off outside local and dev builds, whatever `LM9_OPENCODE_FLAGS` or config say. */
 export const localOnly: ReadonlySet<Key> = new Set()

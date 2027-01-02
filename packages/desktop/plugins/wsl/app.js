@@ -5,7 +5,7 @@
 // `wsl` contract. A window asks with `request`, which returns a call id; the call's outcome
 // shows in the contract's `results` once it settles.
 
-const plugin = require("@opencode/plugin");
+const plugin = require("@lm9opencode/plugin");
 const machine = require("./machine");
 const runtime = require("./runtime");
 const service = require("./service");

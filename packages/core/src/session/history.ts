@@ -1,10 +1,10 @@
 import { and, asc, between, desc, eq, gt, gte, inArray, lt, or, sql } from "drizzle-orm"
-import { Message } from "@opencode/ai/effect"
+import { Message } from "@lm9opencode/ai/effect"
 import { Context, Effect, Exit, Option, Schema, SchemaGetter } from "effect"
-import type { Credential } from "@opencode/schema/credential"
-import type { Model } from "@opencode/schema/model"
-import { SessionLegacy } from "@opencode/schema/session-legacy"
-import { isRecord } from "@opencode/util/record"
+import type { Credential } from "@lm9opencode/schema/credential"
+import type { Model } from "@lm9opencode/schema/model"
+import { SessionLegacy } from "@lm9opencode/schema/session-legacy"
+import { isRecord } from "@lm9opencode/util/record"
 import { Database } from "../database/database.js"
 import { DatabaseBatch } from "../database/batch.js"
 import { EffectDrizzleSqlite } from "../database/drizzle.js"
@@ -49,7 +49,7 @@ export const isNativeCompaction = (
   message.type === "compaction" && message.status === "completed" && message.native?.messages !== undefined
 
 /**
- * A native compaction's window: canonical AI messages, stored as JSON. Windows stored before `@opencode/ai` named
+ * A native compaction's window: canonical AI messages, stored as JSON. Windows stored before `@lm9opencode/ai` named
  * provider metadata `native` keep it as `providerMetadata`, so it moves before decoding; stored rows stay as written.
  */
 export const NativeWindow = Schema.Unknown.pipe(
@@ -653,7 +653,7 @@ export const firstUserMessage = Effect.fn("SessionHistory.firstUserMessage")(fun
 export const CACHE_LIMIT = 64 * 1024 * 1024
 
 /** Overrides {@link CACHE_LIMIT} for the current fiber, primarily so tests can exercise eviction with small rows. */
-export const CacheLimit = Context.Reference<number>("@opencode/SessionHistory/CacheLimit", {
+export const CacheLimit = Context.Reference<number>("@lm9opencode/SessionHistory/CacheLimit", {
   defaultValue: () => CACHE_LIMIT,
 })
 

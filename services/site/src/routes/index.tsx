@@ -217,7 +217,7 @@ export default function Home() {
       <JsonLd data={websiteData(tag(language.locale()))} />
       <JsonLd
         data={softwareData({
-          name: "OpenCode",
+          name: "LM9 OpenCode",
           description: description(),
           path: language.route("/"),
           image: ogImage("/").src,
@@ -842,7 +842,7 @@ function AgentIcon() {
 
 // For the agent action above the carousel: the Terminal section of the download page's Markdown lists every
 // install command.
-const agentPrompt = `Install the OpenCode terminal app on this machine. Follow the Download section of https://opencode.ai/terminal.md and pick the method that fits this system (for example \`${installs[0].command}\`), then run \`opencode --version\` to check that it works.`
+const agentPrompt = `Install the LM9 OpenCode terminal app on this machine. Follow the Download section of https://opencode.ai/terminal.md and pick the method that fits this system (for example \`${installs[0].command}\`), then run \`lm9-opencode --version\` to check that it works.`
 
 function CopyIcon() {
   return (
@@ -979,7 +979,7 @@ function GetStarted() {
   // On a phone or tablet the lead links only "OpenCode Go"; the other phrases stay plain words (no
   // link to tab to or announce), decided from the request's platform so the server renders it.
   const leadPhrases = () =>
-    isMobile(platform()) ? content().phrases.filter((phrase) => phrase.text === "OpenCode Go") : content().phrases
+    isMobile(platform()) ? content().phrases.filter((phrase) => phrase.text === "LM9 OpenCode Go") : content().phrases
   const [copied, setCopied] = createSignal(false)
   let timer: ReturnType<typeof setTimeout> | undefined
   onCleanup(() => clearTimeout(timer))
@@ -1043,9 +1043,9 @@ function GetStarted() {
                       </Match>
                       <Match when={index() === 2}>
                         <a href={content().links.go} data-slot="more">
-                          OpenCode Go
-                          <ChevronRight />
-                        </a>
+                          
+                          LM9 OpenCode Go
+                                        </a>
                       </Match>
                     </Switch>
                   </div>
@@ -1093,7 +1093,7 @@ function GetStarted() {
             </li>
             <li>
               <a href={content().links.go}>
-                <span data-slot="rung">OpenCode Go</span>
+                <span data-slot="rung">LM9 OpenCode Go</span>
                 <span data-slot="detail">{i18n.t("home.getStarted.goDetail")}</span>
                 <span data-slot="price">$10 / $40</span>
                 <ChevronRight />
@@ -1133,13 +1133,13 @@ function GetStarted() {
                     {installs[0].command}
                   </span>
                   {"\n"}
-                  <span data-slot="input">opencode</span>
+                  <span data-slot="input">lm9-opencode</span>
                   {"\n"}
                   <span data-slot="input">/models</span>
                   {"\n\n"}
                   <span data-slot="output">Select model</span>
                   {"\n"}
-                  <span data-slot="output">OpenCode</span>
+                  <span data-slot="output">LM9 OpenCode</span>
                   <For each={content().freeModels}>
                     {(model, index) => (
                       <>

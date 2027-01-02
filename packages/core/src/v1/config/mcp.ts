@@ -1,6 +1,6 @@
 export * as ConfigMCPV1 from "./mcp.js"
 
-import { ConfigMCP } from "@opencode/schema/config/mcp"
+import { ConfigMCP } from "@lm9opencode/schema/config/mcp"
 import { Schema } from "effect"
 import { PositiveInt } from "../../schema.js"
 

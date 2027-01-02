@@ -6,7 +6,7 @@ import { stage, stageAccount } from "./stage"
 // packages/data/server/src/schedule.ts, which maps the daily one to a history run.
 export default defineConfig(({ mode }) => {
   const current = stage(mode)
-  const name = `opencode-data-sync-${current}`
+  const name = `lm9-opencode-data-sync-${current}`
   return {
     // Anomaly
     accountId: stageAccount(current),

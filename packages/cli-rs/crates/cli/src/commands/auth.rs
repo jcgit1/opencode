@@ -10,9 +10,9 @@ use std::sync::mpsc::{RecvTimeoutError, sync_channel};
 use std::time::Duration;
 
 use indexmap::IndexMap;
-use opencode_api::client::Client;
-use opencode_api::error::Error as ApiError;
-use opencode_api::generated::{
+use lm9_opencode_api::client::Client;
+use lm9_opencode_api::error::Error as ApiError;
+use lm9_opencode_api::generated::{
     ConnectionInfo, CredentialActivateInput, CredentialCreateInput, CredentialRemoveInput, CredentialValue,
     ExperimentalIntegrationWellknownAddInput, FormAnswer, FormField, FormValue, FormWhen, FormWhenOp, FormWhenValue,
     IntegrationAttemptMode, IntegrationAttemptStatus, IntegrationCommandAttemptStatus, IntegrationCommandCancelInput,
@@ -21,10 +21,10 @@ use opencode_api::generated::{
     IntegrationOAuthMethod, IntegrationOauthCancelInput, IntegrationOauthCompleteInput, IntegrationOauthConnectInput,
     IntegrationOauthStatusInput, LocationQueryInput, SessionMessageShellExit,
 };
-use opencode_api::js::{UrlError, number_to_string, parse_number, parse_url};
-use opencode_local::paths::Paths;
-use opencode_tui_ui::form;
-use opencode_util::{bail, err, error};
+use lm9_opencode_api::js::{UrlError, number_to_string, parse_number, parse_url};
+use lm9_opencode_local::paths::Paths;
+use lm9_opencode_tui_ui::form;
+use lm9_opencode_util::{bail, err, error};
 use serde_json::{Value, json};
 
 use super::Context;
@@ -53,7 +53,7 @@ fn caught(result: error::Result<()>) -> error::Result<()> {
     if error.is::<Exit>() {
         return Err(error);
     }
-    eprintln!("{}", opencode_tui_ui::terminal_text(&error_message(&error)));
+    eprintln!("{}", lm9_opencode_tui_ui::terminal_text(&error_message(&error)));
     Err(Exit(1).into())
 }
 
@@ -90,8 +90,8 @@ pub(super) fn require_interactive(message: &str) -> error::Result<()> {
 /// Waits up to 500 ms for an immediate opener failure (such as a headless `xdg-open`); a child still running
 /// after that counts as opened and is reaped on the background thread.
 fn open_url(url: &str) -> bool {
-    let Ok(target) = opencode_tui_ui::open::web_url(url) else { return false };
-    run_opener(opencode_tui_ui::open::command(&target))
+    let Ok(target) = lm9_opencode_tui_ui::open::web_url(url) else { return false };
+    run_opener(lm9_opencode_tui_ui::open::command(&target))
 }
 
 fn run_opener(mut command: Command) -> bool {
@@ -137,7 +137,7 @@ pub(super) fn location() -> error::Result<Option<LocationQueryInput>> {
     Ok(Some(here()?))
 }
 
-/// `loadIntegrations`: waits for the plugins that add integrations, then the integrations, OpenCode Go first.
+/// `loadIntegrations`: waits for the plugins that add integrations, then the integrations, LM9 OpenCode Go first.
 pub(super) fn load_integrations(server: &Server) -> error::Result<Vec<IntegrationInfo>> {
     let location = location()?;
     let mut integrations = server.run(async {
@@ -146,7 +146,7 @@ pub(super) fn load_integrations(server: &Server) -> error::Result<Vec<Integratio
         let list = server.client().integration_list(&IntegrationListInput { location }).await?;
         Ok::<_, error::Error>(list.data)
     })?;
-    integrations.sort_by_key(|integration| integration.id.as_str() != "opencode-go");
+    integrations.sort_by_key(|integration| integration.id.as_str() != "lm9-opencode-go");
     Ok(integrations)
 }
 
@@ -167,7 +167,7 @@ fn list(context: &Context, args: &AuthListArgs) -> error::Result<()> {
             .collect();
         return print(&pretty(&Value::Array(items))?);
     }
-    print(&opencode_tui_ui::terminal_text(&(format_connections(&integrations) + "\n")))
+    print(&lm9_opencode_tui_ui::terminal_text(&(format_connections(&integrations) + "\n")))
 }
 
 fn format_connections(integrations: &[IntegrationInfo]) -> String {
@@ -613,7 +613,7 @@ fn credentials(integration: &IntegrationInfo) -> Vec<(&str, &str)> {
         .collect()
 }
 
-const ALIASES: [(&str, &str); 3] = [("console", "opencode"), ("zen", "opencode"), ("go", "opencode")];
+const ALIASES: [(&str, &str); 3] = [("console", "lm9-opencode"), ("zen", "lm9-opencode"), ("go", "lm9-opencode")];
 
 /// `resolveIntegration`: by ID (without trailing slashes), else by a unique name ignoring case, else by alias.
 pub(super) fn resolve_integration<'a>(
@@ -650,9 +650,9 @@ pub(super) fn resolve_integration<'a>(
 
 // Picker order under “Popular”.
 const PRIORITY: [&str; 8] =
-    ["opencode", "opencode-go", "google-ai-plan", "openai", "anthropic", "claude-agent", "github-copilot", "google"];
+    ["lm9-opencode", "lm9-opencode-go", "google-ai-plan", "openai", "anthropic", "claude-agent", "github-copilot", "google"];
 const CATEGORIES: [&str; 3] = ["Popular", "MCP", "Services"];
-const KEYWORDS: [(&str, &[&str]); 1] = [("opencode", &["console", "go", "zen", "plus", "account"])];
+const KEYWORDS: [(&str, &[&str]); 1] = [("lm9-opencode", &["console", "go", "zen", "plus", "account"])];
 
 fn login(context: &Context, args: &AuthLoginArgs) -> error::Result<()> {
     if args.target.is_none() {
@@ -723,7 +723,7 @@ fn is_web_url(target: &str) -> error::Result<bool> {
     }
 }
 
-// OpenCode Go connects through OpenCode, so it's only offered to people who already saved a Go key.
+// LM9 OpenCode Go connects through LM9 OpenCode, so it's only offered to people who already saved a Go key.
 fn login_choices(integrations: &[IntegrationInfo]) -> Vec<IntegrationChoice> {
     let category_rank = |integration: &IntegrationInfo| {
         let category = integration_category(integration);
@@ -736,7 +736,7 @@ fn login_choices(integrations: &[IntegrationInfo]) -> Vec<IntegrationChoice> {
         .iter()
         .filter(|integration| !connect_methods(integration).is_empty())
         .filter(|integration| {
-            integration.id.as_str() != "opencode-go"
+            integration.id.as_str() != "lm9-opencode-go"
                 || integration.connections.iter().any(|connection| matches!(connection, ConnectionInfo::Credential(_)))
         })
         .collect();
@@ -876,7 +876,7 @@ fn key_login(
     label: Option<&str>,
     answer: Option<FormAnswer>,
 ) -> error::Result<()> {
-    if integration.id.as_str() == "opencode" {
+    if integration.id.as_str() == "lm9-opencode" {
         prompt::log::info(
             "Create an API key at https://opencode.ai/console. For interactive use, choose OpenCode account instead.",
         );
@@ -1513,7 +1513,7 @@ fn validate_text(field: &FormField, value: &str) -> Option<String> {
     {
         return Some("Invalid format".to_owned());
     }
-    use opencode_api::generated::FormStringFieldFormat as Format;
+    use lm9_opencode_api::generated::FormStringFieldFormat as Format;
     match &field.format {
         Some(Format::Uri) => match parse_url(value) {
             Err(error @ UrlError::NonAsciiHost(_)) => Some(error.to_string()),
@@ -1603,7 +1603,7 @@ fn matches_integration(search: &str, choice: &IntegrationChoice) -> bool {
 /// label, ID, category, or keywords. Enter on an empty match asks again.
 pub(super) fn select_integration(choices: Vec<IntegrationChoice>, kind: &str) -> error::Result<String> {
     // `render_picker` draws the labels and hints itself, so they lose their control characters here.
-    let clean = |text: &str| opencode_tui_ui::terminal_text(text).into_owned();
+    let clean = |text: &str| lm9_opencode_tui_ui::terminal_text(text).into_owned();
     let options = choices
         .into_iter()
         .map(|choice| IntegrationChoice {
@@ -1712,8 +1712,8 @@ mod tests {
 
     #[test]
     fn uri_fields_reject_non_ascii_hosts() {
-        let field = FormField::String(opencode_api::generated::FormStringField {
-            format: Some(opencode_api::generated::FormStringFieldFormat::Uri),
+        let field = FormField::String(lm9_opencode_api::generated::FormStringField {
+            format: Some(lm9_opencode_api::generated::FormStringFieldFormat::Uri),
             ..Default::default()
         });
         let host = ": a host name must be ASCII; write an international name in its punycode (xn--) form";
@@ -1830,16 +1830,16 @@ mod tests {
             integration("google-ai-plan", "Google AI Ultra plan", None, ""),
             integration("linear", "Linear", Some(r#"{"source":"mcp"}"#), ""),
             integration("github", "GitHub", Some(r#"{"source":"mcp"}"#), ""),
-            integration("opencode", "OpenCode", None, ""),
-            integration("opencode-go", "OpenCode Go", None, go),
+            integration("lm9-opencode", "LM9 OpenCode", None, ""),
+            integration("lm9-opencode-go", "LM9 OpenCode Go", None, go),
         ]);
         let actual: Vec<(&str, &str, bool)> =
             choices.iter().map(|choice| (choice.value.as_str(), choice.category, choice.connected)).collect();
         assert_eq!(
             actual,
             [
-                ("opencode", "Popular", false),
-                ("opencode-go", "Popular", true),
+                ("lm9-opencode", "Popular", false),
+                ("lm9-opencode-go", "Popular", true),
                 ("google-ai-plan", "Popular", false),
                 ("openai", "Popular", false),
                 ("anthropic", "Popular", false),
@@ -1861,28 +1861,28 @@ mod tests {
     fn login_choices_hide_opencode_go_until_a_go_key_is_saved() {
         let values = |connection: &str| -> Vec<String> {
             login_choices(&[
-                integration("opencode", "OpenCode", None, ""),
-                integration("opencode-go", "OpenCode Go", None, connection),
+                integration("lm9-opencode", "LM9 OpenCode", None, ""),
+                integration("lm9-opencode-go", "LM9 OpenCode Go", None, connection),
             ])
             .into_iter()
             .map(|choice| choice.value)
             .collect()
         };
-        assert_eq!(values(r#"{"type":"env","name":"OPENCODE_API_KEY"}"#), ["opencode"]);
+        assert_eq!(values(r#"{"type":"env","name":"LM9_OPENCODE_API_KEY"}"#), ["lm9-opencode"]);
         assert_eq!(
             values(r#"{"type":"credential","id":"go","label":"Go","method":"key"}"#),
-            ["opencode", "opencode-go"]
+            ["lm9-opencode", "lm9-opencode-go"]
         );
     }
 
     #[test]
     fn resolves_opencode_aliases_without_overriding_exact_matches() {
         let mut list =
-            vec![integration("opencode", "OpenCode", None, ""), integration("opencode-go", "OpenCode Go", None, "")];
+            vec![integration("lm9-opencode", "LM9 OpenCode", None, ""), integration("lm9-opencode-go", "LM9 OpenCode Go", None, "")];
         for target in ["console", "zen", "go", "Console"] {
-            assert_eq!(resolve_integration(&list, target).unwrap().id.as_str(), "opencode");
+            assert_eq!(resolve_integration(&list, target).unwrap().id.as_str(), "lm9-opencode");
         }
-        assert_eq!(resolve_integration(&list, "opencode-go").unwrap().id.as_str(), "opencode-go");
+        assert_eq!(resolve_integration(&list, "lm9-opencode-go").unwrap().id.as_str(), "lm9-opencode-go");
         list.push(integration("mcp_console", "console", Some(r#"{"source":"mcp"}"#), ""));
         assert_eq!(resolve_integration(&list, "console").unwrap().id.as_str(), "mcp_console");
     }
@@ -1891,8 +1891,8 @@ mod tests {
     fn formats_connections_and_connected_labels() {
         let long = "a".repeat(30);
         let oc = integration(
-            "opencode",
-            "OpenCode",
+            "lm9-opencode",
+            "LM9 OpenCode",
             None,
             &format!(
                 r#"{{"type":"credential","id":"c1","label":"Acme","method":"oauth"}},{{"type":"credential","id":"c2","label":"{long}","method":"oauth","status":{{"status":"needs_auth","message":"Session expired"}}}},{{"type":"env","name":"OC_KEY","status":{{"status":"needs_auth","message":""}}}}"#
@@ -1906,12 +1906,12 @@ mod tests {
         );
         let out = format_connections(&[oc.clone(), single.clone()]);
         let lines: Vec<&str> = out.split('\n').collect();
-        assert_eq!(lines[0], format!("OpenCode   {}stored (active)", pad_end("Acme", 32)));
-        assert_eq!(lines[1], format!("OpenCode   {long}  stored (re-auth required: Session expired)"));
-        assert_eq!(lines[2], format!("OpenCode   {}environment (re-auth required)", pad_end("OC_KEY", 32)));
+        assert_eq!(lines[0], format!("LM9 OpenCode   {}stored (active)", pad_end("Acme", 32)));
+        assert_eq!(lines[1], format!("LM9 OpenCode   {long}  stored (re-auth required: Session expired)"));
+        assert_eq!(lines[2], format!("LM9 OpenCode   {}environment (re-auth required)", pad_end("OC_KEY", 32)));
         assert_eq!(lines[3], format!("Anthropic  {}stored", pad_end("Anthropic", 32)));
         assert_eq!(format_connections(&[]), "No authenticated integrations");
-        assert_eq!(format_connected("OpenCode", Some(&oc)), "Connected to OpenCode (Acme)");
+        assert_eq!(format_connected("LM9 OpenCode", Some(&oc)), "Connected to LM9 OpenCode (Acme)");
         assert_eq!(format_connected("Anthropic", Some(&single)), "Connected to Anthropic");
         let default = integration("x", "X", None, r#"{"type":"credential","id":"c","label":"default","method":"key"}"#);
         assert_eq!(format_connected("X", Some(&default)), "Connected to X");
@@ -1921,7 +1921,7 @@ mod tests {
     #[test]
     fn open_url_rejects_invalid_urls_and_failed_openers() {
         assert!(!open_url("not-a-browser-url"));
-        assert!(!run_opener(Command::new("opencode-nonexistent-opener")));
+        assert!(!run_opener(Command::new("lm9-opencode-nonexistent-opener")));
         #[cfg(unix)]
         {
             assert!(run_opener(Command::new("true")));

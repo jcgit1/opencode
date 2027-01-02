@@ -2,8 +2,8 @@
 
 use std::ops::Range;
 
-use opencode_kit::client::Request;
-use opencode_kit::model::{Inbox, InboxItem, ModelRef, ToolStatus, Transcript};
+use lm9_opencode_kit::client::Request;
+use lm9_opencode_kit::model::{Inbox, InboxItem, ModelRef, ToolStatus, Transcript};
 use rune::{El, SelectionChange, TextHighlight, Tx};
 use rune_knobs::Knobs;
 
@@ -115,7 +115,7 @@ pub trait TimelineHost: Sized + 'static {
         let Some(raw) = tools::raw_output(self, session, id) else { return };
         #[cfg(not(target_arch = "wasm32"))]
         {
-            let options = rune::FileDialogOptions { title: opencode_i18n::t!("rune.scale.save").into(), file_name: Some("output.txt".into()), ..Default::default() };
+            let options = rune::FileDialogOptions { title: lm9_opencode_i18n::t!("rune.scale.save").into(), file_name: Some("output.txt".into()), ..Default::default() };
             tx.save_file(options, move |s: &mut Self, answer, _| match answer {
                 Ok(Some(path)) => {
                     let report = s.output_save_reporter();
@@ -132,7 +132,7 @@ pub trait TimelineHost: Sized + 'static {
         #[cfg(target_arch = "wasm32")]
         {
             let _ = tx;
-            if let Err(e) = opencode_kit::client::save_download("output.txt", &raw) { self.output_save_failed(e); }
+            if let Err(e) = lm9_opencode_kit::client::save_download("output.txt", &raw) { self.output_save_failed(e); }
         }
     }
 
@@ -142,7 +142,7 @@ pub trait TimelineHost: Sized + 'static {
         None
     }
     /// Hosts with a local outbox can exclude undelivered bubbles from run status.
-    fn timeline_busy(&self, transcript: &opencode_kit::model::Transcript) -> bool { transcript.busy() }
+    fn timeline_busy(&self, transcript: &lm9_opencode_kit::model::Transcript) -> bool { transcript.busy() }
 
     fn is_session_live(&self, session: &str) -> bool {
         Self::with_transcript(self, session, Transcript::busy).unwrap_or(false)
@@ -268,13 +268,13 @@ pub trait TimelineHost: Sized + 'static {
 
     fn fold_user_messages(&self) -> bool { true }
     /// A sent prompt shows its quotes and comments inline in its bubble (`user_quotes`) in every
-    /// build (`packages/session-ui/src/message/message-content.tsx`, `opencode#66823`).
+    /// build (`packages/session-ui/src/message/message-content.tsx`, `lm9-opencode#66823`).
     fn inline_quotes(&self) -> bool {
         true
     }
     /// Desktop supplies contextual actions and resolves media on the session's own machine.
     fn reply_link_menu(&mut self, _url: &str, _press: rune::PointerPress, _tx: &mut Tx) -> bool { false }
-    /// Settings › Experimental › Media in the timeline (`general.transcriptMedia`, `opencode#68464`).
+    /// Settings › Experimental › Media in the timeline (`general.transcriptMedia`, `lm9-opencode#68464`).
     fn transcript_media(&self) -> bool { false }
     fn sources_enabled(&self) -> bool { self.knobs().get(&crate::knobs::SOURCES_ENABLED) > 0.5 }
     fn reply_video_source(&self, _session: &str, _url: &str) -> Option<String> { None }
@@ -316,8 +316,8 @@ pub trait TimelineHost: Sized + 'static {
     fn shell_output(&self, _shell: &str) -> Option<&str> { None }
     /// Changes whenever any [`TimelineHost::shell_output`] does, so the rows showing them build again.
     fn shell_output_version(&self) -> u64 { 0 }
-    /// Live background [`opencode_kit::model::JobInfo`] for `job_id`, when still running.
-    fn running_job(&self, _job_id: &str) -> Option<opencode_kit::model::JobInfo> { None }
+    /// Live background [`lm9_opencode_kit::model::JobInfo`] for `job_id`, when still running.
+    fn running_job(&self, _job_id: &str) -> Option<lm9_opencode_kit::model::JobInfo> { None }
     fn reply_link_help(_url: &str) -> Option<String> {
         None
     }
@@ -365,7 +365,7 @@ pub trait TimelineHost: Sized + 'static {
         }
     }
     /// If switching from `previous` to `model` is a speed change on the same base model, returns
-    /// `Some(Some(speed_id))` for a named speed or `Some(None)` for standard speed (`opencode#69456`).
+    /// `Some(Some(speed_id))` for a named speed or `Some(None)` for standard speed (`lm9-opencode#69456`).
     fn model_speed_switch(&self, _model: &ModelRef, _previous: &ModelRef) -> Option<Option<String>> {
         None
     }
@@ -536,7 +536,7 @@ pub trait TimelineHost: Sized + 'static {
         item.text.clone()
     }
     /// What sits beside the status line in a turn's lane, 8 after its words and centred on it
-    /// (OpenCode (Rune)'s "Move to background" hint).
+    /// (LM9 OpenCode (Rune)'s "Move to background" hint).
     fn turn_tail_extra(&self, _p: &palette::Pal, _session: &str, _turn: &str) -> Option<El> {
         None
     }
@@ -578,7 +578,7 @@ pub trait TimelineHost: Sized + 'static {
         calls.iter().map(|c| self.mcp_apps_height(session, c)).sum()
     }
 
-    /// Settings › Experimental › New Code Mode timeline (`opencode#67515`): flatten Code Mode
+    /// Settings › Experimental › New Code Mode timeline (`lm9-opencode#67515`): flatten Code Mode
     /// `execute` scripts into native timeline rows instead of flat `Execute` blocks.
     fn flatten_code_mode(&self) -> bool {
         false

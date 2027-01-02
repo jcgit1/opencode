@@ -12,14 +12,14 @@ export type { AuthKind, GeneratedProviderPackage, PackageKind }
 export type Spec = GeneratedProviderPackage
 
 /**
- * Legacy `@opencode/ai/providers/*` paths removed from `@opencode/ai` that existing user configs,
+ * Legacy `@lm9opencode/ai/providers/*` paths removed from `@lm9opencode/ai` that existing user configs,
  * Copilot routes, and catalogs may still name. Each maps to its replacement generated entrypoint.
  */
 const aliases: Readonly<Record<string, string>> = {
-  "@opencode/ai/providers/openai-compatible-responses": "@opencode/ai/providers/openai-compatible/responses",
+  "@lm9opencode/ai/providers/openai-compatible-responses": "@lm9opencode/ai/providers/openai-compatible/responses",
 }
 
-/** Native `@opencode/ai/providers/*` entrypoints bundled with Core and loadable by name from config. */
+/** Native `@lm9opencode/ai/providers/*` entrypoints bundled with Core and loadable by name from config. */
 export const all: ReadonlySet<string> = new Set([...Object.keys(GENERATED_PROVIDER_PACKAGES), ...Object.keys(aliases)])
 
 function resolveExact(specifier: string | undefined): string | undefined {
@@ -27,14 +27,14 @@ function resolveExact(specifier: string | undefined): string | undefined {
   return Object.hasOwn(aliases, specifier) ? aliases[specifier] : specifier
 }
 
-/** Generated metadata for an exact bundled `@opencode/ai/providers/*` specifier (plus legacy aliases). */
+/** Generated metadata for an exact bundled `@lm9opencode/ai/providers/*` specifier (plus legacy aliases). */
 export function get(specifier: string | undefined): GeneratedProviderPackage | undefined {
   const key = resolveExact(specifier)
   if (key === undefined || !Object.hasOwn(GENERATED_PROVIDER_PACKAGES, key)) return undefined
   return GENERATED_PROVIDER_PACKAGES[key]
 }
 
-/** Lazy module loader for a bundled `@opencode/ai/providers/*` specifier (accepts old `@opencode-ai/ai/` scope). */
+/** Lazy module loader for a bundled `@lm9opencode/ai/providers/*` specifier (accepts old `@opencode-ai/ai/` scope). */
 export function load(specifier: string): (() => Promise<unknown>) | undefined {
   return get(AISDKNative.packageName(specifier))?.load
 }
@@ -43,26 +43,26 @@ export function load(specifier: string): (() => Promise<unknown>) | undefined {
 // without a key never newly suppresses auth on media or other subpaths (e.g. `google/images`, `google/speech`).
 // Every entry is still gated by derived `auth` (`api-key` | `auth-token`), so Bedrock/Vertex can never be keyless.
 const KEYLESS_ALLOWLIST: ReadonlySet<string> = new Set([
-  "@opencode/ai/providers/anthropic",
-  "@opencode/ai/providers/anthropic-compatible",
-  "@opencode/ai/providers/baseten",
-  "@opencode/ai/providers/cerebras",
-  "@opencode/ai/providers/cloudflare-ai-gateway",
-  "@opencode/ai/providers/cloudflare-workers-ai",
-  "@opencode/ai/providers/deepinfra",
-  "@opencode/ai/providers/deepseek",
-  "@opencode/ai/providers/fireworks",
-  "@opencode/ai/providers/google",
-  "@opencode/ai/providers/google/interactions",
-  "@opencode/ai/providers/groq",
-  "@opencode/ai/providers/mistral",
-  "@opencode/ai/providers/openai-compatible",
-  "@opencode/ai/providers/openai-compatible/decisions",
-  "@opencode/ai/providers/openai-compatible/transcriptions",
-  "@opencode/ai/providers/openrouter",
-  "@opencode/ai/providers/togetherai",
-  "@opencode/ai/providers/vercel-ai-gateway",
-  "@opencode/ai/providers/xai",
+  "@lm9opencode/ai/providers/anthropic",
+  "@lm9opencode/ai/providers/anthropic-compatible",
+  "@lm9opencode/ai/providers/baseten",
+  "@lm9opencode/ai/providers/cerebras",
+  "@lm9opencode/ai/providers/cloudflare-ai-gateway",
+  "@lm9opencode/ai/providers/cloudflare-workers-ai",
+  "@lm9opencode/ai/providers/deepinfra",
+  "@lm9opencode/ai/providers/deepseek",
+  "@lm9opencode/ai/providers/fireworks",
+  "@lm9opencode/ai/providers/google",
+  "@lm9opencode/ai/providers/google/interactions",
+  "@lm9opencode/ai/providers/groq",
+  "@lm9opencode/ai/providers/mistral",
+  "@lm9opencode/ai/providers/openai-compatible",
+  "@lm9opencode/ai/providers/openai-compatible/decisions",
+  "@lm9opencode/ai/providers/openai-compatible/transcriptions",
+  "@lm9opencode/ai/providers/openrouter",
+  "@lm9opencode/ai/providers/togetherai",
+  "@lm9opencode/ai/providers/vercel-ai-gateway",
+  "@lm9opencode/ai/providers/xai",
 ])
 
 /**
@@ -79,10 +79,10 @@ export function usesAPIKeyAuth(specifier: string | undefined): boolean {
   return KEYLESS_ALLOWLIST.has(name)
 }
 
-/** Which credential setting key receives an OAuth token for a normalized `@opencode/ai` specifier. */
+/** Which credential setting key receives an OAuth token for a normalized `@lm9opencode/ai` specifier. */
 export function oauthTokenKey(specifier: string): "authToken" | "accessToken" | "apiKey" {
   // Preserve pre-refactor behavior for the legacy hyphenated path until a separate fix updates it.
-  if (specifier === "@opencode/ai/providers/google-vertex-messages") return "apiKey"
+  if (specifier === "@lm9opencode/ai/providers/google-vertex-messages") return "apiKey"
   const auth = get(specifier)?.auth
   if (auth === "auth-token") return "authToken"
   if (auth === "access-token") return "accessToken"

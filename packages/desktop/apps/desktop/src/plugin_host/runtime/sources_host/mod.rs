@@ -14,9 +14,9 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
-use opencode_kit::client::Server;
-use opencode_kit::servers::ServerKey;
-use opencode_plugin_runtime::sources::{Found, Tier};
+use lm9_opencode_kit::client::Server;
+use lm9_opencode_kit::servers::ServerKey;
+use lm9_opencode_plugin_runtime::sources::{Found, Tier};
 use rune::Waker;
 use rune_psychoscript::LogLevel;
 use serde_json::Value;
@@ -31,7 +31,7 @@ pub(in crate::plugin_host::runtime) fn env() -> PluginSourcesEnv {
     adapter::sources_env()
 }
 
-/// Per-window reconciliation watermark stored in `opencode_kernel::StateSlots` (zero fields
+/// Per-window reconciliation watermark stored in `lm9_opencode_kernel::StateSlots` (zero fields
 /// added to `struct App`).
 #[derive(Default)]
 pub(crate) struct WindowSidecarSync {
@@ -104,7 +104,7 @@ pub(in crate::plugin_host::runtime) struct PluginSourcesEnv {
     pub(in crate::plugin_host::runtime) is_builtin_id: fn(&str) -> bool,
     /// Wakes all live application windows (safe to call from background threads).
     pub(in crate::plugin_host::runtime) wake_all_windows: fn(),
-    /// Clears cached local `opencode.json` plugin options after a sidecar snapshot swap.
+    /// Clears cached local `lm9-opencode.json` plugin options after a sidecar snapshot swap.
     pub(in crate::plugin_host::runtime) invalidate_local_options: fn(),
     /// Monotonic generation counter for the local sidecar process or connection (UI thread only).
     pub(in crate::plugin_host::runtime) sidecar_stamp: fn() -> u64,

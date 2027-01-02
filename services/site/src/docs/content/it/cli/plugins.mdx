@@ -1,11 +1,11 @@
 ---
 title: "Plugin CLI"
-description: "Carica nella CLI i plugin TUI configurati in OpenCode e aggiungi in cli.json i plugin specifici per la CLI e le relative opzioni."
+description: "Carica nella CLI i plugin TUI configurati in LM9 OpenCode e aggiungi in cli.json i plugin specifici per la CLI e le relative opzioni."
 ---
 
-I plugin configurati in `opencode.json(c)` che espongono un componente TUI vengono caricati automaticamente dalla CLI. Per scoprire come
+I plugin configurati in `lm9-opencode.json(c)` che espongono un componente TUI vengono caricati automaticamente dalla CLI. Per scoprire come
 creare plugin, vedi [Creare plugin](/build/plugins). Non devi aggiungere lo stesso pacchetto a `cli.json`. La CLI
-ottiene l'elenco dei plugin attivi dal server OpenCode collegato, quindi funziona anche quando il server è remoto.
+ottiene l'elenco dei plugin attivi dal server LM9 OpenCode collegato, quindi funziona anche quando il server è remoto.
 
 Usa `cli.json` per i plugin specifici per la CLI. Questi plugin si eseguono in locale nel terminale e restano attivi quando la CLI si collega
 a un server remoto:
@@ -13,8 +13,8 @@ a un server remoto:
 ```json title="cli.json"
 {
   "plugins": [
-    "opencode.example",
-    "opencode.example@1.0.0",
+    "lm9-opencode.example",
+    "lm9-opencode.example@1.0.0",
     "@example/opencode-tui",
     "@example/opencode-tui@1.0.0",
     "./plugins/status",
@@ -48,7 +48,7 @@ Passa le opzioni dei plugin usando la sintassi a oggetto:
 }
 ```
 
-OpenCode scopre i plugin anche nella directory di configurazione globale e nelle directory `.opencode` dei progetti. Ogni plugin usa
+LM9 OpenCode scopre i plugin anche nella directory di configurazione globale e nelle directory `.opencode` dei progetti. Ogni plugin usa
 la stessa struttura di un pacchetto pubblicato, con i punti di ingresso del server e della TUI tenuti insieme.
 
 ```text title="Plugin discovery paths"
@@ -58,5 +58,5 @@ la stessa struttura di un pacchetto pubblicato, con i punti di ingresso del serv
 <project>/.opencode/plugins/status/tui.ts
 ```
 
-I plugin trovati in queste directory possono importare direttamente `@opencode/plugin/tui`: OpenCode risolve il pacchetto a runtime. Vedi
+I plugin trovati in queste directory possono importare direttamente `@lm9opencode/plugin/tui`: LM9 OpenCode risolve il pacchetto a runtime. Vedi
 [Creare plugin TUI](/build/plugins/cli) per gli esempi.

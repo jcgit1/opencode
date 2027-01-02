@@ -33,8 +33,8 @@ pub(crate) use labels::{fit_cache_bytes, rest_trim_fit_cache};
 pub use view::{group, group_disclosure_key, group_step_path};
 pub(crate) use view::planned_group;
 
-use opencode_kit::model::{Assistant, Attachment, Notice, Part, ProseText, ReasoningText, ToolFileSummary, ToolPayload, ToolStatus, ToolSummary};
-use opencode_ui::virtual_key::format_u64;
+use lm9_opencode_kit::model::{Assistant, Attachment, Notice, Part, ProseText, ReasoningText, ToolFileSummary, ToolPayload, ToolStatus, ToolSummary};
+use lm9_opencode_ui::virtual_key::format_u64;
 
 use crate::activity::{events, rules};
 use crate::detail::{Category, Detail, Placement};
@@ -73,7 +73,7 @@ impl<'a> ToolRef<'a> {
 pub enum Step<'a> {
     Thought { msg: &'a str, index: usize, body: &'a ReasoningText, took_ms: Option<i64>, started: i64 },
     Tool { id: &'a str, name: &'a str, status: &'a ToolStatus, files: &'a [Attachment], payload: &'a ToolPayload },
-    /// A synthetic tool call or script error flattened from a Code Mode `execute` part (`opencode#67341`).
+    /// A synthetic tool call or script error flattened from a Code Mode `execute` part (`lm9-opencode#67341`).
     Synthetic(std::rc::Rc<codemode::SyntheticTool>),
     Notice(&'a Notice),
     Text { body: &'a ProseText },
@@ -127,8 +127,8 @@ pub struct Loc {
 }
 
 impl Loc {
-    pub fn step<'a>(self, messages: &'a [opencode_kit::model::Message]) -> Option<Step<'a>> {
-        use opencode_kit::model::Message;
+    pub fn step<'a>(self, messages: &'a [lm9_opencode_kit::model::Message]) -> Option<Step<'a>> {
+        use lm9_opencode_kit::model::Message;
         let m = messages.get(self.entry as usize)?;
         if self.kind == LocKind::Notice {
             return match m {
@@ -268,7 +268,7 @@ impl<'a, 'd> GroupAccum<'a, 'd> {
         (self.group.split_off(from), self.at.split_off(from))
     }
 
-    /// Places one direct or flattened tool step according to `self.detail` (`turnRows`, `opencode#67341`).
+    /// Places one direct or flattened tool step according to `self.detail` (`turnRows`, `lm9-opencode#67341`).
     fn place_tool(&mut self, (mi, pi): (usize, usize), step: Step<'a>, loc_kind: LocKind, group_id: Option<&str>) {
         let Some(t) = step.tool_ref() else { return };
         let sum = t.summary();
@@ -360,7 +360,7 @@ pub(crate) fn step_halted(a: &Assistant) -> bool {
 /// Whether the active run at the end of `messages` ends in thoughts (`projection.ts`'s `quietTail`
 /// and `trailingThoughts`): its last part since the last `Idle` marker is a thought, with only empty
 /// words or hidden notices/calls after it.
-pub fn ends_in_thought(messages: &[opencode_kit::model::Message], detail: &Detail, executing: bool) -> bool {
+pub fn ends_in_thought(messages: &[lm9_opencode_kit::model::Message], detail: &Detail, executing: bool) -> bool {
     crate::working::walk_trailing_thoughts(messages, detail, executing, |_, _, _, _| false)
 }
 
@@ -414,7 +414,7 @@ pub fn fold_with<'a>(entries: &[Entry<'a>], live: bool, detail: &Detail) -> Vec<
 }
 
 /// Like [`fold_with`], scoped to `(session, entry_base)` and gated by `flatten_code_mode`
-/// (`opencode#67515`): with `flatten_code_mode`, scripts flatten into native rows while script
+/// (`lm9-opencode#67515`): with `flatten_code_mode`, scripts flatten into native rows while script
 /// file diff cards remain active.
 pub fn fold_with_flags<'a>(
     scope: (&str, usize),
@@ -679,7 +679,7 @@ fn commentary(entries: &[Entry], settled: bool) -> Vec<(usize, usize)> {
 /// commentary keeps its last as the answer, so an interrupted or tool-ending run still leaves
 /// something to read.
 fn run_commentary(entries: &[Entry], run: std::ops::Range<usize>, settled: bool, out: &mut Vec<(usize, usize)>) {
-    use opencode_kit::model::TextPhase;
+    use lm9_opencode_kit::model::TextPhase;
     let parts = || entries[run.clone()].iter().zip(run.clone()).flat_map(|(e, mi)| {
         let step = match e {
             Entry::Step(a) => Some(*a),
@@ -718,7 +718,7 @@ fn run_commentary(entries: &[Entry], run: std::ops::Range<usize>, settled: bool,
 
 /// A tool's name in a group's label (`toolTitle`).
 pub fn tool_title(name: &str) -> &str {
-    use opencode_i18n::t;
+    use lm9_opencode_i18n::t;
     match name {
         "read" => t!("ui.tool.read"),
         "list" => t!("ui.tool.list"),
@@ -742,7 +742,7 @@ pub fn tool_title(name: &str) -> &str {
 /// How long something took, as Desktop counts it (`ui.message.duration.*`): "3s",
 /// "1m 5s", "1h 2m".
 pub fn elapsed(ms: i64) -> String {
-    use opencode_i18n::{integer, t};
+    use lm9_opencode_i18n::{integer, t};
     let total = (ms / 1000).max(0);
     if total < 60 {
         return t!("ui.message.duration.seconds", count = integer(total));
@@ -758,7 +758,7 @@ fn call<'a>(st: &'a Step<'a>) -> Option<crate::tools::Call<'a>> {
     Some(crate::tools::Call::from_payload(t.id, t.name, t.status, t.payload))
 }
 
-/// Plain read sharing a line (`facts.ts:220-225`, `opencode#67341`): not failed, not image, no loaded instructions, not repeated.
+/// Plain read sharing a line (`facts.ts:220-225`, `lm9-opencode#67341`): not failed, not image, no loaded instructions, not repeated.
 fn grouped_read(st: &Step) -> bool {
     let Some(t) = st.tool_ref().filter(|t| t.name == "read") else { return false };
     let sum = t.summary();

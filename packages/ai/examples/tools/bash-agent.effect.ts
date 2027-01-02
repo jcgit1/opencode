@@ -5,8 +5,8 @@ import { NodeServices } from "@effect/platform-node"
 // #region hero
 import { Effect, Schema } from "effect"
 import { ChildProcess, ChildProcessSpawner } from "effect/process"
-import { AI, ai, Message, StreamEvent, tool, ToolFailure } from "@opencode/ai/effect"
-import { anthropic } from "@opencode/ai/providers"
+import { AI, ai, Message, StreamEvent, tool, ToolFailure } from "@lm9opencode/ai/effect"
+import { anthropic } from "@lm9opencode/ai/providers"
 // #endregion hero
 
 const FIXTURE_FILES = [

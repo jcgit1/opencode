@@ -2,7 +2,7 @@
 // server source, starts `opencode serve` in a distro on demand, and shares a small API with the
 // window halves as a contract.
 
-const plugin = require("@opencode/plugin");
+const plugin = require("@lm9opencode/plugin");
 
 /**
  * @typedef {{ name: string, process?: ProcessHandle, url?: string, state: ServerState }} Distro
@@ -65,7 +65,7 @@ module.exports = plugin.defineApp((ctx) => {
         publish();
         const process = Process.Spawn({
             program: "wsl.exe",
-            args: ["-d", distro.name, "--", "opencode", "serve", "--port", "0"],
+            args: ["-d", distro.name, "--", "lm9-opencode", "serve", "--port", "0"],
             encoding: "utf8",
         });
         distro.process = process;
@@ -81,7 +81,7 @@ module.exports = plugin.defineApp((ctx) => {
             distro.process = undefined;
             distro.url = undefined;
             distro.state = exit.killed ? "stopped" : "failed";
-            Console.Warn(`${distro.name}: opencode exited`, exit.code, exit.error);
+            Console.Warn(`${distro.name}: lm9-opencode exited`, exit.code, exit.error);
             publish();
         });
     }

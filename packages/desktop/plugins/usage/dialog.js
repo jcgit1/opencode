@@ -286,7 +286,7 @@ function create(deps) {
                 onSignIn: () => {
                     closeState();
                     Dialog.Close();
-                    Commands.Run("provider.connect", "opencode");
+                    Commands.Run("provider.connect", "lm9-opencode");
                 },
                 onSwitch: () => {
                     closeState();

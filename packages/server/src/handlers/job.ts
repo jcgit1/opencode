@@ -1,7 +1,7 @@
-import { Job } from "@opencode/core/job"
-import { Session } from "@opencode/core/session"
-import { SessionBackground } from "@opencode/core/session/background"
-import type { CancelQuery, ListQuery } from "@opencode/protocol/groups/job"
+import { Job } from "@lm9opencode/core/job"
+import { Session } from "@lm9opencode/core/session"
+import { SessionBackground } from "@lm9opencode/core/session/background"
+import type { CancelQuery, ListQuery } from "@lm9opencode/protocol/groups/job"
 import { Effect, Option } from "effect"
 import { missingSession } from "./session-error"
 

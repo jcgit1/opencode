@@ -1,10 +1,10 @@
-//! Desktop host adapter for `opencode-feature-egg` (`features/egg`).
+//! Desktop host adapter for `lm9-opencode-feature-egg` (`features/egg`).
 //!
 //! On `wasm32`, the 3D `wgpu` pin board, Brick Breaker game, and Web Audio synth are omitted to
 //! keep `app_bg.wasm` lean; only the static new-session wordmark and a zero-sized `EGG` slot
-//! remain so `view::draft` and `view::mod` work identically without `opencode-feature-egg`.
+//! remain so `view::draft` and `view::mod` work identically without `lm9-opencode-feature-egg`.
 
-use opencode_kernel::Slot;
+use lm9_opencode_kernel::Slot;
 
 pub(crate) static EGG: Slot<Egg> = Slot::new();
 
@@ -15,7 +15,7 @@ const fn wordmark_entry(x: u8, y: u8, w: u8, h: u8, counter: bool) -> [u8; 4] {
     [x, y, w, if counter { h | WORDMARK_COUNTER_BIT } else { h }]
 }
 
-/// Shared 40-rect `234×42` OpenCode wordmark in `[x, y, w, h | counter_bit]` layout (`160 B`),
+/// Shared 40-rect `234×42` LM9 OpenCode wordmark in `[x, y, w, h | counter_bit]` layout (`160 B`),
 /// pinned in `.rodata` for the `wasm32` draft wordmark and `connect_screen` (which lives in the
 /// lazy `connect_servers` split chunk).
 pub(crate) static WORDMARK_RECTS: [[u8; 4]; 40] = [
@@ -37,14 +37,14 @@ pub(crate) fn wordmark_rect([x, y, w, h]: [u8; 4]) -> (f32, f32, f32, f32, bool)
 
 #[cfg(not(target_arch = "wasm32"))]
 mod native {
-    pub use opencode_feature_egg::*;
+    pub use lm9_opencode_feature_egg::*;
 
-    use opencode_kernel::{CommandEntry, Feature, KernelBuilder};
+    use lm9_opencode_kernel::{CommandEntry, Feature, KernelBuilder};
 
     use super::EGG;
     use crate::{App, Route};
 
-    impl opencode_feature_egg::EggHost for App {
+    impl lm9_opencode_feature_egg::EggHost for App {
         fn egg(&self) -> &Egg {
             // Untracked: egg frames step and draw without the view running; `egg::poll` says when
             // the view must rebuild.
@@ -85,7 +85,7 @@ mod native {
             builder.add_command(
                 CommandEntry::from_key(
                     "egg.play",
-                    opencode_i18n::key!("rune.egg.play"),
+                    lm9_opencode_i18n::key!("rune.egg.play"),
                     crate::commands::order::EGG_PLAY,
                     |s, tx| run_play_command(s, tx),
                 )
@@ -104,7 +104,7 @@ pub use native::*;
 
 #[cfg(target_arch = "wasm32")]
 mod web {
-    use opencode_kernel::{Feature, KernelBuilder};
+    use lm9_opencode_kernel::{Feature, KernelBuilder};
 
     use super::EGG;
     use crate::App;
@@ -126,13 +126,13 @@ mod web {
     }
 
     pub mod view {
-        use opencode_ui::palette::Pal;
+        use lm9_opencode_ui::palette::Pal;
         use rune::{El, el, row};
 
         use super::super::{WORDMARK_RECTS, wordmark_rect};
         use crate::App;
 
-        /// The flat new-session OpenCode wordmark (`new-session/view.tsx:105-113`,
+        /// The flat new-session LM9 OpenCode wordmark (`new-session/view.tsx:105-113`,
         /// `features/egg/src/view.rs`), without the interactive Easter egg.
         pub fn wordmark(_s: &App, p: &Pal, width: f32, top: Option<f32>, _dark: bool) -> El {
             let width = f64::from(if width > 0.0 { width } else { 1280.0 });

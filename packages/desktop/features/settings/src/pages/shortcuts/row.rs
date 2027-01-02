@@ -1,11 +1,11 @@
 //! Single command shortcut row, controls, and inline conflict replacement bar.
 
-use opencode_i18n::t;
-use opencode_ui::focus::FocusExt;
-use opencode_ui::keycap::{self, Size as KeycapSize, Tone as KeycapTone};
-use opencode_ui::keymap::sequence;
-use opencode_ui::palette::Pal;
-use opencode_ui::virtual_key::with_prefixed_key;
+use lm9_opencode_i18n::t;
+use lm9_opencode_ui::focus::FocusExt;
+use lm9_opencode_ui::keycap::{self, Size as KeycapSize, Tone as KeycapTone};
+use lm9_opencode_ui::keymap::sequence;
+use lm9_opencode_ui::palette::Pal;
+use lm9_opencode_ui::virtual_key::with_prefixed_key;
 use rune::{Chord, El, LiveRegion, Tx, col, el, icon, row, text};
 use rune_theme_opencode::icons as ic;
 

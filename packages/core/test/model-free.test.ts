@@ -1,17 +1,17 @@
-import { Agent } from "@opencode/core/agent"
+import { Agent } from "@lm9opencode/core/agent"
 import { expect } from "bun:test"
 import { DateTime, Effect, Layer } from "effect"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Location } from "@opencode/core/location"
-import { Model } from "@opencode/core/model"
-import { ModelResolver } from "@opencode/core/model-resolver"
-import { Project } from "@opencode/core/project"
-import { Provider } from "@opencode/core/provider"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Session } from "@opencode/core/session"
-import { SessionRunnerModel } from "@opencode/core/session/runner/model"
-import { Money } from "@opencode/schema/money"
+import { AppNodeBuilder } from "@lm9opencode/core/effect/app-node-builder"
+import { LayerNode } from "@lm9opencode/util/effect/layer-node"
+import { Location } from "@lm9opencode/core/location"
+import { Model } from "@lm9opencode/core/model"
+import { ModelResolver } from "@lm9opencode/core/model-resolver"
+import { Project } from "@lm9opencode/core/project"
+import { Provider } from "@lm9opencode/core/provider"
+import { AbsolutePath } from "@lm9opencode/core/schema"
+import { Session } from "@lm9opencode/core/session"
+import { SessionRunnerModel } from "@lm9opencode/core/session/runner/model"
+import { Money } from "@lm9opencode/schema/money"
 import { withEnv } from "./fixture/env"
 import { location } from "./fixture/location"
 import { it } from "./lib/effect"
@@ -29,9 +29,9 @@ const other = Provider.ID.make("other")
 const zero = Money.USDPerMillionTokens.zero
 
 for (const flag of [undefined, "1"]) {
-  for (const providerID of [Provider.ID.opencode, Provider.ID.make("opencode-go")])
-    it.effect(`${providerID} catalog with OPENCODE_DISABLE_FREE_MODELS=${flag}`, () =>
-      withEnv({ OPENCODE_DISABLE_FREE_MODELS: flag }, () =>
+  for (const providerID of [Provider.ID.opencode, Provider.ID.make("lm9-opencode-go")])
+    it.effect(`${providerID} catalog with LM9_OPENCODE_DISABLE_FREE_MODELS=${flag}`, () =>
+      withEnv({ LM9_OPENCODE_DISABLE_FREE_MODELS: flag }, () =>
         Effect.gen(function* () {
           const providers = yield* Provider.Service
           const models = yield* Model.Service

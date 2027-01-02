@@ -1,5 +1,5 @@
-import type { LocationGetOutput, ModelRef, OpenCodeClient, SessionInfo } from "@opencode/client/promise"
-import { Model } from "@opencode/schema/model"
+import type { LocationGetOutput, ModelRef, OpenCodeClient, SessionInfo } from "@lm9opencode/client/promise"
+import { Model } from "@lm9opencode/schema/model"
 import path from "node:path"
 import { errorMessage } from "./util/error"
 

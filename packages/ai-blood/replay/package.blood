@@ -1,4 +1,4 @@
-/// `ai_replay`: deterministic `@opencode/http-recorder` v1 cassette oracle (`namespace ai_replay`).
+/// `ai_replay`: deterministic `@lm9opencode/http-recorder` v1 cassette oracle (`namespace ai_replay`).
 Package {
     name: "ai_replay"
     src: "src"

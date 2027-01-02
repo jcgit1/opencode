@@ -5,11 +5,11 @@ use crate::support;
 use std::sync::Arc;
 use std::time::Duration;
 
-use opencode_api::generated::{SessionID, V2Event};
-use opencode_api::memory::{Memory, Route as MemoryRoute};
-use opencode_store::SessionStatus;
-use opencode_tui::Deps;
-use opencode_tui::dialogs::settings;
+use lm9_opencode_api::generated::{SessionID, V2Event};
+use lm9_opencode_api::memory::{Memory, Route as MemoryRoute};
+use lm9_opencode_store::SessionStatus;
+use lm9_opencode_tui::Deps;
+use lm9_opencode_tui::dialogs::settings;
 use serde_json::{Value, json};
 
 const SESSION: &str = "ses_a";
@@ -350,14 +350,14 @@ fn quiet_live_line_recolors_and_clears_on_unmount() {
     let h = mount_with("low", single_tool("shell", false), "Working on it.");
     h.wait_for("⠋ Running command");
     let dark_fg = glyph_fg(&h, "⠋ Running command");
-    assert!(h.tui.theme.borrow_mut().set_mode(Some(opencode_tui_ui::theme::ThemeMode::Light), false));
+    assert!(h.tui.theme.borrow_mut().set_mode(Some(lm9_opencode_tui_ui::theme::ThemeMode::Light), false));
     h.tui.theme_changed();
     h.app.advance(Duration::from_millis(1));
     let light_fg = glyph_fg(&h, "⠋ Running command");
     assert_ne!(dark_fg, light_fg, "theme switch must re-color Quiet's live line");
     assert!(light_fg.r == light_fg.g && light_fg.g == light_fg.b, "light ink stays neutral: {light_fg:?}");
 
-    h.tui.navigate(opencode_tui::Route::Home);
+    h.tui.navigate(lm9_opencode_tui::Route::Home);
     h.app.advance(Duration::from_millis(1));
     assert!(!h.app.text().contains("Running command"), "{}", h.app.text());
 }

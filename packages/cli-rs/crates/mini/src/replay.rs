@@ -4,8 +4,8 @@ use std::borrow::Cow;
 use std::sync::{Arc, Mutex};
 
 use futures_util::StreamExt;
-use opencode_api::error::Error;
-use opencode_api::generated::{
+use lm9_opencode_api::error::Error;
+use lm9_opencode_api::generated::{
     ExperimentalSessionWaitInput, MessageListInput, MessageListInputOrder, ModelDefaultInput, PromptFileAttachment,
     PromptFileSource, PromptSkillAttachment, SessionID, SessionInboxInfo, SessionInboxItem, SessionInboxListInput,
     SessionInboxUser, SessionInterruptInput, SessionMessageAssistant,
@@ -815,13 +815,13 @@ impl Transcript {
             }
             return Output::default();
         }
-        let name = opencode_tui_ui::tool_info::canonical_tool_name(&part.name).to_owned();
+        let name = lm9_opencode_tui_ui::tool_info::canonical_tool_name(&part.name).to_owned();
         let directory = self.directory.clone();
         let directory = directory.as_deref();
         let current = self.tool_tracks.get(&key).cloned();
-        let output = opencode_tui_ui::tool_info::tool_output_text(
+        let output = lm9_opencode_tui_ui::tool_info::tool_output_text(
             &name,
-            &opencode_tui_ui::tool_info::tool_display_content(&part.state),
+            &lm9_opencode_tui_ui::tool_info::tool_display_content(&part.state),
         );
         let prefix = current.as_ref().is_some_and(|current| output.starts_with(&current.output));
         let version = match &current {
@@ -932,7 +932,7 @@ impl Transcript {
                     && self.shell_ended.insert(id.to_owned())
                 {
                     let exit = match &shell.exit {
-                        Some(SessionMessageShellExit::Number(code)) => Some(opencode_api::js::number_to_string(*code)),
+                        Some(SessionMessageShellExit::Number(code)) => Some(lm9_opencode_api::js::number_to_string(*code)),
                         Some(SessionMessageShellExit::String(code)) => Some(code.clone()),
                         _ => None,
                     };
@@ -1183,7 +1183,7 @@ impl Transcript {
                 let total = tokens.input + tokens.output + tokens.reasoning + tokens.cache.read + tokens.cache.write;
                 let cache_hit = (tokens.cache.read > 0.0)
                     .then(|| {
-                        opencode_tui_ui::locale::cache_hit_percent(tokens.input, tokens.cache.read, tokens.cache.write)
+                        lm9_opencode_tui_ui::locale::cache_hit_percent(tokens.input, tokens.cache.read, tokens.cache.write)
                     })
                     .flatten();
                 let quiet = self.flush_quiet(data.assistant_message_id.as_str());
@@ -1241,7 +1241,7 @@ impl Transcript {
                         V2Event::SessionExecutionInterrupted(interrupted)
                             if !(wait.interrupted
                                 && interrupted.data.reason
-                                    == opencode_api::generated::SessionExecutionInterruptedDataReason::User) =>
+                                    == lm9_opencode_api::generated::SessionExecutionInterruptedDataReason::User) =>
                         {
                             let reason = interrupted.data.reason.as_str();
                             wait.terminal_error = Some(format!("Session interrupted: {reason}"));
@@ -1287,7 +1287,7 @@ impl Transcript {
                     output.commits.push(shell_commit(id, &command, "running shell", Phase::Start, ToolState::Running));
                 }
                 if self.shell_ended.insert(id.to_owned()) {
-                    let exit = shell.exit.map(opencode_api::js::number_to_string);
+                    let exit = shell.exit.map(lm9_opencode_api::js::number_to_string);
                     output.commits.extend(shell_terminal(
                         id,
                         &command,
@@ -1483,7 +1483,7 @@ impl Transcript {
         id: &str,
         state: SessionMessageAssistantToolState,
         created: f64,
-        native: Option<&opencode_api::generated::SessionMessageNative>,
+        native: Option<&lm9_opencode_api::generated::SessionMessageNative>,
     ) -> SessionMessageAssistantTool {
         let previous = part.as_ref().and_then(|part| part.native.clone());
         let native = match native {
@@ -1840,7 +1840,7 @@ async fn stream(
     proxy: &AppProxy,
     connected: &watch::Sender<bool>,
 ) -> Result<(), String> {
-    let mut events = opencode_api::events::raw::<V2Event>(client);
+    let mut events = lm9_opencode_api::events::raw::<V2Event>(client);
     match events.next().await {
         Some(Ok(V2Event::ServerConnected(_))) => {}
         Some(Err(error)) if !matches!(error, Error::MalformedResponse(_)) => return Err(error.to_string()),
@@ -1931,11 +1931,11 @@ mod tests {
     #[derive(Default)]
     struct Down(std::sync::atomic::AtomicUsize);
 
-    impl opencode_api::transport::Transport for Down {
+    impl lm9_opencode_api::transport::Transport for Down {
         fn send(
             &self,
-            _: opencode_api::transport::Request,
-        ) -> futures_util::future::BoxFuture<'_, Result<opencode_api::transport::Response, String>> {
+            _: lm9_opencode_api::transport::Request,
+        ) -> futures_util::future::BoxFuture<'_, Result<lm9_opencode_api::transport::Response, String>> {
             Box::pin(async { Err("connection refused".to_owned()) })
         }
 
@@ -1962,13 +1962,13 @@ mod tests {
     }
 
     /// Fails its first request with a transport error, then answers from `Memory`.
-    struct Flaky(std::sync::atomic::AtomicBool, opencode_api::memory::Memory);
+    struct Flaky(std::sync::atomic::AtomicBool, lm9_opencode_api::memory::Memory);
 
-    impl opencode_api::transport::Transport for Flaky {
+    impl lm9_opencode_api::transport::Transport for Flaky {
         fn send(
             &self,
-            request: opencode_api::transport::Request,
-        ) -> futures_util::future::BoxFuture<'_, Result<opencode_api::transport::Response, String>> {
+            request: lm9_opencode_api::transport::Request,
+        ) -> futures_util::future::BoxFuture<'_, Result<lm9_opencode_api::transport::Response, String>> {
             if !self.0.swap(true, std::sync::atomic::Ordering::SeqCst) {
                 return Box::pin(async { Err("connection reset".to_owned()) });
             }
@@ -1980,7 +1980,7 @@ mod tests {
     /// (`waitForSession`).
     #[tokio::test]
     async fn a_session_wait_survives_a_dropped_connection() {
-        let memory = opencode_api::memory::Memory::new(vec![opencode_api::memory::Route::json(
+        let memory = lm9_opencode_api::memory::Memory::new(vec![lm9_opencode_api::memory::Route::json(
             "POST",
             "/api/experimental/session/ses_1/wait",
             204,
@@ -2000,9 +2000,9 @@ mod tests {
         let page = |query: &[(&str, &str)], data: Value, next: &str| {
             let query = query.iter().map(|(key, value)| (key.to_string(), vec![value.to_string()])).collect();
             let body = json!({ "data": data, "cursor": { "next": next } });
-            opencode_api::memory::Route::json("GET", "/api/session/ses_1/message", 200, &body).with_query(query)
+            lm9_opencode_api::memory::Route::json("GET", "/api/session/ses_1/message", 200, &body).with_query(query)
         };
-        let memory = opencode_api::memory::Memory::new(vec![
+        let memory = lm9_opencode_api::memory::Memory::new(vec![
             page(
                 &[("limit", "2"), ("order", "desc")],
                 json!([
@@ -2390,7 +2390,7 @@ mod tests {
     /// the server's ordered messages.
     mod model {
         use super::*;
-        use opencode_util::rng::SplitMix64;
+        use lm9_opencode_util::rng::SplitMix64;
         use std::collections::VecDeque;
 
         fn env(name: &str, default: u64) -> u64 {

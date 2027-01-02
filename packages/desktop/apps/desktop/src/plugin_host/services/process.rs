@@ -1,4 +1,4 @@
-//! Desktop `Process` service adapter over `opencode_plugin_runtime::process::service`.
+//! Desktop `Process` service adapter over `lm9_opencode_plugin_runtime::process::service`.
 
 use std::rc::Rc;
 
@@ -7,19 +7,19 @@ use crate::plugin_host::cx;
 use crate::plugin_host::plugin::Half;
 use crate::plugin_host::vm::Vmx;
 
-/// Installs the desktop process resolver once so plugin child processes resolve bare `"opencode"`
+/// Installs the desktop process resolver once so plugin child processes resolve bare `"lm9-opencode"`
 /// through `servers::sidecar` (bundled/staged CLI + service env) and inherit the user's Unix
 /// login-shell environment on GUI launches.
 #[cfg(not(target_arch = "wasm32"))]
 pub fn init_resolver() {
-    opencode_plugin_runtime::process::set_resolver(resolve_program);
+    lm9_opencode_plugin_runtime::process::set_resolver(resolve_program);
 }
 
 #[cfg(target_arch = "wasm32")]
 pub fn init_resolver() {}
 
 #[cfg(not(target_arch = "wasm32"))]
-fn resolve_program(program: &str) -> Option<opencode_plugin_runtime::process::Resolved> {
+fn resolve_program(program: &str) -> Option<lm9_opencode_plugin_runtime::process::Resolved> {
     if is_bare_opencode(program) {
         let (command, env) = crate::servers::sidecar::resolve_cli_command();
         let (resolved_program, prefix_args) = match command {
@@ -29,7 +29,7 @@ fn resolve_program(program: &str) -> Option<opencode_plugin_runtime::process::Re
             }
             _ => (program.to_owned(), Vec::new()),
         };
-        return Some(opencode_plugin_runtime::process::Resolved {
+        return Some(lm9_opencode_plugin_runtime::process::Resolved {
             program: resolved_program,
             prefix_args,
             base_env: Some(env.into_iter().collect()),
@@ -37,14 +37,14 @@ fn resolve_program(program: &str) -> Option<opencode_plugin_runtime::process::Re
     }
     #[cfg(windows)]
     if let Some(resolved) = resolve_wsl(program).or_else(|| resolve_ssh(program)) {
-        return Some(opencode_plugin_runtime::process::Resolved {
+        return Some(lm9_opencode_plugin_runtime::process::Resolved {
             program: resolved,
             prefix_args: Vec::new(),
             base_env: None,
         });
     }
     let env = crate::servers::sidecar::login_env()?;
-    Some(opencode_plugin_runtime::process::Resolved {
+    Some(lm9_opencode_plugin_runtime::process::Resolved {
         program: program.to_owned(),
         prefix_args: Vec::new(),
         base_env: Some(env.into_iter().collect()),
@@ -237,18 +237,18 @@ fn read_scoop_shim_target(exe: &std::path::Path) -> Option<std::path::PathBuf> {
 fn is_bare_opencode(program: &str) -> bool {
     #[cfg(windows)]
     {
-        program.eq_ignore_ascii_case("opencode") || program.eq_ignore_ascii_case("opencode.exe")
+        program.eq_ignore_ascii_case("lm9-opencode") || program.eq_ignore_ascii_case("lm9-opencode.exe")
     }
     #[cfg(not(windows))]
     {
-        program == "opencode"
+        program == "lm9-opencode"
     }
 }
 
 pub fn build(ctx: &mut HostCtx<'_>, vmx: &Rc<Vmx>, obj: Val) -> JsResult<()> {
     init_resolver();
     let v_vm = vmx.clone();
-    opencode_plugin_runtime::process::service::build(
+    lm9_opencode_plugin_runtime::process::service::build(
         ctx,
         obj,
         super::spec_half(vmx.half.kind),

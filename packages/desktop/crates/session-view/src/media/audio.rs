@@ -1,12 +1,12 @@
 //! Click-to-load inline audio players for reply and turn media galleries
-//! (`opencode#68464`). No audio file ever loads into OS decoders without a user click:
+//! (`lm9-opencode#68464`). No audio file ever loads into OS decoders without a user click:
 //! before clicking Play, each entry renders a compact control disclosing the sanitized path;
 //! clicking Play verifies the target through `TimelineHost::load_reply_media` and starts
 //! `rune::Player`.
 
 use std::cell::Cell;
 
-use opencode_kit::path::basename;
+use lm9_opencode_kit::path::basename;
 use rune::{El, Tx, WakeKey};
 
 use super::{
@@ -217,7 +217,7 @@ fn on_load(s: &mut dyn ops::AudioOps, key: &ClipKey, path: &str, folder: Option<
 
 #[inline(never)]
 fn unloaded_pill(p: &Pal, index: usize, display_path: &str, name: String, loading: bool) -> El {
-    let play = opencode_i18n::t!("lab.play");
+    let play = lm9_opencode_i18n::t!("lab.play");
     let shown_path = middle_truncate(display_path, 56);
     inline_play_pill(
         p,

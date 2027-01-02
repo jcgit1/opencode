@@ -17,9 +17,9 @@ import {
   SubscriptionRef,
   SynchronizedRef,
 } from "effect"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
-import { Event } from "@opencode/schema/job"
-import type { Info as JobInfo, Progress } from "@opencode/schema/job"
+import { makeGlobalNode } from "@lm9opencode/util/effect/app-node"
+import { Event } from "@lm9opencode/schema/job"
+import type { Info as JobInfo, Progress } from "@lm9opencode/schema/job"
 import { Bus } from "./bus.js"
 import { Database } from "./database/database.js"
 import { JobList } from "./job/list.js"
@@ -31,7 +31,7 @@ import { SessionSchema } from "./session/schema.js"
 export type { Recovery }
 
 /** A session-wide background request releases the outer blocker; its nested waits keep their own deadlines. */
-export const BlockingParent = Context.Reference<string | undefined>("@opencode/Job/BlockingParent", {
+export const BlockingParent = Context.Reference<string | undefined>("@lm9opencode/Job/BlockingParent", {
   defaultValue: () => undefined,
 })
 
@@ -238,7 +238,7 @@ export interface Interface {
   readonly deleteBackgroundRow: (notificationID: SessionMessage.ID) => Effect.Effect<void>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Job") {}
+export class Service extends Context.Service<Service, Interface>()("@lm9opencode/Job") {}
 
 function cloneProgress(progress: Progress): Progress {
   return {

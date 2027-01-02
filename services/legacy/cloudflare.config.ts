@@ -11,7 +11,7 @@ export default defineConfig(({ mode }) => {
     // Anomaly
     accountId: dev ? "d8e944f537ceef3f06a5bd3aec1d7a53" : "15d29c8639fd3733b1b5486a2acfd968",
     worker: {
-      name: dev ? "opencode-legacy-dev" : "opencode-legacy-production",
+      name: dev ? "lm9-opencode-legacy-dev" : "lm9-opencode-legacy-production",
       compatibilityDate: "2026-07-25",
       // @octokit/auth-app signs the GitHub App JWT with node:crypto.
       compatibilityFlags: ["nodejs_compat"],

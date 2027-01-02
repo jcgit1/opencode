@@ -1,7 +1,7 @@
 //! Dormancy state machine, workspace-scoped badge tracking, and server-event wake routing for
 //! dormant bundled `goal` (asleep on sessions confirmed to have no `/goal`, bounded by count,
 //! bytes, and TTL) and `usage` (asleep while the Model Picker is closed), waking on matching SSE
-//! events so live `/goal` pills and `opencode#66845` low-credit / Go usage indicators stay current.
+//! events so live `/goal` pills and `lm9-opencode#66845` low-credit / Go usage indicators stay current.
 
 #[cfg(feature = "perf-monitor")]
 use std::collections::BTreeMap;
@@ -526,7 +526,7 @@ pub(super) fn note_goal_slept(app: &App) {
 
 /// Discards pre-reconnect buffered `rpc.opencode.goal.changed` events for `server`, clears cached
 /// no-goal entries for `server`, and wakes dormant `goal` when a session on `server` is active.
-pub(crate) fn invalidate_goal_server(app: &App, server: &opencode_kit::servers::ServerKey) {
+pub(crate) fn invalidate_goal_server(app: &App, server: &lm9_opencode_kit::servers::ServerKey) {
     let srv = server_id_str(server);
     let plugins = rune::Tracked::untracked(&app.plugins);
     bump_goal_epoch_host(plugins);
@@ -613,7 +613,7 @@ pub(super) fn has_visible_composer_pill(
     i: usize,
     id: &str,
     session: &str,
-    record: &opencode_plugin_runtime::dormant::Record,
+    record: &lm9_opencode_plugin_runtime::dormant::Record,
 ) -> bool {
     if !record.window.get("composer_pills").is_some_and(|es| !es.is_empty()) {
         return false;
@@ -657,7 +657,7 @@ fn event_payload(data: &serde_json::Value) -> &serde_json::Value {
     data
 }
 
-/// Whether dormant `usage` has retained Console model budgets or OpenCode Go usage that should
+/// Whether dormant `usage` has retained Console model budgets or LM9 OpenCode Go usage that should
 /// refresh on `session.execution.succeeded` (startup `ensureLimitsForActiveModel()` handles
 /// Console-served models, and catch-up `session.execution.succeeded` handles Go-only models).
 fn usage_should_wake_on_execution(app: &App) -> bool {

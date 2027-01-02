@@ -6,15 +6,15 @@ import {
   isForbiddenError,
   isInvalidRequestError,
   isServiceUnavailableError,
-  OpenCode,
-} from "@opencode/client"
-import { Identity } from "@opencode/core/machine/identity"
-import { Machine } from "@opencode/core/machine/index"
-import { Join } from "@opencode/core/machine/join"
-import { Link } from "@opencode/core/machine/link"
-import { Machines } from "@opencode/core/machine/machines"
-import { DEVICE_LINK_PATH } from "@opencode/protocol/groups/device"
-import { Global } from "@opencode/util/global"
+  LM9OpenCode,
+} from "@lm9opencode/client"
+import { Identity } from "@lm9opencode/core/machine/identity"
+import { Machine } from "@lm9opencode/core/machine/index"
+import { Join } from "@lm9opencode/core/machine/join"
+import { Link } from "@lm9opencode/core/machine/link"
+import { Machines } from "@lm9opencode/core/machine/machines"
+import { DEVICE_LINK_PATH } from "@lm9opencode/protocol/groups/device"
+import { Global } from "@lm9opencode/util/global"
 import { Cause, Context, Effect, Exit, Layer, Option, Queue, Scope, Stream } from "effect"
 import { HttpRouter, HttpServer } from "effect/http"
 import { randomBytes } from "node:crypto"
@@ -27,10 +27,10 @@ import { createRoutes } from "../src/routes"
 import { serveRoutes } from "./fixture/routes"
 
 const turn = Effect.promise(() => new Promise((resolve) => setImmediate(resolve)))
-const authorization = `Basic ${btoa("opencode:secret")}`
+const authorization = `Basic ${btoa("lm9-opencode:secret")}`
 
 const start = Effect.fnUntraced(function* (devicesFlag: boolean) {
-  const directory = (yield* tmpdirScoped("opencode-device-routes-")).path
+  const directory = (yield* tmpdirScoped("lm9-opencode-device-routes-")).path
   const parentScope = yield* Scope.Scope
   const serverScope = yield* Scope.fork(parentScope)
   const rawServer = createServer()
@@ -72,7 +72,7 @@ const start = Effect.fnUntraced(function* (devicesFlag: boolean) {
         const id = yield* machines.add(name)
         return Option.getOrThrow(Join.decode(yield* machines.invite(id, { reach: [] })))
       }),
-    api: OpenCode.make({ baseUrl: base, headers: { authorization } }),
+    api: LM9OpenCode.make({ baseUrl: base, headers: { authorization } }),
   }
 })
 
@@ -383,7 +383,7 @@ it.live("a file ticket reads its one path without credentials and authenticates 
     expect(yield* Effect.promise(() => full.text())).toBe("0123456789")
     expect(yield* get(issued.url, { range: "bytes=2-5" })).toEqual({ status: 206, body: "2345" })
 
-    const config = { password: Option.some("secret"), username: "opencode" }
+    const config = { password: Option.some("secret"), username: "lm9-opencode" }
     const expired = ServerAuth.issueFileTicket(config, path, Date.now() - 2 * ServerAuth.FILE_TICKET_TTL_SECONDS * 1000)
     const rotated = ServerAuth.issueFileTicket({ ...config, password: Option.some("rotated") }, path)
     const rejected = [
@@ -403,9 +403,9 @@ it.live("a file ticket reads its one path without credentials and authenticates 
     const elsewhere = [
       yield* get(`/api/experimental/device/file/list?${new URLSearchParams({ path, ticket })}`),
       yield* get(`/api/experimental/device?${new URLSearchParams({ ticket })}`),
-      yield* get(read({ path }), { authorization: `Basic ${btoa(`opencode:${ticket}`)}` }),
+      yield* get(read({ path }), { authorization: `Basic ${btoa(`lm9-opencode:${ticket}`)}` }),
       yield* get(`/api/experimental/device/file/list?${new URLSearchParams({ path })}`, {
-        authorization: `Basic ${btoa(`opencode:${ticket}`)}`,
+        authorization: `Basic ${btoa(`lm9-opencode:${ticket}`)}`,
       }),
     ]
     expect(elsewhere.map((response) => response.status)).toEqual([401, 401, 401, 401])
@@ -416,7 +416,7 @@ it.live("a file ticket reads its one path without credentials and authenticates 
 
 it.live("without a password a file ticket is the plain read URL", () =>
   Effect.gen(function* () {
-    const directory = (yield* tmpdirScoped("opencode-device-routes-")).path
+    const directory = (yield* tmpdirScoped("lm9-opencode-device-routes-")).path
     const server = yield* serveRoutes(
       {
         app: { version: "test-version" },

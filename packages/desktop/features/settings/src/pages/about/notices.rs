@@ -11,9 +11,9 @@ use std::ops::Range;
 #[cfg(not(target_arch = "wasm32"))]
 use std::sync::OnceLock;
 
-use opencode_i18n::t;
-use opencode_ui::focus::FocusExt;
-use opencode_ui::palette::Pal;
+use lm9_opencode_i18n::t;
+use lm9_opencode_ui::focus::FocusExt;
+use lm9_opencode_ui::palette::Pal;
 use rune::{Cursor, Cx, El, Link, LinkPaint, Span, TextStyle, Tx, row, text};
 
 use crate::ABOUT_NOTICES_OVERLAY_ID;
@@ -28,15 +28,15 @@ const COMPACT: TextStyle = TextStyle::new(13.0, 440.0).lh(16.0).tracking(-0.04);
 #[cfg(not(target_arch = "wasm32"))]
 const BUNDLE_NOTICES: bool = {
     let bundle_assets = matches!(
-        option_env!("OPENCODE_RUNE_BUNDLE_ASSETS"),
+        option_env!("LM9_OPENCODE_RUNE_BUNDLE_ASSETS"),
         Some(v) if matches!(v.as_bytes(), b"1")
     );
     let linux_packaged = cfg!(target_os = "linux")
         && (matches!(
-            option_env!("OPENCODE_RUNE_PACKAGED"),
+            option_env!("LM9_OPENCODE_RUNE_PACKAGED"),
             Some(v) if matches!(v.as_bytes(), b"1")
         ) || matches!(
-            option_env!("OPENCODE_RUNE_BUILD_CHANNEL"),
+            option_env!("LM9_OPENCODE_RUNE_BUILD_CHANNEL"),
             Some(v) if !v.is_empty() && !matches!(v.as_bytes(), b"local")
         ));
     (cfg!(any(target_os = "macos", target_os = "windows", target_os = "linux")) && bundle_assets) || linux_packaged
@@ -45,7 +45,7 @@ const BUNDLE_NOTICES: bool = {
 #[cfg(all(not(target_arch = "wasm32"), debug_assertions))]
 const RAW_NOTICES: &str = if BUNDLE_NOTICES { "" } else { include_str!("../../../../../THIRD_PARTY_NOTICES.md") };
 #[cfg(all(not(target_arch = "wasm32"), not(debug_assertions)))]
-opencode_kit::pack_raw_deflate!(packed, (if super::BUNDLE_NOTICES { "" } else { include_str!("../../../../../THIRD_PARTY_NOTICES.md") }).as_bytes());
+lm9_opencode_kit::pack_raw_deflate!(packed, (if super::BUNDLE_NOTICES { "" } else { include_str!("../../../../../THIRD_PARTY_NOTICES.md") }).as_bytes());
 
 /// Whether the Third-party notices dialog is open and which license disclosures are expanded.
 #[derive(Default)]
@@ -165,13 +165,13 @@ fn load_bundled_notices() -> Vec<Section> {
         {
             return parse_notices(&raw);
         }
-        let slug = match option_env!("OPENCODE_RUNE_BUILD_CHANNEL") {
-            Some("stable") => "opencode",
-            Some("dev") => "opencode-dev",
-            Some("beta") => "opencode-rune",
-            _ => "opencode-dev-local",
+        let slug = match option_env!("LM9_OPENCODE_RUNE_BUILD_CHANNEL") {
+            Some("stable") => "lm9-opencode",
+            Some("dev") => "lm9-opencode-dev",
+            Some("beta") => "lm9-opencode-rune",
+            _ => "lm9-opencode-dev-local",
         };
-        for dir in [slug, "opencode-desktop"] {
+        for dir in [slug, "lm9-opencode-desktop"] {
             if let Ok(raw) = std::fs::read_to_string(doc_dir.join(dir).join(FILE)) {
                 return parse_notices(&raw);
             }
@@ -187,7 +187,7 @@ fn sections() -> &'static [Section] {
         #[cfg(debug_assertions)]
         { parse_notices(RAW_NOTICES) }
         #[cfg(not(debug_assertions))]
-        { opencode_kit::json::decompress_raw_utf8_exact(&packed::DATA, packed::RAW_LEN).map_or_else(Vec::new, |s| parse_notices(&s)) }
+        { lm9_opencode_kit::json::decompress_raw_utf8_exact(&packed::DATA, packed::RAW_LEN).map_or_else(Vec::new, |s| parse_notices(&s)) }
     })
 }
 

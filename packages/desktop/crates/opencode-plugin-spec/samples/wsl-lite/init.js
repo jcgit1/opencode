@@ -1,8 +1,8 @@
 // The window half: one per window. It adds the Add WSL server dialog and a settings section, and
 // reaches the app half through its contract.
 
-const plugin = require("@opencode/plugin");
-const ui = require("@opencode/ui");
+const plugin = require("@lm9opencode/plugin");
+const ui = require("@lm9opencode/ui");
 
 /**
  * @typedef {{ refresh: () => void, start: (name: string) => void }} WslApi
@@ -64,7 +64,7 @@ module.exports = plugin.defineWindow((ctx) => {
         render: (view) =>
             view.Memo("add", distro.Version(), () =>
                 ui.col({ gap: 12, w: "full" }, [
-                    ui.text("Starts OpenCode inside a WSL distro and adds it to your servers.", {
+                    ui.text("Starts LM9 OpenCode inside a WSL distro and adds it to your servers.", {
                         color: "text-weak",
                         wrap: true,
                     }),

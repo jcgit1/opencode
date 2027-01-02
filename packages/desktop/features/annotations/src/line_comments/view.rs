@@ -18,9 +18,9 @@ mod editor;
 
 use std::rc::Rc;
 
-use opencode_ui::focus::FocusExt;
-use opencode_ui::popup::{Item, Menu, PopupHost, menu_button as ui_menu_button, open as ui_popup_open};
-use opencode_ui::virtual_key::with_prefixed_key;
+use lm9_opencode_ui::focus::FocusExt;
+use lm9_opencode_ui::popup::{Item, Menu, PopupHost, menu_button as ui_menu_button, open as ui_popup_open};
+use lm9_opencode_ui::virtual_key::with_prefixed_key;
 use rune::{Color, Cursor, Drag, El, Icon, Phase, TextStyle, Tx, col, el, icon, row, text};
 use session_view::palette::{Elevate as _, Pal};
 
@@ -103,8 +103,8 @@ pub fn annotations<H: LineCommentsHost + 'static>(s: &H, p: &Pal, spot: &Spot, s
             .on_file(&spot.path)
             .filter(|c| c.selection.anchor_side() == side && c.selection.anchor_line() == line)
             .map(|c| match mode.editing(&c.id) {
-                Some(draft) if narrow => editor_v1::<H>(s, p, spot, draft, c.selection.label(), opencode_i18n::t!("common.save"), Some(&c.id)),
-                Some(draft) => editor_v2::<H>(s, p, spot, draft, opencode_i18n::t!("common.save"), Some(&c.id)),
+                Some(draft) if narrow => editor_v1::<H>(s, p, spot, draft, c.selection.label(), lm9_opencode_i18n::t!("common.save"), Some(&c.id)),
+                Some(draft) => editor_v2::<H>(s, p, spot, draft, lm9_opencode_i18n::t!("common.save"), Some(&c.id)),
                 None if narrow => card_v1::<H>(s, p, spot, c),
                 None => card_v2::<H>(s, p, spot, c),
             })
@@ -128,8 +128,8 @@ pub fn annotations_with<H: 'static>(s: &H, p: &Pal, spot: &Spot, side: rune_kit:
         .on_file(&spot.path)
         .filter(|c| c.selection.anchor_side() == side && c.selection.anchor_line() == line)
         .map(|c| match mode.editing(&c.id) {
-            Some(draft) if narrow => editor_v1_with::<H>(HostRef { host: s, cast }, p, spot, draft, c.selection.label(), opencode_i18n::t!("common.save"), Some(&c.id)),
-            Some(draft) => editor_v2_with::<H>(HostRef { host: s, cast }, p, spot, draft, opencode_i18n::t!("common.save"), Some(&c.id)),
+            Some(draft) if narrow => editor_v1_with::<H>(HostRef { host: s, cast }, p, spot, draft, c.selection.label(), lm9_opencode_i18n::t!("common.save"), Some(&c.id)),
+            Some(draft) => editor_v2_with::<H>(HostRef { host: s, cast }, p, spot, draft, lm9_opencode_i18n::t!("common.save"), Some(&c.id)),
             None if narrow => card_v1_with::<H>(s, cast, p, spot, c),
             None => card_v2_with::<H>(s, cast, p, spot, c),
         })
@@ -144,9 +144,9 @@ fn draft_box<H: LineCommentsHost + 'static>(s: &H, p: &Pal, spot: &Spot, side: r
     let range = mode.draft_range().filter(|r| r.anchor_side() == side && r.anchor_line() == line)?;
     let draft = mode.draft()?;
     Some(if spot.surface == Surface::Narrow {
-        editor_v1::<H>(s, p, spot, draft, range.label(), opencode_i18n::t!("ui.lineComment.submit"), None)
+        editor_v1::<H>(s, p, spot, draft, range.label(), lm9_opencode_i18n::t!("ui.lineComment.submit"), None)
     } else {
-        editor_v2::<H>(s, p, spot, draft, opencode_i18n::t!("ui.lineComment.submit"), None)
+        editor_v2::<H>(s, p, spot, draft, lm9_opencode_i18n::t!("ui.lineComment.submit"), None)
     })
 }
 
@@ -157,9 +157,9 @@ fn draft_box_with<H: 'static>(s: &H, cast: HostCast<H>, p: &Pal, spot: &Spot, si
     let range = mode.draft_range().filter(|r| r.anchor_side() == side && r.anchor_line() == line)?;
     let draft = mode.draft()?;
     Some(if spot.surface == Surface::Narrow {
-        editor_v1_with::<H>(HostRef { host: s, cast }, p, spot, draft, range.label(), opencode_i18n::t!("ui.lineComment.submit"), None)
+        editor_v1_with::<H>(HostRef { host: s, cast }, p, spot, draft, range.label(), lm9_opencode_i18n::t!("ui.lineComment.submit"), None)
     } else {
-        editor_v2_with::<H>(HostRef { host: s, cast }, p, spot, draft, opencode_i18n::t!("ui.lineComment.submit"), None)
+        editor_v2_with::<H>(HostRef { host: s, cast }, p, spot, draft, lm9_opencode_i18n::t!("ui.lineComment.submit"), None)
     })
 }
 
@@ -251,11 +251,11 @@ fn card_v2_with<H: 'static>(s: &H, cast: HostCast<H>, p: &Pal, spot: &Spot, c: &
 fn menu_button(host: &dyn LineCommentsHost, p: &Pal, spot: &Spot, c: &LineComment, v1: bool) -> El {
     let anchor = format!("line-comment-menu-{}", c.id);
     let (spot, id, range, saved) = (spot.clone(), c.id.clone(), c.selection, c.comment.clone());
-    let label = opencode_i18n::t!("common.moreOptions");
+    let label = lm9_opencode_i18n::t!("common.moreOptions");
     let b = if v1 {
         // A ghost small IconButton whose glyph `[data-slot=icon-svg] { color: var(--white) }`
         // whitens (`line-comment-styles.ts:39-41`).
-        // `ReviewCommentMenu` switched from `dot-grid` to `outline-dots` (`packages/session-ui/src/components/session-review.tsx:145`, `opencode#67967`).
+        // `ReviewCommentMenu` switched from `dot-grid` to `outline-dots` (`packages/session-ui/src/components/session-review.tsx:145`, `lm9-opencode#67967`).
         el().key(anchor.clone()).size(24.0, 24.0).radius(6.0).center().child(icon(&rune_theme_opencode::icons::OUTLINE_DOTS, 16.0).color(Color::WHITE))
     } else {
         el().key(anchor.clone()).size(20.0, 20.0).padding(2.0).radius(4.0).center().child(icon(&OVERFLOW, 16.0).color(p.icon_muted))
@@ -270,8 +270,8 @@ fn menu_button(host: &dyn LineCommentsHost, p: &Pal, spot: &Spot, c: &LineCommen
     let menu = Menu::new(label)
         .min_width(160.0)
         .align(rune::Align::End)
-        .item(Item::new("edit", opencode_i18n::t!("common.edit")))
-        .item(Item::new("delete", opencode_i18n::t!("common.delete")));
+        .item(Item::new("edit", lm9_opencode_i18n::t!("common.edit")))
+        .item(Item::new("delete", lm9_opencode_i18n::t!("common.delete")));
     let on_pick: CommentMenuPick = Rc::new(move |host, picked, tx| {
         on_menu_pick(host, &spot, &id, range, &saved, picked, tx);
     });
@@ -288,9 +288,9 @@ fn card_v1_shell(host: &dyn LineCommentsHost, p: &Pal, spot: &Spot, c: &LineComm
     let (face, ring) = v1_face(p);
     let label = format!(
         "{}{}{}",
-        opencode_i18n::t!("ui.lineComment.label.prefix"),
+        lm9_opencode_i18n::t!("ui.lineComment.label.prefix"),
         c.selection.label(),
-        opencode_i18n::t!("ui.lineComment.label.suffix"),
+        lm9_opencode_i18n::t!("ui.lineComment.label.suffix"),
     );
     with_prefixed_key("line-comment-", &c.id, |k| col().key(k))
         .role("button")

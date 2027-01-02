@@ -17,11 +17,11 @@ use std::cell::Cell;
 use std::sync::OnceLock;
 use std::sync::atomic::{AtomicU64, Ordering};
 
-use opencode_i18n::t;
+use lm9_opencode_i18n::t;
 use rune::{Cursor, El, Icon, Link, LinkPaint, TextStyle, Tx, WakeKey, col, el, icon, row, text};
-use opencode_ui::focus::FocusExt;
-use opencode_ui::palette::Pal;
-use opencode_ui::virtual_key::{format_u64, with_stack_key_parts};
+use lm9_opencode_ui::focus::FocusExt;
+use lm9_opencode_ui::palette::Pal;
+use lm9_opencode_ui::virtual_key::{format_u64, with_stack_key_parts};
 
 pub use self::notices::NoticesState;
 #[cfg(not(target_arch = "wasm32"))]
@@ -66,13 +66,13 @@ fn legal_icon() -> Option<&'static Icon> {
 }
 
 #[cfg(not(debug_assertions))]
-opencode_kit::pack_raw_deflate!(packed_legal, include_str!("../../assets/legal.svg.body").as_bytes());
+lm9_opencode_kit::pack_raw_deflate!(packed_legal, include_str!("../../assets/legal.svg.body").as_bytes());
 
 #[cfg(not(debug_assertions))]
 #[cold]
 #[inline(never)]
 fn decode_legal() -> Option<Icon> {
-    let text = opencode_kit::json::decompress_raw_utf8_exact(&packed_legal::DATA, packed_legal::RAW_LEN)?;
+    let text = lm9_opencode_kit::json::decompress_raw_utf8_exact(&packed_legal::DATA, packed_legal::RAW_LEN)?;
     Some(Icon { name: LEGAL_NAME, view: LEGAL_VIEW, body: Box::leak(text.into_boxed_str()) })
 }
 
@@ -206,7 +206,7 @@ fn view_impl<H: AboutHost>(s: &dyn SettingsHost, p: &Pal) -> El {
         .cursor(Cursor::Pointer)
         .hover_group_focus()
         .hover(p.layer2)
-        // The ring follows the hover fill, which reaches past the label (`settings.css`, opencode#65215).
+        // The ring follows the hover fill, which reaches past the label (`settings.css`, lm9-opencode#65215).
         .focus_default(p)
         .on_press(move |s: &mut H, tx: &mut Tx| {
             <H as AboutHost>::with_host_mut(s, |h| copy_version(h, &copy, tx));
@@ -259,7 +259,7 @@ fn build_about_page(s: &dyn SettingsHost, p: &Pal, others: u32, parts: [El; 3], 
             .wrap()
             .align(rune::Align::Center)
     };
-    let others_label = opencode_i18n::plural!("settings.about.otherContributor", others);
+    let others_label = lm9_opencode_i18n::plural!("settings.about.otherContributor", others);
     let mut writers: Vec<String> = WRITERS.iter().map(|w| (*w).to_owned()).collect();
     writers.push(others_label.clone());
     let mut writer_links: Vec<(String, String)> = WRITERS.iter().map(|w| ((*w).to_owned(), profile(w))).collect();
@@ -296,8 +296,8 @@ fn build_about_page(s: &dyn SettingsHost, p: &Pal, others: u32, parts: [El; 3], 
                 .w_full()
                 .items_center()
                 .gap(16.0)
-                .child(credit_line(p, "writers", t!("settings.about.writtenByNames", names = opencode_i18n::list(&writers)), &writer_links, wire_link))
-                .child(credit_line(p, "illustrators", t!("settings.about.illustratedByNames", names = opencode_i18n::list(&ILLUSTRATORS)), &illustrator_links, wire_link)),
+                .child(credit_line(p, "writers", t!("settings.about.writtenByNames", names = lm9_opencode_i18n::list(&writers)), &writer_links, wire_link))
+                .child(credit_line(p, "illustrators", t!("settings.about.illustratedByNames", names = lm9_opencode_i18n::list(&ILLUSTRATORS)), &illustrator_links, wire_link)),
         )
         .child(
             col()
@@ -653,8 +653,8 @@ mod brush_web {
     }
 
     fn spawn_fetch() {
-        let started = opencode_kit::async_task::spawn_async("about-brush", async {
-            let fetched = opencode_kit::client::Server::anonymous("")
+        let started = lm9_opencode_kit::async_task::spawn_async("about-brush", async {
+            let fetched = lm9_opencode_kit::client::Server::anonymous("")
                 .get_bytes_with_limit(URL, MAX_BYTES)
                 .await
                 .ok()

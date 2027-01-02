@@ -1,9 +1,9 @@
 [package]
-name = "opencode-pty"
+name = "lm9-opencode-pty"
 version = "0.6.1"
 edition = "2024"
 rust-version = "1.90"
-description = "Persistent PTY service for OpenCode"
+description = "Persistent PTY service for LM9 OpenCode"
 license = "MIT"
 repository = "https://github.com/anomalyco/opencode"
 links = "ghostty-vt"

@@ -1,20 +1,20 @@
 //! Status of services at the default location.
 
-use opencode_api::generated::{McpServer, McpServerStatus};
-use opencode_store::Catalog;
-use opencode_tui_ui::dialog::{DialogCx, layout};
+use lm9_opencode_api::generated::{McpServer, McpServerStatus};
+use lm9_opencode_store::Catalog;
+use lm9_opencode_tui_ui::dialog::{DialogCx, layout};
 
 use crate::prelude::*;
 
 pub fn install(tui: &Rc<Tui>) {
-    let command = TuiCommand::new("opencode.status", bind!(tui, |tui, _, _| show(&tui)))
+    let command = TuiCommand::new("lm9-opencode.status", bind!(tui, |tui, _, _| show(&tui)))
         .bind(Bind::Off)
         .title("View status")
         .group("System")
         .palette()
         .slash("status");
     tui.keymap
-        .install("status", [KeymapLayer::global(vec![command]), KeymapLayer::default().bindings(["opencode.status"])]);
+        .install("status", [KeymapLayer::global(vec![command]), KeymapLayer::default().bindings(["lm9-opencode.status"])]);
 }
 
 pub fn show(tui: &Tui) {

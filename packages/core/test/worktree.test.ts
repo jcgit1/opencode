@@ -4,30 +4,30 @@ import fs from "fs/promises"
 import path from "path"
 import { and, eq, isNull } from "drizzle-orm"
 import { Context, Effect, Exit, Fiber, Layer, Queue, Scope, Stream } from "effect"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Git } from "@opencode/core/git"
-import { Database } from "@opencode/core/database/database"
-import { Bus } from "@opencode/core/bus"
-import { Project } from "@opencode/core/project"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { Worktree } from "@opencode/core/worktree"
-import { WorktreeStrategies } from "@opencode/core/worktree/strategies"
-import { WorktreeDirectory } from "@opencode/core/worktree/directory"
-import { WorktreeTable } from "@opencode/core/worktree/sql"
-import { WorktreeGit } from "@opencode/core/worktree/git"
-import { EnvironmentHost } from "@opencode/core/environment/host"
-import { Location } from "@opencode/core/location"
-import { Global } from "@opencode/util/global"
-import { FSUtil } from "@opencode/util/fs-util"
-import { AppProcess } from "@opencode/util/process"
-import { Config } from "@opencode/core/config"
-import { ConfigNormalize } from "@opencode/core/config/normalize"
-import { ConfigObservers } from "@opencode/core/config/plugin/observers"
-import { Document, Event, Info } from "@opencode/schema/config"
-import { EventManifest } from "@opencode/schema/event-manifest"
-import { Workspace } from "@opencode/schema/workspace"
+import { AppNodeBuilder } from "@lm9opencode/core/effect/app-node-builder"
+import { LayerNode } from "@lm9opencode/util/effect/layer-node"
+import { AbsolutePath } from "@lm9opencode/core/schema"
+import { Git } from "@lm9opencode/core/git"
+import { Database } from "@lm9opencode/core/database/database"
+import { Bus } from "@lm9opencode/core/bus"
+import { Project } from "@lm9opencode/core/project"
+import { ProjectTable } from "@lm9opencode/core/project/sql"
+import { Worktree } from "@lm9opencode/core/worktree"
+import { WorktreeStrategies } from "@lm9opencode/core/worktree/strategies"
+import { WorktreeDirectory } from "@lm9opencode/core/worktree/directory"
+import { WorktreeTable } from "@lm9opencode/core/worktree/sql"
+import { WorktreeGit } from "@lm9opencode/core/worktree/git"
+import { EnvironmentHost } from "@lm9opencode/core/environment/host"
+import { Location } from "@lm9opencode/core/location"
+import { Global } from "@lm9opencode/util/global"
+import { FSUtil } from "@lm9opencode/util/fs-util"
+import { AppProcess } from "@lm9opencode/util/process"
+import { Config } from "@lm9opencode/core/config"
+import { ConfigNormalize } from "@lm9opencode/core/config/normalize"
+import { ConfigObservers } from "@lm9opencode/core/config/plugin/observers"
+import { Document, Event, Info } from "@lm9opencode/schema/config"
+import { EventManifest } from "@lm9opencode/schema/event-manifest"
+import { Workspace } from "@lm9opencode/schema/workspace"
 import { host } from "./plugin/host"
 import { initRepo } from "./fixture/git"
 import { tmpdir, tmpdirScoped } from "./fixture/tmpdir"
@@ -299,7 +299,7 @@ describe.concurrent("Worktree", () => {
       yield* config.setEntries([
         new Document({
           type: "document",
-          path: abs(path.join(root.path, "global/opencode.json")),
+          path: abs(path.join(root.path, "global/lm9-opencode.json")),
           info: new Info({ worktree: { directory: ".lane/trees" } }),
         }),
       ])
@@ -308,7 +308,7 @@ describe.concurrent("Worktree", () => {
         projectID: initial.id,
         commands: {
           start:
-            "bun -e \"await Bun.write('setup.json', JSON.stringify([process.env.OPENCODE_WORKTREE_BASE, process.env.OPENCODE_WORKTREE_PATH, process.cwd()]))\"",
+            "bun -e \"await Bun.write('setup.json', JSON.stringify([process.env.LM9_OPENCODE_WORKTREE_BASE, process.env.LM9_OPENCODE_WORKTREE_PATH, process.cwd()]))\"",
         },
       })
 
@@ -913,12 +913,12 @@ describe.concurrent("Worktree", () => {
       const documents = [
         new Document({
           type: "document",
-          path: abs(path.join(input.root.path, "opencode.json")),
+          path: abs(path.join(input.root.path, "lm9-opencode.json")),
           info: new Info({ worktree: { directory: "outer" } }),
         }),
         new Document({
           type: "document",
-          path: abs(path.join(input.root.path, "nested/opencode.json")),
+          path: abs(path.join(input.root.path, "nested/lm9-opencode.json")),
           info: new Info({ worktree: { directory: "copies" } }),
         }),
       ]
@@ -980,7 +980,7 @@ describe.concurrent("Worktree", () => {
         yield* config.setEntries([
           new Document({
             type: "document",
-            path: abs(path.join(home, ".config/opencode/opencode.json")),
+            path: abs(path.join(home, ".config/lm9-opencode/lm9-opencode.json")),
             info: new Info({ worktree: { directory: item.directory } }),
           }),
         ])

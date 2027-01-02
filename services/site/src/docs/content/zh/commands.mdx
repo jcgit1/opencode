@@ -15,14 +15,14 @@ Review $ARGUMENTS for bugs and missing tests.
 /review src/auth.ts
 ```
 
-OpenCode 会把 `Review src/auth.ts for bugs and missing tests.` 作为用户提示词提交。
+LM9 OpenCode 会把 `Review src/auth.ts for bugs and missing tests.` 作为用户提示词提交。
 
 ## Markdown
 
-全局命令放在 `~/.config/opencode/commands/`，项目命令放在 `.opencode/commands/`。
+全局命令放在 `~/.config/lm9-opencode/commands/`，项目命令放在 `.opencode/commands/`。
 
 ```text
-~/.config/opencode/commands/review.md
+~/.config/lm9-opencode/commands/review.md
 .opencode/commands/review.md
 ```
 
@@ -48,9 +48,9 @@ Review $ARGUMENTS. Report bugs first.
 
 ## JSON
 
-在任意 OpenCode JSON 或 JSONC [配置文件](/config)的 `commands` 下定义命令。每个命令都需要一个 `template`。
+在任意 LM9 OpenCode JSON 或 JSONC [配置文件](/config)的 `commands` 下定义命令。每个命令都需要一个 `template`。
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "commands": {
@@ -77,7 +77,7 @@ Markdown 文件头的元数据与 JSON 条目支持相同的字段，只是 Mark
 
 例如，下面这个 JSON 命令设置了目前所有的可选字段：
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "commands": {
     "audit": {
@@ -119,11 +119,11 @@ Check $1. Focus on $2.
 Compare $1 with $2.
 ```
 
-对于 `/compare api stable branch`，OpenCode 提交的是 `Compare api with stable branch.`
+对于 `/compare api stable branch`，LM9 OpenCode 提交的是 `Compare api with stable branch.`
 
 ## 回退
 
-如果模板中没有 `$ARGUMENTS` 或位置占位符，OpenCode 会在一个空行之后追加非空的参数。
+如果模板中没有 `$ARGUMENTS` 或位置占位符，LM9 OpenCode 会在一个空行之后追加非空的参数。
 
 ```md title=".opencode/commands/explain.md"
 Explain this code clearly.
@@ -147,7 +147,7 @@ Review this diff:
 !`git diff --stat && git diff`
 ```
 
-OpenCode 会在当前项目位置使用配置的 shell 运行每个代码块，并插入它们的合并输出。参数占位符会先被展开：
+LM9 OpenCode 会在当前项目位置使用配置的 shell 运行每个代码块，并插入它们的合并输出。参数占位符会先被展开：
 
 ```md title=".opencode/commands/history.md"
 Summarize these commits:
@@ -158,7 +158,7 @@ Summarize these commits:
 对于 `/history 5`，shell 收到的是 `git log --oneline -5`。不要把不受信任的参数放进 shell 代码块。
 
 <Callout type="warning">
-  Shell 代码块会在 OpenCode 处理命令时运行，不经过 agent 的工具权限流程。只使用来自可信来源的命令。
+  Shell 代码块会在 LM9 OpenCode 处理命令时运行，不经过 agent 的工具权限流程。只使用来自可信来源的命令。
 </Callout>
 
 ## 附件
@@ -169,7 +169,7 @@ Summarize these commits:
 Review @README.md.
 ```
 
-如需附加文件，请在调用命令时通过输入框添加。OpenCode 提交展开后的提示词时，会保留这些从输入框添加的附件。
+如需附加文件，请在调用命令时通过输入框添加。LM9 OpenCode 提交展开后的提示词时，会保留这些从输入框添加的附件。
 
 ## 执行
 
@@ -216,7 +216,7 @@ subagent: true
 Audit $ARGUMENTS for bugs and missing tests.
 ```
 
-父会话仍然可用，并保持原有的 agent 和模型。子会话结束后，OpenCode 会把它的结果或失败信息发回父会话。
+父会话仍然可用，并保持原有的 agent 和模型。子会话结束后，LM9 OpenCode 会把它的结果或失败信息发回父会话。
 
 | 值 | 行为 |
 | --- | --- |
@@ -238,14 +238,14 @@ subtask: true
 Markdown 命令和 JSON 命令共用同一个注册表。后加载的来源会替换先前同名的命令。
 
 ```text
-~/.config/opencode/commands/review.md   # Lower priority
+~/.config/lm9-opencode/commands/review.md   # Lower priority
 .opencode/commands/review.md           # Replaces the global command
 ```
 
-项目来源优先于全局来源，离当前目录更近的项目来源优先于上级目录中的来源。自定义定义也可以替换先前的内置命令。OpenCode 会自动重新加载命令文件和配置变更。
+项目来源优先于全局来源，离当前目录更近的项目来源优先于上级目录中的来源。自定义定义也可以替换先前的内置命令。LM9 OpenCode 会自动重新加载命令文件和配置变更。
 
 ```md title=".opencode/commands/review.md"
 Review only the staged changes: !`git diff --cached`
 ```
 
-保存这个文件后，`/review` 会立即更新，无需重启 OpenCode。
+保存这个文件后，`/review` 会立即更新，无需重启 LM9 OpenCode。

@@ -1,5 +1,5 @@
 //! Opt-in versioned GPU frame lane metadata, bounds, and session-scoped handle validation shared
-//! between `opencode-feature-office` and `opencode-office-engine`.
+//! between `lm9-opencode-feature-office` and `lm9-opencode-office-engine`.
 //!
 //! Backward compatibility:
 //! - `PROTOCOL_VERSION` stays `1`.
@@ -82,7 +82,7 @@ pub enum GpuTransportKind {
 
 /// Pixel channel layout stored in a shared GPU texture.
 ///
-/// `rune::NativeSurface` accepts BGRA8 (not packed RGBA8), so `opencode-office-engine` runs an
+/// `rune::NativeSurface` accepts BGRA8 (not packed RGBA8), so `lm9-opencode-office-engine` runs an
 /// explicit lossless producer-side RGBA8 -> BGRA8 render pass instead of reinterpreting channels.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(any(feature = "host", feature = "engine"), derive(Serialize, Deserialize))]
@@ -110,7 +110,7 @@ pub enum GpuAlphaMode {
     Straight,
 }
 
-/// Opt-in GPU frame lane capabilities advertised by `opencode-office-engine` in `Response::Hello`.
+/// Opt-in GPU frame lane capabilities advertised by `lm9-opencode-office-engine` in `Response::Hello`.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 #[cfg_attr(feature = "engine", derive(Serialize))]
 #[cfg_attr(feature = "host", derive(Deserialize))]
@@ -125,7 +125,7 @@ pub struct GpuLaneCapabilities {
 }
 
 impl GpuLaneCapabilities {
-    /// Default capability record advertised by Windows `opencode-office-engine` builds.
+    /// Default capability record advertised by Windows `lm9-opencode-office-engine` builds.
     pub fn windows_d3d12_default() -> Self {
         Self {
             version: GPU_LANE_VERSION,
@@ -145,7 +145,7 @@ impl GpuLaneCapabilities {
             && self.max_pool_bytes >= 4
     }
 
-    /// Default capability record advertised by macOS `opencode-office-engine` builds.
+    /// Default capability record advertised by macOS `lm9-opencode-office-engine` builds.
     pub fn macos_iosurface_default() -> Self {
         Self {
             version: GPU_LANE_VERSION,
@@ -271,9 +271,9 @@ pub struct GpuPoolSlot {
     pub format: GpuPixelFormat,
     pub color_space: GpuColorSpace,
     pub alpha: GpuAlphaMode,
-    /// Session-scoped NT object name (`Local\opencode-office-<nonce>-e<epoch>-s<slot>-g<gen>`).
+    /// Session-scoped NT object name (`Local\lm9-opencode-office-<nonce>-e<epoch>-s<slot>-g<gen>`).
     pub texture_name: String,
-    /// Session-scoped per-slot release fence name (`Local\opencode-office-<nonce>-e<epoch>-f<slot>`).
+    /// Session-scoped per-slot release fence name (`Local\lm9-opencode-office-<nonce>-e<epoch>-f<slot>`).
     pub release_fence_name: String,
 }
 
@@ -379,17 +379,17 @@ pub fn mach_service_name(nonce: &str, epoch: u64) -> String {
 
 /// Session-scoped Windows NT object namespace prefix binding shared handles to `nonce`.
 pub fn handle_name_prefix(nonce: &str) -> String {
-    format!("Local\\opencode-office-{nonce}-")
+    format!("Local\\lm9-opencode-office-{nonce}-")
 }
 
 /// Canonical shared texture NT handle name for `(nonce, epoch, slot_id, generation)`.
 pub fn texture_handle_name(nonce: &str, epoch: u64, slot_id: u32, generation: u64) -> String {
-    format!("Local\\opencode-office-{nonce}-e{epoch}-s{slot_id}-g{generation}")
+    format!("Local\\lm9-opencode-office-{nonce}-e{epoch}-s{slot_id}-g{generation}")
 }
 
 /// Canonical per-slot shared `ID3D12Fence` release handle name for `(nonce, epoch, slot_id)`.
 pub fn fence_handle_name(nonce: &str, epoch: u64, slot_id: u32) -> String {
-    format!("Local\\opencode-office-{nonce}-e{epoch}-f{slot_id}")
+    format!("Local\\lm9-opencode-office-{nonce}-e{epoch}-f{slot_id}")
 }
 
 /// Verifies that `name` stays strictly within `nonce`'s `Local\` prefix with no path separators,

@@ -4,9 +4,9 @@
   content.
 -->
 
-# Report an opencode Issue
+# Report an lm9-opencode Issue
 
-Use this skill when the user wants to report an opencode issue or bug. Your job
+Use this skill when the user wants to report an lm9-opencode issue or bug. Your job
 is to turn the user's problem into a useful GitHub issue with standard
 diagnostics plus the context needed to reproduce and resolve it.
 
@@ -19,7 +19,7 @@ diagnostics plus the context needed to reproduce and resolve it.
    `gh issue list --repo anomalyco/opencode --state all --search "<keywords>"`.
    If one matches, give the user its URL and offer to add their details there
    instead of opening a new one.
-3. Collect the standard diagnostics below. Compare the opencode version with the
+3. Collect the standard diagnostics below. Compare the lm9-opencode version with the
    latest release (`gh release view --repo anomalyco/opencode --json tagName`).
    If the user is behind, ask them to update and check whether it still happens.
 4. Ask only for missing details that are necessary to reproduce or understand
@@ -40,9 +40,9 @@ that the user says differ, for example when the bug is in another install.
 
 Collect these values when possible:
 
-- opencode version: run `opencode --version`.
-- Client: the TUI, the desktop app, `opencode run`, the web app, or a server
-  started with `opencode serve`.
+- lm9-opencode version: run `lm9-opencode --version`.
+- Client: the TUI, the desktop app, `lm9-opencode run`, the web app, or a server
+  started with `lm9-opencode serve`.
 - Model and provider: the provider and model ID in use when the problem
   happened, if the problem involves a model.
 - Operating system: run `uname -a` on Unix-like systems, or `ver` on Windows.
@@ -52,8 +52,8 @@ Collect these values when possible:
   Windows when relevant.
 - Install/channel context: include whether this appears to be local, dev, beta,
   or release if the version output or environment reveals it.
-- Active plugins: the snapshot lists plugins from opencode config only. Also
-  check `plugins` in `~/.config/opencode/cli.json` for terminal plugins, and
+- Active plugins: the snapshot lists plugins from lm9-opencode config only. Also
+  check `plugins` in `~/.config/lm9-opencode/cli.json` for terminal plugins, and
   local plugin files under `.opencode/plugin/` or `.opencode/plugins/`. Record
   plugin names and versions, and note if plugin status could not be determined.
 
@@ -62,7 +62,7 @@ guessing.
 
 ## Logs
 
-OpenCode writes logs to `opencode.log` in the log directory named in the
+LM9 OpenCode writes logs to `opencode.log` in the log directory named in the
 snapshot, or `opencode-<channel>.log` for builds run from source. Find the
 lines around the failure, such as the error and the few lines before it, and
 include only those, at most about 40 lines. Never attach a whole log file.
@@ -77,7 +77,7 @@ Capture the details that make the issue actionable:
 - Reproduction steps, ideally minimal and numbered.
 - Relevant logs, stack traces, screenshots, terminal output, or config snippets.
 - Whether the issue is reproducible consistently, intermittently, or only once.
-- Recent changes that may be related, such as updating opencode, changing
+- Recent changes that may be related, such as updating lm9-opencode, changing
   config, installing a plugin, changing terminal, or switching workspace.
 - Workarounds tried and whether they helped.
 
@@ -99,7 +99,7 @@ otherwise:
 
 ## Environment
 
-- opencode version: <!-- value or Unavailable: reason -->
+- lm9-opencode version: <!-- value or Unavailable: reason -->
 - Client: <!-- TUI, desktop, run, web, or serve -->
 - Model and provider: <!-- provider/model, or Not relevant -->
 - OS: <!-- value or Unavailable: reason -->
@@ -170,7 +170,7 @@ paste a token into chat:
   in a browser on another device.
 - **Token via environment variable (manual submit):** if `GH_TOKEN` is already
   set in a shell, the user can submit the confirmed issue themselves with
-  `gh issue create` there. A running OpenCode background service will not
+  `gh issue create` there. A running LM9 OpenCode background service will not
   inherit variables set later in the user's shell (`gh` recommends `GH_TOKEN`
   for headless use and fine-grained personal access tokens; see
   `gh help environment`).

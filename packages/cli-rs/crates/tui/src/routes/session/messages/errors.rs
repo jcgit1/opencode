@@ -2,8 +2,8 @@
 
 use std::collections::HashSet;
 
-use opencode_api::generated::{SessionMessageAssistant, SessionMessageAssistantRetry, SessionStructuredError};
-use opencode_util::time::{self, Zone};
+use lm9_opencode_api::generated::{SessionMessageAssistant, SessionMessageAssistantRetry, SessionStructuredError};
+use lm9_opencode_util::time::{self, Zone};
 
 use super::list::Context;
 use crate::dialogs::{go_upsell, usage};
@@ -70,7 +70,7 @@ pub struct LimitNotice {
     pub title: String,
     pub body: String,
     pub key: Option<String>,
-    /// The next steps OpenCode Console offers, as a label and the URL it opens.
+    /// The next steps LM9 OpenCode Console offers, as a label and the URL it opens.
     pub links: Vec<(String, String)>,
 }
 
@@ -96,7 +96,7 @@ impl StepError {
         let interrupted = message.error.as_ref().is_some_and(|error| error.message == "Step interrupted");
         let notice = match &message.error {
             Some(error) if !interrupted && message.retry.is_none() => {
-                // OpenCode Console jitters a free-tier refusal's retry-after on purpose, so it is not a reset time to show.
+                // LM9 OpenCode Console jitters a free-tier refusal's retry-after on purpose, so it is not a reset time to show.
                 if error.r#type == "provider.free-limit" {
                     Notice::FreeLimit
                 } else if let Some(limit) = limit_notice(cx, message, error) {
@@ -130,12 +130,12 @@ impl StepError {
                     .row()
                     .flex_wrap(Wrap::Wrap)
                     .column_gap(1)
-                    .child(&Text::new(app, "Upgrade to OpenCode Go →").fg(muted))
+                    .child(&Text::new(app, "Upgrade to LM9 OpenCode Go →").fg(muted))
                     .child(&link);
                 let actions = vec![
                     Span::styled("Sign in → ", Style::new().fg(muted)),
                     Span::styled("/connect", Style::new().fg(base)),
-                    Span::styled(" → OpenCode · Switch model → ", Style::new().fg(muted)),
+                    Span::styled(" → LM9 OpenCode · Switch model → ", Style::new().fg(muted)),
                     Span::styled("/models", Style::new().fg(base)),
                 ];
                 self.notice.add(
@@ -282,7 +282,7 @@ fn limit_notice(
     });
     let from_console = local
         .provider(message.model.provider_id.as_str())
-        .is_some_and(|provider| provider.integration_id.as_ref().is_some_and(|id| id.0 == "opencode"));
+        .is_some_and(|provider| provider.integration_id.as_ref().is_some_and(|id| id.0 == "lm9-opencode"));
     if let Some(mut notice) = go_notice(error, &resets, from_console) {
         notice.key = key;
         return Some(notice);
@@ -290,8 +290,8 @@ fn limit_notice(
     match error.r#type.as_str() {
         "provider.go-limit" => {
             let title = match body.and_then(|body| json_string(body, "limitName")).filter(|name| !name.is_empty()) {
-                Some(limit) => format!("OpenCode Go {} usage limit reached", go_window_name(limit)),
-                None => "OpenCode Go usage limit reached".to_owned(),
+                Some(limit) => format!("LM9 OpenCode Go {} usage limit reached", go_window_name(limit)),
+                None => "LM9 OpenCode Go usage limit reached".to_owned(),
             };
             let link = match body.and_then(|body| json_string(body, "workspace")).filter(|id| valid_workspace(id)) {
                 Some(workspace) => format!("https://opencode.ai/console/{workspace}/go"),
@@ -322,7 +322,7 @@ fn limit_notice(
             let workspace = local.usage().flatten().and_then(|info| info.workspace.name.clone());
             Some(LimitNotice {
                 title: format!("{} is out of balance", workspace.as_deref().unwrap_or("Your workspace")),
-                body: "Paid models are paused until an admin adds balance in OpenCode Console. Switch to a free model with"
+                body: "Paid models are paused until an admin adds balance in LM9 OpenCode Console. Switch to a free model with"
                     .to_owned(),
                 key,
                 links: vec![("Add balance in OpenCode Console:".to_owned(), "https://opencode.ai/console".to_owned())],
@@ -332,7 +332,7 @@ fn limit_notice(
     }
 }
 
-/// `goNotice`: a Go refusal's own title and next steps from the metadata OpenCode Console sends. None when Console
+/// `goNotice`: a Go refusal's own title and next steps from the metadata LM9 OpenCode Console sends. None when Console
 /// offers no step a plain member or service key can take, so the usage notice or error line before it stays.
 fn go_notice(error: &SessionStructuredError, resets: &str, from_console: bool) -> Option<LimitNotice> {
     // Console's free limit says the workspace has Go while this client is still on a free model: the fix is to pick a
@@ -340,7 +340,7 @@ fn go_notice(error: &SessionStructuredError, resets: &str, from_console: bool) -
     if error.r#type == "provider.go-active" {
         return Some(LimitNotice {
             title: "Free usage limit reached".to_owned(),
-            body: "Switch to an OpenCode Go model with".to_owned(),
+            body: "Switch to an LM9 OpenCode Go model with".to_owned(),
             key: None,
             links: Vec::new(),
         });
@@ -365,7 +365,7 @@ fn go_notice(error: &SessionStructuredError, resets: &str, from_console: bool) -
         }
         let go = source == "go_balance";
         return Some(LimitNotice {
-            title: if go { "OpenCode Go limit used up" } else { "Your balance is empty" }.to_owned(),
+            title: if go { "LM9 OpenCode Go limit used up" } else { "Your balance is empty" }.to_owned(),
             body: format!(
                 "{}{}Switch to a free model with",
                 if go { "Your balance has run out. " } else { "" },
@@ -380,8 +380,8 @@ fn go_notice(error: &SessionStructuredError, resets: &str, from_console: bool) -
             return None;
         }
         let title = match refusal.limit_name.as_deref().filter(|name| !name.is_empty()) {
-            Some(name) => format!("OpenCode {plan} {} limit reached", go_window_name(name)),
-            None => format!("OpenCode {plan} limit reached"),
+            Some(name) => format!("LM9 OpenCode {plan} {} limit reached", go_window_name(name)),
+            None => format!("LM9 OpenCode {plan} limit reached"),
         };
         return Some(LimitNotice {
             title,
@@ -394,16 +394,16 @@ fn go_notice(error: &SessionStructuredError, resets: &str, from_console: bool) -
         return None;
     }
     let (title, text) = match refusal.reason.as_deref() {
-        Some("ended") => (format!("OpenCode {plan} has ended"), "Your sessions and settings are unchanged.".to_owned()),
+        Some("ended") => (format!("LM9 OpenCode {plan} has ended"), "Your sessions and settings are unchanged.".to_owned()),
         Some("paused") => match refusal.resumes_at {
             Some(at) => (
-                format!("OpenCode {plan} is paused until {}", Zone::Local.at(at as i64)?.month_day()),
+                format!("LM9 OpenCode {plan} is paused until {}", Zone::Local.at(at as i64)?.month_day()),
                 "It resumes on its own then.".to_owned(),
             ),
-            None => (format!("OpenCode {plan} is paused"), "It resumes on its own at the end of the pause.".to_owned()),
+            None => (format!("LM9 OpenCode {plan} is paused"), "It resumes on its own at the end of the pause.".to_owned()),
         },
         Some("lapsed") => (
-            format!("OpenCode {plan} is waiting for its renewal"),
+            format!("LM9 OpenCode {plan} is waiting for its renewal"),
             if refusal.action.as_ref().is_some_and(|action| action.kind == GoActionKind::Pay) {
                 format!("{plan} comes back as soon as next month is paid.")
             } else {
@@ -415,7 +415,7 @@ fn go_notice(error: &SessionStructuredError, resets: &str, from_console: bool) -
     Some(LimitNotice { title, body: format!("{text} Switch to a free model with"), key: None, links })
 }
 
-/// OpenCode Console's Go refusal (`GoRefusal` in `packages/schema/src/go-refusal.ts`): the top-level `metadata`
+/// LM9 OpenCode Console's Go refusal (`GoRefusal` in `packages/schema/src/go-refusal.ts`): the top-level `metadata`
 /// of an error body.
 struct Refusal {
     workspace: Option<String>,
@@ -499,11 +499,11 @@ impl Refusal {
     }
 }
 
-/// Any provider can send an error body, so only an action that opens OpenCode Console is offered.
+/// Any provider can send an error body, so only an action that opens LM9 OpenCode Console is offered.
 fn console_action(value: Option<&serde_json::Value>) -> Option<GoAction> {
     let value = value?;
     let kind = GoActionKind::parse(value.get("kind")?.as_str()?)?;
-    let url = opencode_api::js::parse_url(value.get("url")?.as_str()?).ok()?;
+    let url = lm9_opencode_api::js::parse_url(value.get("url")?.as_str()?).ok()?;
     if url.scheme() != "https" || !url.username().is_empty() || url.password().is_some() {
         return None;
     }
@@ -557,7 +557,7 @@ pub fn now() -> f64 {
 }
 
 /// The free-limit and Go-limit stops (`session.step.failed`): restore the stopped prompt when the prompt is empty, and
-/// offer OpenCode Go on the first free-limit stop of a day. Only stops seen live count: an error that is already
+/// offer LM9 OpenCode Go on the first free-limit stop of a day. Only stops seen live count: an error that is already
 /// there when a message first shows is history.
 #[derive(Default)]
 pub struct LimitWatch {
@@ -569,7 +569,7 @@ pub struct LimitWatch {
 /// A limit stop to act on once the store is unlocked.
 pub struct Stop {
     recalled: Option<String>,
-    /// Whether to offer OpenCode Go: a free limit; a Go limit only restores the prompt.
+    /// Whether to offer LM9 OpenCode Go: a free limit; a Go limit only restores the prompt.
     offer: bool,
 }
 
@@ -642,7 +642,7 @@ fn stopped(tui: &Tui, recalled: Option<String>, offer: bool) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use opencode_api::generated::SessionStructuredErrorResponse;
+    use lm9_opencode_api::generated::SessionStructuredErrorResponse;
 
     fn refusal(r#type: &str, status: i64, body: &str) -> SessionStructuredError {
         SessionStructuredError {
@@ -662,10 +662,10 @@ mod tests {
             r#"{"metadata":{"source":"go_balance","workspace":"wrk_1","action":{"kind":"add_balance","url":"https://opencode.ai/console/wrk_1/go"}}}"#,
         );
         let notice = go_notice(&error, "", true).unwrap();
-        assert_eq!(notice.title, "OpenCode Go limit used up");
+        assert_eq!(notice.title, "LM9 OpenCode Go limit used up");
         assert_eq!(notice.body, "Your balance has run out. Switch to a free model with");
         assert_eq!(notice.links, [("Add balance:".to_owned(), "https://opencode.ai/console/wrk_1/go".to_owned())]);
-        // The same body from a provider that is not OpenCode Console stays a plain error.
+        // The same body from a provider that is not LM9 OpenCode Console stays a plain error.
         assert!(go_notice(&error, "", false).is_none());
 
         // API billing's empty balance keeps the Go wording off, and says who can add balance to a member.
@@ -684,7 +684,7 @@ mod tests {
     fn a_go_active_refusal_names_the_model_switch() {
         let notice = go_notice(&refusal("provider.go-active", 429, ""), "", false).unwrap();
         assert_eq!(notice.title, "Free usage limit reached");
-        assert_eq!(notice.body, "Switch to an OpenCode Go model with");
+        assert_eq!(notice.body, "Switch to an LM9 OpenCode Go model with");
         assert!(notice.links.is_empty());
     }
 
@@ -696,7 +696,7 @@ mod tests {
             r#"{"metadata":{"workspace":"wrk_1","limitName":"weekly","product":"go-plus","action":{"kind":"extra_usage","url":"https://opencode.ai/console/wrk_1/go"}}}"#,
         );
         let notice = go_notice(&limit, "Resets Jan 15, 8:00 PM. ", false).unwrap();
-        assert_eq!(notice.title, "OpenCode Go Plus weekly limit reached");
+        assert_eq!(notice.title, "LM9 OpenCode Go Plus weekly limit reached");
         assert_eq!(notice.body, "Resets Jan 15, 8:00 PM. Switch to a free model with");
 
         let ended = refusal(
@@ -705,7 +705,7 @@ mod tests {
             r#"{"metadata":{"reason":"ended","product":"go-plus","action":{"kind":"renew","url":"https://opencode.ai/console/wrk_1/go"}}}"#,
         );
         let notice = go_notice(&ended, "", false).unwrap();
-        assert_eq!(notice.title, "OpenCode Go Plus has ended");
+        assert_eq!(notice.title, "LM9 OpenCode Go Plus has ended");
         assert_eq!(notice.links, [("Renew Go Plus:".to_owned(), "https://opencode.ai/console/wrk_1/go".to_owned())]);
     }
 
@@ -738,15 +738,15 @@ mod tests {
         }
     }
 
-    /// The simulation clock reads `OPENCODE_DRIVE_NOW` once per process; set it in a child.
+    /// The simulation clock reads `LM9_OPENCODE_DRIVE_NOW` once per process; set it in a child.
     #[test]
     fn screens_read_the_sim_clock() {
         const FIXED: f64 = 1_600_000_000_000.0;
-        if std::env::var_os("OPENCODE_RS_CLOCK_CHILD").is_none() {
+        if std::env::var_os("LM9_OPENCODE_RS_CLOCK_CHILD").is_none() {
             let output = std::process::Command::new(std::env::current_exe().unwrap())
                 .args(["--exact", "routes::session::messages::errors::tests::screens_read_the_sim_clock"])
-                .env("OPENCODE_RS_CLOCK_CHILD", "1")
-                .env("OPENCODE_DRIVE_NOW", (FIXED as i64).to_string())
+                .env("LM9_OPENCODE_RS_CLOCK_CHILD", "1")
+                .env("LM9_OPENCODE_DRIVE_NOW", (FIXED as i64).to_string())
                 .env("TZ", "UTC")
                 .output()
                 .unwrap();

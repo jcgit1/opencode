@@ -1,12 +1,12 @@
 //! Desktop `Plugins` admin service (`Plugins.ListAsync`, `Plugins.CheckUpdatesAsync`,
-//! `Plugins.UpdateAsync`), wired directly to `opencode_kit::client::Server` plugin endpoints.
+//! `Plugins.UpdateAsync`), wired directly to `lm9_opencode_kit::client::Server` plugin endpoints.
 
 use std::rc::Rc;
 
-use opencode_kit::client::PluginEndpoint;
-use opencode_kit::model::{PluginInfo, PluginSource, PluginState};
-use opencode_plugin_runtime::bindings::{EncodeData, TypedCompleter, services::plugins as binding};
-use opencode_plugin_spec as spec;
+use lm9_opencode_kit::client::PluginEndpoint;
+use lm9_opencode_kit::model::{PluginInfo, PluginSource, PluginState};
+use lm9_opencode_plugin_runtime::bindings::{EncodeData, TypedCompleter, services::plugins as binding};
+use lm9_opencode_plugin_spec as spec;
 
 use super::{HostCtx, JsResult, Val, spec_half};
 use crate::App;
@@ -94,7 +94,7 @@ fn run_on_server<R: EncodeData + Send + 'static>(
     app_half: bool,
     fallback: R,
     done: TypedCompleter<R>,
-    work: impl FnOnce(opencode_kit::client::Server) -> opencode_kit::async_task::BoxFuture<'static, R> + Send + 'static,
+    work: impl FnOnce(lm9_opencode_kit::client::Server) -> lm9_opencode_kit::async_task::BoxFuture<'static, R> + Send + 'static,
 ) {
     run_on_server_with_apply(app_half, None, fallback, done, move |srv| Box::pin(async move { (work(srv).await, ()) }), |_, _, _| {});
 }
@@ -104,8 +104,8 @@ fn run_on_server_with_apply<R, A>(
     origin_server: Option<&str>,
     fallback: R,
     done: TypedCompleter<R>,
-    work: impl FnOnce(opencode_kit::client::Server) -> opencode_kit::async_task::BoxFuture<'static, (R, A)> + Send + 'static,
-    on_ui: impl FnOnce(&mut App, &opencode_kit::servers::ServerKey, A) + Send + 'static,
+    work: impl FnOnce(lm9_opencode_kit::client::Server) -> lm9_opencode_kit::async_task::BoxFuture<'static, (R, A)> + Send + 'static,
+    on_ui: impl FnOnce(&mut App, &lm9_opencode_kit::servers::ServerKey, A) + Send + 'static,
 ) where
     R: EncodeData + Send + 'static,
     A: Send + 'static,
@@ -117,7 +117,7 @@ fn run_on_server_with_apply<R, A>(
             .find(|l| !l.signed_out && (l.key.as_str().trim_end_matches('/') == target || (l.key.is_sidecar() && l.server.base.trim_end_matches('/') == target)))
             .map(|l| l.server)
             .or_else(|| {
-                (!crate::servers::runtime::signed_out(&opencode_kit::servers::ServerKey::sidecar()))
+                (!crate::servers::runtime::signed_out(&lm9_opencode_kit::servers::ServerKey::sidecar()))
                     .then(crate::servers::runtime::own_server)
                     .flatten()
                     .filter(|s| s.base.trim_end_matches('/') == target)

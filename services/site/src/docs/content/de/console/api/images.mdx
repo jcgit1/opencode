@@ -10,7 +10,7 @@ dagegen ein Job, beginne also mit der [Videos-API](/console/api/videos), wenn di
 
 ```bash
 curl https://opencode.ai/inference/openai/v1/images/generations \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gpt-image-2.5-sunburst",
@@ -23,7 +23,7 @@ curl https://opencode.ai/inference/openai/v1/images/generations \
 
 Sende einen [persönlichen API-Schlüssel](/console/api#personal-api-keys) oder einen
 [Schlüssel eines Service-Kontos](/console/api#service-accounts) als Bearer-Token. Bildmodelle sind kostenpflichtige
-OpenCode Models und belasten das Guthaben des Workspace. Ein Go-Abo oder der Free-Tarif deckt sie nicht ab.
+LM9 OpenCode Models und belasten das Guthaben des Workspace. Ein Go-Abo oder der Free-Tarif deckt sie nicht ab.
 
 ```text
 Authorization: Bearer oc_sk_...
@@ -57,7 +57,7 @@ abgeschlossene Event die Nutzungsdaten.
 
 ```bash
 curl -X POST "https://opencode.ai/inference/openai/v1/images/generations" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gpt-image-2.5-sunburst",
@@ -72,7 +72,7 @@ event: image_generation.partial_image
 data: {"type":"image_generation.partial_image","partial_image_index":0,"b64_json":"..."}
 
 event: image_generation.completed
-data: {"type":"image_generation.completed","b64_json":"...","output_format":"png","usage":{"input_tokens":20,"output_tokens":10,"total_tokens":30,"cost":1.00046,"opencode":{"billing_source":"balance","list_cost":1.00046,"tokens":{"input":20,"output":10,"reasoning":0,"cache_read":0,"cache_write_5m":0,"cache_write_1h":0}}}}
+data: {"type":"image_generation.completed","b64_json":"...","output_format":"png","usage":{"input_tokens":20,"output_tokens":10,"total_tokens":30,"cost":1.00046,"lm9-opencode":{"billing_source":"balance","list_cost":1.00046,"tokens":{"input":20,"output":10,"reasoning":0,"cache_read":0,"cache_write_5m":0,"cache_write_1h":0}}}}
 ```
 
 Eine Bearbeitung streamt stattdessen `image_edit.partial_image` und `image_edit.completed`.
@@ -82,7 +82,7 @@ nativen Kandidaten-Chunks. Lies die Inline-Daten und die abschließenden `usageM
 
 ```bash
 curl -X POST "https://opencode.ai/inference/google/v1beta/models/gemini-nano-banana-3:streamGenerateContent" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "contents": [{ "role": "user", "parts": [{ "text": "A paper-plane icon on a blue background" }] }],
@@ -93,7 +93,7 @@ curl -X POST "https://opencode.ai/inference/google/v1beta/models/gemini-nano-ban
 ```text
 data: {"candidates":[{"content":{"parts":[{"inlineData":{"mimeType":"image/png","data":"..."}}]}}]}
 data: {"candidates":[{"finishReason":"STOP","content":{"parts":[{"inlineData":{"mimeType":"image/png","data":"..."}}]}}]}
-data: {"usageMetadata":{"promptTokenCount":7,"candidatesTokenCount":1667,"totalTokenCount":1674,"candidatesTokensDetails":[{"modality":"IMAGE","tokenCount":1667}],"cost":0.0500205,"opencode":{"billing_source":"balance","list_cost":0.0500205,"tokens":{"input":7,"output":1667,"reasoning":0,"cache_read":0,"cache_write_5m":0,"cache_write_1h":0}}}}
+data: {"usageMetadata":{"promptTokenCount":7,"candidatesTokenCount":1667,"totalTokenCount":1674,"candidatesTokensDetails":[{"modality":"IMAGE","tokenCount":1667}],"cost":0.0500205,"lm9-opencode":{"billing_source":"balance","list_cost":0.0500205,"tokens":{"input":7,"output":1667,"reasoning":0,"cache_read":0,"cache_write_5m":0,"cache_write_1h":0}}}}
 ```
 
 Das abgeschlossene Event oder der letzte Google-Chunk enthält außerdem die unter [Abrechnung](#billing) beschriebenen
@@ -108,7 +108,7 @@ OpenAI-Bildmodelle geben `b64_json`-Daten zurück. Die Console gibt nie eine Bil
 
 ```bash
 curl -X POST "https://opencode.ai/inference/openai/v1/images/generations" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gpt-image-2.5-sunburst",
@@ -144,7 +144,7 @@ curl -X POST "https://opencode.ai/inference/openai/v1/images/generations" \
     "output_tokens": 4160,
     "total_tokens": 4172,
     "cost": 1.124896,
-    "opencode": {
+    "lm9-opencode": {
       "billing_source": "balance",
       "list_cost": 1.124896,
       "tokens": {
@@ -170,7 +170,7 @@ höchstens eine optionale PNG-Maske in `mask`.
 
 ```bash
 curl -X POST "https://opencode.ai/inference/openai/v1/images/edits" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -F model=gpt-image-2.5-sunburst \
   -F "image[]=@living-room.png" \
   -F "mask=@window-mask.png" \
@@ -191,7 +191,7 @@ nativen Body an Google und gibt die nativen Kandidaten mit Inline-Base64-Bildtei
 
 ```bash
 curl -X POST "https://opencode.ai/inference/google/v1beta/models/gemini-nano-banana-3:generateContent" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "contents": [{ "role": "user", "parts": [{ "text": "A paper-plane icon on a blue background" }] }],
@@ -240,7 +240,7 @@ Sende für ein weiteres Bild eine weitere Anfrage.
     "totalTokenCount": 1674,
     "candidatesTokensDetails": [{ "modality": "IMAGE", "tokenCount": 1667 }],
     "cost": 0.0500205,
-    "opencode": {
+    "lm9-opencode": {
       "billing_source": "balance",
       "list_cost": 0.0500205,
       "tokens": {
@@ -292,7 +292,7 @@ xAI-Modelle antworten unabhängig vom angeforderten Ausgabeformat mit JSON-Zeile
 
 ```bash
 curl -X POST "https://opencode.ai/inference/xai/v1/images/generations" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "grok-imagine-image-2.0",
@@ -324,7 +324,7 @@ curl -X POST "https://opencode.ai/inference/xai/v1/images/generations" \
   "usage": {
     "cost_in_usd_ticks": 800000000,
     "cost": 0.08,
-    "opencode": {
+    "lm9-opencode": {
       "billing_source": "balance",
       "list_cost": 0.08,
       "tokens": { "input": 0, "output": 0, "reasoning": 0, "cache_read": 0, "cache_write_5m": 0, "cache_write_1h": 0 }
@@ -335,7 +335,7 @@ curl -X POST "https://opencode.ai/inference/xai/v1/images/generations" \
 
 xAI kann ein Bild aus Moderationsgründen zurückhalten. Eine zurückgehaltene Zeile hat `respect_moderation: false` und
 keine Daten. Nur ausgelieferte Zeilen werden berechnet. `cost_in_usd_ticks` sind die von xAI gemeldeten
-Abrechnungsmetadaten, nicht der von der Console berechnete Betrag; die Felder `cost` und `opencode` sind die
+Abrechnungsmetadaten, nicht der von der Console berechnete Betrag; die Felder `cost` und `lm9-opencode` sind die
 Abrechnungsfelder der Console.
 
 ### Ein xAI-Bild bearbeiten
@@ -345,7 +345,7 @@ eine öffentliche HTTPS-URL oder eine Base64-Data-URL.
 
 ```bash
 curl -X POST "https://opencode.ai/inference/xai/v1/images/edits" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "grok-imagine-image-2.0",
@@ -368,7 +368,7 @@ demselben Body.
 
 ```bash
 curl -X POST "https://opencode.ai/inference/openrouter/api/v1/images" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "seedream-5.5",
@@ -399,7 +399,7 @@ curl -X POST "https://opencode.ai/inference/openrouter/api/v1/images" \
     "completion_tokens": 4096,
     "total_tokens": 4108,
     "cost": 0.02,
-    "opencode": {
+    "lm9-opencode": {
       "billing_source": "balance",
       "list_cost": 0.02,
       "tokens": {
@@ -509,5 +509,5 @@ aus der Antwort.
 ## Verwandte Seiten
 
 - Die [Batch-API](/console/api/batches#generate-images) generiert Bilder aus Prompts mit batchfähigen Bildmodellen zu einem Batch-Preis.
-- [`generate_image`](/tools#image-generate) nutzt ein Bildmodell aus einer OpenCode-Session.
+- [`generate_image`](/tools#image-generate) nutzt ein Bildmodell aus einer LM9 OpenCode-Session.
 - Die [Videos-API](/console/api/videos) erstellt asynchrone Video-Jobs.

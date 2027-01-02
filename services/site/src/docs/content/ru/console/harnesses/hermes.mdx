@@ -3,21 +3,21 @@ title: "Hermes"
 description: "Используйте модели Console и Go из Hermes Agent."
 ---
 
-В [Hermes Agent](https://hermes-agent.nousresearch.com) встроены провайдеры OpenCode для моделей с оплатой по факту и для Go. Hermes выбирает подходящий API для каждой платной модели и модели Go. Бесплатные чат-модели доступны только в OpenCode; запросы из Hermes к таким моделям возвращают HTTP `403`.
+В [Hermes Agent](https://hermes-agent.nousresearch.com) встроены провайдеры LM9 OpenCode для моделей с оплатой по факту и для Go. Hermes выбирает подходящий API для каждой платной модели и модели Go. Бесплатные чат-модели доступны только в LM9 OpenCode; запросы из Hermes к таким моделям возвращают HTTP `403`.
 
 <Callout>
   [Console CLI](/console/harnesses#console-cli) настраивает Hermes одной командой, включая политики, MCP-серверы, навыки
-  и инструкции рабочего пространства. Выполните `npx @opencode/console setup hermes`. Ниже описана ручная настройка.
+  и инструкции рабочего пространства. Выполните `npx @lm9opencode/console setup hermes`. Ниже описана ручная настройка.
 </Callout>
 
 | Провайдер      | Тариф          | Переменная ключа       |
 | -------------- | -------------- | ---------------------- |
-| `opencode-zen` | Оплата по факту | `OPENCODE_ZEN_API_KEY` |
-| `opencode-go`  | Go             | `OPENCODE_GO_API_KEY`  |
+| `lm9-opencode-zen` | Оплата по факту | `LM9_OPENCODE_ZEN_API_KEY` |
+| `lm9-opencode-go`  | Go             | `LM9_OPENCODE_GO_API_KEY`  |
 
 ## Настройка
 
-Запустите настройку модели и выберите **OpenCode Zen** для оплаты по факту или **OpenCode Go** для Go.
+Запустите настройку модели и выберите **LM9 OpenCode Zen** для оплаты по факту или **LM9 OpenCode Go** для Go.
 
 ```bash
 hermes model
@@ -27,7 +27,7 @@ hermes model
 
 ```yaml title="~/.hermes/config.yaml"
 model:
-  provider: opencode-go
+  provider: lm9-opencode-go
   default: kimi-k3
 ```
 
@@ -38,7 +38,7 @@ model:
 Используйте ID моделей из таблицы [Console](/console/models#endpoints) или [Go](/console/go#endpoints) без префикса. Переключайте модели в сессии командой `/model` или выбирайте на один запуск.
 
 ```bash
-hermes chat --provider opencode-zen --model claude-sonnet-5-5
+hermes chat --provider lm9-opencode-zen --model claude-sonnet-5-5
 ```
 
 ## MCP Console
@@ -47,14 +47,14 @@ hermes chat --provider opencode-zen --model claude-sonnet-5-5
 
 ```bash
 hermes mcp add opencode-console --url https://opencode.ai/console/mcp --auth oauth
-hermes mcp login opencode-console
+hermes mcp login lm9-opencode-console
 ```
 
 Либо добавьте его в `~/.hermes/config.yaml` и выполните `/reload-mcp` в сессии.
 
 ```yaml title="~/.hermes/config.yaml"
 mcp_servers:
-  opencode-console:
+  lm9-opencode-console:
     url: https://opencode.ai/console/mcp
     auth: oauth
 ```

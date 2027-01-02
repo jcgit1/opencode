@@ -1,5 +1,5 @@
 {
-  "name": "opencode-data-dev",
+  "name": "lm9-opencode-data-dev",
   "compatibilityDate": "2026-07-25",
   "compatibilityFlags": ["nodejs_compat"],
   "triggers": [
@@ -28,7 +28,7 @@
   "previewUrls": false,
   "env": {
     "ASSETS": { "type": "assets" },
-    "OG_WORKER": { "type": "worker", "worker": "opencode-data-og-dev" },
+    "OG_WORKER": { "type": "worker", "worker": "lm9-opencode-data-og-dev" },
     "STAGE": { "type": "text", "value": "dev" },
     "PUBLIC_URL": { "type": "text", "value": "https://dev.opencode.ai/data" },
     "DATA_DATABASE_HOST": { "type": "secret" },

@@ -10,9 +10,9 @@ use std::time::Duration;
 #[cfg(not(target_arch = "wasm32"))]
 use base64::Engine as _;
 #[cfg(not(target_arch = "wasm32"))]
-use opencode_plugin_runtime::js::json_into_data;
-use opencode_plugin_runtime::js::{Completer, Data, HostCtx, JsResult, Val};
-use opencode_plugin_spec::ColorSpec;
+use lm9_opencode_plugin_runtime::js::json_into_data;
+use lm9_opencode_plugin_runtime::js::{Completer, Data, HostCtx, JsResult, Val};
+use lm9_opencode_plugin_spec::ColorSpec;
 #[cfg(not(target_arch = "wasm32"))]
 use rune::time::Instant;
 
@@ -60,10 +60,10 @@ const DRAIN_SAFETY_TIMEOUT: Duration = Duration::from_secs(60);
 pub(super) fn resolve_bg_color(spec: ColorSpec, dark: bool) -> rune::Color {
     match spec {
         ColorSpec::Token(tok) => {
-            opencode_plugin_runtime::theme::palette(tok.as_str(), dark)
-                .unwrap_or_else(|| opencode_ui::palette::pal(dark).bg_base)
+            lm9_opencode_plugin_runtime::theme::palette(tok.as_str(), dark)
+                .unwrap_or_else(|| lm9_opencode_ui::palette::pal(dark).bg_base)
         }
-        ColorSpec::Rgba(rgba) => opencode_plugin_runtime::theme::srgb_rgba8(rgba),
+        ColorSpec::Rgba(rgba) => lm9_opencode_plugin_runtime::theme::srgb_rgba8(rgba),
     }
 }
 
@@ -132,11 +132,11 @@ pub(super) fn dispatch_background_color(host: &mut dyn EmbedsHost, tab_id: u64, 
     eval_fire_and_forget(host, tab_id, expr);
 }
 
-/// Dispatches an `opencode:message` CustomEvent with JSON `detail` into embed tab `tab_id`.
+/// Dispatches an `lm9-opencode:message` CustomEvent with JSON `detail` into embed tab `tab_id`.
 #[cfg(not(target_arch = "wasm32"))]
 pub(super) fn dispatch_post_message(host: &mut dyn EmbedsHost, tab_id: u64, payload_json: &str) {
     let expr = format!(
-        "(() => {{            const detail = {payload_json};            window.dispatchEvent(new CustomEvent('opencode:message', {{ detail }}));            return true;        }})()"
+        "(() => {{            const detail = {payload_json};            window.dispatchEvent(new CustomEvent('lm9-opencode:message', {{ detail }}));            return true;        }})()"
     );
     eval_fire_and_forget(host, tab_id, expr);
 }
@@ -178,7 +178,7 @@ pub(super) fn sync_ready_embed(host: &mut dyn EmbedsHost, embed_id: &str) {
 }
 
 #[cfg(not(target_arch = "wasm32"))]
-const BRIDGE_INSTALL_JS: &str = "(() => {    if (!window.__opencodeBridge) {        const q = [];        let bytes = 0;        const MAX_TOTAL = 1048576;        let bridge;        const drain = () => {            const out = q.splice(0, 64);            bytes = 0;            for (const s of q) bytes += s.length;            return out;        };        const post = (p) => {            try {                const s = JSON.stringify(p);                if (typeof s !== 'string' || s.length > MAX_TOTAL) return;                while ((q.length >= 64 || bytes + s.length > MAX_TOTAL) && q.length > 0) {                    bytes -= q.shift().length;                }                q.push(s);                bytes += s.length;                if (bridge.waiter) {                    const w = bridge.waiter;                    bridge.waiter = null;                    if (typeof w === 'function') w(drain());                }            } catch (_) {}        };        const wait = () => {            if (bridge.waiter) {                const w = bridge.waiter;                bridge.waiter = null;                if (typeof w === 'function') w([]);            }            if (q.length > 0) return drain();            return new Promise((resolve) => { bridge.waiter = resolve; });        };        bridge = { q, post, drain, wait, waiter: null };        window.__opencodeBridge = bridge;        window.opencode = Object.assign(window.opencode || {}, { postMessage: post });        window.addEventListener('opencode:send', (e) => post(e.detail));    }    return true;})()";
+const BRIDGE_INSTALL_JS: &str = "(() => {    if (!window.__opencodeBridge) {        const q = [];        let bytes = 0;        const MAX_TOTAL = 1048576;        let bridge;        const drain = () => {            const out = q.splice(0, 64);            bytes = 0;            for (const s of q) bytes += s.length;            return out;        };        const post = (p) => {            try {                const s = JSON.stringify(p);                if (typeof s !== 'string' || s.length > MAX_TOTAL) return;                while ((q.length >= 64 || bytes + s.length > MAX_TOTAL) && q.length > 0) {                    bytes -= q.shift().length;                }                q.push(s);                bytes += s.length;                if (bridge.waiter) {                    const w = bridge.waiter;                    bridge.waiter = null;                    if (typeof w === 'function') w(drain());                }            } catch (_) {}        };        const wait = () => {            if (bridge.waiter) {                const w = bridge.waiter;                bridge.waiter = null;                if (typeof w === 'function') w([]);            }            if (q.length > 0) return drain();            return new Promise((resolve) => { bridge.waiter = resolve; });        };        bridge = { q, post, drain, wait, waiter: null };        window.__opencodeBridge = bridge;        window.opencode = Object.assign(window.opencode || {}, { postMessage: post });        window.addEventListener('lm9-opencode:send', (e) => post(e.detail));    }    return true;})()";
 
 #[cfg(not(target_arch = "wasm32"))]
 const BRIDGE_WAIT_JS: &str = "(() => {    const b = window.__opencodeBridge;    return (b && typeof b.wait === 'function') ? b.wait() : null;})()";
@@ -515,7 +515,7 @@ pub(super) fn wrap_message_signal(
     raw_msg_sig: Val,
     on_msg_delta: Val,
 ) -> JsResult<Val> {
-    opencode_plugin_runtime::chunk::eval_call(
+    lm9_opencode_plugin_runtime::chunk::eval_call(
         ctx,
         "=Embeds.Message",
         EMBED_MESSAGE_PROXY_JS,
@@ -669,7 +669,7 @@ pub(super) fn finish_capture(
     let plugin_id = plugin_id.to_string();
     let deliver = host.deliverer();
     let mut done = CaptureCompleter(Some(done));
-    opencode_plugin_runtime::tasks::run(move || {
+    lm9_opencode_plugin_runtime::tasks::run(move || {
         let Ok(bytes) = base64::engine::general_purpose::STANDARD.decode(b64.as_bytes()) else {
             return;
         };

@@ -3,12 +3,12 @@
 use std::cell::Cell;
 use std::sync::Arc;
 
-use opencode_api::generated::{
+use lm9_opencode_api::generated::{
     AgentInfo, CommandInfo, ConfigEntry, ConfigEntryDocumentInfoModel, ModelInfo, ModelRef, ProviderID, ProviderInfo,
 };
-use opencode_store::location::{Catalog as Read, Location};
-use opencode_store::{Data, Parts, State, Task};
-use opencode_tui_ui::theme::Theme;
+use lm9_opencode_store::location::{Catalog as Read, Location};
+use lm9_opencode_store::{Data, Parts, State, Task};
+use lm9_opencode_tui_ui::theme::Theme;
 use opentui::prelude::*;
 use unicode_width::UnicodeWidthStr;
 
@@ -104,7 +104,7 @@ impl Catalog {
     }
 
     pub fn is_free_label(&self, choice: Option<&Choice>, label: &str) -> bool {
-        let Some(choice) = choice.filter(|choice| choice.provider_id == "opencode") else { return false };
+        let Some(choice) = choice.filter(|choice| choice.provider_id == "lm9-opencode") else { return false };
         let Some(info) = self.info(&choice.provider_id, &choice.model_id) else { return false };
         info.name == label && crate::dialogs::model::is_free(info) && !ends_with_free_word(label)
     }
@@ -382,12 +382,12 @@ mod tests {
 
     #[test]
     fn layout_drops_the_provider_before_it_truncates_the_model() {
-        let full = display("Claude Sonnet", "OpenCode / Anthropic", Some("high"));
-        assert_eq!(layout(80, 100, &full).provider, "OpenCode / Anthropic");
+        let full = display("Claude Sonnet", "LM9 OpenCode / Anthropic", Some("high"));
+        assert_eq!(layout(80, 100, &full).provider, "LM9 OpenCode / Anthropic");
         // A provider name is shown whole or not at all, never cut at a " / " inside it.
         for width in 0..80 {
             let provider = layout(width, 100, &full).provider;
-            assert!(provider.is_empty() || provider == "OpenCode / Anthropic", "{width}: {provider}");
+            assert!(provider.is_empty() || provider == "LM9 OpenCode / Anthropic", "{width}: {provider}");
         }
         assert_eq!(layout(30, 100, &full).provider, "");
         let narrow = layout(18, 100, &full);
@@ -398,16 +398,16 @@ mod tests {
         assert!(layout(80, 100, &auto).auto);
         let tight = layout(flat(&auto).width() - 1, 100, &auto);
         assert!(!tight.auto);
-        assert_eq!(tight.provider, "OpenCode / Anthropic");
+        assert_eq!(tight.provider, "LM9 OpenCode / Anthropic");
     }
 
     #[test]
     fn layout_keeps_the_limit_and_counts_it() {
         let full = Display {
             limit: Some(("$5 left".into(), false)),
-            ..display("Claude Sonnet", "OpenCode / Anthropic", Some("high"))
+            ..display("Claude Sonnet", "LM9 OpenCode / Anthropic", Some("high"))
         };
-        assert_eq!(flat(&full), "Build · Claude Sonnet OpenCode / Anthropic · high  $5 left");
+        assert_eq!(flat(&full), "Build · Claude Sonnet LM9 OpenCode / Anthropic · high  $5 left");
         // The provider goes before the limit does, and the model truncates around it.
         assert_eq!(layout(40, 100, &full).provider, "");
         let narrow = layout(30, 100, &full);
@@ -417,8 +417,8 @@ mod tests {
 
     #[test]
     fn layout_drops_free_before_auto_and_checks_word_boundary() {
-        let free = Display { auto: true, free: true, ..display("Big Pickle", "OpenCode", None) };
-        assert_eq!(flat(&free), "Build auto · Big Pickle OpenCode · Free");
+        let free = Display { auto: true, free: true, ..display("Big Pickle", "LM9 OpenCode", None) };
+        assert_eq!(flat(&free), "Build auto · Big Pickle LM9 OpenCode · Free");
         let tight = layout(flat(&free).width() - 1, 100, &free);
         assert!(!tight.free && tight.auto);
         assert!(!layout(80, 40, &free).free);

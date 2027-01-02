@@ -49,27 +49,27 @@ rune_register::register!(crate::stories::STORY_LIST: crate::stories::Story = [
 
 fn providers_with_accounts(s: &mut App) {
     use crate::connect::catalog::ProviderInfo;
-    use opencode_kit::integration::{Connection, Integration};
+    use lm9_opencode_kit::integration::{Connection, Integration};
     let account = |id: &str, label: &str| Connection { credential: true, id: id.into(), label: label.into(), method: "oauth".into(), status: None, identity: None };
     let integration = |id: &str, name: &str, connections| Integration { id: id.into(), name: name.into(), connections, ..Default::default() };
     let provider = |id: &str, name: &str, via: Option<&str>| ProviderInfo { id: id.into(), name: name.into(), integration: via.map(str::to_owned) };
     s.seed_catalogs(
         vec![
-            integration("opencode", "OpenCode", vec![account("cred-console", "Anomaly")]),
+            integration("lm9-opencode", "LM9 OpenCode", vec![account("cred-console", "Anomaly")]),
             integration("anthropic", "Anthropic", vec![account("cred-claude-work", "Work"), account("cred-claude-home", "Personal")]),
         ],
         vec![
-            provider("opencode", "OpenCode Zen", None),
-            provider("opencode-go", "OpenCode Go", Some("opencode")),
-            provider("console-anomaly", "Anomaly", Some("opencode")),
+            provider("lm9-opencode", "LM9 OpenCode Zen", None),
+            provider("lm9-opencode-go", "LM9 OpenCode Go", Some("lm9-opencode")),
+            provider("console-anomaly", "Anomaly", Some("lm9-opencode")),
             provider("anthropic", "Anthropic", None),
         ],
     );
 }
 
 fn mcp_with_credential(s: &mut App) -> String {
-    use opencode_kit::integration::{Connection, Integration, McpServer, McpStatus, Method, MethodKind};
-    use opencode_kit::servers::ServerKey;
+    use lm9_opencode_kit::integration::{Connection, Integration, McpServer, McpStatus, Method, MethodKind};
+    use lm9_opencode_kit::servers::ServerKey;
     on(s, Page::Extensions);
     let integration = Integration {
         id: "mcp_test".into(),
@@ -80,9 +80,9 @@ fn mcp_with_credential(s: &mut App) -> String {
         ..Default::default()
     };
     s.seed_catalogs(vec![integration], vec![]);
-    let dir = opencode_feature_settings::SettingsHost::active_session_directory(s).unwrap_or_default();
+    let dir = lm9_opencode_feature_settings::SettingsHost::active_session_directory(s).unwrap_or_default();
     for key in [String::new(), dir.clone()] {
-        opencode_feature_mcp::McpHost::mcp_mut(s).insert_list(
+        lm9_opencode_feature_mcp::McpHost::mcp_mut(s).insert_list(
             &ServerKey::sidecar(),
             key,
             vec![McpServer { name: "test".into(), status: McpStatus::Connected, integration: Some("mcp_test".into()) }],
@@ -123,7 +123,7 @@ rune_register::register!(crate::scenes::SCENE_LIST: crate::scenes::Scene = [
     ("settings-extensions", |s| on(s, Page::Extensions)),
     // Extensions > Plugins matching official `app-dialog-settings--plugins` story (#64511).
     ("settings-extensions-plugins", |s| {
-        use opencode_kit::model::{PluginFeatures, PluginInfo, PluginSource, PluginState};
+        use lm9_opencode_kit::model::{PluginFeatures, PluginInfo, PluginSource, PluginState};
         on(s, Page::Extensions);
         let sp = s.kernel.slots.get_mut(&super::SETTINGS_PAGES);
         sp.tab = super::pages::ExtensionsTab::Plugins;
@@ -134,9 +134,9 @@ rune_register::register!(crate::scenes::SCENE_LIST: crate::scenes::Scene = [
             state: PluginState::Active,
         };
         sp.extensions.plugins = Some(Ok(vec![
-            pkg("wakatime", "opencode-wakatime@latest", true),
-            pkg("notifier", "opencode-notifier@latest", true),
-            pkg("review", "opencode-review@latest", false),
+            pkg("wakatime", "lm9-opencode-wakatime@latest", true),
+            pkg("notifier", "lm9-opencode-notifier@latest", true),
+            pkg("review", "lm9-opencode-review@latest", false),
         ]));
     }),
     ("settings-projects", |s| on(s, Page::Projects)),
@@ -195,11 +195,11 @@ rune_register::register!(crate::scenes::SCENE_LIST: crate::scenes::Scene = [
     ("mcp-auth", |s| { mcp_with_credential(s); }),
     ("mcp-options", |s| {
         let dir = mcp_with_credential(s);
-        opencode_feature_mcp::view::open_options(s, &opencode_kit::servers::ServerKey::sidecar(), &dir, "test", &mut rune::Tx::default());
+        lm9_opencode_feature_mcp::view::open_options(s, &lm9_opencode_kit::servers::ServerKey::sidecar(), &dir, "test", &mut rune::Tx::default());
     }),
     ("mcp-sign-out", |s| {
         let dir = mcp_with_credential(s);
-        opencode_feature_mcp::prompt_sign_out(s, opencode_kit::servers::ServerKey::sidecar(), &dir, "test", &mut rune::Tx::default());
+        lm9_opencode_feature_mcp::prompt_sign_out(s, lm9_opencode_kit::servers::ServerKey::sidecar(), &dir, "test", &mut rune::Tx::default());
     }),
     // Providers disconnect confirmation dialog.
     ("provider-disconnect", |s| {
@@ -209,7 +209,7 @@ rune_register::register!(crate::scenes::SCENE_LIST: crate::scenes::Scene = [
             super::pages::providers::Event::Ask(super::pages::providers::Removal::Provider {
                 id: "anthropic".into(),
                 name: "Anthropic".into(),
-                description: opencode_i18n::t!("settings.providers.disconnect.description").into(),
+                description: lm9_opencode_i18n::t!("settings.providers.disconnect.description").into(),
             }),
             &mut rune::Tx::default(),
         );

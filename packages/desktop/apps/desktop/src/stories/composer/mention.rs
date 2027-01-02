@@ -4,7 +4,7 @@
 //! mention.
 
 use crate::stories::fixture_ids::SIXTH as OTHER;
-use opencode_kit::mention::CatalogRef;
+use lm9_opencode_kit::mention::CatalogRef;
 use rune::{Play, TextEdit, Tx};
 use serde_json::json;
 
@@ -26,7 +26,7 @@ pub(crate) fn draft() -> TextEdit {
     e.insert("Ask ");
     e.insert_pill("agent:explore", "@explore");
     e.insert(" and ");
-    e.insert_pill("skill:opencode", "@opencode");
+    e.insert_pill("skill:lm9-opencode", "@lm9-opencode");
     e.insert(" about ");
     e.insert_pill("file:src/stream.rs", "@src/stream.rs");
     e.insert(" and ");
@@ -56,8 +56,8 @@ fn catalog() -> [CatalogRef; 2] {
 fn prompt(s: &mut App, tx: &mut Tx) {
     let edit = draft();
     let pills: Vec<_> = edit.pills().collect();
-    let wire = opencode_feature_mentions::wire(&edit.text, &pills, "/repo", str::to_owned);
-    let prompt = opencode_kit::prompt::Prompt {
+    let wire = lm9_opencode_feature_mentions::wire(&edit.text, &pills, "/repo", str::to_owned);
+    let prompt = lm9_opencode_kit::prompt::Prompt {
         text: wire.text,
         display_text: Some(wire.display),
         catalog_mentions: wire.catalog_mentions,
@@ -82,7 +82,7 @@ fn open_sessions(s: &mut App, tx: &mut Play<App>) {
     let n = s.transcripts.get(&sid(s)).map_or(0, |t| t.messages.len());
     let id = format!("msg_zzzzsesmention{n:04}");
     let text = format!("the @session:{OTHER} session, and @session:ses_fx999900aaaaaaaaaaaaaaaaaa too");
-    opencode_kit::mention::set_user_mentions(&id, vec![opencode_kit::mention::UserMention { range: 4..9, kind: opencode_kit::mention::MentionKind::Session }]);
+    lm9_opencode_kit::mention::set_user_mentions(&id, vec![lm9_opencode_kit::mention::UserMention { range: 4..9, kind: lm9_opencode_kit::mention::MentionKind::Session }]);
     emit(s, "session.prompted", json!({ "messageID": id, "text": text }), tx);
 }
 

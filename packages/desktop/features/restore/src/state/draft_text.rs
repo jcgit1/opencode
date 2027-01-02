@@ -1,17 +1,17 @@
 //! Compact synchronous draft text storage (`DraftText`) and 2x-hysteresis collection shrink
-//! helpers for `opencode-feature-restore`.
+//! helpers for `lm9-opencode-feature-restore`.
 
 use std::borrow::Cow;
 use std::collections::{HashMap, HashSet};
 use std::hash::Hash;
 
-use opencode_kit::model::{ProseText, content_hash_bytes};
+use lm9_opencode_kit::model::{ProseText, content_hash_bytes};
 
 /// Maximum UTF-8 bytes cached for a compressed draft's sidebar title preview line.
 const FIRST_LINE_CACHE_MAX_BYTES: usize = 128;
 fn extract_first_line(text: &str) -> Option<&str> {
     let line = text
-        .split(opencode_ui::style::is_line_break)
+        .split(lm9_opencode_ui::style::is_line_break)
         .map(str::trim)
         .find(|l| !l.is_empty())?;
     let end = line.floor_char_boundary(line.len().min(FIRST_LINE_CACHE_MAX_BYTES));

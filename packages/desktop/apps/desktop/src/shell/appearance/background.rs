@@ -1,4 +1,4 @@
-//! Moving a run's blocking work to the background, as OpenCode Desktop does
+//! Moving a run's blocking work to the background, as LM9 OpenCode Desktop does
 //! (`session/requests/steer-background.ts`, `requests/model.ts`, `timeline/message-timeline.tsx`).
 //!
 //! A steer moves the run's blocking shells and subagents to the background, so the agent reads
@@ -15,10 +15,10 @@ use std::collections::HashSet;
 
 use rune::{El, KeyEvent, Tx, row, text};
 
-use opencode_kit::model::{Assistant, Part, ToolStatus};
-use opencode_ui::keymap::{Bind, overrides as keymap_overrides};
-use opencode_ui::palette::Pal;
-use opencode_ui::style::UI_MED;
+use lm9_opencode_kit::model::{Assistant, Part, ToolStatus};
+use lm9_opencode_ui::keymap::{Bind, overrides as keymap_overrides};
+use lm9_opencode_ui::palette::Pal;
+use lm9_opencode_ui::style::UI_MED;
 
 pub use super::adapter::{
     background_admitted as admitted, background_blocking as blocking,
@@ -30,7 +30,7 @@ use super::host::{AppearanceHost, BackgroundFocusOrigin};
 
 /// The hint's accessible label: "Press ⌃B to move running work to the background".
 pub fn hint_label() -> String {
-    opencode_i18n::t!("session.background.moveInline", keybind = Bind::Background.label())
+    lm9_opencode_i18n::t!("session.background.moveInline", keybind = Bind::Background.label())
 }
 const HINT_KEY: &str = "background-hint";
 const HINT_H: f32 = 24.0;
@@ -705,8 +705,8 @@ fn hint_shell(host: &dyn AppearanceHost, p: &Pal, session: &str, turn: &str) -> 
 
 fn hint_finish(el: El, p: &Pal, shown: bool) -> El {
     let hint = el
-        .child(text(opencode_i18n::t!("session.background.moveRunning")).font(UI_MED).color(p.faint))
-        .child(opencode_ui::keycap::chord(p, Bind::Background.keycaps(), opencode_ui::keycap::Size::Sm, opencode_ui::keycap::Tone::Row));
+        .child(text(lm9_opencode_i18n::t!("session.background.moveRunning")).font(UI_MED).color(p.faint))
+        .child(lm9_opencode_ui::keycap::chord(p, Bind::Background.keycaps(), lm9_opencode_ui::keycap::Size::Sm, lm9_opencode_ui::keycap::Tone::Row));
     if shown { hint } else { hint.inert().a11y_hidden().focusable(false) }
 }
 

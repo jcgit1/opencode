@@ -1,16 +1,16 @@
 [package]
-name = "opencode-feature-tips"
+name = "lm9-opencode-feature-tips"
 version = "0.0.1"
-description = "Paced one-time onboarding tips and queue state machine for OpenCode (Rune)"
+description = "Paced one-time onboarding tips and queue state machine for LM9 OpenCode (Rune)"
 edition.workspace = true
 license.workspace = true
 publish = false
 
 [dependencies]
 harness-log = { path = "../../crates/harness-log" }
-opencode-i18n = { path = "../../crates/opencode-i18n" }
-opencode-kernel = { path = "../../crates/opencode-kernel" }
-opencode-platform = { path = "../../crates/opencode-platform" }
+lm9-opencode-i18n = { path = "../../crates/lm9-opencode-i18n" }
+lm9-opencode-kernel = { path = "../../crates/lm9-opencode-kernel" }
+lm9-opencode-platform = { path = "../../crates/lm9-opencode-platform" }
 rune.workspace = true
 serde = { version = "1", features = ["derive"] }
 serde_json.workspace = true

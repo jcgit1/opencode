@@ -1,6 +1,6 @@
 import { NodeFileSystem, NodeServices } from "@effect/platform-node"
-import { Global } from "@opencode/util/global"
-import { OPENCODE_VERSION } from "../src/version"
+import { Global } from "@lm9opencode/util/global"
+import { LM9_OPENCODE_VERSION } from "../src/version"
 import { expect, test } from "bun:test"
 import { Console, Effect, FileSystem, Option, Scope } from "effect"
 import { Command } from "effect/cli"
@@ -14,13 +14,13 @@ import { ServiceConfig } from "../src/services/service-config"
 import { isolatedEnv } from "./fixture/environment"
 
 test("resolution groups Effect-native lifecycle operations only for the managed service", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "opencode-server-resolution-"))
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "lm9-opencode-server-resolution-"))
   const id = "server-resolution-test"
   const server = Bun.serve({
     port: 0,
     fetch() {
       return Response.json({
-        version: OPENCODE_VERSION,
+        version: LM9_OPENCODE_VERSION,
         pid: process.pid,
         urls: [],
       })
@@ -37,7 +37,7 @@ test("resolution groups Effect-native lifecycle operations only for the managed 
       registration,
       JSON.stringify({
         id,
-        version: OPENCODE_VERSION,
+        version: LM9_OPENCODE_VERSION,
         url: server.url.toString(),
         pid: process.pid,
       }),
@@ -65,14 +65,14 @@ test("resolution groups Effect-native lifecycle operations only for the managed 
 })
 
 test("service options only require a matching version when requested", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "opencode-service-options-"))
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "lm9-opencode-service-options-"))
   const layer = Global.layerWith({ config: path.join(root, "config"), state: path.join(root, "state") })
   const runPromise = <A, E>(effect: Effect.Effect<A, E, Global.Service | FileSystem.FileSystem | Scope.Scope>) =>
     Effect.runPromise(effect.pipe(Effect.provide(layer), Effect.provide(NodeFileSystem.layer), Effect.scoped))
 
   try {
     expect((await runPromise(ServiceConfig.options())).version).toBeUndefined()
-    expect((await runPromise(ServiceConfig.options({ checkVersion: true }))).version).toBe(OPENCODE_VERSION)
+    expect((await runPromise(ServiceConfig.options({ checkVersion: true }))).version).toBe(LM9_OPENCODE_VERSION)
   } finally {
     await fs.rm(root, { recursive: true, force: true })
   }
@@ -122,35 +122,35 @@ test("global --server and --standalone flags parse in any position for server-co
   const runArgs = (args: ReadonlyArray<string>) =>
     Effect.runPromise(
       Command.runWith(bindTree(Commands).pipe(Command.withGlobalFlags([PrintLogs])), {
-        version: OPENCODE_VERSION,
+        version: LM9_OPENCODE_VERSION,
         renderErrors: false,
       })(args).pipe(Effect.provideService(Console.Console, silentConsole), Effect.provide(NodeServices.layer)),
     )
 
   const url = "http://127.0.0.1:43210"
   const serverCases: ReadonlyArray<readonly [ReadonlyArray<string>, string]> = [
-    [["--server", url, "session", "list"], "opencode session list"],
-    [["session", "--server", url, "list"], "opencode session list"],
-    [["session", "list", "--server", url], "opencode session list"],
-    [["session", "--server", url, "delete", "ses_123"], "opencode session delete"],
-    [["--server", url, "plugin", "list"], "opencode plugin list"],
-    [["plugin", "--server", url, "list"], "opencode plugin list"],
-    [["plugin", "list", "--server", url], "opencode plugin list"],
-    [["plugin", "--server", url, "check"], "opencode plugin check"],
-    [["plugin", "--server", url, "update"], "opencode plugin update"],
-    [["--server", url, "mcp", "list"], "opencode mcp list"],
-    [["mcp", "--server", url, "list"], "opencode mcp list"],
-    [["mcp", "list", "--server", url], "opencode mcp list"],
-    [["mcp", "--server", url, "auth", "linear"], "opencode mcp auth"],
-    [["mcp", "--server", url, "logout", "linear"], "opencode mcp logout"],
-    [["auth", "--server", url, "list"], "opencode auth list"],
-    [["debug", "--server", url, "config"], "opencode debug config"],
-    [["debug", "--server", url, "agents"], "opencode debug agents"],
-    [["debug", "--server", url, "heap-dump"], "opencode debug heap-dump"],
-    [["--server", url, "models"], "opencode models"],
-    [["models", "--server", url], "opencode models"],
-    [["--server", url, "run", "hello"], "opencode run"],
-    [["run", "hello", "--server", url], "opencode run"],
+    [["--server", url, "session", "list"], "lm9-opencode session list"],
+    [["session", "--server", url, "list"], "lm9-opencode session list"],
+    [["session", "list", "--server", url], "lm9-opencode session list"],
+    [["session", "--server", url, "delete", "ses_123"], "lm9-opencode session delete"],
+    [["--server", url, "plugin", "list"], "lm9-opencode plugin list"],
+    [["plugin", "--server", url, "list"], "lm9-opencode plugin list"],
+    [["plugin", "list", "--server", url], "lm9-opencode plugin list"],
+    [["plugin", "--server", url, "check"], "lm9-opencode plugin check"],
+    [["plugin", "--server", url, "update"], "lm9-opencode plugin update"],
+    [["--server", url, "mcp", "list"], "lm9-opencode mcp list"],
+    [["mcp", "--server", url, "list"], "lm9-opencode mcp list"],
+    [["mcp", "list", "--server", url], "lm9-opencode mcp list"],
+    [["mcp", "--server", url, "auth", "linear"], "lm9-opencode mcp auth"],
+    [["mcp", "--server", url, "logout", "linear"], "lm9-opencode mcp logout"],
+    [["auth", "--server", url, "list"], "lm9-opencode auth list"],
+    [["debug", "--server", url, "config"], "lm9-opencode debug config"],
+    [["debug", "--server", url, "agents"], "lm9-opencode debug agents"],
+    [["debug", "--server", url, "heap-dump"], "lm9-opencode debug heap-dump"],
+    [["--server", url, "models"], "lm9-opencode models"],
+    [["models", "--server", url], "lm9-opencode models"],
+    [["--server", url, "run", "hello"], "lm9-opencode run"],
+    [["run", "hello", "--server", url], "lm9-opencode run"],
   ]
 
   for (const [args, expectedPath] of serverCases) {
@@ -161,7 +161,7 @@ test("global --server and --standalone flags parse in any position for server-co
 
   captured.length = 0
   await runArgs(["session", "--standalone", "list"])
-  expect(captured).toEqual([{ path: "opencode session list", server: undefined, standalone: true }])
+  expect(captured).toEqual([{ path: "lm9-opencode session list", server: undefined, standalone: true }])
 
   const inferred = [
     ["example.com", "https://example.com"],
@@ -174,7 +174,7 @@ test("global --server and --standalone flags parse in any position for server-co
   for (const [server, expected] of inferred) {
     captured.length = 0
     await runArgs(["--server", server, "session", "list"])
-    expect(captured).toEqual([{ path: "opencode session list", server: expected, standalone: false }])
+    expect(captured).toEqual([{ path: "lm9-opencode session list", server: expected, standalone: false }])
   }
 
   for (const server of ["ftp://example.com", "exa mple.com"]) {
@@ -199,7 +199,7 @@ test("global --server and --standalone flags parse in any position for server-co
 })
 
 test("local config commands do not start or require a server", async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), "opencode-local-config-cmd-"))
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "lm9-opencode-local-config-cmd-"))
   try {
     const env = isolatedEnv(root)
     const child = Bun.spawn(
@@ -228,7 +228,7 @@ test("local config commands do not start or require a server", async () => {
     ])
     expect({ exitCode, stderr }).toEqual({ exitCode: 0, stderr: "" })
     expect(stdout).toContain('MCP server "demo" added')
-    const config = await Bun.file(path.join(root, "config", "opencode.json")).json()
+    const config = await Bun.file(path.join(root, "config", "lm9-opencode.json")).json()
     expect(config).toMatchObject({
       mcp: {
         servers: {
@@ -236,7 +236,7 @@ test("local config commands do not start or require a server", async () => {
         },
       },
     })
-    expect(await Bun.file(path.join(root, "state", "opencode", ServiceConfig.filename())).exists()).toBe(false)
+    expect(await Bun.file(path.join(root, "state", "lm9-opencode", ServiceConfig.filename())).exists()).toBe(false)
   } finally {
     await fs.rm(root, { recursive: true, force: true })
   }

@@ -120,7 +120,7 @@ function shortenUrl(url: HttpUrl, maxWidth: number) {
 
 export function webSearchProviderName(provider: unknown) {
   if (typeof provider !== "string" || !provider) return ""
-  if (provider === "opencode") return "OpenCode"
+  if (provider === "lm9-opencode") return "LM9 OpenCode"
   return `${provider[0].toUpperCase()}${provider.slice(1)}`
 }
 
@@ -147,7 +147,7 @@ export function nonEmptyToolContent<T>(content: ReadonlyArray<T> | undefined): [
   const [first, ...rest] = content
   return first === undefined ? undefined : [first, ...rest]
 }
-import type { SessionMessageAssistantTool } from "@opencode/client/promise"
+import type { SessionMessageAssistantTool } from "@lm9opencode/client/promise"
 import { Locale } from "./locale"
 import { isRecord } from "./record"
 import { stringWidth } from "./string-width"

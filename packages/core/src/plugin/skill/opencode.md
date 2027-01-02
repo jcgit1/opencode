@@ -1,6 +1,6 @@
-# OpenCode
+# LM9 OpenCode
 
-This is an index of core OpenCode concepts. Before answering a question or
+This is an index of core LM9 OpenCode concepts. Before answering a question or
 editing config, fetch the linked page at <https://opencode.ai/docs/> and use it
 as the source of truth. Follow links from that page for detail, or fetch
 <https://opencode.ai/docs/llms.txt> to find the right page.
@@ -19,12 +19,12 @@ say so instead of falling back to V1.
 
 Terminal and TUI preferences (`run`, `mini`, themes, input, sessions, tabs,
 diffs, alerts, keybindings, terminal plugins, debugging) live in global
-`~/.config/opencode/cli.json` (or `$XDG_CONFIG_HOME/opencode/cli.json`).
-There is no project-local CLI config. `OPENCODE_CLI_CONFIG_CONTENT` merges
+`~/.config/lm9-opencode/cli.json` (or `$XDG_CONFIG_HOME/opencode/cli.json`).
+There is no project-local CLI config. `LM9_OPENCODE_CLI_CONFIG_CONTENT` merges
 inline JSON over it. Most settings are also under `Ctrl+P` → **Open settings**.
 
 - [CLI settings](https://opencode.ai/docs/cli/config): terminal-only settings;
-  do not put these in `opencode.json(c)`.
+  do not put these in `lm9-opencode.json(c)`.
 - [Keybinds](https://opencode.ai/docs/cli/keybinds): configured under
   `keybinds` in `cli.json` (`keybinds.leader` for the leader key,
   `leader.timeout` for timing; values can be a string, string array, or object
@@ -41,10 +41,10 @@ Server and project configuration uses JSON or JSONC with the published schema:
 }
 ```
 
-Global config lives at `~/.config/opencode/opencode.json(c)`. Project config
-lives in any directory as `opencode.json(c)` or `.opencode/opencode.json(c)`.
+Global config lives at `~/.config/lm9-opencode/lm9-opencode.json(c)`. Project config
+lives in any directory as `lm9-opencode.json(c)` or `.opencode/lm9-opencode.json(c)`.
 Discovery walks from the filesystem root down to the current Location directory,
-merging direct `opencode.json(c)` files first, then `.opencode/opencode.json(c)`
+merging direct `lm9-opencode.json(c)` files first, then `.opencode/lm9-opencode.json(c)`
 files — so any `.opencode` config overrides any direct config, and both
 override global config.
 
@@ -52,10 +52,10 @@ Common fields: `model`, `default_agent`, `permissions`, `agents`,
 `commands`, `plugins`, `providers`, `mcp`, `skills`, `instructions`,
 `references`, `formatter`, `lsp`.
 
-Config changes apply live without a restart; OpenCode watches config files and
+Config changes apply live without a restart; LM9 OpenCode watches config files and
 reloads agents, commands, skills, MCP servers, and plugins on save (and the TUI
 watches `cli.json`). Use `/reload` to force a full reload. Don't tell the
-user to restart OpenCode after editing config.
+user to restart LM9 OpenCode after editing config.
 
 Preserve unrelated settings when editing, never guess field shapes, and keep
 `$schema` in examples without fetching it as a V2 reference.
@@ -66,13 +66,13 @@ Configured under `mcp.servers`. Prefer the CLI so unrelated config is
 preserved; pass `--global` unless the user wants project-local config:
 
 ```sh
-opencode mcp add <name> --global --url <remote-url>
-opencode mcp list
+lm9-opencode mcp add <name> --global --url <remote-url>
+lm9-opencode mcp list
 ```
 
 Remote servers use OAuth by default. If `mcp list` shows a server needs auth,
 tell the user to run `/mcps`, select it, and sign in. Do not run
-`opencode mcp auth` through the shell tool (its interactive auth link can be
+`lm9-opencode mcp auth` through the shell tool (its interactive auth link can be
 hidden). Report the server as awaiting sign-in until status confirms connected.
 
 Do not ask for or store an API key when OAuth is supported. For header-based
@@ -101,21 +101,21 @@ sessions, config, plugins, permissions, and tool execution. It starts
 automatically; only restart it if stuck or unhealthy, not for config changes:
 
 ```sh
-opencode service restart
-opencode service status
+lm9-opencode service restart
+lm9-opencode service status
 ```
 
 ## [Client](https://opencode.ai/docs/build/client)
 
-`@opencode/client` is the generated TypeScript HTTP client. The default
+`@lm9opencode/client` is the generated TypeScript HTTP client. The default
 entrypoint exposes Promise-based resource clients and async iterables for
-streams; `@opencode/client/effect` exposes typed Effects, Streams, decoded
+streams; `@lm9opencode/client/effect` exposes typed Effects, Streams, decoded
 schemas, and a `Service` API for managing the local background service from
 Node.
 
 ## [SDK](https://opencode.ai/docs/build/sdk)
 
-Embeds OpenCode in-process without an HTTP listener. See the
+Embeds LM9 OpenCode in-process without an HTTP listener. See the
 [Effect SDK](https://opencode.ai/docs/build/sdk/effect) and
 [Cloudflare Durable Objects SDK](https://opencode.ai/docs/build/sdk/cloudflare)
 guides.
@@ -125,11 +125,11 @@ guides.
 First determine whether the problem is in the client, shared server, or one
 project:
 
-- Check `opencode service status`.
-- Run `opencode --standalone` (private server) to isolate shared-service issues.
-- Inspect `~/.local/share/opencode/log/opencode.log` (`role=cli` for client
+- Check `lm9-opencode service status`.
+- Run `lm9-opencode --standalone` (private server) to isolate shared-service issues.
+- Inspect `~/.local/share/lm9-opencode/log/opencode.log` (`role=cli` for client
   startup, `role=server` for sessions, providers, plugins, permissions, tools).
-- Reproduce once with `OPENCODE_LOG_LEVEL=DEBUG` when normal logs aren't enough.
+- Reproduce once with `LM9_OPENCODE_LOG_LEVEL=DEBUG` when normal logs aren't enough.
 - Do not delete or edit the database, service registration, or service config
   while diagnosing; back up persistent data before inspecting externally.
 - Redact API keys, auth headers, prompts, file contents, and other sensitive

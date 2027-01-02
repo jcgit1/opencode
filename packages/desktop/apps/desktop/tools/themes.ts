@@ -12,7 +12,7 @@ import { readdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 
 const dir = process.argv[2]
-if (!dir) throw new Error("usage: bun tools/themes.ts <opencode>/packages/ui/src/theme")
+if (!dir) throw new Error("usage: bun tools/themes.ts <lm9-opencode>/packages/ui/src/theme")
 const { resolveThemeVariant } = await import(join(dir, "resolve.ts"))
 const { resolveThemeVariantV2 } = await import(join(dir, "v2/resolve.ts"))
 

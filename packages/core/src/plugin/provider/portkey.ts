@@ -1,5 +1,5 @@
-import { define } from "@opencode/plugin/effect/plugin"
-import { Form } from "@opencode/schema/form"
+import { define } from "@lm9opencode/plugin/effect/plugin"
+import { Form } from "@lm9opencode/schema/form"
 import { Effect, Option, Result, Schema } from "effect"
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http"
 import { App } from "../../app.js"
@@ -19,7 +19,7 @@ import { ProviderRefresh } from "./refresh.js"
 
 const providerID = Provider.ID.make("portkey")
 const integrationID = Integration.ID.make("portkey")
-const modelPackage = "@opencode/ai/providers/openai-compatible"
+const modelPackage = "@lm9opencode/ai/providers/openai-compatible"
 const cloud = "https://api.portkey.ai"
 // The names Portkey's SDKs read.
 const keyEnv = ["PORTKEY_API_KEY"]
@@ -68,7 +68,7 @@ const baseURLField = Form.StringField.make({
 })
 
 export const PortkeyPlugin = define({
-  id: "opencode.provider.portkey",
+  id: "lm9-opencode.provider.portkey",
   effect: Effect.fn(function* (ctx) {
     if (!(yield* Flag.enabled("portkey"))) return
     const config = yield* Effect.serviceOption(Config.Service)

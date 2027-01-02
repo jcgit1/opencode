@@ -1,5 +1,5 @@
 /// Canonical provider-agnostic LLM streaming schema (`namespace ai`, prefix `ais_`).
-/// Mirrors `@opencode/ai/src/schema/*` without Effect/Promise duality or OpenCode coupling.
+/// Mirrors `@lm9opencode/ai/src/schema/*` without Effect/Promise duality or LM9 OpenCode coupling.
 namespace ai
 
 @derive(Eq, Show, Copy)

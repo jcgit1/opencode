@@ -5,11 +5,11 @@ use std::collections::HashSet;
 use std::ops::Range;
 use std::sync::Arc;
 
-use opencode_kit::client::{Mention, PathAttachment};
-use opencode_kit::model::{Attachment, PromptComment};
-use opencode_runtime::ContextFile;
-use opencode_runtime::DehydratedFile;
-use opencode_runtime::machines::{fork as fork_m, rewind as rewind_m};
+use lm9_opencode_kit::client::{Mention, PathAttachment};
+use lm9_opencode_kit::model::{Attachment, PromptComment};
+use lm9_opencode_runtime::ContextFile;
+use lm9_opencode_runtime::DehydratedFile;
+use lm9_opencode_runtime::machines::{fork as fork_m, rewind as rewind_m};
 
 use crate::fork::ForkModal;
 use crate::message_nav::jump::machine as jump_m;

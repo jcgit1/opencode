@@ -12,9 +12,9 @@
 use std::cell::Cell;
 use std::collections::{HashMap, HashSet};
 
-use opencode_kit::client::Write;
-use opencode_kit::model::SessionInfo;
-use opencode_kit::servers::ServerKey;
+use lm9_opencode_kit::client::Write;
+use lm9_opencode_kit::model::SessionInfo;
+use lm9_opencode_kit::servers::ServerKey;
 use rune::machine::Effects;
 use rune::{Tx, WakeKey};
 
@@ -309,7 +309,7 @@ pub fn ask_delete(host: &mut dyn SessionMenuHost, id: &str) {
 pub fn ask_delete_on(host: &mut dyn SessionMenuHost, server: &ServerKey, id: &str) {
     let title = on_server(host, server, |h| h.session(id).map(crate::title_of))
         .flatten()
-        .unwrap_or_else(|| opencode_i18n::t!("command.session.new").to_owned());
+        .unwrap_or_else(|| lm9_opencode_i18n::t!("command.session.new").to_owned());
     let asked = Asked { session: id.to_owned(), server: server.clone(), title };
     dispatch(host, Event::Ask(asked), &mut Tx::default());
 }
@@ -388,7 +388,7 @@ fn dispatch(host: &mut dyn SessionMenuHost, event: Event, tx: &mut Tx) {
                 host.on_sessions_hidden(&server, &ids, tx);
             }
             Effect::Defer { server, session, hidden } => {
-                host.offer_delete_undo(opencode_i18n::t!("rune.undo.sessionDeleted"), server, session, hidden);
+                host.offer_delete_undo(lm9_opencode_i18n::t!("rune.undo.sessionDeleted"), server, session, hidden);
             }
         }
     }
@@ -459,7 +459,7 @@ pub(crate) fn sent_event(host: &mut dyn SessionMenuHost, event: SentEvent, why: 
                 // A refusal with the server's words has its own toast (`from_server`, in
                 // `session_write_replied`).
                 if why.is_empty() {
-                    host.toast_fail(opencode_i18n::t!("session.delete.failed.title"), "");
+                    host.toast_fail(lm9_opencode_i18n::t!("session.delete.failed.title"), "");
                 }
             }
         }

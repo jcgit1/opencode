@@ -1,19 +1,19 @@
 import { expect } from "bun:test"
 import path from "node:path"
 import { randomBytes } from "node:crypto"
-import { Database } from "@opencode/core/database/database"
-import { Noise } from "@opencode/core/machine/noise"
+import { Database } from "@lm9opencode/core/database/database"
+import { Noise } from "@lm9opencode/core/machine/noise"
 import { ServerFetch } from "../src/fetch"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Environment } from "@opencode/core/environment/index"
-import { Frames } from "@opencode/core/machine/frames"
-import { Identity } from "@opencode/core/machine/identity"
-import { Machine } from "@opencode/core/machine/index"
-import { Join } from "@opencode/core/machine/join"
-import { Link } from "@opencode/core/machine/link"
-import { Machines } from "@opencode/core/machine/machines"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Global } from "@opencode/util/global"
+import { AppNodeBuilder } from "@lm9opencode/core/effect/app-node-builder"
+import { Environment } from "@lm9opencode/core/environment/index"
+import { Frames } from "@lm9opencode/core/machine/frames"
+import { Identity } from "@lm9opencode/core/machine/identity"
+import { Machine } from "@lm9opencode/core/machine/index"
+import { Join } from "@lm9opencode/core/machine/join"
+import { Link } from "@lm9opencode/core/machine/link"
+import { Machines } from "@lm9opencode/core/machine/machines"
+import { LayerNode } from "@lm9opencode/util/effect/layer-node"
+import { Global } from "@lm9opencode/util/global"
 import {
   type Cause,
   Context,
@@ -58,7 +58,7 @@ const global = (directory: string) =>
 const layers = (directory: string) =>
   AppNodeBuilder.build(LayerNode.group([Database.node, Machines.node, Identity.node]), [
     global(directory),
-    Database.node.replace(Database.configured({ path: path.join(directory, "opencode.db") })),
+    Database.node.replace(Database.configured({ path: path.join(directory, "lm9-opencode.db") })),
   ])
 
 const withHome = <A, E>(body: Effect.Effect<A, E, Machines.Service | Identity.Service | Scope.Scope>) =>

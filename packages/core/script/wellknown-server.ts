@@ -7,7 +7,7 @@ const config = {
   providers: {
     "example-primary": {
       name: "Example Primary",
-      package: "@opencode/ai/providers/openai-compatible",
+      package: "@lm9opencode/ai/providers/openai-compatible",
       settings: {
         baseURL: "https://models.example.com/v1",
         apiKey: "{env:TOKEN}",
@@ -37,7 +37,7 @@ const config = {
     },
     "example-secondary": {
       name: "Example Secondary",
-      package: "@opencode/ai/providers/openai-compatible",
+      package: "@lm9opencode/ai/providers/openai-compatible",
       settings: {
         baseURL: "https://inference.example.org/v1",
         apiKey: "{env:TOKEN}",
@@ -91,12 +91,12 @@ const server = Bun.serve({
           env: "TOKEN",
         },
         remote_config: {
-          url: `${url.origin}/config/opencode.json`,
+          url: `${url.origin}/config/lm9-opencode.json`,
           headers: { authorization: "Bearer {env:TOKEN}" },
         },
       })
     }
-    if (url.pathname === "/config/opencode.json") {
+    if (url.pathname === "/config/lm9-opencode.json") {
       if (request.headers.get("authorization") !== `Bearer ${token}`) {
         return new Response("Unauthorized", { status: 401 })
       }

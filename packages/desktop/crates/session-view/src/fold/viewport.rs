@@ -1,7 +1,7 @@
 //! Non-generic viewport-width and fold-bracket resolution helpers outlined from [`super`].
 
-use opencode_kit::model::ProseText;
-use opencode_ui::virtual_key::with_prefixed_key;
+use lm9_opencode_kit::model::ProseText;
+use lm9_opencode_ui::virtual_key::with_prefixed_key;
 
 use super::{Fold, VIEWPORT_W, compute_fold_bracket, default_viewport, fold_bracket_cached};
 use crate::recall::Recall;

@@ -119,7 +119,7 @@ pub fn classify_app_link(value: &str, source: AppSchemeSource) -> Option<AppSche
         return None;
     }
     let scheme = raw_scheme.to_ascii_lowercase();
-    if DENIED.contains(&scheme.as_str()) || scheme.starts_with("opencode") {
+    if DENIED.contains(&scheme.as_str()) || scheme.starts_with("lm9-opencode") {
         return None;
     }
     let tail = &value[colon + 1..];

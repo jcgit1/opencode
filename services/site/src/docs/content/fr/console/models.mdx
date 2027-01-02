@@ -1,16 +1,16 @@
 ---
 title: Modèles de la Console
-description: Des modèles de code sélectionnés, une tarification à l’usage et un accès API via OpenCode Console.
+description: Des modèles de code sélectionnés, une tarification à l’usage et un accès API via LM9 OpenCode Console.
 ---
 
-OpenCode Console propose une liste de modèles testés et vérifiés par l’équipe OpenCode. Connectez-vous, ajoutez des crédits et récupérez une clé d’API pour les utiliser avec OpenCode ou un autre agent de code.
+LM9 OpenCode Console propose une liste de modèles testés et vérifiés par l’équipe LM9 OpenCode. Connectez-vous, ajoutez des crédits et récupérez une clé d’API pour les utiliser avec LM9 OpenCode ou un autre agent de code.
 
-Console fonctionne comme n’importe quel autre fournisseur dans OpenCode. C’est **entièrement facultatif**, et vous pouvez utiliser un autre fournisseur à la place. Pour un abonnement avec utilisation incluse, consultez [OpenCode Go](/console/go).
+Console fonctionne comme n’importe quel autre fournisseur dans LM9 OpenCode. C’est **entièrement facultatif**, et vous pouvez utiliser un autre fournisseur à la place. Pour un abonnement avec utilisation incluse, consultez [LM9 OpenCode Go](/console/go).
 
 ## Fonctionnement
 
 1. Connectez-vous à la [console](https://opencode.ai/console), ajoutez vos informations de facturation et des crédits, puis copiez votre clé d’API.
-2. Lancez `/connect` dans le TUI, choisissez le fournisseur OpenCode en paiement à l’usage et collez votre clé d’API.
+2. Lancez `/connect` dans le TUI, choisissez le fournisseur LM9 OpenCode en paiement à l’usage et collez votre clé d’API.
 
    ```text
    /connect
@@ -26,7 +26,7 @@ Vous êtes facturé à la requête et pouvez ajouter des crédits à votre compt
 
 ## Endpoints
 
-Vous pouvez aussi accéder aux modèles directement via les endpoints d’API suivants. Les modèles de chat de l’offre gratuite nécessitent OpenCode ; utilisez des modèles payants ou [Go](/console/go) depuis les autres clients.
+Vous pouvez aussi accéder aux modèles directement via les endpoints d’API suivants. Les modèles de chat de l’offre gratuite nécessitent LM9 OpenCode ; utilisez des modèles payants ou [Go](/console/go) depuis les autres clients.
 
 Chaque modèle est listé avec son API native, mais chaque modèle texte fonctionne aussi via les autres API, que Console traduit. Consultez les [URL de base](/console/harnesses#base-urls) pour connaître toutes les API compatibles.
 
@@ -150,9 +150,9 @@ Chaque modèle est listé avec son API native, mais chaque modèle texte fonctio
 
 </div>
 
-Ces paquets AI SDK sont destinés aux applications qui appellent les endpoints directement. Pour sélectionner un [modèle](/models) dans OpenCode, utilisez le format `opencode/<model-id>` :
+Ces paquets AI SDK sont destinés aux applications qui appellent les endpoints directement. Pour sélectionner un [modèle](/models) dans LM9 OpenCode, utilisez le format `opencode/<model-id>` :
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "opencode/gpt-6.1-sol",
@@ -177,7 +177,7 @@ Utilisez votre clé d’API OpenCode Console avec l’endpoint `https://opencode
 
 ```bash
 curl https://opencode.ai/inference/systemone/v1/systemone \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "jev-1.14",
@@ -195,7 +195,7 @@ Vous pouvez poser plusieurs questions dans une seule requête. Jev les évalue e
 
 ```bash
 curl https://opencode.ai/inference/systemone/v1/systemone \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "jev-1.14",
@@ -227,7 +227,7 @@ Utilisez `jev-1.13-free` pour le modèle gratuit à durée limitée, qui exécut
 
 ```bash
 curl https://opencode.ai/inference/systemone/v1/systemone \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gemini-decision-1",
@@ -243,11 +243,11 @@ curl https://opencode.ai/inference/systemone/v1/systemone \
 
 ### Modèles d’image
 
-`gpt-image-2.5-sunburst`, `gemini-nano-banana-2.1` et `grok-imagine-image-2.0` génèrent et modifient des images. Ce ne sont pas des modèles de chat : ils n’apparaissent donc jamais dans `/models` ni dans l’endpoint des modèles, et `opencode/<model-id>` ne les sélectionne pas. Appelez-les sur leur API native avec une clé Console, ou laissez l’outil [`generate_image`](/tools#image-generate) d’OpenCode utiliser un modèle d’image en définissant `experimental.image_generate.model`, par exemple `opencode/gpt-image-2.5-sunburst`.
+`gpt-image-2.5-sunburst`, `gemini-nano-banana-2.1` et `grok-imagine-image-2.0` génèrent et modifient des images. Ce ne sont pas des modèles de chat : ils n’apparaissent donc jamais dans `/models` ni dans l’endpoint des modèles, et `opencode/<model-id>` ne les sélectionne pas. Appelez-les sur leur API native avec une clé Console, ou laissez l’outil [`generate_image`](/tools#image-generate) d’LM9 OpenCode utiliser un modèle d’image en définissant `experimental.image_generate.model`, par exemple `opencode/gpt-image-2.5-sunburst`.
 
 ```bash
 curl https://opencode.ai/inference/openai/v1/images/generations \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gpt-image-2.5-sunburst",
@@ -260,11 +260,11 @@ Google accepte ses `contents` et `generationConfig` natifs, et xAI ses options n
 
 ### Modèles d’embedding
 
-`text-embedding-3-small`, `qwen3-embedding-8b` et les autres modèles d’embedding du tableau ci-dessus transforment du texte en vecteurs. OpenCode ne les utilise pas pour le chat : ils n’apparaissent donc jamais dans `/models`, et l’offre gratuite ne les inclut pas. [Go](/console/go#embedding-models) en inclut certains. Appelez-les sur l’API Embeddings d’OpenAI avec une clé Console.
+`text-embedding-3-small`, `qwen3-embedding-8b` et les autres modèles d’embedding du tableau ci-dessus transforment du texte en vecteurs. LM9 OpenCode ne les utilise pas pour le chat : ils n’apparaissent donc jamais dans `/models`, et l’offre gratuite ne les inclut pas. [Go](/console/go#embedding-models) en inclut certains. Appelez-les sur l’API Embeddings d’OpenAI avec une clé Console.
 
 ```bash
 curl https://opencode.ai/inference/openai/v1/embeddings \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "text-embedding-3-small",
@@ -410,7 +410,7 @@ Console utilise une tarification à l’usage. Voici les prix **par million de t
 
 **DeepSeek V4.1 Flash 1214 Fast :** Cette version rapide est temporaire et disponible pour une durée limitée uniquement.
 
-Vous pouvez voir des [modèles à faible coût](/models), comme Haiku, Nano ou Flash, dans votre historique d’utilisation. OpenCode utilise ces modèles pour générer les titres de session.
+Vous pouvez voir des [modèles à faible coût](/models), comme Haiku, Nano ou Flash, dans votre historique d’utilisation. LM9 OpenCode utilise ces modèles pour générer les titres de session.
 
 <Callout>
   Des frais de traitement de 4,6 % + 0,31 $ s’ajoutent à chaque achat de crédits pour couvrir les frais de paiement ; nous
@@ -446,20 +446,20 @@ Les modèles d’embedding facturent uniquement les tokens d’entrée. Les prix
 
 ### Modèles gratuits
 
-- DeepSeek V4.1 Flash 1214 Free est gratuit sur OpenCode pour une durée limitée. Son fournisseur ne conserve pas les données et n’utilise pas vos données pour entraîner des modèles.
-- MiMo-V2.6-Flash Free est disponible sur OpenCode pour une durée limitée. L’équipe profite de cette période pour recueillir des retours.
-- Nemotron 3.5 Lightning Free est disponible sur OpenCode pour une durée limitée. L’équipe profite de cette période pour recueillir des retours et améliorer le modèle.
-- Nemotron 3.5 Super VL Free est disponible sur OpenCode pour une durée limitée. L’équipe profite de cette période pour recueillir des retours et améliorer le modèle.
-- Crux-Alpha Free est un modèle stealth gratuit sur OpenCode pour une durée limitée. L’équipe profite de cette période pour recueillir des retours et améliorer le modèle, et vos données peuvent être utilisées pour l’entraînement.
-- Big Pickle est un modèle dont l’identité n’a pas été annoncée, gratuit sur OpenCode pour une durée limitée. L’équipe profite de cette période pour recueillir des retours et améliorer le modèle.
-- Tidepool Alpha Free est un modèle dont l’identité n’a pas été annoncée, gratuit sur OpenCode pour une durée limitée. L’équipe profite de cette période pour recueillir des retours et améliorer le modèle.
-- Iceman Free est un modèle dont l’identité n’a pas été annoncée, gratuit sur OpenCode pour une durée limitée. L’équipe profite de cette période pour recueillir des retours et améliorer le modèle.
-- Beam Free est gratuit sur OpenCode pour une durée limitée. Son fournisseur n’utilise pas vos données pour entraîner des modèles et les conserve 30 jours pour des raisons de sécurité. Il n’est pas disponible en Angola, en Biélorussie, au Cambodge, en Chine (y compris Hong Kong et Macao), à Cuba, en République démocratique du Congo, en Guinée équatoriale, en Iran, en Irak, au Laos, en Libye, au Nigéria, en Corée du Nord, en Russie, en Syrie, au Turkménistan, en Ouzbékistan, au Venezuela, ni dans les régions de Crimée, de Donetsk et de Louhansk en Ukraine.
-- Flint 1.1 Free est gratuit sur OpenCode pour une durée limitée. L’équipe profite de cette période pour recueillir des retours et améliorer le modèle.
-- Hy4.1 flash Free est gratuit sur OpenCode pour une durée limitée. Son fournisseur ne conserve pas les données et n’utilise pas vos données pour entraîner des modèles.
-- Jev 1.13 Free est disponible sur OpenCode pour une durée limitée.
+- DeepSeek V4.1 Flash 1214 Free est gratuit sur LM9 OpenCode pour une durée limitée. Son fournisseur ne conserve pas les données et n’utilise pas vos données pour entraîner des modèles.
+- MiMo-V2.6-Flash Free est disponible sur LM9 OpenCode pour une durée limitée. L’équipe profite de cette période pour recueillir des retours.
+- Nemotron 3.5 Lightning Free est disponible sur LM9 OpenCode pour une durée limitée. L’équipe profite de cette période pour recueillir des retours et améliorer le modèle.
+- Nemotron 3.5 Super VL Free est disponible sur LM9 OpenCode pour une durée limitée. L’équipe profite de cette période pour recueillir des retours et améliorer le modèle.
+- Crux-Alpha Free est un modèle stealth gratuit sur LM9 OpenCode pour une durée limitée. L’équipe profite de cette période pour recueillir des retours et améliorer le modèle, et vos données peuvent être utilisées pour l’entraînement.
+- Big Pickle est un modèle dont l’identité n’a pas été annoncée, gratuit sur LM9 OpenCode pour une durée limitée. L’équipe profite de cette période pour recueillir des retours et améliorer le modèle.
+- Tidepool Alpha Free est un modèle dont l’identité n’a pas été annoncée, gratuit sur LM9 OpenCode pour une durée limitée. L’équipe profite de cette période pour recueillir des retours et améliorer le modèle.
+- Iceman Free est un modèle dont l’identité n’a pas été annoncée, gratuit sur LM9 OpenCode pour une durée limitée. L’équipe profite de cette période pour recueillir des retours et améliorer le modèle.
+- Beam Free est gratuit sur LM9 OpenCode pour une durée limitée. Son fournisseur n’utilise pas vos données pour entraîner des modèles et les conserve 30 jours pour des raisons de sécurité. Il n’est pas disponible en Angola, en Biélorussie, au Cambodge, en Chine (y compris Hong Kong et Macao), à Cuba, en République démocratique du Congo, en Guinée équatoriale, en Iran, en Irak, au Laos, en Libye, au Nigéria, en Corée du Nord, en Russie, en Syrie, au Turkménistan, en Ouzbékistan, au Venezuela, ni dans les régions de Crimée, de Donetsk et de Louhansk en Ukraine.
+- Flint 1.1 Free est gratuit sur LM9 OpenCode pour une durée limitée. L’équipe profite de cette période pour recueillir des retours et améliorer le modèle.
+- Hy4.1 flash Free est gratuit sur LM9 OpenCode pour une durée limitée. Son fournisseur ne conserve pas les données et n’utilise pas vos données pour entraîner des modèles.
+- Jev 1.13 Free est disponible sur LM9 OpenCode pour une durée limitée.
 
-Pour masquer les modèles gratuits dans OpenCode, définissez `OPENCODE_DISABLE_FREE_MODELS=1`. Consultez les [modèles gratuits](/models#free-models).
+Pour masquer les modèles gratuits dans LM9 OpenCode, définissez `LM9_OPENCODE_DISABLE_FREE_MODELS=1`. Consultez les [modèles gratuits](/models#free-models).
 
 [Contactez-nous](mailto:help@anoma.ly) pour toute question.
 
@@ -530,7 +530,7 @@ Partagez les modèles Console avec votre équipe depuis un [espace de travail](/
 
 De nombreux modèles sont disponibles, mais peu fonctionnent bien comme agents de code. Les fournisseurs varient aussi en configuration, performance et qualité : un modèle utilisé via une passerelle comme OpenRouter peut donc se comporter différemment.
 
-<Callout type="tip">Nous avons testé un groupe restreint de modèles et de fournisseurs qui fonctionnent bien avec OpenCode.</Callout>
+<Callout type="tip">Nous avons testé un groupe restreint de modèles et de fournisseurs qui fonctionnent bien avec LM9 OpenCode.</Callout>
 
 Pour construire ce catalogue, nous avons :
 
@@ -547,4 +547,4 @@ Nous avons construit Console pour :
 1. **Évaluer** les meilleurs modèles et fournisseurs pour les agents de code.
 2. Fournir les options de **plus haute qualité** sans dégrader les performances ni router vers des fournisseurs moins chers.
 3. Répercuter les **baisses de prix** en vendant au prix coûtant, avec un supplément qui couvre uniquement les frais de traitement.
-4. Préserver votre **liberté de choix** : utilisez Console avec n’importe quel agent de code, ou un autre fournisseur avec OpenCode.
+4. Préserver votre **liberté de choix** : utilisez Console avec n’importe quel agent de code, ou un autre fournisseur avec LM9 OpenCode.

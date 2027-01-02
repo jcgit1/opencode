@@ -1,9 +1,9 @@
-# Builds OpenCode (Rune)'s Windows artifacts into -Out:
+# Builds LM9 OpenCode (Rune)'s Windows artifacts into -Out:
 #
-#   OpenCode-Rune-<version>-windows-<arch>.tar.zst    the install folder (opencode-desktop.exe, opencode-desktop.dll,
+#   LM9 OpenCode-Rune-<version>-windows-<arch>.tar.zst    the install folder (lm9-opencode-desktop.exe, lm9-opencode-desktop.dll,
 #                                                     i18n/ non-English locales, the toasts' icon, the licences), the updater's windows-<arch>-zst target
-#   OpenCode-Rune-<version>-windows-<arch>.zip        legacy DEFLATE zip of the same folder (windows-<arch> target)
-#   OpenCode-Rune-<version>-windows-<arch>-setup.exe  the setup, with the .tar.zst payload embedded
+#   LM9 OpenCode-Rune-<version>-windows-<arch>.zip        legacy DEFLATE zip of the same folder (windows-<arch> target)
+#   LM9 OpenCode-Rune-<version>-windows-<arch>-setup.exe  the setup, with the .tar.zst payload embedded
 #
 #   pwsh apps/installer/scripts/package.ps1 -Out <folder> [-Profile release|dev] [-Arch x64|arm64]
 #        [-Cargo <command>] [-Payload <archive>] [-NoPgo] [-StaleProfileOk]
@@ -18,24 +18,24 @@
 # so the setup installs the same signed files the updater downloads. It writes the setup alone.
 #
 # PGO A/B & training options (forwarded to apps/desktop/scripts/release.ps1):
-#   -NoPgo / OPENCODE_NO_PGO=1 / OPENCODE_RUNE_PGO_USE=0
+#   -NoPgo / LM9_OPENCODE_NO_PGO=1 / LM9_OPENCODE_RUNE_PGO_USE=0
 #       Builds the exact same thin loader + DLL layout with PGO disabled (A/B off control).
-#   -PgoProfile <path> / OPENCODE_RUNE_PGO_PROFILE (and optional -PgoStamp / OPENCODE_RUNE_PGO_STAMP)
+#   -PgoProfile <path> / LM9_OPENCODE_RUNE_PGO_PROFILE (and optional -PgoStamp / LM9_OPENCODE_RUNE_PGO_STAMP)
 #       Applies an explicit local candidate `.profdata` without modifying `apps/desktop/pgo/`.
-#   -PgoTrain dll|one-file (or OPENCODE_RUNE_PGO_TRAIN_LAYOUT=dll with OPENCODE_RUNE_PGO_GENERATE=1)
-#       `dll`: instruments only `opencode-desktop-library` (`opencode-desktop.dll`) while keeping
-#       `opencode-desktop-thin` (`opencode-desktop.exe`) uninstrumented, matching the shipped layout.
-#       `one-file`: retains the existing standalone `opencode-desktop.exe` training mode.
+#   -PgoTrain dll|one-file (or LM9_OPENCODE_RUNE_PGO_TRAIN_LAYOUT=dll with LM9_OPENCODE_RUNE_PGO_GENERATE=1)
+#       `dll`: instruments only `lm9-opencode-desktop-library` (`lm9-opencode-desktop.dll`) while keeping
+#       `lm9-opencode-desktop-thin` (`lm9-opencode-desktop.exe`) uninstrumented, matching the shipped layout.
+#       `one-file`: retains the existing standalone `lm9-opencode-desktop.exe` training mode.
 #       Never distribute or install training artifacts.
 #   -StageOnly
 #       Leaves the staged install folder in `<Out>\stage` and skips creating `.zip`, `.tar.zst`,
 #       and `setup.exe` (intended for local training or local A/B runs).
 #
 # Environment, as the macOS build reads it (every artifact of a build gets the same):
-#   OPENCODE_RUNE_VERSION, OPENCODE_RUNE_BUILD_CHANNEL   required; `opencode-desktop --version` must report them
-#   OPENCODE_RUNE_WINDOW_TITLE                           default "OpenCode" on stable, "OpenCode Dev" on dev/other
-#   OPENCODE_RUNE_BUNDLE_ID                              default "ai.opencode.desktop" on stable, "ai.opencode.desktop.dev" on dev, "ai.opencode.desktop.local" on other
-#   OPENCODE_RUNE_URL_SCHEME                             default "opencode" on stable/dev, "opencode-local" on other
+#   LM9_OPENCODE_RUNE_VERSION, LM9_OPENCODE_RUNE_BUILD_CHANNEL   required; `lm9-opencode-desktop --version` must report them
+#   LM9_OPENCODE_RUNE_WINDOW_TITLE                           default "LM9 OpenCode" on stable, "LM9 OpenCode Dev" on dev/other
+#   LM9_OPENCODE_RUNE_BUNDLE_ID                              default "ai.opencode.desktop" on stable, "ai.opencode.desktop.dev" on dev, "ai.opencode.desktop.local" on other
+#   LM9_OPENCODE_RUNE_URL_SCHEME                             default "lm9-opencode" on stable/dev, "lm9-opencode-local" on other
 #
 # -Cargo runs cargo another way, such as a build throttle ("pwsh tools/cargo.ps1 +1.99.1").
 #
@@ -60,9 +60,9 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 
-$version = $env:OPENCODE_RUNE_VERSION
-$channel = $env:OPENCODE_RUNE_BUILD_CHANNEL
-if (-not $version -or -not $channel) { throw 'Set OPENCODE_RUNE_VERSION and OPENCODE_RUNE_BUILD_CHANNEL.' }
+$version = $env:LM9_OPENCODE_RUNE_VERSION
+$channel = $env:LM9_OPENCODE_RUNE_BUILD_CHANNEL
+if (-not $version -or -not $channel) { throw 'Set LM9_OPENCODE_RUNE_VERSION and LM9_OPENCODE_RUNE_BUILD_CHANNEL.' }
 if ($StageOnly -and $Payload) { throw 'Cannot combine -StageOnly with -Payload.' }
 $root = (Resolve-Path (Join-Path $PSScriptRoot '../../..')).Path
 $target = if ($env:CARGO_TARGET_DIR) { $env:CARGO_TARGET_DIR } else { Join-Path $root 'target' }
@@ -76,7 +76,7 @@ $profileDir = switch ($Profile) { 'release' { 'release' } 'release-thin' { 'rele
 [string[]]$profileFlags = @(switch ($Profile) { 'release' { '--release' } 'release-thin' { '--profile', 'release-thin' } default { } })
 $bin = Join-Path $target $profileDir
 [string[]]$flags = $profileFlags + @(if ($cross) { '--target', $triple })
-$stem = "OpenCode-Rune-$version-windows-$Arch"
+$stem = "LM9 OpenCode-Rune-$version-windows-$Arch"
 New-Item -ItemType Directory -Force $Out | Out-Null
 $Out = (Resolve-Path $Out).Path
 
@@ -89,23 +89,23 @@ function Invoke-Cargo([string[]] $Arguments) {
 if ($Payload) {
     $embed = (Resolve-Path $Payload).Path
 } else {
-    $envTrainLayout = if ($env:OPENCODE_RUNE_PGO_TRAIN_LAYOUT) { $env:OPENCODE_RUNE_PGO_TRAIN_LAYOUT.Trim().ToLowerInvariant() } else { '' }
+    $envTrainLayout = if ($env:LM9_OPENCODE_RUNE_PGO_TRAIN_LAYOUT) { $env:LM9_OPENCODE_RUNE_PGO_TRAIN_LAYOUT.Trim().ToLowerInvariant() } else { '' }
     if ($envTrainLayout -and $envTrainLayout -notin @('dll', 'one-file')) {
-        throw "Invalid OPENCODE_RUNE_PGO_TRAIN_LAYOUT '$envTrainLayout' (expected 'dll' or 'one-file')."
+        throw "Invalid LM9_OPENCODE_RUNE_PGO_TRAIN_LAYOUT '$envTrainLayout' (expected 'dll' or 'one-file')."
     }
     $trainLayout = if ($PgoTrain) { $PgoTrain } else { $envTrainLayout }
-    $isTrain = [bool]$PgoTrain -or $env:OPENCODE_RUNE_PGO_GENERATE -eq '1' -or $env:GITHUB_HEAD_REF -match '^pgo-train/'
-    $wantNoPgo = $NoPgo -or $env:OPENCODE_NO_PGO -eq '1' -or $env:OPENCODE_RUNE_PGO_USE -eq '0' -or $env:GITHUB_HEAD_REF -match 'no-profile'
-    $wantOneFile = $env:OPENCODE_RUNE_ONE_FILE -eq '1' -or $env:GITHUB_HEAD_REF -match 'one-file'
+    $isTrain = [bool]$PgoTrain -or $env:LM9_OPENCODE_RUNE_PGO_GENERATE -eq '1' -or $env:GITHUB_HEAD_REF -match '^pgo-train/'
+    $wantNoPgo = $NoPgo -or $env:LM9_OPENCODE_NO_PGO -eq '1' -or $env:LM9_OPENCODE_RUNE_PGO_USE -eq '0' -or $env:GITHUB_HEAD_REF -match 'no-profile'
+    $wantOneFile = $env:LM9_OPENCODE_RUNE_ONE_FILE -eq '1' -or $env:GITHUB_HEAD_REF -match 'one-file'
 
     if (-not $isRelease -and ($PgoTrain -or $NoPgo -or $PgoProfile -or $PgoStamp)) {
         throw "PGO switches (-PgoTrain, -NoPgo, -PgoProfile, -PgoStamp) require -Profile release or release-thin (got -Profile $Profile)."
     }
     if ($isTrain -and $wantNoPgo) {
-        throw 'Cannot combine PGO training (-PgoTrain / OPENCODE_RUNE_PGO_GENERATE=1) with PGO-off (-NoPgo / OPENCODE_NO_PGO=1 / OPENCODE_RUNE_PGO_USE=0).'
+        throw 'Cannot combine PGO training (-PgoTrain / LM9_OPENCODE_RUNE_PGO_GENERATE=1) with PGO-off (-NoPgo / LM9_OPENCODE_NO_PGO=1 / LM9_OPENCODE_RUNE_PGO_USE=0).'
     }
     if ($trainLayout -eq 'dll' -and $wantOneFile) {
-        throw 'Cannot combine DLL PGO training (-PgoTrain dll) with one-file layout (OPENCODE_RUNE_ONE_FILE=1).'
+        throw 'Cannot combine DLL PGO training (-PgoTrain dll) with one-file layout (LM9_OPENCODE_RUNE_ONE_FILE=1).'
     }
     if ($isTrain -and $channel -in @('release', 'stable')) {
         throw "Refusing to build an instrumented PGO training artifact on channel '$channel'."
@@ -114,30 +114,30 @@ if ($Payload) {
         Write-Warning 'Building an instrumented PGO training artifact: use for training only, never distribute or install.'
     }
 
-    # Externalize non-English locales into i18n/ beside opencode-desktop.exe
-    # (crates/opencode-i18n/build.rs, src/bundle.rs) so opencode-desktop.dll embeds English only
+    # Externalize non-English locales into i18n/ beside lm9-opencode-desktop.exe
+    # (crates/opencode-i18n/build.rs, src/bundle.rs) so lm9-opencode-desktop.dll embeds English only
     # (~8 MiB removed from .rdata). Local `cargo run` leaves this unset and keeps all locales embedded.
-    $prevBundleAssets = $env:OPENCODE_RUNE_BUNDLE_ASSETS
-    $env:OPENCODE_RUNE_BUNDLE_ASSETS = '1'
+    $prevBundleAssets = $env:LM9_OPENCODE_RUNE_BUNDLE_ASSETS
+    $env:LM9_OPENCODE_RUNE_BUNDLE_ASSETS = '1'
     try {
         # A release app is the shipped build: its profile-guided optimisation profile comes with it.
         if ($isRelease) {
-            # A pull request from a branch with "symbols" in its name (or OPENCODE_RUNE_SYMBOLS=1) builds
+            # A pull request from a branch with "symbols" in its name (or LM9_OPENCODE_RUNE_SYMBOLS=1) builds
             # the shipped code with line tables and leaves its PDB in -Out, for profilers that name the
             # source (perf/README.md). Only the debug directory of the exe differs from a build without:
             # release.ps1 asks for the line tables, in a way that keeps every symbol's name.
-            $symbols = $env:OPENCODE_RUNE_SYMBOLS -eq '1' -or $env:GITHUB_HEAD_REF -match 'symbols'
-            # The shipped app is two files: a thin opencode-desktop.exe (apps/desktop-thin) that loads the
-            # app from opencode-desktop.dll beside it (apps/desktop-library: the same code, allocator and
+            $symbols = $env:LM9_OPENCODE_RUNE_SYMBOLS -eq '1' -or $env:GITHUB_HEAD_REF -match 'symbols'
+            # The shipped app is two files: a thin lm9-opencode-desktop.exe (apps/desktop-thin) that loads the
+            # app from lm9-opencode-desktop.dll beside it (apps/desktop-library: the same code, allocator and
             # profile as the one-file exe). Windows Defender checks a new exe before its first process
             # exists at 30-36 ms per MiB of the exe, and does not check a library that way
             # (apps/desktop-thin/src/main.rs has the numbers).
             #
-            # For PGO training: `-PgoTrain dll` (or `OPENCODE_RUNE_PGO_TRAIN_LAYOUT=dll`) instruments
-            # only `opencode-desktop-library` (`opencode-desktop.dll`) while building `opencode-desktop-thin`
+            # For PGO training: `-PgoTrain dll` (or `LM9_OPENCODE_RUNE_PGO_TRAIN_LAYOUT=dll`) instruments
+            # only `lm9-opencode-desktop-library` (`lm9-opencode-desktop.dll`) while building `lm9-opencode-desktop-thin`
             # uninstrumented so training exercises the shipped DLL layout. Legacy `pgo-train/` branches
             # and `-PgoTrain one-file` retain the standalone one-file training mode; `one-file` branches
-            # (or OPENCODE_RUNE_ONE_FILE=1) keep the one-file timing build.
+            # (or LM9_OPENCODE_RUNE_ONE_FILE=1) keep the one-file timing build.
             if ($isTrain) {
                 $thin = ($trainLayout -eq 'dll')
             } else {
@@ -146,7 +146,7 @@ if ($Payload) {
             $releaseParams = @{
                 Cargo   = $Cargo
                 Target  = $triple
-                Package = if ($thin) { 'opencode-desktop-library' } else { 'opencode-desktop' }
+                Package = if ($thin) { 'lm9-opencode-desktop-library' } else { 'lm9-opencode-desktop' }
                 Profile = $Profile
             }
             if ($NoPgo) { $releaseParams.NoPgo = $true }
@@ -159,19 +159,19 @@ if ($Payload) {
             if ($LASTEXITCODE -ne 0) { throw 'the release build failed' }
             # Always build the thin loader cleanly without PGO instrumentation (`release.ps1` restores
             # CARGO_TARGET_<TRIPLE>_RUSTFLAGS in its finally block).
-            if ($thin) { Invoke-Cargo (@('build') + $profileFlags + @('-p', 'opencode-desktop-thin', '--target', $triple)) }
+            if ($thin) { Invoke-Cargo (@('build') + $profileFlags + @('-p', 'lm9-opencode-desktop-thin', '--target', $triple)) }
             # release.ps1 always names the target, so the app is under target/<triple>/ even when native.
             $appBin = if ($cross) { $bin } else { Join-Path $target "$triple/$profileDir" }
         } else {
             $thin = $false
-            Invoke-Cargo (@('build', '-p', 'opencode-desktop') + $flags)
+            Invoke-Cargo (@('build', '-p', 'lm9-opencode-desktop') + $flags)
             $appBin = $bin
         }
     } finally {
         if ($null -eq $prevBundleAssets) {
-            Remove-Item Env:OPENCODE_RUNE_BUNDLE_ASSETS -ErrorAction SilentlyContinue
+            Remove-Item Env:LM9_OPENCODE_RUNE_BUNDLE_ASSETS -ErrorAction SilentlyContinue
         } else {
-            $env:OPENCODE_RUNE_BUNDLE_ASSETS = $prevBundleAssets
+            $env:LM9_OPENCODE_RUNE_BUNDLE_ASSETS = $prevBundleAssets
         }
     }
 
@@ -180,14 +180,14 @@ if ($Payload) {
     $stage = Join-Path $Out 'stage'
     Remove-Item -Recurse -Force $stage -ErrorAction SilentlyContinue
     New-Item -ItemType Directory $stage | Out-Null
-    $exe = Join-Path $stage 'opencode-desktop.exe'
+    $exe = Join-Path $stage 'lm9-opencode-desktop.exe'
     if ($thin) {
-        Copy-Item (Join-Path $appBin 'opencode-desktop-thin.exe') $exe
-        Copy-Item (Join-Path $appBin 'opencode_desktop_app.dll') (Join-Path $stage 'opencode-desktop.dll')
+        Copy-Item (Join-Path $appBin 'lm9-opencode-desktop-thin.exe') $exe
+        Copy-Item (Join-Path $appBin 'opencode_desktop_app.dll') (Join-Path $stage 'lm9-opencode-desktop.dll')
     } else {
-        Copy-Item (Join-Path $appBin 'opencode-desktop.exe') $exe
+        Copy-Item (Join-Path $appBin 'lm9-opencode-desktop.exe') $exe
     }
-    # Every language but English: opencode-i18n's build script wrote `<id>.txt` and `<id>.spans`
+    # Every language but English: lm9-opencode-i18n's build script wrote `<id>.txt` and `<id>.spans`
     # beside the built binary (`crates/opencode-i18n/build.rs`).
     $i18nSrc = Join-Path $appBin 'i18n'
     if (-not (Test-Path -LiteralPath $i18nSrc -PathType Container)) {
@@ -220,7 +220,7 @@ if ($Payload) {
         # Redirect any raw profile emitted by the `--version` smoke check of an instrumented build
         # into a throwaway folder so it never pollutes a training raw directory.
         $prevLlvmProfile = $env:LLVM_PROFILE_FILE
-        $smokeRaw = if ($isTrain) { Join-Path $env:TEMP ("opencode-pgo-version-" + [guid]::NewGuid().ToString('N')) } else { '' }
+        $smokeRaw = if ($isTrain) { Join-Path $env:TEMP ("lm9-opencode-pgo-version-" + [guid]::NewGuid().ToString('N')) } else { '' }
         try {
             if ($smokeRaw) {
                 New-Item -ItemType Directory -Force $smokeRaw | Out-Null
@@ -235,12 +235,12 @@ if ($Payload) {
             }
             if ($smokeRaw) { Remove-Item -Recurse -Force $smokeRaw -ErrorAction SilentlyContinue }
         }
-        if ($reported -ne "opencode-rune $version ($channel)") { throw "opencode-desktop --version reported '$reported', expected 'opencode-rune $version ($channel)'" }
+        if ($reported -ne "lm9-opencode-rune $version ($channel)") { throw "lm9-opencode-desktop --version reported '$reported', expected 'lm9-opencode-rune $version ($channel)'" }
     }
-    if ($env:OPENCODE_RUNE_BUNDLE_CLI -ne '0') {
-        $js = if (Get-Command bun -ErrorAction SilentlyContinue) { 'bun' } elseif (Get-Command node -ErrorAction SilentlyContinue) { 'node' } else { throw 'Need bun or node on PATH to fetch bundled opencode-cli.' }
+    if ($env:LM9_OPENCODE_RUNE_BUNDLE_CLI -ne '0') {
+        $js = if (Get-Command bun -ErrorAction SilentlyContinue) { 'bun' } elseif (Get-Command node -ErrorAction SilentlyContinue) { 'node' } else { throw 'Need bun or node on PATH to fetch bundled lm9-opencode-cli.' }
         & $js (Join-Path $root 'scripts/fetch-cli.mjs') --target "windows-$Arch" --dest $stage --channel $channel
-        if ($LASTEXITCODE -ne 0) { throw 'fetching bundled opencode-cli failed' }
+        if ($LASTEXITCODE -ne 0) { throw 'fetching bundled lm9-opencode-cli failed' }
     }
     $toastIcon = if ($channel -eq 'stable') { 'apps/desktop/assets/icon-prod/art-512.png' } else { 'apps/desktop/assets/icon-dev/art-512.png' }
     Copy-Item (Join-Path $root $toastIcon) (Join-Path $stage 'notification-icon.png')
@@ -251,7 +251,7 @@ if ($Payload) {
         if ($isRelease -and $symbols) {
             Copy-Item (Join-Path $appBin $(if ($thin) { 'opencode_desktop_app.pdb' } else { 'opencode_desktop.pdb' })) $Out
         }
-        $stagedFiles = @(if ($thin) { $exe, (Join-Path $stage 'opencode-desktop.dll') } else { $exe })
+        $stagedFiles = @(if ($thin) { $exe, (Join-Path $stage 'lm9-opencode-desktop.dll') } else { $exe })
         foreach ($file in $stagedFiles) {
             $hash = (Get-FileHash -Algorithm SHA256 $file).Hash.ToLowerInvariant()
             '{0}  {1}  {2:N0} bytes' -f $hash, (Split-Path -Leaf $file), (Get-Item $file).Length
@@ -275,14 +275,14 @@ if ($Payload) {
     if ($isRelease -and $symbols) { Copy-Item (Join-Path $appBin $(if ($thin) { 'opencode_desktop_app.pdb' } else { 'opencode_desktop.pdb' })) $Out }
 }
 
-$env:OPENCODE_RUNE_SETUP_PAYLOAD = $embed
+$env:LM9_OPENCODE_RUNE_SETUP_PAYLOAD = $embed
 try {
-    Invoke-Cargo (@('build', '-p', 'opencode-rune-setup') + $flags)
+    Invoke-Cargo (@('build', '-p', 'lm9-opencode-rune-setup') + $flags)
 } finally {
-    Remove-Item Env:OPENCODE_RUNE_SETUP_PAYLOAD
+    Remove-Item Env:LM9_OPENCODE_RUNE_SETUP_PAYLOAD
 }
 $setup = Join-Path $Out "$stem-setup.exe"
-Copy-Item (Join-Path $bin 'opencode-rune-setup.exe') $setup -Force
+Copy-Item (Join-Path $bin 'lm9-opencode-rune-setup.exe') $setup -Force
 
 foreach ($file in @(if (-not $Payload) { $zip, $tarZst }) + $setup) {
     $hash = (Get-FileHash -Algorithm SHA256 $file).Hash.ToLowerInvariant()

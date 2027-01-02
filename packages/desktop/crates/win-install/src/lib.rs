@@ -1,4 +1,4 @@
-//! OpenCode (Rune)'s per-user Windows install, shared by the setup (`apps/installer`) and the
+//! LM9 OpenCode (Rune)'s per-user Windows install, shared by the setup (`apps/installer`) and the
 //! app (`--uninstall`, `--apply-update`), layered cleanly over `rune_update::win_install`.
 
 #![deny(unsafe_code)]
@@ -8,7 +8,7 @@ mod product;
 mod win;
 
 pub use product::{
-    DEV_ID, DLL, EXE, HOMEPAGE, LOCAL_ID, OPENCODE_SCHEME, PUBLISHER, Product, STABLE_ID,
+    DEV_ID, DLL, EXE, HOMEPAGE, LOCAL_ID, LM9_OPENCODE_SCHEME, PUBLISHER, Product, STABLE_ID,
     default_name, side_by_side,
 };
 #[cfg(feature = "resources")]

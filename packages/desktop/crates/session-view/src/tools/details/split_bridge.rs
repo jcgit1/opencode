@@ -10,9 +10,9 @@
 use std::any::Any;
 use std::cell::Cell;
 
-use opencode_i18n::t;
-use opencode_ui::style::activity_ring_sized;
-use opencode_ui::widgets::{BODY, BODY_MED, button, modal};
+use lm9_opencode_i18n::t;
+use lm9_opencode_ui::style::activity_ring_sized;
+use lm9_opencode_ui::widgets::{BODY, BODY_MED, button, modal};
 use rune::{Cx, El, Tracked, Tx, col, row, text};
 use rune_kit::ButtonVariant;
 

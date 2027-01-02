@@ -1,13 +1,13 @@
 ---
 title: "Effect SDK"
-description: "โฮสต์ OpenCode ในโปรแกรม Effect ด้วย @opencode/sdk/effect ซึ่งเป็น SDK แบบฝังที่ใช้ Effect โดยตรง"
+description: "โฮสต์ LM9 OpenCode ในโปรแกรม Effect ด้วย @lm9opencode/sdk/effect ซึ่งเป็น SDK แบบฝังที่ใช้ Effect โดยตรง"
 ---
 
-`@opencode/sdk/effect` เป็น SDK แบบฝังที่ใช้ Effect โดยตรง การดำเนินการคืน Effect และ Stream ที่มีชนิด และการปิด
+`@lm9opencode/sdk/effect` เป็น SDK แบบฝังที่ใช้ Effect โดยตรง การดำเนินการคืน Effect และ Stream ที่มีชนิด และการปิด
 Scope ที่เป็นเจ้าของจะคืนทรัพยากรของเราเตอร์ บริการ Location และ Fiber รวมถึงยกเลิกการลงทะเบียนปลั๊กอิน
 
 ```sh
-bun add @opencode/sdk effect@4.0.1
+bun add @lm9opencode/sdk effect@4.0.1
 ```
 
 ## สร้างโฮสต์
@@ -15,12 +15,12 @@ bun add @opencode/sdk effect@4.0.1
 สร้างโฮสต์ภายใน `Effect.scoped` แล้วใช้กลุ่ม API ที่สร้างขึ้นหรือนามแฝง `sessions`
 
 ```ts
-import { AbsolutePath, Location, OpenCode } from "@opencode/sdk/effect"
+import { AbsolutePath, Location, LM9 OpenCode } from "@lm9opencode/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.scoped(
   Effect.gen(function* () {
-    const opencode = yield* OpenCode.create()
+    const lm9-opencode = yield* LM9 OpenCode.create()
     const session = yield* opencode.sessions.create({
       location: Location.Ref.make({ directory: AbsolutePath.make("/workspace") }),
     })
@@ -36,7 +36,7 @@ const session = await Effect.runPromise(program)
 ```
 
 โฮสต์แบบฝังใช้ค่าตาม schema ข้อผิดพลาดที่ประกาศไว้ ตัวเลือกคำขอ และ Stream แบบเดียวกับ
-`@opencode/client/effect`
+`@lm9opencode/client/effect`
 
 ```ts
 const info = yield* opencode.server.info()
@@ -51,18 +51,18 @@ const sessions = yield* opencode.sessions.list()
 import { Effect, Stream } from "effect"
 
 yield* opencode.events.subscribe().pipe(
-  Stream.runForEach((event) => Effect.logInfo("OpenCode event", { type: event.type })),
+  Stream.runForEach((event) => Effect.logInfo("LM9 OpenCode event", { type: event.type })),
   Effect.forkScoped,
 )
 ```
 
 ## ปรับแต่ง
 
-ปรับแต่งอินสแตนซ์ OpenCode ของคุณด้วยการลงทะเบียนปลั๊กอิน Effect ใช้โฮสต์
+ปรับแต่งอินสแตนซ์ LM9 OpenCode ของคุณด้วยการลงทะเบียนปลั๊กอิน Effect ใช้โฮสต์
 แบบฝังเพื่อปรับแต่งเอเจนต์ โมเดล เครื่องมือ และพฤติกรรมอื่น
 
 ```ts
-import { Plugin } from "@opencode/plugin/effect"
+import { Plugin } from "@lm9opencode/plugin/effect"
 import { Effect } from "effect"
 
 const plugin = Plugin.define({
@@ -86,16 +86,16 @@ yield* opencode.plugin(plugin)
 
 ## Layer
 
-ใช้ `OpenCode.layer()` เมื่อโฮสต์แบบฝังควรเป็นบริการของแอป
+ใช้ `LM9 OpenCode.layer()` เมื่อโฮสต์แบบฝังควรเป็นบริการของแอป
 
 ```ts
-import { OpenCode } from "@opencode/sdk/effect"
+import { LM9 OpenCode } from "@lm9opencode/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.gen(function* () {
-  const opencode = yield* OpenCode.Service
+  const lm9-opencode = yield* LM9 OpenCode.Service
   return yield* opencode.server.info()
 })
 
-const health = await Effect.runPromise(program.pipe(Effect.provide(OpenCode.layer())))
+const health = await Effect.runPromise(program.pipe(Effect.provide(LM9 OpenCode.layer())))
 ```

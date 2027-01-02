@@ -5,7 +5,7 @@
 use std::collections::HashMap;
 
 use indexmap::IndexSet;
-use opencode_api::generated::*;
+use lm9_opencode_api::generated::*;
 
 use crate::core::{Asks, Effect, Ticket};
 use crate::forms::GLOBAL;

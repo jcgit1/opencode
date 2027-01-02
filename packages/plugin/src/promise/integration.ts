@@ -1,8 +1,8 @@
-import type { ConnectionInfo } from "@opencode/client"
-import type { IntegrationApi } from "@opencode/client/promise/api"
-import { Connection } from "@opencode/schema/connection"
-import { Credential } from "@opencode/schema/credential"
-import { Form } from "@opencode/schema/form"
+import type { ConnectionInfo } from "@lm9opencode/client"
+import type { IntegrationApi } from "@lm9opencode/client/promise/api"
+import { Connection } from "@lm9opencode/schema/connection"
+import { Credential } from "@lm9opencode/schema/credential"
+import { Form } from "@lm9opencode/schema/form"
 import type { Transform } from "./registration.js"
 
 type IntegrationRef = { id: string; name: string }

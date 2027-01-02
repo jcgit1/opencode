@@ -20,7 +20,7 @@ use super::pairing;
 use crate::App;
 use crate::jobs::Apply;
 use crate::palette::{Pal, kit};
-use opencode_i18n::t;
+use lm9_opencode_i18n::t;
 
 /// The dialog's open session: `state` and any redeemed pairing token live only while open, so
 /// closing drops both and any late link-redeem completion is ignored.
@@ -143,7 +143,7 @@ impl Drop for Dialog {
 
 pub const OVERLAY_ID: &str = "dialog.servers";
 
-pub(crate) static DIALOG: opencode_kernel::Slot<Dialog> = opencode_kernel::Slot::new();
+pub(crate) static DIALOG: lm9_opencode_kernel::Slot<Dialog> = lm9_opencode_kernel::Slot::new();
 
 #[inline]
 pub(crate) fn is_open_direct(s: &App) -> bool {
@@ -157,7 +157,7 @@ pub(crate) fn is_open_direct_untracked(s: &App) -> bool {
 }
 
 #[cfg(all(target_arch = "wasm32", rune_wasm_split))]
-pub(crate) fn saved_server_matches(url: &str, key: &opencode_kit::servers::ServerKey) -> bool {
+pub(crate) fn saved_server_matches(url: &str, key: &lm9_opencode_kit::servers::ServerKey) -> bool {
     super::key_for_url(url) == *key && super::find(url, |_| ()).is_some()
 }
 
@@ -225,7 +225,7 @@ fn open_with_state(s: &mut App, state: State) {
     }
     focus_primary(d, state.method);
     d.session.step(SessionEvent::Open(state));
-    opencode_kernel::AppOverlays::on_overlay_opened(s, OVERLAY_ID, None);
+    lm9_opencode_kernel::AppOverlays::on_overlay_opened(s, OVERLAY_ID, None);
 }
 
 fn original(server: &super::Server) -> Original {
@@ -435,7 +435,7 @@ fn run(s: &mut App, effect: Effect, tx: &mut Tx) {
             }
             if let Some(own) = page_server_target(&server.http.url) {
                 s.remove_server_tabs_everywhere(&old_key, tx);
-                s.kernel.slots.get_mut(&crate::settings::SETTINGS_PAGES).server.key = opencode_kit::servers::ServerKey::sidecar();
+                s.kernel.slots.get_mut(&crate::settings::SETTINGS_PAGES).server.key = lm9_opencode_kit::servers::ServerKey::sidecar();
                 apply_page_server_auth(s, &own, &server, tx);
                 return;
             }
@@ -448,19 +448,19 @@ fn run(s: &mut App, effect: Effect, tx: &mut Tx) {
         }
         Effect::Close { .. } => {
             s.kernel.slots.get_mut(&DIALOG).close_session();
-            opencode_kernel::AppOverlays::on_overlay_closed(s, OVERLAY_ID);
+            lm9_opencode_kernel::AppOverlays::on_overlay_closed(s, OVERLAY_ID);
         }
     }
 }
 
 /// Settings' own server becomes the one saved at `url`.
 fn follow(s: &mut App, url: &str) {
-    if let Some(key) = pairing::normalize(url).and_then(|u| opencode_servers::ServerConn::http_server(&u)).map(|c| c.key()) {
+    if let Some(key) = pairing::normalize(url).and_then(|u| lm9_opencode_servers::ServerConn::http_server(&u)).map(|c| c.key()) {
         s.kernel.slots.get_mut(&crate::settings::SETTINGS_PAGES).server.key = key;
     }
 }
 
-fn page_server_target(url: &str) -> Option<opencode_kit::client::Server> {
+fn page_server_target(url: &str) -> Option<lm9_opencode_kit::client::Server> {
     if cfg!(target_arch = "wasm32")
         && let Some(own) = super::runtime::own_server()
         && super::runtime::same_endpoint_base(url, &own.base)
@@ -475,32 +475,32 @@ fn page_server_target(url: &str) -> Option<opencode_kit::client::Server> {
 /// without reloading the page or creating a duplicate `servers.json` entry.
 pub(super) fn apply_page_server_auth(
     s: &mut App,
-    own: &opencode_kit::client::Server,
+    own: &lm9_opencode_kit::client::Server,
     server: &machine::Saved,
     tx: &mut Tx,
 ) {
     #[cfg(target_arch = "wasm32")]
     if let Some(pw) = server.http.password.as_ref() {
         pw.expose_secret(|p| {
-            opencode_kit::local_service::remember_page_password(&own.base, p);
+            lm9_opencode_kit::local_service::remember_page_password(&own.base, p);
             crate::page_sign_in::store_page_token(&own.base, p);
         });
     }
-    let mut http = opencode_kit::servers::HttpBase {
+    let mut http = lm9_opencode_kit::servers::HttpBase {
         url: own.base.clone(),
         username: server.http.username.as_deref().map(str::trim).filter(|u| !u.is_empty()).map(str::to_owned),
         password: server.http.password.as_ref().map(|pw| pw.expose_secret(str::to_owned)),
     };
-    let next = http.apply_auth(opencode_kit::client::Server::anonymous(&own.base));
+    let next = http.apply_auth(lm9_opencode_kit::client::Server::anonymous(&own.base));
     if let Some(pw) = http.password.as_mut() {
         machine::wipe_string(pw);
     }
     super::runtime::set_sidecar(&next);
     super::runtime::poll(s, tx);
-    super::health::nudge(s, &opencode_kit::servers::ServerKey::sidecar(), tx);
+    super::health::nudge(s, &lm9_opencode_kit::servers::ServerKey::sidecar(), tx);
 }
 
-const LOOPBACK_PAIRING_ERROR: &str = "That server only listens on localhost, so this computer can’t reach it. Turn on Remote access in Settings → Devices on that server or run opencode pair --remote to connect from another computer.";
+const LOOPBACK_PAIRING_ERROR: &str = "That server only listens on localhost, so this computer can’t reach it. Turn on Remote access in Settings → Devices on that server or run lm9-opencode pair --remote to connect from another computer.";
 
 fn is_loopback_url(base: &str) -> bool {
     let authority = base.trim().split("://").nth(1).unwrap_or("").split(['/', '?', '#']).next().unwrap_or("");
@@ -544,7 +544,7 @@ fn finish_redeem(redeemed: pairing::Redeemed, link: pairing::Link) -> Result<(St
     match redeemed {
         pairing::Redeemed::Paired(p) => Ok((link.code, p)),
         pairing::Redeemed::Expired => Err(Error::Redeem(t!("server.connect.link.expired").to_owned())),
-        pairing::Redeemed::Unreachable => Err(Error::Redeem(opencode_i18n::t!("server.connect.link.unreachable", url = link.urls.join(", ")))),
+        pairing::Redeemed::Unreachable => Err(Error::Redeem(lm9_opencode_i18n::t!("server.connect.link.unreachable", url = link.urls.join(", ")))),
     }
 }
 #[cfg_attr(target_arch = "wasm32", inline(never))]
@@ -586,7 +586,7 @@ pub(crate) fn close(s: &mut App, tx: &mut Tx) {
         if had_direct { s.kernel.slots.get_mut(&DIALOG).close_session(); }
         if cleared || had_direct {
             tx.instant();
-            opencode_kernel::AppOverlays::on_overlay_closed(s, OVERLAY_ID);
+            lm9_opencode_kernel::AppOverlays::on_overlay_closed(s, OVERLAY_ID);
         }
     }
     #[cfg(not(all(target_arch = "wasm32", rune_wasm_split)))]
@@ -596,7 +596,7 @@ pub(crate) fn close(s: &mut App, tx: &mut Tx) {
 pub(crate) fn close_impl(s: &mut App, tx: &mut Tx) {
     dispatch(s, Event::Disposed, tx);
     s.kernel.slots.get_mut(&DIALOG).close_session();
-    opencode_kernel::AppOverlays::on_overlay_closed(s, OVERLAY_ID);
+    lm9_opencode_kernel::AppOverlays::on_overlay_closed(s, OVERLAY_ID);
 }
 
 fn error_words(e: &Error) -> String {

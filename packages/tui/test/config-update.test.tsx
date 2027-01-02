@@ -5,7 +5,7 @@ import { createEffect } from "solid-js"
 import { ConfigProvider, resolve, useConfig, type Info, type Interface } from "../src/config"
 
 test("applies only the newest of queued config saves", async () => {
-  let stored: Info = { theme: { name: "opencode" } }
+  let stored: Info = { theme: { name: "lm9-opencode" } }
   const written: string[] = []
   const service: Interface = {
     get: async () => stored,
@@ -43,14 +43,14 @@ test("applies only the newest of queued config saves", async () => {
     )
     await Promise.all(saves)
     expect(written).toEqual(["aura", "ayu", "nord"])
-    expect(seen).toEqual(["opencode", "nord"])
+    expect(seen).toEqual(["lm9-opencode", "nord"])
   } finally {
     app.renderer.destroy()
   }
 })
 
 test("applies the last successful queued save when the newest save fails", async () => {
-  let stored: Info = { theme: { name: "opencode" } }
+  let stored: Info = { theme: { name: "lm9-opencode" } }
   const service: Interface = {
     get: async () => stored,
     update: async (update) => {

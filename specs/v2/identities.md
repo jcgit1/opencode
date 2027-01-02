@@ -8,7 +8,7 @@ Companies put their AI traffic behind a gateway (LiteLLM, Kong AI Gateway, Portk
 
 Every gateway works the same way from the client's side: get a token from the company's identity provider (Okta, Microsoft Entra ID, Keycloak, Google, ...) and send it with each request. The gateway validates the token and maps its claims to users, teams and budgets. The differences between gateways are on the gateway's side, not in the client.
 
-An **identity** is a named way for opencode to get such a token. Providers and MCP servers refer to it by name. The person signs in once, in `/connect`, and every provider and MCP server that uses the identity starts working.
+An **identity** is a named way for lm9-opencode to get such a token. Providers and MCP servers refer to it by name. The person signs in once, in `/connect`, and every provider and MCP server that uses the identity starts working.
 
 ## Goals
 
@@ -16,7 +16,7 @@ An **identity** is a named way for opencode to get such a token. Providers and M
 - No pasted keys: IT delivers the config (managed config or `/.well-known/opencode`), the person signs in in the browser.
 - One sign-in covers model providers and MCP servers.
 - Tokens renew on their own; a person signs in again only when the identity provider requires it.
-- Works when the browser and the opencode server are on different machines (SSH, containers, remote servers).
+- Works when the browser and the lm9-opencode server are on different machines (SSH, containers, remote servers).
 
 ## Non-Goals
 
@@ -49,7 +49,7 @@ A new top-level `identities` map. Each entry has a `type`.
 
 - `issuer` is used to discover the provider's endpoints (`/.well-known/openid-configuration`).
 - `client_id` is a public client registered by IT. `client_secret` is accepted for identity providers that require one, as with MCP's `oauth` block, but is not recommended.
-- `scope` is the default scope, `openid` when unset. `offline_access` (or the provider's equivalent) lets opencode renew tokens without a new sign-in.
+- `scope` is the default scope, `openid` when unset. `offline_access` (or the provider's equivalent) lets lm9-opencode renew tokens without a new sign-in.
 - `token` picks what is sent: `"access"` (default) or `"id"`. Most gateways validate access tokens; some setups validate ID tokens.
 - `callback_port` and `redirect_uri` mean the same as in MCP's `oauth` block, except that `redirect_uri` must be an `http://` URL on `127.0.0.1` or `localhost` with the listener's port.
 - Without a token lifetime from the identity provider, a JWT access token's `exp` applies; an opaque token is renewed hourly when there is a refresh token, and otherwise sent until the gateway refuses it. After a refresh that returns no ID token, the previous one is reused only while it hasn't expired.
@@ -69,7 +69,7 @@ A new top-level `identities` map. Each entry has a `type`.
 ```
 
 - The command prints either a bare token or JSON with `token` and an optional `expires_at` (ISO 8601 or Unix seconds). Without an expiry, the token is cached for 5 minutes and the command runs again. A token within 30 seconds of its expiry is renewed, as with `oidc`.
-- The command runs on the machine running the opencode server.
+- The command runs on the machine running the lm9-opencode server.
 
 ### Using an identity
 
@@ -80,7 +80,7 @@ Providers and remote MCP servers take an `identity`. The token is sent as `Autho
   "providers": {
     "acme-ai": {
       "name": "Acme AI",
-      "package": "@opencode/ai/providers/openai-compatible",
+      "package": "@lm9opencode/ai/providers/openai-compatible",
       "settings": { "baseURL": "https://ai.acme.com/v1" },
       "identity": "acme",
     },
@@ -134,7 +134,7 @@ Some identity providers issue a token for one audience only. In Microsoft Entra 
 }
 ```
 
-The person still signs in once. opencode uses the refresh token from that sign-in to get a token for each scope, as Entra and most identity providers allow.
+The person still signs in once. lm9-opencode uses the refresh token from that sign-in to get a token for each scope, as Entra and most identity providers allow.
 
 ## Sign-in
 

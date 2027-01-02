@@ -1,7 +1,7 @@
 //! Native JS bindings for browser chrome Phase 1c features (`Find`, `StopFinding`, `FindResult`,
 //! `ReloadIgnoreCache`, `ClearCacheAsync`, `Favicon`) and conversation app-link review draining.
 
-use opencode_plugin_runtime::js::{
+use lm9_opencode_plugin_runtime::js::{
     Completer, Data, DirectArgs, HostCtx, JsError, JsResult, Val, arg_bool,
     arg_opt_bool, arg_str, arg_u64, map, method, record,
 };
@@ -202,7 +202,7 @@ pub(super) fn tab_methods(ctx: &mut HostCtx<'_>, obj: Val, id: u64) -> JsResult<
             } else {
                 crate::status_toast::fail(
                     s,
-                    opencode_i18n::t!("rune.browser.menu.pageUnavailable").to_owned(),
+                    lm9_opencode_i18n::t!("rune.browser.menu.pageUnavailable").to_owned(),
                     String::new(),
                 );
             }

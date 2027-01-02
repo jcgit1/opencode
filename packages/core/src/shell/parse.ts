@@ -129,7 +129,7 @@ const THREE_PAIR = new Set([
   "npm init",
   "npm run",
   "npm view",
-  "opencode api",
+  "lm9-opencode api",
   "openssl req",
   "openssl x509",
   "pnpm dlx",

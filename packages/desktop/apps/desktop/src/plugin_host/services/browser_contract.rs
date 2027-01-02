@@ -38,7 +38,7 @@ mod native {
     use std::time::{Duration, Instant};
 
     use browser_pane::policy::{extension_origin, refusal};
-    use opencode_kit::servers::ServerKey;
+    use lm9_opencode_kit::servers::ServerKey;
     use rustc_hash::FxHashMap;
     use url::{Host, Url};
 
@@ -489,7 +489,7 @@ mod native {
                 }
                 let pending = admit_open(app, vm_id, &driver)?;
                 let server_key = crate::servers::runtime::active(app).clone();
-                let handle = format!("btab_{}", opencode_kit::browser_rpc::uuid_v4());
+                let handle = format!("btab_{}", lm9_opencode_kit::browser_rpc::uuid_v4());
                 OWNED_TABS.with_borrow_mut(|tabs| {
                     tabs.insert(
                         handle.clone(),

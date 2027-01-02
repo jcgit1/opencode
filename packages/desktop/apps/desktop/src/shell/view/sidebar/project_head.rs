@@ -5,12 +5,12 @@
 
 use std::rc::Rc;
 
-use opencode_i18n::t;
-use opencode_kit::model::{Project, SharedStr};
-use opencode_kit::servers::ServerKey;
-use opencode_ui::focus::FocusExt;
-use opencode_ui::palette::Pal;
-use opencode_ui::popup::{self, Item, Menu};
+use lm9_opencode_i18n::t;
+use lm9_opencode_kit::model::{Project, SharedStr};
+use lm9_opencode_kit::servers::ServerKey;
+use lm9_opencode_ui::focus::FocusExt;
+use lm9_opencode_ui::palette::Pal;
+use lm9_opencode_ui::popup::{self, Item, Menu};
 use rune::{El, PopupAnchor, Tx, icon, row};
 use rune_theme_opencode::icons as ic;
 
@@ -81,7 +81,7 @@ pub(crate) fn open_menu(s: &mut App, g: Group, at: PopupAnchor, tx: &mut Tx) {
             menu = menu.submenu("hide", hide, crate::shell::navigation::hide_menu(hide, false));
         }
         Clear::Close(uids) if !uids.is_empty() => {
-            menu = menu.item(Item::new("close-all", opencode_i18n::plural!("rune.sections.closeAll", uids.len())));
+            menu = menu.item(Item::new("close-all", lm9_opencode_i18n::plural!("rune.sections.closeAll", uids.len())));
         }
         _ => {}
     }

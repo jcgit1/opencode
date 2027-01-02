@@ -1,7 +1,7 @@
 export * as CodeModeFile from "./file.js"
 
-import { Extension, Host } from "@opencode/codemode"
-import { FSUtil } from "@opencode/util/fs-util"
+import { Extension, Host } from "@lm9opencode/codemode"
+import { FSUtil } from "@lm9opencode/util/fs-util"
 import { Context, Effect, Option, Schema, Stream } from "effect"
 import { Environment } from "../environment/index.js"
 import { FileAccess } from "../file-access.js"

@@ -7,8 +7,8 @@ import type {
   SDKPartialAssistantMessage,
   SDKRateLimitInfo,
 } from "@anthropic-ai/claude-agent-sdk"
-import { AIError } from "@opencode/ai/effect"
-import { Provider } from "@opencode/schema/provider"
+import { AIError } from "@lm9opencode/ai/effect"
+import { Provider } from "@lm9opencode/schema/provider"
 import { ClaudeUsage } from "./usage.js"
 import { ToolNames } from "../tools/names.js"
 import { ClaudeAgentError } from "./claude-agent-error.js"

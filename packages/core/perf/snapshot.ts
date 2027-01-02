@@ -11,9 +11,9 @@ import fs from "fs/promises"
 import { mkdirSync, realpathSync, rmSync } from "fs"
 import os from "os"
 import path from "path"
-import type { StreamEvent } from "@opencode/ai/effect"
-import { Global } from "@opencode/util/global"
-import { AppProcess } from "@opencode/util/process"
+import type { StreamEvent } from "@lm9opencode/ai/effect"
+import { Global } from "@lm9opencode/util/global"
+import { AppProcess } from "@lm9opencode/util/process"
 import { Effect, Layer, Logger, ManagedRuntime, Stream } from "effect"
 import { AppNodeBuilder } from "../src/effect/app-node-builder"
 import { Git } from "../src/git"
@@ -25,7 +25,7 @@ import { Snapshot } from "../src/snapshot"
 // (/var/folders/… is /private/var/folders/…), so a fixture under it would read as outside its own project.
 const base = process.env.SNAPSHOT_BENCH_ROOT ?? os.tmpdir()
 mkdirSync(base, { recursive: true })
-const root = path.join(realpathSync(base), "opencode-snapshot-bench")
+const root = path.join(realpathSync(base), "lm9-opencode-snapshot-bench")
 
 const fixtures: Record<string, { tracked: number; ignored: number; dirs: number }> = {
   small: { tracked: 1_000, ignored: 0, dirs: 20 },
@@ -235,11 +235,11 @@ const trace = [
 export async function session(snapshots: "on" | "off", ttft: number) {
   // Loaded here, not at the top: the snapshot cases then load at git refs whose session and model
   // APIs differ, and the first session call (a warmup run) pays for the import.
-  const { ai, Provider } = await import("@opencode/ai/effect")
-  const { ChatCompletions } = await import("@opencode/ai/apis")
+  const { ai, Provider } = await import("@lm9opencode/ai/effect")
+  const { ChatCompletions } = await import("@lm9opencode/ai/apis")
   const { TestLLM } = await import("../../ai/test/lib/testing")
-  const { LayerNode } = await import("@opencode/util/effect/layer-node")
-  const { Money } = await import("@opencode/schema/money")
+  const { LayerNode } = await import("@lm9opencode/util/effect/layer-node")
+  const { Money } = await import("@lm9opencode/schema/money")
   const { Agent } = await import("../src/agent")
   const { Bus } = await import("../src/bus")
   const { Database } = await import("../src/database/database")
@@ -355,7 +355,7 @@ if (import.meta.main) {
   await fs.mkdir(root, { recursive: true })
   for (const name of process.argv.slice(2).length ? process.argv.slice(2) : ["medium"]) {
     const started = performance.now()
-    const dir = name === "opencode" ? await cloneOpencode() : await generate(name)
+    const dir = name === "lm9-opencode" ? await cloneOpencode() : await generate(name)
     console.log(`${name}: ${dir} (${((performance.now() - started) / 1000).toFixed(0)} s)`)
   }
 }
@@ -369,7 +369,7 @@ async function writeMany(files: Array<[string, string]>) {
 
 async function generate(name: string) {
   const fixture = fixtures[name]
-  if (!fixture) throw new Error(`unknown fixture ${name}: small, medium, large or opencode`)
+  if (!fixture) throw new Error(`unknown fixture ${name}: small, medium, large or lm9-opencode`)
   const dir = path.join(root, "fixtures", name)
   if (await Bun.file(path.join(dir, ".bench-ready")).exists()) return dir
   await fs.rm(dir, { recursive: true, force: true })
@@ -390,11 +390,11 @@ async function generate(name: string) {
 
 // This repository, cloned, with a realistic ignored dependency tree instead of a full install.
 async function cloneOpencode() {
-  const dir = path.join(root, "fixtures", "opencode")
+  const dir = path.join(root, "fixtures", "lm9-opencode")
   if (await Bun.file(path.join(dir, ".bench-ready")).exists()) return dir
   await fs.rm(dir, { recursive: true, force: true })
   const source = (await $`git rev-parse --show-toplevel`.cwd(import.meta.dir).text()).trim()
-  console.error(`cloning ${source} into fixture opencode`)
+  console.error(`cloning ${source} into fixture lm9-opencode`)
   await $`git clone --quiet --local --no-hardlinks ${source} ${dir}`.quiet()
   await writeMany(
     Array.from({ length: 30_000 }, (_, index) => [

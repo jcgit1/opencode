@@ -1,5 +1,5 @@
 {
-  "name": "opencode-data-production",
+  "name": "lm9-opencode-data-production",
   "compatibilityDate": "2026-07-25",
   "compatibilityFlags": ["nodejs_compat"],
   "triggers": [
@@ -28,7 +28,7 @@
   "previewUrls": false,
   "env": {
     "ASSETS": { "type": "assets" },
-    "OG_WORKER": { "type": "worker", "worker": "opencode-data-og-production" },
+    "OG_WORKER": { "type": "worker", "worker": "lm9-opencode-data-og-production" },
     "STAGE": { "type": "text", "value": "production" },
     "PUBLIC_URL": { "type": "text", "value": "https://opencode.ai/data" },
     "DATA_DATABASE_HOST": { "type": "secret" },

@@ -1,7 +1,7 @@
 export * as McpEventTools from "./mcp-events.js"
 
-import { ToolFailure } from "@opencode/ai/effect"
-import type { Context } from "@opencode/plugin/effect/plugin"
+import { ToolFailure } from "@lm9opencode/ai/effect"
+import type { Context } from "@lm9opencode/plugin/effect/plugin"
 import { Effect, Schema } from "effect"
 import { Mcp } from "../../mcp/index.js"
 import { Permission } from "../../permission.js"
@@ -23,7 +23,7 @@ const EventType = Schema.Struct({
 })
 
 export const Plugin = {
-  id: "opencode.tools.mcp-events",
+  id: "lm9-opencode.tools.mcp-events",
   effect: Effect.fn("McpEventTools.Plugin")(function* (ctx: Context) {
     const mcp = yield* Mcp.Service
     const permission = yield* Permission.Service
@@ -32,7 +32,7 @@ export const Plugin = {
       .transform((editor) => {
         editor.add({
           name: "list_mcp_events",
-          options: { namespace: "opencode", codemode: { idempotent: true } },
+          options: { namespace: "lm9-opencode", codemode: { idempotent: true } },
           description: "List the events an MCP server sends. Use one as an automation's event trigger.",
           input: Schema.Struct({
             server: Schema.String.annotate({ description: "MCP server name as configured" }),

@@ -6,7 +6,7 @@ use std::cell::{Cell, RefCell};
 use std::hash::{DefaultHasher, Hash, Hasher};
 use std::rc::Rc;
 
-use opencode_ui::style::Dot;
+use lm9_opencode_ui::style::Dot;
 
 use super::list::{Group, HomeStatusSnap};
 use super::*;
@@ -136,17 +136,17 @@ impl StopRef<'_> {
 /// Borrowed equivalent of [`project_or_dir`], matching its exact logic without allocating a
 /// `String` before the [`rune::memo`] hit check.
 fn project_or_dir_cow<'a>(project: Option<&'a model::Project>, dir: &'a str) -> Cow<'a, str> {
-    if opencode_kit::path::is_scratch(dir) {
-        return Cow::Borrowed(opencode_i18n::t!("navigation.section.noProject"));
+    if lm9_opencode_kit::path::is_scratch(dir) {
+        return Cow::Borrowed(lm9_opencode_i18n::t!("navigation.section.noProject"));
     }
-    Cow::Borrowed(project.map_or_else(|| opencode_kit::path::basename(dir), |p| p.name.as_str()))
+    Cow::Borrowed(project.map_or_else(|| lm9_opencode_kit::path::basename(dir), |p| p.name.as_str()))
 }
 
 /// Pre-resolved display and status inputs for one Home session row or search result, read once
 /// before `rune::memo` so memo hits preserve enclosing `Tracked` subscriptions and memo misses
 /// avoid redundant lookups.
 pub(super) struct RowMeta<'a> {
-    pub server: &'a opencode_kit::servers::ServerKey,
+    pub server: &'a lm9_opencode_kit::servers::ServerKey,
     pub project: Option<&'a model::Project>,
     pub name: Cow<'a, str>,
     pub open: bool,
@@ -213,8 +213,8 @@ impl<'a> RowMeta<'a> {
             )
         });
         (
-            (p.theme, p.generation, p.dark, p.forced, p.readable, opencode_ui::readability::stamp()),
-            opencode_i18n::locale().id(),
+            (p.theme, p.generation, p.dark, p.forced, p.readable, lm9_opencode_ui::readability::stamp()),
+            lm9_opencode_i18n::locale().id(),
             session_view::scroller::device_scale().to_bits(),
             session_view::style::hover_none(),
             self.icons_ver,
@@ -407,7 +407,7 @@ impl Parts {
 /// `HomeSessionLocation`: the worktree's folder and its branch, each after its icon, `gap-1.5`,
 /// at most 60% of the labels (`view.tsx:921-938`), appearing and hiding at once on hover or Alt-hold.
 fn location(p: &Pal, ses: &SessionInfo, branch: Option<&str>, labels_w: f32) -> El {
-    let folder = opencode_kit::path::basename(&ses.directory);
+    let folder = lm9_opencode_kit::path::basename(&ses.directory);
     let worktree = if folder.is_empty() { ses.directory.clone() } else { folder.to_owned() };
     let label = |v: String| text(v).font(HOME).color(p.muted).truncate().shrink().min_w(0.0);
     let mut l = row()

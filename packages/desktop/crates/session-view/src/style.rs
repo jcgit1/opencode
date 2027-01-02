@@ -1,7 +1,7 @@
 //! Timeline-specific Markdown, reasoning disclosure, and stopped-turn helpers.
 //!
 //! Shared pure UI tokens, typography, layout metrics, Markdown styling, Find marks, and spinners
-//! live in [`opencode_ui::style`] and are re-exported here for compatibility.
+//! live in [`lm9_opencode_ui::style`] and are re-exported here for compatibility.
 
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
@@ -35,7 +35,7 @@ pub(crate) use self::wrap::{
     CodeSourceRef, may_have_mermaid_diagram, strip_fence_container as wrap_strip_fence_container,
     with_code_source,
 };
-pub use opencode_ui::style::*;
+pub use lm9_opencode_ui::style::*;
 
 /// Parse dialect for assistant replies, reasoning thoughts, GenUI Markdown, and tinted Markdown
 /// views: enables clickable HTTP(S) URLs inside inline code spans and `<br>` line breaks.
@@ -264,8 +264,8 @@ fn apply_markdown_core(pal: &Pal, md: Markdown, style: MarkdownStyle, spec: Mark
         .wrap_code(spec.wrap_default)
         .code_frame_key((
             (pal.theme, pal.generation, pal.dark, pal.forced, pal.readable),
-            opencode_ui::readability::stamp(),
-            opencode_i18n::locale().id(),
+            lm9_opencode_ui::readability::stamp(),
+            lm9_opencode_i18n::locale().id(),
             spec.copied,
             spec.wrap_default,
             spec.wrap_scope,
@@ -404,7 +404,7 @@ fn configure_markdown_inner(
     if let Some(full) = full {
         md = (hooks.diagram_frame)(md, pal, full, Rc::clone(&wrap_scope), code_index_offset, streaming).diagram_frame_key((
             pal.theme, pal.generation, pal.dark, pal.forced, pal.readable,
-            opencode_ui::readability::stamp(), opencode_i18n::locale().id(), crate::diagram::shown_id(),
+            lm9_opencode_ui::readability::stamp(), lm9_opencode_i18n::locale().id(), crate::diagram::shown_id(),
             cbv, (cbv != 0).then_some((&wrap_scope, code_index_offset, streaming)),
         ));
     }
@@ -532,7 +532,7 @@ pub(crate) fn allow_windowed_markdown(screen_reader: bool) -> bool {
 
 #[inline]
 fn mix_table_fmt_epoch(raw_epoch: u64, edit_epoch: u64) -> u64 {
-    let opt = u64::from(opencode_ui::readability::table_columns() == opencode_ui::readability::TableColumns::Optimal);
+    let opt = u64::from(lm9_opencode_ui::readability::table_columns() == lm9_opencode_ui::readability::TableColumns::Optimal);
     let mixed = raw_epoch.wrapping_mul(0x517c_c1b7_2722_0a95)
         ^ edit_epoch.wrapping_mul(0x9e37_79b9_7f4a_7c15)
         ^ (opt << 63) ^ 0x7ab1_ef07_u64;
@@ -790,7 +790,7 @@ pub fn interrupted_label(p: &Pal) -> El {
         .center_y()
         .transition(rune::Transition::none())
         .child(
-            text(opencode_i18n::t!("ui.message.interrupted"))
+            text(lm9_opencode_i18n::t!("ui.message.interrupted"))
                 .font(TextStyle::new(12.0, 440.0).lh(18.0).tracking(0.05))
                 .color(p.faint),
         )

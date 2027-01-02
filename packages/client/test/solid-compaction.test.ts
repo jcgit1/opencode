@@ -2,7 +2,7 @@ import { expect, test } from "bun:test"
 import { createRoot } from "solid-js"
 import { unwrap } from "solid-js/store"
 import { createData, type CreateDataInput } from "../src/solid"
-import { OpenCode, type OpenCodeEvent, type SessionInboxCompaction, type SessionInboxInfo } from "../src/promise"
+import { LM9OpenCode, type OpenCodeEvent, type SessionInboxCompaction, type SessionInboxInfo } from "../src/promise"
 import { until } from "./fixture/turn"
 
 test("admits compaction before model setup and serializes the following prompt", async () => {
@@ -422,7 +422,7 @@ function setup(override?: (request: Request) => Promise<Response | undefined>) {
   const proposals: string[] = []
   const pending: SessionInboxInfo[] = []
   const listeners = new Set<Parameters<CreateDataInput["event"]["listen"]>[0]>()
-  const api = OpenCode.make({
+  const api = LM9OpenCode.make({
     baseUrl: "http://opencode.local",
     fetch: async (input, init) => {
       const request = input instanceof Request ? input : new Request(input, init)

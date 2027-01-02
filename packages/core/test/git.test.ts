@@ -3,10 +3,10 @@ import { $ } from "bun"
 import fs from "fs/promises"
 import path from "path"
 import { Effect, Exit } from "effect"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Git } from "@opencode/core/git"
-import { AbsolutePath, RelativePath } from "@opencode/core/schema"
-import { VcsPatch } from "@opencode/core/vcs/patch"
+import { LayerNode } from "@lm9opencode/util/effect/layer-node"
+import { Git } from "@lm9opencode/core/git"
+import { AbsolutePath, RelativePath } from "@lm9opencode/core/schema"
+import { VcsPatch } from "@lm9opencode/core/vcs/patch"
 import { branch, commit, initGit, initRepo, read, withRemote } from "./fixture/git"
 import { tmpdirScoped } from "./fixture/tmpdir"
 import { withEnv } from "./fixture/env"
@@ -423,7 +423,7 @@ describe("Git trees", () => {
       ).toHaveLength(1)
       expect(
         yield* Effect.promise(() => $`git --git-dir ${storage} config --local --get-all include.path`.text()),
-      ).toBe("opencode.gitconfig\nfirst.gitconfig\nsecond.gitconfig\n")
+      ).toBe("lm9-opencode.gitconfig\nfirst.gitconfig\nsecond.gitconfig\n")
       const before = yield* git.tree.capture({ repository, scopes: [RelativePath.make("scope")] })
 
       yield* Effect.promise(async () => {

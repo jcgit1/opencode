@@ -1,10 +1,10 @@
 ---
 title: "ภาพรวม SDK"
-description: "โฮสต์ OpenCode ไว้ในแอปของคุณด้วย @opencode/sdk ซึ่งให้บริการ API ในหน่วยความจำโดยไม่เปิดตัวรับการเชื่อมต่อ HTTP"
+description: "โฮสต์ LM9 OpenCode ไว้ในแอปของคุณด้วย @lm9opencode/sdk ซึ่งให้บริการ API ในหน่วยความจำโดยไม่เปิดตัวรับการเชื่อมต่อ HTTP"
 ---
 
-`@opencode/sdk` โฮสต์ OpenCode ไว้ในแอปของคุณโดยตรง ต่างจาก
-[ไคลเอนต์เครือข่าย](/build/client) ตัวนี้ประกอบเซิร์ฟเวอร์ OpenCode และส่งคำขอ API
+`@lm9opencode/sdk` โฮสต์ LM9 OpenCode ไว้ในแอปของคุณโดยตรง ต่างจาก
+[ไคลเอนต์เครือข่าย](/build/client) ตัวนี้ประกอบเซิร์ฟเวอร์ LM9 OpenCode และส่งคำขอ API
 ผ่านเราเตอร์ HTTP ในหน่วยความจำโดยไม่เปิดตัวรับการเชื่อมต่อ HTTP และไม่ต้องรับส่งข้อมูลผ่านเครือข่ายระหว่างไคลเอนต์กับเซิร์ฟเวอร์
 
 สำหรับ Cloudflare Durable Objects ดู[คู่มือ Cloudflare](/build/sdk/cloudflare)
@@ -12,18 +12,18 @@ description: "โฮสต์ OpenCode ไว้ในแอปของคุ�
 ติดตั้ง SDK
 
 ```sh
-bun add @opencode/sdk
+bun add @lm9opencode/sdk
 ```
 
 ## สร้างโฮสต์
 
-`OpenCode.create()` คืนโฮสต์ที่มีเจ้าของชัดเจน ใช้ `await using` เพื่อ
+`LM9 OpenCode.create()` คืนโฮสต์ที่มีเจ้าของชัดเจน ใช้ `await using` เพื่อ
 คืนทรัพยากรของเราเตอร์ บริการ Location และ Fiber พร้อมยกเลิกการลงทะเบียนปลั๊กอินที่ผูกกับขอบเขต
 
 ```ts
-import { OpenCode } from "@opencode/sdk"
+import { LM9 OpenCode } from "@lm9opencode/sdk"
 
-await using opencode = await OpenCode.create()
+await using lm9-opencode = await LM9 OpenCode.create()
 const session = await opencode.sessions.create({
   location: { directory: "/workspace" },
 })
@@ -37,7 +37,7 @@ await opencode.sessions.prompt({
 หากสภาพแวดล้อมไม่รองรับการจัดการทรัพยากรแบบ explicit ให้เรียก `await opencode.close()` เอง
 
 โฮสต์แบบฝังใช้ค่า Promise ข้อผิดพลาดที่ประกาศ ตัวเลือกคำขอ และสตรีม `AsyncIterable`
-เดียวกับ `@opencode/client` เปิดไคลเอนต์ที่สร้างขึ้นทั้งหมดและเพิ่มนามแฝงที่สะดวก `sessions` และ `events`
+เดียวกับ `@lm9opencode/client` เปิดไคลเอนต์ที่สร้างขึ้นทั้งหมดและเพิ่มนามแฝงที่สะดวก `sessions` และ `events`
 สำหรับกลุ่มเซสชันและอีเวนต์
 
 ## เวิร์กทรี
@@ -68,13 +68,13 @@ for await (const event of opencode.events.subscribe()) {
 
 ## ปรับแต่ง
 
-ปรับแต่งอินสแตนซ์ OpenCode ของคุณด้วยการลงทะเบียนปลั๊กอิน ส่งปลั๊กอินให้
-`OpenCode.create()` เพื่อปรับแต่งเอเจนต์ โมเดล เครื่องมือ และพฤติกรรมอื่นเมื่อ
+ปรับแต่งอินสแตนซ์ LM9 OpenCode ของคุณด้วยการลงทะเบียนปลั๊กอิน ส่งปลั๊กอินให้
+`LM9 OpenCode.create()` เพื่อปรับแต่งเอเจนต์ โมเดล เครื่องมือ และพฤติกรรมอื่นเมื่อ
 โฮสต์แบบฝังเริ่มทำงาน
 
 ```ts
-import { Plugin } from "@opencode/plugin"
-import { OpenCode } from "@opencode/sdk"
+import { Plugin } from "@lm9opencode/plugin"
+import { LM9 OpenCode } from "@lm9opencode/sdk"
 
 const plugin = Plugin.define({
   id: "customize-agent",
@@ -87,7 +87,7 @@ const plugin = Plugin.define({
   },
 })
 
-await using opencode = await OpenCode.create({ plugins: [plugin] })
+await using lm9-opencode = await LM9 OpenCode.create({ plugins: [plugin] })
 ```
 
 เรียก `await opencode.plugin(plugin)` เพื่อลงทะเบียนปลั๊กอินอื่นหลังเริ่มทำงาน

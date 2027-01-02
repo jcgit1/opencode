@@ -2,24 +2,24 @@ import { $ } from "bun"
 import { expect } from "bun:test"
 import fs from "fs/promises"
 import path from "path"
-import { Database } from "@opencode/core/database/database"
-import { Environment } from "@opencode/core/environment/index"
-import { Location } from "@opencode/core/location"
-import { Permission } from "@opencode/core/permission"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHooks } from "@opencode/core/plugin/hooks"
-import { PluginHost } from "@opencode/core/plugin/host"
-import { Project } from "@opencode/core/project"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { Provider } from "@opencode/core/provider"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Session } from "@opencode/core/session"
-import { Tool } from "@opencode/core/tool"
-import { OpenCodeTools } from "@opencode/core/tool/plugin/opencode"
-import { WorktreeTable } from "@opencode/core/worktree/sql"
-import { WorktreeStrategies } from "@opencode/core/worktree/strategies"
-import { Workspace } from "@opencode/core/workspace"
-import { Model } from "@opencode/schema/model"
+import { Database } from "@lm9opencode/core/database/database"
+import { Environment } from "@lm9opencode/core/environment/index"
+import { Location } from "@lm9opencode/core/location"
+import { Permission } from "@lm9opencode/core/permission"
+import { Plugin } from "@lm9opencode/core/plugin"
+import { PluginHooks } from "@lm9opencode/core/plugin/hooks"
+import { PluginHost } from "@lm9opencode/core/plugin/host"
+import { Project } from "@lm9opencode/core/project"
+import { ProjectTable } from "@lm9opencode/core/project/sql"
+import { Provider } from "@lm9opencode/core/provider"
+import { AbsolutePath } from "@lm9opencode/core/schema"
+import { Session } from "@lm9opencode/core/session"
+import { Tool } from "@lm9opencode/core/tool"
+import { OpenCodeTools } from "@lm9opencode/core/tool/plugin/opencode"
+import { WorktreeTable } from "@lm9opencode/core/worktree/sql"
+import { WorktreeStrategies } from "@lm9opencode/core/worktree/strategies"
+import { Workspace } from "@lm9opencode/core/workspace"
+import { Model } from "@lm9opencode/schema/model"
 import { Effect, Layer } from "effect"
 import { initRepo } from "./fixture/git"
 import { tmpdirScoped } from "./fixture/tmpdir"
@@ -352,12 +352,12 @@ confined.effect("withholds session moves and worktrees from a confined workspace
 
     const snapshot = yield* (yield* Tool.Service).snapshot()
     const paths = snapshot.codeModeCatalog ? codeModeListings(snapshot.codeModeCatalog).map((entry) => entry.path) : []
-    expect(paths).toContain("opencode.session.rename")
-    expect(paths).toContain("opencode.models")
-    expect(paths).not.toContain("opencode.session.move")
-    expect(paths).not.toContain("opencode.worktree_create")
-    expect(paths).not.toContain("opencode.worktree_list")
-    expect(paths).not.toContain("opencode.worktree_remove")
+    expect(paths).toContain("lm9-opencode.session.rename")
+    expect(paths).toContain("lm9-opencode.models")
+    expect(paths).not.toContain("lm9-opencode.session.move")
+    expect(paths).not.toContain("lm9-opencode.worktree_create")
+    expect(paths).not.toContain("lm9-opencode.worktree_list")
+    expect(paths).not.toContain("lm9-opencode.worktree_remove")
 
     // The worktree hint names tools this environment does not register.
     const event = yield* hooks.trigger("session", "context", {

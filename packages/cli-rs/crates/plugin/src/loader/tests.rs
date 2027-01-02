@@ -4,13 +4,13 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
 
-use opencode_tui_ui::dialog::DialogKeymap;
-use opencode_tui_ui::keymap::{Keybinds, Options};
-use opencode_tui_ui::theme::{Catalog, Theme, ThemeMode};
+use lm9_opencode_tui_ui::dialog::DialogKeymap;
+use lm9_opencode_tui_ui::keymap::{Keybinds, Options};
+use lm9_opencode_tui_ui::theme::{Catalog, Theme, ThemeMode};
 use opentui::prelude::*;
 use opentui::testing::TestApp;
 
-use opencode_plugin_abi::types::{ModelRef, SessionInfo, SessionMessageInfo};
+use lm9_opencode_plugin_abi::types::{ModelRef, SessionInfo, SessionMessageInfo};
 
 use super::*;
 use crate::{Entry, abi};
@@ -84,7 +84,7 @@ impl abi::Read for Fixture<'_> {
     }
 
     fn model(&self) -> Option<ModelRef> {
-        Some(ModelRef { id: "big".to_owned(), provider_id: "opencode".into(), variant: None })
+        Some(ModelRef { id: "big".to_owned(), provider_id: "lm9-opencode".into(), variant: None })
     }
 
     fn interactive(&self) -> bool {
@@ -143,11 +143,11 @@ impl abi::Read for Fixture<'_> {
     }
 
     fn theme(&self) -> Option<String> {
-        Some("opencode".to_owned())
+        Some("lm9-opencode".to_owned())
     }
 
     fn themes(&self) -> Vec<String> {
-        vec!["opencode".to_owned(), "nord".to_owned()]
+        vec!["lm9-opencode".to_owned(), "nord".to_owned()]
     }
 
     fn plugins(&self) -> Vec<abi::PluginEntry> {
@@ -163,7 +163,7 @@ impl abi::Read for Fixture<'_> {
         vec![
             entry(
                 "plugin:opencode.stats",
-                "opencode.stats",
+                "lm9-opencode.stats",
                 None,
                 abi::PluginOrigin::Builtin,
                 abi::PluginStatus::Active,
@@ -191,7 +191,7 @@ impl Host for TestHost {
     }
 
     fn theme(&self) -> Theme {
-        Catalog::default().load("opencode", ThemeMode::Dark).unwrap().theme
+        Catalog::default().load("lm9-opencode", ThemeMode::Dark).unwrap().theme
     }
 
     fn theme_mode(&self) -> ThemeMode {
@@ -374,7 +374,7 @@ fn write(path: &Path, text: &str) {
 
 #[test]
 fn plugin_directories_follow_the_project_root_down_to_cwd() {
-    let root = opencode_util::temp::tempdir().unwrap();
+    let root = lm9_opencode_util::temp::tempdir().unwrap();
     let config = root.path().join("config");
     let project = root.path().join("repo");
     let cwd = project.join("a/b");
@@ -395,7 +395,7 @@ fn plugin_directories_follow_the_project_root_down_to_cwd() {
 
 #[test]
 fn discover_lists_subdirectories_by_name() {
-    let root = opencode_util::temp::tempdir().unwrap();
+    let root = lm9_opencode_util::temp::tempdir().unwrap();
     let plugins = root.path().join("plugins");
     for name in ["beta", "Alpha", "gamma"] {
         fs::create_dir_all(plugins.join(name)).unwrap();
@@ -428,11 +428,11 @@ fn local_source_resolves_paths_and_urls_but_not_packages() {
 #[cfg(windows)]
 #[test]
 fn local_source_resolves_paths_and_urls_but_not_packages() {
-    let dir = Path::new(r"C:\Users\me\.config\opencode");
-    assert_eq!(local_source("./plugins/x", dir), Some(r"C:\Users\me\.config\opencode\plugins\x".into()));
+    let dir = Path::new(r"C:\Users\me\.config\lm9-opencode");
+    assert_eq!(local_source("./plugins/x", dir), Some(r"C:\Users\me\.config\lm9-opencode\plugins\x".into()));
     assert_eq!(local_source("../x.wasm", dir), Some(r"C:\Users\me\.config\x.wasm".into()));
     // Windows' own relative forms, which climb no further than a `/` form does.
-    assert_eq!(local_source(r".\plugins\x", dir), Some(r"C:\Users\me\.config\opencode\plugins\x".into()));
+    assert_eq!(local_source(r".\plugins\x", dir), Some(r"C:\Users\me\.config\lm9-opencode\plugins\x".into()));
     assert_eq!(local_source(r"..\..\..\x", dir), Some(r"C:\Users\x".into()));
     assert_eq!(local_source("/abs/x", dir), Some(r"C:\abs\x".into()));
     assert_eq!(local_source(r"\abs\x", dir), Some(r"C:\abs\x".into()));
@@ -462,7 +462,7 @@ fn a_verbatim_path_is_handed_on_plain() {
 
 #[test]
 fn watch_dirs_cover_a_plugins_directory_made_later() {
-    let root = opencode_util::temp::tempdir().unwrap();
+    let root = lm9_opencode_util::temp::tempdir().unwrap();
     let config = root.path().join("config");
     let project = root.path().join("repo");
     let cwd = project.join("a");
@@ -505,12 +505,12 @@ pub(crate) fn logged() -> &'static std::sync::Mutex<Vec<String>> {
 
 /// A project `repo` (with `.git`) as the working directory, and the global config directory beside it.
 struct Project {
-    root: opencode_util::temp::TempDir,
+    root: lm9_opencode_util::temp::TempDir,
 }
 
 impl Project {
     fn new() -> Self {
-        let root = opencode_util::temp::tempdir().unwrap();
+        let root = lm9_opencode_util::temp::tempdir().unwrap();
         fs::create_dir_all(root.path().join("repo/.git")).unwrap();
         Self { root }
     }
@@ -592,7 +592,7 @@ fn concurrent_clients_keep_each_others_decisions() {
                     let path = std::path::PathBuf::from(format!("/c{client}/p{index}/plugin.so"));
                     // A busy store says so, and the user answers again.
                     while let Err(error) = approvals.decide(&artifact(&path, "aa"), approval::Decision::Approved) {
-                        assert!(error.contains("another opencode holds it"), "{error}");
+                        assert!(error.contains("another lm9-opencode holds it"), "{error}");
                     }
                 }
             })
@@ -784,7 +784,7 @@ fn a_save_waits_for_a_lock_held_briefly() {
 
 #[test]
 fn a_typescript_plugins_artifact_is_its_files() {
-    let root = opencode_util::temp::tempdir().unwrap();
+    let root = lm9_opencode_util::temp::tempdir().unwrap();
     let dir = root.path().join("probe");
     std::fs::create_dir_all(dir.join("src")).unwrap();
     std::fs::create_dir_all(dir.join("node_modules/dep")).unwrap();
@@ -830,7 +830,7 @@ fn a_typescript_plugins_artifact_is_its_files() {
 
 #[test]
 fn a_typescript_plugin_is_staged_only_as_it_was_approved() {
-    let root = opencode_util::temp::tempdir().unwrap();
+    let root = lm9_opencode_util::temp::tempdir().unwrap();
     let (dir, staging) = (root.path().join("probe"), root.path().join("staged"));
     std::fs::create_dir_all(dir.join("node_modules/dep")).unwrap();
     std::fs::write(dir.join("tui.ts"), "export default {}\n").unwrap();
@@ -1172,7 +1172,7 @@ fn a_build_without_script_says_it_has_no_script_plugin_support() {
 fn the_loader_picks_carrier_by_entry_extension_and_script_wins_without_entry() {
     use crate::source::{Carrier, carrier};
 
-    let temp = opencode_util::temp::tempdir().unwrap();
+    let temp = lm9_opencode_util::temp::tempdir().unwrap();
     let check = |name: &str, files: &[(&str, &str)], expected: Option<Carrier>| {
         let dir = temp.path().join(name);
         fs::create_dir_all(&dir).unwrap();
@@ -1256,7 +1256,7 @@ pub(crate) mod script_loader_tests {
 
     #[test]
     fn a_script_build_reloads_and_a_broken_one_keeps_the_running_version() {
-        let temp = opencode_util::temp::tempdir().unwrap();
+        let temp = lm9_opencode_util::temp::tempdir().unwrap();
         let config = temp.path().join("config");
         let dir = config.join("plugins").join("hello");
         install_script("hello", &dir);
@@ -1295,7 +1295,7 @@ pub(crate) mod script_loader_tests {
 
     #[test]
     fn a_project_script_plugin_waits_for_an_approval_of_its_directory() {
-        let temp = opencode_util::temp::tempdir().unwrap();
+        let temp = lm9_opencode_util::temp::tempdir().unwrap();
         let repo = temp.path().join("repo");
         fs::create_dir_all(repo.join(".git")).unwrap();
         let dir = repo.join(".opencode").join("plugins").join("hello");
@@ -1345,7 +1345,7 @@ pub(crate) mod script_loader_tests {
     #[cfg(unix)]
     #[test]
     fn a_link_out_of_a_script_plugin_directory_is_refused() {
-        let temp = opencode_util::temp::tempdir().unwrap();
+        let temp = lm9_opencode_util::temp::tempdir().unwrap();
         let dir = temp.path().join("plugin");
         install_script("hello", &dir);
         fs::write(
@@ -1363,13 +1363,13 @@ pub(crate) mod script_loader_tests {
 
     #[test]
     fn a_script_plugin_is_skipped_when_off_or_no_plugins() {
-        let temp = opencode_util::temp::tempdir().unwrap();
+        let temp = lm9_opencode_util::temp::tempdir().unwrap();
         let config = temp.path().join("config");
         let dir = config.join("plugins").join("hello");
         install_script("hello", &dir);
         let target = dir.to_string_lossy().into_owned();
 
-        // Without with_script() (OPENCODE_PLUGIN_SCRIPT unset/off): skipped with SKIPPED_SCRIPT_OFF.
+        // Without with_script() (LM9_OPENCODE_PLUGIN_SCRIPT unset/off): skipped with SKIPPED_SCRIPT_OFF.
         let (h1, r1) = (host(), Registry::define(Vec::new(), []));
         let loader_off = Loader::new(config.clone(), temp.path().to_path_buf(), Vec::new());
         loader_off.reconcile(&dynamic(&h1), &r1);
@@ -1386,10 +1386,10 @@ pub(crate) mod script_loader_tests {
 /// `text` as the transcript draws Markdown: in the host's theme, with the registry's fence renderers.
 pub(crate) fn fence_view(host: &dyn Host, registry: &crate::Registry, text: &str) -> opentui::widget::Markdown {
     let theme = host.theme();
-    let syntax = opencode_tui_ui::code::syntax_theme(&theme);
+    let syntax = lm9_opencode_tui_ui::code::syntax_theme(&theme);
     let renderers = registry.code_blocks({
         let theme = theme.clone();
         Rc::new(move || theme.clone())
     });
-    opencode_tui_ui::markdown::view(host.app(), &theme, &syntax, &renderers, true, false).set_markdown(text)
+    lm9_opencode_tui_ui::markdown::view(host.app(), &theme, &syntax, &renderers, true, false).set_markdown(text)
 }

@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test"
-import { Model } from "@opencode/core/model"
-import { Provider } from "@opencode/core/provider"
-import { Variant } from "@opencode/core/variant"
+import { Model } from "@lm9opencode/core/model"
+import { Provider } from "@lm9opencode/core/provider"
+import { Variant } from "@lm9opencode/core/variant"
 
 const model = (packageName: string, modelID: string, output?: number, providerID = "test") => {
   const result = Model.Info.default(Provider.ID.make(providerID), Model.ID.make(modelID)) as Model.MutableInfo
@@ -16,7 +16,7 @@ const resolve = (input: Model.Info, supports: readonly Variant.Support[]) =>
 
 test("spells Messages variants for each provider", () => {
   expect(
-    resolve(model("@opencode/ai/providers/anthropic", "claude-opus-4-5"), [
+    resolve(model("@lm9opencode/ai/providers/anthropic", "claude-opus-4-5"), [
       { type: "effort", values: ["low", "high"] },
       { type: "budget_tokens", min: 1024 },
     ]),
@@ -32,19 +32,19 @@ test("spells Messages variants for each provider", () => {
   ])
 
   expect(
-    resolve(model("@opencode/ai/providers/anthropic", "claude-opus-4-8"), [{ type: "effort", values: ["low", "max"] }]),
+    resolve(model("@lm9opencode/ai/providers/anthropic", "claude-opus-4-8"), [{ type: "effort", values: ["low", "max"] }]),
   ).toEqual([
     { id: "low", settings: { effort: "low", thinking: { type: "adaptive", display: "summarized" } } },
     { id: "max", settings: { effort: "max", thinking: { type: "adaptive", display: "summarized" } } },
   ])
 
-  expect(resolve(model("@opencode/ai/providers/minimax/messages", "MiniMax-M3"), [{ type: "toggle" }])).toEqual([
+  expect(resolve(model("@lm9opencode/ai/providers/minimax/messages", "MiniMax-M3"), [{ type: "toggle" }])).toEqual([
     { id: "none", settings: { thinking: { type: "disabled" } } },
     { id: "thinking", settings: { thinking: { type: "adaptive" } } },
   ])
 
   expect(
-    resolve(model("@opencode/ai/providers/minimax/messages", "MiniMax-M4"), [
+    resolve(model("@lm9opencode/ai/providers/minimax/messages", "MiniMax-M4"), [
       { type: "effort", values: ["low", "medium", "high", "xhigh", "max"] },
     ]),
   ).toEqual([
@@ -56,7 +56,7 @@ test("spells Messages variants for each provider", () => {
   ])
 
   expect(
-    resolve(model("@opencode/ai/providers/minimax/messages", "DeepSeek-Flash"), [
+    resolve(model("@lm9opencode/ai/providers/minimax/messages", "DeepSeek-Flash"), [
       { type: "toggle" },
       { type: "effort", values: ["low", "high", "max"] },
     ]),
@@ -68,7 +68,7 @@ test("spells Messages variants for each provider", () => {
   ])
 
   expect(
-    resolve(model("@opencode/ai/providers/moonshot/messages", "k3"), [
+    resolve(model("@lm9opencode/ai/providers/moonshot/messages", "k3"), [
       { type: "toggle" },
       { type: "effort", values: ["low", "high", "max"] },
     ]),
@@ -79,7 +79,7 @@ test("spells Messages variants for each provider", () => {
   ])
 
   expect(
-    resolve(model("@opencode/ai/providers/alibaba/messages", "qwen3.8-max"), [
+    resolve(model("@lm9opencode/ai/providers/alibaba/messages", "qwen3.8-max"), [
       { type: "toggle" },
       { type: "effort", values: ["low", "medium", "xhigh"] },
       { type: "budget_tokens", min: 1024, max: 262_144 },
@@ -92,7 +92,7 @@ test("spells Messages variants for each provider", () => {
   ])
 
   expect(
-    resolve(model("@opencode/ai/providers/zai-coding-plan/messages", "glm-5.3"), [
+    resolve(model("@lm9opencode/ai/providers/zai-coding-plan/messages", "glm-5.3"), [
       { type: "toggle" },
       { type: "effort", values: ["low", "high", "max"] },
       { type: "budget_tokens", min: 1024 },
@@ -106,12 +106,12 @@ test("spells Messages variants for each provider", () => {
 
 test("recognizes Claude version spellings and future models", () => {
   for (const id of ["claude-sonnet-3.7", "claude-sonnet-3-7", "claude-3.7-sonnet", "claude-3-7-sonnet"])
-    expect(resolve(model("@opencode/ai/providers/anthropic", id), [{ type: "effort" }])).toEqual([
+    expect(resolve(model("@lm9opencode/ai/providers/anthropic", id), [{ type: "effort" }])).toEqual([
       { id: "high", settings: { thinking: { type: "enabled", budgetTokens: 16000 } } },
       { id: "max", settings: { thinking: { type: "enabled", budgetTokens: 31999 } } },
     ])
 
-  expect(resolve(model("@opencode/ai/providers/anthropic", "claude-opus-6"), [{ type: "effort" }])).toEqual(
+  expect(resolve(model("@lm9opencode/ai/providers/anthropic", "claude-opus-6"), [{ type: "effort" }])).toEqual(
     ["low", "medium", "high", "xhigh", "max"].map((effort) => ({
       id: effort,
       settings: { effort, thinking: { type: "adaptive", display: "summarized" } },
@@ -119,7 +119,7 @@ test("recognizes Claude version spellings and future models", () => {
   )
 
   expect(
-    resolve(model("@opencode/ai/providers/anthropic", "claude-haiku-4-5", 64_000), [
+    resolve(model("@lm9opencode/ai/providers/anthropic", "claude-haiku-4-5", 64_000), [
       { type: "budget_tokens", min: 1_024, max: 64_000 },
     ]),
   ).toEqual([
@@ -144,7 +144,7 @@ test.each(["@jerome-benoit/sap-ai-provider-v2", "@jerome-benoit/sap-ai-provider"
 )
 
 test("spells Cloudflare AI Gateway variants for their upstream routes", () => {
-  const pkg = "@opencode/ai/providers/cloudflare-ai-gateway"
+  const pkg = "@lm9opencode/ai/providers/cloudflare-ai-gateway"
   expect(resolve(model(pkg, "openai/gpt-5.4"), [{ type: "effort", values: ["low", "xhigh"] }])).toEqual([
     {
       id: "low",
@@ -166,7 +166,7 @@ test("spells Cloudflare AI Gateway variants for their upstream routes", () => {
 })
 
 test("spells Vercel AI Gateway variants for their selected routes", () => {
-  const pkg = "@opencode/ai/providers/vercel-ai-gateway"
+  const pkg = "@lm9opencode/ai/providers/vercel-ai-gateway"
   expect(resolve(model(pkg, "openai/gpt-5.4"), [{ type: "effort", values: ["low", "xhigh"] }])).toEqual([
     {
       id: "low",
@@ -218,14 +218,14 @@ test("spells Vercel AI Gateway variants for their selected routes", () => {
 
 test("spells xAI Responses variants with catalog effort levels", () => {
   const supports: Variant.Support[] = [{ type: "effort", values: ["low", "medium", "high", "xhigh"] }]
-  expect(resolve(model("@opencode/ai/providers/xai", "grok-4.6"), supports)).toEqual(
+  expect(resolve(model("@lm9opencode/ai/providers/xai", "grok-4.6"), supports)).toEqual(
     ["low", "medium", "high", "xhigh"].map((effort) => ({
       id: effort,
       settings: { reasoningEffort: effort, reasoningSummary: "auto", include: ["reasoning.encrypted_content"] },
     })),
   )
   expect(
-    resolve(model("@opencode/ai/providers/xai", "grok-4.3"), [{ type: "effort", values: ["none", "low"] }]),
+    resolve(model("@lm9opencode/ai/providers/xai", "grok-4.3"), [{ type: "effort", values: ["none", "low"] }]),
   ).toEqual([
     {
       id: "none",
@@ -236,14 +236,14 @@ test("spells xAI Responses variants with catalog effort levels", () => {
       settings: { reasoningEffort: "low", reasoningSummary: "auto", include: ["reasoning.encrypted_content"] },
     },
   ])
-  expect(resolve(model("@opencode/ai/providers/xai", "grok-4.6"), [{ type: "effort" }]).map((item) => item.id)).toEqual(
+  expect(resolve(model("@lm9opencode/ai/providers/xai", "grok-4.6"), [{ type: "effort" }]).map((item) => item.id)).toEqual(
     ["low", "medium", "high"],
   )
 })
 
 test("spells Chat Completions variants for direct providers", () => {
   expect(
-    resolve(model("@opencode/ai/providers/deepseek", "deepseek-v4-flash"), [
+    resolve(model("@lm9opencode/ai/providers/deepseek", "deepseek-v4-flash"), [
       { type: "toggle" },
       { type: "effort", values: ["low", "high", "max"] },
     ]),
@@ -255,7 +255,7 @@ test("spells Chat Completions variants for direct providers", () => {
   ])
 
   expect(
-    resolve(model("@opencode/ai/providers/moonshot/chat", "kimi-k3"), [
+    resolve(model("@lm9opencode/ai/providers/moonshot/chat", "kimi-k3"), [
       { type: "toggle" },
       { type: "effort", values: ["low", "high", "max"] },
     ]),
@@ -265,13 +265,13 @@ test("spells Chat Completions variants for direct providers", () => {
     { id: "max", settings: { reasoningEffort: "max" } },
   ])
 
-  expect(resolve(model("@opencode/ai/providers/moonshot/chat", "kimi-k2.6"), [{ type: "toggle" }])).toEqual([
+  expect(resolve(model("@lm9opencode/ai/providers/moonshot/chat", "kimi-k2.6"), [{ type: "toggle" }])).toEqual([
     { id: "none", settings: { thinking: { type: "disabled" } } },
     { id: "thinking", settings: { thinking: { type: "enabled" } } },
   ])
 
   expect(
-    resolve(model("@opencode/ai/providers/alibaba/chat", "qwen3.8-max"), [
+    resolve(model("@lm9opencode/ai/providers/alibaba/chat", "qwen3.8-max"), [
       { type: "toggle" },
       { type: "effort", values: ["low", "medium", "xhigh"] },
       { type: "budget_tokens", min: 0, max: 262_144 },
@@ -284,7 +284,7 @@ test("spells Chat Completions variants for direct providers", () => {
   ])
 
   expect(
-    resolve(model("@opencode/ai/providers/alibaba/chat", "qwen3.7-plus", 300_000), [
+    resolve(model("@lm9opencode/ai/providers/alibaba/chat", "qwen3.7-plus", 300_000), [
       { type: "toggle" },
       { type: "budget_tokens", min: 0, max: 262_144 },
     ]),
@@ -295,7 +295,7 @@ test("spells Chat Completions variants for direct providers", () => {
   ])
 
   expect(
-    resolve(model("@opencode/ai/providers/zai/chat", "glm-5.3"), [
+    resolve(model("@lm9opencode/ai/providers/zai/chat", "glm-5.3"), [
       { type: "toggle" },
       { type: "effort", values: ["low", "high", "max"] },
     ]),
@@ -305,7 +305,7 @@ test("spells Chat Completions variants for direct providers", () => {
     { id: "max", settings: { thinking: { type: "enabled", clear_thinking: false }, reasoningEffort: "max" } },
   ])
 
-  expect(resolve(model("@opencode/ai/providers/zai/chat", "glm-4.7"), [{ type: "toggle" }])).toEqual([
+  expect(resolve(model("@lm9opencode/ai/providers/zai/chat", "glm-4.7"), [{ type: "toggle" }])).toEqual([
     { id: "none", settings: { thinking: { type: "disabled" } } },
     { id: "thinking", settings: { thinking: { type: "enabled", clear_thinking: false } } },
   ])
@@ -313,7 +313,7 @@ test("spells Chat Completions variants for direct providers", () => {
 
 test("spells Bedrock Converse Claude budgets as a thinking setting", () => {
   expect(
-    resolve(model("@opencode/ai/providers/amazon-bedrock", "us.anthropic.claude-haiku-4-5-20251001-v1:0", 64_000), [
+    resolve(model("@lm9opencode/ai/providers/amazon-bedrock", "us.anthropic.claude-haiku-4-5-20251001-v1:0", 64_000), [
       { type: "budget_tokens", min: 1024 },
     ]),
   ).toEqual([
@@ -323,7 +323,7 @@ test("spells Bedrock Converse Claude budgets as a thinking setting", () => {
 })
 
 test("spells Bedrock Converse effort and toggle per model family", () => {
-  const pkg = "@opencode/ai/providers/amazon-bedrock"
+  const pkg = "@lm9opencode/ai/providers/amazon-bedrock"
   const supports: Variant.Support[] = [{ type: "effort", values: ["low", "xhigh"] }]
   for (const id of ["us.xai.grok-4.6", "us.amazon.ergo-1.0", "us.openai.gpt-5.6-sol"]) {
     expect(resolve(model(pkg, id), supports)).toEqual([
@@ -361,17 +361,17 @@ test("spells Bedrock Converse effort and toggle per model family", () => {
 
 test("caps Alibaba thinking budget variants at 64k", () => {
   const supports: Variant.Support[] = [{ type: "toggle" }, { type: "budget_tokens" }]
-  expect(resolve(model("@opencode/ai/providers/alibaba/chat", "kimi-k2.6", 262_144), supports)).toEqual([
+  expect(resolve(model("@lm9opencode/ai/providers/alibaba/chat", "kimi-k2.6", 262_144), supports)).toEqual([
     { id: "none", settings: { enableThinking: false } },
     { id: "high", settings: { enableThinking: true, thinkingBudget: 32_000 } },
     { id: "max", settings: { enableThinking: true, thinkingBudget: 63_999 } },
   ])
-  expect(resolve(model("@opencode/ai/providers/alibaba/messages", "kimi-k2.6", 262_144), supports)).toEqual([
+  expect(resolve(model("@lm9opencode/ai/providers/alibaba/messages", "kimi-k2.6", 262_144), supports)).toEqual([
     { id: "none", settings: { thinking: { type: "disabled" } } },
     { id: "high", settings: { thinking: { type: "enabled", budgetTokens: 32_000 } } },
     { id: "max", settings: { thinking: { type: "enabled", budgetTokens: 63_999 } } },
   ])
-  expect(resolve(model("@opencode/ai/providers/alibaba/chat", "kimi-k2.5", 32_768), supports)).toEqual([
+  expect(resolve(model("@lm9opencode/ai/providers/alibaba/chat", "kimi-k2.5", 32_768), supports)).toEqual([
     { id: "none", settings: { enableThinking: false } },
     { id: "high", settings: { enableThinking: true, thinkingBudget: 16_384 } },
     { id: "max", settings: { enableThinking: true, thinkingBudget: 32_767 } },
@@ -379,7 +379,7 @@ test("caps Alibaba thinking budget variants at 64k", () => {
 })
 
 test("spells Workers AI thinking controls through the chat template", () => {
-  const pkg = "@opencode/ai/providers/cloudflare-workers-ai"
+  const pkg = "@lm9opencode/ai/providers/cloudflare-workers-ai"
   const off = { body: { chat_template_kwargs: { enable_thinking: false, thinking: false } } }
   const on = { body: { chat_template_kwargs: { enable_thinking: true, thinking: true } } }
   expect(
@@ -411,7 +411,7 @@ test("spells Workers AI thinking controls through the chat template", () => {
 
 test("spells Cohere native thinking and compatibility effort variants", () => {
   expect(
-    resolve(model("@opencode/ai/providers/cohere", "command-a-reasoning-08-2025", 32_000), [
+    resolve(model("@lm9opencode/ai/providers/cohere", "command-a-reasoning-08-2025", 32_000), [
       { type: "toggle" },
       { type: "budget_tokens", min: 1 },
     ]),
@@ -421,7 +421,7 @@ test("spells Cohere native thinking and compatibility effort variants", () => {
     { id: "max", settings: { thinking: { type: "enabled", tokenBudget: 31_999 } } },
   ])
   expect(
-    resolve(model("@opencode/ai/providers/cohere/chat", "north-mini-code-1-0"), [
+    resolve(model("@lm9opencode/ai/providers/cohere/chat", "north-mini-code-1-0"), [
       { type: "effort", values: ["none", "high"] },
     ]),
   ).toEqual([
@@ -432,7 +432,7 @@ test("spells Cohere native thinking and compatibility effort variants", () => {
 
 test("spells Chat Completions variants for hosting providers", () => {
   expect(
-    resolve(model("@opencode/ai/providers/digitalocean", "openai-gpt-5-nano", undefined, "digitalocean"), [
+    resolve(model("@lm9opencode/ai/providers/digitalocean", "openai-gpt-5-nano", undefined, "digitalocean"), [
       { type: "effort", values: ["minimal", "low", "medium", "high"] },
     ]),
   ).toEqual([
@@ -443,7 +443,7 @@ test("spells Chat Completions variants for hosting providers", () => {
   ])
 
   expect(
-    resolve(model("@opencode/ai/providers/openai-compatible", "deepseek-ai/deepseek-v4-pro", undefined, "nvidia"), [
+    resolve(model("@lm9opencode/ai/providers/openai-compatible", "deepseek-ai/deepseek-v4-pro", undefined, "nvidia"), [
       { type: "effort", values: ["none", "high", "max"] },
     ]),
   ).toEqual([
@@ -453,7 +453,7 @@ test("spells Chat Completions variants for hosting providers", () => {
   ])
 
   expect(
-    resolve(model("@opencode/ai/providers/openai-compatible", "moonshotai/kimi-k2.6", undefined, "nvidia"), [
+    resolve(model("@lm9opencode/ai/providers/openai-compatible", "moonshotai/kimi-k2.6", undefined, "nvidia"), [
       { type: "effort", values: ["none", "low", "high", "max"] },
     ]),
   ).toEqual([
@@ -462,7 +462,7 @@ test("spells Chat Completions variants for hosting providers", () => {
   ])
 
   expect(
-    resolve(model("@opencode/ai/providers/openai-compatible", "moonshotai/kimi-k3", undefined, "nvidia"), [
+    resolve(model("@lm9opencode/ai/providers/openai-compatible", "moonshotai/kimi-k3", undefined, "nvidia"), [
       { type: "toggle" },
       { type: "effort", values: ["low", "high", "max"] },
     ]),
@@ -474,7 +474,7 @@ test("spells Chat Completions variants for hosting providers", () => {
   ])
 
   expect(
-    resolve(model("@opencode/ai/providers/openai-compatible", "minimaxai/minimax-m3", undefined, "nvidia"), [
+    resolve(model("@lm9opencode/ai/providers/openai-compatible", "minimaxai/minimax-m3", undefined, "nvidia"), [
       { type: "toggle" },
     ]),
   ).toEqual([
@@ -483,7 +483,7 @@ test("spells Chat Completions variants for hosting providers", () => {
   ])
 
   expect(
-    resolve(model("@opencode/ai/providers/baseten", "zai-org/GLM-5.2"), [
+    resolve(model("@lm9opencode/ai/providers/baseten", "zai-org/GLM-5.2"), [
       { type: "effort", values: ["none", "high", "max"] },
     ]),
   ).toEqual([
@@ -504,13 +504,13 @@ test("spells Chat Completions variants for hosting providers", () => {
     },
   ])
 
-  expect(resolve(model("@opencode/ai/providers/baseten", "moonshotai/Kimi-K2.6"), [{ type: "toggle" }])).toEqual([
+  expect(resolve(model("@lm9opencode/ai/providers/baseten", "moonshotai/Kimi-K2.6"), [{ type: "toggle" }])).toEqual([
     { id: "none", body: { chat_template_args: { enable_thinking: false } } },
     { id: "thinking", body: { chat_template_args: { enable_thinking: true } } },
   ])
 
   expect(
-    resolve(model("@opencode/ai/providers/deepinfra", "zai-org/GLM-5.2"), [
+    resolve(model("@lm9opencode/ai/providers/deepinfra", "zai-org/GLM-5.2"), [
       { type: "toggle" },
       { type: "effort", values: ["low", "high", "xhigh"] },
     ]),
@@ -569,11 +569,11 @@ test("spells GitLab Duo variants for gitlab-ai-provider routes", () => {
 test("spells reasoning variants for every bundled native package", () => {
   const supports: Variant.Support[] = [{ type: "toggle" }, { type: "effort" }, { type: "budget_tokens" }]
   // Image and decision APIs have no reasoning setting, except Gemini's, which has a spelling.
-  // `@opencode/ai/providers/opencode` routes across six language APIs via its bundled catalog; Core's OpenCode models
+  // `@lm9opencode/ai/providers/opencode` routes across six language APIs via its bundled catalog; Core's OpenCode models
   // name each protocol's package directly instead of using a single variant spelling here.
   const missing = Array.from(Provider.builtinPackages).filter(
     (packageName) =>
-      packageName !== "@opencode/ai/providers/opencode" &&
+      packageName !== "@lm9opencode/ai/providers/opencode" &&
       !/\/(images|videos|decisions|embeddings|speech|transcriptions)$/.test(packageName) &&
       Variant.resolve(model(packageName, "test-model", 32_000), supports).length === 0,
   )
@@ -582,7 +582,7 @@ test("spells reasoning variants for every bundled native package", () => {
 
 test("spells Mantle variants for the API each model is routed through", () => {
   expect(
-    resolve(model("@opencode/ai/providers/amazon-bedrock/mantle/messages", "anthropic.claude-opus-4-8"), [
+    resolve(model("@lm9opencode/ai/providers/amazon-bedrock/mantle/messages", "anthropic.claude-opus-4-8"), [
       { type: "effort", values: ["low", "max"] },
     ]),
   ).toEqual([
@@ -590,7 +590,7 @@ test("spells Mantle variants for the API each model is routed through", () => {
     { id: "max", settings: { effort: "max", thinking: { type: "adaptive", display: "summarized" } } },
   ])
   expect(
-    resolve(model("@opencode/ai/providers/amazon-bedrock/mantle/chat", "openai.gpt-oss-120b"), [{ type: "effort" }]),
+    resolve(model("@lm9opencode/ai/providers/amazon-bedrock/mantle/chat", "openai.gpt-oss-120b"), [{ type: "effort" }]),
   ).toEqual([
     { id: "low", settings: { reasoningEffort: "low" } },
     { id: "medium", settings: { reasoningEffort: "medium" } },
@@ -600,8 +600,8 @@ test("spells Mantle variants for the API each model is routed through", () => {
 
 test("spells Google Interactions variants as thinking levels", () => {
   for (const packageName of [
-    "@opencode/ai/providers/google/interactions",
-    "@opencode/ai/providers/google-vertex/interactions",
+    "@lm9opencode/ai/providers/google/interactions",
+    "@lm9opencode/ai/providers/google-vertex/interactions",
   ])
     expect(resolve(model(packageName, "gemini-3.5-pro"), [{ type: "effort", values: ["low", "high"] }])).toEqual([
       { id: "low", settings: { thinkingLevel: "low", thinkingSummaries: "auto" } },
@@ -610,7 +610,7 @@ test("spells Google Interactions variants as thinking levels", () => {
 })
 
 test("only adds Google Interactions thinking toggles for toggle-only models", () => {
-  const packageName = "@opencode/ai/providers/google/interactions"
+  const packageName = "@lm9opencode/ai/providers/google/interactions"
   expect(resolve(model(packageName, "gemma-4-31b-it"), Variant.supports({ supported: true, toggle: true }))).toEqual([
     { id: "none", settings: { thinkingLevel: "minimal" } },
     { id: "thinking", settings: { thinkingLevel: "high", thinkingSummaries: "auto" } },

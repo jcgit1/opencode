@@ -120,8 +120,8 @@ EOF
   cat <<EOF > "$TARGET/init.js"
 // ${TITLE} plugin (\`plugins/${ID}\`): Lane A UI feature hot-reloaded under \`--plugin-hot\`.
 
-const plugin = require("@opencode/plugin");
-const ui = require("@opencode/ui");
+const plugin = require("@lm9opencode/plugin");
+const ui = require("@lm9opencode/ui");
 
 const PANEL = "main";
 
@@ -217,8 +217,8 @@ if [ -f "$ROOT_TOML" ] && grep -Fq "\"features/${ID}\"" "$ROOT_TOML"; then
   echo "error: 'features/${ID}' is already listed in Cargo.toml" >&2
   exit 1
 fi
-if [ -f "$DESKTOP_TOML" ] && grep -Eq "^opencode-feature-${ID}[[:space:]]*=" "$DESKTOP_TOML"; then
-  echo "error: 'opencode-feature-${ID}' is already listed in apps/desktop/Cargo.toml" >&2
+if [ -f "$DESKTOP_TOML" ] && grep -Eq "^lm9-opencode-feature-${ID}[[:space:]]*=" "$DESKTOP_TOML"; then
+  echo "error: 'lm9-opencode-feature-${ID}' is already listed in apps/desktop/Cargo.toml" >&2
   exit 1
 fi
 
@@ -226,15 +226,15 @@ mkdir -p "$TARGET/src"
 
 cat <<EOF > "$TARGET/Cargo.toml"
 [package]
-name = "opencode-feature-${ID}"
+name = "lm9-opencode-feature-${ID}"
 version = "0.0.1"
-description = "${TITLE_ESC} feature crate for OpenCode (Rune)"
+description = "${TITLE_ESC} feature crate for LM9 OpenCode (Rune)"
 edition.workspace = true
 license.workspace = true
 publish = false
 
 [dependencies]
-opencode-kernel = { path = "../../crates/opencode-kernel" }
+lm9-opencode-kernel = { path = "../../crates/opencode-kernel" }
 rune.workspace = true
 
 [lints]
@@ -314,7 +314,7 @@ pub fn poll(host: &mut dyn ${PASCAL}Host, tx: &mut rune::Tx) -> bool {
 EOF
 
 cat <<EOF > "$ADAPTER"
-//! Desktop host adapter for \`opencode-feature-${ID}\` (\`features/${ID}\`).
+//! Desktop host adapter for \`lm9-opencode-feature-${ID}\` (\`features/${ID}\`).
 
 pub use opencode_feature_${SNAKE}::*;
 
@@ -393,10 +393,10 @@ fi
 # 2. apps/desktop/Cargo.toml ([dependencies])
 tmp="$(mktemp)"
 if [ -f "$DESKTOP_TOML" ] && LC_ALL=C awk -v id="$ID" '
-  BEGIN { seen_feat = 0; inserted = 0; entry = "opencode-feature-" id " = { path = \"../../features/" id "\" }" }
-  /^opencode-feature-[a-z0-9-]+[ \t]*=[ \t]*\{[ \t]*path[ \t]*=[ \t]*"\.\.\/\.\.\/features\// {
+  BEGIN { seen_feat = 0; inserted = 0; entry = "lm9-opencode-feature-" id " = { path = \"../../features/" id "\" }" }
+  /^lm9-opencode-feature-[a-z0-9-]+[ \t]*=[ \t]*\{[ \t]*path[ \t]*=[ \t]*"\.\.\/\.\.\/features\// {
     cur = $0
-    sub(/^opencode-feature-/, "", cur)
+    sub(/^lm9-opencode-feature-/, "", cur)
     sub(/[ \t]*=.*/, "", cur)
     if (!inserted && cur > id) {
       print entry
@@ -417,7 +417,7 @@ if [ -f "$DESKTOP_TOML" ] && LC_ALL=C awk -v id="$ID" '
   UPDATED+=("apps/desktop/Cargo.toml")
 else
   rm -f "$tmp"
-  MANUAL+=("apps/desktop/Cargo.toml ([dependencies]): add \`opencode-feature-${ID} = { path = \"../../features/${ID}\" }\`")
+  MANUAL+=("apps/desktop/Cargo.toml ([dependencies]): add \`lm9-opencode-feature-${ID} = { path = \"../../features/${ID}\" }\`")
 fi
 
 # 3. apps/desktop/src/surfaces/mod.rs

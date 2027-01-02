@@ -1,9 +1,9 @@
 ---
 title: ACP-understøttelse
-description: Brug OpenCode i enhver ACP-kompatibel editor.
+description: Brug LM9 OpenCode i enhver ACP-kompatibel editor.
 ---
 
-OpenCode understøtter [Agent Client Protocol](https://agentclientprotocol.com) eller (ACP), så du kan bruge det direkte i kompatible editorer og IDE'er.
+LM9 OpenCode understøtter [Agent Client Protocol](https://agentclientprotocol.com) eller (ACP), så du kan bruge det direkte i kompatible editorer og IDE'er.
 
 :::tip
 For en liste over editorer og værktøjer, der understøtter ACP, tjek [ACP fremskridtsrapport](https://zed.dev/blog/acp-progress-report#available-now).
@@ -15,9 +15,9 @@ ACP er en åben protokol, der standardiserer kommunikation mellem kodeeditorer o
 
 ## Konfiguration
 
-For at bruge OpenCode via ACP, konfigurer din editor til at køre kommandoen `opencode acp`.
+For at bruge LM9 OpenCode via ACP, konfigurer din editor til at køre kommandoen `lm9-opencode acp`.
 
-Kommandoen starter OpenCode som en ACP-kompatibel underproces, der kommunikerer med din editor over JSON-RPC via stdio.
+Kommandoen starter LM9 OpenCode som en ACP-kompatibel underproces, der kommunikerer med din editor over JSON-RPC via stdio.
 
 Nedenfor er eksempler på populære editorer, der understøtter ACP.
 
@@ -25,16 +25,16 @@ Nedenfor er eksempler på populære editorer, der understøtter ACP.
 
 ### Zed
 
-Installer OpenCode fra [Zeds ACP-register](https://zed.dev/docs/ai/external-agents#registry) ved at køre `zed: acp registry` i kommandopaletten.
+Installer LM9 OpenCode fra [Zeds ACP-register](https://zed.dev/docs/ai/external-agents#registry) ved at køre `zed: acp registry` i kommandopaletten.
 
-Hvis du i stedet vil bruge en brugerdefineret OpenCode-eksekverbar fil, skal du føje den til din [Zed](https://zed.dev)-konfiguration (`~/.config/zed/settings.json`):
+Hvis du i stedet vil bruge en brugerdefineret LM9 OpenCode-eksekverbar fil, skal du føje den til din [Zed](https://zed.dev)-konfiguration (`~/.config/zed/settings.json`):
 
 ```json title="~/.config/zed/settings.json"
 {
   "agent_servers": {
-    "OpenCode": {
+    "LM9 OpenCode": {
       "type": "custom",
-      "command": "opencode",
+      "command": "lm9-opencode",
       "args": ["acp"]
     }
   }
@@ -54,9 +54,9 @@ Du kan også binde en tastaturgenvej ved at redigere din `keymap.json`:
         {
           "agent": {
             "custom": {
-              "name": "OpenCode",
+              "name": "LM9 OpenCode",
               "command": {
-                "command": "opencode",
+                "command": "lm9-opencode",
                 "args": ["acp"]
               }
             }
@@ -77,7 +77,7 @@ Tilføj til din [JetBrains IDE](https://www.jetbrains.com/) acp.json i henhold t
 ```json title="acp.json"
 {
   "agent_servers": {
-    "OpenCode": {
+    "LM9 OpenCode": {
       "command": "/absolute/path/bin/opencode",
       "args": ["acp"]
     }
@@ -85,7 +85,7 @@ Tilføj til din [JetBrains IDE](https://www.jetbrains.com/) acp.json i henhold t
 }
 ```
 
-For at åbne den skal du bruge den nye 'OpenCode'-agent i AI Chat-agentvælgeren.
+For at åbne den skal du bruge den nye 'LM9 OpenCode'-agent i AI Chat-agentvælgeren.
 
 ---
 
@@ -96,8 +96,8 @@ Føj til din [Avante.nvim](https://github.com/yetone/avante.nvim)-konfiguration:
 ```lua
 {
   acp_providers = {
-    ["opencode"] = {
-      command = "opencode",
+    ["lm9-opencode"] = {
+      command = "lm9-opencode",
       args = { "acp" }
     }
   }
@@ -109,11 +109,11 @@ Hvis du har brug for at videregive miljøvariabler:
 ```lua {6-8}
 {
   acp_providers = {
-    ["opencode"] = {
-      command = "opencode",
+    ["lm9-opencode"] = {
+      command = "lm9-opencode",
       args = { "acp" },
       env = {
-        OPENCODE_API_KEY = os.getenv("OPENCODE_API_KEY")
+        LM9_OPENCODE_API_KEY = os.getenv("LM9_OPENCODE_API_KEY")
       }
     }
   }
@@ -124,14 +124,14 @@ Hvis du har brug for at videregive miljøvariabler:
 
 ### CodeCompanion.nvim
 
-For at bruge OpenCode som en ACP-agent i [CodeCompanion.nvim](https://github.com/olimorris/codecompanion.nvim), skal du tilføje følgende til din Neovim-konfiguration:
+For at bruge LM9 OpenCode som en ACP-agent i [CodeCompanion.nvim](https://github.com/olimorris/codecompanion.nvim), skal du tilføje følgende til din Neovim-konfiguration:
 
 ```lua
 require("codecompanion").setup({
   interactions = {
     chat = {
       adapter = {
-        name = "opencode",
+        name = "lm9-opencode",
         model = "claude-sonnet-5-5",
       },
     },
@@ -139,13 +139,13 @@ require("codecompanion").setup({
 })
 ```
 
-Denne konfiguration sætter CodeCompanion til at bruge OpenCode som ACP-agent til chat.
+Denne konfiguration sætter CodeCompanion til at bruge LM9 OpenCode som ACP-agent til chat.
 
-Hvis du har brug for at sende miljøvariabler (som `OPENCODE_API_KEY`), henvises til [Konfiguration af adaptere: Miljøvariabler](https://codecompanion.olimorris.dev/getting-started#setting-an-api-key) i CodeCompanion.nvim-dokumentationen for alle detaljer.
+Hvis du har brug for at sende miljøvariabler (som `LM9_OPENCODE_API_KEY`), henvises til [Konfiguration af adaptere: Miljøvariabler](https://codecompanion.olimorris.dev/getting-started#setting-an-api-key) i CodeCompanion.nvim-dokumentationen for alle detaljer.
 
 ## Understøttelse
 
-OpenCode fungerer på samme måde via ACP som i terminalen. Alle funktioner understøtter:
+LM9 OpenCode fungerer på samme måde via ACP som i terminalen. Alle funktioner understøtter:
 
 :::note
 Nogle indbyggede slash-kommandoer som `/undo` og `/redo` er i øjeblikket ikke understøttet.
@@ -153,7 +153,7 @@ Nogle indbyggede slash-kommandoer som `/undo` og `/redo` er i øjeblikket ikke u
 
 - Indbyggede værktøjer (filoperationer, terminalkommandoer osv.)
 - Brugerdefinerede værktøjer og slash-kommandoer
-- MCP-servere konfigureret i din OpenCode-konfiguration
+- MCP-servere konfigureret i din LM9 OpenCode-konfiguration
 - Projektspecifikke regler fra `AGENTS.md`
 - Brugerdefinerede formatere og linters
 - Agenter og tilladelsessystem

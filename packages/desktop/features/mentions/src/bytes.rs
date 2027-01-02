@@ -8,8 +8,8 @@
 use std::collections::HashSet;
 use std::sync::Arc;
 
-use opencode_kit::model::SessionInfo;
-use opencode_kit::servers::ServerKey;
+use lm9_opencode_kit::model::SessionInfo;
+use lm9_opencode_kit::servers::ServerKey;
 
 use crate::{Mentions, Reference, ServerMentions, Skill, search};
 

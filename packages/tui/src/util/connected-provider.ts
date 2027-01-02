@@ -1,4 +1,4 @@
-import type { IntegrationInfo, ModelInfo, ProviderInfo } from "@opencode/client"
+import type { IntegrationInfo, ModelInfo, ProviderInfo } from "@lm9opencode/client"
 
 // Any healthy stored or detected non-MCP connection, or a listed provider with models beyond the keyless OpenCode
 // catalog, such as one declared only in config.
@@ -16,6 +16,6 @@ export function hasConnectedProvider(input: {
     return true
   const providers = new Set(input.providers.map((provider) => provider.id))
   return input.models.some(
-    (model) => model.providerID !== "opencode" && model.status !== "deprecated" && providers.has(model.providerID),
+    (model) => model.providerID !== "lm9-opencode" && model.status !== "deprecated" && providers.has(model.providerID),
   )
 }

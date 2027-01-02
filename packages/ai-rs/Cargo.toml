@@ -24,7 +24,7 @@ todo = "warn"
 undocumented_unsafe_blocks = "deny"
 
 [workspace.dependencies]
-opencode-ai = { path = "crates/opencode-ai" }
+lm9-opencode-ai = { path = "crates/lm9-opencode-ai" }
 
 base64 = "0.23"
 bytes = "1"

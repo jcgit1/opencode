@@ -11,13 +11,13 @@
 use std::hash::{DefaultHasher, Hash, Hasher};
 use std::sync::{Arc, Weak};
 
-use opencode_code_view::notes::Handoff;
-use opencode_feature_annotations::line_comments::{LineComments, Range, Spot, machine, saved, selection};
-use opencode_i18n::t;
-use opencode_kernel::AppEnv;
-use opencode_kit::model::{CommentOrigin, DiffSide, FileComment, PromptComment};
-use opencode_kit::servers::ServerKey;
-use opencode_ui::popover::{self, MENU};
+use lm9_opencode_code_view::notes::Handoff;
+use lm9_opencode_feature_annotations::line_comments::{LineComments, Range, Spot, machine, saved, selection};
+use lm9_opencode_i18n::t;
+use lm9_opencode_kernel::AppEnv;
+use lm9_opencode_kit::model::{CommentOrigin, DiffSide, FileComment, PromptComment};
+use lm9_opencode_kit::servers::ServerKey;
+use lm9_opencode_ui::popover::{self, MENU};
 use rune::lazy::{LazyError, LazyView};
 use rune::split::{SplitError, SplitSlot};
 use rune::{Align, Cx, El, Key, KeyEvent, Tracked, Transition, Tx, Waker, col, el, row, text};

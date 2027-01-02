@@ -1,9 +1,9 @@
 ---
 title: "الترحيل من V1"
-description: "رقِّ من OpenCode 1 إلى OpenCode 2، الذي يحمل تغييرات كاسرة في الملحقات وواجهة الخادم وإعدادات عميل الطرفية."
+description: "رقِّ من LM9 OpenCode 1 إلى LM9 OpenCode 2، الذي يحمل تغييرات كاسرة في الملحقات وواجهة الخادم وإعدادات عميل الطرفية."
 ---
 
-يستخدم OpenCode 1 وOpenCode 2 أمر `opencode` نفسه، ولم يبقَ تثبيتهما جنبًا إلى جنب افتراضيًا. فأزل
+يستخدم LM9 OpenCode 1 وOpenCode 2 أمر `lm9-opencode` نفسه، ولم يبقَ تثبيتهما جنبًا إلى جنب افتراضيًا. فأزل
 تثبيت V1 المُدار بمدير حزم قبل تثبيت V2؛ فمثبّت curl في V2 يستبدل ملف V1 التنفيذي.
 
 ## التغييرات الكاسرة
@@ -52,14 +52,14 @@ V1 إلى ملفات بعد تحويلها إلى أشكال V2 الأصلية �
 يقرأ V2 إعدادات النظام والعالم والمشروع القائمة من المواقع نفسها التي يقرأها V1:
 
 ```text
-/Library/Application Support/opencode/opencode.json(c)
-/etc/opencode/opencode.json(c)
-%ProgramData%\opencode\opencode.json(c)
-/Library/Managed Preferences/<user>/ai.opencode.managed.plist
-/Library/Managed Preferences/ai.opencode.managed.plist
-~/.config/opencode/opencode.json(c)
-<project>/opencode.json(c)
-<project>/.opencode/opencode.json(c)
+/Library/Application Support/lm9-opencode/lm9-opencode.json(c)
+/etc/lm9-opencode/lm9-opencode.json(c)
+%ProgramData%\lm9-opencode\lm9-opencode.json(c)
+/Library/Managed Preferences/<user>/ai.lm9opencode.managed.plist
+/Library/Managed Preferences/ai.lm9opencode.managed.plist
+~/.config/lm9-opencode/lm9-opencode.json(c)
+<project>/lm9-opencode.json(c)
+<project>/.opencode/lm9-opencode.json(c)
 ```
 
 ويطبّع V2 الحقول المدعومة من V1 والحقول الأصلية في V2 في الذاكرة دون إعادة كتابة ملف
@@ -72,23 +72,23 @@ V1 إلى ملفات بعد تحويلها إلى أشكال V2 الأصلية �
 مزوّدين أو خوادم MCP أو وكلاء أو ملحقات، فعبّر عن القيود التي يفرضها المسؤول بـ`policies` لا
 بإعدادات عادية مثل `permissions`.
 
-### مطالبة OpenCode بالترحيل
+### مطالبة LM9 OpenCode بالترحيل
 
 تبقى صيغة إعداد V1 مدعومة. أما صيغة V2 الأصلية فاختيارية وتجعل عدة إعدادات أوضح
 وأيسر.
 
-ومسار الترحيل المُستحسن أن تطلب من OpenCode تحديث الإعداد لك:
+ومسار الترحيل المُستحسن أن تطلب من LM9 OpenCode تحديث الإعداد لك:
 
 ```text
-Migrate my OpenCode configuration, including file-based definitions, from the V1 format to the native V2 format.
+Migrate my LM9 OpenCode configuration, including file-based definitions, from the V1 format to the native V2 format.
 Preserve its behavior and all unrelated settings.
 ```
 
-ويستطيع OpenCode فحص الملف كاملًا وتطبيق التغييرات ذات الصلة أدناه وتجنب إعادة كتابة إعدادات لا تحتاج إلى
+ويستطيع LM9 OpenCode فحص الملف كاملًا وتطبيق التغييرات ذات الصلة أدناه وتجنب إعادة كتابة إعدادات لا تحتاج إلى
 تغيير. ولا يلزم أن يتم التحويل دفعة واحدة: فقد تتعايش الحقول المدعومة من V1 والحقول الأصلية في V2 في الأعلى.
 وعندما تضبط الصيغتان القيمة الأساسية نفسها، تفوز قيمة V2 الأصلية الصالحة بغض النظر عن ترتيب مفاتيح JSON.
 
-والخلط المتداخل محدود عمدًا. فيتعرّف OpenCode على أعضاء V1 وV2 المختلطين داخل `mcp` و`compaction` و
+والخلط المتداخل محدود عمدًا. فيتعرّف LM9 OpenCode على أعضاء V1 وV2 المختلطين داخل `mcp` و`compaction` و
 `experimental`، لكنه لا يستنتج الصيغ تكراريًا داخل الوكلاء أو المزوّدين أو الأوامر أو النماذج المنفردة. فأبقِ
 كل إدخال من تلك الإدخالات المتداخلة بصيغة واحدة بالكامل. وتبقى صيغة V1 المدعومة صامتة وحدها؛ أما القيم المشوّهة
 والحقول القديمة غير المدعومة وقيم V1/V2 المتعارضة فتصدر تحذيرات بينما تواصل الإعدادات الصالحة الأخرى التحميل.
@@ -183,10 +183,10 @@ Preserve its behavior and all unrelated settings.
 في V1 هناك. فاضبطها على صيغة للنموذج بدلًا من ذلك. ولا يطبّق DeepSeek `temperature` إلا مع إيقاف التفكير، لذا
 توقف هذه الصيغة التفكير أيضًا:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "providers": {
-    "opencode": {
+    "lm9-opencode": {
       "models": {
         "deepseek-v4.1-flash": {
           "variants": [{ "id": "review", "body": { "thinking": { "type": "disabled" }, "temperature": 0.2 } }],
@@ -464,14 +464,14 @@ LSP. فاستبدل سير العمل الذي يعتمد على تلك القد
 - `small_model` يصبح اختيار `model` للوكيل المدمج `title`. وينبغي لإعداد V2 الأصلي أن يستخدم
   `agents.title.model` بدلًا من ذلك.
 
-ويمكنك إبقاء هذه الحقول بصيغة V1. ويطبّعها OpenCode دون تحذير.
+ويمكنك إبقاء هذه الحقول بصيغة V1. ويطبّعها LM9 OpenCode دون تحذير.
 
 ### حقول مقبولة لكن غير مدعومة
 
 قبل مخطط V1 أيضًا حقولًا ليس لها سلوك مدعوم في V2. ويتجاهل V2 هذه القيم ويصدر تحذيرًا حتى
 لا تُفهم خطأً على أنها إعداد نشط:
 
-- `logLevel`: استخدم `OPENCODE_LOG_LEVEL` عند بدء OpenCode.
+- `logLevel`: استخدم `LM9_OPENCODE_LOG_LEVEL` عند بدء LM9 OpenCode.
 - `server`: استخدم خدمة V2 وخيارات الخادم الصريحة؛ فـAPI الخادم تغيير كاسر مقصود.
 - `subagent_depth` في الأعلى: استخدم `experimental.subagent_depth` بدلًا منه.
 - `compaction.tail_turns` و`compaction.prune`: يستخدم V2 `compaction.keep.tokens` والضغط القائم على نقاط التحقق بدلًا منهما.
@@ -550,12 +550,12 @@ subagent: true
 
 ### ملفات التعليمات
 
-تبقى ملفات `AGENTS.md` القائمة في مكانها. ويكتشف V2 الملف العام `~/.config/opencode/AGENTS.md` وملفات `AGENTS.md`
+تبقى ملفات `AGENTS.md` القائمة في مكانها. ويكتشف V2 الملف العام `~/.config/lm9-opencode/AGENTS.md` وملفات `AGENTS.md`
 المحيطة من المجلد الحالي حتى المجلد الرئيسي. ولمشاريع خارج المجلد الرئيسي، يتوقف الاكتشاف عند جذر المشروع.
 
 ويحتفظ V2 ببديل `CLAUDE.md` من V1: فالمجلد الذي بلا `AGENTS.md` يستخدم `CLAUDE.md` فيه، و`~/.claude/CLAUDE.md`
-ينوب عن `AGENTS.md` العام المفقود. ويتخطى `OPENCODE_DISABLE_CLAUDE_CODE` كل `CLAUDE.md`، وكذلك
-`OPENCODE_DISABLE_CLAUDE_CODE_PROMPT`، الذي كان في V1 يتخطى `~/.claude/CLAUDE.md` وحده. وخلافًا لـV1، الذي كان يتوقف عند
+ينوب عن `AGENTS.md` العام المفقود. ويتخطى `LM9_OPENCODE_DISABLE_CLAUDE_CODE` كل `CLAUDE.md`، وكذلك
+`LM9_OPENCODE_DISABLE_CLAUDE_CODE_PROMPT`، الذي كان في V1 يتخطى `~/.claude/CLAUDE.md` وحده. وخلافًا لـV1، الذي كان يتوقف عند
 أول اسم ملف يجده في أي مستوى أعلى، يختار V2 لكل مجلد، فلا يخفي `AGENTS.md` في الجذر بعد الآن
 `CLAUDE.md` متداخلًا. راجع [التعليمات](/instructions).
 
@@ -564,7 +564,7 @@ subagent: true
 يستبدل V2 ملفات `tui.json(c)` المتعددة الطبقات في V1 بملف إعدادات عام واحد لعميل الطرفية:
 
 ```text
-~/.config/opencode/cli.json
+~/.config/lm9-opencode/cli.json
 ```
 
 يملك عميل الطرفية هذا الملف؛ ولا تحمّله الخدمة الخلفية. وعند غياب `cli.json`، يرحّل أول تشغيل
@@ -572,7 +572,7 @@ subagent: true
 دون تغيير. ولا يُرحَّل إعداد العميل المحلي في المشروع لأن إعداد عميل V2 عام. راجع
 [إعدادات CLI](/cli/config) لمرجع إعدادات العميل الحالية.
 
-بعد إنشاء `cli.json`، يتجاهل OpenCode أي تعديلات على `tui.json`. راجع [ملف `tui.json` القديم](/cli/config#legacy-tuijson).
+بعد إنشاء `cli.json`، يتجاهل LM9 OpenCode أي تعديلات على `tui.json`. راجع [ملف `tui.json` القديم](/cli/config#legacy-tuijson).
 
 ## الملحقات
 
@@ -581,13 +581,13 @@ subagent: true
 ```jsonc
 // V1
 {
-  "plugin": ["opencode-example-plugin", ["./plugin/local.ts", { "enabled": true }]]
+  "plugin": ["lm9-opencode-example-plugin", ["./plugin/local.ts", { "enabled": true }]]
 }
 
 // V2
 {
   "plugins": [
-    "opencode-example-plugin",
+    "lm9-opencode-example-plugin",
     {
       "package": "./plugin/local",
       "options": { "enabled": true }
@@ -608,25 +608,25 @@ subagent: true
 
 ## واجهة الخادم والعملاء
 
-يحمل OpenCode 2 واجهة خادم منقّحة وأيسر، ومجموعة عملاء جديدة. والتكاملات التي تستدعي واجهة خادم V1
+يحمل LM9 OpenCode 2 واجهة خادم منقّحة وأيسر، ومجموعة عملاء جديدة. والتكاملات التي تستدعي واجهة خادم V1
 يجب أن تُرحَّل إلى واجهة V2.
 
-استخدم حزمة `@opencode/client` للوصول إلى واجهة V2 المنشورة. راجع [مرجع API](/build/api) المولّد
+استخدم حزمة `@lm9opencode/client` للوصول إلى واجهة V2 المنشورة. راجع [مرجع API](/build/api) المولّد
 لنقاط نهايته وأنواع طلباته واستجاباته.
 
 ### مصادقة الخادم
 
 لا تزال خوادم V2 تستخدم مصادقة HTTP Basic، مع هذه التغييرات:
 
-- `OPENCODE_PASSWORD` يضبط كلمة المرور. ولا يزال `OPENCODE_SERVER_PASSWORD` يعمل.
-- `OPENCODE_SERVER_USERNAME` لم يعد مدعومًا. واسم المستخدم دائمًا `opencode`.
+- `LM9_OPENCODE_PASSWORD` يضبط كلمة المرور. ولا يزال `LM9_OPENCODE_SERVER_PASSWORD` يعمل.
+- `LM9_OPENCODE_SERVER_USERNAME` لم يعد مدعومًا. واسم المستخدم دائمًا `lm9-opencode`.
 
 ```bash
 # V1
-OPENCODE_SERVER_USERNAME=alice OPENCODE_SERVER_PASSWORD=secret opencode serve
+LM9_OPENCODE_SERVER_USERNAME=alice LM9_OPENCODE_SERVER_PASSWORD=secret lm9-opencode serve
 
 # V2
-OPENCODE_PASSWORD=secret opencode serve
+LM9_OPENCODE_PASSWORD=secret lm9-opencode serve
 ```
 
 راجع [الويب](/cli/web#authentication).

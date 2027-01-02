@@ -44,7 +44,7 @@
   vulkan-loader,
   wayland,
   zstd,
-  opencode,
+  lm9-opencode,
   rev ? "dirty",
   desktopHashes ?
     (lib.pipe ./hashes.json [
@@ -382,8 +382,8 @@ let
   ];
 in
 rustPlatform.buildRustPackage (finalAttrs: {
-  pname = "opencode-desktop";
-  inherit (opencode) version;
+  pname = "lm9-opencode-desktop";
+  inherit (lm9-opencode) version;
 
   src = lib.cleanSource ../packages/desktop;
 
@@ -394,7 +394,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoBuildFlags = [
     "-p"
-    "opencode-desktop"
+    "lm9-opencode-desktop"
   ];
 
   # packages/desktop has no unit/integration tests by repo policy.
@@ -423,8 +423,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   desktopItems = lib.optional stdenv.hostPlatform.isLinux (makeDesktopItem {
     name = "ai.opencode.desktop";
-    desktopName = "OpenCode";
-    exec = "opencode-desktop %u";
+    desktopName = "LM9 OpenCode";
+    exec = "lm9-opencode-desktop %u";
     icon = "ai.opencode.desktop";
     startupWMClass = "ai.opencode.desktop";
     categories = [ "Development" ];
@@ -432,17 +432,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
   });
 
   env = {
-    OPENCODE_RUNE_VERSION = finalAttrs.version;
-    OPENCODE_RUNE_BUILD_CHANNEL = "stable";
+    LM9_OPENCODE_RUNE_VERSION = finalAttrs.version;
+    LM9_OPENCODE_RUNE_BUILD_CHANNEL = "stable";
     # Match the bundled CLI's prod channel without moving existing service config or TUI state.
-    OPENCODE_RUNE_SERVICE_FILE = "service-prod.json";
+    LM9_OPENCODE_RUNE_SERVICE_FILE = "service-prod.json";
     # Use thin LTO + 16 CGUs so local Nix builds don't require fat-LTO's ~10+ GB single-rustc RAM.
     CARGO_PROFILE_RELEASE_LTO = "thin";
     CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "16";
     ZIG = "${zigToolchain}/zig";
   }
   // lib.optionalAttrs (rev != "dirty") {
-    OPENCODE_RUNE_COMMIT = rev;
+    LM9_OPENCODE_RUNE_COMMIT = rev;
   };
 
   postPatch = ''
@@ -496,11 +496,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
         "$out/share/icons/hicolor/512x512/apps/ai.opencode.desktop.png"
 
       # Bundled CLI discovered by apps/desktop/src/workspace/servers/sidecar/cli.rs (`find_bundled_cli`).
-      install -Dm755 ${lib.getExe opencode} "$out/share/opencode/opencode-cli"
+      install -Dm755 ${lib.getExe lm9-opencode} "$out/share/opencode/opencode-cli"
       printf '%s\n' "${opencode.version}" > "$out/share/opencode/opencode-cli.version"
 
       # Externalized non-English locales emitted by crates/opencode-i18n/build.rs when
-      # OPENCODE_RUNE_BUILD_CHANNEL is non-local; bundle.rs resolves <prefix>/share/<exe_name>/i18n
+      # LM9_OPENCODE_RUNE_BUILD_CHANNEL is non-local; bundle.rs resolves <prefix>/share/<exe_name>/i18n
       # against the unwrapped $out/bin/opencode-desktop binary.
       i18n_src="target/${stdenv.hostPlatform.rust.cargoShortTarget}/$cargoBuildType/i18n"
       if [[ ! -d "$i18n_src" ]]; then
@@ -536,13 +536,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
       install -Dm644 THIRD_PARTY_NOTICES.md "$out/share/doc/opencode-desktop/THIRD_PARTY_NOTICES.md"
     ''
     + lib.optionalString stdenv.hostPlatform.isDarwin ''
-      app="$out/Applications/OpenCode.app/Contents"
+      app="$out/Applications/LM9 OpenCode.app/Contents"
       mkdir -p "$app/MacOS" "$app/Resources"
       mv "$out/bin/opencode-desktop" "$app/MacOS/opencode-desktop"
       makeWrapper "$app/MacOS/opencode-desktop" "$out/bin/opencode-desktop"
 
       install -Dm644 apps/desktop/assets/icon-prod/icon.icns "$app/Resources/icon.icns"
-      install -Dm755 ${lib.getExe opencode} "$app/Resources/opencode-cli"
+      install -Dm755 ${lib.getExe lm9-opencode} "$app/Resources/opencode-cli"
       printf '%s\n' "${opencode.version}" > "$app/Resources/opencode-cli.version"
       install -Dm644 LICENSE "$app/Resources/LICENSE"
       install -Dm644 THIRD_PARTY_NOTICES.md "$app/Resources/THIRD_PARTY_NOTICES.md"
@@ -551,10 +551,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
       <?xml version="1.0" encoding="UTF-8"?>
       <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
       <plist version="1.0"><dict>
-        <key>CFBundleName</key><string>OpenCode</string>
-        <key>CFBundleDisplayName</key><string>OpenCode</string>
+        <key>CFBundleName</key><string>LM9 OpenCode</string>
+        <key>CFBundleDisplayName</key><string>LM9 OpenCode</string>
         <key>CFBundleIdentifier</key><string>ai.opencode.desktop.nix</string>
-        <key>CFBundleExecutable</key><string>opencode-desktop</string>
+        <key>CFBundleExecutable</key><string>lm9-opencode-desktop</string>
         <key>CFBundleIconFile</key><string>icon</string>
         <key>CFBundlePackageType</key><string>APPL</string>
         <key>CFBundleShortVersionString</key><string>${finalAttrs.version}</string>
@@ -565,10 +565,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
         <key>LSApplicationCategoryType</key><string>public.app-category.developer-tools</string>
         <key>CFBundleURLTypes</key><array><dict>
           <key>CFBundleURLName</key><string>ai.opencode.desktop</string>
-          <key>CFBundleURLSchemes</key><array><string>opencode</string></array>
+          <key>CFBundleURLSchemes</key><array><string>lm9-opencode</string></array>
         </dict></array>
-        <key>NSLocalNetworkUsageDescription</key><string>OpenCode connects to devices on your local network for SSH servers you add, commands you run in its terminals, and sites you open in the browser pane.</string>
-        <key>NSMicrophoneUsageDescription</key><string>OpenCode uses the microphone when you dictate prompts or join voice sessions.</string>
+        <key>NSLocalNetworkUsageDescription</key><string>LM9 OpenCode connects to devices on your local network for SSH servers you add, commands you run in its terminals, and sites you open in the browser pane.</string>
+        <key>NSMicrophoneUsageDescription</key><string>LM9 OpenCode uses the microphone when you dictate prompts or join voice sessions.</string>
       </dict></plist>
       EOF
     '';
@@ -589,14 +589,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   meta = {
-    description = "OpenCode Desktop App";
+    description = "LM9 OpenCode Desktop App";
     longDescription = ''
-      Native Rust/Rune OpenCode Desktop application with bundled OpenCode CLI sidecar and
+      Native Rust/Rune LM9 OpenCode Desktop application with bundled LM9 OpenCode CLI sidecar and
       embedded Ghostty VT terminal. On stock NixOS, the optional runtime-downloaded Chromium/CEF
       browser pane and Office preview engines require `programs.nix-ld.enable = true` with
       `programs.nix-ld.libraries = pkgs.opencode-desktop.passthru.nixLdLibraries`.
     '';
-    mainProgram = "opencode-desktop";
+    mainProgram = "lm9-opencode-desktop";
     inherit (opencode.meta) homepage license platforms;
   };
 })

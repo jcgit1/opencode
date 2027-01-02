@@ -1,10 +1,10 @@
 ---
 title: "Przegląd SDK"
-description: "Osadź OpenCode w swojej aplikacji przez @opencode/sdk, który udostępnia API w pamięci bez nasłuchu HTTP."
+description: "Osadź LM9 OpenCode w swojej aplikacji przez @lm9opencode/sdk, który udostępnia API w pamięci bez nasłuchu HTTP."
 ---
 
-`@opencode/sdk` osadza OpenCode bezpośrednio w Twojej aplikacji. W przeciwieństwie do
-[klienta sieciowego](/build/client) składa serwer OpenCode i kieruje wywołania API przez jego router HTTP w pamięci.
+`@lm9opencode/sdk` osadza LM9 OpenCode bezpośrednio w Twojej aplikacji. W przeciwieństwie do
+[klienta sieciowego](/build/client) składa serwer LM9 OpenCode i kieruje wywołania API przez jego router HTTP w pamięci.
 Nie otwiera nasłuchu HTTP, a wywołania między klientem a serwerem nie przechodzą przez sieć.
 
 W przypadku Cloudflare Durable Objects zobacz [przewodnik po Cloudflare](/build/sdk/cloudflare).
@@ -12,18 +12,18 @@ W przypadku Cloudflare Durable Objects zobacz [przewodnik po Cloudflare](/build/
 Zainstaluj SDK:
 
 ```sh
-bun add @opencode/sdk
+bun add @lm9opencode/sdk
 ```
 
 ## Tworzenie hosta
 
-`OpenCode.create()` zwraca host, za którego cykl życia odpowiada kod wywołujący. Użyj `await using`, aby zwolnić jego
+`LM9 OpenCode.create()` zwraca host, za którego cykl życia odpowiada kod wywołujący. Użyj `await using`, aby zwolnić jego
 router, usługi Location, fibry i rejestracje pluginów związane z jego zakresem:
 
 ```ts
-import { OpenCode } from "@opencode/sdk"
+import { LM9 OpenCode } from "@lm9opencode/sdk"
 
-await using opencode = await OpenCode.create()
+await using lm9-opencode = await LM9 OpenCode.create()
 const session = await opencode.sessions.create({
   location: { directory: "/workspace" },
 })
@@ -37,7 +37,7 @@ await opencode.sessions.prompt({
 Wywołaj jawnie `await opencode.close()`, gdy jawne zarządzanie zasobami nie jest dostępne.
 
 Osadzony host używa tych samych wartości Promise, deklarowanych błędów, opcji żądań i strumieni `AsyncIterable` co
-`@opencode/client`. Udostępnia pełny wygenerowany klient i dodaje wygodne aliasy `sessions` i `events` dla grup sesji
+`@lm9opencode/client`. Udostępnia pełny wygenerowany klient i dodaje wygodne aliasy `sessions` i `events` dla grup sesji
 i zdarzeń.
 
 ## Worktree
@@ -68,12 +68,12 @@ Przekaż `AbortSignal` przez wygenerowane opcje żądania albo opuść iterację
 
 ## Dostosowywanie
 
-Dostosuj instancję OpenCode, rejestrując pluginy. Przekaż pluginy do `OpenCode.create()`, aby dostosować agentów,
+Dostosuj instancję LM9 OpenCode, rejestrując pluginy. Przekaż pluginy do `LM9 OpenCode.create()`, aby dostosować agentów,
 modele, narzędzia i inne zachowania przy starcie osadzonego hosta:
 
 ```ts
-import { Plugin } from "@opencode/plugin"
-import { OpenCode } from "@opencode/sdk"
+import { Plugin } from "@lm9opencode/plugin"
+import { LM9 OpenCode } from "@lm9opencode/sdk"
 
 const plugin = Plugin.define({
   id: "customize-agent",
@@ -86,7 +86,7 @@ const plugin = Plugin.define({
   },
 })
 
-await using opencode = await OpenCode.create({ plugins: [plugin] })
+await using lm9-opencode = await LM9 OpenCode.create({ plugins: [plugin] })
 ```
 
 Wywołaj `await opencode.plugin(plugin)`, aby zarejestrować kolejny plugin po starcie.

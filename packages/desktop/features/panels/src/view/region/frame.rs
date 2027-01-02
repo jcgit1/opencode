@@ -3,7 +3,7 @@
 use std::hash::{DefaultHasher, Hash, Hasher};
 use std::rc::Rc;
 
-use opencode_ui::palette::{Elevate as _, Pal};
+use lm9_opencode_ui::palette::{Elevate as _, Pal};
 use rune::{Anim, El, col, el};
 
 use super::super::{SIDE_SPRING, toggle_in_strip, toggle_in_strip_when_open};
@@ -145,9 +145,9 @@ pub(super) fn prepare_side_frame(
 pub(super) fn side_region_outer_base() -> El {
     el().key("side-region")
         .role("complementary")
-        .label_static(opencode_i18n::t!("rune.settings.timeline.row.fileLinks.sidePanel"))
+        .label_static(lm9_opencode_i18n::t!("rune.settings.timeline.row.fileLinks.sidePanel"))
         .h_full()
-        .motion(if opencode_ui::style::settled_software() {
+        .motion(if lm9_opencode_ui::style::settled_software() {
             rune::Spring::NONE
         } else {
             SIDE_SPRING
@@ -165,7 +165,7 @@ pub(super) fn side_card_base(p: &Pal, col_open: bool) -> El {
     card_frame(p)
         .key("side-panel")
         .role("region")
-        .label_static(opencode_i18n::t!("session.panel.reviewAndFiles"))
+        .label_static(lm9_opencode_i18n::t!("session.panel.reviewAndFiles"))
         // No ring, as `#review-panel` (`tabIndex={-1}`, `outline-none`, `side-region.tsx:105-109`).
         .focusable(col_open)
         .tab_index(-1)
@@ -395,8 +395,8 @@ pub(super) fn prepare_open_side_body<'a>(
     (
         (p.theme, p.generation, p.dark),
         (
-            opencode_i18n::locale().id(),
-            opencode_ui::keymap::overrides::version(),
+            lm9_opencode_i18n::locale().id(),
+            lm9_opencode_ui::keymap::overrides::version(),
             pose_scroll,
             rune_kit::syntax::web_ready_generation(),
             rune_kit::mermaid::web_ready_generation(),
@@ -415,7 +415,7 @@ pub(super) fn prepare_open_side_body<'a>(
         (host.panel_tabs_stamp(), pose_chrome, reg_stamp, host.panel_header_window_drag()),
         host.plugin_surfaces_version(),
         host.plugin_tooltip_version(),
-        (composer_dims_strip, opencode_ui::style::a11y_active(), prep.effective.expanded),
+        (composer_dims_strip, lm9_opencode_ui::style::a11y_active(), prep.effective.expanded),
         side.reveals_from_end(),
     )
         .hash(&mut h);
@@ -520,7 +520,7 @@ pub(super) fn finish_side_region(
     // if a commit starts a layout spring on either (such as the clip's trailing inset changing at
     // slide start), every later live width step would retarget that spring and leave the trailing
     // edge lagging behind the slot, showing a gap that closes only after the slide settles.
-    let reduced = host.reduced_motion() || opencode_ui::style::settled_software();
+    let reduced = host.reduced_motion() || lm9_opencode_ui::style::settled_software();
     let col_area = el()
         .key("side-column-area")
         .w_full()
@@ -545,7 +545,7 @@ pub(super) fn finish_side_region(
     let col_area = if shown && !reduced {
         col_area.opacity(1.0)
     } else {
-        col_area.opacity(if shown { 1.0 } else { 0.0 }).opacity_motion(opencode_ui::style::INSTANT)
+        col_area.opacity(if shown { 1.0 } else { 0.0 }).opacity_motion(lm9_opencode_ui::style::INSTANT)
     };
     let mut bottom_spacer =
         el().key("side-bottom-spacer")

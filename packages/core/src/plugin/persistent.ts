@@ -1,6 +1,6 @@
-import { Message } from "@opencode/ai/effect"
-import { define } from "@opencode/plugin/effect/plugin"
-import type { SessionRequest } from "@opencode/plugin/effect/session"
+import { Message } from "@lm9opencode/ai/effect"
+import { define } from "@lm9opencode/plugin/effect/plugin"
+import type { SessionRequest } from "@lm9opencode/plugin/effect/session"
 import { Clock, Effect, Option, Schema, Stream } from "effect"
 import { Model } from "../model.js"
 import { Provider } from "../provider.js"
@@ -39,7 +39,7 @@ const decodeReminder = Schema.decodeUnknownOption(PersistentReminder)
 const utc = (at: number) => `${new Date(at).toISOString().slice(0, 19).replace("T", " ")} UTC`
 
 export const PersistentPlugin = define({
-  id: "opencode.provider.openai.persistent-reminders",
+  id: "lm9-opencode.provider.openai.persistent-reminders",
   effect: Effect.fn(function* (ctx) {
     // Older catalogs predate API-specific effort support. Keep the original OpenAI picker until they refresh.
     yield* ctx.model.transform((models) => {

@@ -1,4 +1,4 @@
-# Builds OpenCode (Rune) as it ships: `cargo build --release` (fat LTO and one codegen unit, from
+# Builds LM9 OpenCode (Rune) as it ships: `cargo build --release` (fat LTO and one codegen unit, from
 # Cargo.toml's release profile) with the profile-guided optimisation profile of the target,
 # `apps/desktop/pgo/<target>.profdata`, when there is one. package.ps1 builds the app through this,
 # and so should any release build that times the app: without the profile it's 14-22 % slower per
@@ -9,15 +9,15 @@
 #        [-PgoProfile <path>] [-PgoStamp <path>] [-PgoRawDir <dir>]
 #
 # PGO resolves to one explicit mode: `instrument`, `use`, or `off`.
-#   - `off`: `-NoPgo`, `OPENCODE_NO_PGO=1`, `OPENCODE_RUNE_PGO_USE=0`, a pull request branch
+#   - `off`: `-NoPgo`, `LM9_OPENCODE_NO_PGO=1`, `LM9_OPENCODE_RUNE_PGO_USE=0`, a pull request branch
 #     matching `no-profile`, or a target with no `.profdata`. Skips both the stale check and
 #     `-Cprofile-use` while keeping every other build flag identical for clean A/B comparisons.
-#   - `instrument`: `-Instrument`, `OPENCODE_RUNE_PGO_GENERATE=1`, or a pull request branch
+#   - `instrument`: `-Instrument`, `LM9_OPENCODE_RUNE_PGO_GENERATE=1`, or a pull request branch
 #     matching `^pgo-train/` (for targets that carry a profile). Builds with `-Cprofile-generate`
 #     for a training run; never distribute or install it.
 #   - `use`: default when a `.profdata` exists for the target, or when `-PgoProfile` /
-#     `OPENCODE_RUNE_PGO_PROFILE` points at a local candidate `.profdata` (paired with `-PgoStamp`
-#     / `OPENCODE_RUNE_PGO_STAMP`, or `<profile>.txt` beside it) so old/new/off compare on one
+#     `LM9_OPENCODE_RUNE_PGO_PROFILE` points at a local candidate `.profdata` (paired with `-PgoStamp`
+#     / `LM9_OPENCODE_RUNE_PGO_STAMP`, or `<profile>.txt` beside it) so old/new/off compare on one
 #     unchanged source tree.
 #
 # Orphan guard (Rune pin identity): before printing the final mode or adding compiler flags, an
@@ -25,15 +25,15 @@
 # `anomalyco/rune` pin in Cargo.lock. On a confirmed mismatch or unverifiable identity (missing or
 # malformed stamp/lockfile, or multiple lock pins), this warns with both revisions and automatically
 # falls back to `off` (omitting both `-Cprofile-use` and `-Cllvm-args=-no-pgo-warn-mismatch`)
-# instead of shipping an orphaned profile. Pass -StaleProfileOk (or OPENCODE_RUNE_STALE_PROFILE_OK=1,
-# which reaches it through package.ps1) or an explicit -PgoProfile / OPENCODE_RUNE_PGO_PROFILE
+# instead of shipping an orphaned profile. Pass -StaleProfileOk (or LM9_OPENCODE_RUNE_STALE_PROFILE_OK=1,
+# which reaches it through package.ps1) or an explicit -PgoProfile / LM9_OPENCODE_RUNE_PGO_PROFILE
 # candidate to force use (for example, the `old` A/B baseline). A stamp-only override (-PgoStamp /
-# OPENCODE_RUNE_PGO_STAMP) does not bypass the orphan guard.
+# LM9_OPENCODE_RUNE_PGO_STAMP) does not bypass the orphan guard.
 #
 # Commit age is checked separately when the Rune pin matches: a profile 20 or more app commits older
 # than the code (or one whose training commit isn't an ancestor in this clone's history) warns in
-# release CI (GITHUB_ACTIONS=true with OPENCODE_RUNE_BUILD_CHANNEL set) while keeping `mode=use`,
-# and refuses outside release CI unless -StaleProfileOk (OPENCODE_RUNE_STALE_PROFILE_OK=1) or an
+# release CI (GITHUB_ACTIONS=true with LM9_OPENCODE_RUNE_BUILD_CHANNEL set) while keeping `mode=use`,
+# and refuses outside release CI unless -StaleProfileOk (LM9_OPENCODE_RUNE_STALE_PROFILE_OK=1) or an
 # explicit -PgoProfile is passed.
 #
 # -Cargo runs cargo another way, such as a build throttle ("pwsh tools/cargo.ps1"). The profile
@@ -45,22 +45,22 @@
 #
 # Extra flags never change a cargo profile setting: cargo hashes the profile (lto, codegen units,
 # debug info) into every symbol's name, and RUSTFLAGS are not in that hash.
-#   - `symbols` branch (or OPENCODE_RUNE_SYMBOLS=1): line tables and a PDB beside the binary, with
+#   - `symbols` branch (or LM9_OPENCODE_RUNE_SYMBOLS=1): line tables and a PDB beside the binary, with
 #     the resolved PGO mode unchanged.
-#   - `OPENCODE_RUNE_SHARE_GENERICS=0`: disable `-Zshare-generics=yes` (normally enabled on
+#   - `LM9_OPENCODE_RUNE_SHARE_GENERICS=0`: disable `-Zshare-generics=yes` (normally enabled on
 #     non-fat-LTO, non-incremental units via `apps/desktop/scripts/rustc-share-generics.rs`
 #     when none of `RUSTC_WRAPPER`, `CARGO_BUILD_RUSTC_WRAPPER`, `RUSTC_WORKSPACE_WRAPPER`,
 #     or `CARGO_BUILD_RUSTC_WORKSPACE_WRAPPER` is set).
-#   - `OPENCODE_RUNE_REMAP_PATHS=0`: disable `--remap-path-prefix` for workspace and Cargo home
-#     prefixes (also skipped when `OPENCODE_RUNE_SYMBOLS=1`, a `symbols` branch,
-#     `OPENCODE_RUNE_KEEP_SYMBOLS=1`, debuginfo/debug-assertions, or an existing
+#   - `LM9_OPENCODE_RUNE_REMAP_PATHS=0`: disable `--remap-path-prefix` for workspace and Cargo home
+#     prefixes (also skipped when `LM9_OPENCODE_RUNE_SYMBOLS=1`, a `symbols` branch,
+#     `LM9_OPENCODE_RUNE_KEEP_SYMBOLS=1`, debuginfo/debug-assertions, or an existing
 #     `--remap-path-prefix` is active). Appended to whichever of `CARGO_ENCODED_RUSTFLAGS`,
 #     `RUSTFLAGS`, or `CARGO_TARGET_<TRIPLE>_RUSTFLAGS` is active so `.cargo/config.toml`'s
 #     `[target.'cfg(...)']` hybrid CRT flags stay intact when neither global var is set.
 param(
     [string] $Target = '',
     [string] $Cargo = 'cargo',
-    [string] $Package = 'opencode-desktop',
+    [string] $Package = 'lm9-opencode-desktop',
     [string] $Features = '',
     [ValidateSet('release', 'release-thin', 'release-quick')] [string] $Profile = 'release',
     [switch] $StaleProfileOk,
@@ -77,22 +77,22 @@ if ($LASTEXITCODE -ne 0) { throw 'rustc -vV failed' }
 $hostTriple = (($rustcVersion | Select-String '^host: ').Line -replace '^host: ', '').Trim()
 $triple = if ($Target) { $Target } else { $hostTriple }
 
-$profileOverride = if ($PgoProfile) { $PgoProfile } elseif ($env:OPENCODE_RUNE_PGO_PROFILE) { $env:OPENCODE_RUNE_PGO_PROFILE } else { '' }
-$stampOverride = if ($PgoStamp) { $PgoStamp } elseif ($env:OPENCODE_RUNE_PGO_STAMP) { $env:OPENCODE_RUNE_PGO_STAMP } else { '' }
-$rawDir = if ($PgoRawDir) { $PgoRawDir } elseif ($env:OPENCODE_RUNE_PGO_RAW_DIR) { $env:OPENCODE_RUNE_PGO_RAW_DIR } else { 'target/pgo-raw' }
+$profileOverride = if ($PgoProfile) { $PgoProfile } elseif ($env:LM9_OPENCODE_RUNE_PGO_PROFILE) { $env:LM9_OPENCODE_RUNE_PGO_PROFILE } else { '' }
+$stampOverride = if ($PgoStamp) { $PgoStamp } elseif ($env:LM9_OPENCODE_RUNE_PGO_STAMP) { $env:LM9_OPENCODE_RUNE_PGO_STAMP } else { '' }
+$rawDir = if ($PgoRawDir) { $PgoRawDir } elseif ($env:LM9_OPENCODE_RUNE_PGO_RAW_DIR) { $env:LM9_OPENCODE_RUNE_PGO_RAW_DIR } else { 'target/pgo-raw' }
 
-$wantOff = $NoPgo -or $env:OPENCODE_NO_PGO -eq '1' -or $env:OPENCODE_RUNE_PGO_USE -eq '0' -or $env:GITHUB_HEAD_REF -match 'no-profile'
-$explicitInstrument = $Instrument -or $env:OPENCODE_RUNE_PGO_GENERATE -eq '1'
+$wantOff = $NoPgo -or $env:LM9_OPENCODE_NO_PGO -eq '1' -or $env:LM9_OPENCODE_RUNE_PGO_USE -eq '0' -or $env:GITHUB_HEAD_REF -match 'no-profile'
+$explicitInstrument = $Instrument -or $env:LM9_OPENCODE_RUNE_PGO_GENERATE -eq '1'
 $branchInstrument = $env:GITHUB_HEAD_REF -match '^pgo-train/'
 
 if ($explicitInstrument -and $wantOff) {
-    throw 'Cannot combine PGO instrumentation (-Instrument / OPENCODE_RUNE_PGO_GENERATE=1) with PGO-off (-NoPgo / OPENCODE_NO_PGO=1 / OPENCODE_RUNE_PGO_USE=0).'
+    throw 'Cannot combine PGO instrumentation (-Instrument / LM9_OPENCODE_RUNE_PGO_GENERATE=1) with PGO-off (-NoPgo / LM9_OPENCODE_NO_PGO=1 / LM9_OPENCODE_RUNE_PGO_USE=0).'
 }
 if ($profileOverride -and $wantOff) {
-    throw 'Cannot combine a candidate profile override (-PgoProfile / OPENCODE_RUNE_PGO_PROFILE) with PGO-off (-NoPgo / OPENCODE_NO_PGO=1 / OPENCODE_RUNE_PGO_USE=0).'
+    throw 'Cannot combine a candidate profile override (-PgoProfile / LM9_OPENCODE_RUNE_PGO_PROFILE) with PGO-off (-NoPgo / LM9_OPENCODE_NO_PGO=1 / LM9_OPENCODE_RUNE_PGO_USE=0).'
 }
 if ($profileOverride -and ($explicitInstrument -or $branchInstrument)) {
-    throw 'Cannot combine a candidate profile override (-PgoProfile / OPENCODE_RUNE_PGO_PROFILE) with PGO instrumentation (-Instrument / OPENCODE_RUNE_PGO_GENERATE=1 / pgo-train/ branch).'
+    throw 'Cannot combine a candidate profile override (-PgoProfile / LM9_OPENCODE_RUNE_PGO_PROFILE) with PGO instrumentation (-Instrument / LM9_OPENCODE_RUNE_PGO_GENERATE=1 / pgo-train/ branch).'
 }
 
 if ($profileOverride) {
@@ -127,7 +127,7 @@ $hasProfile = Test-Path -LiteralPath $profdata -PathType Leaf
 $offReason = ''
 if ($wantOff) {
     $pgoMode = 'off'
-    $offReason = if ($NoPgo) { '-NoPgo' } elseif ($env:OPENCODE_NO_PGO -eq '1') { 'OPENCODE_NO_PGO=1' } elseif ($env:OPENCODE_RUNE_PGO_USE -eq '0') { 'OPENCODE_RUNE_PGO_USE=0' } else { 'GITHUB_HEAD_REF matches no-profile' }
+    $offReason = if ($NoPgo) { '-NoPgo' } elseif ($env:LM9_OPENCODE_NO_PGO -eq '1') { 'LM9_OPENCODE_NO_PGO=1' } elseif ($env:LM9_OPENCODE_RUNE_PGO_USE -eq '0') { 'LM9_OPENCODE_RUNE_PGO_USE=0' } else { 'GITHUB_HEAD_REF matches no-profile' }
 } elseif ($explicitInstrument) {
     $pgoMode = 'instrument'
 } elseif ($branchInstrument -and $hasProfile) {
@@ -145,7 +145,7 @@ if ($wantOff) {
 
 $name = 'CARGO_TARGET_' + ($triple.ToUpperInvariant() -replace '[-.]', '_') + '_RUSTFLAGS'
 $before = [Environment]::GetEnvironmentVariable($name)
-$symbols = $env:OPENCODE_RUNE_SYMBOLS -eq '1' -or $env:GITHUB_HEAD_REF -match 'symbols'
+$symbols = $env:LM9_OPENCODE_RUNE_SYMBOLS -eq '1' -or $env:GITHUB_HEAD_REF -match 'symbols'
 
 function Find-LlvmProfdata([string] $HostTriple) {
     if ($env:LLVM_PROFDATA -and (Test-Path -LiteralPath $env:LLVM_PROFDATA -PathType Leaf)) {
@@ -224,8 +224,8 @@ function Get-RustflagsState([string] $Raw, [bool] $Encoded) {
 }
 
 $isExplicitProfile = [bool]$profileOverride
-$staleOk = $StaleProfileOk -or $env:OPENCODE_RUNE_STALE_PROFILE_OK -eq '1'
-$isReleaseCi = $env:GITHUB_ACTIONS -eq 'true' -and [bool]$env:OPENCODE_RUNE_BUILD_CHANNEL
+$staleOk = $StaleProfileOk -or $env:LM9_OPENCODE_RUNE_STALE_PROFILE_OK -eq '1'
+$isReleaseCi = $env:GITHUB_ACTIONS -eq 'true' -and [bool]$env:LM9_OPENCODE_RUNE_BUILD_CHANNEL
 
 switch ($pgoMode) {
     'instrument' {
@@ -285,10 +285,10 @@ switch ($pgoMode) {
             $pgoMode = 'off'
             if ($pinStatus -eq 'mismatch') {
                 $offReason = "rune pin mismatch ($pinDetail)"
-                Write-PgoWarning "PGO orphan guard: confirmed Rune pin mismatch for $profdata ($pinDetail). Falling back to mode=off (skipping -Cprofile-use) to avoid shipping an orphaned profile. Refresh or re-key the profile (apps/desktop/pgo/README.md), or pass -StaleProfileOk (OPENCODE_RUNE_STALE_PROFILE_OK=1) to force use."
+                Write-PgoWarning "PGO orphan guard: confirmed Rune pin mismatch for $profdata ($pinDetail). Falling back to mode=off (skipping -Cprofile-use) to avoid shipping an orphaned profile. Refresh or re-key the profile (apps/desktop/pgo/README.md), or pass -StaleProfileOk (LM9_OPENCODE_RUNE_STALE_PROFILE_OK=1) to force use."
             } else {
                 $offReason = "unverifiable rune pin ($pinDetail)"
-                Write-PgoWarning "PGO orphan guard: unverifiable Rune pin identity for $profdata ($pinDetail). Falling back to mode=off (skipping -Cprofile-use). Fix the stamp or Cargo.lock, or pass -StaleProfileOk (OPENCODE_RUNE_STALE_PROFILE_OK=1) to force use."
+                Write-PgoWarning "PGO orphan guard: unverifiable Rune pin identity for $profdata ($pinDetail). Falling back to mode=off (skipping -Cprofile-use). Fix the stamp or Cargo.lock, or pass -StaleProfileOk (LM9_OPENCODE_RUNE_STALE_PROFILE_OK=1) to force use."
             }
             Write-Host "profile-guided: mode=off package=$Package target=$triple profile=$profdata stamp_rune=$runeTrainedDisplay lock_rune=$runeNowDisplay reason=$offReason"
         } else {
@@ -376,7 +376,7 @@ switch ($pgoMode) {
                 } elseif ($isExplicitProfile) {
                     Write-Warning "$why (building anyway: -PgoProfile)"
                 } else {
-                    throw "$why; or pass -StaleProfileOk (OPENCODE_RUNE_STALE_PROFILE_OK=1) for a build whose speed doesn't matter"
+                    throw "$why; or pass -StaleProfileOk (LM9_OPENCODE_RUNE_STALE_PROFILE_OK=1) for a build whose speed doesn't matter"
                 }
             }
         }
@@ -420,7 +420,7 @@ try {
         # Keep dead-COMDAT stripping and identical COMDAT folding enabled on Windows release links
         # (even when -Cdebuginfo turns /DEBUG on, which defaults both off) without slowing down
         # dev/dev-fast links or folding symbols during debugging or PGO instrumentation.
-        if ($triple -like '*-windows-msvc' -and $pgoMode -ne 'instrument' -and $env:OPENCODE_RUNE_ICF -ne '0' -and (-not $before -or $before -notmatch '(?i)/OPT:')) {
+        if ($triple -like '*-windows-msvc' -and $pgoMode -ne 'instrument' -and $env:LM9_OPENCODE_RUNE_ICF -ne '0' -and (-not $before -or $before -notmatch '(?i)/OPT:')) {
             '-Clink-arg=/OPT:REF,ICF'
         }
         # After cargo's own flags, so these win over the release profile's "no debug info".
@@ -453,8 +453,8 @@ try {
         $buildState
     }
     $hasCallerRemap = $encodedState.HasRemap -or $rustflagsState.HasRemap -or $targetState.HasRemap -or $buildState.HasRemap
-    if ($env:OPENCODE_RUNE_REMAP_PATHS -ne '0' -and
-        $env:OPENCODE_RUNE_KEEP_SYMBOLS -ne '1' -and
+    if ($env:LM9_OPENCODE_RUNE_REMAP_PATHS -ne '0' -and
+        $env:LM9_OPENCODE_RUNE_KEEP_SYMBOLS -ne '1' -and
         -not $symbols -and
         -not $hasProfileDebug -and
         -not $activeState.HasDebug -and
@@ -541,7 +541,7 @@ try {
         [string]::IsNullOrEmpty($env:CARGO_BUILD_RUSTC_WRAPPER) -and
         [string]::IsNullOrEmpty($env:RUSTC_WORKSPACE_WRAPPER) -and
         [string]::IsNullOrEmpty($env:CARGO_BUILD_RUSTC_WORKSPACE_WRAPPER) -and
-        $env:OPENCODE_RUNE_SHARE_GENERICS -ne '0') {
+        $env:LM9_OPENCODE_RUNE_SHARE_GENERICS -ne '0') {
         # Enable `-Zshare-generics=yes` on non-fat-LTO, non-incremental units through a tiny
         # native wrapper (CreateProcessW avoids cmd.exe's 8,191-char limit and keeps
         # RUSTC_BOOTSTRAP=1 scoped strictly to those child rustc invocations, never to
@@ -583,7 +583,7 @@ try {
     }
     $parts = $Cargo -split ' '
     $targetArgs = @('--target', $triple)
-    if ($Package -eq 'opencode-desktop') {
+    if ($Package -eq 'lm9-opencode-desktop') {
         # Omit the default `stories` feature (storybook UI) from shipped release builds while
         # keeping every other default feature and any caller-supplied `-Features` (for example
         # `alloc-sites`, `frame-profile`, or opting back into `stories`).
@@ -593,8 +593,8 @@ try {
         }
         $featureArgs = @('--no-default-features', '--features', ($merged -join ','))
     } else {
-        # `opencode-desktop-library` declares no `[features]` of its own; its `Cargo.toml`
-        # already selects `opencode-desktop` without `stories`.
+        # `lm9-opencode-desktop-library` declares no `[features]` of its own; its `Cargo.toml`
+        # already selects `lm9-opencode-desktop` without `stories`.
         $featureArgs = if ($Features) { @('--features', $Features) } else { @() }
     }
     [string[]]$profileArgs = @(if ($Profile -eq 'release') { '--release' } else { '--profile', $Profile })

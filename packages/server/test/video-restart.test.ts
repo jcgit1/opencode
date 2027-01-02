@@ -1,20 +1,20 @@
 import fs from "node:fs/promises"
 import path from "node:path"
 import { expect } from "bun:test"
-import { OpenCode } from "@opencode/client"
-import { Agent } from "@opencode/core/agent"
-import { Environment } from "@opencode/core/environment/index"
-import { Generate } from "@opencode/core/generate"
-import { Job } from "@opencode/core/job"
-import { Location } from "@opencode/core/location"
-import { Model } from "@opencode/core/model"
-import { Provider } from "@opencode/core/provider"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Tool } from "@opencode/core/tool"
-import { Session } from "@opencode/core/session"
-import { SessionMessage } from "@opencode/core/session/message"
-import { VideoGeneration } from "@opencode/core/video-generation"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
+import { LM9OpenCode } from "@lm9opencode/client"
+import { Agent } from "@lm9opencode/core/agent"
+import { Environment } from "@lm9opencode/core/environment/index"
+import { Generate } from "@lm9opencode/core/generate"
+import { Job } from "@lm9opencode/core/job"
+import { Location } from "@lm9opencode/core/location"
+import { Model } from "@lm9opencode/core/model"
+import { Provider } from "@lm9opencode/core/provider"
+import { AbsolutePath } from "@lm9opencode/core/schema"
+import { Tool } from "@lm9opencode/core/tool"
+import { Session } from "@lm9opencode/core/session"
+import { SessionMessage } from "@lm9opencode/core/session/message"
+import { VideoGeneration } from "@lm9opencode/core/video-generation"
+import { makeLocationNode } from "@lm9opencode/util/effect/app-node"
 import { Context, Effect, Layer, Stream } from "effect"
 import { HttpServer } from "effect/http"
 import { tmpdirScoped } from "../../core/test/fixture/tmpdir"
@@ -50,13 +50,13 @@ const generate = makeLocationNode({
 
 it.live("resumes a running video job in ServerProcess.start with the route services", () =>
   Effect.gen(function* () {
-    const root = (yield* tmpdirScoped("opencode-server-video-restart-")).path
+    const root = (yield* tmpdirScoped("lm9-opencode-server-video-restart-")).path
     const directory = path.join(root, "project")
     const output = path.join(root, "output")
     const file = path.join(output, "restored.mp4")
     yield* Effect.promise(() => Promise.all([fs.mkdir(directory, { recursive: true }), fs.mkdir(output)]))
 
-    const database = path.join(root, "opencode.db")
+    const database = path.join(root, "lm9-opencode.db")
     const options = {
       app: { version: "test" },
       database: { path: database },
@@ -70,7 +70,7 @@ it.live("resumes a running video job in ServerProcess.start with the route servi
         const { handler, context } = yield* ServerFetch.makeWithContext(options, {
           overrides: [Generate.node.replace(generate)],
         })
-        const client = OpenCode.make({
+        const client = LM9OpenCode.make({
           baseUrl: "http://opencode.local",
           fetch: Object.assign(
             (input: string | URL | Request, init?: RequestInit) => handler(new Request(input, init)),
@@ -133,9 +133,9 @@ it.live("resumes a running video job in ServerProcess.start with the route servi
       },
       { onListen: () => Effect.succeed(Effect.void) },
     )
-    const api = OpenCode.make({
+    const api = LM9OpenCode.make({
       baseUrl: HttpServer.formatAddress(server.address),
-      headers: { authorization: `Basic ${btoa("opencode:secret")}` },
+      headers: { authorization: `Basic ${btoa("lm9-opencode:secret")}` },
     })
 
     // The woken session moves the notice from its inbox into its messages, usually before a poll can see it there.

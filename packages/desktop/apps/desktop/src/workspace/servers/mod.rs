@@ -41,7 +41,7 @@ fn cli_flag(name: &str) -> bool {
     rune::extra_args().iter().any(|x| x == name)
 }
 
-/// Whether launch targeted an explicit server (`--server` or `OPENCODE_SERVER_URL`).
+/// Whether launch targeted an explicit server (`--server` or `LM9_OPENCODE_SERVER_URL`).
 pub fn has_explicit_server() -> bool {
     static EXPLICIT: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
     *EXPLICIT.get_or_init(|| {
@@ -50,7 +50,7 @@ pub fn has_explicit_server() -> bool {
         }
         #[cfg(not(target_arch = "wasm32"))]
         {
-            std::env::var_os("OPENCODE_SERVER_URL")
+            std::env::var_os("LM9_OPENCODE_SERVER_URL")
                 .and_then(|v| v.into_string().ok())
                 .is_some_and(|v| !v.trim().is_empty())
         }
@@ -92,7 +92,7 @@ fn init_boot_marker() {
 }
 
 /// Whether this run uses the controllable local "This computer" server slot (native desktop
-/// without an explicit `--server` / `OPENCODE_SERVER_URL`, `--fixture`, or `--demo`).
+/// without an explicit `--server` / `LM9_OPENCODE_SERVER_URL`, `--fixture`, or `--demo`).
 pub fn has_local_server_slot() -> bool {
     #[cfg(target_arch = "wasm32")]
     {
@@ -107,7 +107,7 @@ pub fn has_local_server_slot() -> bool {
     }
 }
 
-/// Whether `--no-local-server` or `OPENCODE_NO_LOCAL_SERVER` forces remote-only mode for this
+/// Whether `--no-local-server` or `LM9_OPENCODE_NO_LOCAL_SERVER` forces remote-only mode for this
 /// session without mutating saved settings.
 pub fn no_local_server_override() -> bool {
     #[cfg(target_arch = "wasm32")]
@@ -119,7 +119,7 @@ pub fn no_local_server_override() -> bool {
         static NO_LOCAL: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
         *NO_LOCAL.get_or_init(|| {
             cli_flag("--no-local-server")
-                || std::env::var_os("OPENCODE_NO_LOCAL_SERVER")
+                || std::env::var_os("LM9_OPENCODE_NO_LOCAL_SERVER")
                     .and_then(|v| v.into_string().ok())
                     .is_some_and(|v| is_truthy_env(&v))
         })
@@ -194,7 +194,7 @@ pub struct Server {
 impl std::fmt::Debug for Server {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.debug_struct("Server")
-            .field("url", &opencode_kit::servers::redact_url_userinfo(&self.url))
+            .field("url", &lm9_opencode_kit::servers::redact_url_userinfo(&self.url))
             .field("username", &self.username.as_ref().map(|_| "[REDACTED]"))
             .field("password", &self.password.as_ref().map(|_| "[REDACTED]"))
             .field("name", &self.name)
@@ -205,9 +205,9 @@ impl std::fmt::Debug for Server {
 }
 
 impl Server {
-    fn into_conn(self) -> opencode_servers::registry::ServerConn {
-        opencode_servers::registry::ServerConn::Http {
-            http: opencode_kit::servers::HttpBase { url: self.url, username: self.username, password: self.password },
+    fn into_conn(self) -> lm9_opencode_servers::registry::ServerConn {
+        lm9_opencode_servers::registry::ServerConn::Http {
+            http: lm9_opencode_kit::servers::HttpBase { url: self.url, username: self.username, password: self.password },
             display_name: self.name,
             label: self.label,
             auth_token: self.auth_token,
@@ -273,10 +273,10 @@ pub fn list() -> Vec<Server> {
     with(|r| r.list.clone())
 }
 
-/// Canonical [`ServerKey`](opencode_kit::servers::ServerKey) for a saved HTTP server `url`.
-pub(super) fn key_for_url(url: &str) -> opencode_kit::servers::ServerKey {
-    opencode_servers::ServerConn::http_server(url)
-        .map_or_else(|| opencode_kit::servers::ServerKey::new(url), |conn| conn.key())
+/// Canonical [`ServerKey`](lm9_opencode_kit::servers::ServerKey) for a saved HTTP server `url`.
+pub(super) fn key_for_url(url: &str) -> lm9_opencode_kit::servers::ServerKey {
+    lm9_opencode_servers::ServerConn::http_server(url)
+        .map_or_else(|| lm9_opencode_kit::servers::ServerKey::new(url), |conn| conn.key())
 }
 
 /// Borrows the saved server at `url` without cloning every server's credentials.
@@ -294,11 +294,11 @@ pub(super) fn any(f: impl FnMut(&Server) -> bool) -> bool {
 
 /// The saved list: Desktop's global `server.list`, each `{type: "http", http: {url, username?, password?}, displayName}`.
 fn load() -> Vec<Server> {
-    let Some(raw) = (adapter::server_env().storage_text)("opencode.global.dat", "server") else { return Vec::new() };
-    opencode_servers::registry::parse_server_list_str(&raw)
+    let Some(raw) = (adapter::server_env().storage_text)("lm9-opencode.global.dat", "server") else { return Vec::new() };
+    lm9_opencode_servers::registry::parse_server_list_str(&raw)
         .into_iter()
         .filter_map(|conn| {
-            let opencode_servers::registry::ServerConn::Http { http, display_name, label, auth_token } = conn else { return None };
+            let lm9_opencode_servers::registry::ServerConn::Http { http, display_name, label, auth_token } = conn else { return None };
             Some(Server { url: http.url, username: http.username, password: http.password, name: display_name.filter(|s| !s.is_empty()), label, auth_token })
         })
         .collect()
@@ -307,14 +307,14 @@ fn load() -> Vec<Server> {
 fn save(list: &[Server]) {
     let list: Vec<Value> = list
         .iter()
-        .map(|s| opencode_servers::registry::saved_http_json(&s.url, s.username.as_deref(), s.password.as_deref(), s.name.as_deref(), s.label.as_deref(), s.auth_token))
+        .map(|s| lm9_opencode_servers::registry::saved_http_json(&s.url, s.username.as_deref(), s.password.as_deref(), s.name.as_deref(), s.label.as_deref(), s.auth_token))
         .collect();
     (adapter::server_env().save_server_list)(list);
 }
 
 #[cfg_attr(target_arch = "wasm32", inline(never))]
-fn build_check_http(url: &str, username: Option<&str>, password: Option<String>) -> opencode_kit::servers::HttpBase {
-    opencode_kit::servers::HttpBase {
+fn build_check_http(url: &str, username: Option<&str>, password: Option<String>) -> lm9_opencode_kit::servers::HttpBase {
+    lm9_opencode_kit::servers::HttpBase {
         url: url.to_owned(),
         username: username.map(str::trim).filter(|u| !u.is_empty()).map(str::to_owned),
         password,
@@ -328,25 +328,25 @@ fn expose_secret_password(password: Option<&machine::SecretString>) -> Option<St
 
 #[cfg_attr(target_arch = "wasm32", inline(never))]
 fn finish_check(
-    mut http: opencode_kit::servers::HttpBase,
-    res: Result<opencode_kit::servers::probe::ServerInfo, opencode_kit::servers::probe::RequestError>,
+    mut http: lm9_opencode_kit::servers::HttpBase,
+    res: Result<lm9_opencode_kit::servers::probe::ServerInfo, lm9_opencode_kit::servers::probe::RequestError>,
 ) -> Health {
     if let Some(pw) = http.password.as_mut() {
         machine::wipe_string(pw);
     }
     match res {
         Ok(_) => Health::Healthy,
-        Err(opencode_kit::servers::probe::RequestError::Status(401 | 403)) => Health::Unauthorized,
+        Err(lm9_opencode_kit::servers::probe::RequestError::Status(401 | 403)) => Health::Unauthorized,
         Err(_) => Health::Unreachable,
     }
 }
 
-/// `checkServerHealth`: `/api/info` with Basic auth (`username` defaulting to `"opencode"`, and
-/// `password`), if any. Healthy only on OpenCode's own answer: a sign-in page a captive portal
+/// `checkServerHealth`: `/api/info` with Basic auth (`username` defaulting to `"lm9-opencode"`, and
+/// `password`), if any. Healthy only on LM9 OpenCode's own answer: a sign-in page a captive portal
 /// redirects to isn't a server. Blocks: off the app's thread only.
 pub async fn check(url: &str, username: Option<&str>, password: Option<&str>, timeout: Duration) -> Health {
     let http = build_check_http(url, username, password.map(str::to_owned));
-    let res = opencode_kit::servers::probe::info(&http, timeout).await;
+    let res = lm9_opencode_kit::servers::probe::info(&http, timeout).await;
     finish_check(http, res)
 }
 
@@ -355,7 +355,7 @@ pub(super) async fn check_secret(url: &str, username: Option<&str>, password: Op
         None => check(url, username, None, timeout).await,
         Some(pw) => {
             let http = build_check_http(url, username, Some(pw));
-            let res = opencode_kit::servers::probe::info(&http, timeout).await;
+            let res = lm9_opencode_kit::servers::probe::info(&http, timeout).await;
             finish_check(http, res)
         }
     }
@@ -364,7 +364,7 @@ pub(super) async fn check_secret(url: &str, username: Option<&str>, password: Op
 /// `servers.add`: by address, replacing the one saved there; `servers::health` picks up the
 /// version bump and checks it afresh.
 pub(super) fn add_saved(server: machine::Saved) {
-    let Some(url) = opencode_kit::servers::key::normalize_server_url(&server.http.url) else { return };
+    let Some(url) = lm9_opencode_kit::servers::key::normalize_server_url(&server.http.url) else { return };
     let mut entry = Server {
         url: url.clone(),
         username: server.http.username.as_deref().map(str::trim).filter(|u| !u.is_empty()).map(str::to_owned),
@@ -425,11 +425,11 @@ pub(super) fn remove_offering_host(host: &mut dyn ServerRuntimeHost, url: &str) 
 }
 
 /// Unpackaged dev fallback loopback server (`DEFAULT_SERVER` plus optional
-/// `OPENCODE_SERVER_PASSWORD`) probed when managed sidecar startup fails without a bundled CLI.
+/// `LM9_OPENCODE_SERVER_PASSWORD`) probed when managed sidecar startup fails without a bundled CLI.
 #[cfg(not(target_arch = "wasm32"))]
-pub(crate) fn dev_fallback_server() -> opencode_kit::client::Server {
-    let mut plain = opencode_kit::client::Server::anonymous(opencode_kit::client::DEFAULT_SERVER);
-    if let Some(pw) = std::env::var_os("OPENCODE_SERVER_PASSWORD")
+pub(crate) fn dev_fallback_server() -> lm9_opencode_kit::client::Server {
+    let mut plain = lm9_opencode_kit::client::Server::anonymous(lm9_opencode_kit::client::DEFAULT_SERVER);
+    if let Some(pw) = std::env::var_os("LM9_OPENCODE_SERVER_PASSWORD")
         .and_then(|v| v.into_string().ok())
         .filter(|p| !p.is_empty())
     {

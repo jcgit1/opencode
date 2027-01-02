@@ -4,7 +4,7 @@ use super::activity::{ActivityColors, ActivityFrame, ActivityState, Field, Field
 use super::running;
 use crate::theme::{linear_to_srgb, srgb_to_linear};
 use base64::Engine;
-use opencode_util::rng::SplitMix64;
+use lm9_opencode_util::rng::SplitMix64;
 use opentui::App;
 use opentui::app::{AnimationTick, Cx};
 use opentui::style::Color;

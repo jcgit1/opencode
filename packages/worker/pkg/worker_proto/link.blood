@@ -1,9 +1,9 @@
-/// `opencode-link-v1` Noise XX authenticated handshake (worker initiator & home responder).
+/// `lm9-opencode-link-v1` Noise XX authenticated handshake (worker initiator & home responder).
 namespace worker_proto
 
-pub const LINK_PROLOGUE: str = "opencode-link-v1"
-pub const LINK_HOME_LABEL: str = "opencode-link-v1/home:"
-pub const LINK_MACHINE_LABEL: str = "opencode-link-v1/machine:"
+pub const LINK_PROLOGUE: str = "lm9-opencode-link-v1"
+pub const LINK_HOME_LABEL: str = "lm9-opencode-link-v1/home:"
+pub const LINK_MACHINE_LABEL: str = "lm9-opencode-link-v1/machine:"
 pub const LINK_MSG1_LEN: u64 = 32u64
 pub const LINK_MSG2_LEN: u64 = 192u64
 pub const LINK_MSG3_LEN: u64 = 193u64
@@ -66,7 +66,7 @@ pub fn DialState.wipe(mut d: DialState) {
     d.secret = .None
 }
 
-/// Start the worker side of `opencode-link-v1`, returning `(DialState, message_1)`.
+/// Start the worker side of `lm9-opencode-link-v1`, returning `(DialState, message_1)`.
 pub fn link_dial_start(
     home_pub: [u8; 32],
     worker_seed: [u8; 32],

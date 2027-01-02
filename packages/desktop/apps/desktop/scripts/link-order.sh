@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The macOS link of opencode-desktop with the functions a launch runs laid out first and together,
+# The macOS link of lm9-opencode-desktop with the functions a launch runs laid out first and together,
 # so a launch whose exe is not in memory reads few pages of it. Cargo calls this as the linker
 # (build-app.sh sets CARGO_TARGET_<TRIPLE>_LINKER); so are the app's code libraries when a build
 # has them (see below); every other link goes to cc untouched.
@@ -13,7 +13,7 @@
 #
 # Beside the exe it writes <exe>.link-order.txt: how many of the listed functions this build has.
 set -uo pipefail
-list=${OPENCODE_RUNE_ORDER_LIST:-}
+list=${LM9_OPENCODE_RUNE_ORDER_LIST:-}
 
 # rustc passes a long command line as @file: one argument a line, in double quotes.
 args=()
@@ -75,9 +75,9 @@ link=("$@")
 keep=
 is_exe=0
 case "$(basename "${out:-none}")" in
-  opencode-desktop | opencode_desktop-*) is_exe=1 ;;
+  lm9-opencode-desktop | opencode_desktop-*) is_exe=1 ;;
   libopencode_layer_*.dylib)
-    # One of the app's code libraries (build-app.sh, OPENCODE_RUNE_LAYERS). rustc exports a
+    # One of the app's code libraries (build-app.sh, LM9_OPENCODE_RUNE_LAYERS). rustc exports a
     # library's Rust names only, but a higher library also calls the C code linked into this one
     # (SQLite, zstd: generic Rust wrappers are compiled where they are used). So every global
     # name is exported (rustc's list is dropped), and c-names.py has the archives with C code loaded
@@ -124,18 +124,18 @@ case "$(basename "${out:-none}")" in
   *) exec cc "$@" ;;
 esac
 # Explicitly request Apple ld_prime's code deduplication pass (overriding any earlier
-# `-no_deduplicate`); set OPENCODE_RUNE_DEDUPLICATE=0 to opt out.
+# `-no_deduplicate`); set LM9_OPENCODE_RUNE_DEDUPLICATE=0 to opt out.
 dedup=()
-if [ "${OPENCODE_RUNE_DEDUPLICATE:-1}" = 1 ] && [ "$apple_ld" = 1 ]; then
+if [ "${LM9_OPENCODE_RUNE_DEDUPLICATE:-1}" = 1 ] && [ "$apple_ld" = 1 ]; then
   dedup=(-Wl,-deduplicate)
 fi
 # Keep only __mh_execute_header in the main executable's export trie so -Zshare-generics=yes
 # does not leave default-visibility Rust generics in LC_DYLD_EXPORTS_TRIE (Apple's strip leaves
 # unreferenced trie bytes behind). Skipped for layered builds, non-Apple linkers, non-executables,
 # and explicit exported/unexported symbol flags (ld forbids combining them); set
-# OPENCODE_RUNE_EXPORT_ALL=1 to opt out.
+# LM9_OPENCODE_RUNE_EXPORT_ALL=1 to opt out.
 exp=()
-if [ "$is_exe" = 1 ] && [ "$is_dylib" = 0 ] && [ "${OPENCODE_RUNE_LAYERS:-0}" != 1 ] && [ "$apple_ld" = 1 ] && [ "$has_export_flag" = 0 ] && [ "${OPENCODE_RUNE_EXPORT_ALL:-0}" != 1 ]; then
+if [ "$is_exe" = 1 ] && [ "$is_dylib" = 0 ] && [ "${LM9_OPENCODE_RUNE_LAYERS:-0}" != 1 ] && [ "$apple_ld" = 1 ] && [ "$has_export_flag" = 0 ] && [ "${LM9_OPENCODE_RUNE_EXPORT_ALL:-0}" != 1 ]; then
   exp=(-Wl,-exported_symbol,__mh_execute_header)
 fi
 [ "${#exp[@]}" -eq 0 ] || link+=("${exp[@]}")
@@ -148,7 +148,7 @@ run_cc() {
 }
 [ -n "$list" ] && [ -s "$list" ] && [ "${#objects[@]}" -gt 0 ] || run_cc "${link[@]}"
 
-order=$(mktemp -t opencode-order)
+order=$(mktemp -t lm9-opencode-order)
 trap 'rm -f "$order"' EXIT
 # nm prints an archive's member names and its complaints about members that are not objects:
 # only lines that are symbols pass. The two patterns are the list's own (startup-order.sh).

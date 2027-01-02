@@ -1,7 +1,7 @@
 [package]
 name = "session-view"
 version = "0.0.1"
-description = "Embeddable OpenCode session timeline view for Rune apps"
+description = "Embeddable LM9 OpenCode session timeline view for Rune apps"
 edition.workspace = true
 license.workspace = true
 publish = false
@@ -10,10 +10,10 @@ publish = false
 browser-policy = { path = "../browser-policy" }
 harness-log = { path = "../harness-log" }
 memchr = "2"
-opencode-i18n = { path = "../opencode-i18n" }
-opencode-kit = { path = "../opencode-kit" }
-opencode-runtime = { path = "../opencode-runtime" }
-opencode-ui = { path = "../opencode-ui" }
+lm9-opencode-i18n = { path = "../lm9-opencode-i18n" }
+lm9-opencode-kit = { path = "../lm9-opencode-kit" }
+lm9-opencode-runtime = { path = "../lm9-opencode-runtime" }
+lm9-opencode-ui = { path = "../lm9-opencode-ui" }
 rune.workspace = true
 rune-kit = { workspace = true, features = ["markdown", "mermaid", "math"] }
 rune-knobs.workspace = true

@@ -1,7 +1,7 @@
 export * as McpResourceTools from "./mcp-resource.js"
 
-import { ToolFailure } from "@opencode/ai/effect"
-import type { Context } from "@opencode/plugin/effect/plugin"
+import { ToolFailure } from "@lm9opencode/ai/effect"
+import type { Context } from "@lm9opencode/plugin/effect/plugin"
 import { Effect, Schema } from "effect"
 import { Mcp } from "../../mcp/index.js"
 import { Permission } from "../../permission.js"
@@ -10,7 +10,7 @@ import { Skill } from "../../skill.js"
 import { ReadToolFileSystem } from "../read-filesystem.js"
 
 export const Plugin = {
-  id: "opencode.tools.mcp-resources",
+  id: "lm9-opencode.tools.mcp-resources",
   effect: Effect.fn("McpResourceTools.Plugin")(function* (ctx: Context) {
     const mcp = yield* Mcp.Service
     const permission = yield* Permission.Service
@@ -20,7 +20,7 @@ export const Plugin = {
       .transform((editor) => {
         editor.add({
           name: "list_mcp_resources",
-          options: { namespace: "opencode", codemode: { idempotent: true } },
+          options: { namespace: "lm9-opencode", codemode: { idempotent: true } },
           description:
             "List documents, records, and other data exposed by MCP servers. Use this when the user refers to something that is not a local file, such as a URI with a custom scheme, then load a match with read_mcp_resource. Each entry names the server to read it from. Templates are resources addressed by a parameter such as a record ID; fill in the uriTemplate placeholders before reading.",
           input: Schema.Struct({
@@ -57,7 +57,7 @@ export const Plugin = {
         })
         editor.add({
           name: "read_mcp_resource",
-          options: { namespace: "opencode", codemode: { idempotent: true } },
+          options: { namespace: "lm9-opencode", codemode: { idempotent: true } },
           description:
             "Read one MCP resource by server and URI. Not for local files. Always return the full contents rather than slicing or filtering them; oversized output is truncated automatically and the full content is saved to a file you can read. Images and PDFs are shown to you directly.",
           input: Schema.Struct({

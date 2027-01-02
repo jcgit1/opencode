@@ -9,18 +9,18 @@ use std::borrow::Cow;
 #[cfg(target_arch = "wasm32")]
 use std::marker::PhantomData;
 
-use opencode_i18n::t;
-use opencode_kit::model::Project;
-use opencode_kit::path;
-use opencode_search::case_fold::{contains_fold, lower_query};
-use opencode_ui::focus::FocusExt;
-use opencode_ui::popup::PopupHost;
-use opencode_ui::virtual_key::with_prefixed_key;
-use opencode_ui::widgets;
+use lm9_opencode_i18n::t;
+use lm9_opencode_kit::model::Project;
+use lm9_opencode_kit::path;
+use lm9_opencode_search::case_fold::{contains_fold, lower_query};
+use lm9_opencode_ui::focus::FocusExt;
+use lm9_opencode_ui::popup::PopupHost;
+use lm9_opencode_ui::virtual_key::with_prefixed_key;
+use lm9_opencode_ui::widgets;
 use rune::{Align, Color, El, Key, KeyEvent, TextEdit, TextStyle, Tx, col, el, icon, row, text};
 use rune_kit::{Button, ButtonVariant};
 use rune_theme_opencode::icons as ic;
-use opencode_ui::palette::{Pal, kit};
+use lm9_opencode_ui::palette::{Pal, kit};
 
 #[cfg(target_arch = "wasm32")]
 use super::project::split_bridge;
@@ -324,7 +324,7 @@ fn card(s: &dyn SettingsHost, ops: &dyn ProjectsOps, p: &Pal, x: &Project, _othe
         .hover(p.layer2);
     if renaming {
         let field = ops.wire_rename(
-            opencode_ui::style::field(&st.rename, NAME)
+            lm9_opencode_ui::style::field(&st.rename, NAME)
                 .key("settings-project-rename")
                 .spellcheck(s.settings().spellcheck)
                 .single_line()
@@ -340,7 +340,7 @@ fn card(s: &dyn SettingsHost, ops: &dyn ProjectsOps, p: &Pal, x: &Project, _othe
         return card.child(row().grow(1.0).shrink().min_w(0.0).gap(8.0).center_y().child(SettingsHost::project_badge(s, p, Some(x), &label)).child(field));
     }
     // The button opens the project and covers the whole row, so its inset ring is the row's, as
-    // `.settings-project-card:has(> button:first-child:focus-visible)` draws it (opencode#64909);
+    // `.settings-project-card:has(> button:first-child:focus-visible)` draws it (lm9-opencode#64909);
     // the menu's button sits over its end with a ring of its own.
     let open = ops
         .wire_open(

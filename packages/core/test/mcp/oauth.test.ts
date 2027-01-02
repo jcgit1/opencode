@@ -1,18 +1,18 @@
 import { describe, expect, test } from "bun:test"
 import path from "node:path"
 import { OAuthError, UnauthorizedError, type AuthProvider } from "@modelcontextprotocol/client"
-import { ConfigMCP } from "@opencode/schema/config/mcp"
-import { Credential } from "@opencode/core/credential"
-import { Database } from "@opencode/core/database/database"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Integration } from "@opencode/core/integration"
-import { McpClient } from "@opencode/core/mcp/client"
-import { McpOAuth } from "@opencode/core/mcp/oauth"
-import { McpTarget } from "@opencode/core/mcp/target"
+import { ConfigMCP } from "@lm9opencode/schema/config/mcp"
+import { Credential } from "@lm9opencode/core/credential"
+import { Database } from "@lm9opencode/core/database/database"
+import { AppNodeBuilder } from "@lm9opencode/core/effect/app-node-builder"
+import { Integration } from "@lm9opencode/core/integration"
+import { McpClient } from "@lm9opencode/core/mcp/client"
+import { McpOAuth } from "@lm9opencode/core/mcp/oauth"
+import { McpTarget } from "@lm9opencode/core/mcp/target"
 import { absurd, Cause, Effect, Exit, Layer, Logger, ManagedRuntime, Result, type Scope } from "effect"
 import { FetchHttpClient } from "effect/http"
 import { TestClock } from "effect/testing"
-import { isRecord } from "@opencode/util/record"
+import { isRecord } from "@lm9opencode/util/record"
 import { hostEnvironmentLayer } from "../fixture/environment"
 import { tmpdir } from "../fixture/tmpdir"
 import { drain } from "../lib/clock"
@@ -545,7 +545,7 @@ const signIns: ReadonlyArray<{
         const back = redirect()
         expect(server.state.registrations).toEqual([
           expect.objectContaining({
-            client_name: "opencode",
+            client_name: "lm9-opencode",
             client_uri: "https://opencode.ai",
             logo_uri: "https://opencode.ai/web-app-manifest-512x512.png",
             redirect_uris: [`http://127.0.0.1:${back.port}/callback`, `http://localhost:${back.port}/callback`],
@@ -638,7 +638,7 @@ const processes = async (
   input: { expires?: number; metadata?: Record<string, unknown>; config?: ConfigMCP.Remote } = {},
 ) => {
   const tmp = await tmpdir()
-  const file = path.join(tmp.path, "opencode.db")
+  const file = path.join(tmp.path, "lm9-opencode.db")
   const first = instance(file)
   const second = instance(file)
   const row = credential({ url, expires: input.expires, metadata: input.metadata })

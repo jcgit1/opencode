@@ -3,9 +3,9 @@ import { tmpdir } from "node:os"
 import { safeWatch } from "../../src/util/watch"
 
 const names = [
-  "OPENCODE_FILEWATCHER_DISABLE",
-  "OPENCODE_DISABLE_FILEWATCHER",
-  "OPENCODE_EXPERIMENTAL_DISABLE_FILEWATCHER",
+  "LM9_OPENCODE_FILEWATCHER_DISABLE",
+  "LM9_OPENCODE_DISABLE_FILEWATCHER",
+  "LM9_OPENCODE_EXPERIMENTAL_DISABLE_FILEWATCHER",
 ] as const
 const saved = Object.fromEntries(names.map((name) => [name, process.env[name]]))
 

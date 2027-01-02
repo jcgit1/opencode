@@ -1,9 +1,9 @@
 ---
 title: "V1 からの移行"
-description: "OpenCode 1 から OpenCode 2 にアップグレードします。プラグイン、サーバー API、ターミナルクライアントの設定に破壊的変更があります。"
+description: "LM9 OpenCode 1 から LM9 OpenCode 2 にアップグレードします。プラグイン、サーバー API、ターミナルクライアントの設定に破壊的変更があります。"
 ---
 
-OpenCode 1 と OpenCode 2 はどちらも `opencode` コマンドを使用し、デフォルトでは並行してインストールされなくなりました。V2 をインストールする前に、パッケージマネージャーで管理された V1 のインストールを削除してください。V2 の curl インストーラーは V1 のバイナリを置き換えます。
+LM9 OpenCode 1 と LM9 OpenCode 2 はどちらも `lm9-opencode` コマンドを使用し、デフォルトでは並行してインストールされなくなりました。V2 をインストールする前に、パッケージマネージャーで管理された V1 のインストールを削除してください。V2 の curl インストーラーは V1 のバイナリを置き換えます。
 
 ## 破壊的変更
 
@@ -44,34 +44,34 @@ V2 を始める前にすべてを書き換える必要はありません。実�
 V2 は、既存のシステム、グローバル、プロジェクトの設定を V1 と同じ場所から読み取ります。
 
 ```text
-/Library/Application Support/opencode/opencode.json(c)
-/etc/opencode/opencode.json(c)
-%ProgramData%\opencode\opencode.json(c)
-/Library/Managed Preferences/<user>/ai.opencode.managed.plist
-/Library/Managed Preferences/ai.opencode.managed.plist
-~/.config/opencode/opencode.json(c)
-<project>/opencode.json(c)
-<project>/.opencode/opencode.json(c)
+/Library/Application Support/lm9-opencode/lm9-opencode.json(c)
+/etc/lm9-opencode/lm9-opencode.json(c)
+%ProgramData%\lm9-opencode\lm9-opencode.json(c)
+/Library/Managed Preferences/<user>/ai.lm9opencode.managed.plist
+/Library/Managed Preferences/ai.lm9opencode.managed.plist
+~/.config/lm9-opencode/lm9-opencode.json(c)
+<project>/lm9-opencode.json(c)
+<project>/.opencode/lm9-opencode.json(c)
 ```
 
 V2 は、ソースファイルを書き換えずに、サポート対象の V1 と V2 ネイティブのフィールドをメモリ上で正規化します。既存のサポート対象の V1 設定は動作し続ける想定のため、V2 を試したり採用したりするために変換する必要はありません。
 
 V1 と同様、システム設定と macOS の管理対象の環境設定が最も優先されるため、その設定はグローバルファイルとプロジェクトファイルを上書きします。移行された `enabled_providers` と `disabled_providers` を含む[ポリシー](/policies#precedence)も、グローバルとプロジェクトのポリシーより優先されます。設定を上書きしても、ユーザーがプロバイダー、MCP サーバー、エージェント、プラグインを追加することを防げないため、管理者が強制する制限は `permissions` などの通常の設定ではなく `policies` として表現してください。
 
-### OpenCode に移行を依頼する
+### LM9 OpenCode に移行を依頼する
 
 V1 の設定形式は引き続きサポートされます。V2 ネイティブの形式は任意で、いくつかの設定がより明示的で扱いやすくなります。
 
-推奨される移行方法は、OpenCode に設定の更新を依頼することです。
+推奨される移行方法は、LM9 OpenCode に設定の更新を依頼することです。
 
 ```text
-Migrate my OpenCode configuration, including file-based definitions, from the V1 format to the native V2 format.
+Migrate my LM9 OpenCode configuration, including file-based definitions, from the V1 format to the native V2 format.
 Preserve its behavior and all unrelated settings.
 ```
 
-OpenCode はファイル全体を検査し、以下の関連する変更を適用し、変更不要な設定を書き換えないようにできます。変換は一度に行う必要はなく、サポート対象の V1 と V2 ネイティブのフィールドはトップレベルで共存できます。両方の形式が同じ正規の値を設定している場合、JSON のキーの順序に関係なく、有効な V2 ネイティブの値が優先されます。
+LM9 OpenCode はファイル全体を検査し、以下の関連する変更を適用し、変更不要な設定を書き換えないようにできます。変換は一度に行う必要はなく、サポート対象の V1 と V2 ネイティブのフィールドはトップレベルで共存できます。両方の形式が同じ正規の値を設定している場合、JSON のキーの順序に関係なく、有効な V2 ネイティブの値が優先されます。
 
-ネストした設定で形式を混在できる範囲は限られています。OpenCode は `mcp`、`compaction`、`experimental` の中では V1 と V2 のフィールドが混在していても認識しますが、個々のエージェント、プロバイダー、コマンド、モデルの中で形式を再帰的に判定することはありません。各エントリ内では形式を統一してください。対応している V1 構文を使うだけなら警告は出ません。不正な値、未対応の旧フィールド、V1 と V2 で競合する値には警告が出ますが、それらとは無関係の有効な設定は引き続き読み込まれます。
+ネストした設定で形式を混在できる範囲は限られています。LM9 OpenCode は `mcp`、`compaction`、`experimental` の中では V1 と V2 のフィールドが混在していても認識しますが、個々のエージェント、プロバイダー、コマンド、モデルの中で形式を再帰的に判定することはありません。各エントリ内では形式を統一してください。対応している V1 構文を使うだけなら警告は出ません。不正な値、未対応の旧フィールド、V1 と V2 で競合する値には警告が出ますが、それらとは無関係の有効な設定は引き続き読み込まれます。
 
 ### 権限とツール
 
@@ -156,10 +156,10 @@ V2 では Todo はデフォルトでオフです。有効にするには実験�
 
 エージェントの [`request.body`](/agents#request) は保持されますがモデルには送信されないため、V1 の `temperature`、`top_p`、`options` はそこで効果を持ちません。代わりにモデルのバリアントで設定してください。DeepSeek は thinking をオフにした場合にのみ `temperature` を適用するため、このバリアントでは thinking もオフにします。
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "providers": {
-    "opencode": {
+    "lm9-opencode": {
       "models": {
         "deepseek-v4.1-flash": {
           "variants": [{ "id": "review", "body": { "thinking": { "type": "disabled" }, "temperature": 0.2 } }],
@@ -422,13 +422,13 @@ V1 のプロバイダーフィルターには 1 対 1 で対応する V2 ネイ�
 - `autoupdate` は `update` になります。`false` は `"disable"`、`"notify"` は `"notify"`、`true` は `"auto"` に対応します。
 - `small_model` は、組み込みの `title` エージェントの `model` の選択になります。V2 ネイティブの設定では `agents.title.model` を使用してください。
 
-これらのフィールドは V1 の構文のまま保持できます。OpenCode は警告なしで正規化します。
+これらのフィールドは V1 の構文のまま保持できます。LM9 OpenCode は警告なしで正規化します。
 
 ### 受け付けるがサポートしないフィールド
 
 V1 のスキーマは、V2 でサポートされる動作のないフィールドも受け付けていました。V2 はこれらの値を無視し、有効な設定と誤解されないよう警告を出します。
 
-- `logLevel`：OpenCode を起動するときに `OPENCODE_LOG_LEVEL` を使用してください。
+- `logLevel`：LM9 OpenCode を起動するときに `LM9_OPENCODE_LOG_LEVEL` を使用してください。
 - `server`：V2 のサービスと明示的なサーバーのオプションを使用してください。サーバー API は意図的な破壊的変更です。
 - トップレベルの `subagent_depth`：代わりに `experimental.subagent_depth` を使用してください。
 - `compaction.tail_turns` と `compaction.prune`：V2 は代わりに `compaction.keep.tokens` とチェックポイントベースのコンパクションを使用します。
@@ -495,16 +495,16 @@ V2 は `.opencode/skill/` と `.opencode/skills/` の両方からスキルを検
 
 ### 指示ファイル
 
-既存の `AGENTS.md` ファイルは移動する必要がありません。V2 はグローバルの `~/.config/opencode/AGENTS.md` に加え、カレントディレクトリからホームディレクトリまでの各階層にある `AGENTS.md` を検出します。ホームディレクトリ外のプロジェクトでは、プロジェクトルートまで探索します。
+既存の `AGENTS.md` ファイルは移動する必要がありません。V2 はグローバルの `~/.config/lm9-opencode/AGENTS.md` に加え、カレントディレクトリからホームディレクトリまでの各階層にある `AGENTS.md` を検出します。ホームディレクトリ外のプロジェクトでは、プロジェクトルートまで探索します。
 
-V2 は V1 の `CLAUDE.md` のフォールバックを保ちます。`AGENTS.md` のないディレクトリはその `CLAUDE.md` を使用し、グローバルの `AGENTS.md` がない場合は `~/.claude/CLAUDE.md` が代わりになります。`OPENCODE_DISABLE_CLAUDE_CODE` はすべての `CLAUDE.md` をスキップし、`OPENCODE_DISABLE_CLAUDE_CODE_PROMPT` も同様です（V1 では `~/.claude/CLAUDE.md` のみをスキップしていました）。ツリーのどこかで最初に見つかったファイル名で停止した V1 とは異なり、V2 はディレクトリごとに選択するため、ルートの `AGENTS.md` がネストした `CLAUDE.md` を隠すことはなくなりました。[指示](/instructions)を参照してください。
+V2 は V1 の `CLAUDE.md` のフォールバックを保ちます。`AGENTS.md` のないディレクトリはその `CLAUDE.md` を使用し、グローバルの `AGENTS.md` がない場合は `~/.claude/CLAUDE.md` が代わりになります。`LM9_OPENCODE_DISABLE_CLAUDE_CODE` はすべての `CLAUDE.md` をスキップし、`LM9_OPENCODE_DISABLE_CLAUDE_CODE_PROMPT` も同様です（V1 では `~/.claude/CLAUDE.md` のみをスキップしていました）。ツリーのどこかで最初に見つかったファイル名で停止した V1 とは異なり、V2 はディレクトリごとに選択するため、ルートの `AGENTS.md` がネストした `CLAUDE.md` を隠すことはなくなりました。[指示](/instructions)を参照してください。
 
 ## ターミナルクライアントの設定
 
 V2 は、階層化された V1 の `tui.json(c)` ファイルを、1 つのグローバルなターミナルクライアント設定ファイルに置き換えます。
 
 ```text
-~/.config/opencode/cli.json
+~/.config/lm9-opencode/cli.json
 ```
 
 このファイルはターミナルクライアントが所有し、バックグラウンドサービスは読み込みません。`cli.json` がない場合、V2 のターミナルクライアントの初回起動時に、サポート対象のグローバルの `tui.json` 設定と保存済みの環境設定を移行し、V1 のファイルは変更しません。V2 のクライアント設定はグローバルであるため、プロジェクトローカルのクライアント設定は移行されません。現在のクライアント設定のリファレンスについては [CLI の設定](/cli/config)を参照してください。
@@ -518,13 +518,13 @@ V2 は、階層化された V1 の `tui.json(c)` ファイルを、1 つのグ�
 ```jsonc
 // V1
 {
-  "plugin": ["opencode-example-plugin", ["./plugin/local.ts", { "enabled": true }]]
+  "plugin": ["lm9-opencode-example-plugin", ["./plugin/local.ts", { "enabled": true }]]
 }
 
 // V2
 {
   "plugins": [
-    "opencode-example-plugin",
+    "lm9-opencode-example-plugin",
     {
       "package": "./plugin/local",
       "options": { "enabled": true }
@@ -543,23 +543,23 @@ V2 は `.opencode/plugin/` と `.opencode/plugins/` の両方からローカル�
 
 ## サーバー API とクライアント
 
-OpenCode 2 では、サーバー API が使いやすくなり、クライアントも一新されました。V1 のサーバー API を呼び出す連携は、V2 の API に移行する必要があります。
+LM9 OpenCode 2 では、サーバー API が使いやすくなり、クライアントも一新されました。V1 のサーバー API を呼び出す連携は、V2 の API に移行する必要があります。
 
-リリースされた V2 の API にアクセスするには `@opencode/client` パッケージを使用します。エンドポイント、リクエストの型、レスポンスについては、生成された [API リファレンス](/build/api)を参照してください。
+リリースされた V2 の API にアクセスするには `@lm9opencode/client` パッケージを使用します。エンドポイント、リクエストの型、レスポンスについては、生成された [API リファレンス](/build/api)を参照してください。
 
 ### サーバーの認証
 
 V2 のサーバーは引き続き HTTP Basic 認証を使用しますが、次の変更があります。
 
-- `OPENCODE_PASSWORD` がパスワードを設定します。`OPENCODE_SERVER_PASSWORD` も引き続き機能します。
-- `OPENCODE_SERVER_USERNAME` はサポートされなくなりました。ユーザー名は常に `opencode` です。
+- `LM9_OPENCODE_PASSWORD` がパスワードを設定します。`LM9_OPENCODE_SERVER_PASSWORD` も引き続き機能します。
+- `LM9_OPENCODE_SERVER_USERNAME` はサポートされなくなりました。ユーザー名は常に `lm9-opencode` です。
 
 ```bash
 # V1
-OPENCODE_SERVER_USERNAME=alice OPENCODE_SERVER_PASSWORD=secret opencode serve
+LM9_OPENCODE_SERVER_USERNAME=alice LM9_OPENCODE_SERVER_PASSWORD=secret lm9-opencode serve
 
 # V2
-OPENCODE_PASSWORD=secret opencode serve
+LM9_OPENCODE_PASSWORD=secret lm9-opencode serve
 ```
 
 [Web](/cli/web#authentication)を参照してください。

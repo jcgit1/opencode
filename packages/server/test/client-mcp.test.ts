@@ -1,13 +1,13 @@
 import { expect } from "bun:test"
 import { NodeHttpServer } from "@effect/platform-node"
-import { Location } from "@opencode/core/location"
-import { AbsolutePath } from "@opencode/core/schema"
-import { LocationLifecycle } from "@opencode/core/location-lifecycle"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
-import { Mcp } from "@opencode/core/mcp/index"
-import { Session } from "@opencode/core/session"
-import { Tool } from "@opencode/core/tool"
-import { McpTool } from "@opencode/core/tool/mcp"
+import { Location } from "@lm9opencode/core/location"
+import { AbsolutePath } from "@lm9opencode/core/schema"
+import { LocationLifecycle } from "@lm9opencode/core/location-lifecycle"
+import { LocationServiceMap } from "@lm9opencode/core/location-service-map"
+import { Mcp } from "@lm9opencode/core/mcp/index"
+import { Session } from "@lm9opencode/core/session"
+import { Tool } from "@lm9opencode/core/tool"
+import { McpTool } from "@lm9opencode/core/tool/mcp"
 import { Context, Effect, Exit, Layer, Schedule, Scope } from "effect"
 import { HttpRouter, HttpServer } from "effect/http"
 import { createServer } from "node:http"
@@ -23,10 +23,10 @@ declare const WebSocket: {
   new (url: string | URL, options?: Bun.WebSocketOptions): globalThis.WebSocket
 }
 
-const authorization = `Basic ${btoa("opencode:secret")}`
+const authorization = `Basic ${btoa("lm9-opencode:secret")}`
 
 const serve = Effect.fnUntraced(function* () {
-  const directory = (yield* tmpdirScoped("opencode-client-mcp-")).path
+  const directory = (yield* tmpdirScoped("lm9-opencode-client-mcp-")).path
   const context = yield* Layer.build(
     createRoutes({
       password: "secret",
@@ -317,7 +317,7 @@ it.live(
   "shuts the server down while a client is attached",
   () =>
     Effect.gen(function* () {
-      const directory = (yield* tmpdirScoped("opencode-client-mcp-")).path
+      const directory = (yield* tmpdirScoped("lm9-opencode-client-mcp-")).path
       // Released before the directory so the server lets go of it first; closing twice is a no-op.
       const scope = yield* Effect.acquireRelease(Scope.make(), (scope) => Scope.close(scope, Exit.void))
       const server = yield* ServerProcess.start<never, never>(

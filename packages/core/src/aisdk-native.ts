@@ -1,7 +1,7 @@
 export * as AISDKNative from "./aisdk-native.js"
 
 import { Effect, Option, Schema, Struct } from "effect"
-import { isRecord } from "@opencode/util/record"
+import { isRecord } from "@lm9opencode/util/record"
 import type { Provider } from "./provider.js"
 
 const AISDK_PREFIX = "aisdk:"
@@ -16,7 +16,7 @@ export function packageName(value: undefined): undefined
 export function packageName(value: string | undefined): string | undefined
 export function packageName(value: string | undefined) {
   // Native provider entrypoints can persist in user configuration across the npm scope migration.
-  if (value?.startsWith("@opencode-ai/ai/")) return value.replace("@opencode-ai/", "@opencode/")
+  if (value?.startsWith("@lm9-opencode-ai/ai/")) return value.replace("@lm9-opencode-ai/", "@lm9opencode/")
   if (value === undefined || !isAISDK(value)) return value
   return value.slice(AISDK_PREFIX.length)
 }
@@ -95,7 +95,7 @@ export function rewrite<ID extends string>(
   if (target.package !== undefined || replacement !== input.specifier) target.package = replacement
   // Without `provider`, the native compatible package reports every AI SDK-mapped host as `openai-compatible`.
   const identity =
-    replacement === "@opencode/ai/providers/openai-compatible" && !input.builtins.has(input.specifier)
+    replacement === "@lm9opencode/ai/providers/openai-compatible" && !input.builtins.has(input.specifier)
       ? { provider: input.canonical ?? input.providerID }
       : {}
   target.settings = target.settings === undefined ? undefined : { ...translated.settings, ...identity }
@@ -115,32 +115,32 @@ export function rewrite<ID extends string>(
 }
 
 const PACKAGES: Readonly<Record<string, string>> = {
-  "@ai-sdk/amazon-bedrock": "@opencode/ai/providers/amazon-bedrock",
-  "@ai-sdk/alibaba": "@opencode/ai/providers/alibaba/chat",
-  "@ai-sdk/anthropic": "@opencode/ai/providers/anthropic",
-  "@ai-sdk/azure": "@opencode/ai/providers/azure/responses",
-  "@ai-sdk/cerebras": "@opencode/ai/providers/cerebras",
-  "@ai-sdk/cohere": "@opencode/ai/providers/cohere",
-  "@ai-sdk/deepinfra": "@opencode/ai/providers/deepinfra",
-  "@ai-sdk/google": "@opencode/ai/providers/google",
-  "@ai-sdk/google-vertex": "@opencode/ai/providers/google-vertex",
-  "@ai-sdk/google-vertex/anthropic": "@opencode/ai/providers/google-vertex/messages",
-  "@ai-sdk/groq": "@opencode/ai/providers/groq",
-  "@ai-sdk/mistral": "@opencode/ai/providers/mistral",
-  "@ai-sdk/openai": "@opencode/ai/providers/openai",
-  "@ai-sdk/openai-compatible": "@opencode/ai/providers/openai-compatible",
-  "@ai-sdk/togetherai": "@opencode/ai/providers/togetherai",
-  "@ai-sdk/xai": "@opencode/ai/providers/xai",
-  "@ai-sdk/gateway": "@opencode/ai/providers/vercel-ai-gateway",
-  "@openrouter/ai-sdk-provider": "@opencode/ai/providers/openrouter",
-  "ai-gateway-provider": "@opencode/ai/providers/cloudflare-ai-gateway",
-  "venice-ai-sdk-provider": "@opencode/ai/providers/venice",
+  "@ai-sdk/amazon-bedrock": "@lm9opencode/ai/providers/amazon-bedrock",
+  "@ai-sdk/alibaba": "@lm9opencode/ai/providers/alibaba/chat",
+  "@ai-sdk/anthropic": "@lm9opencode/ai/providers/anthropic",
+  "@ai-sdk/azure": "@lm9opencode/ai/providers/azure/responses",
+  "@ai-sdk/cerebras": "@lm9opencode/ai/providers/cerebras",
+  "@ai-sdk/cohere": "@lm9opencode/ai/providers/cohere",
+  "@ai-sdk/deepinfra": "@lm9opencode/ai/providers/deepinfra",
+  "@ai-sdk/google": "@lm9opencode/ai/providers/google",
+  "@ai-sdk/google-vertex": "@lm9opencode/ai/providers/google-vertex",
+  "@ai-sdk/google-vertex/anthropic": "@lm9opencode/ai/providers/google-vertex/messages",
+  "@ai-sdk/groq": "@lm9opencode/ai/providers/groq",
+  "@ai-sdk/mistral": "@lm9opencode/ai/providers/mistral",
+  "@ai-sdk/openai": "@lm9opencode/ai/providers/openai",
+  "@ai-sdk/openai-compatible": "@lm9opencode/ai/providers/openai-compatible",
+  "@ai-sdk/togetherai": "@lm9opencode/ai/providers/togetherai",
+  "@ai-sdk/xai": "@lm9opencode/ai/providers/xai",
+  "@ai-sdk/gateway": "@lm9opencode/ai/providers/vercel-ai-gateway",
+  "@openrouter/ai-sdk-provider": "@lm9opencode/ai/providers/openrouter",
+  "ai-gateway-provider": "@lm9opencode/ai/providers/cloudflare-ai-gateway",
+  "venice-ai-sdk-provider": "@lm9opencode/ai/providers/venice",
 }
 
 const protocols = (name: string) => ({
-  "@ai-sdk/openai-compatible": `@opencode/ai/providers/${name}/chat`,
-  "@ai-sdk/anthropic": `@opencode/ai/providers/${name}/messages`,
-  "@ai-sdk/openai": `@opencode/ai/providers/${name}/responses`,
+  "@ai-sdk/openai-compatible": `@lm9opencode/ai/providers/${name}/chat`,
+  "@ai-sdk/anthropic": `@lm9opencode/ai/providers/${name}/messages`,
+  "@ai-sdk/openai": `@lm9opencode/ai/providers/${name}/responses`,
 })
 
 const HOSTS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
@@ -150,21 +150,21 @@ const HOSTS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   "alibaba-coding-plan-cn": protocols("alibaba"),
   "alibaba-token-plan": protocols("alibaba"),
   "alibaba-token-plan-cn": protocols("alibaba"),
-  baseten: { "@ai-sdk/openai-compatible": "@opencode/ai/providers/baseten" },
+  baseten: { "@ai-sdk/openai-compatible": "@lm9opencode/ai/providers/baseten" },
   "cloudflare-ai-gateway": {
-    "@ai-sdk/anthropic": "@opencode/ai/providers/cloudflare-ai-gateway",
-    "@ai-sdk/openai": "@opencode/ai/providers/cloudflare-ai-gateway",
-    "@ai-sdk/openai-compatible": "@opencode/ai/providers/cloudflare-ai-gateway",
-    "ai-gateway-provider": "@opencode/ai/providers/cloudflare-ai-gateway",
+    "@ai-sdk/anthropic": "@lm9opencode/ai/providers/cloudflare-ai-gateway",
+    "@ai-sdk/openai": "@lm9opencode/ai/providers/cloudflare-ai-gateway",
+    "@ai-sdk/openai-compatible": "@lm9opencode/ai/providers/cloudflare-ai-gateway",
+    "ai-gateway-provider": "@lm9opencode/ai/providers/cloudflare-ai-gateway",
   },
-  cohere: { "@ai-sdk/openai-compatible": "@opencode/ai/providers/cohere/chat" },
-  "cloudflare-workers-ai": { "@ai-sdk/openai-compatible": "@opencode/ai/providers/cloudflare-workers-ai" },
-  deepseek: { "@ai-sdk/openai-compatible": "@opencode/ai/providers/deepseek" },
-  digitalocean: { "@ai-sdk/openai-compatible": "@opencode/ai/providers/digitalocean" },
-  "fireworks-ai": { "@ai-sdk/openai-compatible": "@opencode/ai/providers/fireworks" },
+  cohere: { "@ai-sdk/openai-compatible": "@lm9opencode/ai/providers/cohere/chat" },
+  "cloudflare-workers-ai": { "@ai-sdk/openai-compatible": "@lm9opencode/ai/providers/cloudflare-workers-ai" },
+  deepseek: { "@ai-sdk/openai-compatible": "@lm9opencode/ai/providers/deepseek" },
+  digitalocean: { "@ai-sdk/openai-compatible": "@lm9opencode/ai/providers/digitalocean" },
+  "fireworks-ai": { "@ai-sdk/openai-compatible": "@lm9opencode/ai/providers/fireworks" },
   "google-vertex": {
-    "@ai-sdk/openai-compatible": "@opencode/ai/providers/google-vertex/chat",
-    "@ai-sdk/mistral": "@opencode/ai/providers/google-vertex/mistral",
+    "@ai-sdk/openai-compatible": "@lm9opencode/ai/providers/google-vertex/chat",
+    "@ai-sdk/mistral": "@lm9opencode/ai/providers/google-vertex/mistral",
   },
   "kimi-for-coding": protocols("moonshot"),
   meta: protocols("meta"),
@@ -174,9 +174,9 @@ const HOSTS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   "minimax-cn-coding-plan": protocols("minimax"),
   moonshotai: protocols("moonshot"),
   "moonshotai-cn": protocols("moonshot"),
-  zai: { "@ai-sdk/openai-compatible": "@opencode/ai/providers/zai/chat" },
+  zai: { "@ai-sdk/openai-compatible": "@lm9opencode/ai/providers/zai/chat" },
   "zai-coding-plan": protocols("zai-coding-plan"),
-  zhipuai: { "@ai-sdk/openai-compatible": "@opencode/ai/providers/zai/chat" },
+  zhipuai: { "@ai-sdk/openai-compatible": "@lm9opencode/ai/providers/zai/chat" },
   "zhipuai-coding-plan": protocols("zai-coding-plan"),
 }
 
@@ -185,7 +185,7 @@ export function native(npm: string, context: Context & { readonly settings?: Pro
   const host = hosts && Object.hasOwn(hosts, npm) ? hosts[npm] : undefined
   if (host) return host
   if (npm === "@ai-sdk/amazon-bedrock/mantle") return mantle(context.modelID)
-  if (npm === "@ai-sdk/azure" && azureChat(context)) return "@opencode/ai/providers/azure/chat"
+  if (npm === "@ai-sdk/azure" && azureChat(context)) return "@lm9opencode/ai/providers/azure/chat"
   return Object.hasOwn(PACKAGES, npm) ? PACKAGES[npm] : undefined
 }
 
@@ -194,17 +194,17 @@ const azureChat = (context: Context & { readonly settings?: Provider.Settings })
 
 // Mantle serves Claude only through Anthropic Messages and GPT-OSS only through Chat.
 const mantle = (modelID: string | undefined) => {
-  if (modelID === undefined) return "@opencode/ai/providers/amazon-bedrock/mantle"
-  if (modelID.includes("anthropic.")) return "@opencode/ai/providers/amazon-bedrock/mantle/messages"
-  return `@opencode/ai/providers/amazon-bedrock/mantle/${modelID.includes("gpt-oss") ? "chat" : "responses"}`
+  if (modelID === undefined) return "@lm9opencode/ai/providers/amazon-bedrock/mantle"
+  if (modelID.includes("anthropic.")) return "@lm9opencode/ai/providers/amazon-bedrock/mantle/messages"
+  return `@lm9opencode/ai/providers/amazon-bedrock/mantle/${modelID.includes("gpt-oss") ? "chat" : "responses"}`
 }
 
 // Old hyphenated Vertex entrypoints that stale configs may still name.
 const LEGACY_VERTEX: Readonly<Record<string, string>> = {
-  "@opencode/ai/providers/google-vertex-chat": "@opencode/ai/providers/google-vertex/chat",
-  "@opencode/ai/providers/google-vertex-responses": "@opencode/ai/providers/google-vertex/responses",
-  "@opencode/ai/providers/google-vertex-interactions": "@opencode/ai/providers/google-vertex/interactions",
-  "@opencode/ai/providers/google-vertex-mistral": "@opencode/ai/providers/google-vertex/mistral",
+  "@lm9opencode/ai/providers/google-vertex-chat": "@lm9opencode/ai/providers/google-vertex/chat",
+  "@lm9opencode/ai/providers/google-vertex-responses": "@lm9opencode/ai/providers/google-vertex/responses",
+  "@lm9opencode/ai/providers/google-vertex-interactions": "@lm9opencode/ai/providers/google-vertex/interactions",
+  "@lm9opencode/ai/providers/google-vertex-mistral": "@lm9opencode/ai/providers/google-vertex/mistral",
 }
 
 function resolve(
@@ -218,14 +218,14 @@ function resolve(
     (Object.hasOwn(HOSTS, context.providerID) && Object.hasOwn(HOSTS[context.providerID], npm))
   )
     return native(npm, context)
-  if (npm === "@opencode/ai/providers/amazon-bedrock/mantle" || npm === "@opencode/ai/providers/amazon-bedrock-mantle")
+  if (npm === "@lm9opencode/ai/providers/amazon-bedrock/mantle" || npm === "@lm9opencode/ai/providers/amazon-bedrock-mantle")
     return mantle(context.modelID)
   if (Object.hasOwn(LEGACY_VERTEX, npm)) return LEGACY_VERTEX[npm]
   if (
-    (npm === "@opencode/ai/providers/azure" || npm === "@opencode/ai/providers/azure/responses") &&
+    (npm === "@lm9opencode/ai/providers/azure" || npm === "@lm9opencode/ai/providers/azure/responses") &&
     azureChat(context)
   )
-    return "@opencode/ai/providers/azure/chat"
+    return "@lm9opencode/ai/providers/azure/chat"
   return context.builtins.has(npm) ? npm : undefined
 }
 
@@ -236,18 +236,18 @@ type Overlay = {
 }
 
 function options(replacement: string, modelID: string | undefined, settings: Legacy): Overlay {
-  const converse = replacement === "@opencode/ai/providers/amazon-bedrock" && modelID !== undefined
+  const converse = replacement === "@lm9opencode/ai/providers/amazon-bedrock" && modelID !== undefined
   const kept = Struct.omit(settings, ["headers", "extraBody", "useCompletionUrls", ...OPENROUTER_KEYS])
   const thinking = converse ? bedrockThinking(modelID, settings) : undefined
   return {
     settings: {
-      ...(replacement.startsWith("@opencode/ai/providers/amazon-bedrock") ? bedrockSettings(kept, converse) : kept),
+      ...(replacement.startsWith("@lm9opencode/ai/providers/amazon-bedrock") ? bedrockSettings(kept, converse) : kept),
       ...(thinking === undefined ? {} : { thinking }),
     },
     ...(settings.headers === undefined ? {} : { headers: settings.headers }),
     ...(settings.extraBody === undefined ? {} : { body: settings.extraBody }),
     ...(converse ? bedrockRequest(modelID, settings) : {}),
-    ...(replacement === "@opencode/ai/providers/openrouter" ? openRouterRequest(settings) : {}),
+    ...(replacement === "@lm9opencode/ai/providers/openrouter" ? openRouterRequest(settings) : {}),
   }
 }
 

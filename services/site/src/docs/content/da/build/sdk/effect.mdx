@@ -1,12 +1,12 @@
 ---
 title: "Effect SDK"
-description: "Kør OpenCode i et Effect-program med @opencode/sdk/effect, det indlejrede SDK skrevet til Effect."
+description: "Kør LM9 OpenCode i et Effect-program med @lm9opencode/sdk/effect, det indlejrede SDK skrevet til Effect."
 ---
 
-`@opencode/sdk/effect` er det indlejrede SDK skrevet til Effect. Operationerne returnerer typede Effects og Streams. Når det Scope, de hører til, lukkes, frigives routeren, Location-tjenesterne, fibers og pluginregistreringerne.
+`@lm9opencode/sdk/effect` er det indlejrede SDK skrevet til Effect. Operationerne returnerer typede Effects og Streams. Når det Scope, de hører til, lukkes, frigives routeren, Location-tjenesterne, fibers og pluginregistreringerne.
 
 ```sh
-bun add @opencode/sdk effect@4.0.1
+bun add @lm9opencode/sdk effect@4.0.1
 ```
 
 ## Opret en vært
@@ -14,12 +14,12 @@ bun add @opencode/sdk effect@4.0.1
 Opret værten i `Effect.scoped`, og brug derefter de genererede API-grupper eller aliaset `sessions`.
 
 ```ts
-import { AbsolutePath, Location, OpenCode } from "@opencode/sdk/effect"
+import { AbsolutePath, Location, LM9 OpenCode } from "@lm9opencode/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.scoped(
   Effect.gen(function* () {
-    const opencode = yield* OpenCode.create()
+    const lm9-opencode = yield* LM9 OpenCode.create()
     const session = yield* opencode.sessions.create({
       location: Location.Ref.make({ directory: AbsolutePath.make("/workspace") }),
     })
@@ -35,7 +35,7 @@ const session = await Effect.runPromise(program)
 ```
 
 Den indlejrede vært bruger samme skemaværdier, erklærede fejl, indstillinger for anmodningen og Streams som
-`@opencode/client/effect`.
+`@lm9opencode/client/effect`.
 
 ```ts
 const info = yield* opencode.server.info()
@@ -50,18 +50,18 @@ Streaming-endpoints returnerer Effect-`Stream`-værdier. Start de læsere, der s
 import { Effect, Stream } from "effect"
 
 yield* opencode.events.subscribe().pipe(
-  Stream.runForEach((event) => Effect.logInfo("OpenCode event", { type: event.type })),
+  Stream.runForEach((event) => Effect.logInfo("LM9 OpenCode event", { type: event.type })),
   Effect.forkScoped,
 )
 ```
 
 ## Tilpas
 
-Tilpas din OpenCode-instans ved at registrere Effect-plugins. Brug den indlejrede
+Tilpas din LM9 OpenCode-instans ved at registrere Effect-plugins. Brug den indlejrede
 host til at tilpasse agenter, modeller, værktøjer og anden adfærd:
 
 ```ts
-import { Plugin } from "@opencode/plugin/effect"
+import { Plugin } from "@lm9opencode/plugin/effect"
 import { Effect } from "effect"
 
 const plugin = Plugin.define({
@@ -85,16 +85,16 @@ hooks, transforms, værktøjer og den komplette plugin-kontekst.
 
 ## Layer
 
-Brug `OpenCode.layer()`, når den indlejrede vært skal være en applikationstjeneste.
+Brug `LM9 OpenCode.layer()`, når den indlejrede vært skal være en applikationstjeneste.
 
 ```ts
-import { OpenCode } from "@opencode/sdk/effect"
+import { LM9 OpenCode } from "@lm9opencode/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.gen(function* () {
-  const opencode = yield* OpenCode.Service
+  const lm9-opencode = yield* LM9 OpenCode.Service
   return yield* opencode.server.info()
 })
 
-const health = await Effect.runPromise(program.pipe(Effect.provide(OpenCode.layer())))
+const health = await Effect.runPromise(program.pipe(Effect.provide(LM9 OpenCode.layer())))
 ```

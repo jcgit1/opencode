@@ -10,8 +10,8 @@ use std::cell::Cell;
 use std::collections::{HashMap, HashSet};
 use std::sync::atomic::{AtomicU64, Ordering};
 
-use opencode_kernel::{Feature, KernelBuilder, Slot};
-use opencode_kit::servers::ServerKey;
+use lm9_opencode_kernel::{Feature, KernelBuilder, Slot};
+use lm9_opencode_kit::servers::ServerKey;
 use rune::{AnimExt as _, Spring, Tx, WakeKey};
 
 use crate::App;

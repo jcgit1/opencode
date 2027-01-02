@@ -1,5 +1,5 @@
 {
-  "name": "opencode-legacy-production",
+  "name": "lm9-opencode-legacy-production",
   "compatibilityDate": "2026-07-25",
   "compatibilityFlags": ["nodejs_compat"],
   "domains": ["opncd.ai", "api.opencode.ai"],

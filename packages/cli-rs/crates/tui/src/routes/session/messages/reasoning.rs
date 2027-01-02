@@ -1,13 +1,13 @@
 //! Expandable assistant reasoning.
 
-use opencode_api::generated::{
+use lm9_opencode_api::generated::{
     SessionMessageAssistant, SessionMessageAssistantContentItem, SessionMessageAssistantReasoning,
 };
-use opencode_tui_ui::motion::Spinner;
+use lm9_opencode_tui_ui::motion::Spinner;
 use opentui::widget::Markdown;
 
 use super::list::{Context, Switch};
-use opencode_tui_ui::locale::duration;
+use lm9_opencode_tui_ui::locale::duration;
 
 use crate::prelude::*;
 
@@ -59,7 +59,7 @@ impl Reasoning {
     pub fn new(cx: &Context<'_>) -> Self {
         let border = border(cx.theme);
         let header = View::new(cx.app).border(BorderStyle::Heavy).border_sides(Sides::NONE).border_color(border);
-        let markdown = opencode_tui_ui::markdown::view_without_hook(
+        let markdown = lm9_opencode_tui_ui::markdown::view_without_hook(
             cx.app,
             cx.theme,
             cx.thinking_syntax,
@@ -96,7 +96,7 @@ impl Reasoning {
             inner.layout();
         }));
         inner.header.on_hover(bind!(inner, |inner, _, hovered| {
-            inner.header.mouse_pointer(opencode_tui_ui::click_pointer(inner.state.borrow().hide));
+            inner.header.mouse_pointer(lm9_opencode_tui_ui::click_pointer(inner.state.borrow().hide));
             inner.hover.set(hovered);
             inner.layout();
         }));
@@ -113,7 +113,7 @@ impl Reasoning {
         let border = border(cx.theme);
         inner.header.border_color(border);
         inner.body.border_color(border);
-        opencode_tui_ui::markdown::restyle(&inner.markdown, cx.theme, colors(cx.theme), cx.thinking_syntax);
+        lm9_opencode_tui_ui::markdown::restyle(&inner.markdown, cx.theme, colors(cx.theme), cx.thinking_syntax);
         // The header recolors as on a hover, so a running spinner keeps its frame.
         inner.layout();
     }
@@ -130,8 +130,8 @@ impl Reasoning {
         let end = time.and_then(|time| time.completed).or(message.time.completed);
         let start = time.map_or(message.time.created, |time| time.created);
         let markdown = &self.0.markdown;
-        if !self.0.hooked.get() && opencode_tui_ui::markdown::may_hold_math(&content, cx.renderers) {
-            opencode_tui_ui::markdown::inline_hook(markdown, cx.renderers, |spans, _| spans);
+        if !self.0.hooked.get() && lm9_opencode_tui_ui::markdown::may_hold_math(&content, cx.renderers) {
+            lm9_opencode_tui_ui::markdown::inline_hook(markdown, cx.renderers, |spans, _| spans);
             self.0.hooked.set(true);
         }
         markdown.conceal(cx.conceal);
@@ -239,7 +239,7 @@ fn border(theme: &Theme) -> Color {
 }
 
 fn colors(theme: &Theme) -> opentui::widget::MarkdownColors {
-    opentui::widget::MarkdownColors { text: theme.text.muted, ..opencode_tui_ui::markdown::colors(theme) }
+    opentui::widget::MarkdownColors { text: theme.text.muted, ..lm9_opencode_tui_ui::markdown::colors(theme) }
 }
 
 /// `reasoningContent`: the text without OpenRouter's first `[REDACTED]` placeholder, trimmed.

@@ -1,5 +1,5 @@
 {
-  "name": "opencode-production-files",
+  "name": "lm9-opencode-production-files",
   "main": "index.js",
   "no_bundle": true,
   "compatibility_date": "2026-08-01",
@@ -7,5 +7,5 @@
   "preview_urls": false,
   "vars": { "STAGE": "production" },
   "routes": [{ "pattern": "opencode.ai/files/*", "zone_name": "opencode.ai" }],
-  "r2_buckets": [{ "binding": "FILES", "bucket_name": "opencode-production-files" }]
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "lm9-opencode-production-files" }]
 }

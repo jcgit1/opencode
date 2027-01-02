@@ -4,9 +4,9 @@ use crate::common::*;
 
 use std::sync::{Arc, Mutex};
 
-use opencode_api::generated::SessionID;
-use opencode_store::assets::SETTLE;
-use opencode_store::{AssetStatus, Data, Options};
+use lm9_opencode_api::generated::SessionID;
+use lm9_opencode_store::assets::SETTLE;
+use lm9_opencode_store::{AssetStatus, Data, Options};
 use serde_json::{Value, json};
 
 fn sid(id: &str) -> SessionID {

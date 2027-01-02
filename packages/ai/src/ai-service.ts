@@ -18,4 +18,4 @@ export interface Interface extends TextOperations {
   readonly transcription: MediaClient.Interface<TranscriptionRequest, TranscriptionEvent, TranscriptionResponse>
 }
 
-export class AIService extends Context.Service<AIService, Interface>()("@opencode/ai") {}
+export class AIService extends Context.Service<AIService, Interface>()("@lm9opencode/ai") {}

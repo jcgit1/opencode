@@ -13,9 +13,9 @@ use std::borrow::Cow;
 use std::hash::{Hash, Hasher};
 use std::rc::Rc;
 
-use opencode_kit::model::{SessionInfo, Transcript};
-use opencode_plugin_runtime::icons as plugin_icons;
-use opencode_plugin_spec::SlotName;
+use lm9_opencode_kit::model::{SessionInfo, Transcript};
+use lm9_opencode_plugin_runtime::icons as plugin_icons;
+use lm9_opencode_plugin_spec::SlotName;
 use rune::{El, Tx, icon, row};
 
 use crate::App;
@@ -93,7 +93,7 @@ fn with_header_plugins_dyn(s: &App, f: &mut dyn FnMut(&HeaderPluginsEntry)) {
     let plugins_ver = rune::Tracked::version(&s.plugins);
     let contrib_epoch = crate::plugin_host::contrib::epoch();
     let keymap_ver = crate::keymap::overrides::version();
-    let locale_id = opencode_i18n::locale().id();
+    let locale_id = lm9_opencode_i18n::locale().id();
     CACHE.with_borrow_mut(|entries| {
         if let Some(pos) = entries.iter().position(|e| {
             e.plugins_id == plugins_id
@@ -309,7 +309,7 @@ fn details_button(s: &App, p: &Pal, info: &SessionInfo, scope: &str) -> Option<E
     crate::plugin_host::services::session::session_project_id(s, info)?;
 
     let open = rune::Tracked::untracked(&s.plugins).overlay.popover_open("details", "main");
-    let lang = opencode_i18n::locale().id();
+    let lang = lm9_opencode_i18n::locale().id();
     let (details_bind_found, details_bind_hash) =
         with_header_plugins(s, |e| (e.details_bind_found, e.details_bind_hash));
     let inputs = (

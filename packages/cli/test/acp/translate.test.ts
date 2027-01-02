@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test"
-import { OpenCodeEvent, type OpenCodeEventEncoded } from "@opencode/protocol/groups/event"
-import { Session } from "@opencode/schema/session"
-import { SessionMessage } from "@opencode/schema/session-message"
+import { OpenCodeEvent, type OpenCodeEventEncoded } from "@lm9opencode/protocol/groups/event"
+import { Session } from "@lm9opencode/schema/session"
+import { SessionMessage } from "@lm9opencode/schema/session-message"
 import { Schema } from "effect"
 import path from "node:path"
 import { ACPReplay } from "../../src/acp/replay"
@@ -242,7 +242,7 @@ const rows: Row[] = [
     expected: { terminal: "succeeded", failure: "ACPAuthRequiredError" },
   },
   {
-    name: "fails a refusal for OpenCode Go's standing as a service failure, not auth",
+    name: "fails a refusal for LM9 OpenCode Go's standing as a service failure, not auth",
     events: live(failed(root, { type: "provider.go-access", message: "Go has ended" })),
     expected: { failure: "ACPServiceFailureError" },
   },

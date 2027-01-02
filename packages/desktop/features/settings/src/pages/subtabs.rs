@@ -1,10 +1,10 @@
 //! Shared flat inline pill sub-tabs (`tabs-v2` pill in `.settings-subtabs`), matching
 //! `Settings › Extensions` (`MCPs | Plugins | Skills`), used by `Models` and `Projects`.
 
-use opencode_i18n::t;
-use opencode_ui::focus::FocusExt;
-use opencode_ui::palette::Pal;
-use opencode_ui::virtual_key::with_prefixed_key;
+use lm9_opencode_i18n::t;
+use lm9_opencode_ui::focus::FocusExt;
+use lm9_opencode_ui::palette::Pal;
+use lm9_opencode_ui::virtual_key::with_prefixed_key;
 use rune::{Color, El, TextStyle, Tx, row, text};
 
 use super::Page;

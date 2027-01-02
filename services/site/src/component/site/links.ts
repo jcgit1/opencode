@@ -104,7 +104,7 @@ export function siteLinks(t: Translate, route: (path: string) => string, console
         title: "Anomaly",
         links: [
           { label: t("site.nav.console"), href: consoleHref("/console") },
-          { label: "OpenCode Models", href: consoleHref("/console/models") },
+          { label: "LM9 OpenCode Models", href: consoleHref("/console/models") },
           { label: t("site.nav.subscriptions"), href: consoleHref("/console/go") },
           { label: t("nav.enterprise"), href: consoleHref("/console/enterprise") },
           { label: t("legal.privacy"), href: route("/legal/privacy-policy") },

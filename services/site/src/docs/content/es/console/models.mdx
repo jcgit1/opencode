@@ -1,18 +1,18 @@
 ---
 title: "Modelos de Console"
-description: "Una selección de modelos para programación con pago por uso y acceso por API mediante OpenCode Console."
+description: "Una selección de modelos para programación con pago por uso y acceso por API mediante LM9 OpenCode Console."
 ---
 
-OpenCode Console ofrece una lista de modelos probados y verificados por el equipo de OpenCode. Inicia sesión, agrega créditos y obtén una
-clave de API para usarlos con OpenCode u otro agente de programación.
+LM9 OpenCode Console ofrece una lista de modelos probados y verificados por el equipo de LM9 OpenCode. Inicia sesión, agrega créditos y obtén una
+clave de API para usarlos con LM9 OpenCode u otro agente de programación.
 
-Console funciona como cualquier otro proveedor en OpenCode. Es **completamente opcional**, y puedes usar cualquier otro proveedor
-en su lugar. Para una suscripción con uso incluido, consulta [OpenCode Go](/console/go).
+Console funciona como cualquier otro proveedor en LM9 OpenCode. Es **completamente opcional**, y puedes usar cualquier otro proveedor
+en su lugar. Para una suscripción con uso incluido, consulta [LM9 OpenCode Go](/console/go).
 
 ## Cómo funciona
 
 1. Inicia sesión en [Console](https://opencode.ai/console), agrega tus datos de facturación, carga créditos y copia tu clave de API.
-2. Ejecuta `/connect` en la TUI, elige el proveedor de pago por uso de OpenCode y pega tu clave de API.
+2. Ejecuta `/connect` en la TUI, elige el proveedor de pago por uso de LM9 OpenCode y pega tu clave de API.
 
    ```text
    /connect
@@ -28,7 +28,7 @@ Se te cobra por solicitud y puedes agregar créditos a tu cuenta.
 
 ## Endpoints
 
-También puedes acceder a los modelos directamente a través de los siguientes endpoints de API. Los modelos de chat del nivel gratis requieren OpenCode;
+También puedes acceder a los modelos directamente a través de los siguientes endpoints de API. Los modelos de chat del nivel gratis requieren LM9 OpenCode;
 usa modelos de pago o [Go](/console/go) desde otros clientes.
 
 Cada modelo aparece con su API nativa, pero todos los modelos de texto también funcionan a través de las otras API, que Console
@@ -154,10 +154,10 @@ traduce. Consulta las [URL base](/console/harnesses#base-urls) para el conjunto 
 
 </div>
 
-Estos paquetes del AI SDK son para aplicaciones que llaman a los endpoints directamente. Para seleccionar un [modelo](/models) en OpenCode,
+Estos paquetes del AI SDK son para aplicaciones que llaman a los endpoints directamente. Para seleccionar un [modelo](/models) en LM9 OpenCode,
 usa el formato `opencode/<model-id>`:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "opencode/gpt-6.1-sol",
@@ -183,7 +183,7 @@ Usa tu clave de API de OpenCode Console con el endpoint `https://opencode.ai/inf
 
 ```bash
 curl https://opencode.ai/inference/systemone/v1/systemone \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "jev-1.14",
@@ -201,7 +201,7 @@ Puedes hacer varias preguntas en una sola solicitud. Jev las evalúa en paralelo
 
 ```bash
 curl https://opencode.ai/inference/systemone/v1/systemone \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "jev-1.14",
@@ -233,7 +233,7 @@ Selecciona `jev-1.13-free` para acceder al modelo gratuito por tiempo limitado, 
 
 ```bash
 curl https://opencode.ai/inference/systemone/v1/systemone \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gemini-decision-1",
@@ -251,12 +251,12 @@ curl https://opencode.ai/inference/systemone/v1/systemone \
 
 `gpt-image-2.5-sunburst`, `gemini-nano-banana-2.1` y `grok-imagine-image-2.0` generan y editan imágenes. No son modelos de chat, así que nunca aparecen en `/models` ni en el endpoint de modelos,
 y `opencode/<model-id>` no los selecciona. Llámalos en su API nativa con una clave de Console, o deja que la herramienta
-[`generate_image`](/tools#image-generate) de OpenCode use un modelo de imagen definiendo
+[`generate_image`](/tools#image-generate) de LM9 OpenCode use un modelo de imagen definiendo
 `experimental.image_generate.model`, por ejemplo `opencode/gpt-image-2.5-sunburst`.
 
 ```bash
 curl https://opencode.ai/inference/openai/v1/images/generations \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gpt-image-2.5-sunburst",
@@ -271,12 +271,12 @@ Google acepta sus `contents` y `generationConfig` nativos, y xAI sus opciones na
 ### Modelos de embedding
 
 `text-embedding-3-small`, `qwen3-embedding-8b` y los demás modelos de embedding de la tabla anterior convierten texto en
-vectores. OpenCode no los usa para chat, así que nunca aparecen en `/models`, y el nivel gratis no los incluye.
+vectores. LM9 OpenCode no los usa para chat, así que nunca aparecen en `/models`, y el nivel gratis no los incluye.
 [Go](/console/go#embedding-models) incluye algunos. Llámalos en la API Embeddings de OpenAI con una clave de Console.
 
 ```bash
 curl https://opencode.ai/inference/openai/v1/embeddings \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "text-embedding-3-small",
@@ -423,7 +423,7 @@ Console cobra por uso. Los precios se indican **por 1M de tokens**, salvo cuando
 
 **DeepSeek V4.1 Flash 1214 Fast:** esta versión rápida es temporal y solo está disponible por tiempo limitado.
 
-Puede que veas [modelos de bajo costo](/models), como Haiku, Nano o Flash, en tu historial de uso. OpenCode usa estos
+Puede que veas [modelos de bajo costo](/models), como Haiku, Nano o Flash, en tu historial de uso. LM9 OpenCode usa estos
 modelos para generar los títulos de las sesiones.
 
 <Callout>
@@ -459,20 +459,20 @@ Los modelos de embedding solo cobran por tokens de entrada. Los precios son **po
 
 ### Modelos gratis
 
-- DeepSeek V4.1 Flash 1214 Free es gratis en OpenCode por tiempo limitado. Su proveedor sigue una política de retención cero y no usa tus datos para entrenar modelos.
-- MiMo-V2.6-Flash Free está disponible en OpenCode por tiempo limitado. El equipo aprovecha este tiempo para recopilar comentarios.
-- Nemotron 3.5 Lightning Free está disponible en OpenCode por tiempo limitado. El equipo aprovecha este tiempo para recopilar comentarios y mejorar el modelo.
-- Nemotron 3.5 Super VL Free está disponible en OpenCode por tiempo limitado. El equipo aprovecha este tiempo para recopilar comentarios y mejorar el modelo.
-- Crux-Alpha Free es un modelo stealth que es gratis en OpenCode por tiempo limitado. El equipo aprovecha este tiempo para recopilar comentarios y mejorar el modelo, y tus datos pueden usarse para entrenamiento.
-- Big Pickle es un modelo stealth que es gratis en OpenCode por tiempo limitado. El equipo aprovecha este tiempo para recopilar comentarios y mejorar el modelo.
-- Tidepool Alpha Free es un modelo stealth que es gratis en OpenCode por tiempo limitado. El equipo aprovecha este tiempo para recopilar comentarios y mejorar el modelo.
-- Iceman Free es un modelo stealth que es gratis en OpenCode por tiempo limitado. El equipo aprovecha este tiempo para recopilar comentarios y mejorar el modelo.
-- Beam Free es gratis en OpenCode por tiempo limitado. Su proveedor no usa tus datos para entrenar modelos y los conserva durante 30 días por motivos de seguridad. No está disponible en Angola, Bielorrusia, Camboya, China (incluidas Hong Kong y Macao), Cuba, la República Democrática del Congo, Guinea Ecuatorial, Irán, Irak, Laos, Libia, Nigeria, Corea del Norte, Rusia, Siria, Turkmenistán, Uzbekistán, Venezuela, ni en las regiones de Crimea, Donetsk y Luhansk de Ucrania.
-- Flint 1.1 Free es gratis en OpenCode por tiempo limitado. El equipo aprovecha este tiempo para recopilar comentarios y mejorar el modelo.
-- Hy4.1 flash Free es gratis en OpenCode por tiempo limitado. Su proveedor sigue una política de retención cero y no usa tus datos para entrenar modelos.
-- Jev 1.13 Free está disponible en OpenCode por tiempo limitado.
+- DeepSeek V4.1 Flash 1214 Free es gratis en LM9 OpenCode por tiempo limitado. Su proveedor sigue una política de retención cero y no usa tus datos para entrenar modelos.
+- MiMo-V2.6-Flash Free está disponible en LM9 OpenCode por tiempo limitado. El equipo aprovecha este tiempo para recopilar comentarios.
+- Nemotron 3.5 Lightning Free está disponible en LM9 OpenCode por tiempo limitado. El equipo aprovecha este tiempo para recopilar comentarios y mejorar el modelo.
+- Nemotron 3.5 Super VL Free está disponible en LM9 OpenCode por tiempo limitado. El equipo aprovecha este tiempo para recopilar comentarios y mejorar el modelo.
+- Crux-Alpha Free es un modelo stealth que es gratis en LM9 OpenCode por tiempo limitado. El equipo aprovecha este tiempo para recopilar comentarios y mejorar el modelo, y tus datos pueden usarse para entrenamiento.
+- Big Pickle es un modelo stealth que es gratis en LM9 OpenCode por tiempo limitado. El equipo aprovecha este tiempo para recopilar comentarios y mejorar el modelo.
+- Tidepool Alpha Free es un modelo stealth que es gratis en LM9 OpenCode por tiempo limitado. El equipo aprovecha este tiempo para recopilar comentarios y mejorar el modelo.
+- Iceman Free es un modelo stealth que es gratis en LM9 OpenCode por tiempo limitado. El equipo aprovecha este tiempo para recopilar comentarios y mejorar el modelo.
+- Beam Free es gratis en LM9 OpenCode por tiempo limitado. Su proveedor no usa tus datos para entrenar modelos y los conserva durante 30 días por motivos de seguridad. No está disponible en Angola, Bielorrusia, Camboya, China (incluidas Hong Kong y Macao), Cuba, la República Democrática del Congo, Guinea Ecuatorial, Irán, Irak, Laos, Libia, Nigeria, Corea del Norte, Rusia, Siria, Turkmenistán, Uzbekistán, Venezuela, ni en las regiones de Crimea, Donetsk y Luhansk de Ucrania.
+- Flint 1.1 Free es gratis en LM9 OpenCode por tiempo limitado. El equipo aprovecha este tiempo para recopilar comentarios y mejorar el modelo.
+- Hy4.1 flash Free es gratis en LM9 OpenCode por tiempo limitado. Su proveedor sigue una política de retención cero y no usa tus datos para entrenar modelos.
+- Jev 1.13 Free está disponible en LM9 OpenCode por tiempo limitado.
 
-Para ocultar los modelos gratis en OpenCode, define `OPENCODE_DISABLE_FREE_MODELS=1`. Consulta los [modelos gratis](/models#free-models).
+Para ocultar los modelos gratis en LM9 OpenCode, define `LM9_OPENCODE_DISABLE_FREE_MODELS=1`. Consulta los [modelos gratis](/models#free-models).
 
 [Contáctanos](mailto:help@anoma.ly) si tienes alguna pregunta.
 
@@ -547,7 +547,7 @@ Comparte los modelos de Console con tu equipo desde un [espacio de trabajo](/con
 Hay muchos modelos disponibles, pero solo unos pocos funcionan bien como agentes de programación. Los proveedores también varían en configuración,
 rendimiento y calidad, así que un modelo al que se accede a través de un gateway como OpenRouter puede comportarse de forma distinta.
 
-<Callout type="tip">Probamos una selección de modelos y proveedores que funcionan bien con OpenCode.</Callout>
+<Callout type="tip">Probamos una selección de modelos y proveedores que funcionan bien con LM9 OpenCode.</Callout>
 
 Para crear este catálogo:
 
@@ -564,4 +564,4 @@ Creamos Console para:
 1. **Evaluar** los mejores modelos y proveedores para agentes de programación.
 2. Ofrecer las opciones de **mayor calidad** sin degradar el rendimiento ni enrutar a proveedores más baratos.
 3. Trasladarte las **reducciones de precio** al ofrecerte los modelos al costo, con un recargo solo para cubrir las comisiones de procesamiento.
-4. Evitar la **dependencia de un proveedor**: usa Console con cualquier agente de programación o usa otro proveedor con OpenCode.
+4. Evitar la **dependencia de un proveedor**: usa Console con cualquier agente de programación o usa otro proveedor con LM9 OpenCode.

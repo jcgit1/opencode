@@ -1,6 +1,6 @@
 # Vercel artifacts
 
-An opt-in OpenCode plugin that publishes artifacts to Vercel. Each artifact is its own Vercel project, served at its production domain (`<project>.vercel.app`), which stays the same across updates.
+An opt-in LM9 OpenCode plugin that publishes artifacts to Vercel. Each artifact is its own Vercel project, served at its production domain (`<project>.vercel.app`), which stays the same across updates.
 
 ## Install
 
@@ -36,7 +36,7 @@ Every artifact is public: anyone with its URL can open it.
 
 There's no `sqlite` or `kv`: Vercel functions have no persistent disk.
 
-Secrets are set in the Vercel dashboard or with `vercel env add`, never through OpenCode. They reach the server after the next update.
+Secrets are set in the Vercel dashboard or with `vercel env add`, never through LM9 OpenCode. They reach the server after the next update.
 
 Deleting an artifact deletes its Vercel project and keeps its Blob stores, so their data isn't lost. Delete those in the dashboard when you're done with them.
 
@@ -46,4 +46,4 @@ Deleting an artifact deletes its Vercel project and keeps its Blob stores, so th
 bun test
 ```
 
-The tests run against an in-process fake of Vercel's API. `bun run test:live`, with `VERCEL_TOKEN` (and `VERCEL_TEAM_ID` if needed) set, publishes to that team in projects named `opencode-artifacts-test-*` and deletes what it made. Use a dedicated test team.
+The tests run against an in-process fake of Vercel's API. `bun run test:live`, with `VERCEL_TOKEN` (and `VERCEL_TEAM_ID` if needed) set, publishes to that team in projects named `lm9-opencode-artifacts-test-*` and deletes what it made. Use a dedicated test team.

@@ -35,29 +35,29 @@ async fn initialize_advertises_capabilities_and_offers_terminal_auth_only_when_a
                 "sessionCapabilities": { "additionalDirectories": {}, "close": {}, "delete": {}, "fork": {}, "list": {}, "resume": {} },
                 "_meta": { "opencode/child-session-updates": true },
             },
-            "agentInfo": { "name": "OpenCode" },
+            "agentInfo": { "name": "LM9 OpenCode" },
             "_meta": { "steering": { "supported": true } },
         }),
     );
     assert_eq!(
         plain["authMethods"],
-        json!([{ "id": "opencode-login", "name": "Login with opencode", "description": "Run `opencode auth login` in the terminal" }])
+        json!([{ "id": "lm9-opencode-login", "name": "Login with lm9-opencode", "description": "Run `lm9-opencode auth login` in the terminal" }])
     );
     assert_eq!(
         terminal["authMethods"][0]["_meta"],
-        json!({ "terminal-auth": { "command": "opencode", "args": ["auth", "login"], "label": "OpenCode Login" } })
+        json!({ "terminal-auth": { "command": "lm9-opencode", "args": ["auth", "login"], "label": "LM9 OpenCode Login" } })
     );
     assert_eq!(
         standard["authMethods"],
         json!([{
-            "id": "opencode-login",
-            "name": "Login with opencode",
-            "description": "Run `opencode auth login` in the terminal",
+            "id": "lm9-opencode-login",
+            "name": "Login with lm9-opencode",
+            "description": "Run `lm9-opencode auth login` in the terminal",
             "type": "terminal",
             "args": ["--login"],
         }])
     );
-    assert_eq!(acp.request("authenticate", json!({ "methodId": "opencode-login" })).await.unwrap(), json!({}));
+    assert_eq!(acp.request("authenticate", json!({ "methodId": "lm9-opencode-login" })).await.unwrap(), json!({}));
     assert_matches(
         &error(acp.request("authenticate", json!({ "methodId": "missing" })).await),
         &json!({ "code": -32602, "data": { "methodId": "missing" } }),

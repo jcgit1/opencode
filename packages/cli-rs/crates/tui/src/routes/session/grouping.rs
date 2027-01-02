@@ -2,20 +2,20 @@
 
 use std::collections::{HashSet, VecDeque};
 
-use opencode_api::generated::{
+use lm9_opencode_api::generated::{
     SessionMessageAssistant, SessionMessageAssistantContentItem, SessionMessageAssistantReasoning,
     SessionMessageAssistantTool, SessionMessageAssistantToolState, SessionMessageCompaction,
 };
-use opencode_local::cli_config::{Grouping, Info, Verbosity};
-use opencode_tui_ui::motion::Spinner;
-use opencode_tui_ui::tool_info::{ToolKind, canonical_tool_name, tool_metadata};
+use lm9_opencode_local::cli_config::{Grouping, Info, Verbosity};
+use lm9_opencode_tui_ui::motion::Spinner;
+use lm9_opencode_tui_ui::tool_info::{ToolKind, canonical_tool_name, tool_metadata};
 use opentui::widget::Markdown;
 
-use opencode_store::MessageKey;
+use lm9_opencode_store::MessageKey;
 
 use super::messages::list::{Context, Events, Messages, Part, Row, RowEvent, RowKey, Spec};
 use super::messages::reasoning;
-use opencode_tui_ui::locale::duration;
+use lm9_opencode_tui_ui::locale::duration;
 
 use crate::prelude::*;
 
@@ -952,7 +952,7 @@ impl GroupView {
             })
             .collect();
         let (label, active) = activity_summary(&items, instruction_files(cx, &entries), completed, |id| {
-            cx.state.status(id) == opencode_store::SessionStatus::Running
+            cx.state.status(id) == lm9_opencode_store::SessionStatus::Running
         });
         if label.is_empty() {
             return (None, None);
@@ -1022,7 +1022,7 @@ impl GroupView {
             let metadata = tool_metadata(&tool.state);
             let child = metadata.get("sessionID").or(metadata.get("sessionId")).and_then(Value::as_str);
             !running(tool)
-                && child.is_some_and(|child| cx.state.status(child) == opencode_store::SessionStatus::Running)
+                && child.is_some_and(|child| cx.state.status(child) == lm9_opencode_store::SessionStatus::Running)
         });
         let mut label = parts.join(" · ");
         if background {
@@ -1398,7 +1398,7 @@ struct Thought {
 impl Thought {
     fn new(cx: &Context<'_>) -> Self {
         let markdown =
-            opencode_tui_ui::markdown::view(cx.app, cx.theme, cx.thinking_syntax, cx.renderers, cx.conceal, true)
+            lm9_opencode_tui_ui::markdown::view(cx.app, cx.theme, cx.thinking_syntax, cx.renderers, cx.conceal, true)
                 .colors(thought_colors(cx.theme));
         let bar = View::new(cx.app)
             .border(BorderStyle::Heavy)
@@ -1412,7 +1412,7 @@ impl Thought {
 
     fn restyle(&self, cx: &Context<'_>) {
         self.bar.border_color(cx.theme.decrease(&cx.theme.background.raised.base, 1));
-        opencode_tui_ui::markdown::restyle(&self.markdown, cx.theme, thought_colors(cx.theme), cx.thinking_syntax);
+        lm9_opencode_tui_ui::markdown::restyle(&self.markdown, cx.theme, thought_colors(cx.theme), cx.thinking_syntax);
     }
 
     fn update(&self, message: &SessionMessageAssistant, part: &SessionMessageAssistantReasoning, conceal: bool) {
@@ -1432,7 +1432,7 @@ impl Thought {
 }
 
 fn thought_colors(theme: &Theme) -> opentui::widget::MarkdownColors {
-    opentui::widget::MarkdownColors { text: theme.text.muted, ..opencode_tui_ui::markdown::colors(theme) }
+    opentui::widget::MarkdownColors { text: theme.text.muted, ..lm9_opencode_tui_ui::markdown::colors(theme) }
 }
 
 #[cfg(test)]
@@ -1517,7 +1517,7 @@ mod tests {
     fn verbosity_shifts_each_level_one_step_and_details_opens_its_folds() {
         let info = |verbosity: &str| {
             let text = json!({ "session": { "verbosity": verbosity } });
-            opencode_local::cli_config::decode_text(&text.to_string()).unwrap()
+            lm9_opencode_local::cli_config::decode_text(&text.to_string()).unwrap()
         };
         for (verbosity, folds) in [("low", Verbosity::Low), ("medium", Verbosity::Low), ("high", Verbosity::Medium)] {
             let settings = Settings::new(&info(verbosity));
@@ -1525,7 +1525,7 @@ mod tests {
         }
         // The graduated `quiet-transcript` key in cli.json is preserved and ignored.
         for flag in [false, true] {
-            let decoded = opencode_local::cli_config::decode_text(
+            let decoded = lm9_opencode_local::cli_config::decode_text(
                 &json!({ "experimental": { "quiet-transcript": flag } }).to_string(),
             )
             .unwrap();

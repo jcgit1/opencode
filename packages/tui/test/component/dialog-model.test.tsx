@@ -13,7 +13,7 @@ test("lists models of a provider declared only in config", async () => {
     models: [
       {
         ...model("free"),
-        providerID: "opencode",
+        providerID: "lm9-opencode",
         name: "Free Model",
         cost: [freeCost],
       },
@@ -37,10 +37,10 @@ test("lists models of a provider declared only in config", async () => {
           location: { directory },
           data: [
             {
-              id: "opencode",
-              name: "OpenCode",
+              id: "lm9-opencode",
+              name: "LM9 OpenCode",
               activation: "auto",
-              package: "opencode",
+              package: "lm9-opencode",
             },
             {
               id: "ollama",
@@ -65,7 +65,7 @@ test("opens the free models list without a connection or a configured provider",
     models: [
       {
         ...model("free"),
-        providerID: "opencode",
+        providerID: "lm9-opencode",
         name: "Free Model",
         cost: [freeCost],
       },
@@ -76,10 +76,10 @@ test("opens the free models list without a connection or a configured provider",
           location: { directory },
           data: [
             {
-              id: "opencode",
-              name: "OpenCode",
+              id: "lm9-opencode",
+              name: "LM9 OpenCode",
               activation: "auto",
-              package: "opencode",
+              package: "lm9-opencode",
             },
           ],
         })
@@ -101,7 +101,7 @@ test("checks the connection in the session location instead of the launch direct
         return json({
           location,
           data: [
-            { ...model("free"), providerID: "opencode", name: "Free Model", cost: [freeCost] },
+            { ...model("free"), providerID: "lm9-opencode", name: "Free Model", cost: [freeCost] },
             ...(inSession ? [{ ...model("paid"), providerID: "deepseek", name: "Paid Model" }] : []),
           ],
         })
@@ -123,7 +123,7 @@ test("checks the connection in the session location instead of the launch direct
         return json({
           location,
           data: [
-            { id: "opencode", name: "OpenCode", activation: "auto", package: "opencode" },
+            { id: "lm9-opencode", name: "LM9 OpenCode", activation: "auto", package: "lm9-opencode" },
             ...(inSession
               ? [
                   {
@@ -152,8 +152,8 @@ test("lists every provider of the integration just connected", async () => {
   await using setup = await renderLocal({
     config: { experimental: { "new-designs": true } },
     models: [
-      { ...model("zen"), providerID: "opencode", name: "Zen Model" },
-      { ...model("go"), providerID: "opencode-go", name: "Go Model" },
+      { ...model("zen"), providerID: "lm9-opencode", name: "Zen Model" },
+      { ...model("go"), providerID: "lm9-opencode-go", name: "Go Model" },
       { ...model("local"), providerID: "ollama", name: "Local Model" },
     ],
     fetch: (url) => {
@@ -162,9 +162,9 @@ test("lists every provider of the integration just connected", async () => {
           location: { directory },
           data: [
             {
-              id: "opencode",
-              name: "OpenCode",
-              methods: [{ type: "oauth", label: "OpenCode account" }],
+              id: "lm9-opencode",
+              name: "LM9 OpenCode",
+              methods: [{ type: "oauth", label: "LM9 OpenCode account" }],
               connections: [{ type: "credential", id: "cred_1", label: "Personal", active: true }],
             },
           ],
@@ -174,25 +174,25 @@ test("lists every provider of the integration just connected", async () => {
           location: { directory },
           data: [
             {
-              id: "opencode",
-              name: "Personal / OpenCode",
-              integrationID: "opencode",
+              id: "lm9-opencode",
+              name: "Personal / LM9 OpenCode",
+              integrationID: "lm9-opencode",
               activation: "enabled",
-              package: "opencode",
+              package: "lm9-opencode",
             },
             {
-              id: "opencode-go",
-              name: "OpenCode Go",
-              integrationID: "opencode",
+              id: "lm9-opencode-go",
+              name: "LM9 OpenCode Go",
+              integrationID: "lm9-opencode",
               activation: "enabled",
-              package: "opencode",
+              package: "lm9-opencode",
             },
             { id: "ollama", name: "Ollama", activation: "enabled", package: "openai-compatible" },
           ],
         })
     },
   })
-  setup.dialog.replace(() => <DialogModel integrationID="opencode" />)
+  setup.dialog.replace(() => <DialogModel integrationID="lm9-opencode" />)
   await setup.renderOnce()
   const frame = setup.captureCharFrame()
   expect(frame).toContain("Zen Model")

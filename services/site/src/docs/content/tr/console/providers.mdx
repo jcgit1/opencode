@@ -1,6 +1,6 @@
 ---
 title: "Console sağlayıcıları"
-description: "Kendi model sağlayıcı hesaplarınızı bir OpenCode Console çalışma alanına bağlayın ve üyelerin hangi modelleri kullanabileceğini seçin."
+description: "Kendi model sağlayıcı hesaplarınızı bir LM9 OpenCode Console çalışma alanına bağlayın ve üyelerin hangi modelleri kullanabileceğini seçin."
 ---
 
 Zaten ödeme yaptığınız sağlayıcı hesaplarını, örneğin Anthropic, OpenAI veya AWS Bedrock, bağlayın ve modellerini
@@ -9,7 +9,7 @@ böylece üyeler sağlayıcı anahtarını hiç görmeden modelleri kullanır. A
 [Providers API](/console/api/providers) üzerinden de açıktır.
 
 Sahipler ve yöneticiler sağlayıcıları **Providers** sekmesinden yönetir. Üyeler `/connect` çalıştırdıktan sonra etkin
-modelleri OpenCode'da alır.
+modelleri LM9 OpenCode'da alır.
 
 ## Sağlayıcı bağlama
 
@@ -84,7 +84,7 @@ bir **Context** katmanı ekleyin.
 Katalogda olmayan bir modeli **Display name** ve **Model ID** ile eklemek için **Add Model** düğmesine tıklayın. Mevcut
 bir modelin ayarlarından başlamak için modelde **⋯ › Duplicate...** kullanın.
 
-## OpenCode modelleri
+## LM9 OpenCode modelleri
 
 **Models** sekmesi, Console'un sunduğu ve çalışma alanı kredilerinden ödenen [modelleri](/console/models) yönetir. Bir
 sağlayıcı sayfası gibi çalışır:
@@ -95,7 +95,7 @@ sağlayıcı sayfası gibi çalışır:
 
 Yalnızca kendi sağlayıcılarınızı kullanmak için sağlayıcının tamamını **⋯ › Disable** ile devre dışı bırakın.
 
-## OpenCode'da kullanma
+## LM9 OpenCode'da kullanma
 
 Üyeler `/connect` çalıştırır ve çalışma alanını seçer. Etkin her sağlayıcı, çalışma alanı adının ardından sağlayıcı adıyla
 görünür ve `/models` etkin modellerini listeler.
@@ -104,7 +104,7 @@ görünür ve `/models` etkin modellerini listeler.
 Acme Inc. / Anthropic
 ```
 
-OpenCode'u herkes için çalışma alanının sağlayıcılarıyla sınırlamak üzere **Settings › General** bölümünde
+LM9 OpenCode'u herkes için çalışma alanının sağlayıcılarıyla sınırlamak üzere **Settings › General** bölümünde
 **Managed providers only** seçeneğini açın.
 
 ## Kimlik gönderme
@@ -132,7 +132,7 @@ Başlık, Console'un her istek için imzaladığı bir JWT'dir.
 | Alan         | Değer                                            |
 | ------------ | ------------------------------------------------ |
 | `alg`        | `ES256`                                          |
-| `typ`        | `opencode-actor+jwt`                             |
+| `typ`        | `lm9-opencode-actor+jwt`                             |
 | `iss`        | `https://opencode.ai/inference`                  |
 | `aud`        | Sağlayıcının, sondaki eğik çizgiler çıkarılmış base URL'si |
 | `iat`, `exp` | `exp`, `iat` değerinden 120 saniye sonradır      |
@@ -181,7 +181,7 @@ export async function sender(request: Request) {
     issuer: "https://opencode.ai/inference",
     audience: "https://llm.example.com/v1",
     algorithms: ["ES256"],
-    typ: "opencode-actor+jwt",
+    typ: "lm9-opencode-actor+jwt",
     maxTokenAge: "120s",
     clockTolerance: "5s",
   })
@@ -206,4 +206,4 @@ Anahtarı yenilemek için sağlayıcı sayfasındaki kimlik bilgisine tıklayın
 
 Token ücretlerini sağlayıcınız faturalandırır; Console bu kullanım için bakiyenizden kredi düşmez. Ancak Console, her isteği ve modelin fiyatlarına göre hesaplanan maliyetini kaydeder. Böylece bu maliyet kullanım raporlarına ve [bütçelere](/console/budgets) dahil edilir.
 
-Bir sağlayıcıyı OpenCode yerine kendi araçlarınızdan çağırmak için [Providers API](/console/api/providers) kullanın.
+Bir sağlayıcıyı LM9 OpenCode yerine kendi araçlarınızdan çağırmak için [Providers API](/console/api/providers) kullanın.

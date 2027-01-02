@@ -74,8 +74,8 @@ pub(super) fn collect(
     );
     push("app.net_trust.pools", net_trust::estimated_pool_bytes());
     push("app.servers.http_agents", server_http_agents_bytes(app, seen_bytes));
-    push("app.servers.sse_reactor", opencode_kit::client::sse_reactor_estimated_bytes());
-    push("app.servers.fs_cache", opencode_kit::servers::fs::estimated_bytes());
+    push("app.servers.sse_reactor", lm9_opencode_kit::client::sse_reactor_estimated_bytes());
+    push("app.servers.fs_cache", lm9_opencode_kit::servers::fs::estimated_bytes());
     push("app.servers.snaps", checkout_snaps_bytes(app, seen_bytes));
     #[cfg(not(target_arch = "wasm32"))]
     push(
@@ -279,10 +279,10 @@ fn composer_attachments_bytes(app: &App, seen_bytes: &mut HashSet<usize>) -> usi
 /// deduplicated against `seen_bytes`) and the window's `MCP` dialog/server-status cache.
 fn add_mcp_dir(
     dir: &str,
-    list: &[opencode_kit::integration::McpServer],
+    list: &[lm9_opencode_kit::integration::McpServer],
     total: &mut usize,
 ) {
-    use opencode_kit::integration::{McpServer, McpStatus};
+    use lm9_opencode_kit::integration::{McpServer, McpStatus};
     *total = total
         .saturating_add(dir.len())
         .saturating_add(list.len().saturating_mul(size_of::<McpServer>()));
@@ -299,7 +299,7 @@ fn add_mcp_dir(
 }
 
 fn mcp_hub_bytes(app: &App, seen_bytes: &mut HashSet<usize>) -> usize {
-    use opencode_kit::client_mcp::McpTool;
+    use lm9_opencode_kit::client_mcp::McpTool;
 
     let mut total = 0usize;
     let catalog = crate::rune_mcp::tools::catalog();

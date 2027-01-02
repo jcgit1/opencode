@@ -1,4 +1,4 @@
-import { Plugin } from "@opencode/plugin/tui"
+import { Plugin } from "@lm9opencode/plugin/tui"
 import { createMemo, createSignal, Match, Show, Switch, useContext } from "solid-js"
 import { contextUsage, formatContextUsage } from "../../util/session"
 import { useTerminalDimensions } from "../../util/terminal-dimensions"
@@ -154,7 +154,7 @@ export function PromptFooter(props: {
 }
 
 export default Plugin.define({
-  id: "opencode.prompt.footer",
+  id: "lm9-opencode.prompt.footer",
   setup(context) {
     context.ui.slot({
       append: "prompt.footer",

@@ -1,10 +1,10 @@
 ---
 title: "AI overview"
-description: "Call text, image, speech, and video models from 38 providers with @opencode/ai."
+description: "Call text, image, speech, and video models from 38 providers with @lm9opencode/ai."
 ---
 
-`@opencode/ai` calls text, image, speech, and video models from 38 providers
-through one TypeScript API. It is the library OpenCode uses for its own model
+`@lm9opencode/ai` calls text, image, speech, and video models from 38 providers
+through one TypeScript API. It is the library LM9 OpenCode uses for its own model
 calls.
 
 For Effect programs, see the [Effect guide](/build/ai/effect). For Rust, see the
@@ -13,7 +13,7 @@ For Effect programs, see the [Effect guide](/build/ai/effect). For Rust, see the
 Install the package:
 
 ```sh
-bun add @opencode/ai
+bun add @lm9opencode/ai
 ```
 
 ## Generate text
@@ -22,8 +22,8 @@ Each provider reads its API key from the environment, such as `OPENAI_API_KEY`.
 Create a model from a provider and pass it to `ai.text`:
 
 ```ts example="basics/text.ts#docs"
-import { ai } from "@opencode/ai"
-import { openai } from "@opencode/ai/providers"
+import { ai } from "@lm9opencode/ai"
+import { openai } from "@lm9opencode/ai/providers"
 
 const model = openai().model("gpt-4.1-mini")
 
@@ -39,8 +39,8 @@ console.log(answer)
 `ai.stream` returns the response as events. Text arrives in `text-delta` events:
 
 ```ts example="basics/stream.ts#docs"
-import { ai } from "@opencode/ai"
-import { openai } from "@opencode/ai/providers"
+import { ai } from "@lm9opencode/ai"
+import { openai } from "@lm9opencode/ai/providers"
 
 const stream = ai.stream({
   model: openai().model("gpt-4.1-mini"),
@@ -62,8 +62,8 @@ JSON Schema object:
 
 ```ts example="tools/loop.ts#docs"
 import { Schema } from "effect"
-import { ai, Message, tool } from "@opencode/ai"
-import { openai } from "@opencode/ai/providers"
+import { ai, Message, tool } from "@lm9opencode/ai"
+import { openai } from "@lm9opencode/ai/providers"
 
 const weather = tool({
   name: "weather",
@@ -90,8 +90,8 @@ Media models have their own calls. `ai.image.generate` returns the images, and
 `ai.media.write` saves one to a file:
 
 ```ts example="media/image.ts#docs"
-import { ai } from "@opencode/ai"
-import { openai } from "@opencode/ai/providers"
+import { ai } from "@lm9opencode/ai"
+import { openai } from "@lm9opencode/ai/providers"
 
 const { images } = await ai.image.generate({
   model: openai().image("gpt-image-2"),
@@ -106,8 +106,8 @@ await ai.media.write(images[0], "lighthouse.png")
 `ai.video.generate` submits the job and polls until the video is ready:
 
 ```ts example="media/video.ts#docs"
-import { ai } from "@opencode/ai"
-import { xai } from "@opencode/ai/providers"
+import { ai } from "@lm9opencode/ai"
+import { xai } from "@lm9opencode/ai/providers"
 
 const { videos } = await ai.video.generate(
   {
@@ -126,12 +126,12 @@ await ai.media.write(videos[0], "balloon.mp4")
 `ai.speech.generate` turns text into audio:
 
 ```ts example="media/speech.ts#docs"
-import { ai } from "@opencode/ai"
-import { deepgram } from "@opencode/ai/providers"
+import { ai } from "@lm9opencode/ai"
+import { deepgram } from "@lm9opencode/ai/providers"
 
 const { audio } = await ai.speech.generate({
   model: deepgram().speech("aura-2-thalia-en"),
-  text: "Hello from OpenCode.",
+  text: "Hello from LM9 OpenCode.",
 })
 await ai.media.write(audio, "hello.mp3")
 ```
@@ -141,8 +141,8 @@ await ai.media.write(audio, "hello.mp3")
 `ai.media.file` loads a file, and `ai.transcription.generate` returns its text:
 
 ```ts example="media/transcription.ts#docs"
-import { ai } from "@opencode/ai"
-import { openai } from "@opencode/ai/providers"
+import { ai } from "@lm9opencode/ai"
+import { openai } from "@lm9opencode/ai/providers"
 
 const audio = await ai.media.file("./hello.mp3")
 const { text } = await ai.transcription.generate({
@@ -158,8 +158,8 @@ console.log(text)
 `ai.embed` returns one vector for each value:
 
 ```ts example="media/embeddings.ts#docs"
-import { ai } from "@opencode/ai"
-import { openai } from "@opencode/ai/providers"
+import { ai } from "@lm9opencode/ai"
+import { openai } from "@lm9opencode/ai/providers"
 
 const { embeddings } = await ai.embed({
   model: openai().embedding("text-embedding-3-small"),
@@ -175,8 +175,8 @@ console.log(embeddings.map((v) => v.length))
 a yes or no question:
 
 ```ts example="media/decisions.ts#docs"
-import { ai } from "@opencode/ai"
-import { openai } from "@opencode/ai/providers"
+import { ai } from "@lm9opencode/ai"
+import { openai } from "@lm9opencode/ai/providers"
 
 const { answers } = await ai.decide({
   model: openai().decision("gpt-6-luna"),

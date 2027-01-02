@@ -1,8 +1,8 @@
 // #region docs
-import { ai } from "@opencode/ai"
-import { deepgram } from "@opencode/ai/providers"
+import { ai } from "@lm9opencode/ai"
+import { deepgram } from "@lm9opencode/ai/providers"
 // #endregion
-import { AI } from "@opencode/ai"
+import { AI } from "@lm9opencode/ai"
 
 export async function main(fetch?: typeof globalThis.fetch) {
   const client = fetch ? AI.make({ fetch }) : ai

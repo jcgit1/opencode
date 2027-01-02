@@ -4,7 +4,7 @@
 use std::borrow::Cow;
 use std::hash::{DefaultHasher, Hash};
 
-use opencode_ui::virtual_key::with_prefixed_key;
+use lm9_opencode_ui::virtual_key::with_prefixed_key;
 use rune::{El, TextStyle, col, el, icon, row, text};
 use rune_knobs::Knobs;
 use rune_theme_opencode::icons;
@@ -16,7 +16,7 @@ use crate::palette::Pal;
 use crate::style::{TOOL_CODE, UI};
 
 /// `--execute-line-trim`: `(var(--line-height-base) - var(--line-height-compact)) / 2`
-/// = `(20 - 16) / 2 = 2 pt` (`timeline-next.css:74-77`, `opencode#67434`).
+/// = `(20 - 16) / 2 = 2 pt` (`timeline-next.css:74-77`, `lm9-opencode#67434`).
 const EXECUTE_LINE_TRIM: f32 = 2.0;
 
 struct StackKey {
@@ -248,7 +248,7 @@ pub(super) fn execute_calls_list(id: &str) -> El {
 
 #[inline(never)]
 pub(super) fn execute_more_face(p: &Pal, hidden: usize) -> El {
-    let label = opencode_i18n::plural!("ui.common.moreCount", hidden);
+    let label = lm9_opencode_i18n::plural!("ui.common.moreCount", hidden);
     row()
         .key("calls-more")
         .role("button")
@@ -281,7 +281,7 @@ pub(super) fn execute_report_frame(words: El, logs: Option<El>) -> El {
 #[inline(never)]
 pub(super) fn call_button_label(name: &str, args: Option<&str>, failed: bool) -> String {
     let mut label = if failed {
-        opencode_i18n::t!("rune.tool.failed", tool = name)
+        lm9_opencode_i18n::t!("rune.tool.failed", tool = name)
     } else {
         name.to_owned()
     };
@@ -365,8 +365,8 @@ pub(super) fn execute_call_item(n: usize, line: El, body: Option<El>) -> El {
 
 #[inline(never)]
 pub(super) fn execute_output_line(p: &Pal, id: &str, lines: usize, open: bool, flat: bool) -> El {
-    let title = opencode_i18n::t!("ui.tool.execute.output");
-    let count = opencode_i18n::plural!("ui.tool.execute.lines", lines);
+    let title = lm9_opencode_i18n::t!("ui.tool.execute.output");
+    let count = lm9_opencode_i18n::plural!("ui.tool.execute.lines", lines);
     let mut line = if flat {
         with_prefixed_key("output-row-", id, |key| row().key(key))
     } else {
@@ -435,8 +435,8 @@ pub(super) fn execute_view_code_face(p: &Pal) -> El {
     row()
         .key("view-code")
         .role("button")
-        .label_static(opencode_i18n::t!("ui.tool.execute.viewCode"))
-        .help(opencode_i18n::t!("ui.tool.execute.viewCode"))
+        .label_static(lm9_opencode_i18n::t!("ui.tool.execute.viewCode"))
+        .help(lm9_opencode_i18n::t!("ui.tool.execute.viewCode"))
         .help_above()
         .size(20.0, 20.0)
         .center()

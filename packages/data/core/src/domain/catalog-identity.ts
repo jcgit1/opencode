@@ -2,7 +2,7 @@ import { statModel } from "./model-normalization"
 
 const CATALOG_URL = "https://models.opencode.ai/catalog.json"
 const ZEN_MODELS_URL = "https://opencode.ai/zen/v1/models"
-const STATS_PROVIDERS = ["opencode", "opencode-go"] as const
+const STATS_PROVIDERS = ["lm9-opencode", "lm9-opencode-go"] as const
 const cache: { value?: CatalogLabs; expiresAt?: number } = {}
 
 type CatalogLabs = {
@@ -93,7 +93,7 @@ export function catalogIdentity(value: unknown): CatalogLabs {
       })
     })
   })
-  if (offerings.size === 0) throw new Error("Model catalog has no canonical OpenCode offerings")
+  if (offerings.size === 0) throw new Error("Model catalog has no canonical LM9 OpenCode offerings")
 
   return {
     offerings,

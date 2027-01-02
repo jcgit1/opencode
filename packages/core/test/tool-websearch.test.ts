@@ -1,20 +1,20 @@
 import { describe, expect } from "bun:test"
 import { Context, Effect, Layer } from "effect"
 import type { HttpClientError } from "effect/http"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Config } from "@opencode/core/config"
-import { Flag } from "@opencode/core/flag"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Permission } from "@opencode/core/permission"
-import { KV } from "@opencode/core/kv"
-import { Form } from "@opencode/core/form"
-import { WebSearch } from "@opencode/core/websearch"
-import { Session } from "@opencode/core/session"
-import { toSessionError } from "@opencode/core/session/to-session-error"
-import { Tool } from "@opencode/core/tool"
-import { WebSearchTool } from "@opencode/core/tool/plugin/websearch"
-import { WebSearchMcp } from "@opencode/core/plugin/websearch/mcp"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
+import { AppNodeBuilder } from "@lm9opencode/core/effect/app-node-builder"
+import { Config } from "@lm9opencode/core/config"
+import { Flag } from "@lm9opencode/core/flag"
+import { LayerNode } from "@lm9opencode/util/effect/layer-node"
+import { Permission } from "@lm9opencode/core/permission"
+import { KV } from "@lm9opencode/core/kv"
+import { Form } from "@lm9opencode/core/form"
+import { WebSearch } from "@lm9opencode/core/websearch"
+import { Session } from "@lm9opencode/core/session"
+import { toSessionError } from "@lm9opencode/core/session/to-session-error"
+import { Tool } from "@lm9opencode/core/tool"
+import { WebSearchTool } from "@lm9opencode/core/tool/plugin/websearch"
+import { WebSearchMcp } from "@lm9opencode/core/plugin/websearch/mcp"
+import { makeLocationNode } from "@lm9opencode/util/effect/app-node"
 import { testEffect } from "./lib/effect"
 import { permissionLayer } from "./lib/permission"
 import { toolIdentity, executeTool, registerToolPlugin, toolDefinitions, toolNodeReplacements } from "./lib/tool"
@@ -241,7 +241,7 @@ describe("WebSearchTool registration", () => {
           fields: [
             {
               key: "choice",
-              description: "Allow OpenCode to search the web for up-to-date information?",
+              description: "Allow LM9 OpenCode to search the web for up-to-date information?",
               type: "string",
               required: true,
               custom: false,
@@ -478,7 +478,7 @@ describe("WebSearchTool registration", () => {
       expect(toSessionError(error)).toEqual({
         type: "tool.execution",
         message:
-          "No web search provider is configured. Sign in to OpenCode Console, connect a provider, or set a search API key (https://opencode.ai/docs/websearch).",
+          "No web search provider is configured. Sign in to LM9 OpenCode Console, connect a provider, or set a search API key (https://opencode.ai/docs/websearch).",
       })
     }),
   )
@@ -511,8 +511,8 @@ describe("WebSearchTool registration", () => {
       const tools = yield* registry.snapshot()
       yield* fixture.websearch.transform((editor) =>
         editor.add({
-          id: WebSearch.ID.make("opencode"),
-          name: "OpenCode Web Search",
+          id: WebSearch.ID.make("lm9-opencode"),
+          name: "LM9 OpenCode Web Search",
           execute: () => Effect.fail(fixture.error),
         }),
       )
@@ -521,16 +521,16 @@ describe("WebSearchTool registration", () => {
         [
           { provider: "exa", status: 402, message: "Web search request failed (HTTP 402)" },
           {
-            provider: "opencode",
+            provider: "lm9-opencode",
             status: 402,
             message:
-              "OpenCode Web Search requires payment (HTTP 402). Check workspace credits in OpenCode Console → Billing (https://opencode.ai/console) or choose another websearch.provider.",
+              "LM9 OpenCode Web Search requires payment (HTTP 402). Check workspace credits in LM9 OpenCode Console → Billing (https://opencode.ai/console) or choose another websearch.provider.",
           },
           { provider: "exa", status: 403, message: "Web search request failed (HTTP 403)" },
           { provider: "exa", status: 429, message: "Web search rate limited (HTTP 429)" },
           { provider: "exa", status: 401, message: "Web search authentication failed (HTTP 401)" },
-          { provider: "opencode", status: 401, message: "Web search authentication failed (HTTP 401)" },
-          { provider: "opencode", status: 429, message: "Web search rate limited (HTTP 429)" },
+          { provider: "lm9-opencode", status: 401, message: "Web search authentication failed (HTTP 401)" },
+          { provider: "lm9-opencode", status: 429, message: "Web search rate limited (HTTP 429)" },
         ],
         ({ provider, status, message }, index) =>
           Effect.gen(function* () {

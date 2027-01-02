@@ -1,14 +1,14 @@
-import { createData } from "@opencode/client/solid"
-import { withMediaRefs, type LocationRef, type SessionInfo } from "@opencode/client"
-import type { Plugin } from "@opencode/plugin/tui"
+import { createData } from "@lm9opencode/client/solid"
+import { withMediaRefs, type LocationRef, type SessionInfo } from "@lm9opencode/client"
+import type { Plugin } from "@lm9opencode/plugin/tui"
 import { createEffect, on, onCleanup } from "solid-js"
 import { createStore } from "solid-js/store"
 import { createSimpleContext } from "./helper"
 import { useClient } from "./client"
 import { useTranscriptMedia } from "../config/flag"
 
-export { locationKey } from "@opencode/client/solid"
-export type { FormWithLocation } from "@opencode/client/solid"
+export { locationKey } from "@lm9opencode/client/solid"
+export type { FormWithLocation } from "@lm9opencode/client/solid"
 
 export const {
   use: useData,

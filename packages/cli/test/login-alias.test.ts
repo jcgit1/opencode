@@ -13,7 +13,7 @@ test("login is shown in root help and has the same help as auth login", async ()
 
   expect(root.help).toMatch(/^\s+auth\s/m)
   expect(root.help).toMatch(/^\s+login\s/m)
-  expect(login.help).toContain("opencode login [flags] [<target>]")
+  expect(login.help).toContain("lm9-opencode login [flags] [<target>]")
   expect(sections(login.help)).toEqual(sections(auth.help))
 })
 

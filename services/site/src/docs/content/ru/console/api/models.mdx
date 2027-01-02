@@ -4,17 +4,17 @@ description: "Получайте список доступных рабочем�
 ---
 
 Есть два вида списков моделей. [Список Console](#console-model-list) возвращает всё, что доступно рабочему пространству,
-включая подключённых им провайдеров. [Списки инференса](#inference-model-lists) возвращают публичные каталоги OpenCode Models и
+включая подключённых им провайдеров. [Списки инференса](#inference-model-lists) возвращают публичные каталоги LM9 OpenCode Models и
 Go в формате списка OpenAI.
 
 | Список                                              | Что возвращает                                                                                 | Ключ        |
 | --------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ----------- |
 | [`/console/api/v1/models`](#console-model-list)     | Все провайдеры и модели, доступные вызывающей стороне, с учётом настроек рабочего пространства. | Обязателен  |
-| [`/inference/v1/models`](#inference-model-lists)    | OpenCode Models. Без ключа — все публичные модели; с ключом — модели, доступные его рабочему пространству. | Необязателен |
+| [`/inference/v1/models`](#inference-model-lists)    | LM9 OpenCode Models. Без ключа — все публичные модели; с ключом — модели, доступные его рабочему пространству. | Необязателен |
 | [`/inference/go/v1/models`](#inference-model-lists) | Модели [Go](/console/go) в тех же формах.                                                      | Необязателен |
 
-Используйте список Console, когда ваш клиент должен предлагать те же модели, что и OpenCode, включая подключённых
-провайдеров. Используйте список инференса, когда нужны только OpenCode Models или Go либо когда ключа ещё нет и нужен
+Используйте список Console, когда ваш клиент должен предлагать те же модели, что и LM9 OpenCode, включая подключённых
+провайдеров. Используйте список инференса, когда нужны только LM9 OpenCode Models или Go либо когда ключа ещё нет и нужен
 публичный каталог.
 
 ## Список моделей Console
@@ -27,22 +27,22 @@ curl --fail-with-body "https://opencode.ai/console/api/v1/models" \
   --header "Authorization: Bearer oc_sk_..."
 ```
 
-Запрос может отправить любой участник рабочего пространства: через сессию в браузере, после входа в OpenCode, с [личным API-ключом](/console/api#personal-api-keys)
+Запрос может отправить любой участник рабочего пространства: через сессию в браузере, после входа в LM9 OpenCode, с [личным API-ключом](/console/api#personal-api-keys)
 или [ключом сервисного аккаунта](/console/api#service-accounts) с разрешением **Models › Read**. Действуют те же правила, что и
-конфигурация OpenCode, которую генерирует Console, поэтому список совпадает с тем, что показывает `/models` в OpenCode.
+конфигурация LM9 OpenCode, которую генерирует Console, поэтому список совпадает с тем, что показывает `/models` в LM9 OpenCode.
 Ответ никогда не кэшируется (`Cache-Control: private, no-store`).
 
 ### Провайдеры
 
-Ответ — объект с ключами по ID провайдера, который использует OpenCode.
+Ответ — объект с ключами по ID провайдера, который использует LM9 OpenCode.
 
 | ID провайдера               | Провайдер                                                                                                                        |
 | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `opencode`                  | [OpenCode Models](/console/models), запросы оплачиваются с баланса рабочего пространства. |
-| `opencode-go`               | Модели [Go](/console/go). Присутствует только при подписке Go.                                                                   |
+| `lm9-opencode`                  | [LM9 OpenCode Models](/console/models), запросы оплачиваются с баланса рабочего пространства. |
+| `lm9-opencode-go`               | Модели [Go](/console/go). Присутствует только при подписке Go.                                                                   |
 | `console-<connection slug>` | [Подключение](/console/providers), добавленное в рабочем пространстве, например `console-openai`, `console-anthropic` или `console-aws-bedrock`. |
 
-У каждого провайдера есть `id`, `name` и `models`. `name` — имя, которое показывает OpenCode: обычно сначала название рабочего пространства,
+У каждого провайдера есть `id`, `name` и `models`. `name` — имя, которое показывает LM9 OpenCode: обычно сначала название рабочего пространства,
 а затем имя провайдера. `models` — объект с ключами по ID модели.
 
 ### Пример
@@ -51,9 +51,9 @@ curl --fail-with-body "https://opencode.ai/console/api/v1/models" \
 
 ```json
 {
-  "opencode": {
-    "id": "opencode",
-    "name": "Acme Inc. / OpenCode",
+  "lm9-opencode": {
+    "id": "lm9-opencode",
+    "name": "Acme Inc. / LM9 OpenCode",
     "models": {
       "claude-sonnet-5-5": {
         "type": "chat",
@@ -95,7 +95,7 @@ curl --fail-with-body "https://opencode.ai/console/api/v1/models" \
             "base_url": "https://opencode.ai/inference/anthropic/v1",
             "sdk": {
               "aisdk": "@ai-sdk/anthropic",
-              "opencodeai": "@opencode/ai/providers/anthropic"
+              "opencodeai": "@lm9opencode/ai/providers/anthropic"
             }
           }
         }
@@ -133,7 +133,7 @@ curl --fail-with-body "https://opencode.ai/console/api/v1/models" \
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `base_url`       | Куда отправлять запросы для этой модели. OpenCode Models используют `https://opencode.ai/inference/...`, Go — `https://opencode.ai/inference/go/...`, а подключение — свой URL API Console, `https://opencode.ai/inference/custom/<connection_id>`. |
 | `sdk.aisdk`      | Пакет AI SDK для протокола, тот же, что в таблице [эндпоинтов моделей](/console/models#endpoints).                                                                                                                                                   |
-| `sdk.opencodeai` | Соответствующий модуль провайдера, который загружает OpenCode.                                                                                                                                                                                       |
+| `sdk.opencodeai` | Соответствующий модуль провайдера, который загружает LM9 OpenCode.                                                                                                                                                                                       |
 
 Модель на добавленном вами подключении выглядит так. Добавьте путь протокола, например `/chat/completions` или
 `/responses`, как описано в разделе об [API провайдеров](/console/api/providers#endpoints).
@@ -144,7 +144,7 @@ curl --fail-with-body "https://opencode.ai/console/api/v1/models" \
     "base_url": "https://opencode.ai/inference/custom/conn_...",
     "sdk": {
       "aisdk": "@ai-sdk/openai",
-      "opencodeai": "@opencode/ai/providers/openai/responses"
+      "opencodeai": "@lm9opencode/ai/providers/openai/responses"
     }
   }
 }
@@ -169,7 +169,7 @@ curl https://opencode.ai/inference/v1/models
       "id": "claude-sonnet-5-5",
       "object": "model",
       "created": 1795006281,
-      "owned_by": "opencode",
+      "owned_by": "lm9-opencode",
       "name": "Claude Sonnet 5.5",
       "type": "chat",
       "limit": { "context": 1000000, "output": 128000 },

@@ -1,7 +1,7 @@
-import type { OpenCode } from "./client.js"
+import type { LM9OpenCode } from "./client.js"
 
 export * from "./generated/index.js"
-export { OpenCode } from "./client.js"
+export { LM9OpenCode } from "./client.js"
 export { mediaHashFromUri, withMediaRefs, type MediaRequestOptions } from "./media.js"
 export type {
   AgentApi,
@@ -25,5 +25,5 @@ export type { EventSubscribeOutput as OpenCodeEvent } from "./generated/types.js
 export type {
   MediaFileAttachment as PromptMediaFileAttachment,
   Attachment as PromptAttachment,
-} from "@opencode/schema/prompt"
-export type OpenCodeClient = ReturnType<typeof OpenCode.make>
+} from "@lm9opencode/schema/prompt"
+export type OpenCodeClient = ReturnType<typeof LM9OpenCode.make>

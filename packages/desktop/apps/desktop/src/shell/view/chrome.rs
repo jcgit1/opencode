@@ -102,7 +102,7 @@ pub(crate) fn mac_titlebar(has_row: bool, zoom: f32, bottom: bool) -> Titlebar {
 }
 
 /// The titlebar macOS declares for the dedicated popped-out Settings window (`shell.tsx`,
-/// `opencode#67759`): 42 pt band with traffic lights at `(14, 14)`.
+/// `lm9-opencode#67759`): 42 pt band with traffic lights at `(14, 14)`.
 pub(crate) fn settings_mac_titlebar() -> Titlebar {
     Titlebar::new(42.0).traffic_lights(14.0, 14.0)
 }
@@ -157,7 +157,7 @@ pub(crate) fn set_chrome(insets: ChromeInsets, zoom: f32, scale: f32, layout: Ta
         } else {
             0.0
         };
-    opencode_ui::style::set_dialog_top_inset(dialog_top);
+    lm9_opencode_ui::style::set_dialog_top_inset(dialog_top);
 }
 
 impl std::hash::Hash for WindowChrome {

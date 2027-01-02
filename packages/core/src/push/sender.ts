@@ -2,10 +2,10 @@ export * as PushSender from "./sender.js"
 
 import { Context, Effect, Layer, Option, Schema, Scope } from "effect"
 import { FetchHttpClient, HttpClient, HttpClientRequest } from "effect/http"
-import type { Push } from "@opencode/schema/push"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
-import { httpClient } from "@opencode/util/effect/app-node-platform"
-import { Global } from "@opencode/util/global"
+import type { Push } from "@lm9opencode/schema/push"
+import { makeGlobalNode } from "@lm9opencode/util/effect/app-node"
+import { httpClient } from "@lm9opencode/util/effect/app-node-platform"
+import { Global } from "@lm9opencode/util/global"
 import { Config } from "../config.js"
 import { KV } from "../kv.js"
 import { Location } from "../location.js"
@@ -40,7 +40,7 @@ export interface Interface {
   readonly clearSession: (sessionID: string, time: number) => Effect.Effect<void>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/PushSender") {}
+export class Service extends Context.Service<Service, Interface>()("@lm9opencode/PushSender") {}
 
 const maxMessageBytes = 2600
 const maxBodyChars = 200

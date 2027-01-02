@@ -13,7 +13,7 @@ import type { ParentProps } from "solid-js"
 import { LogProvider, type LogSink } from "../../src/context/log"
 import { ClipboardProvider, type ClipboardService } from "../../src/context/clipboard"
 
-const workerRoot = mkdtempSync(path.join(os.tmpdir(), "opencode-tui-worker-"))
+const workerRoot = mkdtempSync(path.join(os.tmpdir(), "lm9-opencode-tui-worker-"))
 const defaultHome = path.join(workerRoot, "home")
 const defaultState = path.join(workerRoot, "state")
 

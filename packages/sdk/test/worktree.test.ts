@@ -1,15 +1,15 @@
 import { expect, test } from "bun:test"
 import { mkdir, rm } from "node:fs/promises"
 import { join } from "node:path"
-import { Plugin } from "@opencode/plugin"
+import { Plugin } from "@lm9opencode/plugin"
 import { initRepo } from "../../core/test/fixture/git"
 import { tmpdir } from "../../core/test/fixture/tmpdir"
-import { OpenCode } from "../src"
+import { LM9OpenCode } from "../src"
 
 // The first worktree create activates the Location's plugins, about 0.3s locally and past 5s on a loaded CI runner,
 // so the test takes core's 30s budget instead of the SDK's 5s default.
 test("embedded worktree APIs use project IDs and SDK-registered strategies", async () => {
-  await using directory = await tmpdir("opencode-sdk-worktree-")
+  await using directory = await tmpdir("lm9-opencode-sdk-worktree-")
   await initRepo(directory.path)
   const state = { activated: 0, discovered: 0, removed: 0 }
   const plugin = Plugin.define({
@@ -38,7 +38,7 @@ test("embedded worktree APIs use project IDs and SDK-registered strategies", asy
       )
     },
   })
-  await using opencode = await OpenCode.create({
+  await using opencode = await LM9OpenCode.create({
     plugins: [plugin],
     config: { directory: directory.path, project: false },
     models: { fetch: false },

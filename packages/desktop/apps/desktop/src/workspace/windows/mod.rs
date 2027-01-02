@@ -1,18 +1,18 @@
 //! The app's windows, all in this process as Desktop's are in its main process
 //! (`packages/desktop/src/main/windows`): each has its own tabs, page and layout, and they share
-//! the server connection's event stream (`opencode_kit::client::EventHub`) and one copy of the
+//! the server connection's event stream (`lm9_opencode_kit::client::EventHub`) and one copy of the
 //! session data it brings (`peer`), and the plugins' app halves (`plugin_host`).
 //!
 //! Window registry, placement, storage, legacy web migration, closed-window reopen archiving,
 //! deferred persistence scheduling, close policy, shown-session queries, and the taskbar state
-//! machine live in `opencode-feature-windows` (`features/windows`) behind
-//! `opencode_feature_windows::host::WindowsHost` and `WindowsEnv`. This module and [`adapter`]
+//! machine live in `lm9-opencode-feature-windows` (`features/windows`) behind
+//! `lm9_opencode_feature_windows::host::WindowsHost` and `WindowsEnv`. This module and [`adapter`]
 //! preserve existing `crate::windows::*` paths, [`Window`], and `impl App` methods, while
 //! `life`, `peer`, `open`, `tear`, `settings_sync`, `tray`, and `tear_stories` remain desktop-only.
 
-use opencode_feature_windows::{close, persistence, registry, reopen_impl, shown, store_impl};
+use lm9_opencode_feature_windows::{close, persistence, registry, reopen_impl, shown, store_impl};
 #[cfg(not(target_arch = "wasm32"))]
-use opencode_feature_windows::{placement, taskbar};
+use lm9_opencode_feature_windows::{placement, taskbar};
 #[cfg(not(target_arch = "wasm32"))]
 use rune::WindowHandle;
 
@@ -33,7 +33,7 @@ pub(crate) mod persist_poll {
     pub(crate) use super::adapter::poll_persist as poll;
 }
 
-/// Thin desktop shim over `store_impl` ensuring `opencode_feature_windows::host::WindowsEnv` is initialized.
+/// Thin desktop shim over `store_impl` ensuring `lm9_opencode_feature_windows::host::WindowsEnv` is initialized.
 pub mod store {
     #[cfg(not(target_arch = "wasm32"))]
     pub use super::store_impl::Frame;
@@ -92,7 +92,7 @@ pub mod store {
     }
 }
 
-/// Thin desktop shim over `reopen_impl` ensuring `opencode_feature_windows::host::WindowsEnv` is initialized.
+/// Thin desktop shim over `reopen_impl` ensuring `lm9_opencode_feature_windows::host::WindowsEnv` is initialized.
 pub mod reopen {
     pub fn expire(now_ms: i64) {
         super::adapter::ensure_env();
@@ -181,11 +181,11 @@ pub struct Window {
     /// Its persistent id (`opencode.window.<id>.dat`); empty for headless runs and tests, which
     /// keep nothing.
     pub id: String,
-    /// Main app window or dedicated popped-out Settings window (`opencode#67759`).
+    /// Main app window or dedicated popped-out Settings window (`lm9-opencode#67759`).
     pub kind: Kind,
     /// Initial `(page, server)` handed to a freshly opened Settings window.
     #[cfg(not(target_arch = "wasm32"))]
-    pub settings_target: Option<(crate::settings::pages::Page, opencode_kit::servers::ServerKey)>,
+    pub settings_target: Option<(crate::settings::pages::Page, lm9_opencode_kit::servers::ServerKey)>,
     /// The one window of a profile that never saved a window list: Desktop's tabs come into it
     /// (`crate::seed`).
     pub fresh: bool,
@@ -230,9 +230,9 @@ impl Window {
         Window { id, fresh, ..Window::default() }
     }
 
-    /// The dedicated popped-out Settings window (`opencode#67759`).
+    /// The dedicated popped-out Settings window (`lm9-opencode#67759`).
     #[cfg(not(target_arch = "wasm32"))]
-    pub fn settings(page: crate::settings::pages::Page, server: opencode_kit::servers::ServerKey) -> Window {
+    pub fn settings(page: crate::settings::pages::Page, server: lm9_opencode_kit::servers::ServerKey) -> Window {
         Window {
             id: SETTINGS_WINDOW_ID.to_owned(),
             kind: Kind::Settings,

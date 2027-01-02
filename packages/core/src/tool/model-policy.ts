@@ -1,4 +1,4 @@
-import type { Model } from "@opencode/schema/model"
+import type { Model } from "@lm9opencode/schema/model"
 
 const fullCodeModeHidden = ["glob", "grep"] as const
 // Built-ins that always register Code Mode metadata; requests without full Code Mode keep them direct.

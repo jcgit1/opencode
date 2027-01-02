@@ -15,8 +15,8 @@
 
 use std::sync::Arc;
 
-use opencode_feature_annotations::line_comments::saved_bridge::{self, LoadState};
-use opencode_feature_annotations::line_comments::{LineComments, saved};
+use lm9_opencode_feature_annotations::line_comments::saved_bridge::{self, LoadState};
+use lm9_opencode_feature_annotations::line_comments::{LineComments, saved};
 use rune::Tx;
 use rune::split::{SplitSlot, slot};
 

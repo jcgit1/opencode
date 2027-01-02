@@ -16,7 +16,7 @@ function isPositiveInt(value) {
 service.infoProbeRequest = function infoProbeRequest(url, password, timeout) {
     const req = { url: `${url}/api/info`, timeout };
     if (typeof password === "string" && password.length > 0) {
-        req.basicAuth = { user: "opencode", password };
+        req.basicAuth = { user: "lm9-opencode", password };
     }
     return req;
 };

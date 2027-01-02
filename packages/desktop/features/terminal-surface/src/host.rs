@@ -2,8 +2,8 @@
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use opencode_kit::client::Server;
-use opencode_ui::palette::Pal;
+use lm9_opencode_kit::client::Server;
+use lm9_opencode_ui::palette::Pal;
 use rune::{Drag, KeyEvent, PointerPress, Tx};
 use rune_knobs::Knobs;
 use serde_json::Value;
@@ -31,7 +31,7 @@ pub enum TerminalKeyIntercept {
 
 /// Object-safe host boundary for the terminal surface, workspace tabs, persistence,
 /// inline tab rename, hyperlinks, context menus, paste guard, and narrow mobile view.
-pub trait TerminalSurfaceHost: opencode_kernel::AppEnv + opencode_kernel::AppFeedback + opencode_kernel::AppOverlays {
+pub trait TerminalSurfaceHost: lm9_opencode_kernel::AppEnv + lm9_opencode_kernel::AppFeedback + lm9_opencode_kernel::AppOverlays {
     /// Terminal pane state (tracked read).
     fn terminal(&self) -> &TerminalPane;
     /// Terminal pane state without subscribing the enclosing `rune::region` or bumping `Tracked`.
@@ -47,7 +47,7 @@ pub trait TerminalSurfaceHost: opencode_kernel::AppEnv + opencode_kernel::AppFee
         _system_contrast: Option<rune::SystemContrast>,
         _increased_contrast: bool,
     ) -> Arc<Pal> {
-        opencode_ui::palette::pal(
+        lm9_opencode_ui::palette::pal(
             self.terminal_untracked()
                 .painted_dark
                 .get()
@@ -74,7 +74,7 @@ pub trait TerminalSurfaceHost: opencode_kernel::AppEnv + opencode_kernel::AppFee
         false
     }
 
-    /// Live OpenCode server handle when connected, or `None` in fixture mode.
+    /// Live LM9 OpenCode server handle when connected, or `None` in fixture mode.
     fn live_server(&self) -> Option<&Server>;
     /// Whether the currently checked-out server matches the window's active route (`false` during
     /// temporary background server checkouts such as `with_server`).
@@ -116,7 +116,7 @@ pub trait TerminalSurfaceHost: opencode_kernel::AppEnv + opencode_kernel::AppFee
     }
     /// Resolves the [`TerminalTheme`] for `dark` appearance.
     fn terminal_theme(&self, dark: bool) -> TerminalTheme {
-        theme_from_pal(&opencode_ui::palette::pal(dark))
+        theme_from_pal(&lm9_opencode_ui::palette::pal(dark))
     }
     /// macOS: treat Option as Meta (`Esc` + key) inside the terminal.
     fn terminal_option_meta(&self) -> bool {

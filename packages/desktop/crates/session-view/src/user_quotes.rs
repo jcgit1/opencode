@@ -1,6 +1,6 @@
 //! A sent prompt's quotes and comments inline in its bubble, after its words
 //! (`packages/session-ui/src/message/user-message-quotes.tsx`, `message-part.css`'s
-//! `user-message-quotes`; opencode#65897): each quote behind a bar, at most three lines until a
+//! `user-message-quotes`; lm9-opencode#65897): each quote behind a bar, at most three lines until a
 //! press opens it, with its comment under it; a file or a note as one line behind the bar.
 //! Desktop ships this to local and dev builds first (`inline-quotes.ts`); the others keep the
 //! comment cards (`user_parts::quotes_on_message`).
@@ -9,9 +9,9 @@ use std::collections::hash_map::DefaultHasher;
 use std::hash::{Hash, Hasher};
 use std::rc::Rc;
 
-use opencode_kit::model::{FileComment, NoteComment, PromptComment, Quote};
-use opencode_ui::metrics_cache::StampCache;
-use opencode_ui::virtual_key::{format_u64, with_prefixed_key, with_stack_key_parts, with_u64_key};
+use lm9_opencode_kit::model::{FileComment, NoteComment, PromptComment, Quote};
+use lm9_opencode_ui::metrics_cache::StampCache;
+use lm9_opencode_ui::virtual_key::{format_u64, with_prefixed_key, with_stack_key_parts, with_u64_key};
 use rune::{Color, ColorSpan, El, col, el, icon, row, text};
 
 use crate::TimelineHost;
@@ -145,7 +145,7 @@ fn quote_tier(ctx: &QuoteCtx<'_>, quoted: &str, icon: bool, font: rune::TextStyl
     let def = crate::fold::default_viewport();
     let (geom, geom_ok) = quote_geom();
     let (epoch, sys_fonts) = (rune::text::font_epoch(), rune::text::system_fonts_enabled());
-    let key = (text_digest(quoted, font), icon, geom, opencode_ui::readability::stamp(), epoch, sys_fonts);
+    let key = (text_digest(quoted, font), icon, geom, lm9_opencode_ui::readability::stamp(), epoch, sys_fonts);
     let compute = || {
         let (l_def, mut ok) = laid_out_lines(quoted, quote_w(def), icon, font);
         let t_def = line_tier(l_def);
@@ -204,12 +204,12 @@ fn quotes_version(s: &dyn ops::QuotesOps, p: &Pal, ctx: &QuoteCtx<'_>, stamp: (u
     let mut h = DefaultHasher::new();
     let (geom, _) = quote_geom();
     (s.host_type(), ctx.frame, ctx.session, ctx.id, ctx.pending, s.quotes_disclosure_stamp(ctx.id)).hash(&mut h);
-    (p.theme, p.generation, p.dark, p.forced, p.readable, opencode_ui::readability::stamp(), bubble_font(p.dark), crate::themes::raised_contrast(), rune::theme::blends_srgb()).hash(&mut h);
+    (p.theme, p.generation, p.dark, p.forced, p.readable, lm9_opencode_ui::readability::stamp(), bubble_font(p.dark), crate::themes::raised_contrast(), rune::theme::blends_srgb()).hash(&mut h);
     [p.text, p.muted, p.faint, p.accent, p.icon_muted, p.border, p.q.border_strong, p.timeline_selection].map(color_bits).hash(&mut h);
     (
         stamp, rune::text::font_epoch(), rune::text::system_fonts_enabled(), geom,
         f32_bits(crate::scroller::device_scale()), crate::style::settled_software(), s.is_settled_software(),
-        opencode_i18n::locale().id(), opencode_i18n::I18N.locale_revision(), opencode_i18n::direction() as u8,
+        lm9_opencode_i18n::locale().id(), lm9_opencode_i18n::I18N.locale_revision(), lm9_opencode_i18n::direction() as u8,
         rune_theme_opencode::file_icons::has_registered_pack(),
     ).hash(&mut h);
     hash_comments(comments, &mut h);
@@ -232,7 +232,7 @@ fn build_quotes(s: &dyn ops::QuotesOps, p: &Pal, ctx: &QuoteCtx<'_>, comments: &
 
 #[inline(never)]
 fn view_inner(s: &dyn ops::QuotesOps, p: &Pal, session: &str, id: &str, pending: bool) -> Option<El> {
-    let comments = opencode_kit::model::user_comments(id);
+    let comments = lm9_opencode_kit::model::user_comments(id);
     if comments.is_empty() {
         return None;
     }
@@ -274,7 +274,7 @@ pub(crate) fn view_split_impl<S: TimelineHost>(
 
 /// `user-message-quote`: `inner` behind the 2 pt `border-strong` bar (`border-base` while pending).
 /// A quote of one line (`single`) has its bar run 1 past the line (`[data-single-line]`:
-/// `padding-bottom: 1px`, opencode#66149): Inter centres capitals on the line, so lowercase
+/// `padding-bottom: 1px`, lm9-opencode#66149): Inter centres capitals on the line, so lowercase
 /// reads about 1 low against the bar, and this puts the text half a point above the bar's
 /// middle, between the two. A wrapped quote sits evenly between the bar's ends already.
 fn behind_bar(p: &Pal, pending: bool, inner: El, single: bool) -> El {
@@ -464,7 +464,7 @@ fn file(p: &Pal, f: &FileComment) -> El {
         .child(label)
 }
 
-/// `user-message-quote-reference` for a note (`user-message-quotes.tsx:96-101`, `opencode#67505`):
+/// `user-message-quote-reference` for a note (`user-message-quotes.tsx:96-101`, `lm9-opencode#67505`):
 /// its icon and its title (selector) or fallback label, without repeating its subtitle.
 fn note(p: &Pal, n: &NoteComment) -> El {
     let glyph = match n.icon.as_deref() {

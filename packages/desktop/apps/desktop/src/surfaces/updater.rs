@@ -1,12 +1,12 @@
-//! Desktop host adapter for `opencode-feature-updater` (`features/updater`).
+//! Desktop host adapter for `lm9-opencode-feature-updater` (`features/updater`).
 //!
 //! Keeps `build_channel`, `build_version`, and `build_commit` (including the `.rdata`
-//! `OPENCODE_RUNE_BUILD_STAMP` provenance record) inside `apps/desktop` so release
+//! `LM9_OPENCODE_RUNE_BUILD_STAMP` provenance record) inside `apps/desktop` so release
 //! verification reads the desktop crate's own build environment. On `wasm32`, the native
 //! self-updater crate is omitted and the plugin `Updater` service reports no updater.
 
 #[cfg(not(target_arch = "wasm32"))]
-pub use opencode_feature_updater::{
+pub use lm9_opencode_feature_updater::{
     BuildInfo, DiagnosticSnapshot, Polled, StateView, Updater, UpdaterConfig, UpdaterHost,
     arm_relaunch_on_quit, diagnostic_snapshot, finish_quit, flush_quit_timing, handoff_quit,
     installs_on_quit, mark_quit_timing, mark_quit_timing_once, poll, poll_owed,
@@ -15,7 +15,7 @@ pub use opencode_feature_updater::{
 
 #[cfg(not(target_arch = "wasm32"))]
 #[inline]
-pub(crate) fn has_pending_wake() -> bool { opencode_feature_updater::has_pending_wake() || PENDING_DIALOG_INSTALL.load(std::sync::atomic::Ordering::Acquire) }
+pub(crate) fn has_pending_wake() -> bool { lm9_opencode_feature_updater::has_pending_wake() || PENDING_DIALOG_INSTALL.load(std::sync::atomic::Ordering::Acquire) }
 
 #[cfg(target_arch = "wasm32")]
 pub fn shared_enabled() -> bool { false }
@@ -27,11 +27,11 @@ pub fn wake_seq() -> u64 { 0 }
 pub fn handoff_quit() -> bool { false }
 
 #[cfg(not(target_arch = "wasm32"))]
-use opencode_kernel::{Feature, KernelBuilder};
+use lm9_opencode_kernel::{Feature, KernelBuilder};
 #[cfg(not(target_arch = "wasm32"))]
-use opencode_plugin_runtime::bindings::{EncodeData, TypedCompleter};
+use lm9_opencode_plugin_runtime::bindings::{EncodeData, TypedCompleter};
 #[cfg(not(target_arch = "wasm32"))]
-use opencode_plugin_spec::{UpdaterPhase, UpdaterStage, UpdaterState};
+use lm9_opencode_plugin_spec::{UpdaterPhase, UpdaterStage, UpdaterState};
 use rune::Tx;
 #[cfg(not(target_arch = "wasm32"))]
 use rune_psychoscript::Data;
@@ -64,7 +64,7 @@ pub(crate) struct WebUpdatePill {
 pub enum UpdateButton {
     /// Update Ready's Restart Now.
     Restart,
-    /// Update Available's Download OpenCode.
+    /// Update Available's Download LM9 OpenCode.
     Download,
     Later,
     /// A failed check's Retry.
@@ -90,7 +90,7 @@ pub enum MenuItem {
 
 /// The `updater` plugin's message `key` in the current language, else `fallback`.
 pub(crate) fn msg(key: &str, fallback: &str) -> String {
-    let lang = opencode_i18n::locale().id();
+    let lang = lm9_opencode_i18n::locale().id();
     crate::plugin_host::sources::builtin_message("updater", lang, key).unwrap_or(fallback).to_owned()
 }
 
@@ -113,7 +113,7 @@ fn state_from_view(view: StateView) -> UpdaterState {
 /// Where the updater stands, as a typed contract `UpdaterState` (`None` when unavailable).
 #[cfg(not(target_arch = "wasm32"))]
 pub fn state_record(s: &App) -> Option<UpdaterState> {
-    opencode_feature_updater::state_view(s).map(state_from_view)
+    lm9_opencode_feature_updater::state_view(s).map(state_from_view)
 }
 
 /// Where the updater stands, as the `UpdaterState` plugin record (`Data::Nil` when unavailable).
@@ -125,7 +125,7 @@ pub fn state_data(s: &App) -> Data {
 /// `Updater:CheckAsync()`: checks now and completes `done` with the `UpdaterState` record.
 #[cfg(not(target_arch = "wasm32"))]
 pub fn check_async(s: &App, done: TypedCompleter<UpdaterState>) {
-    opencode_feature_updater::check_with(s, move |view| match view {
+    lm9_opencode_feature_updater::check_with(s, move |view| match view {
         Some(v) => done.resolve(state_from_view(v)),
         // Preserve legacy `null` settlement if `features/updater` drops a waiting check ticket.
         None => done.into_raw().complete(Data::Nil),
@@ -136,7 +136,7 @@ pub fn check_async(s: &App, done: TypedCompleter<UpdaterState>) {
 /// resolves `done` with `None` (`null`) on hand-off or an error string.
 #[cfg(not(target_arch = "wasm32"))]
 pub fn install_async(s: &App, done: TypedCompleter<Option<String>>) {
-    opencode_feature_updater::install_with(s, move |err| {
+    lm9_opencode_feature_updater::install_with(s, move |err| {
         done.resolve(err);
     });
 }
@@ -165,9 +165,9 @@ pub fn check_with_dialog(s: &mut App) {
     #[cfg(not(target_arch = "wasm32"))]
     {
         use std::sync::atomic::Ordering;
-        use opencode_feature_updater::dialog;
+        use lm9_opencode_feature_updater::dialog;
 
-        if opencode_feature_updater::is_suppressed() {
+        if lm9_opencode_feature_updater::is_suppressed() {
             return;
         }
         if !s.window.hidden {
@@ -183,27 +183,27 @@ pub fn check_with_dialog(s: &mut App) {
         let ok_title = msg("dialog.upToDate.title", "No Updates");
         let ok_msg = msg("dialog.upToDate.message", "You're up to date.");
         let installed_title = msg("section.title", "Updates");
-        let installed_tpl = msg("toast.installed.description", "Version {{version}} is installed. It will run the next time you open OpenCode.");
+        let installed_tpl = msg("toast.installed.description", "Version {{version}} is installed. It will run the next time you open LM9 OpenCode.");
         let ready_title = msg("dialog.ready.title", "Update Ready");
         let ready_tpl = msg("dialog.ready.message", "Update {{version}} downloaded. Restart now?");
         let avail_title = msg("dialog.available.title", "Update Available");
-        let avail_tpl = msg("dialog.available.message", "OpenCode {{version}} is available to download.");
-        let download_label = msg("action.download", "Download OpenCode");
+        let avail_tpl = msg("dialog.available.message", "LM9 OpenCode {{version}} is available to download.");
+        let download_label = msg("action.download", "Download LM9 OpenCode");
         let restart_label = msg("dialog.restart", "Restart");
         let later_label = msg("dialog.later", "Later");
         let waker = (*s.waker).clone();
-        opencode_feature_updater::check_with(s, move |view| {
+        lm9_opencode_feature_updater::check_with(s, move |view| {
             let guard = guard;
             let Some(view) = view else { return };
             match view.phase {
                 "error" => {
-                    std::thread::Builder::new().name("opencode-update-dialog".into()).spawn(move || {
+                    std::thread::Builder::new().name("lm9-opencode-update-dialog".into()).spawn(move || {
                         let _guard = guard;
                         dialog::alert(dialog::Kind::Error, &err_title, &err_msg);
                     }).ok();
                 }
                 "up-to-date" => {
-                    std::thread::Builder::new().name("opencode-update-dialog".into()).spawn(move || {
+                    std::thread::Builder::new().name("lm9-opencode-update-dialog".into()).spawn(move || {
                         let _guard = guard;
                         dialog::alert(dialog::Kind::Info, &ok_title, &ok_msg);
                     }).ok();
@@ -212,7 +212,7 @@ pub fn check_with_dialog(s: &mut App) {
                 "installed" => {
                     let version = sanitize_version(view.version.as_deref().unwrap_or_default());
                     let body = installed_tpl.replace("{{version}}", &version);
-                    std::thread::Builder::new().name("opencode-update-dialog".into()).spawn(move || {
+                    std::thread::Builder::new().name("lm9-opencode-update-dialog".into()).spawn(move || {
                         let _guard = guard;
                         dialog::alert(dialog::Kind::Info, &installed_title, &body);
                     }).ok();
@@ -220,11 +220,11 @@ pub fn check_with_dialog(s: &mut App) {
                 "ready" => {
                     let version = sanitize_version(view.version.as_deref().unwrap_or_default());
                     let body = ready_tpl.replace("{{version}}", &version);
-                    std::thread::Builder::new().name("opencode-update-dialog".into()).spawn(move || {
+                    std::thread::Builder::new().name("lm9-opencode-update-dialog".into()).spawn(move || {
                         let _guard = guard;
                         if dialog::confirm(&ready_title, &body, &restart_label, &later_label) {
                             PENDING_DIALOG_INSTALL.store(true, Ordering::Release);
-                            opencode_feature_updater::note_wake();
+                            lm9_opencode_feature_updater::note_wake();
                             if let Some(w) = waker {
                                 w();
                             }
@@ -234,11 +234,11 @@ pub fn check_with_dialog(s: &mut App) {
                 "download-required" => {
                     let version = sanitize_version(view.version.as_deref().unwrap_or_default());
                     let body = avail_tpl.replace("{{version}}", &version);
-                    std::thread::Builder::new().name("opencode-update-dialog".into()).spawn(move || {
+                    std::thread::Builder::new().name("lm9-opencode-update-dialog".into()).spawn(move || {
                         let _guard = guard;
                         if dialog::confirm(&avail_title, &body, &download_label, &later_label) {
                             PENDING_DIALOG_INSTALL.store(true, Ordering::Release);
-                            opencode_feature_updater::note_wake();
+                            lm9_opencode_feature_updater::note_wake();
                             if let Some(w) = waker {
                                 w();
                             }
@@ -277,8 +277,8 @@ fn parse_bool_pref(raw: &str) -> Option<bool> {
 }
 
 /// Syncs `plugin.updater` / `autoCheck` (`{"enabled": bool}` or bool, default `true`) into
-/// `opencode_feature_updater::set_auto_check` whenever the store version changes
-/// (`packages/gui-plugins/src/updater/main.ts:33-40`, `opencode#68277`).
+/// `lm9_opencode_feature_updater::set_auto_check` whenever the store version changes
+/// (`packages/gui-plugins/src/updater/main.ts:33-40`, `lm9-opencode#68277`).
 #[cfg(not(target_arch = "wasm32"))]
 pub(crate) fn sync_auto_check_pref() {
     let ver = crate::plugin_host::services::store::store_version("updater", "autoCheck");
@@ -296,12 +296,12 @@ pub(crate) fn sync_auto_check_pref() {
     let enabled = crate::plugin_host::stores::text("updater", "plugin.updater", "autoCheck")
         .and_then(|raw| parse_bool_pref(&raw))
         .unwrap_or(true);
-    opencode_feature_updater::set_auto_check(enabled);
+    lm9_opencode_feature_updater::set_auto_check(enabled);
 }
 
 /// Syncs `plugin.updater` / `installOnQuit` (`{"enabled": bool}` or bool, default `false`) into
-/// `opencode_feature_updater::set_install_on_quit` whenever the store version changes
-/// (`packages/gui-plugins/src/updater/main.ts:33-68`, `opencode#66501`).
+/// `lm9_opencode_feature_updater::set_install_on_quit` whenever the store version changes
+/// (`packages/gui-plugins/src/updater/main.ts:33-68`, `lm9-opencode#66501`).
 #[cfg(not(target_arch = "wasm32"))]
 pub(crate) fn sync_install_on_quit_pref() {
     let ver = crate::plugin_host::services::store::store_version("updater", "installOnQuit");
@@ -319,7 +319,7 @@ pub(crate) fn sync_install_on_quit_pref() {
     let enabled = crate::plugin_host::stores::text("updater", "plugin.updater", "installOnQuit")
         .and_then(|raw| parse_bool_pref(&raw))
         .unwrap_or(false);
-    opencode_feature_updater::set_install_on_quit(enabled);
+    lm9_opencode_feature_updater::set_install_on_quit(enabled);
 }
 
 /// Starts the update service after the first frame when this build updates itself.
@@ -327,7 +327,7 @@ pub(crate) fn sync_install_on_quit_pref() {
 pub fn start_if_packaged(s: &mut App) {
     sync_auto_check_pref();
     sync_install_on_quit_pref();
-    opencode_feature_updater::start_if_packaged(s);
+    lm9_opencode_feature_updater::start_if_packaged(s);
 }
 
 /// Reactive revision of the updater's view and answers (`0` on `wasm32`, where no updater
@@ -478,7 +478,7 @@ fn sanitize_label(raw: &str) -> String {
 #[cfg(not(target_arch = "wasm32"))]
 pub(crate) fn run_menu(s: &mut App) {
     match menu_item() {
-        MenuItem::Restart(_) | MenuItem::Download(_) if !opencode_feature_updater::is_suppressed() => progress::install(s),
+        MenuItem::Restart(_) | MenuItem::Download(_) if !lm9_opencode_feature_updater::is_suppressed() => progress::install(s),
         _ => check_with_dialog(s),
     }
 }
@@ -488,9 +488,9 @@ pub(crate) fn pending_version_untracked(s: &App) -> Option<String> {
     #[cfg(not(target_arch = "wasm32"))]
     {
         s.kernel.slots.untracked(&UPDATER).service().and_then(|svc| match &svc.borrow().snapshot().state {
-            opencode_feature_updater::machine::View::Ready(v)
-            | opencode_feature_updater::machine::View::DownloadRequired(v)
-            | opencode_feature_updater::machine::View::Installing(v) => Some(v.clone()),
+            lm9_opencode_feature_updater::machine::View::Ready(v)
+            | lm9_opencode_feature_updater::machine::View::DownloadRequired(v)
+            | lm9_opencode_feature_updater::machine::View::Installing(v) => Some(v.clone()),
             _ => None,
         })
     }
@@ -591,25 +591,25 @@ pub mod apply {
         {
             // Leave standby image warming to `rune-update`'s supervisor; premature unchunked
             // `PrefetchVirtualMemory` here stalls helper entry / exit wait by ~150-207 ms on Windows.
-            opencode_feature_updater::apply::run_if_asked_with(crate::dirs::data, crate::launch::product);
+            lm9_opencode_feature_updater::apply::run_if_asked_with(crate::dirs::data, crate::launch::product);
         }
         #[cfg(any(target_os = "macos", target_os = "linux"))]
         {
-            opencode_feature_updater::apply::run_if_asked_with(crate::dirs::data);
+            lm9_opencode_feature_updater::apply::run_if_asked_with(crate::dirs::data);
         }
     }
 }
 
 pub fn build_channel() -> &'static str {
-    match option_env!("OPENCODE_RUNE_BUILD_CHANNEL") {
+    match option_env!("LM9_OPENCODE_RUNE_BUILD_CHANNEL") {
         Some(ch) if !ch.is_empty() => ch,
         _ => "local",
     }
 }
 
-/// This build's version: `OPENCODE_RUNE_VERSION` when the build set it, else the crate's.
+/// This build's version: `LM9_OPENCODE_RUNE_VERSION` when the build set it, else the crate's.
 pub fn build_version() -> &'static str {
-    match option_env!("OPENCODE_RUNE_VERSION") {
+    match option_env!("LM9_OPENCODE_RUNE_VERSION") {
         Some(v) if !v.is_empty() => v,
         _ => env!("CARGO_PKG_VERSION"),
     }
@@ -618,8 +618,8 @@ pub fn build_version() -> &'static str {
 /// The commit this build was made from (`build.rs`), when known. Kept in `.rdata` as
 /// `{"sha":"<commit>"}` for binary provenance checks.
 pub fn build_commit() -> Option<&'static str> {
-    std::hint::black_box(option_env!("OPENCODE_RUNE_BUILD_STAMP"));
-    option_env!("OPENCODE_RUNE_COMMIT").filter(|c| !c.is_empty())
+    std::hint::black_box(option_env!("LM9_OPENCODE_RUNE_BUILD_STAMP"));
+    option_env!("LM9_OPENCODE_RUNE_COMMIT").filter(|c| !c.is_empty())
 }
 
 #[cfg(not(target_arch = "wasm32"))]
@@ -634,7 +634,7 @@ fn request_update_quit(on_decision: Box<dyn FnOnce(bool) + Send>) -> bool {
 /// Configures the extracted updater crate with desktop's provenance and updates path.
 pub fn init() {
     #[cfg(not(target_arch = "wasm32"))]
-    opencode_feature_updater::configure(UpdaterConfig {
+    lm9_opencode_feature_updater::configure(UpdaterConfig {
         build: BuildInfo {
             channel: build_channel(),
             version: build_version(),
@@ -711,10 +711,10 @@ fn step_installed_notice(
 }
 
 #[cfg(not(target_arch = "wasm32"))]
-pub(crate) static UPDATER: opencode_kernel::Slot<Updater> = opencode_kernel::Slot::new();
+pub(crate) static UPDATER: lm9_opencode_kernel::Slot<Updater> = lm9_opencode_kernel::Slot::new();
 
 #[cfg(not(target_arch = "wasm32"))]
-static UPDATER_NOTICE: opencode_kernel::Slot<InstalledNoticeState> = opencode_kernel::Slot::new();
+static UPDATER_NOTICE: lm9_opencode_kernel::Slot<InstalledNoticeState> = lm9_opencode_kernel::Slot::new();
 
 #[cfg(not(target_arch = "wasm32"))]
 impl UpdaterHost for App {
@@ -748,19 +748,19 @@ impl Feature<App> for UpdaterFeature {
         builder.schedule(crate::tick::stage::INGEST_LOCAL, "updater.poll", |s, _, tx| {
             sync_auto_check_pref();
             sync_install_on_quit_pref();
-            if PENDING_DIALOG_INSTALL.swap(false, std::sync::atomic::Ordering::AcqRel) && !opencode_feature_updater::is_suppressed() {
-                let lang = opencode_i18n::locale().id();
+            if PENDING_DIALOG_INSTALL.swap(false, std::sync::atomic::Ordering::AcqRel) && !lm9_opencode_feature_updater::is_suppressed() {
+                let lang = lm9_opencode_i18n::locale().id();
                 let err_title = crate::plugin_host::sources::builtin_message("updater", lang, "dialog.checkFailed.title")
-                    .unwrap_or_else(|| opencode_i18n::t!("plugin.updater.dialog.checkFailed.title"))
+                    .unwrap_or_else(|| lm9_opencode_i18n::t!("plugin.updater.dialog.checkFailed.title"))
                     .to_owned();
-                opencode_feature_updater::install_with(s, move |err| {
+                lm9_opencode_feature_updater::install_with(s, move |err| {
                     if let Some(err) = err {
                         eprintln!("updater: menu dialog install failed: {err}");
                         if CHECK_DIALOG_ACTIVE.compare_exchange(false, true, std::sync::atomic::Ordering::AcqRel, std::sync::atomic::Ordering::Acquire).is_ok() {
                             let guard = DialogGuard;
-                            std::thread::Builder::new().name("opencode-update-dialog".into()).spawn(move || {
+                            std::thread::Builder::new().name("lm9-opencode-update-dialog".into()).spawn(move || {
                                 let _guard = guard;
-                                opencode_feature_updater::dialog::alert(opencode_feature_updater::dialog::Kind::Error, &err_title, &err);
+                                lm9_opencode_feature_updater::dialog::alert(lm9_opencode_feature_updater::dialog::Kind::Error, &err_title, &err);
                             }).ok();
                         }
                     }

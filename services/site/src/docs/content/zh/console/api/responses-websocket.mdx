@@ -1,11 +1,11 @@
 ---
 title: "Responses WebSocket"
-description: "在 OpenCode Models 或 Go 上通过单个 WebSocket 运行 OpenAI Responses 轮次，用 previous_response_id 延续对话，并中断正在运行的响应。"
+description: "在 LM9 OpenCode Models 或 Go 上通过单个 WebSocket 运行 OpenAI Responses 轮次，用 previous_response_id 延续对话，并中断正在运行的响应。"
 ---
 
 Responses WebSocket 会为一段对话保持一条连接打开，而不是每轮都发送新的 HTTP 请求。每个轮次都是一个普通的 Responses 请求，因此模型路由、协议转换、计费和用量都与 [OpenAI Responses](/console/api/inference#openai-responses) 端点一致。连接关闭后，对话上下文不会被保存。
 
-在自己的客户端中，可将它与 [OpenCode Models](/console/models) 的付费模型或 [Go](/console/go) 订阅一起使用。免费对话模型只能在 OpenCode 内使用。
+在自己的客户端中，可将它与 [LM9 OpenCode Models](/console/models) 的付费模型或 [Go](/console/go) 订阅一起使用。免费对话模型只能在 LM9 OpenCode 内使用。
 
 ## 端点
 
@@ -42,8 +42,8 @@ npm install ws
 ```js
 import WebSocket from "ws"
 
-const apiKey = process.env.OPENCODE_API_KEY
-if (!apiKey) throw new Error("Set OPENCODE_API_KEY before running this example.")
+const apiKey = process.env.LM9_OPENCODE_API_KEY
+if (!apiKey) throw new Error("Set LM9_OPENCODE_API_KEY before running this example.")
 
 const socket = new WebSocket("wss://opencode.ai/inference/openai/v1/responses", {
   headers: {
@@ -87,7 +87,7 @@ socket.on("error", (error) => console.error(error))
 ```
 
 ```bash
-OPENCODE_API_KEY=oc_sk_... node example.mjs
+LM9_OPENCODE_API_KEY=oc_sk_... node example.mjs
 ```
 
 要在同一条连接上继续，请参阅下一节。

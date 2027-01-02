@@ -3,21 +3,21 @@ title: "Effect-plugins"
 description: "Skriv serverplugins med det Effect-native plugin-API-et."
 ---
 
-`@opencode/plugin/effect` er den Effect-native versjonen av OpenCode-plugin-API-et. Kontekstoperasjonene returnerer
+`@lm9opencode/plugin/effect` er den Effect-native versjonen av LM9 OpenCode-plugin-API-et. Kontekstoperasjonene returnerer
 Effects eller Streams, tilbakeringinger returnerer Effects, og pluginens levetid representeres av `Scope`.
 
-OpenCode tilbyr `effect` (inkludert eksporterte `effect/*`-understier) og `@opencode/plugin` ved kjøring når den laster
+LM9 OpenCode tilbyr `effect` (inkludert eksporterte `effect/*`-understier) og `@lm9opencode/plugin` ved kjøring når den laster
 plugins og deres `node_modules`-avhengigheter. Installer dem som peer-/dev-avhengigheter for lokal typekontroll og testing
 i stedet for å pakke dem sammen med pluginen.
 
 ```sh
-bun add --peer @opencode/plugin effect@4.0.1
+bun add --peer @lm9opencode/plugin effect@4.0.1
 ```
 
 Eksporter en Effect-plugin fra `.opencode/plugins/` for å laste den automatisk.
 
 ```ts title=".opencode/plugins/concise/index.ts"
-import { Plugin } from "@opencode/plugin/effect"
+import { Plugin } from "@lm9opencode/plugin/effect"
 import { Effect } from "effect"
 
 export default Plugin.define({
@@ -32,12 +32,12 @@ export default Plugin.define({
 
 Publiserte pakker og pluginkataloger utenfor `.opencode/plugins/` bruker samme `plugins`-konfigurasjon som andre serverplugins.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "plugins": [
-    "opencode-acme-effect-plugin",
-    "opencode-acme-effect-plugin@1.2.0",
+    "lm9-opencode-acme-effect-plugin",
+    "lm9-opencode-acme-effect-plugin@1.2.0",
     "@acme/opencode-effect-plugin",
     "./plugins/local-effect",
     {
@@ -51,7 +51,7 @@ Publiserte pakker og pluginkataloger utenfor `.opencode/plugins/` bruker samme `
 Se [Konfigurer plugins](/plugins) for aktivering, pakkeoppløsning og konfigurasjonsprioritet.
 
 ```ts title="plugins/local-effect/index.ts"
-import { Plugin } from "@opencode/plugin/effect"
+import { Plugin } from "@lm9opencode/plugin/effect"
 import { Effect } from "effect"
 
 export default Plugin.define({
@@ -69,7 +69,7 @@ export default Plugin.define({
 fibere og finalizers frigjøres sammen.
 
 ```ts
-import { Plugin } from "@opencode/plugin/effect"
+import { Plugin } from "@lm9opencode/plugin/effect"
 import { Effect } from "effect"
 
 export default Plugin.define({
@@ -97,7 +97,7 @@ effect: (ctx) =>
 
 ### Kontekst
 
-Konteksten eksponerer Effect-klienten for den tilkoblede OpenCode-serveren pluss plugin-only-transforms, hooks, lagring,
+Konteksten eksponerer Effect-klienten for den tilkoblede LM9 OpenCode-serveren pluss plugin-only-transforms, hooks, lagring,
 omlastinger og alternativer. Den eksponerer ikke OpenCodes private Core-tjenester.
 
 ```ts
@@ -152,9 +152,9 @@ interface Plugin<R = Scope.Scope> {
 
 ### Alternativer
 
-Send alternativer med objektformen i `opencode.json(c)`.
+Send alternativer med objektformen i `lm9-opencode.json(c)`.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "plugins": [
     {
@@ -168,7 +168,7 @@ Send alternativer med objektformen i `opencode.json(c)`.
 Les alternativer fra `ctx.options`. Innsnevr ukjente verdier før bruk.
 
 ```ts title="plugins/company-effect/index.ts"
-import { Plugin } from "@opencode/plugin/effect"
+import { Plugin } from "@lm9opencode/plugin/effect"
 import { Effect } from "effect"
 
 export default Plugin.define({
@@ -183,12 +183,12 @@ export default Plugin.define({
 
 ## Transforms
 
-Transforms endrer tilstanden synkront via et redigeringsobjekt. Innenfor hvert domene bruker OpenCode transformene i den rekkefølgen
+Transforms endrer tilstanden synkront via et redigeringsobjekt. Innenfor hvert domene bruker LM9 OpenCode transformene i den rekkefølgen
 de ble registrert. Først leverer kildene leverandører og uforanderlige modelldefinisjoner. Deretter redigerer modelltransformene kandidatene fra de aktive
 leverandørene. Når du bruker yield på registreringen, knyttes den til pluginens scope.
 
 ```ts title="plugins/models-effect/index.ts"
-import { Model, Plugin, Provider } from "@opencode/plugin/effect"
+import { Model, Plugin, Provider } from "@lm9opencode/plugin/effect"
 import { Effect } from "effect"
 
 export default Plugin.define({
@@ -203,7 +203,7 @@ export default Plugin.define({
             ...Provider.Info.empty(providerID),
             name: "Acme",
             activation: "enabled",
-            package: "@opencode/ai/providers/openai-compatible",
+            package: "@lm9opencode/ai/providers/openai-compatible",
             settings: { baseURL: "http://127.0.0.1:8000/v1" },
           },
           models,
@@ -347,7 +347,7 @@ effect: (ctx) =>
   }),
 ```
 
-For kontospesifikk oppdagelse, send tilkoblingen som ble brukt til å laste beholdningen, som `sourceConnection`. OpenCode utelater
+For kontospesifikk oppdagelse, send tilkoblingen som ble brukt til å laste beholdningen, som `sourceConnection`. LM9 OpenCode utelater
 den leverandøren mens en annen tilkobling er valgt, til plugin'en din publiserer sin oppdaterte beholdning.
 
 {/* prettier-ignore */}
@@ -420,7 +420,7 @@ effect: (ctx) =>
   }),
 ```
 
-Tilbakeringinger redigerer rå modelloverstyringer. Leverandørstandarder flettes én gang når OpenCode fullfører resultatet; uendrede lesinger
+Tilbakeringinger redigerer rå modelloverstyringer. Leverandørstandarder flettes én gang når LM9 OpenCode fullfører resultatet; uendrede lesinger
 gjenbruker det resultatet. `editor.provider` leser uforanderlige kildedefinisjoner, inkludert inaktive maler, i stedet for
 modelltransformutdata.
 
@@ -672,7 +672,7 @@ effect: (ctx) =>
 ```
 
 Angi `disabled: true` i en transform for å deaktivere og koble fra en server, eller `disabled: false` for å aktivere den og la
-OpenCode koble til. OpenCode tilpasser servernes livssyklus til den transformerte konfigurasjonen.
+LM9 OpenCode koble til. LM9 OpenCode tilpasser servernes livssyklus til den transformerte konfigurasjonen.
 
 Kall `reload()` når ekstern tilstand som en transform bruker, endres. Da brukes transformene på nytt, og serverne tilpasses resultatet.
 
@@ -1000,7 +1000,7 @@ Registrer typede verktøy med Effect `Schema`. Utføreren mottar dekodet inndata
 utdata, visningsinnhold eller metadata.
 
 Redigereren støtter `add`, `update` og `remove`. Transformtilbakeringingen er synkron: den må ikke returnere en Effect eller Promise. Last
-eksterne data før du registrerer eller laster på nytt. OpenCode spiller av aktive transforms i registreringsrekkefølge på en fersk
+eksterne data før du registrerer eller laster på nytt. LM9 OpenCode spiller av aktive transforms i registreringsrekkefølge på en fersk
 redigerer; for samme effektive verktøynavn overstyrer en senere gyldig registrering en tidligere.
 
 ```ts
@@ -1124,7 +1124,7 @@ bruker fortsatt OpenCodes innebygde Git- og Mercurial-detektorer.
 
 Leverandører kan valgfritt implementere `init(scope)` for å opprette et repositorium i `scope.worktree`. Initialisering velger
 leverandøren etter ID (Git som standard), ikke etter den oppdagede repositoriumstypen. Registrer en leverandør med `init` selv når
-plasseringen ikke har et repositorium ennå; OpenCode sjekker at katalogen finnes og ikke har et repositorium før den kaller
+plasseringen ikke har et repositorium ennå; LM9 OpenCode sjekker at katalogen finnes og ikke har et repositorium før den kaller
 den, og oppdager deretter prosjektet på nytt. Nye repositoriumsformater trenger fortsatt oppdagelsesstøtte utover denne tilbakeringingen.
 
 Skjemaer: [`Vcs.Info`](/build/api#schema-Vcs.Info), [`Vcs.FileStatus`](/build/api#schema-Vcs.FileStatus),
@@ -1160,7 +1160,7 @@ effect: (ctx) =>
     const websearch = ctx.websearch
     const providers = yield* websearch.providers().pipe(Effect.orDie)
     const results = yield* websearch
-      .query({ query: "OpenCode plugins", providerID: WebSearch.ID.make("internal") })
+      .query({ query: "LM9 OpenCode plugins", providerID: WebSearch.ID.make("internal") })
       .pipe(Effect.orDie)
     yield* Effect.logInfo("websearch", { providers: providers.data.length, results: results.data.results.length })
   }),
@@ -1218,7 +1218,7 @@ effect: (ctx) =>
   Effect.gen(function* () {
     const event = ctx.event
     yield* event.subscribe().pipe(
-      Stream.tap((item) => Effect.logDebug("OpenCode event", { type: item.type })),
+      Stream.tap((item) => Effect.logDebug("LM9 OpenCode event", { type: item.type })),
       Stream.runDrain,
       Effect.forkScoped,
     )
@@ -1252,7 +1252,7 @@ interface EventDomain {
 
 ## Hooks
 
-Hooks griper inn i operasjoner mens de pågår. Flere plugins kan registrere samme hook; OpenCode kjører dem i pluginrekkefølge, så
+Hooks griper inn i operasjoner mens de pågår. Flere plugins kan registrere samme hook; LM9 OpenCode kjører dem i pluginrekkefølge, så
 senere hooks ser tidligere endringer. Registreringene forblir aktive i plugin-scopen.
 
 ```ts
@@ -1356,7 +1356,7 @@ effect: (ctx) =>
 
 `experimental.ws.send` og `experimental.ws.receive` eksponerer rammene selv: `send` kjører etter at leverandør-
 driveren har bygget en utgående ramme, `receive` kjører på hver innkommende ramme før driveren observerer den. Det `frame` inneholder når hooken returnerer, er det som går over ledningen eller når driveren;
-OpenCode validerer det ikke.
+LM9 OpenCode validerer det ikke.
 
 ```ts
 effect: (ctx) =>
@@ -1374,8 +1374,8 @@ effect: (ctx) =>
   }),
 ```
 
-Overstyr beslutningen om nytt forsøk for en leverandørfeil eller erstatt forsinkelsen i millisekunder. Hooken kjører etter at OpenCode
-klassifiserer feilen og foreslår policyen sin, men før noe nytt forsøk planlegges. Den eksponerer ikke hvordan OpenCode
+Overstyr beslutningen om nytt forsøk for en leverandørfeil eller erstatt forsinkelsen i millisekunder. Hooken kjører etter at LM9 OpenCode
+klassifiserer feilen og foreslår policyen sin, men før noe nytt forsøk planlegges. Den eksponerer ikke hvordan LM9 OpenCode
 internt utfører neste forsøk.
 
 ```ts
@@ -1541,19 +1541,19 @@ type Transform<Input> = (callback: (input: Input) => void) => Effect.Effect<Regi
 ## Publiser
 
 En pakkeplugin bruker samme standardeksport som en lokal Effect-plugin. Eksporter Effect-implementasjonen fra hoved-
-inngangspunktet og erklær `effect` som en `peerDependency`. Under `devDependencies`, lås versjonen `@opencode/plugin` bruker,
+inngangspunktet og erklær `effect` som en `peerDependency`. Under `devDependencies`, lås versjonen `@lm9opencode/plugin` bruker,
 slik at utviklingsinstallasjoner bare har én kopi.
 
 ```json title="package.json"
 {
-  "name": "opencode-acme-effect-plugin",
+  "name": "lm9-opencode-acme-effect-plugin",
   "version": "1.0.0",
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@opencode/plugin": "latest"
+    "@lm9opencode/plugin": "latest"
   },
   "peerDependencies": {
     "effect": "^4.0.1"
@@ -1564,24 +1564,24 @@ slik at utviklingsinstallasjoner bare har én kopi.
 }
 ```
 
-OpenCode omdirigerer importer av `effect`, eksporterte `effect/*`-understier og `@opencode/plugin` (inkludert importer fra
+LM9 OpenCode omdirigerer importer av `effect`, eksporterte `effect/*`-understier og `@lm9opencode/plugin` (inkludert importer fra
 avhengigheter i pluginens `node_modules`) til vertens kjøretidsforekomster, slik at fibere, loggere og `Schema`-parsere
 deler én kjøretidskopi.
 
 - Ikke bundle `effect` inn i den publiserte plugin-artefakten. Hvis du bygger med en bundler, merk `effect` og `effect/*`
   som eksterne.
-- Plugins og deres `node_modules`-avhengigheter kjører alltid mot vertens OpenCode-utgivelses `effect`-forekomst.
-  Bruk `effect`-API-er og modulstier som er kompatible med OpenCode-utgivelsen du sikter mot; avhengigheter bygget på en annen
+- Plugins og deres `node_modules`-avhengigheter kjører alltid mot vertens LM9 OpenCode-utgivelses `effect`-forekomst.
+  Bruk `effect`-API-er og modulstier som er kompatible med LM9 OpenCode-utgivelsen du sikter mot; avhengigheter bygget på en annen
   `effect`-hovedversjon (som Effect 3) mottar også vertens `effect` og støttes ikke.
 - Bare offentlige `effect`-understier tilbys. En plugin som importerer en av Effects private `internal`-moduler, kan ikke
   lastes. Feilmeldingen oppgir stien.
-- Den kompilerte OpenCode-binæren inkluderer ikke Scalar- og Swagger UI-assetene som Effects HTTP-API-dokumentasjonssider bruker;
+- Den kompilerte LM9 OpenCode-binæren inkluderer ikke Scalar- og Swagger UI-assetene som Effects HTTP-API-dokumentasjonssider bruker;
   servering av disse sidene fra en plugin viser et varsel i stedet.
 
 Pakkeinngangspunktet eksporterer `Plugin.define` med en `effect`-funksjon.
 
 ```ts title="src/index.ts"
-import { Plugin } from "@opencode/plugin/effect"
+import { Plugin } from "@lm9opencode/plugin/effect"
 import { Effect } from "effect"
 
 export default Plugin.define({
@@ -1594,7 +1594,7 @@ export default Plugin.define({
 })
 ```
 
-Bruk versjoner som er kompatible med OpenCode-utgivelsen du sikter mot, og test den installerte pakken i stedet for bare en
+Bruk versjoner som er kompatible med LM9 OpenCode-utgivelsen du sikter mot, og test den installerte pakken i stedet for bare en
 workspace-koblet kopi.
 
 ```sh

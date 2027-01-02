@@ -10,10 +10,10 @@ import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const DTS_SOURCE = join(REPO_ROOT, "plugins", "opencode.d.ts");
+const DTS_SOURCE = join(REPO_ROOT, "plugins", "lm9-opencode.d.ts");
 const TYPES_SOURCE = join(REPO_ROOT, "plugins", "types");
 const SCHEMA_SOURCE = join(REPO_ROOT, "plugins", "plugin.schema.json");
-const CONTRACT_JSON = join(REPO_ROOT, "crates", "opencode-plugin-spec", "contract.json");
+const CONTRACT_JSON = join(REPO_ROOT, "crates", "lm9-opencode-plugin-spec", "contract.json");
 const BUILTINS_DIR = join(REPO_ROOT, "plugins");
 
 function readContractVersion() {
@@ -145,7 +145,7 @@ function installedSchemaSupportsContract(schemaPath, required) {
     const enumVals = parsed?.properties?.contract?.enum;
     if (Array.isArray(enumVals) && !enumVals.includes(required)) return false;
     if (pat && !new RegExp(pat).test(required)) return false;
-    const dtsPath = join(dirname(schemaPath), "opencode.d.ts");
+    const dtsPath = join(dirname(schemaPath), "lm9-opencode.d.ts");
     if (!existsSync(dtsPath)) return false;
     const dtsHead = readFileSync(dtsPath, "utf8").slice(0, 512);
     const m = dtsHead.match(/contract\s+(\d+)\.(\d+)/i);
@@ -160,7 +160,7 @@ function installedSchemaSupportsContract(schemaPath, required) {
 function findInstalledGuiTypes(startDir, contractVersion) {
   let cur = resolve(startDir);
   while (true) {
-    const candidate = join(cur, "node_modules", "@opencode", "plugin", "gui-experimental", "plugin.schema.json");
+    const candidate = join(cur, "node_modules", "@lm9-opencode", "plugin", "gui-experimental", "plugin.schema.json");
     if (existsSync(candidate) && installedSchemaSupportsContract(candidate, contractVersion)) return candidate;
     const parent = dirname(cur);
     if (parent === cur) return null;
@@ -174,15 +174,15 @@ function makeManifest(id, title, entry, contractVersion, schemaRef) {
     `id = ${JSON.stringify(id)}`,
     `name = ${JSON.stringify(title)}`,
     `version = "0.1.0"`,
-    `description = ${JSON.stringify(`${title} plugin for OpenCode (Rune)`)}`,
+    `description = ${JSON.stringify(`${title} plugin for LM9 OpenCode (Rune)`)}`,
     `contract = ${JSON.stringify(contractVersion)}`,
     `entry = ${JSON.stringify(entry)}`,
   ].join("\n");
 }
 
 function makeInitTs(id, title) {
-  return `import plugin from "@opencode/plugin";
-import ui from "@opencode/ui";
+  return `import plugin from "@lm9opencode/plugin";
+import ui from "@lm9opencode/ui";
 
 interface PluginState {
   clicks: number;
@@ -304,8 +304,8 @@ export default plugin.defineWindow((ctx) => {
 }
 
 function makeInitJs(id, title) {
-  return `const plugin = require("@opencode/plugin");
-const ui = require("@opencode/ui");
+  return `const plugin = require("@lm9opencode/plugin");
+const ui = require("@lm9opencode/ui");
 
 module.exports = plugin.defineWindow((ctx) => {
   const { Layout, Toast } = ctx.services;
@@ -423,7 +423,7 @@ module.exports = plugin.defineWindow((ctx) => {
 }
 
 function makeInitTsx(id, title) {
-  return `import plugin from "@opencode/plugin";
+  return `import plugin from "@lm9opencode/plugin";
 
 interface PluginState {
   clicks: number;
@@ -579,7 +579,7 @@ export default plugin.defineWindow((ctx) => {
 
 function makeTsconfig(lang, usePackageExtends) {
   if (usePackageExtends) {
-    return JSON.stringify({ extends: "@opencode/plugin/gui-experimental/tsconfig.json" }, null, 2);
+    return JSON.stringify({ extends: "@lm9opencode/plugin/gui-experimental/tsconfig.json" }, null, 2);
   }
   const isJs = lang === "js";
   const compilerOptions = {
@@ -597,8 +597,8 @@ function makeTsconfig(lang, usePackageExtends) {
     lib: ["ES2023"],
     types: [],
     paths: {
-      "@opencode/plugin": ["./types/plugin.d.ts"],
-      "@opencode/ui": ["./types/ui.d.ts"],
+      "@lm9opencode/plugin": ["./types/plugin.d.ts"],
+      "@lm9opencode/ui": ["./types/ui.d.ts"],
       "@rune/ui": ["./types/ui.d.ts"],
     },
   };
@@ -699,7 +699,7 @@ function main() {
   );
   writeUtf8Lf(join(targetDir, "tsconfig.json"), makeTsconfig(opts.lang, usePackage));
   if (!usePackage) {
-    copyFileSync(DTS_SOURCE, join(targetDir, "opencode.d.ts"));
+    copyFileSync(DTS_SOURCE, join(targetDir, "lm9-opencode.d.ts"));
     if (existsSync(SCHEMA_SOURCE)) copyFileSync(SCHEMA_SOURCE, join(targetDir, "plugin.schema.json"));
     if (existsSync(TYPES_SOURCE)) {
       mkdirSync(join(targetDir, "types"), { recursive: true });
@@ -709,16 +709,16 @@ function main() {
     }
   }
 
-  console.log(`Created OpenCode plugin "${opts.name}" (${opts.lang.toUpperCase()}) in ${targetDir}`);
+  console.log(`Created LM9 OpenCode plugin "${opts.name}" (${opts.lang.toUpperCase()}) in ${targetDir}`);
   console.log("");
   console.log("Files:");
   console.log(`  - ${join(targetDir, "plugin.toml")}`);
   console.log(`  - ${join(targetDir, entry)}`);
   console.log(`  - ${join(targetDir, "tsconfig.json")}`);
-  console.log(`  - ${join(targetDir, "opencode.d.ts")}`);
+  console.log(`  - ${join(targetDir, "lm9-opencode.d.ts")}`);
   console.log("");
   console.log("Next:");
-  console.log(`  opencode-desktop --plugin-dir ${quoteShellPath(targetDir)} --plugin-hot`);
+  console.log(`  lm9-opencode-desktop --plugin-dir ${quoteShellPath(targetDir)} --plugin-hot`);
 }
 
 main();

@@ -6,7 +6,7 @@
 // `/api/info` to answer. Every step is a process the host supervises; a stop kills them and
 // closes the listener. Windows reach it through the `ssh` contract.
 
-const plugin = require("@opencode/plugin");
+const plugin = require("@lm9opencode/plugin");
 const machine = require("./machine");
 const command = require("./command");
 const decode = require("./decode");
@@ -306,7 +306,7 @@ module.exports = plugin.defineApp((ctx) => {
             timeout: 2,
         };
         if (typeof http.password === "string" && http.password.length > 0) {
-            req.basicAuth = { user: "opencode", password: http.password };
+            req.basicAuth = { user: "lm9-opencode", password: http.password };
         }
         return req;
     }

@@ -6,12 +6,12 @@
 #[cfg(target_arch = "wasm32")]
 use std::any::Any;
 
-use opencode_i18n::t;
-use opencode_ui::dialog::TITLE;
-use opencode_ui::focus::FocusExt;
-use opencode_ui::palette::{Pal, kit};
-use opencode_ui::style::{UI, UI_SMALL};
-use opencode_ui::widgets::{DialogKind, DialogSize, Fit, button, dialog_card, dialog_window, sized_modal};
+use lm9_opencode_i18n::t;
+use lm9_opencode_ui::dialog::TITLE;
+use lm9_opencode_ui::focus::FocusExt;
+use lm9_opencode_ui::palette::{Pal, kit};
+use lm9_opencode_ui::style::{UI, UI_SMALL};
+use lm9_opencode_ui::widgets::{DialogKind, DialogSize, Fit, button, dialog_card, dialog_window, sized_modal};
 use rune::{Cx, Direction, El, TextStyle, Tx, col, row, text};
 use rune_kit::{Button, ButtonVariant};
 

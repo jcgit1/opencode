@@ -9,7 +9,7 @@ request URL base, protocol endpoint path and query string, method,
 `Content-Type` media type, observable protocol/auth headers, and bidirectional
 HTTP error status markers.
 
-Recordings produced by `@opencode/http-recorder` redact auth headers and omit
+Recordings produced by `@lm9opencode/http-recorder` redact auth headers and omit
 headers outside `allowRequestHeaders`; absent auth and default Anthropic
 headers are reported separately as unobservable rather than verified.  Only
 explicitly allowlisted dynamic-URL/cloud providers, loopback URLs, and
@@ -905,7 +905,7 @@ def main(argv: list[str] | None = None) -> int:
         "--recordings-dir",
         required=True,
         type=pathlib.Path,
-        help="Directory containing @opencode/http-recorder v1 recording JSONs.",
+        help="Directory containing @lm9opencode/http-recorder v1 recording JSONs.",
     )
     parser.add_argument(
         "--providers-src",

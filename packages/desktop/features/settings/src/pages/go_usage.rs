@@ -1,11 +1,11 @@
-//! OpenCode Go allowance on the connected OpenCode Go row in Settings -> Providers
-//! (`packages/app/src/settings/providers/go-usage.tsx`, `opencode#68413`).
+//! LM9 OpenCode Go allowance on the connected LM9 OpenCode Go row in Settings -> Providers
+//! (`packages/app/src/settings/providers/go-usage.tsx`, `lm9-opencode#68413`).
 
 use std::collections::HashMap;
 
-use opencode_kit::servers::ServerKey;
-use opencode_ui::go_meter::{self, GoUsage};
-use opencode_ui::palette::Pal;
+use lm9_opencode_kit::servers::ServerKey;
+use lm9_opencode_ui::go_meter::{self, GoUsage};
+use lm9_opencode_ui::palette::Pal;
 use rune::{Align, El, EscapeBand, Key, KeyEvent, Side, Tx};
 
 use crate::host::SettingsHost;
@@ -19,7 +19,7 @@ const TRIGGER_KEY: &str = "settings-go-usage-trigger";
 pub struct State {
     pub by_server: HashMap<ServerKey, GoUsage>,
     /// Monotonic per-server generation so stale in-flight replies from a prior account or
-    /// sign-out are discarded (`opencode#68413`).
+    /// sign-out are discarded (`lm9-opencode#68413`).
     pub generation: HashMap<ServerKey, u64>,
     pub open: bool,
     pub view_all_active: bool,
@@ -148,9 +148,9 @@ pub fn key(host: &mut dyn SettingsHost, ev: &KeyEvent, tx: &mut Tx) -> bool {
     }
 }
 
-/// Inline Go meter trigger rendered on the connected `opencode-go` row once an allowance is known.
+/// Inline Go meter trigger rendered on the connected `lm9-opencode-go` row once an allowance is known.
 /// While `State::open` is true, its dismiss scrim and anchored popover portal inline into
-/// `opencode_ui::portal::POPOVERS` so they escape Settings' scrollport without separate overlay
+/// `lm9_opencode_ui::portal::POPOVERS` so they escape Settings' scrollport without separate overlay
 /// layer rendering.
 pub fn trigger<H: SettingsHost + 'static>(s: &H, p: &Pal) -> Option<El> {
     let key = &s.settings_pages().server.key;
@@ -190,8 +190,8 @@ pub fn trigger<H: SettingsHost + 'static>(s: &H, p: &Pal) -> Option<El> {
             .anchored_fit(TRIGGER_KEY, Side::Bottom, Align::End, 6.0)
             .anchored_round();
         btn = btn
-            .portal(opencode_ui::portal::POPOVERS, scrim)
-            .portal(opencode_ui::portal::POPOVERS, placed);
+            .portal(lm9_opencode_ui::portal::POPOVERS, scrim)
+            .portal(lm9_opencode_ui::portal::POPOVERS, placed);
     }
     Some(btn)
 }

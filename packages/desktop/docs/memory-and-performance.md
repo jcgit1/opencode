@@ -115,7 +115,7 @@ Packing, sharing & collection rules:
   - `crates/office-preview`: lazy `16 MiB` decoded-RGBA media LRU (`DECODED_IMAGE_CACHE_BYTES`) and process-wide `WeakBlob` shared fonts.
   - `features/office`: `32 MiB` global host bitmap cap (`MAX_TOTAL_BITMAP_BYTES`) and `Doc::bytes` retained for sidecar crash recovery.
   - Only quiet maintenance gates on `!office::is_open()` (`apps/desktop/src/shell/memory_reclaim/maintenance.rs`); the registered `office.rest` callback (`apps/desktop/src/surfaces/office.rs`) runs unconditionally on full rest so open documents release off-page bitmaps.
-- **`opencode-storage` (`crates/opencode-storage`):**
+- **`lm9-opencode-storage` (`crates/opencode-storage`):**
   - Set SQLite `CACHE_SIZE_KIB = -512` + idle `PRAGMA shrink_memory`; clear FTS5 writer `IndexCache` hash maps only on writer `IdleHeapStep::Collect` and `Cmd::ShrinkMemory` (never per-batch `Outcome::Empty`).
   - In `crates/opencode-storage/src/cache.rs`, `trim_cold` evicts **only clean, unguarded documents**, skipping dirty or `DocGuard`-pinned documents and preserving the `JustLoaded` one-pass grace window (runs on full rest, 5-minute maintenance, and once on `SweepMode::Active` after `60 s` uptime).
 - **Quiet polls & timers (`apps/desktop/src/shell/tick_cadence.rs`):**
@@ -127,5 +127,5 @@ Packing, sharing & collection rules:
 
 - **`apps/desktop/src/shell/perf/breakdown/`:** Keep strictly export-time, `Tracked::untracked`, `&'static str` keys, deduplicated across shared `Arc`/`Rc` and `Script::allocated_bytes_dedup()`, and using lock-free per-`TabSurface` atomics for CPU browser frames.
 - **Off-allocator & residency separation (`shell/perf/breakdown/` / `shell/perf/residency.rs`):** Keep off-allocator rows (`native.storage.sqlite`, `app.office.shared_surfaces`) and `memory.residency` (`TrackingState` off by default) strictly separate from `heapLive` and OS RSS.
-- **Plugin dep-stamp measurement (`apps/desktop/src/plugin_host/ui/dep_stamps.rs`):** Off by default (`--plugin-dep-stamps` or `OPENCODE_PLUGIN_DEP_STAMPS=1`). The off path is one relaxed atomic load per dep: no clock, allocation or thread-local access. Tables are fixed statics keyed by `#[track_caller]` location and dep kind; never key them by dep payload (session IDs, paths, text). A perf export writes them as `pluginDepStamps`; perf panel `Clear` resets them.
+- **Plugin dep-stamp measurement (`apps/desktop/src/plugin_host/ui/dep_stamps.rs`):** Off by default (`--plugin-dep-stamps` or `LM9_OPENCODE_PLUGIN_DEP_STAMPS=1`). The off path is one relaxed atomic load per dep: no clock, allocation or thread-local access. Tables are fixed statics keyed by `#[track_caller]` location and dep kind; never key them by dep payload (session IDs, paths, text). A perf export writes them as `pluginDepStamps`; perf panel `Clear` resets them.
 - **Windows live scans:** Never call `ReadProcessMemory` on untouched non-heap/GPU spans during live scans (it faults demand-zero WDDM shadow pages into `Private WS`).

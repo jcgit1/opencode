@@ -1,9 +1,9 @@
 ---
 title: "Migracja z V1"
-description: "Przejdź z OpenCode 1 na OpenCode 2, który zawiera zmiany niekompatybilne w pluginach, API serwera i konfiguracji klienta terminalowego."
+description: "Przejdź z LM9 OpenCode 1 na LM9 OpenCode 2, który zawiera zmiany niekompatybilne w pluginach, API serwera i konfiguracji klienta terminalowego."
 ---
 
-OpenCode 1 i OpenCode 2 używają tego samego polecenia `opencode` i nie są już domyślnie instalowane obok siebie. Usuń
+LM9 OpenCode 1 i LM9 OpenCode 2 używają tego samego polecenia `lm9-opencode` i nie są już domyślnie instalowane obok siebie. Usuń
 instalację V1 zarządzaną przez menedżer pakietów przed instalacją V2; instalator V2 przez curl zastępuje plik binarny V1.
 
 ## Zmiany niekompatybilne
@@ -52,14 +52,14 @@ Ta sekcja obejmuje konfigurację JSON/JSONC i definicje oparte na plikach w `.op
 V2 odczytuje istniejącą konfigurację systemową, globalną i projektu z tych samych lokalizacji co V1:
 
 ```text
-/Library/Application Support/opencode/opencode.json(c)
-/etc/opencode/opencode.json(c)
-%ProgramData%\opencode\opencode.json(c)
-/Library/Managed Preferences/<user>/ai.opencode.managed.plist
-/Library/Managed Preferences/ai.opencode.managed.plist
-~/.config/opencode/opencode.json(c)
-<project>/opencode.json(c)
-<project>/.opencode/opencode.json(c)
+/Library/Application Support/lm9-opencode/lm9-opencode.json(c)
+/etc/lm9-opencode/lm9-opencode.json(c)
+%ProgramData%\lm9-opencode\lm9-opencode.json(c)
+/Library/Managed Preferences/<user>/ai.lm9opencode.managed.plist
+/Library/Managed Preferences/ai.lm9opencode.managed.plist
+~/.config/lm9-opencode/lm9-opencode.json(c)
+<project>/lm9-opencode.json(c)
+<project>/.opencode/lm9-opencode.json(c)
 ```
 
 V2 normalizuje obsługiwane pola V1 i natywne pola V2 w pamięci, nie przepisując pliku źródłowego. Istniejąca obsługiwana
@@ -71,24 +71,24 @@ i `disabled_providers`, także mają pierwszeństwo przed zasadami globalnymi i 
 powstrzyma użytkowników przed dodawaniem dostawców, serwerów MCP, agentów ani pluginów, więc wyrażaj ograniczenia
 narzucane przez administratora jako `policies`, a nie zwykłe ustawienia, takie jak `permissions`.
 
-### Migracja przez OpenCode
+### Migracja przez LM9 OpenCode
 
 Format konfiguracji V1 pozostaje obsługiwany. Natywny format V2 jest opcjonalny i czyni kilka ustawień bardziej jawnymi
 i wygodnymi.
 
-Zalecana ścieżka migracji to poproszenie OpenCode o zaktualizowanie konfiguracji:
+Zalecana ścieżka migracji to poproszenie LM9 OpenCode o zaktualizowanie konfiguracji:
 
 ```text
-Migrate my OpenCode configuration, including file-based definitions, from the V1 format to the native V2 format.
+Migrate my LM9 OpenCode configuration, including file-based definitions, from the V1 format to the native V2 format.
 Preserve its behavior and all unrelated settings.
 ```
 
-OpenCode może sprawdzić cały plik, zastosować poniższe odpowiednie zmiany i uniknąć przepisywania ustawień, które nie
+LM9 OpenCode może sprawdzić cały plik, zastosować poniższe odpowiednie zmiany i uniknąć przepisywania ustawień, które nie
 wymagają zmiany. Konwersja nie musi odbywać się naraz: obsługiwane pola V1 i natywne pola V2 mogą współistnieć na
 najwyższym poziomie. Gdy obie formy ustawiają tę samą wartość kanoniczną, prawidłowa wartość natywna V2 ma pierwszeństwo
 niezależnie od kolejności kluczy JSON.
 
-Mieszanie zagnieżdżone jest celowo ograniczone. OpenCode rozpoznaje mieszane elementy V1 i V2 w `mcp`, `compaction`
+Mieszanie zagnieżdżone jest celowo ograniczone. LM9 OpenCode rozpoznaje mieszane elementy V1 i V2 w `mcp`, `compaction`
 i `experimental`, ale nie wnioskuje rekurencyjnie formatów wewnątrz poszczególnych agentów, dostawców, poleceń ani
 modeli. Trzymaj każdy z tych zagnieżdżonych wpisów w całości w jednym formacie. Obsługiwana składnia V1 sama w sobie nie
 generuje ostrzeżeń; nieprawidłowe wartości, nieobsługiwane stare pola i sprzeczne wartości V1/V2 generują ostrzeżenia,
@@ -185,10 +185,10 @@ z resztą konfiguracji V2:
 i `options` z V1 nie działają. Ustaw je zamiast tego w wariancie modelu. DeepSeek stosuje `temperature` tylko przy
 wyłączonym myśleniu, więc ten wariant wyłącza też myślenie:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "providers": {
-    "opencode": {
+    "lm9-opencode": {
       "models": {
         "deepseek-v4.1-flash": {
           "variants": [{ "id": "review", "body": { "thinking": { "type": "disabled" }, "temperature": 0.2 } }],
@@ -472,14 +472,14 @@ Filtry dostawców V1 nie mają jednoznacznych natywnych pól konfiguracji V2, al
 - `small_model` staje się wyborem `model` dla wbudowanego agenta `title`. Natywna konfiguracja V2 powinna używać
   `agents.title.model`.
 
-Możesz zachować te pola w składni V1. OpenCode normalizuje je bez ostrzeżenia.
+Możesz zachować te pola w składni V1. LM9 OpenCode normalizuje je bez ostrzeżenia.
 
 ### Pola akceptowane, ale nieobsługiwane
 
 Schemat V1 przyjmował też pola, które nie mają obsługiwanego zachowania w V2. V2 ignoruje te wartości i emituje
 ostrzeżenie, aby nie zostały pomylone z aktywną konfiguracją:
 
-- `logLevel`: używaj `OPENCODE_LOG_LEVEL` przy uruchamianiu OpenCode.
+- `logLevel`: używaj `LM9_OPENCODE_LOG_LEVEL` przy uruchamianiu LM9 OpenCode.
 - `server`: używaj usługi V2 i jawnych opcji serwera; API serwera jest zamierzoną zmianą niekompatybilną.
 - Główne `subagent_depth`: używaj zamiast tego `experimental.subagent_depth`.
 - `compaction.tail_turns` i `compaction.prune`: V2 używa zamiast tego `compaction.keep.tokens` i kompaktowania opartego
@@ -562,13 +562,13 @@ Markdown nie wymagają przepisania na V2. Zobacz [Skille](/skills).
 
 ### Pliki instrukcji
 
-Istniejące pliki `AGENTS.md` pozostają na miejscu. V2 odkrywa globalny `~/.config/opencode/AGENTS.md` i otaczające pliki
+Istniejące pliki `AGENTS.md` pozostają na miejscu. V2 odkrywa globalny `~/.config/lm9-opencode/AGENTS.md` i otaczające pliki
 `AGENTS.md` od bieżącego katalogu do katalogu domowego. W przypadku projektów poza katalogiem domowym odkrywanie
 zatrzymuje się na katalogu głównym projektu.
 
 V2 zachowuje mechanizm zapasowy `CLAUDE.md` z V1: katalog bez `AGENTS.md` używa swojego `CLAUDE.md`, a
-`~/.claude/CLAUDE.md` zastępuje brakujący globalny `AGENTS.md`. `OPENCODE_DISABLE_CLAUDE_CODE` pomija każdy `CLAUDE.md`,
-podobnie jak `OPENCODE_DISABLE_CLAUDE_CODE_PROMPT`, który w V1 pomijał tylko `~/.claude/CLAUDE.md`. W przeciwieństwie do
+`~/.claude/CLAUDE.md` zastępuje brakujący globalny `AGENTS.md`. `LM9_OPENCODE_DISABLE_CLAUDE_CODE` pomija każdy `CLAUDE.md`,
+podobnie jak `LM9_OPENCODE_DISABLE_CLAUDE_CODE_PROMPT`, który w V1 pomijał tylko `~/.claude/CLAUDE.md`. W przeciwieństwie do
 V1, który zatrzymywał się na pierwszej nazwie pliku znalezionej gdziekolwiek w drzewie, V2 wybiera plik dla każdego
 katalogu, więc `AGENTS.md` w katalogu głównym nie ukrywa już zagnieżdżonego `CLAUDE.md`. Zobacz
 [Instrukcje](/instructions).
@@ -578,7 +578,7 @@ katalogu, więc `AGENTS.md` w katalogu głównym nie ukrywa już zagnieżdżoneg
 V2 zastępuje warstwowe pliki `tui.json(c)` z V1 jednym globalnym plikiem konfiguracji klienta terminalowego:
 
 ```text
-~/.config/opencode/cli.json
+~/.config/lm9-opencode/cli.json
 ```
 
 Ten plik należy do klienta terminalowego; usługa w tle go nie wczytuje. Gdy `cli.json` nie istnieje, pierwsze
@@ -595,13 +595,13 @@ Zmień `plugin` na `plugins`. Zastąp krotkę pakietu i opcji obiektem:
 ```jsonc
 // V1
 {
-  "plugin": ["opencode-example-plugin", ["./plugin/local.ts", { "enabled": true }]]
+  "plugin": ["lm9-opencode-example-plugin", ["./plugin/local.ts", { "enabled": true }]]
 }
 
 // V2
 {
   "plugins": [
-    "opencode-example-plugin",
+    "lm9-opencode-example-plugin",
     {
       "package": "./plugin/local",
       "options": { "enabled": true }
@@ -622,25 +622,25 @@ Przenieś punkty wejścia, hooki, narzędzia, zdarzenia i eksporty pakietów zgo
 
 ## API serwera i klienty
 
-OpenCode 2 ma zmienione, wygodniejsze API serwera i nowy zestaw klientów. Integracje wywołujące API serwera V1 muszą
+LM9 OpenCode 2 ma zmienione, wygodniejsze API serwera i nowy zestaw klientów. Integracje wywołujące API serwera V1 muszą
 przejść na API V2.
 
-Użyj pakietu `@opencode/client`, aby korzystać z wydanego API V2. Zobacz wygenerowaną [dokumentację API](/build/api), aby
+Użyj pakietu `@lm9opencode/client`, aby korzystać z wydanego API V2. Zobacz wygenerowaną [dokumentację API](/build/api), aby
 poznać jego endpointy, typy żądań i odpowiedzi.
 
 ### Uwierzytelnianie serwera
 
 Serwery V2 nadal używają uwierzytelniania HTTP Basic, z tymi zmianami:
 
-- `OPENCODE_PASSWORD` ustawia hasło. `OPENCODE_SERVER_PASSWORD` nadal działa.
-- `OPENCODE_SERVER_USERNAME` nie jest już obsługiwane. Nazwa użytkownika to zawsze `opencode`.
+- `LM9_OPENCODE_PASSWORD` ustawia hasło. `LM9_OPENCODE_SERVER_PASSWORD` nadal działa.
+- `LM9_OPENCODE_SERVER_USERNAME` nie jest już obsługiwane. Nazwa użytkownika to zawsze `lm9-opencode`.
 
 ```bash
 # V1
-OPENCODE_SERVER_USERNAME=alice OPENCODE_SERVER_PASSWORD=secret opencode serve
+LM9_OPENCODE_SERVER_USERNAME=alice LM9_OPENCODE_SERVER_PASSWORD=secret lm9-opencode serve
 
 # V2
-OPENCODE_PASSWORD=secret opencode serve
+LM9_OPENCODE_PASSWORD=secret lm9-opencode serve
 ```
 
 Zobacz [Web](/cli/web#authentication).

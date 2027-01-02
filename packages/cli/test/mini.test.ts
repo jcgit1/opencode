@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test"
 import { renderHelp } from "./fixture/help"
-import { ClientError, OpenCode } from "@opencode/client/promise"
-import { OPENCODE_VERSION } from "../src/version"
+import { ClientError, LM9OpenCode } from "@lm9opencode/client/promise"
+import { LM9_OPENCODE_VERSION } from "../src/version"
 import path from "node:path"
 import { createMiniConnection, mergeInput as mergeInteractiveInput, resolveMiniTarget } from "../src/mini"
 import { mergeInput as mergeNonInteractiveInput, parseRunModel } from "../src/run/run"
@@ -33,7 +33,7 @@ describe.concurrent("mini command", () => {
       port: 0,
       fetch() {
         return Response.json({
-          version: OPENCODE_VERSION,
+          version: LM9_OPENCODE_VERSION,
           pid: process.pid,
           urls: [],
           paths: { tmp: "/tmp/opencode" },
@@ -45,7 +45,7 @@ describe.concurrent("mini command", () => {
       fetch(request) {
         authorization.push(request.headers.get("authorization"))
         return Response.json({
-          version: OPENCODE_VERSION,
+          version: LM9_OPENCODE_VERSION,
           pid: process.pid,
           urls: [],
           paths: { tmp: "/tmp/opencode" },
@@ -81,8 +81,8 @@ describe.concurrent("mini command", () => {
   })
 
   test("re-resolves a managed target when the endpoint moves before transport construction", async () => {
-    const initial = OpenCode.make({ baseUrl: "https://initial.opencode.test" })
-    const replacement = OpenCode.make({ baseUrl: "https://replacement.opencode.test" })
+    const initial = LM9OpenCode.make({ baseUrl: "https://initial.opencode.test" })
+    const replacement = LM9OpenCode.make({ baseUrl: "https://replacement.opencode.test" })
     const controller = new AbortController()
     const seen: (typeof initial)[] = []
     let reconnects = 0
@@ -160,7 +160,7 @@ describe.concurrent("mini command", () => {
         requests.push(url.pathname)
         if (url.pathname === "/api/info")
           return Response.json({
-            version: OPENCODE_VERSION,
+            version: LM9_OPENCODE_VERSION,
             pid: process.pid,
             urls: [],
             paths: { tmp: "/tmp/opencode" },
@@ -260,6 +260,6 @@ describe.concurrent("mini command", () => {
     const result = await cli(["mini", "--no-replay", "--server", "http://127.0.0.1:1"])
 
     expect(result.exitCode).toBe(1)
-    expect(result.stderr).toContain("opencode mini requires a TTY stdout")
+    expect(result.stderr).toContain("lm9-opencode mini requires a TTY stdout")
   })
 })

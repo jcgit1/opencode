@@ -13,7 +13,7 @@ mod view;
 use std::collections::BTreeMap;
 
 use browser_pane::{DialogKind, PermissionDecision};
-use opencode_kernel::Slot;
+use lm9_opencode_kernel::Slot;
 use rune::{KeyEvent, TextEdit, Tx};
 
 use super::host::BrowserSurfaceHost;

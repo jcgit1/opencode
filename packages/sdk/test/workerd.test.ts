@@ -1,12 +1,12 @@
 import { expect, test } from "bun:test"
-import { makeMemoryDriver } from "@opencode/core/environment/index"
-import { WorkspaceDriver } from "@opencode/core/workspace/driver"
+import { makeMemoryDriver } from "@lm9opencode/core/environment/index"
+import { WorkspaceDriver } from "@lm9opencode/core/workspace/driver"
 import { Effect } from "effect"
 import { makeDurableObjectStorage } from "../../core/test/fixture/durable-object-storage"
 import { OpenCodeWorkerd } from "../src/workerd"
 import { OpenCodeWorkerd as OpenCodeWorkerdEffect } from "../src/effect/workerd"
 
-const authorization = { authorization: `Basic ${btoa("opencode:secret")}` }
+const authorization = { authorization: `Basic ${btoa("lm9-opencode:secret")}` }
 const info = (headers?: Record<string, string>) => new Request("http://opencode.local/api/info", { headers })
 const crossSite = (origin: string) => ({ "sec-fetch-site": "cross-site", "sec-fetch-mode": "cors", origin })
 const link = (headers?: Record<string, string>) =>
@@ -160,7 +160,7 @@ test("OpenCodeWorkerd with state accepts machine links for hibernation and close
   expect(upgraded.result.status).toBe(101)
   // `ctx.acceptWebSocket` takes the socket, not `accept()`.
   expect(upgraded.accepted).toEqual([])
-  expect(tags).toEqual([["opencode-machine-link"]])
+  expect(tags).toEqual([["lm9-opencode-machine-link"]])
 
   // A message for a socket no link holds closes it.
   opencode.webSocketMessage(socket("stranger"), new ArrayBuffer(32))

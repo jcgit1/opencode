@@ -8,7 +8,7 @@ use super::*;
 use crate::tabs::sections::drag::{DragState, Settling};
 use crate::tabs::sections::model::Item;
 use crate::tabs::sections::{self as sec, model};
-use opencode_ui::virtual_key::with_prefixed_key;
+use lm9_opencode_ui::virtual_key::with_prefixed_key;
 
 /// How a pill answers the pointer: `Live` in the list; `Held` is a drag's card, fixed in the look
 /// its row had under the pointer when picked up, so picking up and letting go change nothing in it;
@@ -78,7 +78,7 @@ pub(crate) fn overlay(s: &App, cx: &mut Cx<App>) -> Vec<El> {
     let nav_order = s.nav_order();
     let show_hints = crate::tab_hints::shown(s);
     let mut cards = Vec::new();
-    let rtl = opencode_i18n::direction() == opencode_i18n::Direction::Rtl;
+    let rtl = lm9_opencode_i18n::direction() == lm9_opencode_i18n::Direction::Rtl;
     // A tab's card across the list: as wide as its row, indented in a project's group. The list hides
     // the row in one frame and shows it again in one, so its card can't fade (every element's default):
     // nothing would be drawn in its place meanwhile.

@@ -1,14 +1,14 @@
 //! Submit, queue, and steer prompts. Restore the snapshot on failure only if the user has not started a new draft.
 
 use indexmap::IndexMap;
-use opencode_api::client::Client;
-use opencode_api::generated::{
+use lm9_opencode_api::client::Client;
+use lm9_opencode_api::generated::{
     AbsolutePath, AgentID, LocationPublicRef, ModelRef, SessionCommandInput, SessionInboxDelivery, SessionInboxInfo,
     SessionPromptInput, SessionRevertCommitInput, SessionShellInput, SessionSwitchAgentInput, SessionSwitchModelInput,
     SessionSyntheticInput,
 };
-use opencode_store::Gate;
-use opencode_store::{CreateSession, Error, Prompt};
+use lm9_opencode_store::Gate;
+use lm9_opencode_store::{CreateSession, Error, Prompt};
 
 use super::autocomplete::parts;
 use super::draft::Draft;
@@ -128,7 +128,7 @@ fn run(tui: &Tui, prompt: &Rc<Inner>, delivery: SessionInboxDelivery) -> bool {
         if let Some(known) = known.filter(|list| !list.is_empty()) {
             let ids: Vec<&str> = known.iter().map(|skill| skill.id.0.as_str()).collect();
             let typed = parts::typed_skill_mentions(&entry, &ids, |slice| {
-                opencode_tui_ui::prompt_input::parse::measure(&tui.app, slice)
+                lm9_opencode_tui_ui::prompt_input::parse::measure(&tui.app, slice)
             });
             if !typed.is_empty()
                 && let Some(skills) = entry.as_object_mut().and_then(|object| {
@@ -255,7 +255,7 @@ fn run(tui: &Tui, prompt: &Rc<Inner>, delivery: SessionInboxDelivery) -> bool {
                         creation.await?;
                     }
                     if let Some(variables) = environment {
-                        opencode_store::environment::upload(&client, &input.session_id, variables)
+                        lm9_opencode_store::environment::upload(&client, &input.session_id, variables)
                             .await
                             .map_err(Error::new)?;
                     }
@@ -382,7 +382,7 @@ impl Commit {
     async fn run(self) -> Result<(), Error> {
         self.interrupted.await;
         if let Some(variables) = self.environment {
-            opencode_store::environment::upload(&self.client, &self.session, variables).await.map_err(Error::new)?;
+            lm9_opencode_store::environment::upload(&self.client, &self.session, variables).await.map_err(Error::new)?;
         }
         if let Some(agent) = self.switch_agent {
             let input = SessionSwitchAgentInput { session_id: self.session.clone(), agent };
@@ -390,7 +390,7 @@ impl Commit {
         }
         let input = SessionSwitchModelInput { session_id: self.session, model: self.model };
         self.client.session_switch_model(&input).await.map_err(|error| {
-            Error::new(opencode_api::error::Error::Transport(format!("Failed to switch model: {error}")))
+            Error::new(lm9_opencode_api::error::Error::Transport(format!("Failed to switch model: {error}")))
         })
     }
 }

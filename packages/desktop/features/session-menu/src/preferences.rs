@@ -7,13 +7,13 @@
 use std::cell::RefCell;
 use std::collections::BTreeMap;
 
-use opencode_kit::servers::ServerKey;
+use lm9_opencode_kit::servers::ServerKey;
 use serde_json::{Value, json};
 
 use crate::Menus;
 use crate::host::SessionMenuHost;
 
-pub const NAMESPACE: &str = "opencode.global.dat";
+pub const NAMESPACE: &str = "lm9-opencode.global.dat";
 pub const KEY: &str = "session.preferences";
 
 const SEP: char = '\u{0}';
@@ -33,7 +33,7 @@ pub enum Kind {
 struct Prefs {
     hidden: Vec<String>,
     muted: Vec<String>,
-    /// `sessionKey -> active_ms` (last idle) for New navigation's Hide until reply (`opencode#67795`).
+    /// `sessionKey -> active_ms` (last idle) for New navigation's Hide until reply (`lm9-opencode#67795`).
     hidden_until_reply: BTreeMap<String, i64>,
     /// `sessionKey -> ms`: hidden for a while, until that time.
     hidden_until: BTreeMap<String, i64>,
@@ -431,7 +431,7 @@ pub fn has_hidden_until_reply() -> bool {
     })
 }
 
-/// Activity timestamp (last idle, ms) at which `(server, id)` was hidden until reply, if any (`opencode#67795`).
+/// Activity timestamp (last idle, ms) at which `(server, id)` was hidden until reply, if any (`lm9-opencode#67795`).
 pub fn hidden_at(server: &ServerKey, id: &str) -> Option<i64> {
     PREFS.with_borrow(|state| state.hidden_at(server.as_str(), id))
 }
@@ -448,7 +448,7 @@ pub fn hide_until_reply_with(
     mutate_with(Event::HideUntilReply(&k, active_ms), on_op);
 }
 
-/// Hides `(server, id)` until its next reply after `active_ms` (`hideUntilReply`, `opencode#67795`).
+/// Hides `(server, id)` until its next reply after `active_ms` (`hideUntilReply`, `lm9-opencode#67795`).
 pub fn hide_until_reply(host: &mut dyn SessionMenuHost, server: &ServerKey, id: &str, active_ms: i64) {
     hide_until_reply_with(server, id, active_ms, &mut |op| dispatch_host(host, op));
 }
@@ -482,7 +482,7 @@ pub fn show_again_with(server: &ServerKey, id: &str, on_op: &mut dyn FnMut(Store
     mutate_with(Event::ShowAgain(&k), on_op);
 }
 
-/// Clears any Hide-until-reply or timed hide mark on `(server, id)` (`showAgain`, `opencode#67795`).
+/// Clears any Hide-until-reply or timed hide mark on `(server, id)` (`showAgain`, `lm9-opencode#67795`).
 pub fn show_again(host: &mut dyn SessionMenuHost, server: &ServerKey, id: &str) {
     show_again_with(server, id, &mut |op| dispatch_host(host, op));
 }

@@ -705,7 +705,7 @@ const layer: Layer.Layer<ChildProcessSpawner, never, FileSystem.FileSystem | Pat
   makeCrossSpawnSpawner,
 )
 
-export const CaptureDeadline = Context.Reference<Duration.Input>("@opencode/CrossSpawnSpawner/CaptureDeadline", {
+export const CaptureDeadline = Context.Reference<Duration.Input>("@lm9opencode/CrossSpawnSpawner/CaptureDeadline", {
   defaultValue: () => "1 second",
 })
 

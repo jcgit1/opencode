@@ -1,18 +1,18 @@
 ---
 title: "نماذج Console"
-description: "نماذج برمجة منتقاة، وتسعير بالدفع حسب الاستخدام، ووصول إلى API عبر OpenCode Console."
+description: "نماذج برمجة منتقاة، وتسعير بالدفع حسب الاستخدام، ووصول إلى API عبر LM9 OpenCode Console."
 ---
 
-تقدّم OpenCode Console قائمة نماذج اختبرها فريق OpenCode وتحقق منها. سجّل الدخول، وأضف رصيدًا، واحصل على
-مفتاح API لاستخدامها مع OpenCode أو وكيل برمجة آخر.
+تقدّم LM9 OpenCode Console قائمة نماذج اختبرها فريق LM9 OpenCode وتحقق منها. سجّل الدخول، وأضف رصيدًا، واحصل على
+مفتاح API لاستخدامها مع LM9 OpenCode أو وكيل برمجة آخر.
 
-تعمل Console مثل أي مزوّد آخر في OpenCode. وهي **اختيارية تمامًا**؛ يمكنك استخدام أي مزوّد آخر
-بدلًا منها. وللاطلاع على اشتراك يشمل قدرًا من الاستخدام، راجع [OpenCode Go](/console/go).
+تعمل Console مثل أي مزوّد آخر في LM9 OpenCode. وهي **اختيارية تمامًا**؛ يمكنك استخدام أي مزوّد آخر
+بدلًا منها. وللاطلاع على اشتراك يشمل قدرًا من الاستخدام، راجع [LM9 OpenCode Go](/console/go).
 
 ## كيف يعمل
 
 1. سجّل الدخول إلى [Console](https://opencode.ai/console)، وأضف بيانات الفوترة واشحن الرصيد، ثم انسخ مفتاح API.
-2. شغّل `/connect` في TUI، واختر مزوّد الدفع حسب الاستخدام من OpenCode، والصق مفتاح API.
+2. شغّل `/connect` في TUI، واختر مزوّد الدفع حسب الاستخدام من LM9 OpenCode، والصق مفتاح API.
 
    ```text
    /connect
@@ -28,7 +28,7 @@ description: "نماذج برمجة منتقاة، وتسعير بالدفع ح�
 
 ## نقاط النهاية
 
-يمكنك أيضًا الوصول إلى النماذج مباشرةً عبر نقاط نهاية API التالية. وتتطلب نماذج المحادثة في الخطة المجانية OpenCode؛
+يمكنك أيضًا الوصول إلى النماذج مباشرةً عبر نقاط نهاية API التالية. وتتطلب نماذج المحادثة في الخطة المجانية LM9 OpenCode؛
 فاستخدم النماذج المدفوعة أو [Go](/console/go) من عملاء آخرين.
 
 تُدرج في الجدول API الأصلية لكل نموذج، لكن النماذج النصية تعمل أيضًا مع واجهات API الأخرى، إذ تحوّل Console الطلبات إلى الصيغة المناسبة.
@@ -154,10 +154,10 @@ description: "نماذج برمجة منتقاة، وتسعير بالدفع ح�
 
 </div>
 
-هذه الحزم من AI SDK مخصّصة للتطبيقات التي تستدعي نقاط النهاية مباشرة. ولاختيار [نموذج](/models) في OpenCode،
+هذه الحزم من AI SDK مخصّصة للتطبيقات التي تستدعي نقاط النهاية مباشرة. ولاختيار [نموذج](/models) في LM9 OpenCode،
 استخدم الصيغة `opencode/<model-id>`:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "opencode/gpt-6.1-sol",
@@ -183,7 +183,7 @@ Jev نموذج System One من TypeSafe AI لاتخاذ قرارات سريعة 
 
 ```bash
 curl https://opencode.ai/inference/systemone/v1/systemone \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "jev-1.14",
@@ -201,7 +201,7 @@ curl https://opencode.ai/inference/systemone/v1/systemone \
 
 ```bash
 curl https://opencode.ai/inference/systemone/v1/systemone \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "jev-1.14",
@@ -233,7 +233,7 @@ curl https://opencode.ai/inference/systemone/v1/systemone \
 
 ```bash
 curl https://opencode.ai/inference/systemone/v1/systemone \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gemini-decision-1",
@@ -251,12 +251,12 @@ curl https://opencode.ai/inference/systemone/v1/systemone \
 
 تولّد `gpt-image-2.5-sunburst` و`gemini-nano-banana-2.1` و`grok-imagine-image-2.0` الصور وتحرّرها. وهي ليست نماذج محادثة، فلا تظهر أبدًا في `/models` أو نقطة نهاية النماذج،
 ولا يختارها `opencode/<model-id>`. استدعها على API الأصلي لها بمفتاح Console، أو دع أداة
-[`generate_image`](/tools#image-generate) في OpenCode تستخدم نموذج صور بضبط
+[`generate_image`](/tools#image-generate) في LM9 OpenCode تستخدم نموذج صور بضبط
 `experimental.image_generate.model`، مثل `opencode/gpt-image-2.5-sunburst`.
 
 ```bash
 curl https://opencode.ai/inference/openai/v1/images/generations \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gpt-image-2.5-sunburst",
@@ -271,12 +271,12 @@ curl https://opencode.ai/inference/openai/v1/images/generations \
 ### نماذج التضمين
 
 تحوّل `text-embedding-3-small` و`qwen3-embedding-8b` وسائر نماذج التضمين في الجدول أعلاه النص إلى
-متجهات. ولا يستخدمها OpenCode للمحادثة، فلا تظهر أبدًا في `/models`، ولا تشملها الخطة المجانية.
+متجهات. ولا يستخدمها LM9 OpenCode للمحادثة، فلا تظهر أبدًا في `/models`، ولا تشملها الخطة المجانية.
 ويتضمن [Go](/console/go#embedding-models) بعضها. استدعها عبر واجهة Embeddings من OpenAI بمفتاح Console.
 
 ```bash
 curl https://opencode.ai/inference/openai/v1/embeddings \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "text-embedding-3-small",
@@ -424,7 +424,7 @@ curl https://opencode.ai/inference/openai/v1/embeddings \
 
 **DeepSeek V4.1 Flash 1214 Fast:** هذا الإصدار السريع مؤقت ومتاح لفترة محدودة فقط.
 
-قد تلاحظ [نماذج منخفضة التكلفة](/models)، مثل Haiku أو Nano أو Flash، في سجل استخدامك. يستخدم OpenCode هذه
+قد تلاحظ [نماذج منخفضة التكلفة](/models)، مثل Haiku أو Nano أو Flash، في سجل استخدامك. يستخدم LM9 OpenCode هذه
 النماذج لتوليد عناوين الجلسات.
 
 <Callout>
@@ -460,20 +460,20 @@ curl https://opencode.ai/inference/openai/v1/embeddings \
 
 ### النماذج المجانية
 
-- DeepSeek V4.1 Flash 1214 Free مجاني على OpenCode لفترة محدودة. ويتبع مزوّده سياسة عدم احتفاظ ولا يستخدم بياناتك لتدريب النماذج.
-- MiMo-V2.6-Flash Free متاح على OpenCode لفترة محدودة. ويستغل الفريق هذه الفترة لجمع الملاحظات.
-- Nemotron 3.5 Lightning Free متاح على OpenCode لفترة محدودة. ويستغل الفريق هذه الفترة لجمع الملاحظات وتحسين النموذج.
-- Nemotron 3.5 Super VL Free متاح على OpenCode لفترة محدودة. ويستغل الفريق هذه الفترة لجمع الملاحظات وتحسين النموذج.
-- Crux-Alpha Free نموذج خفي مجاني على OpenCode لفترة محدودة. ويستغل الفريق هذه الفترة لجمع الملاحظات وتحسين النموذج، وقد تُستخدم بياناتك للتدريب.
-- Big Pickle نموذج خفي مجاني على OpenCode لفترة محدودة. ويستغل الفريق هذه الفترة لجمع الملاحظات وتحسين النموذج.
-- Tidepool Alpha Free نموذج خفي مجاني على OpenCode لفترة محدودة. ويستغل الفريق هذه الفترة لجمع الملاحظات وتحسين النموذج.
-- Iceman Free نموذج خفي مجاني على OpenCode لفترة محدودة. ويستغل الفريق هذه الفترة لجمع الملاحظات وتحسين النموذج.
-- Beam Free مجاني على OpenCode لفترة محدودة. ولا يستخدم مزوّده بياناتك لتدريب النماذج ويحتفظ بها 30 يومًا لأسباب أمنية. وهو غير متاح في أنغولا، وبيلاروسيا، وكمبوديا، والصين (بما في ذلك هونغ كونغ وماكاو)، وكوبا، وجمهورية الكونغو الديمقراطية، وغينيا الاستوائية، وإيران، والعراق، ولاوس، وليبيا، ونيجيريا، وكوريا الشمالية، وروسيا، وسوريا، وتركمانستان، وأوزبكستان، وفنزويلا، ومناطق القرم ودونيتسك ولوغانسك في أوكرانيا.
-- Flint 1.1 Free مجاني على OpenCode لفترة محدودة. ويستغل الفريق هذه الفترة لجمع الملاحظات وتحسين النموذج.
-- Hy4.1 flash Free مجاني على OpenCode لفترة محدودة. ويتبع مزوّده سياسة عدم احتفاظ ولا يستخدم بياناتك لتدريب النماذج.
-- Jev 1.13 Free متاح على OpenCode لفترة محدودة.
+- DeepSeek V4.1 Flash 1214 Free مجاني على LM9 OpenCode لفترة محدودة. ويتبع مزوّده سياسة عدم احتفاظ ولا يستخدم بياناتك لتدريب النماذج.
+- MiMo-V2.6-Flash Free متاح على LM9 OpenCode لفترة محدودة. ويستغل الفريق هذه الفترة لجمع الملاحظات.
+- Nemotron 3.5 Lightning Free متاح على LM9 OpenCode لفترة محدودة. ويستغل الفريق هذه الفترة لجمع الملاحظات وتحسين النموذج.
+- Nemotron 3.5 Super VL Free متاح على LM9 OpenCode لفترة محدودة. ويستغل الفريق هذه الفترة لجمع الملاحظات وتحسين النموذج.
+- Crux-Alpha Free نموذج خفي مجاني على LM9 OpenCode لفترة محدودة. ويستغل الفريق هذه الفترة لجمع الملاحظات وتحسين النموذج، وقد تُستخدم بياناتك للتدريب.
+- Big Pickle نموذج خفي مجاني على LM9 OpenCode لفترة محدودة. ويستغل الفريق هذه الفترة لجمع الملاحظات وتحسين النموذج.
+- Tidepool Alpha Free نموذج خفي مجاني على LM9 OpenCode لفترة محدودة. ويستغل الفريق هذه الفترة لجمع الملاحظات وتحسين النموذج.
+- Iceman Free نموذج خفي مجاني على LM9 OpenCode لفترة محدودة. ويستغل الفريق هذه الفترة لجمع الملاحظات وتحسين النموذج.
+- Beam Free مجاني على LM9 OpenCode لفترة محدودة. ولا يستخدم مزوّده بياناتك لتدريب النماذج ويحتفظ بها 30 يومًا لأسباب أمنية. وهو غير متاح في أنغولا، وبيلاروسيا، وكمبوديا، والصين (بما في ذلك هونغ كونغ وماكاو)، وكوبا، وجمهورية الكونغو الديمقراطية، وغينيا الاستوائية، وإيران، والعراق، ولاوس، وليبيا، ونيجيريا، وكوريا الشمالية، وروسيا، وسوريا، وتركمانستان، وأوزبكستان، وفنزويلا، ومناطق القرم ودونيتسك ولوغانسك في أوكرانيا.
+- Flint 1.1 Free مجاني على LM9 OpenCode لفترة محدودة. ويستغل الفريق هذه الفترة لجمع الملاحظات وتحسين النموذج.
+- Hy4.1 flash Free مجاني على LM9 OpenCode لفترة محدودة. ويتبع مزوّده سياسة عدم احتفاظ ولا يستخدم بياناتك لتدريب النماذج.
+- Jev 1.13 Free متاح على LM9 OpenCode لفترة محدودة.
 
-ولإخفاء النماذج المجانية في OpenCode، اضبط `OPENCODE_DISABLE_FREE_MODELS=1`. راجع [النماذج المجانية](/models#free-models).
+ولإخفاء النماذج المجانية في LM9 OpenCode، اضبط `LM9_OPENCODE_DISABLE_FREE_MODELS=1`. راجع [النماذج المجانية](/models#free-models).
 
 [تواصل معنا](mailto:help@anoma.ly) إن كانت لديك أي أسئلة.
 
@@ -548,7 +548,7 @@ curl https://opencode.ai/inference/openai/v1/embeddings \
 ثمة نماذج كثيرة متاحة، لكن قليلًا منها يجيد العمل كوكيل برمجة. كما يتفاوت المزوّدون في الإعداد
 والأداء والجودة، لذا قد يختلف أداء النموذج الذي يُستدعى عبر بوابة مثل OpenRouter.
 
-<Callout type="tip">اختبرنا مجموعة مختارة من النماذج والمزوّدين التي تعمل جيدًا مع OpenCode.</Callout>
+<Callout type="tip">اختبرنا مجموعة مختارة من النماذج والمزوّدين التي تعمل جيدًا مع LM9 OpenCode.</Callout>
 
 ولبناء هذا الكتالوج:
 
@@ -565,4 +565,4 @@ Console بوابة AI تتيح لك الوصول إلى هذه النماذج.
 1. **قياس أداء** أفضل النماذج والمزوّدين لوكلاء البرمجة.
 2. تقديم خيارات **أعلى جودة** دون خفض الأداء أو التوجيه إلى مزوّدين أرخص.
 3. تمرير **انخفاض الأسعار** بالبيع بسعر التكلفة، مع هامش يغطي رسوم المعالجة فقط.
-4. **عدم إلزامك بمزوّد بعينه**: يمكنك استخدام Console مع أي وكيل برمجة، أو استخدام مزوّد آخر مع OpenCode.
+4. **عدم إلزامك بمزوّد بعينه**: يمكنك استخدام Console مع أي وكيل برمجة، أو استخدام مزوّد آخر مع LM9 OpenCode.

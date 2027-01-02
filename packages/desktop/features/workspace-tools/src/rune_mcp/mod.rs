@@ -1,6 +1,6 @@
 //! Per-folder `rune` client MCP lifecycle, multi-window connection sharing, and session routing.
 //!
-//! OpenCode (Rune) attaches one WebSocket per folder that has the active routed session/draft or
+//! LM9 OpenCode (Rune) attaches one WebSocket per folder that has the active routed session/draft or
 //! an actively busy open tab on the connected server (`name=rune`). Unopened sidebar projects and
 //! idle background tabs are intentionally excluded because holding a client MCP WebSocket for a
 //! directory boots its server location (plugins, file watchers, and configured stdio MCP servers)
@@ -23,14 +23,14 @@ use std::sync::mpsc::{Receiver, Sender, channel};
 use std::sync::{Arc, Mutex, OnceLock};
 use std::time::Duration;
 
-use opencode_kit::client::Server;
-use opencode_kit::client_mcp::{
+use lm9_opencode_kit::client::Server;
+use lm9_opencode_kit::client_mcp::{
     ClientMcp, ClientMcpOptions, McpCall, McpResult, RECONNECT_MAX, RECONNECT_MIN, UNSUPPORTED_RETRY,
 };
 use router::{RouterState, close_later};
-use opencode_kit::model::SessionInfo;
-use opencode_kit::path;
-use opencode_kit::servers::ServerKey;
+use lm9_opencode_kit::model::SessionInfo;
+use lm9_opencode_kit::path;
+use lm9_opencode_kit::servers::ServerKey;
 use rune::time::Instant;
 use rune::{Tx, Waker};
 use rustc_hash::FxHashSet;
@@ -39,14 +39,14 @@ pub use self::sync::sync_window;
 use self::sync::Registration;
 
 pub const MCP_NAME: &str = "rune";
-pub const SESSION_NOT_OPEN_ERROR: &str = "This session isn't open in OpenCode (Rune)";
+pub const SESSION_NOT_OPEN_ERROR: &str = "This session isn't open in LM9 OpenCode (Rune)";
 pub const REMOTE_HOST_CONTROL_MCP_ERROR: &str =
     "Local host settings and knobs MCP tools are refused on remote servers.";
 /// Sent in `initialize.result.instructions` for the attached `rune` client MCP server.
 #[cfg(not(target_arch = "wasm32"))]
-pub const MCP_INSTRUCTIONS: &str = "OpenCode (Rune) UI tools for sessions open in OpenCode (Rune). For the in-app browser, use `browse` with `browser: \"in-app\"`.";
+pub const MCP_INSTRUCTIONS: &str = "LM9 OpenCode (Rune) UI tools for sessions open in LM9 OpenCode (Rune). For the in-app browser, use `browse` with `browser: \"in-app\"`.";
 #[cfg(target_arch = "wasm32")]
-pub const MCP_INSTRUCTIONS: &str = "OpenCode (Rune) UI tools for sessions open in OpenCode (Rune).";
+pub const MCP_INSTRUCTIONS: &str = "LM9 OpenCode (Rune) UI tools for sessions open in LM9 OpenCode (Rune).";
 
 /// Whether an MCP tool name belongs to the host's local `knobs_*` or `settings_*` tool family.
 pub fn is_host_control_tool(name: &str) -> bool {
@@ -115,7 +115,7 @@ pub struct McpTab<'a> {
 }
 
 /// Object-safe host boundary for per-window `rune` client MCP registration, polling, and tool dispatch.
-pub trait RuneMcpHost: opencode_kernel::AppEnv {
+pub trait RuneMcpHost: lm9_opencode_kernel::AppEnv {
     fn rune_mcp(&self) -> &WindowMcp;
     fn rune_mcp_mut(&mut self) -> &mut WindowMcp;
 
@@ -274,7 +274,7 @@ impl RuneMcpHub {
     /// The window shows `entry`'s server now. Entries for parked servers still in `keep` clear
     /// `routed_*` and `open_roots` (preventing cross-server dispatch into the active server's host)
     /// and retain `folders` only for actively busy tabs (clearing `folders` on idle parked servers
-    /// so dead `opencode-mcp-rune` connections close); entries outside `keep` are removed along
+    /// so dead `lm9-opencode-mcp-rune` connections close); entries outside `keep` are removed along
     /// with their connections.
     fn update_window(
         self: &Arc<Self>,
@@ -461,7 +461,7 @@ impl RuneMcpHub {
         // (same-machine security boundary).
         let suppress_for = |ep: &EndpointKey| -> bool { remote_endpoints.contains(ep) };
 
-        // OpenCode's attached MCP client refreshes on `notifications/tools/list_changed`
+        // LM9 OpenCode's attached MCP client refreshes on `notifications/tools/list_changed`
         // (`packages/core/src/mcp/index.ts` `attach`), so open connections announce the new list
         // in place and keep calls in flight; reconnect only when a client lacks `list_changed`.
         let mut stale: Vec<FolderKey> = Vec::new();

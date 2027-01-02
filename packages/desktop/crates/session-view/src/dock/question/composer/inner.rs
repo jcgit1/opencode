@@ -14,7 +14,7 @@ use crate::palette::{Elevate as _, Pal};
 
 #[inline(never)]
 pub(super) fn prompt_has_markdown(minimized: bool, text_of: &str) -> bool {
-    // Open prompts with Markdown render formatted; folded clamps to 2 lines (`session-question-dock-classic.tsx:1060`, `opencode#68559`).
+    // Open prompts with Markdown render formatted; folded clamps to 2 lines (`session-question-dock-classic.tsx:1060`, `lm9-opencode#68559`).
     !minimized
         && (text_of.contains('\n')
             || text_of.contains('`')
@@ -80,7 +80,7 @@ pub(super) fn build_options_list(
         let picked = params.picks.contains(value);
         let prev_picked = i > 0 && params.picks.contains(&params.list[i - 1].0);
         let next_picked = i + 1 < n && params.picks.contains(&params.list[i + 1].0);
-        // Hovered header steps back unpicked active highlight (`question-answer-composer.css:403-412`, `opencode#68559`).
+        // Hovered header steps back unpicked active highlight (`question-answer-composer.css:403-412`, `lm9-opencode#68559`).
         let is_active = params.active == Some(i) && !(params.header_tint && !picked);
         let base = option_row(
             p,
@@ -107,7 +107,7 @@ pub(super) fn build_options_list(
         );
         let row_el = row_el.position_in_set(i + 1, n);
         let row_el = if params.live {
-            // Listbox `q-options-{tab}` is the single Tab stop (`session-question-dock-classic.tsx:81`); single-choice clicks advance after the 120 ms confirmation beat (`opencode#68047`).
+            // Listbox `q-options-{tab}` is the single Tab stop (`session-question-dock-classic.tsx:81`); single-choice clicks advance after the 120 ms confirmation beat (`lm9-opencode#68047`).
             wire_option(row_el.focusable(false), i)
         } else {
             row_el.disabled(true).focusable(false)
@@ -156,9 +156,9 @@ pub(super) fn body_card_layout(
 #[inline(never)]
 pub(super) fn problem_alert(p: &Pal, err: Problem) -> El {
     let msg = match err {
-        Problem::Required => opencode_i18n::t!("session.question.problem.required").to_owned(),
-        Problem::Min(n) => opencode_i18n::plural!("session.question.problem.min", n),
-        Problem::Max(n) => opencode_i18n::plural!("session.question.problem.max", n),
+        Problem::Required => lm9_opencode_i18n::t!("session.question.problem.required").to_owned(),
+        Problem::Min(n) => lm9_opencode_i18n::plural!("session.question.problem.min", n),
+        Problem::Max(n) => lm9_opencode_i18n::plural!("session.question.problem.max", n),
     };
     text(msg)
         .key("q-problem")
@@ -188,7 +188,7 @@ pub(super) fn custom_mark_face(
         .key("question-custom-mark")
         .role("checkbox")
         .checked(custom_chosen)
-        .label_static(opencode_i18n::t!("rune.browser.prompt.value"))
+        .label_static(lm9_opencode_i18n::t!("rune.browser.prompt.value"))
         .ml(if mark_shown { 8.0 } else { 0.0 })
         .size(if mark_shown { 16.0 } else { 0.0 }, 28.0)
         .opacity(if mark_shown { 1.0 } else { 0.0 })
@@ -231,9 +231,9 @@ pub(super) fn input_wrap_el(input: El, has_custom_mark: bool, mark_shown: bool, 
 #[inline(never)]
 pub(super) fn advance_button_face(p: &Pal, last: bool, live: bool) -> El {
     let advance_label = if last {
-        opencode_i18n::t!("ui.promptInput.send")
+        lm9_opencode_i18n::t!("ui.promptInput.send")
     } else {
-        opencode_i18n::t!("ui.common.next")
+        lm9_opencode_i18n::t!("ui.common.next")
     };
     let b = button(
         p,
@@ -280,14 +280,14 @@ pub(super) fn composer_footer_frame(
             .children(custom_mark)
             .child(input_wrap)
             .child(actions_el);
-        if opencode_ui::glass::is_active() {
-            opencode_ui::glass::apply(foot, opencode_ui::glass::GlassTier::Composer)
+        if lm9_opencode_ui::glass::is_active() {
+            lm9_opencode_ui::glass::apply(foot, lm9_opencode_ui::glass::GlassTier::Composer)
         } else {
             foot.fill(if p.dark { p.layer1 } else { p.bg_base }).elevate(p.raised)
         }
     } else {
-        let actions_el = if opencode_ui::glass::is_active() {
-            opencode_ui::glass::apply(actions_el.radius(6.0), opencode_ui::glass::GlassTier::Pill)
+        let actions_el = if lm9_opencode_ui::glass::is_active() {
+            lm9_opencode_ui::glass::apply(actions_el.radius(6.0), lm9_opencode_ui::glass::GlassTier::Pill)
         } else {
             actions_el
         };
@@ -334,9 +334,9 @@ fn option_row(
         if picked && next_picked { 0.0 } else { 6.0 },
     );
     let bg = match (picked, active) {
-        (true, true) => opencode_ui::glass::row_fill_picked_active(p),
+        (true, true) => lm9_opencode_ui::glass::row_fill_picked_active(p),
         (true, false) => p.layer2,
-        (false, true) => if opencode_ui::glass::is_active() { p.hover } else { p.layer1 },
+        (false, true) => if lm9_opencode_ui::glass::is_active() { p.hover } else { p.layer1 },
         (false, false) => Color::TRANSPARENT,
     };
     let r = row()
@@ -384,7 +384,7 @@ pub(super) fn classify_option_key(
     if !focus_in_options(focused) {
         return OptionKeyAction::Pass;
     }
-    let forward_jump = if opencode_i18n::direction() == opencode_i18n::Direction::Rtl {
+    let forward_jump = if lm9_opencode_i18n::direction() == lm9_opencode_i18n::Direction::Rtl {
         ev.key == Key::Left
     } else {
         ev.key == Key::Right

@@ -1,17 +1,17 @@
-//! Short-lived Windows self-trampoline for spawning the detached OpenCode background server.
+//! Short-lived Windows self-trampoline for spawning the detached LM9 OpenCode background server.
 //!
 //! # Why this exists
 //!
 //! Windows 10 and 11 Task Manager groups background processes under an application row by walking
 //! live parent-child process ancestry (`TaskManagerDataLayer.dll!BaseAggregationManager::GroupByAncestry`).
-//! When `opencode-desktop.exe` spawns `opencode-cli.exe serve --service` directly, `opencode-cli.exe`
+//! When `lm9-opencode-desktop.exe` spawns `lm9-opencode-cli.exe serve --service` directly, `lm9-opencode-cli.exe`
 //! and every MCP server it spawns (`python.exe`, `uv.exe`, `bun.exe`, browser helpers, etc.) remain
-//! live descendants of `opencode-desktop.exe` and are rolled into the `OpenCode (Rune)` app row
+//! live descendants of `lm9-opencode-desktop.exe` and are rolled into the `LM9 OpenCode (Rune)` app row
 //! (~2+ GB attributed to the UI process).
 //!
 //! Passing `CREATE_NEW_PROCESS_GROUP`, `CREATE_BREAKAWAY_FROM_JOB`, or `DETACHED_PROCESS` alone
 //! does not break Task Manager's parent-PID ancestry walk while the parent process is still alive.
-//! Instead, `opencode-desktop.exe` spawns a short-lived copy of itself with [`FLAG`] using a
+//! Instead, `lm9-opencode-desktop.exe` spawns a short-lived copy of itself with [`FLAG`] using a
 //! bounded two-phase single-owner protocol:
 //!
 //! 1. **Pre-launch gate:** the helper waits (bounded) on its `stdin` pipe for [`START_TOKEN`]
@@ -31,7 +31,7 @@
 //! This module uses only `std` plus raw `kernel32` calls (`GetStdHandle`, `GetFileType`,
 //! `SetHandleInformation`, `CreateEventW`, `CreateThread`, `ReadFile`, `WaitForSingleObject`,
 //! `SetEvent`, `CloseHandle`) so `apps/desktop-thin` mounts it directly with zero crate
-//! dependencies and exits before calling `LoadLibraryW("opencode-desktop.dll")`.
+//! dependencies and exits before calling `LoadLibraryW("lm9-opencode-desktop.dll")`.
 
 use std::ffi::{OsStr, OsString};
 use std::io::{self, Write};
@@ -243,7 +243,7 @@ mod win_pipe {
     }
 
     /// Clears `HANDLE_FLAG_INHERIT` on `stdin` and `stdout` before spawning the server so
-    /// Rust's `bInheritHandles = TRUE` spawn passes only `stderr` to `opencode-cli.exe`.
+    /// Rust's `bInheritHandles = TRUE` spawn passes only `stderr` to `lm9-opencode-cli.exe`.
     /// Fails if either standard handle is missing/invalid or `SetHandleInformation` fails.
     pub(super) fn clear_control_pipe_inheritance() -> io::Result<()> {
         for which in [STD_INPUT_HANDLE, STD_OUTPUT_HANDLE] {

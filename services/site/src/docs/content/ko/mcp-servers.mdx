@@ -1,6 +1,6 @@
 ---
 title: "MCP 서버"
-description: "opencode mcp add 또는 구성으로 OpenCode를 로컬 및 원격 Model Context Protocol 서버에 연결하세요. OAuth 로그인도 포함됩니다."
+description: "lm9-opencode mcp add 또는 구성으로 OpenCode를 로컬 및 원격 Model Context Protocol 서버에 연결하세요. OAuth 로그인도 포함됩니다."
 ---
 
 OpenCode는 [Model Context Protocol](https://modelcontextprotocol.io/) 서버에 연결해 도구, 프롬프트, 리소스, 지침 같은 기능을 제공합니다. MCP 도구는 모델 컨텍스트를 소비하므로 필요한 서버만 추가하세요.
@@ -10,14 +10,14 @@ OpenCode는 [Model Context Protocol](https://modelcontextprotocol.io/) 서버에
 사용할 프로젝트에서 원격 서버를 추가한 다음 연결을 확인하세요.
 
 ```sh
-opencode mcp add context7 --url https://mcp.context7.com/mcp
-opencode mcp list
+lm9-opencode mcp add context7 --url https://mcp.context7.com/mcp
+lm9-opencode mcp list
 ```
 
 이 명령은 서버를 프로젝트 [구성](/config)에 기록합니다. `--global`을 추가하면 모든 프로젝트에서 사용할 수 있습니다.
 
 ```sh
-opencode mcp add context7 --global --url https://mcp.context7.com/mcp
+lm9-opencode mcp add context7 --global --url https://mcp.context7.com/mcp
 ```
 
 원격 서버는 기본적으로 OAuth를 사용합니다. 목록에 `needs authentication`이 표시되면 OpenCode를 열고 `/mcps`를 실행해 서버를 선택한 뒤 로그인하세요. 연결된 서버는 에이전트가 바로 사용할 수 있습니다.
@@ -30,7 +30,7 @@ opencode mcp add context7 --global --url https://mcp.context7.com/mcp
 
 서버를 직접 구성하려면 `mcp.servers` 아래에 고유한 이름을 주세요. V2는 서버 이름을 `mcp` 바로 아래에 두지 않습니다.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
@@ -62,7 +62,7 @@ opencode mcp add context7 --global --url https://mcp.context7.com/mcp
 
 우선순위가 높은 프로젝트 구성은 같은 이름의 서버 객체 전체를 교체합니다. 별도 연결이나 계정에는 다른 이름을 사용하고, 그렇지 않으면 재정의에서 필요한 필드를 모두 반복하세요.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "mcp": {
     "servers": {
@@ -80,18 +80,18 @@ opencode mcp add context7 --global --url https://mcp.context7.com/mcp
 로컬 서버는 OpenCode가 MCP stdio 전송으로 시작하는 명령입니다. `--` 뒤에 명령을 두어 추가하세요.
 
 ```sh
-opencode mcp add everything -- npx -y @modelcontextprotocol/server-everything
+lm9-opencode mcp add everything -- npx -y @modelcontextprotocol/server-everything
 ```
 
 환경 변수는 `--env` 플래그를 반복해 전달하세요.
 
 ```sh
-opencode mcp add everything --env LOG_LEVEL=info -- npx -y @modelcontextprotocol/server-everything
+lm9-opencode mcp add everything --env LOG_LEVEL=info -- npx -y @modelcontextprotocol/server-everything
 ```
 
 작업 디렉터리 같은 다른 프로세스 옵션에는 구성을 사용하세요.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
@@ -137,18 +137,18 @@ opencode mcp add everything --env LOG_LEVEL=info -- npx -y @modelcontextprotocol
 원격 서버는 MCP Streamable HTTP 전송을 사용하며 절대 URL이 필요합니다.
 
 ```sh
-opencode mcp add context7 --url https://mcp.context7.com/mcp
+lm9-opencode mcp add context7 --url https://mcp.context7.com/mcp
 ```
 
 요청 헤더는 `--header` 플래그를 반복해 전달하세요. 셸이 참조를 그대로 전달하도록 `{env:NAME}` 참조를 따옴표로 감싸세요.
 
 ```sh
-opencode mcp add context7 --url https://mcp.context7.com/mcp --header 'CONTEXT7_API_KEY={env:CONTEXT7_API_KEY}'
+lm9-opencode mcp add context7 --url https://mcp.context7.com/mcp --header 'CONTEXT7_API_KEY={env:CONTEXT7_API_KEY}'
 ```
 
 다른 옵션에는 구성을 사용하세요. 시크릿은 파일이 아니라 환경 변수에 보관하세요.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
@@ -195,7 +195,7 @@ opencode mcp add context7 --url https://mcp.context7.com/mcp --header 'CONTEXT7_
 
 대부분의 서버에는 URL만 필요합니다.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
@@ -212,7 +212,7 @@ opencode mcp add context7 --url https://mcp.context7.com/mcp --header 'CONTEXT7_
 서버가 인증을 요구하면 `/mcps`를 실행해 선택하고 브라우저에서 인증을 마치세요. CLI에서도 같은 흐름을 시작할 수 있습니다.
 
 ```sh
-opencode mcp auth sentry
+lm9-opencode mcp auth sentry
 ```
 
 ### 다른 머신의 브라우저
@@ -223,7 +223,7 @@ OpenCode가 SSH, 컨테이너, 원격 서버에서 실행되면 로그인 후 �
 http://127.0.0.1:52817/callback?code=...&state=...
 ```
 
-프롬프트는 OpenCode가 브라우저를 기다리는 동안 `/mcps`, `opencode mcp auth`, 데스크톱 및 웹 앱의 로그인 대화 상자에 나타납니다.
+프롬프트는 OpenCode가 브라우저를 기다리는 동안 `/mcps`, `lm9-opencode mcp auth`, 데스크톱 및 웹 앱의 로그인 대화 상자에 나타납니다.
 
 ### 클라이언트 등록
 
@@ -265,7 +265,7 @@ https://opencode.ai/oauth/opencode/client.json
 
 제공자로부터 클라이언트 자격 증명을 받았다면 V2의 스네이크 케이스 OAuth 필드를 사용하세요.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
@@ -298,14 +298,14 @@ https://opencode.ai/oauth/opencode/client.json
 다시 로그인하거나 계정을 바꿔야 할 때는 저장된 OAuth 자격 증명을 제거하세요.
 
 ```sh
-opencode mcp logout sentry
+lm9-opencode mcp logout sentry
 ```
 
 ## 타임아웃
 
 타임아웃은 양의 정수 밀리초입니다. 기본값은 `mcp.timeout` 아래에 설정하며 서버의 `timeout` 객체가 일치하는 기본값을 재정의합니다.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
@@ -337,7 +337,7 @@ opencode mcp logout sentry
 
 OpenCode는 기본적으로 모든 서버에 2026-07-28 리비전을 확인하고 서버가 지원하지 않으면 클래식 MCP `initialize` 핸드셰이크로 대체합니다. 확인을 건너뛰려면 서버의 `protocol`을 `legacy`로 설정하세요.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
@@ -362,9 +362,9 @@ OpenCode는 기본적으로 모든 서버에 2026-07-28 리비전을 확인하�
 
 ## 공유 연결
 
-OpenCode 서버 하나가 여러 디렉터리를 열 수 있고 각 디렉터리는 자체적으로 모든 MCP 서버에 연결합니다. `pool`을 `true`로 설정하면 같은 서버 설정을 쓰는 디렉터리가 연결 하나와 도구 목록 하나를 공유합니다.
+LM9 OpenCode 서버 하나가 여러 디렉터리를 열 수 있고 각 디렉터리는 자체적으로 모든 MCP 서버에 연결합니다. `pool`을 `true`로 설정하면 같은 서버 설정을 쓰는 디렉터리가 연결 하나와 도구 목록 하나를 공유합니다.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
@@ -513,7 +513,7 @@ ID는 도구 인수가 아니라 요청 메타데이터이므로 모델이 보�
 
 | 규칙 | 동작 |
 | --- | --- |
-| 식별 | MCP 전송 세션이 아니라 호출한 OpenCode 세션을 식별합니다. |
+| 식별 | MCP 전송 세션이 아니라 호출한 LM9 OpenCode 세션을 식별합니다. |
 | 존재 | 세션 컨텍스트가 없는 호출에는 없을 수 있습니다. |
 | 보안 | 인증이나 권한 부여에 단독으로 사용하지 마세요. |
 | 개인정보 | 원격 서버는 원시 ID를 받으며 이를 기록하거나 보관할 수 있습니다. |
@@ -523,21 +523,21 @@ ID는 도구 인수가 아니라 요청 메타데이터이므로 모델이 보�
 모든 프로젝트에서 서버와 현재 연결 상태를 나열합니다.
 
 ```sh
-opencode mcp list
+lm9-opencode mcp list
 ```
 
 OpenCode에서 `/mcps`로 서버를 보고, 연결하고, 연결을 끊고, 인증하세요. CLI로 서버를 추가하고 OAuth 자격 증명을 관리하세요.
 
 ```sh
-opencode mcp add sentry --url https://mcp.sentry.dev/mcp
-opencode mcp auth sentry
-opencode mcp logout sentry
+lm9-opencode mcp add sentry --url https://mcp.sentry.dev/mcp
+lm9-opencode mcp auth sentry
+lm9-opencode mcp logout sentry
 ```
 
-이름 없이 `opencode mcp auth`를 실행하면 OAuth 지원 서버에서 선택할 수 있습니다.
+이름 없이 `lm9-opencode mcp auth`를 실행하면 OAuth 지원 서버에서 선택할 수 있습니다.
 
 ```sh
-opencode mcp auth
+lm9-opencode mcp auth
 ```
 
 서버를 제거하려면 추가한 프로젝트 또는 전역 구성에서 해당 항목을 삭제하세요.

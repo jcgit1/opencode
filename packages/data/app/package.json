@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@opencode/data-app",
+  "name": "@lm9opencode/data-app",
   "version": "2.7.0",
   "private": true,
   "type": "module",
@@ -22,10 +22,10 @@
   },
   "dependencies": {
     "@kobalte/core": "catalog:",
-    "@opencode/nav-menus": "workspace:*",
-    "@opencode/locale": "workspace:*",
-    "@opencode/data-core": "workspace:*",
-    "@opencode/ui": "workspace:*",
+    "@lm9opencode/nav-menus": "workspace:*",
+    "@lm9opencode/locale": "workspace:*",
+    "@lm9opencode/data-core": "workspace:*",
+    "@lm9opencode/ui": "workspace:*",
     "@resvg/resvg-wasm": "2.6.2",
     "@solidjs/meta": "catalog:",
     "@solidjs/router": "catalog:",

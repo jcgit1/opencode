@@ -1,18 +1,18 @@
 ---
 title: "Console models"
-description: "Curated coding models, pay-as-you-go pricing, and API access through OpenCode Console."
+description: "Curated coding models, pay-as-you-go pricing, and API access through LM9 OpenCode Console."
 ---
 
-OpenCode Console provides a list of models tested and verified by the OpenCode team. Sign in and add credits to use them
-with OpenCode, or create an API key for another coding agent.
+LM9 OpenCode Console provides a list of models tested and verified by the LM9 OpenCode team. Sign in and add credits to use them
+with LM9 OpenCode, or create an API key for another coding agent.
 
-Console works like any other provider in OpenCode. It's **completely optional**, and you can use any other provider
-instead. For a subscription with included usage, see [OpenCode Go](/console/go).
+Console works like any other provider in LM9 OpenCode. It's **completely optional**, and you can use any other provider
+instead. For a subscription with included usage, see [LM9 OpenCode Go](/console/go).
 
 ## How it works
 
 1. Sign in to the [Console](https://opencode.ai/console) and open **Billing** to [add credits](/console/billing#add-credits).
-2. Run `/connect` in the TUI, select **OpenCode**, and sign in with your OpenCode account.
+2. Run `/connect` in the TUI, select **LM9 OpenCode**, and sign in with your LM9 OpenCode account.
 
    ```text
    /connect
@@ -28,7 +28,7 @@ You are charged per request and can add credits to your account.
 
 ## Endpoints
 
-You can also access the models directly through the following API endpoints. Free-tier chat models require OpenCode;
+You can also access the models directly through the following API endpoints. Free-tier chat models require LM9 OpenCode;
 use paid models or [Go](/console/go) from other clients.
 
 Each model is listed with its native API, but every text model also works through the other APIs, which Console
@@ -181,12 +181,12 @@ translates. See [Base URLs](/console/harnesses#base-urls) for the full set.
 
 </div>
 
-Qwen3.8 Omni Flash accepts text, images, audio and video on Chat Completions. Send audio and video as a `data:` URL or a public HTTPS URL, since raw base64 is rejected. OpenCode sessions currently send text and images only; use the Chat Completions API directly for audio and video.
+Qwen3.8 Omni Flash accepts text, images, audio and video on Chat Completions. Send audio and video as a `data:` URL or a public HTTPS URL, since raw base64 is rejected. LM9 OpenCode sessions currently send text and images only; use the Chat Completions API directly for audio and video.
 
-These AI SDK packages are for applications calling the endpoints directly. To select a [model](/models) in OpenCode,
+These AI SDK packages are for applications calling the endpoints directly. To select a [model](/models) in LM9 OpenCode,
 use the format `opencode/<model-id>`:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "opencode/gpt-6.1-sol",
@@ -212,7 +212,7 @@ Use your OpenCode Console API key with the `https://opencode.ai/inference/system
 
 ```bash
 curl https://opencode.ai/inference/systemone/v1/systemone \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "jev-1.14",
@@ -230,7 +230,7 @@ You can ask multiple questions in one request. Jev evaluates them in parallel an
 
 ```bash
 curl https://opencode.ai/inference/systemone/v1/systemone \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "jev-1.14",
@@ -262,7 +262,7 @@ Use `jev-1.13-free` to use the limited-time free model, which runs Jev 1.13. See
 
 ```bash
 curl https://opencode.ai/inference/systemone/v1/systemone \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gemini-decision-1",
@@ -281,12 +281,12 @@ curl https://opencode.ai/inference/systemone/v1/systemone \
 `gpt-image-2.5-sunburst`, `gemini-nano-banana-2.1`, `gemini-nano-banana-3`, `grok-imagine-image-2.0`,
 `minimax-h3-image`, and `seedream-5.5` generate and edit images. They aren't chat models, so they never appear in
 `/models`, and `opencode/<model-id>` doesn't select them. The models endpoint lists them with a `type` of `image`. Call
-them on their native API with a Console key, or let OpenCode's [`generate_image`](/tools#image-generate) tool use an
+them on their native API with a Console key, or let LM9 OpenCode's [`generate_image`](/tools#image-generate) tool use an
 image model by setting `experimental.image_generate.model`, for example `opencode/gpt-image-2.5-sunburst`.
 
 ```bash
 curl https://opencode.ai/inference/openai/v1/images/generations \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gpt-image-2.5-sunburst",
@@ -317,7 +317,7 @@ enhanced prompt is in `revised_prompt`.
 `grok-imagine-video-1.5` and `grok-imagine-video-1.5-lite` generate videos on xAI's Grok Imagine API, and
 `minimax-h3-video`, `minimax-h3-highspeed`, and `minimax-h3-lite` generate videos on MiniMax's H3 video API. They
 aren't chat models. The models endpoint lists them with a `type` of `video`, and you call them on the native API with a
-Console key. The `@opencode/ai/providers/xai/videos` and `@opencode/ai/providers/minimax/videos` packages drive the
+Console key. The `@lm9opencode/ai/providers/xai/videos` and `@lm9opencode/ai/providers/minimax/videos` packages drive the
 create and poll from an application.
 
 A create posts to `https://opencode.ai/inference/xai/v1/videos/generations` and answers a `request_id`. Poll
@@ -337,12 +337,12 @@ record. The create requires `content`, `resolution`, and `duration`. `minimax-h3
 ### Embedding models
 
 `text-embedding-3-small`, `qwen3-embedding-8b`, and the other embedding models in the table above turn text into
-vectors. OpenCode doesn't use them for chat, so they never appear in `/models`, and the free tier doesn't include them.
+vectors. LM9 OpenCode doesn't use them for chat, so they never appear in `/models`, and the free tier doesn't include them.
 [Go](/console/go#embedding-models) includes some of them. Call them on OpenAI's Embeddings API with a Console key.
 
 ```bash
 curl https://opencode.ai/inference/openai/v1/embeddings \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "text-embedding-3-small",
@@ -368,7 +368,7 @@ them with a `type` of `transcription`.
 
 ```bash
 curl -X POST "https://opencode.ai/inference/openai/v1/audio/transcriptions" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -F model=gpt-transcribe \
   -F file=@meeting.m4a
 ```
@@ -385,7 +385,7 @@ and Go don't include them. The models endpoint lists them with a `type` of `spee
 
 ```bash
 curl -X POST "https://opencode.ai/inference/openai/v1/audio/speech" \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "grok-voice-tts-1.0",
@@ -537,7 +537,7 @@ token where noted.
 
 **DeepSeek V4.1 Flash 1214 Fast:** This fast version is temporary and only available for a limited time.
 
-You may notice [low-cost models](/models), such as Haiku, Nano, or Flash, in your usage history. OpenCode uses these
+You may notice [low-cost models](/models), such as Haiku, Nano, or Flash, in your usage history. LM9 OpenCode uses these
 models to generate session titles.
 
 <Callout>
@@ -643,20 +643,20 @@ Embedding models charge for input tokens only. Prices are **per 1M tokens**.
 
 ### Free models
 
-- Crux-Alpha Free is a stealth model that’s free on OpenCode for a limited time. The team is using this time to collect feedback and improve the model, and your data may be used for training.
-- DeepSeek V4.1 Flash 1214 Free is free on OpenCode for a limited time. Its provider follows a zero-retention policy and does not use your data for model training.
-- MiMo-V2.6-Flash Free is available on OpenCode for a limited time. The team is using this time to collect feedback.
-- Nemotron 3.5 Lightning Free is available on OpenCode for a limited time. The team is using this time to collect feedback and improve the model.
-- Nemotron 3.5 Super VL Free is available on OpenCode for a limited time. The team is using this time to collect feedback and improve the model.
-- Big Pickle is a stealth model that's free on OpenCode for a limited time. The team is using this time to collect feedback and improve the model.
-- Muse Ember 1.1 Free is free on OpenCode for a limited time. It's only available in certain regions.
-- Tidepool Alpha Free is a stealth model that's free on OpenCode for a limited time. The team is using this time to collect feedback and improve the model.
-- Iceman Free is a stealth model that's free on OpenCode for a limited time. The team is using this time to collect feedback and improve the model.
-- Flint 1.1 Free is free on OpenCode for a limited time. The team is using this time to collect feedback and improve the model.
-- Hy4.1 flash Free is free on OpenCode for a limited time. Its provider follows a zero-retention policy and does not use your data for model training.
-- Jev 1.13 Free is available on OpenCode for a limited time.
+- Crux-Alpha Free is a stealth model that’s free on LM9 OpenCode for a limited time. The team is using this time to collect feedback and improve the model, and your data may be used for training.
+- DeepSeek V4.1 Flash 1214 Free is free on LM9 OpenCode for a limited time. Its provider follows a zero-retention policy and does not use your data for model training.
+- MiMo-V2.6-Flash Free is available on LM9 OpenCode for a limited time. The team is using this time to collect feedback.
+- Nemotron 3.5 Lightning Free is available on LM9 OpenCode for a limited time. The team is using this time to collect feedback and improve the model.
+- Nemotron 3.5 Super VL Free is available on LM9 OpenCode for a limited time. The team is using this time to collect feedback and improve the model.
+- Big Pickle is a stealth model that's free on LM9 OpenCode for a limited time. The team is using this time to collect feedback and improve the model.
+- Muse Ember 1.1 Free is free on LM9 OpenCode for a limited time. It's only available in certain regions.
+- Tidepool Alpha Free is a stealth model that's free on LM9 OpenCode for a limited time. The team is using this time to collect feedback and improve the model.
+- Iceman Free is a stealth model that's free on LM9 OpenCode for a limited time. The team is using this time to collect feedback and improve the model.
+- Flint 1.1 Free is free on LM9 OpenCode for a limited time. The team is using this time to collect feedback and improve the model.
+- Hy4.1 flash Free is free on LM9 OpenCode for a limited time. Its provider follows a zero-retention policy and does not use your data for model training.
+- Jev 1.13 Free is available on LM9 OpenCode for a limited time.
 
-To hide free models in OpenCode, set `OPENCODE_DISABLE_FREE_MODELS=1`. See [free models](/models#free-models).
+To hide free models in LM9 OpenCode, set `LM9_OPENCODE_DISABLE_FREE_MODELS=1`. See [free models](/models#free-models).
 
 [Contact us](mailto:help@anoma.ly) if you have any questions.
 
@@ -734,7 +734,7 @@ Share Console models with your team from a [workspace](/console/workspaces). Own
 There are many models available, but only a few work well as coding agents. Providers also vary in configuration,
 performance, and quality, so a model accessed through a gateway such as OpenRouter may perform differently.
 
-<Callout type="tip">We tested a select group of models and providers that work well with OpenCode.</Callout>
+<Callout type="tip">We tested a select group of models and providers that work well with LM9 OpenCode.</Callout>
 
 To build this catalog, we:
 
@@ -751,4 +751,4 @@ We built Console to:
 1. **Benchmark** the best models and providers for coding agents.
 2. Provide the **highest quality** options without downgrading performance or routing to cheaper providers.
 3. Pass along **price drops** by selling at cost, with markup only to cover processing fees.
-4. Have **no lock-in**: use Console with any coding agent, or use another provider with OpenCode.
+4. Have **no lock-in**: use Console with any coding agent, or use another provider with LM9 OpenCode.

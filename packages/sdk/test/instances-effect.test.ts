@@ -1,19 +1,19 @@
 import { expect } from "bun:test"
 import path from "path"
-import { ChatCompletions } from "@opencode/ai/apis"
+import { ChatCompletions } from "@lm9opencode/ai/apis"
 import { TestAI, TestLLM } from "../../ai/test/lib/testing"
-import { aiClient } from "@opencode/core/effect/app-node-platform"
-import { makeMemoryDriver } from "@opencode/core/environment/index"
-import { SessionRunnerModel } from "@opencode/core/session/runner/model"
-import { SharedCache } from "@opencode/core/shared-cache"
-import { WorkspaceDriver } from "@opencode/core/workspace/driver"
+import { aiClient } from "@lm9opencode/core/effect/app-node-platform"
+import { makeMemoryDriver } from "@lm9opencode/core/environment/index"
+import { SessionRunnerModel } from "@lm9opencode/core/session/runner/model"
+import { SharedCache } from "@lm9opencode/core/shared-cache"
+import { WorkspaceDriver } from "@lm9opencode/core/workspace/driver"
 import { EffectSdk } from "../src/internal/effect"
 import { EmbeddedHost } from "../src/internal/host"
-import { Plugin } from "@opencode/plugin/effect"
+import { Plugin } from "@lm9opencode/plugin/effect"
 import { Context, Deferred, Effect, Exit, Layer, Schema, Scope } from "effect"
 import { tmpdirScoped } from "../../core/test/fixture/tmpdir"
 import { testEffect } from "../../core/test/lib/effect"
-import { AbsolutePath, Agent, Location, OpenCode } from "../src/effect"
+import { AbsolutePath, Agent, Location, LM9OpenCode } from "../src/effect"
 import { languageModel } from "../../ai/test/lib/model"
 
 const it = testEffect(Layer.empty)
@@ -45,7 +45,7 @@ it.live(
       const configured: string[] = []
       const closed: number[] = []
       const executed: number[] = []
-      const options: OpenCode.CreateOptions = {
+      const options: LM9OpenCode.CreateOptions = {
         database: { path: path.join(directory.path, "sessions.db") },
         app: { name: "instance-test", version: "1.2.3" },
         events: { persist: true },
@@ -259,7 +259,7 @@ it.live(
       const hostScope = yield* Scope.fork(yield* Effect.scope)
       const attempts: string[] = []
       const released: string[] = []
-      const layer = OpenCode.layer({
+      const layer = LM9OpenCode.layer({
         config: { directory: directory.path, project: false, content: "{}" },
         models: { fetch: false },
         fs: { filewatcher: false },
@@ -288,7 +288,7 @@ it.live(
             }),
         },
       }).pipe(Layer.provide(Layer.succeed(Personas, { of: (threadID) => Effect.succeed(`persona-for-${threadID}`) })))
-      const opencode = Context.get(yield* Layer.build(layer).pipe(Scope.provide(hostScope)), OpenCode.Service)
+      const opencode = Context.get(yield* Layer.build(layer).pipe(Scope.provide(hostScope)), LM9OpenCode.Service)
       const session = yield* opencode.sessions.create({
         title: "Service-configured fixture",
         location: Location.Ref.make({ directory: AbsolutePath.make(directory.path) }),

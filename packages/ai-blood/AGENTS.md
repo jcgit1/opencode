@@ -1,10 +1,10 @@
 # AI Blood Package Guide
 
-`packages/ai-blood` is the pure Sans-I/O Blood port of `@opencode/ai` (`namespace ai`), paired with the optional `ai_http` adapter (`http_adapter/`), the `ai_replay` cassette oracle (`replay/`), and `ai_bench` (`bench/`). See `packages/ai/AGENTS.md` and `packages/ai-rs/AGENTS.md` for the TypeScript and Rust sides, and `INTERFACE.md` for the public contract.
+`packages/ai-blood` is the pure Sans-I/O Blood port of `@lm9opencode/ai` (`namespace ai`), paired with the optional `ai_http` adapter (`http_adapter/`), the `ai_replay` cassette oracle (`replay/`), and `ai_bench` (`bench/`). See `packages/ai/AGENTS.md` and `packages/ai-rs/AGENTS.md` for the TypeScript and Rust sides, and `INTERFACE.md` for the public contract.
 
 ## Sync with `packages/ai` and `packages/ai-rs`
 
-- **Same wire behavior and cassettes.** Keep `packages/ai-blood` aligned with `@opencode/ai` (`packages/ai`) and `opencode-ai` (`packages/ai-rs`) on wire formats, defaults, error classification, providers, and catalog parsing. When a shared change is large, open a linked follow-up PR rather than letting parity drift silently.
+- **Same wire behavior and cassettes.** Keep `packages/ai-blood` aligned with `@lm9opencode/ai` (`packages/ai`) and `lm9-opencode-ai` (`packages/ai-rs`) on wire formats, defaults, error classification, providers, and catalog parsing. When a shared change is large, open a linked follow-up PR rather than letting parity drift silently.
 - **Single cassette store.** Cassettes live only in `packages/ai/test/fixtures/recordings/`. Replay them directly in place via `BLOOD_AI_RECORDINGS_DIR=../ai/test/fixtures/recordings` or `--recordings-dir ../ai/test/fixtures/recordings`; never copy, edit, or re-record a cassette for one side only.
 - **Catalogs and oracle manifests.** Provider catalogs are read and validated directly from `packages/ai/src/providers/catalog/*.json` via `ai_replay --check-catalog` (never committed under `packages/ai-blood/catalog/`, and no pinned catalog hash manifest so automated catalog refreshes stay JSON-only). Only `oracle/recordings.sha256` and `oracle/index.jsonl` are committed; refresh them with `tools/index_recordings.py` when recordings change.
 - **Never loosen parity checks.** If a cassette or conformance check fails in Blood, fix the Blood code rather than weakening `tools/diff_cassettes.ts`, `tools/check_noncore_parity.py`, or `tools/check_provider_parity.py`.

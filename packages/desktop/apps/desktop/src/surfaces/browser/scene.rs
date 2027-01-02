@@ -16,12 +16,12 @@ fn scene(s: &mut App) {
     s.composer.focused = true;
 }
 
-/// `--scene browser-note-cards` (`opencode#67505`): exercises browser element notes in both the
+/// `--scene browser-note-cards` (`lm9-opencode#67505`): exercises browser element notes in both the
 /// composer cards (with comment -> selector subtitle; without comment -> selector title over
 /// "Browser annotation") and a sent user bubble inline reference (selector only, no repeated
 /// "Browser annotation").
 fn browser_note_cards(s: &mut App) {
-    use opencode_kit::model::{Assistant, Message, NoteComment, Part, PromptComment};
+    use lm9_opencode_kit::model::{Assistant, Message, NoteComment, Part, PromptComment};
     crate::scenes::open_settled(s);
     let commented = NoteComment {
         origin: "browser".into(),
@@ -52,7 +52,7 @@ fn browser_note_cards(s: &mut App) {
     q.push(bare);
     if let crate::Route::Session { id: sid, .. } = (*s.route).clone() {
         let msg_id = "msg_zzzzbrowsernotes0001".to_owned();
-        opencode_kit::model::set_user_comments(&msg_id, vec![PromptComment::Note(commented)]);
+        lm9_opencode_kit::model::set_user_comments(&msg_id, vec![PromptComment::Note(commented)]);
         if let Some(t) = s.transcripts.get_mut(&sid) {
             t.messages.push(Message::User { id: msg_id, text: "Check the button alignment".into() });
             // Pair the prompt with a completed reply so fixture mode stays settled (no Working sheen).
@@ -66,10 +66,10 @@ fn browser_note_cards(s: &mut App) {
     }
 }
 
-// Fixture scene reads `OPENCODE_FOCUS_*` env vars during dev/snap runs only.
+// Fixture scene reads `LM9_OPENCODE_FOCUS_*` env vars during dev/snap runs only.
 #[allow(clippy::disallowed_methods)]
 fn browser_focus(s: &mut App) {
-    use opencode_kit::model::{Assistant, Message, Part, ToolPart, ToolPayload, ToolStatus};
+    use lm9_opencode_kit::model::{Assistant, Message, Part, ToolPart, ToolPayload, ToolStatus};
     use crate::shell::focus_mode::{OverlayPhase, ReelCue, ReelTone};
     scene(s);
     if let crate::Route::Session { id: sid, .. } = (*s.route).clone() {
@@ -105,11 +105,11 @@ fn browser_focus(s: &mut App) {
         }
         s.running.insert(sid);
     }
-    let phase = match std::env::var("OPENCODE_FOCUS_PHASE").ok().as_deref() {
+    let phase = match std::env::var("LM9_OPENCODE_FOCUS_PHASE").ok().as_deref() {
         Some("expanded") => OverlayPhase::Expanded,
         _ => OverlayPhase::Reel,
     };
-    let cue = match std::env::var("OPENCODE_FOCUS_CUE").ok().as_deref() {
+    let cue = match std::env::var("LM9_OPENCODE_FOCUS_CUE").ok().as_deref() {
         Some("none") => None,
         Some("tool") => Some(ReelCue {
             tone: ReelTone::Active,

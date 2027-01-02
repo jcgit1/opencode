@@ -1,6 +1,6 @@
-//! The jump list tasks OpenCode Desktop (Electron) registered on Windows: each starts the app with
+//! The jump list tasks LM9 OpenCode Desktop (Electron) registered on Windows: each starts the app with
 //! a flag instead of a link (`--opencode-task=new-window`, `--opencode-task=new-session`;
-//! `packages/desktop/src/main/native/jump-list.ts`, `opencode#65327`). Windows keeps that list
+//! `packages/desktop/src/main/native/jump-list.ts`, `lm9-opencode#65327`). Windows keeps that list
 //! after Rune replaces the app, until Rune's own list goes out (`jump_list`), so a click on one
 //! in between does what the link of the same name does (`parse::jump`).
 

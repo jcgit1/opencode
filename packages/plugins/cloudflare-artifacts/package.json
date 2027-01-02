@@ -1,8 +1,8 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@opencode/plugin-cloudflare-artifacts",
+  "name": "@lm9opencode/plugin-cloudflare-artifacts",
   "version": "2.7.0",
-  "description": "Publish OpenCode artifacts to Cloudflare Workers, with D1, KV, R2 and Cron Triggers",
+  "description": "Publish LM9 OpenCode artifacts to Cloudflare Workers, with D1, KV, R2 and Cron Triggers",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -27,11 +27,11 @@
     "typecheck:tsc": "tsc --noEmit"
   },
   "peerDependencies": {
-    "@opencode/plugin": "^2.0.27 || ^0.0.0-dev"
+    "@lm9opencode/plugin": "^2.0.27 || ^0.0.0-dev"
   },
   "devDependencies": {
-    "@opencode/core": "workspace:*",
-    "@opencode/plugin": "workspace:*",
+    "@lm9opencode/core": "workspace:*",
+    "@lm9opencode/plugin": "workspace:*",
     "@tsconfig/bun": "1.0.9",
     "@types/bun": "1.4.3",
     "@typescript/native": "npm:typescript@7.1.0-beta",

@@ -13,11 +13,11 @@ use std::sync::Arc;
 #[cfg(not(target_arch = "wasm32"))]
 use std::time::SystemTime;
 
-use opencode_feature_settings::{HardwareGpu, Settings};
+use lm9_opencode_feature_settings::{HardwareGpu, Settings};
 #[cfg(feature = "knobs")]
-use opencode_feature_settings::preferences::{PreferenceRow, SwitchWrite};
-use opencode_kit::model::Transcript;
-use opencode_ui::popup::Menu;
+use lm9_opencode_feature_settings::preferences::{PreferenceRow, SwitchWrite};
+use lm9_opencode_kit::model::Transcript;
+use lm9_opencode_ui::popup::Menu;
 #[cfg(not(target_arch = "wasm32"))]
 use rune::Waker;
 use rune::{Direction, Tx};

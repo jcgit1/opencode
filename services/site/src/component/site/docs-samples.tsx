@@ -27,15 +27,15 @@ export function DocsSamples(props: {
     <>
       <props.Section id="typography">
         <props.Sample variant="typography">
-          <h1>Heading 1 · Configure OpenCode</h1>
+          <h1>Heading 1 · Configure LM9 OpenCode</h1>
           <h2>Heading 2 · Providers</h2>
           <h3>Heading 3 · Local models</h3>
           <h4>Heading 4 · Ollama</h4>
           <h5>Heading 5 · Context limits</h5>
           <h6>Heading 6 · Notes</h6>
-          <p data-slot="lead">Lead · OpenCode is an open source coding agent for the terminal, desktop and web.</p>
+          <p data-slot="lead">Lead · LM9 OpenCode is an open source coding agent for the terminal, desktop and web.</p>
           <p>
-            Body · Run <code>opencode</code> in a project to open the terminal interface. See{" "}
+            Body · Run <code>lm9-opencode</code> in a project to open the terminal interface. See{" "}
             <a href="#config">Config</a> for every option, or read the{" "}
             <a href="https://github.com/anomalyco/opencode" target="_blank">
               source on GitHub
@@ -43,7 +43,7 @@ export function DocsSamples(props: {
             .
           </p>
           <p>
-            <small>Small · Requires OpenCode 2.0 or later.</small> The <abbr title="Agent Client Protocol">ACP</abbr>{" "}
+            <small>Small · Requires LM9 OpenCode 2.0 or later.</small> The <abbr title="Agent Client Protocol">ACP</abbr>{" "}
             server speaks JSON-RPC.
           </p>
         </props.Sample>
@@ -55,7 +55,7 @@ export function DocsSamples(props: {
         </props.Sample>
         <props.Sample variant="inlineCode">
           <p>
-            Set <code>model</code> in <code>opencode.jsonc</code>, then run <code>opencode run "fix the tests"</code>.
+            Set <code>model</code> in <code>opencode.jsonc</code>, then run <code>lm9-opencode run "fix the tests"</code>.
           </p>
         </props.Sample>
       </props.Section>
@@ -78,7 +78,7 @@ export function DocsSamples(props: {
             <li>Sessions are saved, so you can come back to them.</li>
           </ul>
           <ol>
-            <li>Install OpenCode.</li>
+            <li>Install LM9 OpenCode.</li>
             <li>
               Connect a provider with <code>/connect</code>.
             </li>
@@ -107,7 +107,7 @@ export function DocsSamples(props: {
         <props.Sample variant="blockquote">
           <blockquote>
             <p>
-              Homebrew's own <code>brew install opencode</code> formula also installs OpenCode 2. Each release publishes
+              Homebrew's own <code>brew install lm9-opencode</code> formula also installs LM9 OpenCode 2. Each release publishes
               first to the <code>anomalyco/tap/opencode-v2</code> formula.
             </p>
           </blockquote>
@@ -124,7 +124,7 @@ export function DocsSamples(props: {
                   "tip",
                   "Tip",
                   <>
-                    Run <code>opencode auth login</code> to store a provider key once for every project.
+                    Run <code>lm9-opencode auth login</code> to store a provider key once for every project.
                   </>,
                 ],
                 ["caution", "Warning", "Plugins run with your permissions. Install only plugins you trust."],
@@ -147,13 +147,13 @@ export function DocsSamples(props: {
                 variant="terminal"
                 kind="terminal"
                 label="Terminal"
-                copy="$ OPENCODE_DISABLE_PROJECT_CONFIG=1 opencode"
+                copy="$ OPENCODE_DISABLE_PROJECT_CONFIG=1 lm9-opencode"
               >
                 <pre data-component="code-block">
                   <code>
                     <span data-token="prompt">$ </span>
                     <span data-token="flag">OPENCODE_DISABLE_PROJECT_CONFIG=1</span>{" "}
-                    <span data-token="command">opencode</span>
+                    <span data-token="command">lm9-opencode</span>
                   </code>
                 </pre>
               </CodeFrame>
@@ -281,12 +281,12 @@ export function DocsSamples(props: {
             variant="terminal"
             kind="terminal"
             label="Terminal"
-            copy={`$ opencode run --model opencode/claude-opus-5-5 "Explain the session runner and list every place that schedules a wake, with file paths"`}
+            copy={`$ lm9-opencode run --model opencode/claude-opus-5-5 "Explain the session runner and list every place that schedules a wake, with file paths"`}
           >
             <pre data-component="code-block">
               <code>
                 <span data-token="prompt">$ </span>
-                <span data-token="command">opencode</span> <span data-token="plain">run</span>{" "}
+                <span data-token="command">lm9-opencode</span> <span data-token="plain">run</span>{" "}
                 <span data-token="flag">--model</span> <span data-token="string">opencode/claude-opus-5-5</span>{" "}
                 <span data-token="string">
                   "Explain the session runner and list every place that schedules a wake, with file paths"
@@ -413,13 +413,13 @@ export function DocsSamples(props: {
             </li>
             <li>
               <p>
-                <strong>Restart OpenCode.</strong> Plugins load on start.
+                <strong>Restart LM9 OpenCode.</strong> Plugins load on start.
               </p>
-              <CodeFrame variant="terminal" kind="terminal" label="Terminal" copy="$ opencode service restart">
+              <CodeFrame variant="terminal" kind="terminal" label="Terminal" copy="$ lm9-opencode service restart">
                 <pre data-component="code-block">
                   <code>
                     <span data-token="prompt">$ </span>
-                    <span data-token="command">opencode</span> service restart
+                    <span data-token="command">lm9-opencode</span> service restart
                   </code>
                 </pre>
               </CodeFrame>
@@ -434,8 +434,8 @@ export function DocsSamples(props: {
             <For
               each={[
                 ["Plugins", "Hook into sessions, tools and events."],
-                ["Client", "Talk to a running OpenCode server from JavaScript."],
-                ["SDK", "Embed OpenCode in your own app."],
+                ["Client", "Talk to a running LM9 OpenCode server from JavaScript."],
+                ["SDK", "Embed LM9 OpenCode in your own app."],
               ]}
             >
               {([title, body]) => (
@@ -528,7 +528,7 @@ export function DocsSamples(props: {
       <props.Section id="details">
         <props.Sample variant="details">
           <details>
-            <summary>Why does OpenCode ask before running commands?</summary>
+            <summary>Why does LM9 OpenCode ask before running commands?</summary>
             <p>
               The default <code>bash</code> permission is <code>ask</code>, so nothing runs without your approval.
             </p>
@@ -543,8 +543,8 @@ export function DocsSamples(props: {
       <props.Section id="media">
         <props.Sample variant="media" label="image and video">
           <figure>
-            <img src={ogImage("/docs").src} alt="The OpenCode docs" width="1200" height="630" />
-            <figcaption>The OpenCode terminal interface.</figcaption>
+            <img src={ogImage("/docs").src} alt="The LM9 OpenCode docs" width="1200" height="630" />
+            <figcaption>The LM9 OpenCode terminal interface.</figcaption>
           </figure>
           <figure>
             <video controls muted playsinline preload="none" poster={ogImage("/docs").src} width="1200" height="630" />
@@ -581,12 +581,12 @@ export function DocsSamples(props: {
       <props.Section id="cli">
         <props.Sample variant="cli">
           <div data-component="cli-command">
-            <CodeFrame variant="cli" kind="usage" label="Usage" copy="opencode run [message..]">
+            <CodeFrame variant="cli" kind="usage" label="Usage" copy="lm9-opencode run [message..]">
               <pre>
-                <code>opencode run [message..]</code>
+                <code>lm9-opencode run [message..]</code>
               </pre>
             </CodeFrame>
-            <p>Run OpenCode with a message, without the terminal interface.</p>
+            <p>Run LM9 OpenCode with a message, without the terminal interface.</p>
             <table>
               <thead>
                 <tr>
@@ -741,7 +741,7 @@ export const docsSampleSections = [
 ] as const satisfies readonly { id: string; title: string; source: string; components: readonly DocsVariantKey[] }[]
 
 const countLines = [
-  'import { tool } from "@opencode-ai/plugin"',
+  'import { tool } from "@lm9-opencode-ai/plugin"',
   "",
   "export default tool({",
   '  description: "Count lines in a file",',

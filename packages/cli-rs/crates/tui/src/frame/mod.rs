@@ -8,11 +8,11 @@ pub mod slide;
 
 use std::sync::OnceLock;
 
-use opencode_local::cli_config::{Sidebar, TabsLayout};
-use opencode_local::serial::Serial;
-use opencode_local::storage::Storage;
-use opencode_plugin::{SlotInput, SlotMount, slot};
-use opencode_tui_ui::toast::{ToastOptions, Variant};
+use lm9_opencode_local::cli_config::{Sidebar, TabsLayout};
+use lm9_opencode_local::serial::Serial;
+use lm9_opencode_local::storage::Storage;
+use lm9_opencode_plugin::{SlotInput, SlotMount, slot};
+use lm9_opencode_tui_ui::toast::{ToastOptions, Variant};
 
 use crate::panel::{Host, Presentation};
 use crate::prelude::*;
@@ -56,7 +56,7 @@ pub struct Frame {
     /// The context ring's images in the terminal.
     pub(crate) ring: ring::Images,
     /// Shared Living 3×3 sprite atlas and lockstep ticker.
-    pub(crate) activity: Rc<opencode_tui_ui::motion::ActivitySprites>,
+    pub(crate) activity: Rc<lm9_opencode_tui_ui::motion::ActivitySprites>,
 }
 
 impl Frame {
@@ -121,7 +121,7 @@ impl Frame {
             markers: Cell::new(false),
             rail_command: RefCell::default(),
             ring: ring::Images::default(),
-            activity: Rc::new(opencode_tui_ui::motion::ActivitySprites::new(app)),
+            activity: Rc::new(lm9_opencode_tui_ui::motion::ActivitySprites::new(app)),
         }
     }
 
@@ -268,7 +268,7 @@ pub fn mount_app(tui: &Tui, remount: bool) {
     let slot = crate::plugins::host::slot(tui, &holder, slot::APP, &SlotInput::default());
     tui.frame.column.add(&holder);
     *tui.frame.app.borrow_mut() = Some((holder, Rc::new(slot)));
-    sync_app(tui, &opencode_store::Changes::everything(&tui.data));
+    sync_app(tui, &lm9_opencode_store::Changes::everything(&tui.data));
 }
 
 /// Restyles the `app` slot's claims in place, or mounts the slot again when one cannot.
@@ -279,7 +279,7 @@ pub fn restyle_app(tui: &Tui) {
     }
 }
 
-pub fn sync_app(tui: &Tui, changes: &opencode_store::Changes) {
+pub fn sync_app(tui: &Tui, changes: &lm9_opencode_store::Changes) {
     // A claim's handler may remount the slot while it syncs.
     let slot = tui.frame.app.borrow().as_ref().map(|(_, slot)| slot.clone());
     if let Some(slot) = slot {

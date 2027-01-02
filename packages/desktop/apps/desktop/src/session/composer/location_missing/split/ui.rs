@@ -6,10 +6,10 @@
 
 use std::cell::Cell;
 
-use opencode_i18n::t;
-use opencode_ui::palette::{Elevate, Pal, kit};
-use opencode_ui::style::{COMPOSER_RADIUS, composer_fill, dock_w};
-use opencode_ui::widgets::{
+use lm9_opencode_i18n::t;
+use lm9_opencode_ui::palette::{Elevate, Pal, kit};
+use lm9_opencode_ui::style::{COMPOSER_RADIUS, composer_fill, dock_w};
+use lm9_opencode_ui::widgets::{
     BODY, BODY_MED, DialogKind, DialogSize, Fit, button, dialog_card, dialog_window, sized_modal,
 };
 use rune::lazy::{LazyError, LazyState, LazyView};

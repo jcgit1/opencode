@@ -1,8 +1,8 @@
 export * as ClaudeInstructions from "./instructions.js"
 
-import type { SystemPart } from "@opencode/ai/effect"
-import type { Context } from "@opencode/plugin/effect/plugin"
-import { Provider } from "@opencode/schema/provider"
+import type { SystemPart } from "@lm9opencode/ai/effect"
+import type { Context } from "@lm9opencode/plugin/effect/plugin"
+import { Provider } from "@lm9opencode/schema/provider"
 import { Effect, Option, Schema } from "effect"
 import { ClaudeSystemPrompt } from "./language-model/system-prompt.js"
 

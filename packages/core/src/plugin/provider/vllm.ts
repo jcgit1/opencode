@@ -14,7 +14,7 @@ const RemoteModel = Schema.Struct({
 const Response = Schema.Struct({ data: Schema.Array(RemoteModel) })
 
 export const make = createLocalProviderPlugin({
-  id: "opencode.provider.vllm",
+  id: "lm9-opencode.provider.vllm",
   providerID,
   name: "vLLM",
   origin: "http://127.0.0.1:8000",

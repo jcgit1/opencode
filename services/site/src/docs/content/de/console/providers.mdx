@@ -1,6 +1,6 @@
 ---
 title: "Console-Anbieter"
-description: "Verbinde deine eigenen Anbieterkonten mit einem Workspace in OpenCode Console und lege fest, welche Modelle Mitglieder nutzen dürfen."
+description: "Verbinde deine eigenen Anbieterkonten mit einem Workspace in LM9 OpenCode Console und lege fest, welche Modelle Mitglieder nutzen dürfen."
 ---
 
 Verbinde Anbieterkonten, für die du bereits zahlst, etwa Anthropic, OpenAI oder AWS Bedrock, und teile ihre Modelle
@@ -9,7 +9,7 @@ Mitglieder die Modelle nutzen, ohne je den Anbieterschlüssel zu sehen. Dasselbe
 die [Providers-API](/console/api/providers) zur Verfügung.
 
 Owner und Admins verwalten die Anbieter im Tab **Providers**. Mitglieder können die aktivierten Modelle in
-OpenCode nutzen, nachdem sie `/connect` ausgeführt haben.
+LM9 OpenCode nutzen, nachdem sie `/connect` ausgeführt haben.
 
 ## Anbieter verbinden
 
@@ -85,7 +85,7 @@ Prompts mit mehr als 200.000 Tokens.
 Klicke auf **Add Model**, um ein Modell hinzuzufügen, das der Katalog nicht enthält, mit **Display name** und
 **Model ID**. Nutze **⋯ › Duplicate...** bei einem bestehenden Modell, um von dessen Einstellungen zu starten.
 
-## OpenCode-Modelle
+## LM9 OpenCode-Modelle
 
 Der Tab **Models** verwaltet die [Modelle](/console/models), die die Console bereitstellt und die aus dem Guthaben des
 Workspace bezahlt werden. Er funktioniert wie eine Anbieterseite:
@@ -96,7 +96,7 @@ Workspace bezahlt werden. Er funktioniert wie eine Anbieterseite:
 
 Deaktiviere den gesamten Anbieter über **⋯ › Disable**, um nur deine eigenen Anbieter zu nutzen.
 
-## In OpenCode nutzen
+## In LM9 OpenCode nutzen
 
 Mitglieder führen `/connect` aus und wählen den Workspace. Jeder aktivierte Anbieter erscheint als Workspace-Name
 gefolgt vom Anbieternamen, und `/models` listet seine aktivierten Modelle auf.
@@ -105,7 +105,7 @@ gefolgt vom Anbieternamen, und `/models` listet seine aktivierten Modelle auf.
 Acme Inc. / Anthropic
 ```
 
-Aktiviere **Managed providers only** unter **Settings › General**, um OpenCode für alle auf die Anbieter des Workspace
+Aktiviere **Managed providers only** unter **Settings › General**, um LM9 OpenCode für alle auf die Anbieter des Workspace
 zu beschränken.
 
 ## Identität senden
@@ -133,7 +133,7 @@ Der Header ist ein JWT, das die Console für jede Anfrage signiert.
 | Feld         | Wert                                             |
 | ------------ | ------------------------------------------------ |
 | `alg`        | `ES256`                                          |
-| `typ`        | `opencode-actor+jwt`                             |
+| `typ`        | `lm9-opencode-actor+jwt`                             |
 | `iss`        | `https://opencode.ai/inference`                  |
 | `aud` | Die Basis-URL des Anbieters ohne abschließende Schrägstriche |
 | `iat`, `exp` | `exp` liegt 120 Sekunden nach `iat`              |
@@ -182,7 +182,7 @@ export async function sender(request: Request) {
     issuer: "https://opencode.ai/inference",
     audience: "https://llm.example.com/v1",
     algorithms: ["ES256"],
-    typ: "opencode-actor+jwt",
+    typ: "lm9-opencode-actor+jwt",
     maxTokenAge: "120s",
     clockTolerance: "5s",
   })
@@ -213,5 +213,5 @@ Der Anbieter stellt dir die Tokens in Rechnung. Die Console zieht dafür nichts 
 trotzdem jede Anfrage und deren Kosten anhand der Modellpreise, damit sie in Nutzungsberichten und
 [Budgets](/console/budgets) berücksichtigt werden.
 
-Um einen Anbieter aus deinen eigenen Tools statt aus OpenCode aufzurufen, nutze die
+Um einen Anbieter aus deinen eigenen Tools statt aus LM9 OpenCode aufzurufen, nutze die
 [Providers-API](/console/api/providers).

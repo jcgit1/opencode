@@ -1,6 +1,6 @@
 //! Scroll commands, history loading, and the jump-to-latest hint.
 
-use opencode_local::cli_config::{Grouping, Info, SubmitScroll, Verbosity, Visibility};
+use lm9_opencode_local::cli_config::{Grouping, Info, SubmitScroll, Verbosity, Visibility};
 use opentui::input::MouseEventKind;
 
 use super::grouping::DEFAULT_VERBOSITY;
@@ -265,8 +265,8 @@ impl Inner {
     /// it asks for, also at an edge: `session.first`'s jump and message navigation end, the window reveals rows or
     /// follows, the hint and the tab's anchor follow, and the plugins told about the transcript hear of the move.
     /// `Edge::Bottom` is the tail, as "Jump to latest" goes.
-    fn plugin_scroll(&self, verb: &opencode_plugin::abi::v2::Scroll) {
-        use opencode_plugin::abi::v2::{Edge, Scroll};
+    fn plugin_scroll(&self, verb: &lm9_opencode_plugin::abi::v2::Scroll) {
+        use lm9_opencode_plugin::abi::v2::{Edge, Scroll};
         let Some(tui) = self.tui.upgrade() else { return };
         self.transcript.clear_resize_pin();
         let scroll = self.transcript.scroll();
@@ -286,7 +286,7 @@ impl Inner {
             }
             Scroll::Edge { edge: Edge::Bottom } => {
                 self.to_bottom(&tui);
-                opencode_plugin::behave::transcript_moved(&tui.app);
+                lm9_opencode_plugin::behave::transcript_moved(&tui.app);
                 return;
             }
             _ => return,
@@ -296,7 +296,7 @@ impl Inner {
             self.transcript.follow(&tui, !up);
         }
         self.update_away();
-        opencode_plugin::behave::transcript_moved(&tui.app);
+        lm9_opencode_plugin::behave::transcript_moved(&tui.app);
     }
 
     /// "Jump to latest" and the scrollbar in the theme.
@@ -315,7 +315,7 @@ impl Inner {
         scroll.scrollbars(scrollbar);
         self.paint();
         self.transcript.pad_for_scrollbar(u16::from(scrollbar));
-        opencode_tui_ui::scroll::apply(scroll, crate::dialogs::scroll_config(info));
+        lm9_opencode_tui_ui::scroll::apply(scroll, crate::dialogs::scroll_config(info));
     }
 
     /// Register scroll commands with their focus and mode restrictions.
@@ -362,7 +362,7 @@ impl Inner {
             ),
             command(
                 "session.verbosity.cycle",
-                &format!("Verbosity: {}", opencode_tui_ui::locale::titlecase(verbosity.as_str())),
+                &format!("Verbosity: {}", lm9_opencode_tui_ui::locale::titlecase(verbosity.as_str())),
                 |_, tui| {
                     let current =
                         tui.settings.info().session.and_then(|session| session.verbosity).unwrap_or(DEFAULT_VERBOSITY);
@@ -563,7 +563,7 @@ impl Inner {
     }
 
     /// Mounts the rows below the window, or past the loaded ones reads the next newer page while the window stops short
-    /// of the tail and holds fewer than [`opencode_store::MAX_MESSAGES`]. `then` runs once what came is laid out, with
+    /// of the tail and holds fewer than [`lm9_opencode_store::MAX_MESSAGES`]. `then` runs once what came is laid out, with
     /// whether anything did (a page that fails or does not publish does not). Returns false when nothing is below.
     pub(super) fn below(&self, tui: &Tui, then: impl FnOnce(&Inner, &Tui, bool) + 'static) -> bool {
         let laid = bind!(self.this, |inner, tui: &Tui, more: bool| {
@@ -581,7 +581,7 @@ impl Inner {
             return true;
         }
         let room = self.transcript.session().is_some_and(|session| {
-            tui.data.read(|state| state.messages(&session).len() < opencode_store::MAX_MESSAGES)
+            tui.data.read(|state| state.messages(&session).len() < lm9_opencode_store::MAX_MESSAGES)
         });
         room && self.transcript.load_newer(tui, laid)
     }
@@ -598,7 +598,7 @@ impl Inner {
         if let Some(session) = self.transcript.session() {
             tui.app.spawn(
                 tui.data.message_latest(&session),
-                bind!(self.this, |inner, _, result: Result<(), opencode_store::Error>| {
+                bind!(self.this, |inner, _, result: Result<(), lm9_opencode_store::Error>| {
                     if let (Err(error), Some(tui)) = (result, inner.tui.upgrade()) {
                         tui.toasts.error(error.tui_message());
                     }
@@ -729,14 +729,14 @@ impl Inner {
             // Only the footer reads it, and only while there is work to count; a fade it began draws itself on.
             if quiet
                 && tui.data.read(|state| {
-                    state.status(&session) == opencode_store::SessionStatus::Running
+                    state.status(&session) == lm9_opencode_store::SessionStatus::Running
                         || crate::subagents::Busy::read(state, &session).any()
                 })
             {
                 let prompt = self.prompt.borrow().clone();
                 let chrome = self.chrome.borrow().clone();
                 tui.app.defer(bind!(tui, |tui, _| {
-                    let changed = opencode_plugin::abi::Changed { local: true, ..Default::default() };
+                    let changed = lm9_opencode_plugin::abi::Changed { local: true, ..Default::default() };
                     if let Some(prompt) = prompt.upgrade() {
                         prompt.tell_footer(&tui, &changed);
                     }

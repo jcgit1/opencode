@@ -3,7 +3,7 @@ title: "Go"
 description: "Niezawodny dostęp do otwartych modeli kodujących w trzech planach — dla jednej osoby lub całego zespołu."
 ---
 
-OpenCode Go daje niezawodny dostęp do popularnych otwartych modeli kodujących w trzech planach:
+LM9 OpenCode Go daje niezawodny dostęp do popularnych otwartych modeli kodujących w trzech planach:
 
 | Plan         | Cena                           | Użycie w cenie                                                                             |
 | ------------ | ------------------------------ | ------------------------------------------------------------------------------------------ |
@@ -14,14 +14,14 @@ OpenCode Go daje niezawodny dostęp do popularnych otwartych modeli kodujących 
 Go i Go Plus są też dostępne na okresy 3, 6 i 12 miesięcy, do 10% taniej miesięcznie. Zobacz
 [Cykle rozliczeniowe](#billing-cycles).
 
-Go działa jak każdy inny dostawca w OpenCode. Jest **całkowicie opcjonalny** i nie potrzebujesz go, aby korzystać z OpenCode.
+Go działa jak każdy inny dostawca w LM9 OpenCode. Jest **całkowicie opcjonalny** i nie potrzebujesz go, aby korzystać z LM9 OpenCode.
 
 Usługa powstała głównie z myślą o użytkownikach z różnych krajów i zapewnia stabilny dostęp na całym świecie.
 
 ## Jak to działa
 
 1. Zaloguj się do [OpenCode Console](https://opencode.ai/console), zasubskrybuj Go, Go Plus lub Go Teams i dodaj dane rozliczeniowe.
-2. Uruchom `/connect` w TUI, wybierz **OpenCode** i zaloguj się na swoje konto OpenCode.
+2. Uruchom `/connect` w TUI, wybierz **LM9 OpenCode** i zaloguj się na swoje konto LM9 OpenCode.
 
    ```text
    /connect
@@ -113,19 +113,19 @@ Zobacz [Harnessy](/console/harnesses), aby skonfigurować Go w Claude Code, Code
 
 ### Zweryfikowani klienci
 
-Poza OpenCode następujące klienty zostały zweryfikowane pod kątem poprawnej pracy z OpenCode Go, choć nie gwarantujemy,
+Poza LM9 OpenCode następujące klienty zostały zweryfikowane pod kątem poprawnej pracy z LM9 OpenCode Go, choć nie gwarantujemy,
 że będą działać w przyszłości.
 
 | Klient            | Obsługa sesji                                                                                                                                                                                                                                              |
 | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Hermes**        | Zaktualizuj do **v0.21.6 lub nowszej**, która wysyła nagłówek w głównych i pomocniczych żądaniach OpenCode ([PR #101864](https://github.com/NousResearch/hermes-agent/pull/101864)).                                                                       |
+| **Hermes**        | Zaktualizuj do **v0.21.6 lub nowszej**, która wysyła nagłówek w głównych i pomocniczych żądaniach LM9 OpenCode ([PR #101864](https://github.com/NousResearch/hermes-agent/pull/101864)).                                                                       |
 | **Claude Code**   | Go rozpoznaje jego natywny nagłówek sesji. Niestandardowy wrapper nagłówka nie jest potrzebny.                                                                                                                                                             |
 | **Codex**         | Go rozpoznaje jego natywny nagłówek sesji. Niektóre wersje i konfiguracje proxy nadal go pomijają; zachowuj nagłówek sesji przy przekazywaniu żądań.                                                                                                       |
 | **ZCode**         | Go rozpoznaje jego natywny nagłówek sesji. Nasza [prośba o `x-opencode-session`](https://github.com/zai-org/feedback/issues/492) pozostaje otwarta, ale wysyłanie tego konkretnego nagłówka nie jest już konieczne.                                        |
-| **Pi**            | Bieżące kompilacje wysyłają informacje o sesji dla OpenCode. Zaktualizuj starsze instalacje.                                                                                                                                                               |
+| **Pi**            | Bieżące kompilacje wysyłają informacje o sesji dla LM9 OpenCode. Zaktualizuj starsze instalacje.                                                                                                                                                               |
 | **jcode**         | Zaktualizuj do **v0.81.6 lub nowszej**, która zawiera [poprawkę nagłówka sesji](https://github.com/1jehuang/jcode/issues/1167).                                                                                                                            |
 | **OpenClaw**      | Bieżące kompilacje wysyłają `x-opencode-session` w żądaniach Go. Logowanie w przeglądarce wymaga **2026.11.7 lub nowszej**.                                                                                                                                |
-| **Kilo Code CLI** | Kompilacje zawierające [PR #13752](https://github.com/Kilo-Org/kilocode/pull/13752) przywracają nagłówki sesji OpenCode. Poprawka obejmuje CLI, a nie rozszerzenie VS Code. Zobacz [zgłoszenie #13723](https://github.com/Kilo-Org/kilocode/issues/13723). |
+| **Kilo Code CLI** | Kompilacje zawierające [PR #13752](https://github.com/Kilo-Org/kilocode/pull/13752) przywracają nagłówki sesji LM9 OpenCode. Poprawka obejmuje CLI, a nie rozszerzenie VS Code. Zobacz [zgłoszenie #13723](https://github.com/Kilo-Org/kilocode/issues/13723). |
 | **MiMo Code**     | Zaktualizuj do wersji **v0.1.16 lub nowszej**. Od tej wersji MiMo Code wysyła `x-opencode-session` w żądaniach do Go ([PR #2655](https://github.com/XiaomiMiMo/MiMo-Code/pull/2655)).                                                                      |
 
 ### Znane problematyczne klienty
@@ -204,13 +204,13 @@ Modele Go są też dostępne przez API pod `https://opencode.ai/inference/go`. Z
 z natywnym API, ale każdy model tekstowy działa też przez pozostałe API, które Console tłumaczy. Pełny zestaw opisują
 [bazowe URL-e](/console/harnesses#base-urls).
 
-Te pakiety AI SDK są dla aplikacji wywołujących Go bezpośrednio. Aby używać Go w OpenCode, połącz się przez `/connect`
-i ustaw [model](/models) w formacie `opencode-go/<model-id>`:
+Te pakiety AI SDK są dla aplikacji wywołujących Go bezpośrednio. Aby używać Go w LM9 OpenCode, połącz się przez `/connect`
+i ustaw [model](/models) w formacie `lm9-opencode-go/<model-id>`:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "opencode-go/kimi-k3",
+  "model": "lm9-opencode-go/kimi-k3",
 }
 ```
 
@@ -232,7 +232,7 @@ Go:
 
 ```bash
 curl https://opencode.ai/inference/go/systemone/v1/systemone \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "jev-1.14",
@@ -266,7 +266,7 @@ Modele osadzeń zamieniają tekst na wektory. Wywołuj je w API OpenAI Embedding
 
 ```bash
 curl https://opencode.ai/inference/go/openai/v1/embeddings \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "text-embedding-3-small",
@@ -318,7 +318,7 @@ Odpowiedź ma jeden licznik dla każdego limitu: `rolling` dla limitu 5-godzinne
 wyjaśniającym przyczynę, na przykład gdy obszar roboczy nie ma aktywnej subskrypcji Go.
 
 ```json
-{ "type": "error", "error": { "type": "EntitlementError", "message": "OpenCode Go subscription required." } }
+{ "type": "error", "error": { "type": "EntitlementError", "message": "LM9 OpenCode Go subscription required." } }
 ```
 
 ## Prywatność
@@ -373,7 +373,7 @@ kodowania. Ponieważ wielu dostawców może je obsługiwać konkurencyjnie, są 
 
 Niezawodny dostęp do nich z niskimi opóźnieniami bywa jednak trudny. Dostawcy różnią się jakością i dostępnością.
 
-<Callout type="tip">Przetestowaliśmy wybraną grupę modeli i dostawców, którzy dobrze współpracują z OpenCode.</Callout>
+<Callout type="tip">Przetestowaliśmy wybraną grupę modeli i dostawców, którzy dobrze współpracują z LM9 OpenCode.</Callout>
 
 Aby to rozwiązać, zrobiliśmy kilka rzeczy:
 
@@ -386,9 +386,9 @@ objąć cały zespół.
 
 ## Cele
 
-Stworzyliśmy OpenCode Go, aby:
+Stworzyliśmy LM9 OpenCode Go, aby:
 
 1. Dzięki niedrogiej subskrypcji **udostępnić** programowanie z AI większej liczbie osób.
 2. Zapewnić **niezawodny** dostęp do najlepszych otwartych modeli kodujących.
 3. Dobierać modele na podstawie **testów i benchmarków** z udziałem agentów kodujących.
-4. **Nie przywiązywać Cię do jednego dostawcy** — z OpenCode możesz korzystać także z usług dowolnego innego dostawcy.
+4. **Nie przywiązywać Cię do jednego dostawcy** — z LM9 OpenCode możesz korzystać także z usług dowolnego innego dostawcy.

@@ -3,7 +3,7 @@
 set -u
 OUT=captures/gallery/${1:-shots}
 mkdir -p "$OUT"
-cargo build -p opencode-desktop || exit 1
+cargo build -p lm9-opencode-desktop || exit 1
 TARGET=$(cargo metadata --format-version 1 --no-deps | python3 -c 'import json,sys; print(json.load(sys.stdin)["target_directory"])')
 BIN="$TARGET/debug/opencode-desktop"
 shot() { # name variant at theme

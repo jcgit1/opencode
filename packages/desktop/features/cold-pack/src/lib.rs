@@ -1,5 +1,5 @@
 //! Incremental cooldown cold-chunk transcript packing and transparent near-top unpacking for
-//! OpenCode (Rune), decoupled behind [`host::ColdPackHost`].
+//! LM9 OpenCode (Rune), decoupled behind [`host::ColdPackHost`].
 //!
 //! - [`host`]: object-safe [`host::ColdPackHost`] boundary and pure-data DTOs
 //!   (`ParkedFingerprint`, `Fingerprint`, `ColdPackReadiness`, `PackRefs`, `RoutedSession`,
@@ -17,7 +17,7 @@
 //!   `read_toward_place`, `read_older`, `needs_history_fill`, `load_older`), and policy constants.
 //! - `split` (`wasm32`-only, `#[doc(hidden)]`): safe `OnceLock` function-pointer hook table
 //!   deferring active packing, inspection, and cold-chunk unpack/compression behind
-//!   `#[rune::split("cold_pack")]` (or installed eagerly by `opencode-desktop` on unsplit web).
+//!   `#[rune::split("cold_pack")]` (or installed eagerly by `lm9-opencode-desktop` on unsplit web).
 //!
 //! The desktop host facade and adapter (`cold_pack.rs` and `cold_pack/adapter.rs`) stay in
 //! `apps/desktop/src/session/pages/` to preserve `NATIVE_PACK_GATE` slot ownership,

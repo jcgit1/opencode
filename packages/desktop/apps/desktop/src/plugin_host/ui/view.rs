@@ -1,8 +1,8 @@
 //! Settings › Extensions › Plugins: unified non-bundled GUI plugin rows (with `⋯` menu and
 //! enable switch), plus any custom settings sections registered by running plugins.
 
-use opencode_kit::servers::ServerKey;
-use opencode_ui::virtual_key::with_prefixed_key;
+use lm9_opencode_kit::servers::ServerKey;
+use lm9_opencode_ui::virtual_key::with_prefixed_key;
 use rune::{El, Tx, col, row};
 
 use crate::App;
@@ -195,19 +195,19 @@ fn controls(s: &App, p: &Pal, lp: &Plugin, name: &str) -> El {
     let menu_id = id.clone();
     let menu_name = name.to_owned();
     let menu_anchor = anchor.clone();
-    let more = opencode_ui::popup::dots_menu_button::<App>(
+    let more = lm9_opencode_ui::popup::dots_menu_button::<App>(
         p,
         anchor,
-        format!("{}: {name}", opencode_i18n::t!("common.moreOptions")),
+        format!("{}: {name}", lm9_opencode_i18n::t!("common.moreOptions")),
         20.0,
         open,
         move |app: &mut App, tx: &mut Tx| {
             let mut items = Vec::with_capacity(2);
             if can_reload {
-                items.push(crate::popup::Item::new("reload", opencode_i18n::t!("rune.plugins.reload")));
+                items.push(crate::popup::Item::new("reload", lm9_opencode_i18n::t!("rune.plugins.reload")));
             }
-            items.push(crate::popup::Item::new("inspect", opencode_i18n::t!("rune.plugins.inspect")));
-            let menu = crate::popup::Menu::new(menu_name.clone()).align(opencode_ui::popup::Align::End).gap(4.0).min_width(120.0).items(items).hug();
+            items.push(crate::popup::Item::new("inspect", lm9_opencode_i18n::t!("rune.plugins.inspect")));
+            let menu = crate::popup::Menu::new(menu_name.clone()).align(lm9_opencode_ui::popup::Align::End).gap(4.0).min_width(120.0).items(items).hug();
             let id = menu_id.clone();
             crate::popup::open(app, menu, menu_anchor.clone(), tx, move |app: &mut App, picked, tx| match picked {
                 Some("reload") => {

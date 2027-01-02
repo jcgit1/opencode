@@ -13,7 +13,7 @@
 use std::cell::{Cell, RefCell};
 use std::time::Duration;
 
-use opencode_kernel::{KernelBuilder, Slot};
+use lm9_opencode_kernel::{KernelBuilder, Slot};
 use rune::{Drag, El, Live, Phase, ScrollPos, Tx};
 use rustc_hash::FxHashMap;
 

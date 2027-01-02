@@ -8,10 +8,10 @@ use std::hash::{DefaultHasher, Hash, Hasher};
 use std::path::Path;
 use std::sync::Arc;
 
-use opencode_kit::path::{same_directory_key, trim};
-use opencode_kit::servers::ServerKey;
-use opencode_kit::servers::link::Link;
-use opencode_plugin_runtime::sources::Found;
+use lm9_opencode_kit::path::{same_directory_key, trim};
+use lm9_opencode_kit::servers::ServerKey;
+use lm9_opencode_kit::servers::link::Link;
+use lm9_opencode_plugin_runtime::sources::Found;
 use rune::{Tracked, Waker};
 use serde_json::Value;
 
@@ -28,8 +28,8 @@ use crate::plugin_host::{Life, PluginHost, Tier, console};
 use crate::{App, Route};
 
 /// Registered in `PluginHostFeature::register`.
-pub(crate) static SIDECAR_GUI_SYNC: opencode_kernel::Slot<WindowSidecarSync> =
-    opencode_kernel::Slot::new();
+pub(crate) static SIDECAR_GUI_SYNC: lm9_opencode_kernel::Slot<WindowSidecarSync> =
+    lm9_opencode_kernel::Slot::new();
 
 #[inline]
 fn plugins_untracked(app: &App) -> &PluginHost {

@@ -25,7 +25,7 @@ const yogaName = `yoga-${createHash("sha256").update(yoga).digest("hex").slice(0
 const lite = await fetchUpstream().then(
   () => true,
   (error) => {
-    console.warn(`textjs: OpenCode Lite skipped, couldn't fetch anomalyco/textjs@${commit.slice(0, 7)}: ${error}`)
+    console.warn(`textjs: LM9 OpenCode Lite skipped, couldn't fetch anomalyco/textjs@${commit.slice(0, 7)}: ${error}`)
     return false
   },
 )

@@ -16,7 +16,7 @@ import { inBucket, mediaBase } from "../src/lib/media"
 const root = path.resolve(import.meta.dir, "..")
 const publicDir = path.join(root, "public")
 const mode = process.argv[process.argv.indexOf("--mode") + 1]
-const bucket = process.argv.includes("--mode") && mode === "dev" ? "opencode-dev-files" : "opencode-production-files"
+const bucket = process.argv.includes("--mode") && mode === "dev" ? "lm9-opencode-dev-files" : "lm9-opencode-production-files"
 const prefix = mediaBase.replace(/^\/files\//, "")
 const run = process.argv.includes("--run")
 const writeManifest = process.argv.includes("--manifest")

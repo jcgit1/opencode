@@ -1,6 +1,6 @@
 //! Parallel cross-server session deep-link lookup with a 15-second timeout, subagent root-chain
 //! resolution, and a not-found toast (`packages/app/src/shell/deep-links/{session.ts,deep-links.tsx}`,
-//! `opencode#64180`, `opencode#67608`).
+//! `lm9-opencode#64180`, `lm9-opencode#67608`).
 
 #[cfg(not(target_arch = "wasm32"))]
 use std::collections::{HashSet, VecDeque};
@@ -10,11 +10,11 @@ use std::sync::mpsc::{self, Receiver, TryRecvError};
 use std::time::Duration;
 
 #[cfg(not(target_arch = "wasm32"))]
-use opencode_kit::client::Server;
+use lm9_opencode_kit::client::Server;
 #[cfg(not(target_arch = "wasm32"))]
-use opencode_kit::model::{SessionInfo, parse_session};
+use lm9_opencode_kit::model::{SessionInfo, parse_session};
 #[cfg(not(target_arch = "wasm32"))]
-use opencode_kit::servers::ServerKey;
+use lm9_opencode_kit::servers::ServerKey;
 #[cfg(not(target_arch = "wasm32"))]
 use rune::Tx;
 #[cfg(not(target_arch = "wasm32"))]
@@ -26,7 +26,7 @@ use crate::App;
 const MAX_SESSION_ID_LENGTH: usize = 256;
 
 /// A session link `<scheme>://session/<id>` (`parseSessionLink`, `machine.ts:155-168`,
-/// `opencode#64180`, `opencode#67608`): requires `^ses[A-Za-z0-9._-]+$`, length `<= 256`, and no
+/// `lm9-opencode#64180`, `lm9-opencode#67608`): requires `^ses[A-Za-z0-9._-]+$`, length `<= 256`, and no
 /// `..` traversal segments.
 pub(super) fn link_id<'a>(url: &'a str, schemes: &[&str]) -> Option<&'a str> {
     let (scheme, rest) = url.trim().split_once("://")?;
@@ -48,7 +48,7 @@ pub(super) fn link_id<'a>(url: &'a str, schemes: &[&str]) -> Option<&'a str> {
 }
 
 /// Overall timeout for resolving a `session/<id>` deep link across servers
-/// (`SESSION_LOOKUP_TIMEOUT_MS`, `packages/app/src/shell/deep-links/session.ts:5`, `opencode#67608`).
+/// (`SESSION_LOOKUP_TIMEOUT_MS`, `packages/app/src/shell/deep-links/session.ts:5`, `lm9-opencode#67608`).
 #[cfg(not(target_arch = "wasm32"))]
 pub const SESSION_LOOKUP_TIMEOUT: Duration = Duration::from_secs(15);
 
@@ -59,7 +59,7 @@ const MAX_ROOT_HOPS: usize = 32;
 const SESSION_INDEX_MIN: usize = 16;
 
 /// Per-window explicit state machine for sequential cross-server session deep-link lookups
-/// (`openSession`, `packages/app/src/shell/deep-links/deep-links.tsx:101-148`, `opencode#67608`).
+/// (`openSession`, `packages/app/src/shell/deep-links/deep-links.tsx:101-148`, `lm9-opencode#67608`).
 #[cfg(not(target_arch = "wasm32"))]
 #[derive(Default)]
 pub(crate) struct SessionLookups {
@@ -120,7 +120,7 @@ enum LookupOutcome {
     NotFound,
 }
 
-pub(crate) static LOOKUPS: opencode_kernel::Slot<SessionLookups> = opencode_kernel::Slot::new();
+pub(crate) static LOOKUPS: lm9_opencode_kernel::Slot<SessionLookups> = lm9_opencode_kernel::Slot::new();
 
 /// Resolves `session_id` across servers (own server first, then listed servers, queried in
 /// parallel with a 15-second overall timeout) and opens it (under its root session tab for
@@ -129,7 +129,7 @@ pub(crate) static LOOKUPS: opencode_kernel::Slot<SessionLookups> = opencode_kern
 pub(super) fn open_session(s: &mut App, session_id: String, tx: &mut Tx) -> bool {
     if !s.live() {
         let Some(key) = crate::servers::runtime::session_server_key(s, &session_id) else {
-            crate::status_toast::say(s, opencode_i18n::t!("session.error.notFound"), "");
+            crate::status_toast::say(s, lm9_opencode_i18n::t!("session.error.notFound"), "");
             return true;
         };
         s.close_settings();
@@ -163,7 +163,7 @@ fn fetch_session_info(server: &Server, id: &str, timeout: Duration) -> Option<Se
     if timeout.is_zero() {
         return None;
     }
-    let v = opencode_kit::async_task::block_on_fast(server.get_timeout(&format!("/api/session/{id}"), timeout)).ok()?;
+    let v = lm9_opencode_kit::async_task::block_on_fast(server.get_timeout(&format!("/api/session/{id}"), timeout)).ok()?;
     let info = parse_session(v.get("data").unwrap_or(&v));
     (!info.id.is_empty()).then_some(info)
 }
@@ -224,7 +224,7 @@ fn spawn_session_probe(s: &mut App, session_id: String) -> Receiver<LookupOutcom
 
 /// Queries every non-cached server in parallel while preserving `[own, ...others]` priority order
 /// and bounding the whole lookup + root-chain resolution by [`SESSION_LOOKUP_TIMEOUT`]
-/// (`findSession` / `probeInOrder`, `session.ts:39-121`, `opencode#67608`).
+/// (`findSession` / `probeInOrder`, `session.ts:39-121`, `lm9-opencode#67608`).
 #[cfg(not(target_arch = "wasm32"))]
 fn run_parallel_probe(candidates: Vec<Candidate>, session_id: &str) -> LookupOutcome {
     if candidates.is_empty() {
@@ -333,7 +333,7 @@ pub(super) fn poll_session_lookups(s: &mut App, tx: &mut Tx) -> bool {
                     .any(|l| crate::servers::runtime::same_peer_key(&l.key, &server) && !l.signed_out)
                     || (server.is_sidecar() && crate::servers::runtime::own_server().is_some()));
             if !available {
-                crate::status_toast::say(s, opencode_i18n::t!("session.error.notFound"), "");
+                crate::status_toast::say(s, lm9_opencode_i18n::t!("session.error.notFound"), "");
                 return true;
             }
             s.close_settings();
@@ -374,7 +374,7 @@ pub(super) fn poll_session_lookups(s: &mut App, tx: &mut Tx) -> bool {
             true
         }
         LookupOutcome::NotFound => {
-            crate::status_toast::say(s, opencode_i18n::t!("session.error.notFound"), "");
+            crate::status_toast::say(s, lm9_opencode_i18n::t!("session.error.notFound"), "");
             true
         }
     }

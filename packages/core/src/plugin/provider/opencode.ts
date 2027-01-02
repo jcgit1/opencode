@@ -1,7 +1,7 @@
 import { Clock, Duration, Effect, Equal, FiberHandle, Option, Random, Schema, Scope, Semaphore, Stream } from "effect"
-import type { IntegrationOAuthMethodRegistration } from "@opencode/plugin/effect/integration"
-import { define } from "@opencode/plugin/effect/plugin"
-import type { SessionHttpResponse } from "@opencode/plugin/effect/session"
+import type { IntegrationOAuthMethodRegistration } from "@lm9opencode/plugin/effect/integration"
+import { define } from "@lm9opencode/plugin/effect/plugin"
+import type { SessionHttpResponse } from "@lm9opencode/plugin/effect/session"
 import {
   FetchHttpClient,
   HttpBody,
@@ -34,9 +34,9 @@ import { OpencodeArtifacts } from "./opencode-artifacts.js"
 import { OpencodeWatches } from "./opencode-watches.js"
 import { ProviderRefresh } from "./refresh.js"
 
-const defaultClientID = "opencode-cli"
+const defaultClientID = "lm9-opencode-cli"
 // Upgrade-compatible only: OAuth binds refresh/revoke to the issuing client_id, so downgrading requires signing in again.
-const clientIDs = new Set(["opencode-cli", "opencode-tui", "opencode-desktop"])
+const clientIDs = new Set(["lm9-opencode-cli", "lm9-opencode-tui", "lm9-opencode-desktop"])
 const resolveClientID = (value: unknown) =>
   typeof value === "string" && clientIDs.has(value) ? value : defaultClientID
 const methodID = Integration.MethodID.make("device")
@@ -89,7 +89,7 @@ type ConsoleConfig = NonNullable<Effect.Success<ReturnType<typeof fetchConfig>>>
   readonly skills: (typeof ConsoleSkills.Type)["skills"]
 }
 const ssoMessage = (organization: string | undefined) =>
-  `Sign in with SSO again to use ${organization ?? "your OpenCode Console organization"}`
+  `Sign in with SSO again to use ${organization ?? "your LM9 OpenCode Console organization"}`
 
 class SsoRequiredError extends Schema.TaggedError<SsoRequiredError>()("OpencodeConsole.SsoRequired", {
   organization: Schema.optional(Schema.String),
@@ -102,11 +102,11 @@ class SsoRequiredError extends Schema.TaggedError<SsoRequiredError>()("OpencodeC
 
 function oauth(http: HttpClient.HttpClient) {
   return {
-    integrationID: Integration.ID.make("opencode"),
+    integrationID: Integration.ID.make("lm9-opencode"),
     method: {
       id: methodID,
       type: "oauth",
-      label: "OpenCode account",
+      label: "LM9 OpenCode account",
       form: [
         {
           key: "server",
@@ -232,9 +232,9 @@ export const OpencodePlugin = define<
   | Skill.Service
   | Scope.Scope
 >({
-  id: "opencode.provider.opencode",
+  id: "lm9-opencode.provider.opencode",
   effect: Effect.fn(function* (ctx) {
-    const disableFree = ["1", "true"].includes(process.env.OPENCODE_DISABLE_FREE_MODELS?.toLowerCase() ?? "")
+    const disableFree = ["1", "true"].includes(process.env.LM9_OPENCODE_DISABLE_FREE_MODELS?.toLowerCase() ?? "")
     const client = yield* HttpClient.HttpClient
     // Every request here goes to the Console, which reads the User-Agent to tell which OpenCode a member runs
     // and whether it evaluates the policies it is being sent.
@@ -270,14 +270,14 @@ export const OpencodePlugin = define<
 
     // Every project signed in to the same workspace shares one fetch, reused while it is younger than `maxAge`.
     const load = Effect.fn("OpencodePlugin.load")(function* (maxAge: Duration.Input = pollInterval, force = false) {
-      const connection = yield* ctx.integration.connection.active("opencode")
+      const connection = yield* ctx.integration.connection.active("lm9-opencode")
       if (!connection) {
         reported = undefined
         return { remote: undefined, connection, organization: undefined }
       }
       const status = (status: IntegrationConnection.Status | undefined) => {
         reported = status
-        return ctx.integration.connection.status({ integrationID: "opencode", connection, status })
+        return ctx.integration.connection.status({ integrationID: "lm9-opencode", connection, status })
       }
       return yield* ctx.integration.connection.resolve(connection).pipe(
         Effect.flatMap((credential) => {
@@ -288,11 +288,11 @@ export const OpencodePlugin = define<
           // holds back the config and its policies. `SharedCache` already logs the failure.
           const list = <A>(name: string, load: Effect.Effect<ReadonlyArray<A>, unknown>) =>
             cache
-              .get({ key: `opencode-console-${name}:${workspace}`, interval: maxAge, load })
+              .get({ key: `lm9-opencode-console-${name}:${workspace}`, interval: maxAge, load })
               .pipe(Effect.orElseSucceed((): ReadonlyArray<A> => []))
           return cache
             .get({
-              key: `opencode-console:${workspace}`,
+              key: `lm9-opencode-console:${workspace}`,
               interval: maxAge,
               force,
               // A sign-in error is Console's answer for this sign-in, so it is shared like a config rather than
@@ -342,7 +342,7 @@ export const OpencodePlugin = define<
             // Only well-formed Console errors change the connection status; anything else may be transient.
             const next = connectionStatus(cause)
             if (next) yield* status(next)
-            yield* Effect.logWarning("failed to load OpenCode provider config", { cause })
+            yield* Effect.logWarning("failed to load LM9 OpenCode provider config", { cause })
             // A load that fails for the connection already in place keeps its last config: dropping it
             // would lift organization policy while personal credentials keep working.
             return IntegrationConnection.key(connection) === IntegrationConnection.key(snapshot.connection)
@@ -356,7 +356,7 @@ export const OpencodePlugin = define<
     // while the rest of the document merges through config.
     let integrated: ConfigIntegration.Document | undefined
     const integrate = Effect.fnUntraced(function* (document: ConfigIntegration.Document | undefined) {
-      const result = yield* config.integration?.(Integration.ID.make("opencode"), document) ??
+      const result = yield* config.integration?.(Integration.ID.make("lm9-opencode"), document) ??
         Effect.succeed({ _tag: "Cleared" as const })
       integrated = result._tag === "Cleared" ? undefined : result.document
       return result
@@ -368,7 +368,7 @@ export const OpencodePlugin = define<
         next.remote &&
         next.connection &&
         ConfigIntegration.make({
-          integrationID: Integration.ID.make("opencode"),
+          integrationID: Integration.ID.make("lm9-opencode"),
           connection:
             next.connection.type === "credential"
               ? { ...next.connection, id: Credential.ID.make(next.connection.id) }
@@ -399,7 +399,7 @@ export const OpencodePlugin = define<
               Effect.flatMap((current) =>
                 current && current.type !== "external"
                   ? Effect.succeed(ConsoleAccess.headers(current))
-                  : Effect.fail(new Error("OpenCode Console is not connected")),
+                  : Effect.fail(new Error("LM9 OpenCode Console is not connected")),
               ),
             ),
         })
@@ -410,7 +410,7 @@ export const OpencodePlugin = define<
       const remote = allowed ? next.remote : undefined
       instructions = (remote?.instructions ?? []).map(
         (item) =>
-          new InstructionDiscovery.File({ path: `OpenCode Console instruction ${item.id}`, content: item.content }),
+          new InstructionDiscovery.File({ path: `LM9 OpenCode Console instruction ${item.id}`, content: item.content }),
       )
       if (!allowed) consoleSkills = { owner: "", items: [] }
       // Skills download in the background, so startup and config changes never wait on them. The current ones stay
@@ -441,7 +441,7 @@ export const OpencodePlugin = define<
           listed,
           (item) => {
             const input = {
-              key: `opencode-console-skill:${workspace}:${item.slug}`,
+              key: `lm9-opencode-console-skill:${workspace}:${item.slug}`,
               interval: Duration.infinity,
               load: downloadSkill(http, server, item.slug, ConsoleAccess.headers(credential)).pipe(
                 Effect.map((skill) => ({ version: item.version, skill })),
@@ -468,15 +468,15 @@ export const OpencodePlugin = define<
     )
     const search = (providerID: WebSearch.ID, connection: NonNullable<ActiveConnection>) => ({
       id: providerID,
-      name: "OpenCode Web Search",
+      name: "LM9 OpenCode Web Search",
       execute: (input: WebSearch.ProviderInput) =>
         Effect.gen(function* () {
-          const active = yield* ctx.integration.connection.active("opencode")
+          const active = yield* ctx.integration.connection.active("lm9-opencode")
           if (!active || IntegrationConnection.key(active) !== IntegrationConnection.key(connection))
-            return yield* Effect.fail(new Error("OpenCode Console connection changed"))
+            return yield* Effect.fail(new Error("LM9 OpenCode Console connection changed"))
           const credential = yield* ctx.integration.connection.resolve(active)
           if (!credential || credential.type === "external")
-            return yield* Effect.fail(new Error("OpenCode Console is not connected"))
+            return yield* Effect.fail(new Error("LM9 OpenCode Console is not connected"))
           const metadata = credential.metadata
           const orgID = typeof metadata?.orgID === "string" ? metadata.orgID : undefined
           const token = credential.type === "oauth" ? credential.access : credential.key
@@ -495,12 +495,12 @@ export const OpencodePlugin = define<
             Effect.scoped,
             Effect.timeoutOrElse({
               duration: Duration.seconds(25),
-              orElse: () => Effect.fail(new Error("OpenCode web search request timed out")),
+              orElse: () => Effect.fail(new Error("LM9 OpenCode web search request timed out")),
             }),
           )
           if (response.providerID !== providerID) {
             return yield* Effect.fail(
-              new Error(`OpenCode web search returned provider ${response.providerID} instead of ${providerID}`),
+              new Error(`LM9 OpenCode web search returned provider ${response.providerID} instead of ${providerID}`),
             )
           }
           return response.results
@@ -508,11 +508,11 @@ export const OpencodePlugin = define<
     })
 
     yield* ctx.integration.transform((editor) => {
-      editor.update("opencode", (integration) => {
-        integration.name = "OpenCode"
+      editor.update("lm9-opencode", (integration) => {
+        integration.name = "LM9 OpenCode"
       })
       editor.method.update(oauth(http))
-      editor.method.update({ integrationID: "opencode", method: { type: "key", label: "API key (service account)" } })
+      editor.method.update({ integrationID: "lm9-opencode", method: { type: "key", label: "API key (service account)" } })
     })
 
     snapshot = yield* load()
@@ -523,7 +523,7 @@ export const OpencodePlugin = define<
     yield* ctx.provider.transform((providers) => {
       const item = providers.get(Provider.ID.opencode)
       if (!item) return
-      const hasKey = Boolean(process.env.OPENCODE_API_KEY || snapshot.connection || item.provider.settings?.apiKey)
+      const hasKey = Boolean(process.env.LM9_OPENCODE_API_KEY || snapshot.connection || item.provider.settings?.apiKey)
       providers.update(item.provider.id, (provider) => {
         if (!hasKey && !disableFree) {
           provider.activation = "enabled"
@@ -535,7 +535,7 @@ export const OpencodePlugin = define<
       const item = models.provider.get(Provider.ID.opencode)
       if (!item) return
       const hasKey = Boolean(
-        process.env.OPENCODE_API_KEY ||
+        process.env.LM9_OPENCODE_API_KEY ||
           snapshot.connection ||
           (item.provider.settings?.apiKey && item.provider.settings.apiKey !== "public"),
       )
@@ -551,7 +551,7 @@ export const OpencodePlugin = define<
     // allows it; otherwise its searches fail, so the provider is offered only then. The selection still merges as
     // config, where the user's own choice wins.
     yield* ctx.websearch.transform((editor) => {
-      const provider = WebSearch.ID.make("opencode")
+      const provider = WebSearch.ID.make("lm9-opencode")
       if (snapshot.remote?.websearch && snapshot.remote.websearch.provider === provider && snapshot.connection)
         editor.add(search(provider, snapshot.connection))
     })
@@ -601,7 +601,7 @@ export const OpencodePlugin = define<
     // Explicit refresh requests (such as usage limits, throttled to once a minute per workspace) fetch fresh config
     // even when Go is already listed, so newly purchased Go or funded paid models arrive without waiting for a poll.
     const refreshRequests = yield* ProviderRefresh.Service
-    yield* refreshRequests.register("opencode", refreshFresh().pipe(Effect.asVoid))
+    yield* refreshRequests.register("lm9-opencode", refreshFresh().pipe(Effect.asVoid))
 
     // Console inference rejects a missing SSO sign-in with a generic 401/403. Re-check the Console config, which
     // reports the reason, and replace the response with instructions when the connection needs the user.
@@ -670,7 +670,7 @@ export const OpencodePlugin = define<
         { onlyIfMissing: true },
       )
     })
-    yield* ProviderRefresh.onSwitch("opencode", refresh().pipe(Effect.andThen(poll())))
+    yield* ProviderRefresh.onSwitch("lm9-opencode", refresh().pipe(Effect.andThen(poll())))
     yield* poll()
   }),
 })
@@ -878,7 +878,7 @@ function normalizeServer(input: unknown) {
       return `${url.origin}${url.pathname.replace(/\/+$/, "")}`
     },
     catch: (cause) =>
-      new Error(`Invalid OpenCode server URL: ${cause instanceof Error ? cause.message : String(cause)}`),
+      new Error(`Invalid LM9 OpenCode server URL: ${cause instanceof Error ? cause.message : String(cause)}`),
   })
 }
 
@@ -959,7 +959,7 @@ function deviceRetryDelay(wait: Duration.Duration, failures: number, status: num
 // Keep the OAuth error code in the message: Desktop's connect dialog matches these substrings for localized copy.
 function deviceErrorMessage(code: string) {
   if (code === "expired_token") return "Sign-in code expired. Start again to get a new code. (expired_token)"
-  if (code === "access_denied") return "Sign-in was denied in OpenCode Console. (access_denied)"
+  if (code === "access_denied") return "Sign-in was denied in LM9 OpenCode Console. (access_denied)"
   return `Device authorization failed: ${code}`
 }
 
@@ -977,7 +977,7 @@ function credential(http: HttpClient.HttpClient, server: string, clientID: strin
         ? orgs.toSorted((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id))[0]
         : orgs.find((org) => org.id === token.org_id)
     if (token.org_id != null && !org) {
-      return yield* Effect.fail(new Error(`OpenCode organization not found: ${token.org_id}`))
+      return yield* Effect.fail(new Error(`LM9 OpenCode organization not found: ${token.org_id}`))
     }
     return Credential.OAuth.make({
       type: "oauth" as const,

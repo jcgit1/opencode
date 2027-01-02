@@ -10,7 +10,7 @@
 // what it asks for after a wait is still that mount's, or the activation's. `sleep` and `every` keep time on the
 // host's clock, with no thread.
 
-declare module "opencode:plugin" {
+declare module "lm9-opencode:plugin" {
   // The contract's definitions --------------------------------------------------------------------------------------
 
   /** Where an absolute node sits: cells from its parent's edges, and its paint order. */

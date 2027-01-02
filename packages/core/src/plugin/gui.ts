@@ -1,7 +1,7 @@
 import { readdir, readFile, realpath, stat } from "node:fs/promises"
 import path from "node:path"
-import { FSUtil } from "@opencode/util/fs-util"
-import { Hash } from "@opencode/util/hash"
+import { FSUtil } from "@lm9opencode/util/fs-util"
+import { Hash } from "@lm9opencode/util/hash"
 
 const MAX_GUI_WALK_DEPTH = 16
 const MAX_GUI_FILES = 512

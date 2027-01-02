@@ -5,9 +5,9 @@ use crate::support::{self, Fake, Harness, Log, WAIT, deref_harness};
 use std::sync::Arc;
 use std::time::Duration;
 
-use opencode_api::generated::SessionID;
-use opencode_local::cli_config::{Grouping, Info, Session, Verbosity};
-use opencode_tui::{Deps, Route};
+use lm9_opencode_api::generated::SessionID;
+use lm9_opencode_local::cli_config::{Grouping, Info, Session, Verbosity};
+use lm9_opencode_tui::{Deps, Route};
 use opentui::prelude::Color;
 use serde_json::{Value, json};
 
@@ -366,8 +366,8 @@ fn the_edit_diff_splits_in_a_session_pane_above_120_columns() {
     let (_, removed) = h.find("old();");
     let (_, added) = h.find("new();");
     assert_ne!(added, removed, "{screen}");
-    opencode_tui::dialogs::settings::update(&h.tui, |draft| {
-        opencode_tui::dialogs::settings::set_path(draft, &["session", "sidebar"], json!("hide"))
+    lm9_opencode_tui::dialogs::settings::update(&h.tui, |draft| {
+        lm9_opencode_tui::dialogs::settings::set_path(draft, &["session", "sidebar"], json!("hide"))
     });
     let split = h.app.wait_until(WAIT, || {
         h.app.render();
@@ -517,7 +517,7 @@ fn a_running_shell_the_store_lists_reads_its_output_every_second() {
             "id": format!("evt_{kind}"), "created": 1, "type": kind,
             "location": { "directory": "/project" }, "data": data,
         });
-        serde_json::from_value::<opencode_api::generated::V2Event>(event).unwrap()
+        serde_json::from_value::<lm9_opencode_api::generated::V2Event>(event).unwrap()
     };
     h.tui.data.apply(vec![event(
         "shell.created",
@@ -683,9 +683,9 @@ fn a_subagent_row_follows_its_child_status() {
     let child = support::merge(session("ses_child", "Child work"), json!({ "parentID": "ses_t" }));
     h.tui.data.remember(serde_json::from_value(child).unwrap());
     let child = SessionID("ses_child".into());
-    h.tui.data.set_status(&child, opencode_store::SessionStatus::Running);
+    h.tui.data.set_status(&child, lm9_opencode_store::SessionStatus::Running);
     h.wait_for("   ⋯ General Subagent — Check the docs\n");
-    h.tui.data.set_status(&child, opencode_store::SessionStatus::Idle);
+    h.tui.data.set_status(&child, lm9_opencode_store::SessionStatus::Idle);
     h.wait_for("   ✓ General Subagent — Check the docs\n");
     let usage = support::event(
         "ses_child",

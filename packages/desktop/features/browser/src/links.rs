@@ -11,7 +11,7 @@ use browser_policy::{
     AppSchemeAction, AppSchemeSource, classify_app_link, destination_origin, is_file_scheme,
     is_http_with_credentials,
 };
-use opencode_kernel::AppFeedback;
+use lm9_opencode_kernel::AppFeedback;
 use rune::{PointerButton, Tx};
 
 use super::host::BrowserLinksHost;
@@ -33,7 +33,7 @@ pub enum LinkOpen {
     Shift(bool),
     /// Always the OS default browser, as a link menu's "Open link".
     External,
-    /// The browser pane where it can open, as a link menu's "Open in OpenCode's browser".
+    /// The browser pane where it can open, as a link menu's "Open in LM9 OpenCode's browser".
     Pane,
 }
 
@@ -48,7 +48,7 @@ pub use self::review::{
 
 pub(super) fn copy_link_with_toast(app: &mut dyn AppFeedback, tx: &mut Tx, text: String) {
     tx.copy(text);
-    app.toast_say(opencode_i18n::t!("common.copied").to_owned(), String::new());
+    app.toast_say(lm9_opencode_i18n::t!("common.copied").to_owned(), String::new());
 }
 
 /// Routes a web or app-scheme URL clicked in a session through `browser_policy`, matching
@@ -106,7 +106,7 @@ fn route_web_or_app_link_inner(
         return;
     }
     // A user's click opens a web link where `Settings > Browser` (`Open links in`) picks: the OS
-    // default browser unless set to OpenCode. Shift opens it in the other one and skips the
+    // default browser unless set to LM9 OpenCode. Shift opens it in the other one and skips the
     // artifact handler so Shift-click falls through; Ctrl, Cmd, Alt or a middle-click always
     // opens in the OS default browser. The link menu picks explicitly, and an agent's tool-scoped
     // `Links:Open` keeps the pane.
@@ -135,7 +135,7 @@ fn route_web_or_app_link_inner(
     if is_http {
         if is_http_with_credentials(trimmed) {
             app.toast_fail(
-                opencode_i18n::t!("plugin.browser.refused.credentials").to_owned(),
+                lm9_opencode_i18n::t!("plugin.browser.refused.credentials").to_owned(),
                 String::new(),
             );
             return;
@@ -151,7 +151,7 @@ fn route_web_or_app_link_inner(
                 app.open_external_url(tx, trimmed);
             } else {
                 app.toast_fail(
-                    opencode_i18n::t!("rune.browser.menu.pageUnavailable").to_owned(),
+                    lm9_opencode_i18n::t!("rune.browser.menu.pageUnavailable").to_owned(),
                     String::new(),
                 );
             }
@@ -164,7 +164,7 @@ fn route_web_or_app_link_inner(
     // A server-relative artifact route has nowhere to open but the artifact preview, which didn't take it.
     if allow_artifacts && browser_policy::preview::artifact_link(trimmed, "").is_some() {
         app.toast_fail(
-            opencode_i18n::t!("plugin.browser.failed.unavailable.title").to_owned(),
+            lm9_opencode_i18n::t!("plugin.browser.failed.unavailable.title").to_owned(),
             String::new(),
         );
         return;

@@ -12661,7 +12661,7 @@ interface AppService {
     readonly Platform: Platform;
     /** The commit this build was made from, when the build knows it. */
     readonly Commit?: string;
-    /** The changes a local or beta build carries (Desktop's `OPENCODE_BETA_NOTES`): `{ sha, commits, notes }`, each note `{ type, summary, sha, pr?, author? }`, newest first; `null | undefined` in other builds. */
+    /** The changes a local or beta build carries (Desktop's `LM9_OPENCODE_BETA_NOTES`): `{ sha, commits, notes }`, each note `{ type, summary, sha, pr?, author? }`, newest first; `null | undefined` in other builds. */
     readonly BetaNotes?: any;
     /** The interface language, such as `"en"`. */
     Locale(): string;
@@ -12699,7 +12699,7 @@ interface AppService {
      */
     HostWindowCount(): number;
     /**
-     * This plugin's user-configured options object from `opencode.json`, or an empty object when unset.
+     * This plugin's user-configured options object from `lm9-opencode.json`, or an empty object when unset.
      * @since 1.15
      */
     PluginOptions(): Record<string, any>;
@@ -13832,7 +13832,7 @@ interface WindowContext<TOptions = Record<string, unknown>> {
     /** The contract version the host implements, such as `"1.0"`. */
     readonly contract: string;
     /**
-     * Read-only user-configured options for this plugin from `opencode.json` or package configuration.
+     * Read-only user-configured options for this plugin from `lm9-opencode.json` or package configuration.
      * @since 1.20
      */
     readonly options: Readonly<TOptions>;
@@ -14097,7 +14097,7 @@ interface AppContext<TOptions = Record<string, unknown>> {
     /** The contract version the host implements, such as `"1.0"`. */
     readonly contract: string;
     /**
-     * Read-only user-configured options for this plugin from `opencode.json` or package configuration.
+     * Read-only user-configured options for this plugin from `lm9-opencode.json` or package configuration.
      * @since 1.20
      */
     readonly options: Readonly<TOptions>;
@@ -14178,7 +14178,7 @@ interface AppContext<TOptions = Record<string, unknown>> {
 
 // Modules -----------------------------------------------------------------------------------------
 
-/** `require("@opencode/ui")`: declarative node constructors. Nodes build host elements directly; there is no virtual DOM. */
+/** `require("@lm9opencode/ui")`: declarative node constructors. Nodes build host elements directly; there is no virtual DOM. */
 interface UiLibrary {
     /** A container with no direction of its own: children stack on top of each other. */
     box(props: UiBoxProps, children?: (UiNode | string | number | null | undefined | false)[]): UiNode;
@@ -14394,7 +14394,7 @@ interface UiLibrary {
     readonly Fragment: typeof __rune_frag;
 }
 
-/** `require("@opencode/plugin")`: defines a plugin's halves. */
+/** `require("@lm9opencode/plugin")`: defines a plugin's halves. */
 interface PluginLibrary {
     /** The contract version the host implements, such as `"1.0"`. */
     readonly contract: string;
@@ -14584,19 +14584,19 @@ declare namespace JSX {
 declare var module: { exports: any };
 declare var exports: any;
 
-/** Loads a built-in host module (`@opencode/*`, `@rune/*`) or a local plugin module (`@self/*`, `./...`). */
-declare function require(id: "@opencode/plugin"): PluginLibrary;
-declare function require(id: "@opencode/ui"): UiLibrary;
+/** Loads a built-in host module (`@lm9opencode/*`, `@rune/*`) or a local plugin module (`@self/*`, `./...`). */
+declare function require(id: "@lm9opencode/plugin"): PluginLibrary;
+declare function require(id: "@lm9opencode/ui"): UiLibrary;
 declare function require(id: "@rune/ui"): UiLibrary;
 declare function require(id: "@rune/signal"): RuneSignalLibrary;
 declare function require(id: string): any;
 
-declare module "@opencode/plugin" {
+declare module "@lm9opencode/plugin" {
     const plugin: PluginLibrary;
     export = plugin;
 }
 
-declare module "@opencode/ui" {
+declare module "@lm9opencode/ui" {
     namespace ui {
         type Token = SemanticToken;
         type Color = SemanticToken | HexColor;

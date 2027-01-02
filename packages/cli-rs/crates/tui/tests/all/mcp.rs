@@ -4,8 +4,8 @@ use crate::support::{self, Fake, Harness, Log, WAIT, deref_harness, list};
 
 use std::sync::{Arc, Mutex};
 
-use opencode_store::{Catalog, Location};
-use opencode_tui::{Args, Deps, Route};
+use lm9_opencode_store::{Catalog, Location};
+use lm9_opencode_tui::{Args, Deps, Route};
 use serde_json::{Value, json};
 
 const DIRECTORY: &str = "/tmp/opencode/app";
@@ -77,7 +77,7 @@ struct Kit {
     harness: Harness,
     servers: Arc<Mutex<Value>>,
     log: Log,
-    _home: opencode_util::temp::TempDir,
+    _home: lm9_opencode_util::temp::TempDir,
 }
 
 deref_harness!(Kit);
@@ -88,13 +88,13 @@ impl Kit {
     }
 
     fn with(servers: Value, skills: Option<Value>) -> Self {
-        let home = opencode_util::temp::tempdir().unwrap();
+        let home = lm9_opencode_util::temp::tempdir().unwrap();
         let servers = Arc::new(Mutex::new(servers));
         let fake = fake(servers.clone(), skills);
         let log = fake.log();
         let deps = Deps {
             directory: DIRECTORY.into(),
-            config: support::config(support::decode(r#"{ "theme": { "name": "opencode", "mode": "dark" } }"#)),
+            config: support::config(support::decode(r#"{ "theme": { "name": "lm9-opencode", "mode": "dark" } }"#)),
             roots: support::roots(support::home_paths(home.path()), "test"),
             route: Route::Home,
             ..support::deps(Arc::new(fake))
@@ -348,12 +348,12 @@ fn mcp_error_view_goes_back_copies_and_investigates() {
     kit.wait_for("Do not expose credentials.");
     assert!(!kit.tui.dialogs.is_open());
     let textarea = kit.tui.textarea.borrow().clone().unwrap();
-    assert_eq!(textarea.cursor_offset(), opencode_tui_ui::prompt_input::end(&textarea));
+    assert_eq!(textarea.cursor_offset(), lm9_opencode_tui_ui::prompt_input::end(&textarea));
     let text = textarea.text();
     for part in [
-        "Investigate why this OpenCode component failed in the current project.",
+        "Investigate why this LM9 OpenCode component failed in the current project.",
         "MCP server: linear\nStatus: failed\nConfiguration: mcp.servers.linear\nError: MCP error -32000: Connection closed",
-        "project and global OpenCode configuration",
+        "project and global LM9 OpenCode configuration",
     ] {
         assert!(text.contains(part), "{part:?} missing from {text:?}");
     }
@@ -438,10 +438,10 @@ fn mcp_skill_load_error_shows_its_message_on_prompt_submit() {
         }
         _ => support::base(seen, DIRECTORY),
     });
-    let home = opencode_util::temp::tempdir().unwrap();
+    let home = lm9_opencode_util::temp::tempdir().unwrap();
     let deps = Deps {
         directory: DIRECTORY.into(),
-        config: support::config(support::decode(r#"{ "theme": { "name": "opencode", "mode": "dark" } }"#)),
+        config: support::config(support::decode(r#"{ "theme": { "name": "lm9-opencode", "mode": "dark" } }"#)),
         roots: support::roots(support::home_paths(home.path()), "test"),
         route: support::session_route("ses_skill"),
         ..support::deps(Arc::new(fake))

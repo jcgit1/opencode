@@ -205,7 +205,7 @@ impl Look {
     }
 }
 
-pub use opencode_ui::scroller::Place;
+pub use lm9_opencode_ui::scroller::Place;
 
 impl Ends {
     fn sync_far(&self, id: &str, far: bool) -> bool {
@@ -711,7 +711,7 @@ pub fn scroll_area<S: TimelineHost>(s: &S, p: &Pal, id: &str, scroll_fade: El, t
     let area = if crate::genui::is_primary_session(s, Some(id)) {
         col().key("timeline-area")
     } else {
-        opencode_ui::virtual_key::with_prefixed_key("timeline-area-", id, |k| col().key(k))
+        lm9_opencode_ui::virtual_key::with_prefixed_key("timeline-area-", id, |k| col().key(k))
     };
     area.grow(1.0).shrink().min_h(0.0).w_full().child(scroll_fade)
         .children(

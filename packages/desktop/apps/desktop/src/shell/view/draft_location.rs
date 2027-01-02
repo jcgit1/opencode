@@ -7,11 +7,11 @@ use std::borrow::Cow;
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
-use opencode_kit::model::project_git;
-use opencode_kit::path;
+use lm9_opencode_kit::model::project_git;
+use lm9_opencode_kit::path;
 
 use super::*;
-use opencode_i18n::t;
+use lm9_opencode_i18n::t;
 
 /// The worktree onboarding's flag (Desktop's `workspace-onboarding`): once a worktree is
 /// picked, the dot after `Local` goes for good.
@@ -68,7 +68,7 @@ pub(in crate::shell::view) fn location(s: &App, p: &Pal, show_folder: bool) -> E
     let badge = if projectless {
         icon(&ic::FOLDER, 16.0).color(p.icon_muted)
     } else if home {
-        icon(&opencode_feature_switcher::project::view::HOUSE, 16.0).color(p.icon_muted)
+        icon(&lm9_opencode_feature_switcher::project::view::HOUSE, 16.0).color(p.icon_muted)
     } else {
         crate::icons::badge(s, p, project, &name)
     };
@@ -225,8 +225,8 @@ fn folder(p: &Pal, dir: &str) -> El {
 fn path_fit(dir: &str) -> Rc<PathFit> {
     let scale = session_view::scroller::device_scale();
     let key = PathFitKey {
-        locale: opencode_i18n::locale().id(),
-        readability: opencode_ui::readability::stamp(),
+        locale: lm9_opencode_i18n::locale().id(),
+        readability: lm9_opencode_ui::readability::stamp(),
         font_epoch: rune::text::font_epoch(),
         system_fonts: rune::text::system_fonts_enabled(),
         scale_bits: if scale.is_finite() && scale > 0.0 { scale.to_bits() } else { 0 },
@@ -293,7 +293,7 @@ fn build_path_fit(value: &str, key: PathFitKey) -> PathFit {
 /// Whether a worktree has been picked once, read the first time it's asked.
 fn used() -> bool {
     USED.get().unwrap_or_else(|| {
-        let used = crate::storage::json("opencode.global.dat", ONBOARDING).is_some_and(|v| v["used"].as_bool() == Some(true));
+        let used = crate::storage::json("lm9-opencode.global.dat", ONBOARDING).is_some_and(|v| v["used"].as_bool() == Some(true));
         USED.set(Some(used));
         used
     })
@@ -306,6 +306,6 @@ pub(crate) fn mark_used(s: &App) {
     }
     USED.set(Some(true));
     if s.persists() {
-        crate::storage::set("opencode.global.dat", ONBOARDING, r#"{"used":true}"#.into());
+        crate::storage::set("lm9-opencode.global.dat", ONBOARDING, r#"{"used":true}"#.into());
     }
 }

@@ -3,7 +3,7 @@
 
 use std::borrow::Cow;
 
-use opencode_ui::keymap::sequence;
+use lm9_opencode_ui::keymap::sequence;
 use rune::{Chord, ChordMod, KeySequence, TextEdit};
 
 use super::cache::InstanceId;
@@ -36,7 +36,7 @@ pub struct State {
 }
 
 /// Recording a shortcut (`KeybindCaptureState`), resolving a replaceable conflict inline, or
-/// recording keys to filter the shortcuts list (`opencode#63521`).
+/// recording keys to filter the shortcuts list (`lm9-opencode#63521`).
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub enum Capture {
     #[default]

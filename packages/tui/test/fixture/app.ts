@@ -1,7 +1,7 @@
 import { createTestRenderer, type TestRendererSetup } from "@opentui/core/testing"
 import { Effect, FileSystem } from "effect"
 import path from "node:path"
-import { Global } from "@opencode/util/global"
+import { Global } from "@lm9opencode/util/global"
 import type { TuiInput } from "../../src/app"
 import type { Config } from "../../src/config"
 import { tmpdir } from "./fixture"
@@ -45,7 +45,7 @@ export async function createAppFixture(
   let config: Config.Info = structuredClone({
     ...base,
     experimental: { "new-designs": false, ...base.experimental },
-    theme: { name: "opencode-classic", ...base.theme },
+    theme: { name: "lm9-opencode-classic", ...base.theme },
   })
   const server = Bun.serve({ port: 0, fetch: (request) => calls.fetch(request) })
   const task = Effect.runPromise(

@@ -16,7 +16,7 @@
   node_modules ? callPackage ./node_modules.nix { },
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
-  pname = "opencode";
+  pname = "lm9-opencode";
   inherit (node_modules) version src;
   inherit node_modules;
 
@@ -74,7 +74,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       patchelf --add-rpath "${lib.makeLibraryPath [ wayland ]}" "$so"
     done
 
-    # Skip missing or statically linked opencode-pty binaries (e.g. static musl).
+    # Skip missing or statically linked lm9-opencode-pty binaries (e.g. static musl).
     while IFS= read -r -d $'\0' bin; do
       if patchelf --print-interpreter "$bin" >/dev/null 2>&1; then
         echo "patching $bin"
@@ -84,12 +84,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
           --set-rpath "${lib.makeLibraryPath [ stdenv.cc.libc ]}" \
           "$bin"
       fi
-    done < <(find node_modules -type f -path '*/@opencode/pty-linux-*-gnu/bin/opencode-pty' -print0)
+    done < <(find node_modules -type f -path '*/@lm9opencode/pty-linux-*-gnu/bin/lm9-opencode-pty' -print0)
   '';
 
-  env.OPENCODE_DISABLE_MODELS_FETCH = true;
-  env.OPENCODE_VERSION = finalAttrs.version;
-  env.OPENCODE_CHANNEL = "prod";
+  env.LM9_OPENCODE_DISABLE_MODELS_FETCH = true;
+  env.LM9_OPENCODE_VERSION = finalAttrs.version;
+  env.LM9_OPENCODE_CHANNEL = "prod";
   env.NODE_OPTIONS = "--max-old-space-size=4096";
 
   buildPhase = ''
@@ -108,7 +108,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     install -Dm755 dist/cli-*/bin/opencode $out/bin/opencode
 
     wrapProgram $out/bin/opencode \
-      --set OPENCODE_DISABLE_AUTOUPDATE true \
+      --set LM9_OPENCODE_DISABLE_AUTOUPDATE true \
       --prefix PATH : ${
         lib.makeBinPath (
           [
@@ -119,7 +119,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
         )
       }
 
-    ln -s opencode $out/bin/opencode2
+    ln -s lm9-opencode $out/bin/lm9-opencode2
 
     runHook postInstall
   '';
@@ -132,23 +132,23 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     $out/bin/opencode --completions zsh > _opencode
     $out/bin/opencode --completions fish > opencode.fish
 
-    installShellCompletion --cmd opencode \
+    installShellCompletion --cmd lm9-opencode \
       --bash opencode.bash \
       --fish opencode.fish \
       --zsh _opencode
 
-    # OPENCODE_CLI_NAME is a build-time define, so the opencode2 copies are
+    # LM9_OPENCODE_CLI_NAME is a build-time define, so the lm9-opencode2 copies are
     # renamed rather than regenerated. --replace-fail is a global literal
-    # substitution, so any lowercase opencode that later appears in a
-    # description or help text ships as opencode2 in the opencode2 copy.
-    substitute opencode.bash opencode2.bash --replace-fail opencode opencode2
-    substitute _opencode _opencode2 --replace-fail opencode opencode2
-    substitute opencode.fish opencode2.fish --replace-fail opencode opencode2
+    # substitution, so any lowercase lm9-opencode that later appears in a
+    # description or help text ships as lm9-opencode2 in the lm9-opencode2 copy.
+    substitute opencode.bash lm9-opencode2.bash --replace-fail lm9-opencode lm9-opencode2
+    substitute _opencode _lm9-opencode2 --replace-fail lm9-opencode lm9-opencode2
+    substitute opencode.fish lm9-opencode2.fish --replace-fail lm9-opencode lm9-opencode2
 
-    installShellCompletion --cmd opencode2 \
-      --bash opencode2.bash \
-      --fish opencode2.fish \
-      --zsh _opencode2
+    installShellCompletion --cmd lm9-opencode2 \
+      --bash lm9-opencode2.bash \
+      --fish lm9-opencode2.fish \
+      --zsh _lm9-opencode2
   '';
 
   nativeInstallCheckInputs = [
@@ -156,7 +156,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     writableTmpDirAsHomeHook
   ];
   doInstallCheck = true;
-  versionCheckKeepEnvironment = [ "HOME" "OPENCODE_DISABLE_MODELS_FETCH" ];
+  versionCheckKeepEnvironment = [ "HOME" "LM9_OPENCODE_DISABLE_MODELS_FETCH" ];
   versionCheckProgramArg = "--version";
 
   passthru = {
@@ -167,7 +167,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     description = "The open source coding agent";
     homepage = "https://opencode.ai";
     license = lib.licenses.mit;
-    mainProgram = "opencode";
+    mainProgram = "lm9-opencode";
     inherit (node_modules.meta) platforms;
   };
 })

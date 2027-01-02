@@ -1,7 +1,7 @@
 export * as HandoffTool from "./handoff.js"
 
-import type { Context } from "@opencode/plugin/effect/plugin"
-import { ToolFailure } from "@opencode/ai/effect"
+import type { Context } from "@lm9opencode/plugin/effect/plugin"
+import { ToolFailure } from "@lm9opencode/ai/effect"
 import { DateTime, Effect, Schema } from "effect"
 import { Permission } from "../../permission.js"
 import { SessionSide } from "../../session/side.js"
@@ -22,7 +22,7 @@ export const Input = Schema.Struct({
 export const Output = Schema.Struct({ sent: Schema.Boolean })
 
 export const Plugin = {
-  id: "opencode.tool.handoff",
+  id: "lm9-opencode.tool.handoff",
   effect: Effect.fn("HandoffTool.Plugin")(function* (ctx: Context) {
     const permission = yield* Permission.Service
     const sessions = yield* Session.Service

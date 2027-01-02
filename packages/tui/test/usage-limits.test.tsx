@@ -8,7 +8,7 @@ const location = { directory, project: { id: "proj_test", directory, canonical: 
 const model = (id: string, name: string, input: number) => ({
   id,
   modelID: id,
-  providerID: "opencode",
+  providerID: "lm9-opencode",
   name,
   status: "active",
   enabled: true,
@@ -27,7 +27,7 @@ test("shows what the workspace's limits leave and why a refused turn stopped", a
     location: { directory },
     title: "Usage limits",
     agent: "build",
-    model: { providerID: "opencode", id: "gpt-5.6-sol" },
+    model: { providerID: "lm9-opencode", id: "gpt-5.6-sol" },
     cost: 0,
     tokens: { input: 0, output: 0, reasoning: 0, cache: { read: 0, write: 0 } },
     time: { created: 1, updated: 1 },
@@ -45,8 +45,8 @@ test("shows what the workspace's limits leave and why a refused turn stopped", a
         per: "set",
         coverage: "models",
         models: [
-          { providerID: "opencode", modelID: "gpt-5.6-sol", name: "GPT 5.6 Sol" },
-          { providerID: "opencode", modelID: "claude-opus-5", name: "Claude Opus 5" },
+          { providerID: "lm9-opencode", modelID: "gpt-5.6-sol", name: "GPT 5.6 Sol" },
+          { providerID: "lm9-opencode", modelID: "claude-opus-5", name: "Claude Opus 5" },
         ],
         vendors: [],
         picked: true,
@@ -97,7 +97,7 @@ test("shows what the workspace's limits leave and why a refused turn stopped", a
       if (url.pathname === "/api/agent")
         return json({ location, data: [{ id: "build", mode: "primary", hidden: false, permissions: [] }] })
       if (url.pathname === "/api/provider")
-        return json({ location, data: [{ id: "opencode", integrationID: "opencode", name: "OpenCode" }] })
+        return json({ location, data: [{ id: "lm9-opencode", integrationID: "lm9-opencode", name: "LM9 OpenCode" }] })
       if (url.pathname === "/api/model")
         return json({
           location,
@@ -108,8 +108,8 @@ test("shows what the workspace's limits leave and why a refused turn stopped", a
           location,
           data: [
             {
-              id: "opencode",
-              name: "OpenCode Console",
+              id: "lm9-opencode",
+              name: "LM9 OpenCode Console",
               methods: [],
               connections: [{ type: "credential", method: "oauth", id: "cred_console", label: "Acme" }],
             },
@@ -169,7 +169,7 @@ test("a Go-active refusal points at the model picker", async () => {
     location: { directory },
     title: "Go active",
     agent: "build",
-    model: { providerID: "opencode", id: "gpt-5.6-sol" },
+    model: { providerID: "lm9-opencode", id: "gpt-5.6-sol" },
     cost: 0,
     tokens: { input: 0, output: 0, reasoning: 0, cache: { read: 0, write: 0 } },
     time: { created: 1, updated: 1 },
@@ -195,7 +195,7 @@ test("a Go-active refusal points at the model picker", async () => {
               finish: "error",
               error: {
                 type: "provider.go-active",
-                message: "Free usage limit reached. Switch to an OpenCode Go model to keep going.",
+                message: "Free usage limit reached. Switch to an LM9 OpenCode Go model to keep going.",
                 status: 429,
               },
               time: { created: 2, completed: 3 },
@@ -209,7 +209,7 @@ test("a Go-active refusal points at the model picker", async () => {
       if (url.pathname === "/api/agent")
         return json({ location, data: [{ id: "build", mode: "primary", hidden: false, permissions: [] }] })
       if (url.pathname === "/api/provider")
-        return json({ location, data: [{ id: "opencode", integrationID: "opencode", name: "OpenCode" }] })
+        return json({ location, data: [{ id: "lm9-opencode", integrationID: "lm9-opencode", name: "LM9 OpenCode" }] })
       if (url.pathname === "/api/model")
         return json({ location, data: [model("gpt-5.6-sol", "GPT 5.6 Sol", 4)] })
       if (url.pathname === "/api/experimental/usage/limits")
@@ -228,7 +228,7 @@ test("a Go-active refusal points at the model picker", async () => {
   await setup.waitForFrame((frame) => frame.includes("Refactor the parser"))
   await setup.waitForFrame((frame) => frame.includes("Free usage limit reached"))
   const frame = setup.captureCharFrame()
-  expect(frame).toContain("Switch to an OpenCode Go model with")
+  expect(frame).toContain("Switch to an LM9 OpenCode Go model with")
   expect(frame).toContain("to continue.")
 })
 
@@ -239,7 +239,7 @@ test("/usage lists the Go allowance above the Console limits once the workspace 
     location: { directory },
     title: "Go usage",
     agent: "build",
-    model: { providerID: "opencode-go", id: "glm-5-go" },
+    model: { providerID: "lm9-opencode-go", id: "glm-5-go" },
     cost: 0,
     tokens: { input: 0, output: 0, reasoning: 0, cache: { read: 0, write: 0 } },
     time: { created: 1, updated: 1 },
@@ -271,9 +271,9 @@ test("/usage lists the Go allowance above the Console limits once the workspace 
         if (url.pathname === "/api/agent")
           return json({ location, data: [{ id: "build", mode: "primary", hidden: false, permissions: [] }] })
         if (url.pathname === "/api/provider")
-          return json({ location, data: [{ id: "opencode-go", integrationID: "opencode", name: "OpenCode Go" }] })
+          return json({ location, data: [{ id: "lm9-opencode-go", integrationID: "lm9-opencode", name: "LM9 OpenCode Go" }] })
         if (url.pathname === "/api/model")
-          return json({ location, data: [{ ...model("glm-5-go", "GLM-5", 1), providerID: "opencode-go" }] })
+          return json({ location, data: [{ ...model("glm-5-go", "GLM-5", 1), providerID: "lm9-opencode-go" }] })
         if (url.pathname === "/api/experimental/usage/limits")
           return json({
             location,
@@ -295,7 +295,7 @@ test("/usage lists the Go allowance above the Console limits once the workspace 
   }
 
   const on = await open(true)
-  expect(on).toContain("OpenCode Go")
+  expect(on).toContain("LM9 OpenCode Go")
   // The list holds Go windows as well as models, so the search names neither.
   expect(on).toContain("Search limits")
   expect(on).not.toContain("Search models")
@@ -323,7 +323,7 @@ test("signed-out home shows free-tier cues and /usage opens connect on enter", a
       if (url.pathname === "/api/agent")
         return json({ location, data: [{ id: "build", mode: "primary", hidden: false, permissions: [] }] })
       if (url.pathname === "/api/provider")
-        return json({ location, data: [{ id: "opencode", name: "OpenCode", activation: "auto", package: "opencode" }] })
+        return json({ location, data: [{ id: "lm9-opencode", name: "LM9 OpenCode", activation: "auto", package: "lm9-opencode" }] })
       if (url.pathname === "/api/model")
         return json({
           location,
@@ -332,7 +332,7 @@ test("signed-out home shows free-tier cues and /usage opens connect on enter", a
       if (url.pathname === "/api/integration")
         return json({
           location,
-          data: [{ id: "opencode", name: "OpenCode", methods: [{ type: "oauth", label: "Sign in" }], connections: [] }],
+          data: [{ id: "lm9-opencode", name: "LM9 OpenCode", methods: [{ type: "oauth", label: "Sign in" }], connections: [] }],
         })
       if (url.pathname === "/api/experimental/usage/limits") return json({ location, data: null })
       return undefined
@@ -342,7 +342,7 @@ test("signed-out home shows free-tier cues and /usage opens connect on enter", a
   await setup.ready
   await setup.waitForFrame(
     (frame) =>
-      frame.includes("Big Pickle OpenCode · Free") &&
+      frame.includes("Big Pickle LM9 OpenCode · Free") &&
       frame.includes("● Run /connect to add a provider and start coding"),
   )
 
@@ -364,13 +364,13 @@ test("signed-out home shows free-tier cues and /usage opens connect on enter", a
   await setup.mockInput.typeText("/usage")
   setup.mockInput.pressEnter()
   await setup.waitForFrame(
-    (frame) => frame.includes("Sign in to OpenCode Console") && frame.includes("sign in enter"),
+    (frame) => frame.includes("Sign in to LM9 OpenCode Console") && frame.includes("sign in enter"),
   )
   setup.mockInput.pressEnter()
-  await setup.waitForFrame((frame) => !frame.includes("Sign in to OpenCode Console") && frame.includes("OpenCode"))
+  await setup.waitForFrame((frame) => !frame.includes("Sign in to LM9 OpenCode Console") && frame.includes("LM9 OpenCode"))
 })
 
-test("402 fallback on an OpenCode Console model mentions balance, switching models, and the Console link", async () => {
+test("402 fallback on an LM9 OpenCode Console model mentions balance, switching models, and the Console link", async () => {
   await using state = await tmpdir()
   const session = {
     id: "ses_402_fallback",
@@ -378,7 +378,7 @@ test("402 fallback on an OpenCode Console model mentions balance, switching mode
     location: { directory },
     title: "Out of balance",
     agent: "build",
-    model: { providerID: "opencode", id: "gpt-5.6-sol" },
+    model: { providerID: "lm9-opencode", id: "gpt-5.6-sol" },
     cost: 0,
     tokens: { input: 0, output: 0, reasoning: 0, cache: { read: 0, write: 0 } },
     time: { created: 1, updated: 1 },
@@ -414,7 +414,7 @@ test("402 fallback on an OpenCode Console model mentions balance, switching mode
       if (url.pathname === "/api/agent")
         return json({ location, data: [{ id: "build", mode: "primary", hidden: false, permissions: [] }] })
       if (url.pathname === "/api/provider")
-        return json({ location, data: [{ id: "opencode", integrationID: "opencode", name: "OpenCode" }] })
+        return json({ location, data: [{ id: "lm9-opencode", integrationID: "lm9-opencode", name: "LM9 OpenCode" }] })
       if (url.pathname === "/api/model")
         return json({ location, data: [model("gpt-5.6-sol", "GPT 5.6 Sol", 4)] })
       if (url.pathname === "/api/experimental/usage/limits")
@@ -432,7 +432,7 @@ test("402 fallback on an OpenCode Console model mentions balance, switching mode
   await setup.ready
   await setup.waitForFrame((frame) => frame.includes("Acme is out of balance"))
   const frame = setup.captureCharFrame()
-  expect(frame).toContain("adds balance in OpenCode Console.")
+  expect(frame).toContain("adds balance in LM9 OpenCode Console.")
   expect(frame).toContain("Switch to a free model with")
   expect(frame).toContain("https://opencode.ai/console")
 })

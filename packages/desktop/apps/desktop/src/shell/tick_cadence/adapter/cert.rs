@@ -5,20 +5,20 @@
 use std::sync::Arc;
 use std::sync::atomic::{AtomicU64, Ordering};
 
-use opencode_feature_tick_cadence::browser::BrowserDormancy;
-use opencode_feature_tick_cadence::cert::{CadenceCertKey, HistoryKey, ScaleKey, wrap_waker};
-use opencode_feature_tick_cadence::host::WakerTarget;
-use opencode_feature_tick_cadence::inputs::str_hash;
-use opencode_feature_tick_cadence::rpc::{
+use lm9_opencode_feature_tick_cadence::browser::BrowserDormancy;
+use lm9_opencode_feature_tick_cadence::cert::{CadenceCertKey, HistoryKey, ScaleKey, wrap_waker};
+use lm9_opencode_feature_tick_cadence::host::WakerTarget;
+use lm9_opencode_feature_tick_cadence::inputs::str_hash;
+use lm9_opencode_feature_tick_cadence::rpc::{
     LINE_REVEAL_EARLY_WAKE_GUARD, LINE_REVEAL_MAX_ARMED_SPAN,
 };
-use opencode_feature_tick_cadence::skip_flags::{
+use lm9_opencode_feature_tick_cadence::skip_flags::{
     SKIP_FILES_QUIET, SKIP_HOME_IDLE, SKIP_LAYOUT_QUIET, SKIP_LINE_REVEAL_QUIET,
     SKIP_PLUGINS_QUIET, SKIP_RUNE_MCP_QUIET, SKIP_SWITCHER_IDLE, SKIP_TERMINAL_QUIET,
     SKIP_TIMELINE_QUIET,
 };
 #[cfg(not(target_arch = "wasm32"))]
-use opencode_kernel::{Slot, StateSlots};
+use lm9_opencode_kernel::{Slot, StateSlots};
 #[cfg(not(target_arch = "wasm32"))]
 use rune::WindowHandle;
 use rune::{Tracked, Tx};
@@ -343,10 +343,10 @@ pub(super) fn capture_cert_key(
             crate::rune_mcp::tools::generation(),
             crate::updater::revision_untracked(s)
                 ^ crate::updater::wake_seq().rotate_left(13)
-                ^ opencode_kit::model::project_sandboxes_version().rotate_left(29),
+                ^ lm9_opencode_kit::model::project_sandboxes_version().rotate_left(29),
             crate::themes::generation()
                 ^ (crate::themes::active() as u64).rotate_left(17)
-                ^ (opencode_i18n::I18N.locale_untracked() as u64).rotate_left(33),
+                ^ (lm9_opencode_i18n::I18N.locale_untracked() as u64).rotate_left(33),
             crate::plugin_host::services::app_meta::host_window_closed_seq()
                 ^ crate::plugin_host::services::app_meta::workspace_removed_seq().rotate_left(19)
                 ^ sidecar_pub.rotate_left(41),

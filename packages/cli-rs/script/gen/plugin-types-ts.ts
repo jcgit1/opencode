@@ -392,7 +392,7 @@ const api = `  // The plugin's objects -----------------------------------------
     models(location?: LocationRef): ${server("Model.Info")}[] | undefined
     /** The providers of \`location\`, or where the TUI works; \`undefined\` while they are not loaded. */
     providers(location?: LocationRef): ${server("Provider.Info")}[] | undefined
-    /** The OpenCode Console workspace's usage limits; \`undefined\` while they are not loaded. */
+    /** The LM9 OpenCode Console workspace's usage limits; \`undefined\` while they are not loaded. */
     limits(): ${server("UsageLimits.Info")} | undefined
     model(): ${server("Model.Ref")} | undefined
     info(): Info
@@ -654,11 +654,11 @@ const served = [
   ...[...written.keys()].toSorted().map((name) => written.get(name)!),
 ]
 
-const header = `// OpenCode plugin contract ${schema["x-abi"].major}.${schema["x-abi"].minor}: the types of a script plugin, as the module \`opencode:plugin\`.
+const header = `// LM9 OpenCode plugin contract ${schema["x-abi"].major}.${schema["x-abi"].minor}: the types of a script plugin, as the module \`lm9-opencode:plugin\`.
 // Generated from crates/plugin-abi/schema/v2.json by \`bun run generate\` (script/gen/plugin-types-ts.ts). Do not edit.
 //
 // The host registers the real module; this file only types it for \`tsc\` and editors. Place it beside your plugin
-// (or run \`opencode-native plugin types <dir>\`) and check with \`opencode-native plugin check <dir>\`.
+// (or run \`lm9-opencode-native plugin types <dir>\`) and check with \`lm9-opencode-native plugin check <dir>\`.
 //
 // Handlers that act may be \`async\`: \`await host.confirm({ ... })\` and \`await host.fetch({ ... })\` wait in a
 // straight line, and the plugin goes on with other calls meanwhile. A failed wait rejects with an \`Error\` named
@@ -666,7 +666,7 @@ const header = `// OpenCode plugin contract ${schema["x-abi"].major}.${schema["x
 // what it asks for after a wait is still that mount's, or the activation's. \`sleep\` and \`every\` keep time on the
 // host's clock, with no thread.
 
-declare module "opencode:plugin" {
+declare module "lm9-opencode:plugin" {
   // The contract's definitions --------------------------------------------------------------------------------------
 `
 

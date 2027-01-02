@@ -3,7 +3,7 @@ title: "Harnesses"
 description: "استخدم نماذج Console وGo من وكلاء برمجة وتطبيقات AI أخرى."
 ---
 
-تعمل Console مع وكلاء برمجة غير OpenCode. اربط أداة harness ببوابة Console باستخدام مفتاح API لتتمكّن من استخدام أي
+تعمل Console مع وكلاء برمجة غير LM9 OpenCode. اربط أداة harness ببوابة Console باستخدام مفتاح API لتتمكّن من استخدام أي
 نموذج مدفوع أو نموذج Go. وتُحتسب تكلفة الاستخدام على مساحة عملك شأنها شأن أي طلب آخر.
 
 | Harness                                       | الدفع حسب الاستخدام | Go        | MCP |
@@ -15,7 +15,7 @@ description: "استخدم نماذج Console وGo من وكلاء برمجة و
 | [Pi](/console/harnesses/pi)                   | مدمج      | مدمج  | نعم |
 | [Raycast](/console/harnesses/raycast)         | امتداد     | امتداد | نعم |
 
-لا تتاح نماذج المحادثة في الخطة المجانية إلا من داخل OpenCode. وتتلقى أدوات harness الأخرى HTTP `403` لهذه النماذج،
+لا تتاح نماذج المحادثة في الخطة المجانية إلا من داخل LM9 OpenCode. وتتلقى أدوات harness الأخرى HTTP `403` لهذه النماذج،
 حتى مع مفتاح API من Console. فاستخدم النماذج المدفوعة أو اشتراك Go.
 
 ## Console CLI
@@ -25,12 +25,12 @@ description: "استخدم نماذج Console وGo من وكلاء برمجة و
 
 | Harness          | الأمر                                        |
 | ---------------- | ---------------------------------------------- |
-| Claude Code      | `npx @opencode/console setup claude-code`      |
-| Codex            | `npx @opencode/console setup codex`            |
-| Hermes           | `npx @opencode/console setup hermes`           |
-| OpenClaw         | `npx @opencode/console setup openclaw`         |
-| Pi               | `npx @opencode/console setup pi`               |
-| DeepSeek Harness | `npx @opencode/console setup deepseek-harness` |
+| Claude Code      | `npx @lm9opencode/console setup claude-code`      |
+| Codex            | `npx @lm9opencode/console setup codex`            |
+| Hermes           | `npx @lm9opencode/console setup hermes`           |
+| OpenClaw         | `npx @lm9opencode/console setup openclaw`         |
+| Pi               | `npx @lm9opencode/console setup pi`               |
+| DeepSeek Harness | `npx @lm9opencode/console setup deepseek-harness` |
 
 يفتح متصفحك Console، حيث توافق على تسجيل الدخول وتختار مساحة العمل. ثم تحصل أداة harness على
 
@@ -44,7 +44,7 @@ description: "استخدم نماذج Console وGo من وكلاء برمجة و
 مع ذلك على سياسات مساحة العمل وخوادم MCP والمهارات والتعليمات. ويتوفّر هذا الخيار مع Claude Code وCodex وHermes وOpenClaw.
 
 ```bash
-npx @opencode/console setup codex --keep-provider
+npx @lm9opencode/console setup codex --keep-provider
 ```
 
 ولإعداد أداة harness يدويًا، أو أداة لا يغطيها CLI، استخدم مفتاح API وعناوين URL الأساسية أدناه.
@@ -113,5 +113,5 @@ x-opencode-session: ses_...
 https://opencode.ai/console/mcp
 ```
 
-وتوضّح صفحة كل أداة كيفية إضافته. ويضيف OpenCode الخادم تلقائيًا باسم `opencode_console` عندما تفعّله مساحة عملك،
+وتوضّح صفحة كل أداة كيفية إضافته. ويضيف LM9 OpenCode الخادم تلقائيًا باسم `opencode_console` عندما تفعّله مساحة عملك،
 ويطلب منك تسجيل الدخول من المتصفح عند أول استخدام له.

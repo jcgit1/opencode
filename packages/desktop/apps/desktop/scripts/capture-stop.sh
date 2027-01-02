@@ -4,7 +4,7 @@
 set -eu
 OUT=${1:-captures/stop}
 mkdir -p "$OUT"
-cargo build --release -p opencode-desktop
+cargo build --release -p lm9-opencode-desktop
 TARGET=$(cargo metadata --format-version 1 --no-deps | python3 -c 'import json,sys; print(json.load(sys.stdin)["target_directory"])')
 "$TARGET/release/opencode-desktop" --fixture apps/desktop/assets/fixture.json \
   --scene streaming --zoom 1.6 --script apps/desktop/scripts/stop.json --pointer \

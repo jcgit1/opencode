@@ -1,6 +1,6 @@
 export * as PhotonNormalize from "./photon-normalize.js"
 
-import { base64ToBytes } from "@opencode/util/base64"
+import { base64ToBytes } from "@lm9opencode/util/base64"
 import photonWasm from "#photon-wasm"
 import type { PhotonImage, resize, SamplingFilter } from "@silvia-odwyer/photon-node"
 import path from "node:path"

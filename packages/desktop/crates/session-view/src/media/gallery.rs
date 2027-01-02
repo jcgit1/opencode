@@ -1,12 +1,12 @@
 //! Reply and turn media gallery views (`markdown-image.ts`, `turn-gallery.tsx`,
-//! `media-gallery.css`, `opencode#68464`): aspect-aware bento for images and video, audio
+//! `media-gallery.css`, `lm9-opencode#68464`): aspect-aware bento for images and video, audio
 //! players below it, `+N` overflow scrim button, and per-line fold toggle.
 
 use std::collections::HashMap;
 use std::ops::Range;
 
-use opencode_kit::path::basename;
-use opencode_ui::virtual_key::{format_index_key, with_prefixed_key};
+use lm9_opencode_kit::path::basename;
+use lm9_opencode_ui::virtual_key::{format_index_key, with_prefixed_key};
 use rune::{Color, El, Image, SurfaceFit, TextStyle, Tx, col, el, row, text};
 
 use super::bento::{Frame, Options as BentoOptions, layout_media_bento, media_bento_fits};
@@ -23,7 +23,7 @@ use crate::images::{MediaStore, viewer};
 use crate::palette::Pal;
 use crate::style::{UI_SMALL, arrow};
 
-/// Resolution state of an inline-code media image with fallback lookup (`opencode#68464`).
+/// Resolution state of an inline-code media image with fallback lookup (`lm9-opencode#68464`).
 pub(crate) enum MediaImageState {
     Loading,
     Ready {
@@ -221,7 +221,7 @@ fn build_fold_key(scope: &str, paths: &[String], mentioned: &[String]) -> String
 fn toggle_button_face(p: &Pal, paths: &[String], folded: bool) -> El {
     let names: Vec<&str> = paths.iter().map(|path| basename(path)).collect();
     let files_joined = names.join(", ");
-    let toggle_label = opencode_i18n::t!("ui.markdownMedia.toggle", files = files_joined);
+    let toggle_label = lm9_opencode_i18n::t!("ui.markdownMedia.toggle", files = files_joined);
     row()
         .key("toggle")
         .self_start()
@@ -283,7 +283,7 @@ fn video_tile_wrap(i: usize, frame: &Frame, tile: El) -> El {
 
 #[inline(never)]
 fn more_badge_face(p: &Pal, last: &Frame, hidden_count: usize) -> El {
-    let more_label = opencode_i18n::t!("ui.markdownMedia.more", count = hidden_count);
+    let more_label = lm9_opencode_i18n::t!("ui.markdownMedia.more", count = hidden_count);
     // Leave the last preview clickable, including its center play button for video.
     let width = (44.0 + 10.0 * hidden_count.ilog10() as f32).min(last.width);
     let height = 32.0_f32.min(last.height);
@@ -380,7 +380,7 @@ pub(super) struct ReplyMdArgs<'a> {
 }
 
 mod ops {
-    use opencode_kit::model::Transcript;
+    use lm9_opencode_kit::model::Transcript;
     use rune::{El, Spring, Tx};
 
     use super::{ClipCall, ImageTileWire, on_more_press, on_toggle_press};

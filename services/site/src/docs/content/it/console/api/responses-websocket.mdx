@@ -1,11 +1,11 @@
 ---
 title: "Responses WebSocket"
-description: "Esegui turni di OpenAI Responses su un unico WebSocket con OpenCode Models o Go, continua con previous_response_id e interrompi una risposta in corso."
+description: "Esegui turni di OpenAI Responses su un unico WebSocket con LM9 OpenCode Models o Go, continua con previous_response_id e interrompi una risposta in corso."
 ---
 
 Responses WebSocket tiene aperta una connessione per una conversazione invece di inviare una nuova richiesta HTTP a ogni turno. Ogni turno è una normale richiesta Responses, quindi routing dei modelli, traduzione del protocollo, fatturazione e utilizzo funzionano come sull'endpoint [OpenAI Responses](/console/api/inference#openai-responses). Il contesto della conversazione non si conserva dopo la chiusura della connessione.
 
-Usalo con un modello a pagamento di [OpenCode Models](/console/models) o un abbonamento [Go](/console/go) dal tuo client. I modelli chat gratuiti sono disponibili solo dentro OpenCode.
+Usalo con un modello a pagamento di [LM9 OpenCode Models](/console/models) o un abbonamento [Go](/console/go) dal tuo client. I modelli chat gratuiti sono disponibili solo dentro LM9 OpenCode.
 
 ## Endpoint
 
@@ -42,8 +42,8 @@ npm install ws
 ```js
 import WebSocket from "ws"
 
-const apiKey = process.env.OPENCODE_API_KEY
-if (!apiKey) throw new Error("Set OPENCODE_API_KEY before running this example.")
+const apiKey = process.env.LM9_OPENCODE_API_KEY
+if (!apiKey) throw new Error("Set LM9_OPENCODE_API_KEY before running this example.")
 
 const socket = new WebSocket("wss://opencode.ai/inference/openai/v1/responses", {
   headers: {
@@ -87,7 +87,7 @@ socket.on("error", (error) => console.error(error))
 ```
 
 ```bash
-OPENCODE_API_KEY=oc_sk_... node example.mjs
+LM9_OPENCODE_API_KEY=oc_sk_... node example.mjs
 ```
 
 Per continuare sulla stessa connessione, usa la sezione successiva.

@@ -1,12 +1,12 @@
 use std::rc::Rc;
 
-use opencode_i18n::{plural, t};
-use opencode_kit::model::Project;
-use opencode_kit::servers::ServerKey;
-use opencode_ui::focus::FocusExt;
-use opencode_ui::palette::Pal;
-use opencode_ui::popup::{self, Item, Menu};
-use opencode_ui::virtual_key::with_prefixed_key;
+use lm9_opencode_i18n::{plural, t};
+use lm9_opencode_kit::model::Project;
+use lm9_opencode_kit::servers::ServerKey;
+use lm9_opencode_ui::focus::FocusExt;
+use lm9_opencode_ui::palette::Pal;
+use lm9_opencode_ui::popup::{self, Item, Menu};
+use lm9_opencode_ui::virtual_key::with_prefixed_key;
 use rune::{El, Tx, el, icon, row, spacer, text};
 use rune_kit::shell::TabItemStatus;
 use rune_theme_opencode::icons as ic;
@@ -81,9 +81,9 @@ pub(super) fn render_section_header(s: &App, p: &Pal, sec: &Section, options: bo
         }
         let mut h = DefaultHasher::new();
         (
-            (p.theme, p.generation, p.dark, p.forced, p.readable, opencode_ui::readability::stamp()),
-            opencode_i18n::locale().id(),
-            opencode_ui::scroller::device_scale().to_bits(),
+            (p.theme, p.generation, p.dark, p.forced, p.readable, lm9_opencode_ui::readability::stamp()),
+            lm9_opencode_i18n::locale().id(),
+            lm9_opencode_ui::scroller::device_scale().to_bits(),
             icons_ver,
             (sec.id.as_str(), sec.collapsible, sec.collapsed, sec.running, sec.hidden_mark.map(|m| m as u8)),
             (sec.hidden_sessions.len(), sec.rows.len()),
@@ -180,7 +180,7 @@ pub(super) fn render_section_header(s: &App, p: &Pal, sec: &Section, options: bo
                 .radius(if tray { 0.0 } else { section_head::RADIUS }),
         );
         // A header that can't fold (Group by Date's Today) is only its name (`SectionHeader`'s
-        // fallback, `list.tsx`, `opencode#69418`).
+        // fallback, `list.tsx`, `lm9-opencode#69418`).
         if sec.collapsible {
             hdr = hdr.role("button").hover(p.hover).focus_inset(p);
         }

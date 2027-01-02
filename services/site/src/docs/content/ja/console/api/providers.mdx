@@ -3,7 +3,7 @@ title: "プロバイダー API"
 description: "Console のキーを使って、ワークスペースに接続したプロバイダーを Console のゲートウェイ経由で呼び出します。"
 ---
 
-ワークスペースに接続したすべての[プロバイダー](/console/providers)は、それぞれ固有の URL で Console のゲートウェイから提供されます。OpenCode は `/connect` の後に自動的に使用します。自分のツールから同じプロバイダーを使うには、直接呼び出してください。Console は転送前にプロバイダーの認証情報を追加するため、プロバイダーのシークレットがワークスペースの外に出ることはありません。
+ワークスペースに接続したすべての[プロバイダー](/console/providers)は、それぞれ固有の URL で Console のゲートウェイから提供されます。LM9 OpenCode は `/connect` の後に自動的に使用します。自分のツールから同じプロバイダーを使うには、直接呼び出してください。Console は転送前にプロバイダーの認証情報を追加するため、プロバイダーのシークレットがワークスペースの外に出ることはありません。
 
 ```bash
 curl -X POST "https://opencode.ai/inference/custom/conn_.../chat/completions" \

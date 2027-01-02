@@ -72,7 +72,7 @@ export function install() {
 
   const manifest = {
     site: location.origin,
-    about: "OpenCode, the open source coding agent",
+    about: "LM9 OpenCode, the open source coding agent",
     pages: {
       product: url("/product"),
       docs: url(docsTopics[0].href),
@@ -105,7 +105,7 @@ export function install() {
       say(["› ", dim], [found, strong])
       return found
     }
-    say([`Install OpenCode${os ? ` on ${os}` : ""}:`, dim])
+    say([`Install LM9 OpenCode${os ? ` on ${os}` : ""}:`, dim])
     forThisComputer.forEach((id) => say(["› ", dim], [command(id) ?? "", strong], [`   # ${id}`, dim]))
     say(["Others: opencode.install('npm' | 'bun' | 'brew' | 'paru' | 'curl'). Pick one: opencode.install.pick()", dim])
     return command(forThisComputer[0])
@@ -135,7 +135,7 @@ export function install() {
           )
           greet(colors, say)
           say([
-            "OpenCode Lite won't start on its own in this browser again. Type opencode.try() to bring it back.",
+            "LM9 OpenCode Lite won't start on its own in this browser again. Type opencode.try() to bring it back.",
             dim,
           ])
         },
@@ -175,20 +175,20 @@ export function install() {
   const api = {
     help() {
       console.table({
-        "opencode.install()": "the install command for this computer",
-        "opencode.install('brew')": "or one of: curl, npm, bun, brew, paru",
-        "opencode.install.pick()": "choose one with the arrow keys and copy it",
-        "opencode.download()": "desktop builds; download('mac-arm') starts one",
-        "opencode.mobile()": androidSoon
+        "lm9-opencode.install()": "the install command for this computer",
+        "lm9-opencode.install('brew')": "or one of: curl, npm, bun, brew, paru",
+        "lm9-opencode.install.pick()": "choose one with the arrow keys and copy it",
+        "lm9-opencode.download()": "desktop builds; download('mac-arm') starts one",
+        "lm9-opencode.mobile()": androidSoon
           ? "the iPhone app on the App Store, Android coming soon"
           : "the iPhone and Android apps",
-        "opencode.sdk()": "the TypeScript SDK",
-        "opencode.models()": "the free models, live from models.dev",
-        "opencode.docs('agents')": "open a docs page; docs() lists them",
-        "opencode.agents()": "this site, for agents",
-        "opencode.contribute()": "help build OpenCode",
-        "opencode.manifest": "all of the above, as one object",
-        "opencode.try()": "OpenCode Lite in this console: a sandbox, nothing to install",
+        "lm9-opencode.sdk()": "the TypeScript SDK",
+        "lm9-opencode.models()": "the free models, live from models.dev",
+        "lm9-opencode.docs('agents')": "open a docs page; docs() lists them",
+        "lm9-opencode.agents()": "this site, for agents",
+        "lm9-opencode.contribute()": "help build LM9 OpenCode",
+        "lm9-opencode.manifest": "all of the above, as one object",
+        "lm9-opencode.try()": "LM9 OpenCode Lite in this console: a sandbox, nothing to install",
       })
     },
     install: Object.assign(
@@ -212,16 +212,16 @@ export function install() {
     mobile() {
       const devices = (soon: boolean) =>
         mobileStores.filter((store) => store.soon === soon).map((store) => store.device)
-      say([`OpenCode Mobile for ${devices(false).join(" and ")}: ${url("/mobile")}`])
+      say([`LM9 OpenCode Mobile for ${devices(false).join(" and ")}: ${url("/mobile")}`])
       for (const store of mobileStores.filter((item) => !item.soon))
         say([`${store.device} on ${store.label}: ${store.href}`, dim])
       if (devices(true).length > 0) say([`Coming soon to ${devices(true).join(" and ")}.`, dim])
-      say(["Pair it with your computer: run opencode pair in a terminal.", dim])
+      say(["Pair it with your computer: run lm9-opencode pair in a terminal.", dim])
       return url("/mobile")
     },
     sdk() {
       say(["› ", dim], [manifest.sdk.install, strong])
-      say(['import { OpenCode } from "@opencode/sdk"'])
+      say(['import { LM9 OpenCode } from "@lm9opencode/sdk"'])
       say([`Docs: ${manifest.sdk.docs}`, dim])
       return manifest.sdk.install
     },
@@ -239,7 +239,7 @@ export function install() {
         return freeModels
       }
       console.table(Object.fromEntries(live.map((model) => [model.name, { id: `opencode/${model.id}` }])))
-      say([`No account needed. Try one: opencode run -m opencode/${live[0].id} "hello"`, dim])
+      say([`No account needed. Try one: lm9-opencode run -m opencode/${live[0].id} "hello"`, dim])
       return live.map((model) => `opencode/${model.id}`)
     },
     docs(topic?: string) {
@@ -260,12 +260,12 @@ export function install() {
         "One page as Markdown": `${url("/desktop.md")} (or send Accept: text/markdown)`,
         Sitemap: manifest.agents.sitemap,
         Releases: `${manifest.agents.releases.rss}  ${manifest.agents.releases.json}`,
-        "OpenCode server API": manifest.agents.openapi,
+        "LM9 OpenCode server API": manifest.agents.openapi,
       })
       return manifest.agents.llms
     },
     contribute() {
-      say(["OpenCode is open source (MIT). Come build it with us:"])
+      say(["LM9 OpenCode is open source (MIT). Come build it with us:"])
       say([`  Good first issues  ${config.github.repoUrl}/contribute`, dim])
       say([`  Contributing       ${config.github.repoUrl}/blob/dev/CONTRIBUTING.md`, dim])
       say([`  Discord            ${config.social.discord}`, dim])
@@ -274,10 +274,10 @@ export function install() {
     manifest,
     async try() {
       localStorage.removeItem(liteQuitKey)
-      if (lite) return say(["OpenCode Lite is already running. Click an empty part of the page, then type.", dim])
+      if (lite) return say(["LM9 OpenCode Lite is already running. Click an empty part of the page, then type.", dim])
       say(["Click an empty part of the page, then type: keys reach the console app through the page.", dim])
       if (["ios", "android"].includes(detectPlatform() ?? ""))
-        return say(["OpenCode Lite needs a desktop browser with DevTools. Try https://textjs.org/opencode", dim])
+        return say(["LM9 OpenCode Lite needs a desktop browser with DevTools. Try https://textjs.org/opencode", dim])
       if (/^((?!chrome|android).)*safari/i.test(navigator.userAgent))
         say(["In Safari, turn on Settings › Advanced › Show features for web developers.", dim])
       const started = await startLite().then(
@@ -286,13 +286,13 @@ export function install() {
       )
       if (!started)
         return say([
-          "OpenCode Lite couldn't load here. Try it at https://textjs.org/opencode, or install OpenCode: opencode.install()",
+          "LM9 OpenCode Lite couldn't load here. Try it at https://textjs.org/opencode, or install LM9 OpenCode: opencode.install()",
           dim,
         ])
     },
-    toString: () => "opencode: type opencode.help()",
+    toString: () => "lm9-opencode: type opencode.help()",
   }
-  Object.defineProperty(window, "opencode", { value: api, configurable: true, writable: true })
+  Object.defineProperty(window, "lm9-opencode", { value: api, configurable: true, writable: true })
   return { api, startLite, greet: () => greet(colors, say) }
 }
 
@@ -309,7 +309,7 @@ async function textjs<T>(name: "lite" | "picker") {
 
 /** The view-source logo (the wordmark with a ░ drop shadow) in colour, then three lines. */
 function greet(colors: typeof brand.light, say: (...parts: [string, string?][]) => void) {
-  const word = [..."opencode"] as Letter[]
+  const word = [..."lm9-opencode"] as Letter[]
   const ink = (x: number, y: number) => {
     const letter = word[Math.floor(x / 10)]
     const column = Math.floor((x % 10) / 2)
@@ -336,13 +336,13 @@ function greet(colors: typeof brand.light, say: (...parts: [string, string?][]) 
     text += "\n"
   })
   console.log(text, ...styles)
-  say(["OpenCode, the open source coding agent.", `font-weight:bold;color:${colors.code}`])
+  say(["LM9 OpenCode, the open source coding agent.", `font-weight:bold;color:${colors.code}`])
   say(
     ["Type ", `color:${colors.dim}`],
-    ["opencode.help()", `color:${colors.link}`],
+    ["lm9-opencode.help()", `color:${colors.link}`],
     [" to install, download or read the docs from here.", `color:${colors.dim}`],
   )
-  say(["Or try OpenCode right in this console: ", `color:${colors.dim}`], ["opencode.try()", `color:${colors.link}`])
+  say(["Or try LM9 OpenCode right in this console: ", `color:${colors.dim}`], ["lm9-opencode.try()", `color:${colors.link}`])
   const links = [
     ["Contribute", config.github.repoUrl],
     ["Good first issues", `${config.github.repoUrl}/labels/good%20first%20issue`],

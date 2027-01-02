@@ -1,7 +1,7 @@
 // #region docs
 import { Effect } from "effect"
-import { AI, ai } from "@opencode/ai/effect"
-import { openai } from "@opencode/ai/providers"
+import { AI, ai } from "@lm9opencode/ai/effect"
+import { openai } from "@lm9opencode/ai/providers"
 // #endregion
 
 // #region text

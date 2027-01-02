@@ -98,7 +98,7 @@ pub fn start_background(
     }
     match home_res {
         .Ok(.Some(_)) => (),
-        .Ok(.None) => return .Err("not paired yet; run `opencode-worker join <link>` first"),
+        .Ok(.None) => return .Err("not paired yet; run `lm9-opencode-worker join <link>` first"),
         .Err(_) => return .Err("failed to read home.json in ${state_dir}"),
     }
     if is_worker_locked(state_dir) {
@@ -245,7 +245,7 @@ pub fn install_service(state_dir: str, exe_path: str) needs { std.sys.Fs, std.sy
         std.sys.Stdio.eprintln("error: cannot create ${bin_dir}")
         return ()
     }
-    let stable_bin = std.path.join(bin_dir, "opencode-worker")
+    let stable_bin = std.path.join(bin_dir, "lm9-opencode-worker")
     if real_exe.is_empty() {
         std.sys.Stdio.eprintln("warning: could not determine current binary path; service will point to ${stable_bin}")
     } else if real_exe != stable_bin {
@@ -272,8 +272,8 @@ pub fn install_service(state_dir: str, exe_path: str) needs { std.sys.Fs, std.sy
             std.sys.Stdio.eprintln("error: cannot create ${unit_dir}")
             return ()
         }
-        let unit_path = std.path.join(unit_dir, "opencode-worker.service")
-        let unit = "[Unit]\nDescription=OpenCode Worker\nAfter=network-online.target\n\n[Service]\nExecStart=${stable_bin} --state ${state_dir} run\nRestart=on-failure\nRestartSec=2\n\n[Install]\nWantedBy=default.target\n"
+        let unit_path = std.path.join(unit_dir, "lm9-opencode-worker.service")
+        let unit = "[Unit]\nDescription=LM9 OpenCode Worker\nAfter=network-online.target\n\n[Service]\nExecStart=${stable_bin} --state ${state_dir} run\nRestart=on-failure\nRestartSec=2\n\n[Install]\nWantedBy=default.target\n"
         let wr_unit: Result<(), std.sys.IoError> = try {
             std.sys.Fs.write(unit_path, std.bytes.of_str(unit))?
             .Ok(())
@@ -287,7 +287,7 @@ pub fn install_service(state_dir: str, exe_path: str) needs { std.sys.Fs, std.sy
         if run_cmd_checked("systemctl", ["--user", "daemon-reload"]) is .Err(msg) {
             std.sys.Stdio.eprintln("warning: ${msg}")
         }
-        if run_cmd_checked("systemctl", ["--user", "enable", "--now", "opencode-worker.service"]) is .Err(msg) {
+        if run_cmd_checked("systemctl", ["--user", "enable", "--now", "lm9-opencode-worker.service"]) is .Err(msg) {
             std.sys.Stdio.eprintln("warning: ${msg}")
         }
         std.sys.Stdio.eprintln("Installed systemd user service: ${unit_path}")
@@ -325,7 +325,7 @@ pub fn install_service(state_dir: str, exe_path: str) needs { std.sys.Fs, std.sy
 
 pub fn uninstall_service() needs { std.sys.Fs, std.sys.Env, std.sys.Process, std.sys.Stdio } {
     if std.os.target() is .Linux {
-        if run_cmd_checked("systemctl", ["--user", "disable", "--now", "opencode-worker.service"]) is .Err(msg) {
+        if run_cmd_checked("systemctl", ["--user", "disable", "--now", "lm9-opencode-worker.service"]) is .Err(msg) {
             std.sys.Stdio.eprintln("warning: ${msg}")
         }
         let unit_path = std.path.join(platform_home(), ".config/systemd/user/opencode-worker.service")

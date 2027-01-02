@@ -15,24 +15,24 @@ Kjør den fra TUI-en med et mål:
 /review src/auth.ts
 ```
 
-OpenCode sender `Review src/auth.ts for bugs and missing tests.` som en brukerprompt.
+LM9 OpenCode sender `Review src/auth.ts for bugs and missing tests.` som en brukerprompt.
 
 ## Markdown
 
-Legg globale kommandoer i `~/.config/opencode/commands/` og prosjektkommandoer i `.opencode/commands/`.
+Legg globale kommandoer i `~/.config/lm9-opencode/commands/` og prosjektkommandoer i `.opencode/commands/`.
 
 ```text
-~/.config/opencode/commands/review.md
+~/.config/lm9-opencode/commands/review.md
 .opencode/commands/review.md
 ```
 
-OpenCode finner bare `.md`-filer. For filer i underkataloger blir stien til kommandonavnet, med `/` som skilletegn:
+LM9 OpenCode finner bare `.md`-filer. For filer i underkataloger blir stien til kommandonavnet, med `/` som skilletegn:
 
 ```md title=".opencode/commands/team/review.md"
 Review $ARGUMENTS using the team's checklist.
 ```
 
-Kjør kommandoen fra underkatalogen som `/team/review src/auth.ts`. OpenCode finner også den gamle katalogen `command/`,
+Kjør kommandoen fra underkatalogen som `/team/review src/auth.ts`. LM9 OpenCode finner også den gamle katalogen `command/`,
 men bruk `commands/` for nye filer.
 
 Legg til YAML-frontmatter når kommandoen trenger metadata. Den trimmede Markdown-teksten er alltid promptmalen.
@@ -49,10 +49,10 @@ Review $ARGUMENTS. Report bugs first.
 
 ## JSON
 
-Definer kommandoer under `commands` i en hvilken som helst OpenCode JSON- eller JSONC-[konfigurasjonsfil](/config). Hver kommando krever en
+Definer kommandoer under `commands` i en hvilken som helst LM9 OpenCode JSON- eller JSONC-[konfigurasjonsfil](/config). Hver kommando krever en
 `template`.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "commands": {
@@ -79,7 +79,7 @@ Markdown-frontmatter og JSON-oppføringer godtar de samme feltene, bortsett fra 
 
 For eksempel setter denne JSON-kommandoen hvert gjeldende valgfrie felt:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "commands": {
     "audit": {
@@ -121,11 +121,11 @@ Plassholderen med det høyeste tallet bruker argumentet sitt og alt etter det. M
 Compare $1 with $2.
 ```
 
-For `/compare api stable branch` sender OpenCode `Compare api with stable branch.`
+For `/compare api stable branch` sender LM9 OpenCode `Compare api with stable branch.`
 
 ## Fallback
 
-Når en mal ikke har `$ARGUMENTS` eller en posisjonsplassholder, legger OpenCode til ikke-tomme argumenter etter en tom linje.
+Når en mal ikke har `$ARGUMENTS` eller en posisjonsplassholder, legger LM9 OpenCode til ikke-tomme argumenter etter en tom linje.
 
 ```md title=".opencode/commands/explain.md"
 Explain this code clearly.
@@ -149,8 +149,8 @@ Review this diff:
 !`git diff --stat && git diff`
 ```
 
-OpenCode kjører hver blokk med valgt shell på den aktive prosjektplasseringen og setter inn de samlede utdataene.
-OpenCode erstatter først plassholderne med argumentene:
+LM9 OpenCode kjører hver blokk med valgt shell på den aktive prosjektplasseringen og setter inn de samlede utdataene.
+LM9 OpenCode erstatter først plassholderne med argumentene:
 
 ```md title=".opencode/commands/history.md"
 Summarize these commits:
@@ -161,7 +161,7 @@ Summarize these commits:
 For `/history 5` mottar shell-prosessen `git log --oneline -5`. Ikke bruk argumenter fra ukjente kilder i slike blokker.
 
 <Callout type="warning">
-  OpenCode kjører terminalblokkene når kommandoen evalueres, uten å sjekke agentens verktøytillatelser. Bruk bare kommandoer fra
+  LM9 OpenCode kjører terminalblokkene når kommandoen evalueres, uten å sjekke agentens verktøytillatelser. Bruk bare kommandoer fra
   kilder du stoler på.
 </Callout>
 
@@ -173,7 +173,7 @@ Lagrede maler utvider ikke `@path`; det forblir vanlig prompttekst.
 Review @README.md.
 ```
 
-Legg ved en fil i composer når du kjører kommandoen. OpenCode tar med vedleggene fra composer
+Legg ved en fil i composer når du kjører kommandoen. LM9 OpenCode tar med vedleggene fra composer
 når den sender den ferdig utfylte prompten.
 
 ## Kjøring
@@ -223,7 +223,7 @@ Audit $ARGUMENTS for bugs and missing tests.
 ```
 
 Økten som startet kommandoen, forblir tilgjengelig og beholder agenten og modellen sin. Når den underordnede økten er ferdig,
-sender OpenCode resultatet eller feilen tilbake til økten som startet den.
+sender LM9 OpenCode resultatet eller feilen tilbake til økten som startet den.
 
 | Verdi | Atferd |
 | --- | --- |
@@ -246,16 +246,16 @@ Dette eksempelet kjører i gjeldende økt fordi `subagent` har forrang.
 Markdown- og JSON-kommandoer deler ett register. Senere kilder erstatter tidligere kommandoer med samme navn.
 
 ```text
-~/.config/opencode/commands/review.md   # Lower priority
+~/.config/lm9-opencode/commands/review.md   # Lower priority
 .opencode/commands/review.md           # Replaces the global command
 ```
 
 Prosjektkilder har forrang over globale kilder. I prosjektet har kilder nærmere gjeldende katalog forrang over kilder lenger opp i katalogtreet.
-En egendefinert definisjon kan også erstatte en tidligere innebygd kommando. OpenCode laster inn kommandofiler og konfigurasjonsendringer
+En egendefinert definisjon kan også erstatte en tidligere innebygd kommando. LM9 OpenCode laster inn kommandofiler og konfigurasjonsendringer
 automatisk.
 
 ```md title=".opencode/commands/review.md"
 Review only the staged changes: !`git diff --cached`
 ```
 
-Lagring av denne filen oppdaterer `/review` uten å starte OpenCode på nytt.
+Lagring av denne filen oppdaterer `/review` uten å starte LM9 OpenCode på nytt.

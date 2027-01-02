@@ -1,5 +1,5 @@
 //! Desktop's session title regeneration (`packages/app/src/session/commands/regenerate-title-machine.ts`,
-//! `regenerate-title.tsx`, `opencode#66396`, `opencode#67748`): `/rename <title>` renames the
+//! `regenerate-title.tsx`, `lm9-opencode#66396`, `lm9-opencode#67748`): `/rename <title>` renames the
 //! session, and a bare `/rename`, Generate session title, or any session menu's Regenerate title
 //! asks the server to generate a new title from the conversation so far (an empty title PATCH).
 //!
@@ -9,10 +9,10 @@
 
 use std::cell::Cell;
 
-use opencode_i18n::t;
-use opencode_kit::client::Write;
-use opencode_kit::servers::ServerKey;
-use opencode_kit::wire_error::WireError;
+use lm9_opencode_i18n::t;
+use lm9_opencode_kit::client::Write;
+use lm9_opencode_kit::servers::ServerKey;
+use lm9_opencode_kit::wire_error::WireError;
 use rune::{Tx, WakeKey};
 
 use crate::SessionMenuHost;
@@ -248,7 +248,7 @@ pub fn set_title(host: &mut dyn SessionMenuHost, id: &str, words: &str) {
 }
 
 /// Triggers AI title regeneration for `session` on `server` (any connected server;
-/// `regenerate-title.tsx`, `opencode#67748`).
+/// `regenerate-title.tsx`, `lm9-opencode#67748`).
 pub fn regenerate(host: &mut dyn SessionMenuHost, server: &ServerKey, id: &str) {
     let info = on_server(host, server, |h| {
         h.session(id).map(|i| (i.parent.is_some(), i.title.clone()))

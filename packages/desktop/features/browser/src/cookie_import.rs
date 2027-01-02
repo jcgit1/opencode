@@ -117,7 +117,7 @@ impl CookieJobs {
             && ready
             && engine_cookies
             && self.migration.is_unstarted()
-            && opencode_platform::storage::is_ready()
+            && lm9_opencode_platform::storage::is_ready()
     }
 
     #[inline]
@@ -312,7 +312,7 @@ fn start_import_worker(
     let slot: Arc<Mutex<Option<PreparedRead>>> = Arc::new(Mutex::new(None));
     let filled = slot.clone();
     let waker = app.raw_waker();
-    let now_secs = (opencode_platform::wall_ms() as f64) / 1000.0;
+    let now_secs = (lm9_opencode_platform::wall_ms() as f64) / 1000.0;
     let spawned = std::thread::Builder::new().name(thread_name.into()).spawn(move || {
         let prepared = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             work().map(|read| {
@@ -715,4 +715,4 @@ fn read_disk_count(profile: &std::path::Path) -> Option<usize> {
 
 /// The engine's persistence probe cookie (`apps/browser-engine/src/cookies.rs`), never counted.
 const PROBE_COOKIE_HOST: &str = "cookie-check.opencode.invalid";
-const PROBE_COOKIE_NAME: &str = "opencode_cookie_check";
+const PROBE_COOKIE_NAME: &str = "lm9_opencode_cookie_check";

@@ -28,7 +28,7 @@ const allowed: { file: string; text?: string; reason: string }[] = [
   },
   {
     file: "src/lib/voice-answers.ts",
-    text: "opencode zen",
+    text: "lm9-opencode zen",
     reason: "a question the voice assistant matches, so people who ask for the old name get the answer",
   },
 ]
@@ -72,7 +72,7 @@ async function scan(pattern: string, read: (file: string, source: string) => str
 describe("product name", () => {
   test("the matcher finds the old name and skips identifiers", () => {
     expect(
-      ["Zen", "OpenCode Zen", "opencode zen", "Use Zen with", "Zenを使用", "Zen'i", "将 Zen 与"].every(matches),
+      ["Zen", "LM9 OpenCode Zen", "lm9-opencode zen", "Use Zen with", "Zenを使用", "Zen'i", "将 Zen 与"].every(matches),
     ).toBe(true)
     expect(
       ["zen.faq.q1", "/zen", "/zen/v1/chat/completions", "ZenData", "zenApiKey", "Zenburn", "citizen", "frozen"].some(

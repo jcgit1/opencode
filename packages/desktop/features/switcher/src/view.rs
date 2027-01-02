@@ -2,12 +2,12 @@
 //! dialog (`dialog.css:141-234`) over `SearchList` (`ui/forms/search-list/search-list.css`), its
 //! rows `PaletteRow` with `palette-menu.css`'s title and `keybind.css`'s chips.
 
-use opencode_i18n::t;
-use opencode_ui::dialog as dlg;
-use opencode_ui::palette::{Elevate as _, Pal};
-use opencode_ui::style::{UI, UI_SMALL, touch_controls};
-use opencode_ui::virtual_key::{format_u64, with_prefixed_key, with_stack_key_parts};
-use opencode_ui::widgets::DialogSize;
+use lm9_opencode_i18n::t;
+use lm9_opencode_ui::dialog as dlg;
+use lm9_opencode_ui::palette::{Elevate as _, Pal};
+use lm9_opencode_ui::style::{UI, UI_SMALL, touch_controls};
+use lm9_opencode_ui::virtual_key::{format_u64, with_prefixed_key, with_stack_key_parts};
+use lm9_opencode_ui::widgets::DialogSize;
 use rune::{Cx, Direction, El, RetainedRegion, Span, Spring, TextStyle, Transition, Tx, col, el, row, text};
 use rune_theme_opencode::icons as ic;
 
@@ -21,7 +21,7 @@ mod tabs;
 use memo::memo_row;
 use snippet::{SNIPPET_H, SnippetQuery, snippet};
 
-pub use opencode_ui::dialog::highlight_match as highlighted;
+pub use lm9_opencode_ui::dialog::highlight_match as highlighted;
 pub use parts::relative_time;
 pub use snippet::{snippet_line, snippet_line_parts};
 
@@ -133,8 +133,8 @@ impl<H: SwitcherPalette> SwitcherDialogOps for H {
     }
 
     fn scroll(&self, p: &Pal, viewport: El, content: El) -> El {
-        opencode_ui::scroller::scroller("switcher-scroll")
-            .bar(opencode_ui::scroller::Bar::MenuScroll)
+        lm9_opencode_ui::scroller::scroller("switcher-scroll")
+            .bar(lm9_opencode_ui::scroller::Bar::MenuScroll)
             .build::<H>(p, viewport, content)
     }
 

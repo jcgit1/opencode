@@ -3,7 +3,7 @@
 //! draws (`event_row::notice_mark`), so the same notice never changes icon or loses its failure
 //! state when it groups (Hex annotation `1796927034837`).
 
-use opencode_kit::model::{Notice, NoticeKind, Outcome};
+use lm9_opencode_kit::model::{Notice, NoticeKind, Outcome};
 use rune::{El, Icon, Transition, col, row, text};
 
 use super::event_row;
@@ -81,15 +81,15 @@ impl NoticeGlyph {
 }
 
 fn instructions_updated() -> &'static str {
-    opencode_i18n::t!("ui.sessionTimeline.notice.instructionsUpdated")
+    lm9_opencode_i18n::t!("ui.sessionTimeline.notice.instructionsUpdated")
 }
 
 fn restart() -> &'static str {
-    opencode_i18n::t!("ui.sessionTimeline.notice.restart")
+    lm9_opencode_i18n::t!("ui.sessionTimeline.notice.restart")
 }
 
 fn failed_job(title: &str) -> (&'static str, String) {
-    let failed = opencode_i18n::t!("ui.toolErrorCard.failed");
+    let failed = lm9_opencode_i18n::t!("ui.toolErrorCard.failed");
     let words = if title.is_empty() { failed.to_owned() } else { format!("{title}, {failed}") };
     (failed, words)
 }
@@ -167,7 +167,7 @@ impl NoticeHeading {
         let title = text(&*self.title).key("title").font(UI).color(ink).truncate_fade().shrink().min_w(0.0);
         let words = row().key("words").gap(tiles::TILE_GAP).center_y().shrink().min_w(0.0).child(mark.a11y_hidden()).child(title);
         if matches!(self.style, HeadingStyle::FailedJob) {
-            let failed = opencode_i18n::t!("ui.toolErrorCard.failed");
+            let failed = lm9_opencode_i18n::t!("ui.toolErrorCard.failed");
             return words.child(text(failed).key("failed").font(UI).color(p.danger));
         }
         words
@@ -279,7 +279,7 @@ fn classic_plain(p: &Pal, n: &Notice) -> El {
     // never swaps its icon or hides an error (Hex annotation `1796927034837`).
     let glyph = NoticeGlyph::of(n).icon();
     let line = |failed: bool, said: &str, kids: Vec<El>| {
-        // `min-h-4` (`timeline-next/row.tsx:1098`, `opencode#67760`): 16 pt line height with 0 overhang.
+        // `min-h-4` (`timeline-next/row.tsx:1098`, `lm9-opencode#67760`): 16 pt line height with 0 overhang.
         row()
             .key("notice")
             .w_full()

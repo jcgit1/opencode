@@ -7,7 +7,7 @@
 //!   can still report old `outdated` flags; each finding stays until a settled list read agrees
 //!   with it (`#64525`).
 //! - Never reads the removed `ready` flag (`#64527`).
-//! - Older OpenCode servers (`v2.2.6`, `v2.3.0`) returning `404`/`405`/`501` transition cleanly
+//! - Older LM9 OpenCode servers (`v2.2.6`, `v2.3.0`) returning `404`/`405`/`501` transition cleanly
 //!   to [`State::Unsupported`] with zero error toasts, hiding update controls quietly until the
 //!   selected server changes or reconnects.
 //! - Nothing ever checks or installs without an explicit user click (`Event::CheckRequested` /
@@ -15,7 +15,7 @@
 
 use std::collections::HashMap;
 
-use opencode_kit::model::PluginInfo;
+use lm9_opencode_kit::model::PluginInfo;
 
 /// One package update in flight; `id` distinguishes it from updates on earlier servers.
 #[derive(Clone, Debug, PartialEq, Eq)]

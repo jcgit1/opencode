@@ -1,8 +1,8 @@
 export * as EffectSdk from "./effect"
 
-import { OpenCode } from "@opencode/client/effect"
-import { Session } from "@opencode/core/session"
-import type { Workspace } from "@opencode/core/workspace"
+import { LM9OpenCode } from "@lm9opencode/client/effect"
+import { Session } from "@lm9opencode/core/session"
+import type { Workspace } from "@lm9opencode/core/workspace"
 import { Effect } from "effect"
 import type { Config, Scope } from "effect"
 import { FetchHttpClient, HttpClient } from "effect/http"
@@ -24,13 +24,13 @@ export const createWithHost: <R = never, H extends EmbeddedHost.RequestHandler =
   { readonly sdk: Interface; readonly host: EmbeddedHost.Interface<H> },
   Config.ConfigError | Error,
   Scope.Scope | R
-> = Effect.fn("OpenCode.create")(function* <
+> = Effect.fn("LM9 OpenCode.create")(function* <
   R = never,
   H extends EmbeddedHost.RequestHandler = EmbeddedHost.RequestHandler,
 >(options: CreateOptions<R> = {}, embed: EmbeddedHost.EmbedOptions<H> = {}) {
   const host = yield* Effect.acquireRelease(EmbeddedHost.create(options, embed), (host) => Effect.promise(host.close))
   const httpClient = yield* HttpClient.HttpClient.pipe(Effect.provide(FetchHttpClient.layer))
-  const client = yield* OpenCode.make({ baseUrl: "http://opencode.local" }).pipe(
+  const client = yield* LM9OpenCode.make({ baseUrl: "http://opencode.local" }).pipe(
     Effect.provideService(
       HttpClient.HttpClient,
       // FetchHttpClient reads Fetch at request time; callers must not replace this host's in-process transport.

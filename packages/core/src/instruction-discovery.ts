@@ -1,8 +1,8 @@
 export * as InstructionDiscovery from "./instruction-discovery.js"
 
 import { Context, Effect, Layer, Schema, Types } from "effect"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
-import { LineDiff } from "@opencode/util/line-diff"
+import { makeLocationNode } from "@lm9opencode/util/effect/app-node"
+import { LineDiff } from "@lm9opencode/util/line-diff"
 import { formatPatch } from "diff"
 import { Bus } from "./bus.js"
 import { Instructions } from "./instructions/index.js"
@@ -54,7 +54,7 @@ export const Options = Schema.Struct({
 })
 export type Options = typeof Options.Type
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/InstructionDiscovery") {}
+export class Service extends Context.Service<Service, Interface>()("@lm9opencode/InstructionDiscovery") {}
 
 export const layer = (options?: Options) =>
   Layer.effect(

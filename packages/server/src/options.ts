@@ -1,8 +1,8 @@
-import { Database } from "@opencode/core/database/database"
-import { ModelsDev } from "@opencode/core/models-dev"
-import { PersistentPty } from "@opencode/core/persistent-pty"
+import { Database } from "@lm9opencode/core/database/database"
+import { ModelsDev } from "@lm9opencode/core/models-dev"
+import { PersistentPty } from "@lm9opencode/core/persistent-pty"
 import { Schema } from "effect"
-import type { LayerNodePlatform } from "@opencode/util/effect/app-node-platform"
+import type { LayerNodePlatform } from "@lm9opencode/util/effect/app-node-platform"
 
 /** The application runtime: everything the service graph reads, with or without an HTTP listener in front. */
 export const AppOptions = Schema.Struct({
@@ -67,7 +67,7 @@ const HttpListenerOptions = Schema.Struct({
 export const ServerOptions = Schema.Struct({
   ...AppOptions.fields,
   ...HttpListenerOptions.fields,
-  // Swaps the service graph for the simulation backend (`OPENCODE_SIMULATE`).
+  // Swaps the service graph for the simulation backend (`LM9_OPENCODE_SIMULATE`).
   simulation: Schema.optional(Schema.Boolean),
 })
 export type ServerOptions = typeof ServerOptions.Type

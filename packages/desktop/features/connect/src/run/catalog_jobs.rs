@@ -8,8 +8,8 @@
 
 use std::time::Duration;
 
-use opencode_kit::client::Server;
-use opencode_kit::servers::ServerKey;
+use lm9_opencode_kit::client::Server;
+use lm9_opencode_kit::servers::ServerKey;
 use rune::Tx;
 use rune::machine::Attempt;
 use serde_json::Value;
@@ -183,7 +183,7 @@ pub(super) fn finish_refresh_connection(
     tx: &mut Tx,
 ) {
     if provider == CONSOLE && !ok {
-        let error = opencode_i18n::t!("provider.connect.console.refreshFailed").into();
+        let error = lm9_opencode_i18n::t!("provider.connect.console.refreshFailed").into();
         crate::connect_event(
             host,
             Event::Result { session, provider, event: Answer::RefreshFailed { attempt, error }, catalog: None },
@@ -224,7 +224,7 @@ fn sign_in_model(host: &dyn ConnectHost, provider: &str) -> Option<ModelChoice> 
 }
 
 /// Whether the catalog sync that just landed (integrations, providers and models read together
-/// after the sign-in) shows OpenCode with an active credential, as the TUI continues after its
+/// after the sign-in) shows LM9 OpenCode with an active credential, as the TUI continues after its
 /// one re-sync (`connected`, `packages/tui/src/component/dialog-integration.tsx`). A workspace may
 /// add no providers and, unfunded, no paid models, so neither is a signal.
 fn console_loaded(host: &dyn ConnectHost, server: &ServerKey, dir: Option<&str>) -> bool {

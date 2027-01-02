@@ -1,9 +1,9 @@
 ---
 title: "V1'den geçiş"
-description: "OpenCode 1'den eklentilerde, sunucu API'sinde ve terminal istemcisi yapılandırmasında uyumsuz değişiklikler içeren OpenCode 2'ye yükseltin."
+description: "LM9 OpenCode 1'den eklentilerde, sunucu API'sinde ve terminal istemcisi yapılandırmasında uyumsuz değişiklikler içeren LM9 OpenCode 2'ye yükseltin."
 ---
 
-OpenCode 1 ve OpenCode 2 aynı `opencode` komutunu kullanır ve artık varsayılan olarak yan yana kurulmaz. V2'yi kurmadan önce
+LM9 OpenCode 1 ve LM9 OpenCode 2 aynı `lm9-opencode` komutunu kullanır ve artık varsayılan olarak yan yana kurulmaz. V2'yi kurmadan önce
 paket yöneticisiyle kurulmuş bir V1 kurulumunu kaldırın; V2 curl kurucusu V1 ikili dosyasının yerini alır.
 
 ## Uyumsuz değişiklikler
@@ -52,14 +52,14 @@ Bu bölüm hem JSON/JSONC yapılandırmasını hem de `.opencode/` altındaki do
 V2 mevcut sistem, genel ve proje yapılandırmasını V1 ile aynı konumlardan okur:
 
 ```text
-/Library/Application Support/opencode/opencode.json(c)
-/etc/opencode/opencode.json(c)
-%ProgramData%\opencode\opencode.json(c)
-/Library/Managed Preferences/<user>/ai.opencode.managed.plist
-/Library/Managed Preferences/ai.opencode.managed.plist
-~/.config/opencode/opencode.json(c)
-<project>/opencode.json(c)
-<project>/.opencode/opencode.json(c)
+/Library/Application Support/lm9-opencode/lm9-opencode.json(c)
+/etc/lm9-opencode/lm9-opencode.json(c)
+%ProgramData%\lm9-opencode\lm9-opencode.json(c)
+/Library/Managed Preferences/<user>/ai.lm9opencode.managed.plist
+/Library/Managed Preferences/ai.lm9opencode.managed.plist
+~/.config/lm9-opencode/lm9-opencode.json(c)
+<project>/lm9-opencode.json(c)
+<project>/.opencode/lm9-opencode.json(c)
 ```
 
 V2 desteklenen V1 ve native V2 alanlarını, kaynak dosyayı yeniden yazmadan bellekte normalleştirir. Mevcut desteklenen V1
@@ -71,24 +71,24 @@ genel ve proje dosyalarını geçersiz kılar. Taşınmış `enabled_providers` 
 kullanıcıların sağlayıcı, MCP sunucusu, agent veya eklenti eklemesini engelleyemez; bu nedenle yöneticinin uyguladığı
 kısıtlamaları `permissions` gibi olağan ayarlar yerine `policies` olarak ifade edin.
 
-### OpenCode'dan geçiş yapmasını isteme
+### LM9 OpenCode'dan geçiş yapmasını isteme
 
 V1 yapılandırma biçimi desteklenmeye devam eder. Native V2 biçimi isteğe bağlıdır ve birkaç ayarı daha açık ve kullanışlı
 hale getirir.
 
-Önerilen geçiş yolu, OpenCode'dan yapılandırmayı sizin için güncellemesini istemektir:
+Önerilen geçiş yolu, LM9 OpenCode'dan yapılandırmayı sizin için güncellemesini istemektir:
 
 ```text
-Migrate my OpenCode configuration, including file-based definitions, from the V1 format to the native V2 format.
+Migrate my LM9 OpenCode configuration, including file-based definitions, from the V1 format to the native V2 format.
 Preserve its behavior and all unrelated settings.
 ```
 
-OpenCode dosyanın tamamını inceleyebilir, aşağıdaki ilgili değişiklikleri uygulayabilir ve değişmesi gerekmeyen ayarları
+LM9 OpenCode dosyanın tamamını inceleyebilir, aşağıdaki ilgili değişiklikleri uygulayabilir ve değişmesi gerekmeyen ayarları
 yeniden yazmaktan kaçınabilir. Dönüşümün tek seferde yapılması gerekmez: desteklenen V1 ve native V2 alanları üst düzeyde
 bir arada bulunabilir. İki biçim de aynı kurallı değeri ayarladığında, JSON anahtar sırasından bağımsız olarak geçerli bir
 native V2 değeri öncelik kazanır.
 
-İç içe karıştırma kasıtlı olarak sınırlıdır. OpenCode `mcp`, `compaction` ve `experimental` içinde karışık V1 ve V2
+İç içe karıştırma kasıtlı olarak sınırlıdır. LM9 OpenCode `mcp`, `compaction` ve `experimental` içinde karışık V1 ve V2
 üyelerini tanır, ancak tek tek agent'lar, sağlayıcılar, komutlar veya modeller içinde biçimleri özyinelemeli olarak
 çıkarsamaz. Bu iç içe girdilerin her birini tamamen tek bir biçimde tutun. Desteklenen V1 sözdizimi tek başına sessiz kalır;
 bozuk değerler, desteklenmeyen eski alanlar ve çelişen V1/V2 değerleri uyarı üretirken ilgisiz geçerli ayarlar yüklenmeye
@@ -186,10 +186,10 @@ Agent [`request.body`](/agents#request) korunur ancak modele gönderilmez; bu ne
 orada etkisizdir. Bunları bunun yerine bir model varyantında ayarlayın. DeepSeek `temperature` değerini yalnızca düşünme
 kapalıyken uygular; bu nedenle bu varyant düşünmeyi de kapatır:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "providers": {
-    "opencode": {
+    "lm9-opencode": {
       "models": {
         "deepseek-v4.1-flash": {
           "variants": [{ "id": "review", "body": { "thinking": { "type": "disabled" }, "temperature": 0.2 } }],
@@ -471,14 +471,14 @@ V1 sağlayıcı filtrelerinin bire bir native V2 yapılandırma alanları yoktur
 - `small_model`, yerleşik `title` agent'ı için `model` seçimi olur. Native V2 yapılandırması bunun yerine
   `agents.title.model` kullanmalıdır.
 
-Bu alanları V1 sözdiziminde tutabilirsiniz. OpenCode onları uyarı vermeden normalleştirir.
+Bu alanları V1 sözdiziminde tutabilirsiniz. LM9 OpenCode onları uyarı vermeden normalleştirir.
 
 ### Kabul edilen ancak desteklenmeyen alanlar
 
 V1 şeması ayrıca desteklenen V2 davranışı olmayan alanları da kabul ediyordu. V2 bu değerleri yok sayar ve etkin
 yapılandırmayla karıştırılmamaları için bir uyarı yayar:
 
-- `logLevel`: OpenCode'u başlatırken `OPENCODE_LOG_LEVEL` kullanın.
+- `logLevel`: LM9 OpenCode'u başlatırken `LM9_OPENCODE_LOG_LEVEL` kullanın.
 - `server`: V2 hizmetini ve açık sunucu seçeneklerini kullanın; sunucu API'si kasıtlı bir uyumsuz değişikliktir.
 - Üst düzey `subagent_depth`: bunun yerine `experimental.subagent_depth` kullanın.
 - `compaction.tail_turns` ve `compaction.prune`: V2 bunun yerine `compaction.keep.tokens` ve kontrol noktası tabanlı
@@ -561,12 +561,12 @@ ve Markdown gövdeleri V2 için yeniden yazım gerektirmez. Bkz. [Skill'ler](/sk
 
 ### Talimat dosyaları
 
-Mevcut `AGENTS.md` dosyaları yerinde kalır. V2 genel `~/.config/opencode/AGENTS.md` dosyasını ve geçerli dizinden ana dizine
+Mevcut `AGENTS.md` dosyaları yerinde kalır. V2 genel `~/.config/lm9-opencode/AGENTS.md` dosyasını ve geçerli dizinden ana dizine
 kadar ortamdaki `AGENTS.md` dosyalarını keşfeder. Ana dizin dışındaki projelerde keşif proje kökünde durur.
 
 V2, V1 `CLAUDE.md` yedeğini korur: `AGENTS.md` olmayan bir dizin `CLAUDE.md` dosyasını kullanır ve `~/.claude/CLAUDE.md`,
-eksik genel `AGENTS.md` yerine geçer. `OPENCODE_DISABLE_CLAUDE_CODE` her `CLAUDE.md` dosyasını atlar; V1'de yalnızca
-`~/.claude/CLAUDE.md` dosyasını atlayan `OPENCODE_DISABLE_CLAUDE_CODE_PROMPT` de öyle. Ağaçta herhangi bir yerde bulunan
+eksik genel `AGENTS.md` yerine geçer. `LM9_OPENCODE_DISABLE_CLAUDE_CODE` her `CLAUDE.md` dosyasını atlar; V1'de yalnızca
+`~/.claude/CLAUDE.md` dosyasını atlayan `LM9_OPENCODE_DISABLE_CLAUDE_CODE_PROMPT` de öyle. Ağaçta herhangi bir yerde bulunan
 ilk dosya adında duran V1'in aksine V2 dizin başına seçim yapar; bu nedenle kökteki bir `AGENTS.md` artık iç içe bir
 `CLAUDE.md` dosyasını gizlemez. Bkz. [Talimatlar](/instructions).
 
@@ -575,7 +575,7 @@ ilk dosya adında duran V1'in aksine V2 dizin başına seçim yapar; bu nedenle 
 V2, katmanlı V1 `tui.json(c)` dosyalarının yerine tek bir genel terminal istemcisi yapılandırma dosyası kullanır:
 
 ```text
-~/.config/opencode/cli.json
+~/.config/lm9-opencode/cli.json
 ```
 
 Bu dosya terminal istemcisine aittir; arka plan hizmeti onu yüklemez. `cli.json` yoksa ilk V2 terminal istemcisi başlangıcı
@@ -593,13 +593,13 @@ istemci yapılandırması taşınmaz; çünkü V2 istemci yapılandırması gene
 ```jsonc
 // V1
 {
-  "plugin": ["opencode-example-plugin", ["./plugin/local.ts", { "enabled": true }]]
+  "plugin": ["lm9-opencode-example-plugin", ["./plugin/local.ts", { "enabled": true }]]
 }
 
 // V2
 {
   "plugins": [
-    "opencode-example-plugin",
+    "lm9-opencode-example-plugin",
     {
       "package": "./plugin/local",
       "options": { "enabled": true }
@@ -622,25 +622,25 @@ Giriş noktalarını, kancaları, araçları, olayları ve paket dışa aktarım
 
 ## Sunucu API'si ve istemciler
 
-OpenCode 2 yenilenmiş, daha kullanışlı bir sunucu API'sine ve yeni bir istemci kümesine sahiptir. V1 sunucu API'sini
+LM9 OpenCode 2 yenilenmiş, daha kullanışlı bir sunucu API'sine ve yeni bir istemci kümesine sahiptir. V1 sunucu API'sini
 çağıran entegrasyonlar V2 API'sine geçmelidir.
 
-Yayımlanan V2 API'sine erişmek için `@opencode/client` paketini kullanın. Endpoint'ler, istek türleri ve yanıtlar için
+Yayımlanan V2 API'sine erişmek için `@lm9opencode/client` paketini kullanın. Endpoint'ler, istek türleri ve yanıtlar için
 oluşturulan [API referansına](/build/api) bakın.
 
 ### Sunucu kimlik doğrulaması
 
 V2 sunucuları HTTP Basic auth kullanmaya devam eder, şu değişikliklerle:
 
-- `OPENCODE_PASSWORD` parolayı ayarlar. `OPENCODE_SERVER_PASSWORD` hâlâ çalışır.
-- `OPENCODE_SERVER_USERNAME` artık desteklenmez. Kullanıcı adı her zaman `opencode`dur.
+- `LM9_OPENCODE_PASSWORD` parolayı ayarlar. `LM9_OPENCODE_SERVER_PASSWORD` hâlâ çalışır.
+- `LM9_OPENCODE_SERVER_USERNAME` artık desteklenmez. Kullanıcı adı her zaman `lm9-opencode`dur.
 
 ```bash
 # V1
-OPENCODE_SERVER_USERNAME=alice OPENCODE_SERVER_PASSWORD=secret opencode serve
+LM9_OPENCODE_SERVER_USERNAME=alice LM9_OPENCODE_SERVER_PASSWORD=secret lm9-opencode serve
 
 # V2
-OPENCODE_PASSWORD=secret opencode serve
+LM9_OPENCODE_PASSWORD=secret lm9-opencode serve
 ```
 
 Bkz. [Web](/cli/web#authentication).

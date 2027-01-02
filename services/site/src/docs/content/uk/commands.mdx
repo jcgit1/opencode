@@ -15,14 +15,14 @@ Review $ARGUMENTS for bugs and missing tests.
 /review src/auth.ts
 ```
 
-OpenCode надсилає `Review src/auth.ts for bugs and missing tests.` як промпт користувача.
+LM9 OpenCode надсилає `Review src/auth.ts for bugs and missing tests.` як промпт користувача.
 
 ## Markdown
 
-Кладіть глобальні команди в `~/.config/opencode/commands/`, а команди проєкту — в `.opencode/commands/`.
+Кладіть глобальні команди в `~/.config/lm9-opencode/commands/`, а команди проєкту — в `.opencode/commands/`.
 
 ```text
-~/.config/opencode/commands/review.md
+~/.config/lm9-opencode/commands/review.md
 .opencode/commands/review.md
 ```
 
@@ -49,10 +49,10 @@ Review $ARGUMENTS. Report bugs first.
 
 ## JSON
 
-Визначайте команди в `commands` у будь-якому [файлі конфігурації](/config) OpenCode у форматі JSON чи JSONC. Кожна команда потребує
+Визначайте команди в `commands` у будь-якому [файлі конфігурації](/config) LM9 OpenCode у форматі JSON чи JSONC. Кожна команда потребує
 `template`.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "commands": {
@@ -79,7 +79,7 @@ Frontmatter Markdown і записи JSON приймають ті самі по�
 
 Наприклад, ця команда JSON встановлює кожне поточне необов'язкове поле:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "commands": {
     "audit": {
@@ -121,11 +121,11 @@ Check $1. Focus on $2.
 Compare $1 with $2.
 ```
 
-Для `/compare api stable branch` OpenCode надсилає `Compare api with stable branch.`
+Для `/compare api stable branch` LM9 OpenCode надсилає `Compare api with stable branch.`
 
 ## Запасний варіант
 
-Коли шаблон не має `$ARGUMENTS` чи позиційного заповнювача, OpenCode додає непорожні аргументи після порожнього рядка.
+Коли шаблон не має `$ARGUMENTS` чи позиційного заповнювача, LM9 OpenCode додає непорожні аргументи після порожнього рядка.
 
 ```md title=".opencode/commands/explain.md"
 Explain this code clearly.
@@ -149,7 +149,7 @@ Review this diff:
 !`git diff --stat && git diff`
 ```
 
-OpenCode виконує кожен блок налаштованою оболонкою в активному розташуванні проєкту й вставляє його об'єднаний вивід.
+LM9 OpenCode виконує кожен блок налаштованою оболонкою в активному розташуванні проєкту й вставляє його об'єднаний вивід.
 Заповнювачі аргументів розгортаються першими:
 
 ```md title=".opencode/commands/history.md"
@@ -161,7 +161,7 @@ Summarize these commits:
 Для `/history 5` оболонка отримує `git log --oneline -5`. Не вставляйте недовірені аргументи всередину блоків оболонки.
 
 <Callout type="warning">
-  OpenCode виконує блоки оболонки під час підготовки команди, без перевірки дозволів на інструменти агента. Використовуйте лише команди з
+  LM9 OpenCode виконує блоки оболонки під час підготовки команди, без перевірки дозволів на інструменти агента. Використовуйте лише команди з
   джерел, яким довіряєте.
 </Callout>
 
@@ -173,7 +173,7 @@ Summarize these commits:
 Review @README.md.
 ```
 
-Щоб прикріпити файл, додайте його через поле введення під час виклику команди. OpenCode зберігає ці вкладення,
+Щоб прикріпити файл, додайте його через поле введення під час виклику команди. LM9 OpenCode зберігає ці вкладення,
 коли надсилає промпт після підстановки.
 
 ## Виконання
@@ -222,7 +222,7 @@ subagent: true
 Audit $ARGUMENTS for bugs and missing tests.
 ```
 
-Батьківська сесія лишається доступною й зберігає свого агента та модель. OpenCode надсилає результат або збій дочірньої сесії
+Батьківська сесія лишається доступною й зберігає свого агента та модель. LM9 OpenCode надсилає результат або збій дочірньої сесії
 назад батьківській, коли вона завершується.
 
 | Значення | Поведінка |
@@ -246,16 +246,16 @@ subtask: true
 Команди Markdown і JSON мають один спільний реєстр. Пізніші джерела замінюють раніші команди з тією самою назвою.
 
 ```text
-~/.config/opencode/commands/review.md   # Lower priority
+~/.config/lm9-opencode/commands/review.md   # Lower priority
 .opencode/commands/review.md           # Replaces the global command
 ```
 
 Джерела проєкту мають перевагу над глобальними, а ближчі джерела проєкту — над джерелами предків.
-Власне визначення також може замінити ранішу вбудовану команду. OpenCode автоматично перезавантажує файли команд і зміни
+Власне визначення також може замінити ранішу вбудовану команду. LM9 OpenCode автоматично перезавантажує файли команд і зміни
 конфігурації.
 
 ```md title=".opencode/commands/review.md"
 Review only the staged changes: !`git diff --cached`
 ```
 
-Збереження цього файлу оновлює `/review` без перезапуску OpenCode.
+Збереження цього файлу оновлює `/review` без перезапуску LM9 OpenCode.

@@ -1,8 +1,8 @@
 use std::collections::HashSet;
 
-use opencode_kit::model::SessionInfo;
-use opencode_search::SearchArena;
-use opencode_search::case_fold::LowerQuery;
+use lm9_opencode_kit::model::SessionInfo;
+use lm9_opencode_search::SearchArena;
+use lm9_opencode_search::case_fold::LowerQuery;
 use rustc_hash::FxHashMap;
 
 use crate::entries::{Action, Entry, Listed, MATCHES, project_label, recent_limit};
@@ -11,7 +11,7 @@ use crate::{SwitcherHost, SwitcherMode, is_automation, title_of};
 
 /// Parses a direct session ID query (raw `ses_...` or `@session:ses_...`) for command-palette
 /// and session-search lookup inputs (`packages/util/src/session-mention.ts::parseSessionID`,
-/// `opencode#67779`).
+/// `lm9-opencode#67779`).
 pub fn parse_session_id(text: &str) -> Option<&str> {
     let trimmed = text.trim();
     if trimmed.is_empty() {
@@ -126,7 +126,7 @@ pub(crate) fn session_matches(host: &dyn SwitcherHost, q: &str, group: &'static 
         hits.push((*score, *updated, s));
     }
     // Match loaded and host-known sessions by session ID (including exact archived or subagent IDs,
-    // `shell/commands/palette.ts:345,412-416`, `opencode#67779`).
+    // `shell/commands/palette.ts:345,412-416`, `lm9-opencode#67779`).
     if !trimmed.is_empty() {
         let query = LowerQuery::new(trimmed);
         let exact_id = crate::parse_session_id(q);

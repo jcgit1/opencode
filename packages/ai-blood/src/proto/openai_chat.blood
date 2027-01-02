@@ -397,14 +397,14 @@ priv fn oac_parse_finish_reason(ch: std.json.DocNode) -> Option<str> fails { Err
 
 priv fn oac_apply_usage(mut st: ChatStreamState, u: std.json.DocNode, frame_cost: Option<f64>) {
     let counts_changed: bool = false
-    let inp_opt: Option<u64> = oac_pick_u64(ais_doc_opt_u64(u, "prompt_tokens"), oac_opt_u64_3(u, "opencode", "tokens", "input"))
+    let inp_opt: Option<u64> = oac_pick_u64(ais_doc_opt_u64(u, "prompt_tokens"), oac_opt_u64_3(u, "lm9-opencode", "tokens", "input"))
     if inp_opt is .Some(x) {
         if st.raw_input_tokens != .Some(x) { counts_changed = true }
         st.raw_input_tokens = .Some(x)
         st.usage.input_tokens = x
     }
 
-    let outp_opt: Option<u64> = oac_pick_u64(ais_doc_opt_u64(u, "completion_tokens"), oac_opt_u64_3(u, "opencode", "tokens", "output"))
+    let outp_opt: Option<u64> = oac_pick_u64(ais_doc_opt_u64(u, "completion_tokens"), oac_opt_u64_3(u, "lm9-opencode", "tokens", "output"))
     if outp_opt is .Some(x) {
         if st.raw_completion_tokens != .Some(x) { counts_changed = true }
         st.raw_completion_tokens = .Some(x)
@@ -414,15 +414,15 @@ priv fn oac_apply_usage(mut st: ChatStreamState, u: std.json.DocNode, frame_cost
     let c1: Option<u64> = oac_opt_u64_2(u, "prompt_tokens_details", "cached_tokens")
     let c2: Option<u64> = ais_doc_opt_u64(u, "prompt_cache_hit_tokens")
     let c3: Option<u64> = ais_doc_opt_u64(u, "cache_read_input_tokens")
-    let c4: Option<u64> = oac_opt_u64_3(u, "opencode", "tokens", "cache_read")
+    let c4: Option<u64> = oac_opt_u64_3(u, "lm9-opencode", "tokens", "cache_read")
     let cached_opt: Option<u64> = oac_pick_u64(oac_pick_u64(c0, c1), oac_pick_u64(oac_pick_u64(c2, c3), c4))
     if cached_opt is .Some(x) { st.usage.cache_read_tokens = x }
 
     let w0: Option<u64> = oac_opt_u64_2(u, "prompt_tokens_details", "cache_write_tokens")
     let w1: Option<u64> = ais_doc_opt_u64(u, "cache_created_input_tokens")
-    let w2: Option<u64> = oac_opt_u64_3(u, "opencode", "tokens", "cache_write")
-    let w3: Option<u64> = oac_opt_u64_3(u, "opencode", "tokens", "cache_write_5m")
-    let w4: Option<u64> = oac_opt_u64_3(u, "opencode", "tokens", "cache_write_1h")
+    let w2: Option<u64> = oac_opt_u64_3(u, "lm9-opencode", "tokens", "cache_write")
+    let w3: Option<u64> = oac_opt_u64_3(u, "lm9-opencode", "tokens", "cache_write_5m")
+    let w4: Option<u64> = oac_opt_u64_3(u, "lm9-opencode", "tokens", "cache_write_1h")
     let wsum: Option<u64> = match w3 {
         .Some(a) => match w4 {
             .Some(b) => .Some(std.u64.saturating_add(a, b)),
@@ -435,7 +435,7 @@ priv fn oac_apply_usage(mut st: ChatStreamState, u: std.json.DocNode, frame_cost
 
     let r0: Option<u64> = ais_doc_opt_u64(u, "reasoning_tokens")
     let r1: Option<u64> = oac_opt_u64_2(u, "completion_tokens_details", "reasoning_tokens")
-    let r2: Option<u64> = oac_opt_u64_3(u, "opencode", "tokens", "reasoning")
+    let r2: Option<u64> = oac_opt_u64_3(u, "lm9-opencode", "tokens", "reasoning")
     let r_opt: Option<u64> = oac_pick_u64(oac_pick_u64(r0, r1), r2)
     if r_opt is .Some(x) {
         if st.reasoning_separate && st.raw_reasoning_tokens != .Some(x) {

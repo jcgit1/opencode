@@ -1,7 +1,7 @@
 export * as ToolState from "./tool-state.js"
 
 import { createHash } from "crypto"
-import { Message, type ToolDefinition, type ToolDefinitionInput } from "@opencode/ai/effect"
+import { Message, type ToolDefinition, type ToolDefinitionInput } from "@lm9opencode/ai/effect"
 import { and, eq, inArray, ne } from "drizzle-orm"
 import { Effect, type Schema } from "effect"
 import { DatabaseBatch } from "../database/batch.js"

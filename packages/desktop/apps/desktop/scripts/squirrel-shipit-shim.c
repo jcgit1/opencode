@@ -1,11 +1,11 @@
-// Clean-room macOS cutover shims for OpenCode (Rune):
+// Clean-room macOS cutover shims for LM9 OpenCode (Rune):
 //
 // 1. `-DSQUIRREL_FRAMEWORK_STUB`:
 //    Minimal dynamic library stub for `Contents/Frameworks/Squirrel.framework/Versions/A/Squirrel`.
 //
-// 2. `-DLEGACY_MACOS_EXE_TRAMPOLINE -DOPENCODE_LEGACY_TRAMPOLINE_TARGET="\"OpenCode Dev\""`:
+// 2. `-DLEGACY_MACOS_EXE_TRAMPOLINE -DOPENCODE_LEGACY_TRAMPOLINE_TARGET="\"LM9 OpenCode Dev\""`:
 //    Signed regular-file Mach-O exec trampoline at `Contents/MacOS/opencode-desktop` for dev-channel
-//    installs migrating off Rune builds that shipped `CFBundleExecutable = opencode-desktop` (e.g.
+//    installs migrating off Rune builds that shipped `CFBundleExecutable = lm9-opencode-desktop` (e.g.
 //    0.0.0-dev-1450). Pinned `rune-update` inspects `staged_app.join(&self.exe_rel)` as a regular
 //    non-symlink file and spawns it with `--apply-update ... --exe-rel Contents/MacOS/opencode-desktop`.
 //    This trampoline resolves its own canonical enclosing `.app` bundle, rewrites only the legacy
@@ -28,8 +28,8 @@ __attribute__((visibility("default"))) int opencode_squirrel_bridge_stub(void) {
     return 0;
 }
 #elif defined(LEGACY_MACOS_EXE_TRAMPOLINE)
-#ifndef OPENCODE_LEGACY_TRAMPOLINE_TARGET
-#error "Define OPENCODE_LEGACY_TRAMPOLINE_TARGET to the sibling CFBundleExecutable name"
+#ifndef LM9_OPENCODE_LEGACY_TRAMPOLINE_TARGET
+#error "Define LM9_OPENCODE_LEGACY_TRAMPOLINE_TARGET to the sibling CFBundleExecutable name"
 #endif
 #include <limits.h>
 #include <mach-o/dyld.h>
@@ -54,8 +54,8 @@ int main(int argc, char **argv) {
     static const char kMacOsDir[] = "/Contents/MacOS/";
     static const char kLegacyExeRel[] = "Contents/MacOS/opencode-desktop";
     static const char kAppExt[] = ".app";
-    static const char kTargetName[] = OPENCODE_LEGACY_TRAMPOLINE_TARGET;
-    static char kNewExeRel[] = "Contents/MacOS/" OPENCODE_LEGACY_TRAMPOLINE_TARGET;
+    static const char kTargetName[] = LM9_OPENCODE_LEGACY_TRAMPOLINE_TARGET;
+    static char kNewExeRel[] = "Contents/MacOS/" LM9_OPENCODE_LEGACY_TRAMPOLINE_TARGET;
 
     char exec_buf[PATH_MAX * 2];
     uint32_t exec_size = (uint32_t)sizeof(exec_buf);

@@ -1,19 +1,19 @@
 ---
 title: "Плагіни"
-description: "Додавайте npm-пакети або локальні каталоги плагінів до OpenCode в opencode.json і вмикайте чи вимикайте плагіни за ID або шаблоном."
+description: "Додавайте npm-пакети або локальні каталоги плагінів до LM9 OpenCode в lm9-opencode.json і вмикайте чи вимикайте плагіни за ID або шаблоном."
 ---
 
 Додавайте опубліковані пакети, пакети з версією, пакети зі скоупом або локальні каталоги плагінів до
-`opencode.json(c)`.
+`lm9-opencode.json(c)`.
 
 ## Налаштування
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "plugins": [
-    "opencode-acme-plugin",
-    "opencode-acme-plugin@1.2.0",
+    "lm9-opencode-acme-plugin",
+    "lm9-opencode-acme-plugin@1.2.0",
     "@acme/opencode-plugin",
     "./plugins/local",
     "../shared/plugin",
@@ -33,20 +33,20 @@ description: "Додавайте npm-пакети або локальні кат
 Відносні шляхи обчислюються від файлу конфігурації, що містить запис.
 
 Налаштовані локальні шляхи мають бути каталогами. Шлях до окремого файлу пропускається. Дивіться
-[Завантаження](/build/plugins#load), щоб дізнатися, як OpenCode знаходить кожну частину в каталозі.
+[Завантаження](/build/plugins#load), щоб дізнатися, як LM9 OpenCode знаходить кожну частину в каталозі.
 
 Масиви плагінів із застосовних файлів конфігурації застосовуються від найнижчого до найвищого пріоритету, а не
 замінюють один одного.
 
 ```text
-~/.config/opencode/opencode.jsonc
-./opencode.jsonc
-./.opencode/opencode.jsonc
+~/.config/lm9-opencode/lm9-opencode.jsonc
+./lm9-opencode.jsonc
+./.opencode/lm9-opencode.jsonc
 ```
 
 ## Виявлення
 
-OpenCode також завантажує безпосередні файли `.ts` і `.js` та каталоги пакетів плагінів першого рівня з кожного
+LM9 OpenCode також завантажує безпосередні файли `.ts` і `.js` та каталоги пакетів плагінів першого рівня з кожного
 виявленого каталогу `.opencode/plugins/`.
 
 ```text
@@ -57,16 +57,16 @@ OpenCode також завантажує безпосередні файли `.t
     └── acme-package/
 ```
 
-Глобальні плагіни використовують ту саму схему виявлення в каталозі конфігурації OpenCode.
+Глобальні плагіни використовують ту саму схему виявлення в каталозі конфігурації LM9 OpenCode.
 
 ```text
-~/.config/opencode/plugins/
+~/.config/lm9-opencode/plugins/
 ```
 
-Каталог `plugins/` поруч із `opencode.json(c)` у корені проєкту не виявляється автоматично; налаштуйте його каталоги
+Каталог `plugins/` поруч із `lm9-opencode.json(c)` у корені проєкту не виявляється автоматично; налаштуйте його каталоги
 плагінів явно або перемістіть його в `.opencode/`.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "plugins": ["./plugins/local"]
 }
@@ -74,12 +74,12 @@ OpenCode також завантажує безпосередні файли `.t
 
 ## Керування
 
-OpenCode обробляє записи плагінів послідовно. Поставте `-` перед ID або шаблоном, щоб вимкнути відповідні плагіни. Використовуйте `*`
+LM9 OpenCode обробляє записи плагінів послідовно. Поставте `-` перед ID або шаблоном, щоб вимкнути відповідні плагіни. Використовуйте `*`
 для всіх плагінів і `.*` для збігу з префіксом ID. Пізніший ID знову вмикає плагін.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
-  "plugins": ["*", "-opencode.provider.*", "opencode.provider.openai", "-acme.reviewer"]
+  "plugins": ["*", "-opencode.provider.*", "lm9-opencode.provider.openai", "-acme.reviewer"]
 }
 ```
 
@@ -93,13 +93,13 @@ OpenCode обробляє записи плагінів послідовно. П
 Встановлюйте, перелічуйте, перевіряйте, оновлюйте й видаляйте глобальні пакетні плагіни за допомогою CLI.
 
 ```sh
-opencode plugin add opencode-acme-plugin@1.2.0
-opencode plugin list
-opencode plugin list --builtin
-opencode plugin check
-opencode plugin update
-opencode plugin update opencode-acme-plugin
-opencode plugin remove opencode-acme-plugin@1.2.0
+lm9-opencode plugin add lm9-opencode-acme-plugin@1.2.0
+lm9-opencode plugin list
+lm9-opencode plugin list --builtin
+lm9-opencode plugin check
+lm9-opencode plugin update
+lm9-opencode plugin update lm9-opencode-acme-plugin
+lm9-opencode plugin remove lm9-opencode-acme-plugin@1.2.0
 ```
 
 `plugin check` перевіряє оновлення для серверних, лише GUI та лише TUI пакетних плагінів. `plugin update` оновлює
@@ -108,7 +108,7 @@ opencode plugin remove opencode-acme-plugin@1.2.0
 
 Пакет оновлюється сам, коли вказує, за чим стежити: `name@latest`, діапазон версій на кшталт `name@^1.2.0`,
 `name@~1.2.0`, `name@1.x` чи `name@>=1.2.0 <2`, гілка Git на кшталт `github:acme/plugin#main` або діапазон `semver:`
-у Git. OpenCode перевіряє його під час запуску й кожні 24 години, встановлює новішу версію та перезавантажує її.
+у Git. LM9 OpenCode перевіряє його під час запуску й кожні 24 години, встановлює новішу версію та перезавантажує її.
 Діапазон переходить лише на версії в його межах. Якщо нова версія не завантажується, попередня продовжує працювати й
 залишається встановленою.
 
@@ -121,10 +121,10 @@ Git-пакетів. Репозиторії Git можуть використов
 репозиторії, доступні через ваші наявні облікові дані Git.
 
 ```sh
-opencode plugin add @acme/opencode-plugin@latest
-opencode plugin add github:acme/opencode-plugin
-opencode plugin add git+ssh://git@github.com/acme/opencode-plugin.git#main
-opencode plugin add 'github:acme/plugins#main::path:packages/opencode-plugin'
+lm9-opencode plugin add @acme/opencode-plugin@latest
+lm9-opencode plugin add github:acme/opencode-plugin
+lm9-opencode plugin add git+ssh://git@github.com/acme/opencode-plugin.git#main
+lm9-opencode plugin add 'github:acme/plugins#main::path:packages/opencode-plugin'
 ```
 
 Підтримуються гілки, теги, повні хеші комітів і селектори підкаталогу репозиторію npm `::path:`. Локальні шляхи
@@ -135,22 +135,22 @@ opencode plugin add 'github:acme/plugins#main::path:packages/opencode-plugin'
 Зміни в каталогах конфігурації, за якими стежать, перезавантажуються автоматично. Під час запуску сервер одразу
 завантажує кешовані пакетні плагіни, встановлює відсутні пакети у фоні та перевіряє незафіксовані npm- і Git-плагіни
 на оновлення. Точні npm-версії й повні хеші комітів Git залишаються зафіксованими. Зміни в локальних залежностях, за
-якими не стежать, усе ще можуть вимагати перезапуску OpenCode.
+якими не стежать, усе ще можуть вимагати перезапуску LM9 OpenCode.
 
 ```sh
 touch .opencode/plugins/concise/index.ts
-opencode service restart
+lm9-opencode service restart
 ```
 
 ## Desktop
 
-Плагін, що експортує `./gui-experimental`, також додає панелі, команди або налаштування в OpenCode Desktop. Застосунок
-завантажує плагіни із сервера, на якому працює, тому налаштуйте плагін у глобальному `opencode.json(c)`, щоб
+Плагін, що експортує `./gui-experimental`, також додає панелі, команди або налаштування в LM9 OpenCode Desktop. Застосунок
+завантажує плагіни із сервера, на якому працює, тому налаштуйте плагін у глобальному `lm9-opencode.json(c)`, щоб
 використовувати його в кожному вікні.
 
-```jsonc title="~/.config/opencode/opencode.jsonc"
+```jsonc title="~/.config/lm9-opencode/lm9-opencode.jsonc"
 {
-  "plugins": ["opencode-acme-plugin"],
+  "plugins": ["lm9-opencode-acme-plugin"],
 }
 ```
 
@@ -164,7 +164,7 @@ opencode service restart
 
 ```json title="cli.json"
 {
-  "plugins": ["opencode-acme-cli"]
+  "plugins": ["lm9-opencode-acme-cli"]
 }
 ```
 

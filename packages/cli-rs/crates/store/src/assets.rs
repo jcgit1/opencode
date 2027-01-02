@@ -3,7 +3,7 @@
 
 use std::time::Duration;
 
-use opencode_api::generated::{
+use lm9_opencode_api::generated::{
     ServiceUnavailableError, SessionAssetAddedData, SessionAssetInfo, SessionAssetRemovedData, SessionAssetType,
     SessionID, SessionNotFoundError,
 };
@@ -52,9 +52,9 @@ fn is_visual(asset: &SessionAssetInfo) -> bool {
 }
 
 /// Whether `error` means `session_asset` is disabled (`503`) or unrouted (`404` other than `SessionNotFoundError`).
-pub(crate) fn is_assets_unavailable(error: &opencode_api::error::Error) -> bool {
+pub(crate) fn is_assets_unavailable(error: &lm9_opencode_api::error::Error) -> bool {
     match error {
-        opencode_api::error::Error::Declared(declared) => {
+        lm9_opencode_api::error::Error::Declared(declared) => {
             if declared.is::<ServiceUnavailableError>() {
                 return declared
                     .body
@@ -64,7 +64,7 @@ pub(crate) fn is_assets_unavailable(error: &opencode_api::error::Error) -> bool 
             }
             declared.status == 404 && !declared.is::<SessionNotFoundError>()
         }
-        opencode_api::error::Error::UnexpectedStatus { status } | opencode_api::error::Error::Status { status, .. } => {
+        lm9_opencode_api::error::Error::UnexpectedStatus { status } | lm9_opencode_api::error::Error::Status { status, .. } => {
             matches!(status, 404 | 503)
         }
         _ => false,

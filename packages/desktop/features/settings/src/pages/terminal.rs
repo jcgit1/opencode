@@ -1,13 +1,13 @@
 //! Settings › Terminal: unifies shell, placement, font, Windows shell integration, leader key,
 //! and macOS Option-as-Meta in one clean card.
 
-use opencode_i18n::{key, t};
-use opencode_ui::focus::FocusExt;
-use opencode_ui::palette::Pal;
-use opencode_ui::popup::PopupHost;
+use lm9_opencode_i18n::{key, t};
+use lm9_opencode_ui::focus::FocusExt;
+use lm9_opencode_ui::palette::Pal;
+use lm9_opencode_ui::popup::PopupHost;
 #[cfg(windows)]
-use opencode_ui::popup::{self, Align, Item, Menu, MenuButton as _};
-use opencode_ui::style::UI;
+use lm9_opencode_ui::popup::{self, Align, Item, Menu, MenuButton as _};
+use lm9_opencode_ui::style::UI;
 use rune::{Color, El, Tx, row, text};
 #[cfg(windows)]
 use rune_kit::Select;
@@ -98,7 +98,7 @@ fn shell_integration_row<H: SettingsHost + PopupHost + 'static>(s: &H, p: &Pal) 
         .current(Some(shown.as_str()))
         .label(title.to_owned())
         .open(open)
-        .trigger(&opencode_ui::palette::kit(p))
+        .trigger(&lm9_opencode_ui::palette::kit(p))
         .menu_button(MARKS_ANCHOR, |s: &mut H, tx: &mut Tx| {
             tx.instant();
             popup::open_drawn_live(

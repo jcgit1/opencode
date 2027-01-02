@@ -1,12 +1,12 @@
 //! Reconciling client-side `usedProjectIDs` against migrated V1 `server.projects` worktrees,
-//! `closedProjectIDs`, and live server projects/sessions (`opencode#66565`).
+//! `closedProjectIDs`, and live server projects/sessions (`lm9-opencode#66565`).
 
 use std::cmp::Reverse;
 use std::collections::HashSet;
 
-use opencode_kit::model::{Project, SessionInfo};
-use opencode_kit::path;
-use opencode_servers::home::same_directory_key;
+use lm9_opencode_kit::model::{Project, SessionInfo};
+use lm9_opencode_kit::path;
+use lm9_opencode_servers::home::same_directory_key;
 
 use rune::Tracked;
 
@@ -23,7 +23,7 @@ pub struct SavedProjects {
     /// or unmigrated V1 store), `Some(vec![])` when explicitly saved empty.
     pub used_ids: Option<Vec<String>>,
     /// Migrated V1 `server.projects[scope][].worktree` paths (preserved by
-    /// `opencode_storage::native::seed::server::scrub_server_json`).
+    /// `lm9_opencode_storage::native::seed::server::scrub_server_json`).
     pub legacy_worktrees: Vec<String>,
 }
 
@@ -41,7 +41,7 @@ pub enum ProjectSeed {
 }
 
 /// Explicit source chosen when reconciling saved client-side project membership against the
-/// server's live project and session inventory (`opencode#66565`).
+/// server's live project and session inventory (`lm9-opencode#66565`).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum SeedSource {
     /// Fixture mode: seed from open tabs, loaded sessions, or all fixture projects.
@@ -57,7 +57,7 @@ enum SeedSource {
     /// without overwriting saved storage on boot.
     StaleFallback,
     /// Genuinely fresh profile with no persisted `usedProjectIDs` and no legacy worktrees:
-    /// Home starts empty (`opencode#13626`, `opencode#60570`).
+    /// Home starts empty (`lm9-opencode#13626`, `lm9-opencode#60570`).
     FreshEmpty,
 }
 
@@ -131,7 +131,7 @@ fn project_for_worktree<'a>(host: &'a dyn ProjectsHost, worktree: &str) -> Optio
         .or_else(|| {
             host.projects().iter().find(|p| {
                 host.has_worktree_at(p, trimmed)
-                    || opencode_kit::project::project_sandboxes(&p.id)
+                    || lm9_opencode_kit::project::project_sandboxes(&p.id)
                         .iter()
                         .any(|d| same_directory_key(d) == key)
             })
@@ -329,7 +329,7 @@ pub fn has_unresolved_closed_projects(host: &dyn ProjectsHost) -> bool {
 }
 
 /// Carries client-side closed state forward when the server adopts legacy project IDs into
-/// `new_id` (`worktree.resolved`, `opencode#77253`). Leaves `new_id` open if it is already in
+/// `new_id` (`worktree.resolved`, `lm9-opencode#77253`). Leaves `new_id` open if it is already in
 /// `used`, dropping only the superseded IDs.
 pub fn adopt_closed_project_ids(host: &mut dyn ProjectsHost, new_id: &str, old_ids: &[&str]) -> bool {
     if new_id.is_empty() || new_id == "global" {
@@ -361,7 +361,7 @@ pub fn adopt_closed_project_ids(host: &mut dyn ProjectsHost, new_id: &str, old_i
 }
 
 /// Remaps unresolved `closedProjectIDs` (such as legacy Git project IDs archived after server ID
-/// normalization, `opencode#77253`) onto live projects sharing the same normalized directory in
+/// normalization, `lm9-opencode#77253`) onto live projects sharing the same normalized directory in
 /// `prior`. Leaves replacement IDs already persisted in `usedProjectIDs` open and writes only
 /// `closedProjectIDs`.
 pub fn migrate_closed_projects_by_dir(host: &mut dyn ProjectsHost, prior: &[(String, String)]) -> bool {

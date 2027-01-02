@@ -6,10 +6,10 @@ use std::cell::Cell;
 use std::rc::Rc;
 use std::sync::Arc;
 
-use opencode_api::generated::{SessionID, SessionMessageInfo, V2Event};
-use opencode_local::cli_config::{Info, Session, Verbosity};
-use opencode_tui::{Deps, Route};
-use opencode_tui_ui::keymap::{Bind, KeymapLayer, TuiCommand};
+use lm9_opencode_api::generated::{SessionID, SessionMessageInfo, V2Event};
+use lm9_opencode_local::cli_config::{Info, Session, Verbosity};
+use lm9_opencode_tui::{Deps, Route};
+use lm9_opencode_tui_ui::keymap::{Bind, KeymapLayer, TuiCommand};
 use opentui::prelude::{Event, Modifiers, MouseButton, MouseEvent, MouseEventKind, Widget};
 use opentui::testing::TestApp;
 use serde_json::{Value, json};
@@ -76,7 +76,7 @@ fn open(height: u16, session: Value, messages: Vec<Value>, inbox: Vec<Value>, in
     let log = fake.log();
     let deps = Deps {
         config: support::config(Info { animations: Some(false), ..info }),
-        route: Route::Session { id: opencode_api::generated::SessionID(ID.into()) },
+        route: Route::Session { id: lm9_opencode_api::generated::SessionID(ID.into()) },
         ..support::deps(Arc::new(fake))
     };
     Screen { harness: support::mount(80, height, deps), log }
@@ -239,8 +239,8 @@ fn a_summary_that_folds_around_the_reader_leaves_its_line_on_top() {
     let summary: String = (0..40).map(|index| format!("Step {index}.\n\n")).collect();
     messages[10] = compaction("msg_10", 10, &summary);
     let fold = |h: &Screen| {
-        opencode_tui::dialogs::settings::update(&h.tui, |draft| {
-            opencode_tui::dialogs::settings::set_path(draft, &["session", "verbosity"], json!("low"))
+        lm9_opencode_tui::dialogs::settings::update(&h.tui, |draft| {
+            lm9_opencode_tui::dialogs::settings::set_path(draft, &["session", "verbosity"], json!("low"))
         });
     };
     for away in [false, true] {
@@ -372,10 +372,10 @@ fn errors_notices_and_retries_follow_the_footer_rules() {
     assert!(words.contains("You've used today's free messages."), "{screen}");
     assert!(!words.contains("reset at"), "{screen}");
     assert!(screen.contains("   Upgrade to OpenCode Go → opencode.ai/go"), "{screen}");
-    assert!(screen.contains("   Sign in → /connect → OpenCode · Switch model → /models"), "{screen}");
+    assert!(screen.contains("   Sign in → /connect → LM9 OpenCode · Switch model → /models"), "{screen}");
     let (x, y) = h.find("opencode.ai/go");
     assert_eq!(
-        opencode_tui::features::links::link_at(h.app.app(), x, y).as_deref(),
+        lm9_opencode_tui::features::links::link_at(h.app.app(), x, y).as_deref(),
         Some("https://opencode.ai/go?utm_source=opencode-tui&utm_medium=app&utm_campaign=free-limit-notice"),
     );
     // A usage limit is a bordered notice with the model-list key.
@@ -406,10 +406,10 @@ fn a_go_limit_notice_names_its_window_and_every_step_console_offers() {
         ),
     ];
     let h = open(40, session(json!({})), messages, Vec::new(), Info::default());
-    let screen = h.wait_for("OpenCode Go weekly limit reached");
+    let screen = h.wait_for("LM9 OpenCode Go weekly limit reached");
     // The notice's left border sits between wrapped lines, so take it out before matching across them.
     let words = screen.replace('┃', " ").split_whitespace().collect::<Vec<_>>().join(" ");
-    assert!(screen.contains("  ┃ OpenCode Go weekly limit reached"), "{screen}");
+    assert!(screen.contains("  ┃ LM9 OpenCode Go weekly limit reached"), "{screen}");
     assert!(words.contains("Resets "), "{screen}");
     assert!(words.contains("Switch to a free model with"), "{screen}");
     assert!(!screen.contains("An owner or admin"), "{screen}");
@@ -466,11 +466,11 @@ fn go_access_notices_follow_the_reason_and_stay_plain_without_a_step() {
     let screen = h.wait_for("Access ended without a step");
     let words = screen.replace('┃', " ").split_whitespace().collect::<Vec<_>>().join(" ");
     // Ended: what is unchanged, and the step that brings Go back.
-    assert!(screen.contains("  ┃ OpenCode Go has ended"), "{screen}");
+    assert!(screen.contains("  ┃ LM9 OpenCode Go has ended"), "{screen}");
     assert!(words.contains("Your sessions and settings are unchanged. Switch to a free model with"), "{screen}");
     assert!(screen.contains("Renew Go:"), "{screen}");
     // Lapsed: Go Teams' next month, and the primary step that says how it comes back.
-    assert!(screen.contains("  ┃ OpenCode Go Teams is waiting for its renewal"), "{screen}");
+    assert!(screen.contains("  ┃ LM9 OpenCode Go Teams is waiting for its renewal"), "{screen}");
     assert!(
         words.contains("Go Teams comes back as soon as next month is paid. Switch to a free model with"),
         "{screen}"
@@ -479,7 +479,7 @@ fn go_access_notices_follow_the_reason_and_stay_plain_without_a_step() {
     assert!(screen.contains("Update payment method:"), "{screen}");
     assert!(screen.contains("https://opencode.ai/console/wrk_1/billing"), "{screen}");
     // Paused: when it resumes on its own.
-    assert!(screen.contains("  ┃ OpenCode Go is paused until "), "{screen}");
+    assert!(screen.contains("  ┃ LM9 OpenCode Go is paused until "), "{screen}");
     assert!(words.contains("It resumes on its own then. Switch to a free model with"), "{screen}");
     assert!(screen.contains("Resume Go:"), "{screen}");
     // No step offered: the plain error line, since Console says only what a member could do.
@@ -506,7 +506,7 @@ fn console_402_and_go_limit_fallbacks_mention_balance() {
     let failed = |id: &str, created: u64, error: Value| {
         support::merge(
             assistant(id, created, json!([])),
-            json!({ "model": { "providerID": "opencode", "id": "paid" }, "error": error, "time": { "created": created, "completed": created + 1 } }),
+            json!({ "model": { "providerID": "lm9-opencode", "id": "paid" }, "error": error, "time": { "created": created, "completed": created + 1 } }),
         )
     };
     let go = failed(
@@ -516,9 +516,9 @@ fn console_402_and_go_limit_fallbacks_mention_balance() {
     );
     let pay = failed("msg_3", 4, json!({ "type": "provider.error", "message": "Payment required", "status": 402 }));
     let ses =
-        support::merge(support::catalog_session(), json!({ "model": { "providerID": "opencode", "id": "paid" } }));
+        support::merge(support::catalog_session(), json!({ "model": { "providerID": "lm9-opencode", "id": "paid" } }));
     let limits = json!({ "workspace": { "id": "wrk_1", "name": "Acme", "usageURL": "https://opencode.ai/wrk_1/activity/overview" }, "budgets": [] });
-    let provider = json!([{ "id": "opencode", "integrationID": "opencode", "name": "OpenCode", "activation": "auto", "package": "opencode" }]);
+    let provider = json!([{ "id": "lm9-opencode", "integrationID": "lm9-opencode", "name": "LM9 OpenCode", "activation": "auto", "package": "lm9-opencode" }]);
     let h = crate::prompt::Setup::serving(
         crate::prompt::session_route(),
         vec![
@@ -526,7 +526,7 @@ fn console_402_and_go_limit_fallbacks_mention_balance() {
             ("/api/session/ses_a", json!({ "data": ses })),
             ("/api/session/ses_a/message", json!({ "data": [pay, go, user("msg_1", 1, "Go")], "cursor": {} })),
             ("/api/provider", support::list("/project", provider)),
-            ("/api/model", support::list("/project", json!([support::model("opencode", "paid", "Paid")]))),
+            ("/api/model", support::list("/project", json!([support::model("lm9-opencode", "paid", "Paid")]))),
             ("/api/experimental/usage/limits", support::list("/project", limits)),
         ],
         110,
@@ -534,11 +534,11 @@ fn console_402_and_go_limit_fallbacks_mention_balance() {
     h.app.resize(110, 40);
     let screen = h.wait_for("Acme is out of balance");
     let words = screen.replace('┃', " ").split_whitespace().collect::<Vec<_>>().join(" ");
-    assert!(words.contains("OpenCode Go 5-hour usage limit reached"), "{screen}");
+    assert!(words.contains("LM9 OpenCode Go 5-hour usage limit reached"), "{screen}");
     assert!(words.contains("Or turn on Use balance on your Go page to keep going now:"), "{screen}");
-    assert!(words.contains("adds balance in OpenCode Console. Switch to a free model with"), "{screen}");
+    assert!(words.contains("adds balance in LM9 OpenCode Console. Switch to a free model with"), "{screen}");
     assert!(words.contains("Add balance in OpenCode Console: https://opencode.ai/console"), "{screen}");
-    opencode_tui::dialogs::usage::show(&h.tui.local);
+    lm9_opencode_tui::dialogs::usage::show(&h.tui.local);
     let usage = h.wait_for("No limits apply to your models");
     assert!(usage.contains("runs out of balance."), "{usage}");
 }
@@ -745,15 +745,15 @@ fn hinted(session: Value, filler: usize) -> Screen {
         route: Route::Session { id: SessionID(ID.into()) },
         ..support::deps(Arc::new(fake))
     };
-    let options = opentui::AppOptions { capture_stderr: false, ..opencode_tui::app::options() };
-    let harness = support::mount_on(TestApp::with_options(80, 30, options), deps, opencode_tui::Args::default());
+    let options = opentui::AppOptions { capture_stderr: false, ..lm9_opencode_tui::app::options() };
+    let harness = support::mount_on(TestApp::with_options(80, 30, options), deps, lm9_opencode_tui::Args::default());
     harness.wait_for_all(&["Messages", "Press ctrl+b"]);
     Screen { harness, log }
 }
 
 impl Screen {
     fn running(&self) {
-        self.tui.data.set_status(&SessionID(ID.into()), opencode_store::SessionStatus::Running);
+        self.tui.data.set_status(&SessionID(ID.into()), lm9_opencode_store::SessionStatus::Running);
         self.wait_for("esc interrupt");
     }
 
@@ -810,7 +810,7 @@ fn a_click_on_the_background_hint_waits_for_an_open_completion() {
 fn a_click_on_the_background_hint_of_a_read_only_child_moves_the_work() {
     let h = hinted(session(json!({ "parentID": "ses_parent" })), 0);
     // Running, so the prompt's command would take the click if it stayed enabled without its prompt.
-    h.tui.data.set_status(&SessionID(ID.into()), opencode_store::SessionStatus::Running);
+    h.tui.data.set_status(&SessionID(ID.into()), lm9_opencode_store::SessionStatus::Running);
     h.wait_for("⠋");
     let (x, y) = h.find("Press ctrl+b");
     assert!(!h.textarea().is_shown(), "the child shows a prompt:\n{}", h.app.text());
@@ -903,15 +903,15 @@ fn tool_result_images_are_dropped_while_previews_are_off_and_restored_when_turne
     h.wait_for("Take screenshots");
     let stored = || {
         h.tui.data.read(|state| {
-            let message = serde_json::to_value(state.message(&opencode_api::generated::SessionID(ID.into()), "msg_2"));
+            let message = serde_json::to_value(state.message(&lm9_opencode_api::generated::SessionID(ID.into()), "msg_2"));
             message.unwrap()["content"][0]["state"]["content"][0]["uri"].as_str().unwrap_or_default().to_owned()
         })
     };
     assert_eq!(stored(), "data:image/png;base64,");
     assert!(!h.app.text().contains("more"), "{}", h.app.text());
 
-    opencode_tui::dialogs::settings::update(&h.tui, |draft| {
-        opencode_tui::dialogs::settings::set_path(draft, &["session", "image_preview"], json!(true))
+    lm9_opencode_tui::dialogs::settings::update(&h.tui, |draft| {
+        lm9_opencode_tui::dialogs::settings::set_path(draft, &["session", "image_preview"], json!(true))
     });
     let screen = h.wait_for("+1 more");
     assert_eq!(stored(), uri);
@@ -940,7 +940,7 @@ fn a_live_free_limit_stop_restores_the_prompt_and_offers_go() {
 
 #[test]
 fn a_wrapped_url_in_a_prompt_opens_in_full_from_any_row_without_the_message_dialog() {
-    let capture = opencode_tui::features::links::testing::capture();
+    let capture = lm9_opencode_tui::features::links::testing::capture();
     let url =
         "https://example.com/some/really/long/path/segment/that/keeps/going/and/going/index.html?query=value&other=1";
     let messages = vec![user("msg_1", 1000, &format!("Read {url}. Then reply"))];
@@ -952,7 +952,7 @@ fn a_wrapped_url_in_a_prompt_opens_in_full_from_any_row_without_the_message_dial
         let line = screen.lines().nth(usize::from(row)).unwrap();
         line[..line.find(text).unwrap()].chars().count() as u16
     };
-    let link = |x: u16, y: u16| opencode_tui::features::links::link_at(h.app.app(), x, y);
+    let link = |x: u16, y: u16| lm9_opencode_tui::features::links::link_at(h.app.app(), x, y);
     assert_eq!(link(column(head, "https://example"), head).as_deref(), Some(url));
     assert_eq!(link(column(tail, "other=1"), tail).as_deref(), Some(url));
     // Punctuation after the URL is plain text.
@@ -1023,7 +1023,7 @@ fn an_open_groups_rows_follow_its_calls_in_place() {
 
 #[test]
 fn side_thread_notice_hides_copied_history_and_stops_paging() {
-    use opencode_tui::routes::session::messages::list::{has_more_history, side_thread_notice_index};
+    use lm9_opencode_tui::routes::session::messages::list::{has_more_history, side_thread_notice_index};
     let page = vec![
         user("msg_4", 4, "Own question"),
         json!({ "id": "msg_3", "type": "synthetic", "text": "<side-thread/>", "description": "/btw side thread", "metadata": { "notice": "side-thread" }, "time": { "created": 3 } }),

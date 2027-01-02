@@ -1,8 +1,8 @@
 export * as FlagResolve from "./resolve.js"
 
 import { Context, Record } from "effect"
-import { ConfigFlag } from "@opencode/schema/config/flag"
-import type { Document, Entry } from "@opencode/schema/config"
+import { ConfigFlag } from "@lm9opencode/schema/config/flag"
+import type { Document, Entry } from "@lm9opencode/schema/config"
 import { Wildcard } from "../util/wildcard.js"
 
 export interface State {
@@ -12,11 +12,11 @@ export interface State {
 }
 
 /**
- * `OPENCODE_FLAGS`, a comma-separated list such as `artifacts,-media_blob`; a leading `-` turns a flag off, and
+ * `LM9_OPENCODE_FLAGS`, a comma-separated list such as `artifacts,-media_blob`; a leading `-` turns a flag off, and
  * `all` enables all flags except opt-in-only flags and any disabled in the same list, as in `all,-media_blob`.
  */
-export const Overrides = Context.Reference<string | undefined>("@opencode/Flag/Overrides", {
-  defaultValue: () => process.env.OPENCODE_FLAGS,
+export const Overrides = Context.Reference<string | undefined>("@lm9opencode/Flag/Overrides", {
+  defaultValue: () => process.env.LM9_OPENCODE_FLAGS,
 })
 
 // Any other channel, such as a release or a branch preview build, keeps flags off so none turns on by accident.
@@ -28,13 +28,13 @@ const latest = (entries: readonly Entry[], key: ConfigFlag.Key | "all_flags") =>
   )?.info.experimental?.[key]
 
 /**
- * Resolves every flag: `OPENCODE_FLAGS` (`key` or `-key`, then `all`), then `experimental.<key>` from the highest-priority
+ * Resolves every flag: `LM9_OPENCODE_FLAGS` (`key` or `-key`, then `all`), then `experimental.<key>` from the highest-priority
  * document that sets that key, then `all_flags: true` from the highest-priority document that sets `all_flags`, so global
  * settings survive a project's own `experimental` block, then on for local and dev builds (every build for `defaultOn`
  * flags). `all_flags: false` falls through rather than turning flags off.
  * Opt-in-only flags skip both wildcards and default to off on every channel. Local-only flags are off outside local and
  * dev builds, whatever the environment or config say.
- * A remote kill switch belongs above `OPENCODE_FLAGS` here.
+ * A remote kill switch belongs above `LM9_OPENCODE_FLAGS` here.
  */
 export function resolve(input: {
   readonly entries: readonly Entry[]
@@ -111,7 +111,7 @@ const fullCodeModeAllowlist = [
 ]
 
 /**
- * Whether `full_codemode` is on for `model`. `OPENCODE_FLAGS` and explicit boolean config win; a per-model glob map
+ * Whether `full_codemode` is on for `model`. `LM9_OPENCODE_FLAGS` and explicit boolean config win; a per-model glob map
  * uses last-match-wins (like permissions); unmatched models default to on in local and dev builds and to the supported
  * model families in releases.
  */

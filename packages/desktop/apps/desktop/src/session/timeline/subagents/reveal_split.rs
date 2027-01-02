@@ -13,8 +13,8 @@
 
 use std::{any::Any, time::Duration};
 
-use opencode_kernel::Slot;
-use opencode_kit::model::{Message, NoticeKind};
+use lm9_opencode_kernel::Slot;
+use lm9_opencode_kit::model::{Message, NoticeKind};
 use rune::{Tracked, Tx, WakeKey, Waker};
 use session_view::TimelineHost;
 use session_view::line_reveal::split_bridge;

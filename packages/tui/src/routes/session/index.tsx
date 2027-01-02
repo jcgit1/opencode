@@ -47,7 +47,7 @@ import {
   type SessionInfo,
   type ModelInfo,
   type PermissionRequest,
-} from "@opencode/client"
+} from "@lm9opencode/client"
 import { useLocal } from "../../context/local"
 import { Locale } from "../../util/locale"
 import { FilePath } from "../../ui/file-path"
@@ -131,9 +131,9 @@ import { switchLabel } from "../../util/model"
 import { findMessageBoundary, messageNavigationSlack } from "./message-navigation"
 import { stringWidth } from "../../util/string-width"
 import { useArgs } from "../../context/args"
-import { withTimestampedFallback } from "@opencode/util/session-title-fallback"
-import { SessionTurn } from "@opencode/util/session-turn"
-import { TextBoundary } from "@opencode/util/text-boundary"
+import { withTimestampedFallback } from "@lm9opencode/util/session-title-fallback"
+import { SessionTurn } from "@lm9opencode/util/session-turn"
+import { TextBoundary } from "@lm9opencode/util/text-boundary"
 import { useSessionTabs, type ScrollAnchor } from "../../context/session-tabs"
 import { createSingleFlight } from "../../util/single-flight"
 import { createDelayedPresence } from "../../util/delayed-presence"
@@ -3220,7 +3220,7 @@ function QueuedPromptDock(props: { prompts: { id: string; text: string }[]; onOp
 }
 
 const FREE_LIMIT_GO_URL =
-  "https://opencode.ai/go?utm_source=opencode-tui&utm_medium=app&utm_campaign=free-limit-notice"
+  "https://opencode.ai/go?utm_source=lm9-opencode-tui&utm_medium=app&utm_campaign=free-limit-notice"
 
 // OpenCode Console jitters a free-tier refusal's retry-after on purpose, so it is not a reset time to show.
 function FreeLimitNotice() {
@@ -3231,13 +3231,13 @@ function FreeLimitNotice() {
         You've used today's free messages.
       </text>
       <box flexDirection="row" flexWrap="wrap" columnGap={1}>
-        <text fg={theme.text.muted}>Upgrade to OpenCode Go →</text>
+        <text fg={theme.text.muted}>Upgrade to LM9 OpenCode Go →</text>
         <Link href={FREE_LIMIT_GO_URL} fg={theme.text.base} wrapMode="none">
           opencode.ai/go
         </Link>
       </box>
       <text fg={theme.text.muted} wrapMode="word">
-        Sign in → <span style={{ fg: theme.text.base }}>/connect</span> → OpenCode · Switch model →{" "}
+        Sign in → <span style={{ fg: theme.text.base }}>/connect</span> → LM9 OpenCode · Switch model →{" "}
         <span style={{ fg: theme.text.base }}>/models</span>
       </text>
     </box>

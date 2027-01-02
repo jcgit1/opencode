@@ -1,4 +1,4 @@
-import type { ModelInfo } from "@opencode/client"
+import type { ModelInfo } from "@lm9opencode/client"
 import { useRenderer } from "@opentui/solid"
 import { createMemo, createSignal, onCleanup, Show } from "solid-js"
 import { useLocal } from "../context/local"
@@ -96,7 +96,7 @@ function DialogConnectedModels(props: {
   }
   // OpenCode's own free models get their own group at the end of the list instead of joining "OpenCode".
   const freeGroup = (model: ModelInfo) =>
-    newDesigns() && !integrationID() && model.providerID === "opencode" && isFreeModel(model)
+    newDesigns() && !integrationID() && model.providerID === "lm9-opencode" && isFreeModel(model)
 
   const connected = useConnected()
   const providers = createMemo(

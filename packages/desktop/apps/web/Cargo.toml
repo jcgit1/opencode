@@ -1,13 +1,13 @@
 [package]
-name = "opencode-web"
+name = "lm9-opencode-web"
 version = "0.0.1"
-description = "OpenCode (Rune) in a browser: thin wasm32/WebGPU entry over opencode-desktop"
+description = "LM9 OpenCode (Rune) in a browser: thin wasm32/WebGPU entry over lm9-opencode-desktop"
 edition.workspace = true
 license.workspace = true
 publish = false
 
 [lib]
-name = "opencode_web"
+name = "lm9_opencode_web"
 path = "src/lib.rs"
 crate-type = ["cdylib", "rlib"]
 test = false
@@ -15,17 +15,17 @@ doctest = false
 
 [features]
 # Opt-in zero-backend static WebGPU playground preview (embedded fixture + interactive story).
-playground = ["opencode-desktop/web-preview"]
+playground = ["lm9-opencode-desktop/web-preview"]
 # Opt-in live performance monitor panel (`rune-perf-monitor`) on web builds.
-perf-monitor = ["opencode-desktop/perf-monitor"]
+perf-monitor = ["lm9-opencode-desktop/perf-monitor"]
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 js-sys = "0.3"
-opencode-desktop = { path = "../desktop", default-features = false, features = ["embed-plugins"] }
-opencode-i18n = { path = "../../crates/opencode-i18n" }
-opencode-kit = { path = "../../crates/opencode-kit" }
-opencode-storage = { path = "../../crates/opencode-storage" }
-opencode-ui = { path = "../../crates/opencode-ui" }
+lm9-opencode-desktop = { path = "../desktop", default-features = false, features = ["embed-plugins"] }
+lm9-opencode-i18n = { path = "../../crates/lm9-opencode-i18n" }
+lm9-opencode-kit = { path = "../../crates/lm9-opencode-kit" }
+lm9-opencode-storage = { path = "../../crates/lm9-opencode-storage" }
+lm9-opencode-ui = { path = "../../crates/lm9-opencode-ui" }
 # `web-browser` enables browser JS bindings in `rune-image` (URL fetches, `createImageBitmap`,
 # WebCodecs `ImageDecoder`, Canvas 2D SVG rasterization) and `rune-text` (`document.fonts`
 # fallback, `Intl.Collator`, and `Intl.Segmenter`, anomalyco/rune#7227); `rune-text-raster`'s

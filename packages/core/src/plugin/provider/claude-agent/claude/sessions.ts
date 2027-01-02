@@ -297,9 +297,9 @@ export function registry() {
       const emit = (message: SDKMessage) => {
         if (message.type === "system" && message.subtype === "init" && request.tools.length > 0) {
           const connected = message.mcp_servers.some(
-            (server) => server.name === "opencode" && server.status === "connected",
+            (server) => server.name === "lm9-opencode" && server.status === "connected",
           )
-          if (!connected) throw new Error("The OpenCode tool server did not connect to Claude Code")
+          if (!connected) throw new Error("The LM9 OpenCode tool server did not connect to Claude Code")
         }
         if (
           message.type === "assistant" &&

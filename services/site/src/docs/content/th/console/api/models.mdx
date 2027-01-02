@@ -4,17 +4,17 @@ description: "แสดงรายการโมเดลที่เวิร
 ---
 
 รายการโมเดลมีสองแบบ [รายการ Console](#console-model-list) คืนทุกอย่างที่เวิร์กสเปซใช้ได้
-รวมถึงผู้ให้บริการที่เชื่อมต่อไว้ [รายการ inference](#inference-model-lists) คืนแคตตาล็อกสาธารณะของ OpenCode Models และ
+รวมถึงผู้ให้บริการที่เชื่อมต่อไว้ [รายการ inference](#inference-model-lists) คืนแคตตาล็อกสาธารณะของ LM9 OpenCode Models และ
 Go ในรูปแบบรายการของ OpenAI
 
 | รายการ                                                | คืนค่า                                                                                        | คีย์      |
 | --------------------------------------------------- | ---------------------------------------------------------------------------------------------- | -------- |
 | [`/console/api/v1/models`](#console-model-list)     | ผู้ให้บริการและโมเดลทั้งหมดที่ผู้เรียกมีสิทธิ์ใช้ โดยรวมการปรับแต่งของเวิร์กสเปซแล้ว | จำเป็น |
-| [`/inference/v1/models`](#inference-model-lists)    | OpenCode Models โมเดลสาธารณะทั้งหมดเมื่อไม่มีคีย์ และเมื่อมีคีย์คือโมเดลที่เวิร์กสเปซใช้ได้ | ไม่บังคับ |
+| [`/inference/v1/models`](#inference-model-lists)    | LM9 OpenCode Models โมเดลสาธารณะทั้งหมดเมื่อไม่มีคีย์ และเมื่อมีคีย์คือโมเดลที่เวิร์กสเปซใช้ได้ | ไม่บังคับ |
 | [`/inference/go/v1/models`](#inference-model-lists) | โมเดล [Go](/console/go) ในรูปแบบเดียวกัน                                                  | ไม่บังคับ |
 
-ใช้รายการ Console เมื่อไคลเอนต์ของคุณควรเสนอโมเดลเดียวกับที่ OpenCode เสนอ รวมถึงผู้ให้บริการที่เชื่อมต่อ ใช้
-รายการ inference เมื่อคุณต้องการเฉพาะ OpenCode Models หรือ Go หรือเมื่อยังไม่มีคีย์และต้องการแคตตาล็อกสาธารณะ
+ใช้รายการ Console เมื่อไคลเอนต์ของคุณควรเสนอโมเดลเดียวกับที่ LM9 OpenCode เสนอ รวมถึงผู้ให้บริการที่เชื่อมต่อ ใช้
+รายการ inference เมื่อคุณต้องการเฉพาะ LM9 OpenCode Models หรือ Go หรือเมื่อยังไม่มีคีย์และต้องการแคตตาล็อกสาธารณะ
 
 ## รายการโมเดลของ Console
 
@@ -25,22 +25,22 @@ curl --fail-with-body "https://opencode.ai/console/api/v1/models" \
   --header "Authorization: Bearer oc_sk_..."
 ```
 
-สมาชิกเวิร์กสเปซคนใดก็เรียกได้: จากเซสชันเบราว์เซอร์ การลงชื่อเข้าใช้ OpenCode [คีย์ API ส่วนตัว](/console/api#personal-api-keys)
-หรือ[คีย์บัญชีบริการ](/console/api#service-accounts)ที่มี **Models › Read** ใช้กฎเดียวกับ config ของ OpenCode
-ที่ Console สร้าง รายการจึงตรงกับที่ `/models` แสดงใน OpenCode การตอบกลับจะไม่ถูกแคช
+สมาชิกเวิร์กสเปซคนใดก็เรียกได้: จากเซสชันเบราว์เซอร์ การลงชื่อเข้าใช้ LM9 OpenCode [คีย์ API ส่วนตัว](/console/api#personal-api-keys)
+หรือ[คีย์บัญชีบริการ](/console/api#service-accounts)ที่มี **Models › Read** ใช้กฎเดียวกับ config ของ LM9 OpenCode
+ที่ Console สร้าง รายการจึงตรงกับที่ `/models` แสดงใน LM9 OpenCode การตอบกลับจะไม่ถูกแคช
 (`Cache-Control: private, no-store`)
 
 ### ผู้ให้บริการ
 
-การตอบกลับเป็นออบเจกต์ที่คีย์ด้วย ID ผู้ให้บริการ ซึ่งเป็น ID ที่ OpenCode ใช้
+การตอบกลับเป็นออบเจกต์ที่คีย์ด้วย ID ผู้ให้บริการ ซึ่งเป็น ID ที่ LM9 OpenCode ใช้
 
 | ID ผู้ให้บริการ                 | ผู้ให้บริการ                                                                                                                         |
 | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `opencode`                  | [OpenCode Models](/console/models) จ่ายจากเครดิตของเวิร์กสเปซ                                                                 |
-| `opencode-go`               | โมเดล [Go](/console/go) แสดงเฉพาะเมื่อมีการสมัครสมาชิก Go                                                                   |
+| `lm9-opencode`                  | [LM9 OpenCode Models](/console/models) จ่ายจากเครดิตของเวิร์กสเปซ                                                                 |
+| `lm9-opencode-go`               | โมเดล [Go](/console/go) แสดงเฉพาะเมื่อมีการสมัครสมาชิก Go                                                                   |
 | `console-<connection slug>` | [การเชื่อมต่อ](/console/providers)ที่เวิร์กสเปซเพิ่ม เช่น `console-openai`, `console-anthropic` หรือ `console-aws-bedrock` |
 
-แต่ละผู้ให้บริการมี `id`, `name` และ `models` `name` คือชื่อที่ OpenCode แสดง มักเป็นชื่อเวิร์กสเปซตามด้วย
+แต่ละผู้ให้บริการมี `id`, `name` และ `models` `name` คือชื่อที่ LM9 OpenCode แสดง มักเป็นชื่อเวิร์กสเปซตามด้วย
 ชื่อผู้ให้บริการ `models` เป็นออบเจกต์ที่คีย์ด้วย ID โมเดล
 
 ### ตัวอย่าง
@@ -49,9 +49,9 @@ curl --fail-with-body "https://opencode.ai/console/api/v1/models" \
 
 ```json
 {
-  "opencode": {
-    "id": "opencode",
-    "name": "Acme Inc. / OpenCode",
+  "lm9-opencode": {
+    "id": "lm9-opencode",
+    "name": "Acme Inc. / LM9 OpenCode",
     "models": {
       "claude-sonnet-5-5": {
         "type": "chat",
@@ -93,7 +93,7 @@ curl --fail-with-body "https://opencode.ai/console/api/v1/models" \
             "base_url": "https://opencode.ai/inference/anthropic/v1",
             "sdk": {
               "aisdk": "@ai-sdk/anthropic",
-              "opencodeai": "@opencode/ai/providers/anthropic"
+              "opencodeai": "@lm9opencode/ai/providers/anthropic"
             }
           }
         }
@@ -131,7 +131,7 @@ curl --fail-with-body "https://opencode.ai/console/api/v1/models" \
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `base_url`       | ที่ส่งคำขอสำหรับโมเดลนี้ OpenCode Models ใช้ `https://opencode.ai/inference/...` Go ใช้ `https://opencode.ai/inference/go/...` และการเชื่อมต่อใช้ Console API URL ของตัวเอง `https://opencode.ai/inference/custom/<connection_id>` |
 | `sdk.aisdk`      | แพ็กเกจ AI SDK ของโปรโตคอล เดียวกับในตาราง[เอนด์พอยต์ของโมเดล](/console/models#endpoints)                                                                                                                                       |
-| `sdk.opencodeai` | โมดูลผู้ให้บริการที่ตรงกันซึ่ง OpenCode โหลด                                                                                                                                                                                                       |
+| `sdk.opencodeai` | โมดูลผู้ให้บริการที่ตรงกันซึ่ง LM9 OpenCode โหลด                                                                                                                                                                                                       |
 
 โมเดลบนการเชื่อมต่อที่คุณเพิ่มมีลักษณะเช่นนี้ ต่อท้ายด้วยพาธของโปรโตคอล เช่น `/chat/completions` หรือ
 `/responses` ตามที่อธิบายใน [Providers API](/console/api/providers#endpoints)
@@ -142,7 +142,7 @@ curl --fail-with-body "https://opencode.ai/console/api/v1/models" \
     "base_url": "https://opencode.ai/inference/custom/conn_...",
     "sdk": {
       "aisdk": "@ai-sdk/openai",
-      "opencodeai": "@opencode/ai/providers/openai/responses"
+      "opencodeai": "@lm9opencode/ai/providers/openai/responses"
     }
   }
 }
@@ -167,7 +167,7 @@ curl https://opencode.ai/inference/v1/models
       "id": "claude-sonnet-5-5",
       "object": "model",
       "created": 1795006281,
-      "owned_by": "opencode",
+      "owned_by": "lm9-opencode",
       "name": "Claude Sonnet 5.5",
       "type": "chat",
       "limit": { "context": 1000000, "output": 128000 },

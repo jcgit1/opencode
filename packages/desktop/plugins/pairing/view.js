@@ -1,6 +1,6 @@
 // Lazily loaded Settings > Pairing page view. Deferred until the user opens Settings > Pairing.
 
-const ui = require("@opencode/ui");
+const ui = require("@lm9opencode/ui");
 
 // `text-13-regular` as the page's alerts draw it.
 const ALERT = Object.freeze({

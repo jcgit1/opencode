@@ -1,14 +1,14 @@
 use std::io::IsTerminal;
 use std::time::Instant;
 
-use opencode_api::generated::SessionID;
-use opencode_local::cli_config::CliConfig;
-use opencode_local::paths::{self, Paths};
-use opencode_mini::stdin::{self, INTERACTIVE_INPUT_ERROR};
-use opencode_mini::{Input, InputError, signals::Trace};
-use opencode_service::delegate;
-use opencode_store::target::{self, TargetInput};
-use opencode_util::{bail, error, retained};
+use lm9_opencode_api::generated::SessionID;
+use lm9_opencode_local::cli_config::CliConfig;
+use lm9_opencode_local::paths::{self, Paths};
+use lm9_opencode_mini::stdin::{self, INTERACTIVE_INPUT_ERROR};
+use lm9_opencode_mini::{Input, InputError, signals::Trace};
+use lm9_opencode_service::delegate;
+use lm9_opencode_store::target::{self, TargetInput};
+use lm9_opencode_util::{bail, error, retained};
 
 use super::Context;
 use super::client::connect_following;
@@ -22,7 +22,7 @@ pub fn run(context: &Context, args: &MiniArgs) -> error::Result<()> {
     }
     let start = Instant::now();
     if !std::io::stdout().is_terminal() {
-        return fail("opencode mini requires a TTY stdout");
+        return fail("lm9-opencode mini requires a TTY stdout");
     }
     if let Some(limit) = args.replay_limit
         && limit <= 0
@@ -55,12 +55,12 @@ pub fn run(context: &Context, args: &MiniArgs) -> error::Result<()> {
     let runtime = tokio::runtime::Builder::new_multi_thread()
         .worker_threads(2)
         .enable_all()
-        .thread_name("opencode-mini")
+        .thread_name("lm9-opencode-mini")
         .build()?;
     let server = runtime.block_on(connect_following(context))?;
     let input = Input {
         client: server.client.clone(),
-        theme_directories: opencode_tui_ui::theme::config_directories(&paths.config, std::path::Path::new(&directory)),
+        theme_directories: lm9_opencode_tui_ui::theme::config_directories(&paths.config, std::path::Path::new(&directory)),
         home: paths.home.clone(),
         trace: Trace::from_env(&paths.log, &directory, &context.args),
         target: TargetInput {
@@ -70,7 +70,7 @@ pub fn run(context: &Context, args: &MiniArgs) -> error::Result<()> {
             fork: args.fork,
             model,
             agent: args.agent.clone(),
-            environment: server.is_service().then(opencode_store::environment::session_environment),
+            environment: server.is_service().then(lm9_opencode_store::environment::session_environment),
         },
         directory,
         initial_input,
@@ -84,9 +84,9 @@ pub fn run(context: &Context, args: &MiniArgs) -> error::Result<()> {
     let _guard = runtime.enter();
     // A signal's teardown exits before mini's loop ends: OSC 7501's root clear goes from here, as TS's `finally` sends it.
     let _status = crate::signals::on_shutdown("clear the program status", || {
-        opencode_mini::shell::release_program_status();
+        lm9_opencode_mini::shell::release_program_status();
     });
-    let result = opencode_mini::run(input);
+    let result = lm9_opencode_mini::run(input);
     drop(server);
     match result {
         Err(error) if error.downcast_ref::<InputError>().is_some() => fail(&error.to_string()),
@@ -96,6 +96,6 @@ pub fn run(context: &Context, args: &MiniArgs) -> error::Result<()> {
 
 /// `fail`: the error in TS's colors on stderr, then exit 1.
 fn fail(message: &str) -> error::Result<()> {
-    eprintln!("\x1b[91m\x1b[1mError: \x1b[0m{}", opencode_tui_ui::terminal_text(message));
+    eprintln!("\x1b[91m\x1b[1mError: \x1b[0m{}", lm9_opencode_tui_ui::terminal_text(message));
     Err(Exit(1).into())
 }

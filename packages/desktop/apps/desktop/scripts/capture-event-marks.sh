@@ -5,7 +5,7 @@ set -eu
 TAG=${1:-after}
 OUT=captures/marks-$TAG
 mkdir -p "$OUT"
-cargo build --locked -p opencode-desktop
+cargo build --locked -p lm9-opencode-desktop
 TARGET=$(cargo metadata --format-version 1 --no-deps | python3 -c 'import json,sys; print(json.load(sys.stdin)["target_directory"])')
 BIN="$TARGET/debug/opencode-desktop"
 COMMON="--fixture apps/desktop/assets/fixture.json --size 1100x900 --scale 2"

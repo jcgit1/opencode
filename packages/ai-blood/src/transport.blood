@@ -95,7 +95,7 @@ pub fn provider_opencode_for(proto: Protocol, api_key: str) -> ProviderConfig {
         .Anthropic => AIP_URL_OPENCODE_ANTHROPIC,
         .Google => AIP_URL_OPENCODE_GOOGLE,
     }
-    provider_with_protocol("opencode", proto, base_url, api_key)
+    provider_with_protocol("lm9-opencode", proto, base_url, api_key)
 }
 
 pub fn provider_anthropic(api_key: str) -> ProviderConfig {

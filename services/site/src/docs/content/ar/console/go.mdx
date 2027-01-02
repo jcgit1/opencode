@@ -3,7 +3,7 @@ title: "Go"
 description: "وصول موثوق إلى نماذج برمجة مفتوحة عبر ثلاث خطط، لشخص واحد أو لفريق كامل."
 ---
 
-يمنحك OpenCode Go وصولًا موثوقًا إلى نماذج برمجة مفتوحة شائعة، عبر ثلاث خطط:
+يمنحك LM9 OpenCode Go وصولًا موثوقًا إلى نماذج برمجة مفتوحة شائعة، عبر ثلاث خطط:
 
 | الخطة        | السعر                | الاستخدام المشمول                                                                |
 | ------------ | -------------------- | -------------------------------------------------------------------------------- |
@@ -14,14 +14,14 @@ description: "وصول موثوق إلى نماذج برمجة مفتوحة عب
 تتوفّر خطتا Go وGo Plus أيضًا بمدد 3 و6 و12 شهرًا، بتكلفة شهرية أقل بنسبة تصل إلى 10%. راجع
 [دورات الفوترة](#billing-cycles).
 
-يعمل Go مثل أي مزوّد آخر في OpenCode. والاشتراك **اختياري تمامًا**؛ يمكنك استخدام OpenCode من دونه.
+يعمل Go مثل أي مزوّد آخر في LM9 OpenCode. والاشتراك **اختياري تمامًا**؛ يمكنك استخدام LM9 OpenCode من دونه.
 
 والخدمة مصمّمة أساسًا للمستخدمين الدوليين وتوفّر وصولًا عالميًا مستقرًا.
 
 ## كيف يعمل
 
 1. سجّل الدخول إلى [OpenCode Console](https://opencode.ai/console)، واشترك في Go أو Go Plus أو Go Teams، وأضف تفاصيل الفوترة.
-2. شغّل `/connect` في TUI، واختر **OpenCode**، وسجّل الدخول بحسابك في OpenCode.
+2. شغّل `/connect` في TUI، واختر **LM9 OpenCode**، وسجّل الدخول بحسابك في LM9 OpenCode.
 
    ```text
    /connect
@@ -108,19 +108,19 @@ description: "وصول موثوق إلى نماذج برمجة مفتوحة عب
 
 ### تطبيقات عميل اختبرنا توافقها
 
-تحقّقنا من أن تطبيقات العميل التالية تعمل مع OpenCode Go، إلى جانب OpenCode نفسه.
+تحقّقنا من أن تطبيقات العميل التالية تعمل مع LM9 OpenCode Go، إلى جانب LM9 OpenCode نفسه.
 ولا نضمن استمرار توافقها في المستقبل.
 
 | العميل            | دعم الجلسات                                                                                                                                                                                                                        |
 | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Hermes**        | حدّث إلى **v0.21.6 أو أحدث** لإرسال الترويسة في طلبات OpenCode الرئيسية والمساعدة ([PR #101864](https://github.com/NousResearch/hermes-agent/pull/101864)).                                                                        |
+| **Hermes**        | حدّث إلى **v0.21.6 أو أحدث** لإرسال الترويسة في طلبات LM9 OpenCode الرئيسية والمساعدة ([PR #101864](https://github.com/NousResearch/hermes-agent/pull/101864)).                                                                        |
 | **Claude Code**   | يتعرّف Go على ترويسة الجلسة الأصلية لديه. فلا حاجة إلى غلاف ترويسة مخصّص.                                                                                                                                                          |
 | **Codex**         | يتعرّف Go على ترويسة الجلسة الأصلية لديه. وما زالت بعض الإصدارات وإعدادات الوسيط تحجبها؛ فحافظ على ترويسة الجلسة عند تمرير الطلبات.                                                                                                |
 | **ZCode**         | يتعرّف Go على ترويسة الجلسة الأصلية لديه. وما زال [طلبنا بشأن `x-opencode-session`](https://github.com/zai-org/feedback/issues/492) مفتوحًا، لكن إرسال تلك الترويسة تحديدًا لم يعد ضروريًا.                                        |
-| **Pi**            | ترسل الإصدارات الحالية معلومات الجلسة لـ OpenCode. فحدّث الإصدارات الأقدم.                                                                                                                                                         |
+| **Pi**            | ترسل الإصدارات الحالية معلومات الجلسة لـ LM9 OpenCode. فحدّث الإصدارات الأقدم.                                                                                                                                                         |
 | **jcode**         | حدّث إلى **v0.81.6 أو أحدث**، إذ يتضمن هذا الإصدار [إصلاح ترويسة الجلسة](https://github.com/1jehuang/jcode/issues/1167).                                                                                                           |
 | **OpenClaw**      | ترسل الإصدارات الحالية `x-opencode-session` في طلبات Go. ويتطلب تسجيل الدخول عبر المتصفح الإصدار **2026.11.7 أو أحدث**.                                                                                                            |
-| **Kilo Code CLI** | تستعيد الإصدارات التي تتضمن [PR #13752](https://github.com/Kilo-Org/kilocode/pull/13752) ترويسات جلسة OpenCode. ويغطي هذا الإصلاح CLI لا امتداد VS Code. راجع [المسألة #13723](https://github.com/Kilo-Org/kilocode/issues/13723). |
+| **Kilo Code CLI** | تستعيد الإصدارات التي تتضمن [PR #13752](https://github.com/Kilo-Org/kilocode/pull/13752) ترويسات جلسة LM9 OpenCode. ويغطي هذا الإصلاح CLI لا امتداد VS Code. راجع [المسألة #13723](https://github.com/Kilo-Org/kilocode/issues/13723). |
 | **MiMo Code**     | حدّث إلى **v0.1.16 أو أحدث** لإرسال `x-opencode-session` في طلبات Go ([PR #2655](https://github.com/XiaomiMiMo/MiMo-Code/pull/2655)).                                                                                              |
 
 ### عملاء معروفون بمشاكل
@@ -195,13 +195,13 @@ description: "وصول موثوق إلى نماذج برمجة مفتوحة عب
 تعمل أيضًا مع واجهات API الأخرى، إذ تحوّل Console الطلبات إلى الصيغة المناسبة. راجع
 [عناوين URL الأساسية](/console/harnesses#base-urls) للاطّلاع على القائمة الكاملة.
 
-حزم AI SDK هذه مخصّصة للتطبيقات التي تستدعي Go مباشرة. ولاستخدام Go في OpenCode، اتصل بـ `/connect` واضبط
-[النموذج](/models) بالصيغة `opencode-go/<model-id>`:
+حزم AI SDK هذه مخصّصة للتطبيقات التي تستدعي Go مباشرة. ولاستخدام Go في LM9 OpenCode، اتصل بـ `/connect` واضبط
+[النموذج](/models) بالصيغة `lm9-opencode-go/<model-id>`:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "opencode-go/kimi-k3",
+  "model": "lm9-opencode-go/kimi-k3",
 }
 ```
 
@@ -223,7 +223,7 @@ curl https://opencode.ai/inference/go/v1/models
 
 ```bash
 curl https://opencode.ai/inference/go/systemone/v1/systemone \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "jev-1.14",
@@ -257,7 +257,7 @@ curl https://opencode.ai/inference/go/systemone/v1/systemone \
 
 ```bash
 curl https://opencode.ai/inference/go/openai/v1/embeddings \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "text-embedding-3-small",
@@ -309,7 +309,7 @@ Teams، هو مفتاح API الشخصي لأي عضو.
 السبب، مثل عدم وجود اشتراك Go نشط لمساحة العمل.
 
 ```json
-{ "type": "error", "error": { "type": "EntitlementError", "message": "OpenCode Go subscription required." } }
+{ "type": "error", "error": { "type": "EntitlementError", "message": "LM9 OpenCode Go subscription required." } }
 ```
 
 ## الخصوصية
@@ -363,7 +363,7 @@ Teams، هو مفتاح API الشخصي لأي عضو.
 
 لكن الوصول إليها بموثوقية وزمن استجابة قصير قد يكون صعبًا، إذ يتفاوت المزوّدون في الجودة والتوفّر.
 
-<Callout type="tip">اختبرنا مجموعة مختارة من النماذج والمزوّدين، وهي تعمل جيدًا مع OpenCode.</Callout>
+<Callout type="tip">اختبرنا مجموعة مختارة من النماذج والمزوّدين، وهي تعمل جيدًا مع LM9 OpenCode.</Callout>
 
 ولمعالجة ذلك، قمنا بعدة أمور:
 
@@ -376,9 +376,9 @@ Teams لتغطية فريقك كاملًا.
 
 ## الأهداف
 
-أنشأنا OpenCode Go من أجل:
+أنشأنا LM9 OpenCode Go من أجل:
 
 1. جعل البرمجة بالذكاء الاصطناعي **في متناول** مزيد من الناس باشتراك منخفض التكلفة.
 2. توفير وصول **موثوق** إلى أفضل نماذج البرمجة المفتوحة.
 3. انتقاء نماذج **مختبرة ومقاسة الأداء** لاستخدام وكلاء البرمجة.
-4. **عدم إلزامك بمزوّد بعينه**، إذ يمكنك أيضًا استخدام أي مزوّد آخر مع OpenCode.
+4. **عدم إلزامك بمزوّد بعينه**، إذ يمكنك أيضًا استخدام أي مزوّد آخر مع LM9 OpenCode.

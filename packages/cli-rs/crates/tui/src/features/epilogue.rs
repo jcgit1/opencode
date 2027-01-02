@@ -35,7 +35,7 @@ pub fn text(tui: &Tui) -> Option<String> {
                     .filter(|title| !title.is_empty())
                     .unwrap_or_else(|| crate::features::session_links::display_label(None, child))
             });
-            Some((opencode_tui_ui::select::truncate(&title, 50), id))
+            Some((lm9_opencode_tui_ui::select::truncate(&title, 50), id))
         }
         _ => None,
     };
@@ -46,7 +46,7 @@ pub fn text(tui: &Tui) -> Option<String> {
 
 /// This client's executable name, so a command made with it reopens this client.
 pub(super) fn cli_name() -> String {
-    std::env::var("OPENCODE_CLI_NAME").unwrap_or_else(|_| opencode_util::bundle::cli_name().to_owned())
+    std::env::var("LM9_OPENCODE_CLI_NAME").unwrap_or_else(|_| lm9_opencode_util::bundle::cli_name().to_owned())
 }
 
 /// Print the exit text after terminal restoration. Windows console output needs escape processing enabled until the
@@ -93,7 +93,7 @@ impl Console for Stdout {
     fn escapes_on(&mut self) {
         #[cfg(windows)]
         {
-            use opencode_util::win;
+            use lm9_opencode_util::win;
             self.saved = win::console_mode(std::io::stdout());
             if let Some(mode) = self.saved {
                 let _ = win::set_console_mode(std::io::stdout(), win::vt_output_mode(mode));
@@ -104,7 +104,7 @@ impl Console for Stdout {
     fn restore(&mut self) {
         #[cfg(windows)]
         if let Some(mode) = self.saved.take() {
-            let _ = opencode_util::win::set_console_mode(std::io::stdout(), mode);
+            let _ = lm9_opencode_util::win::set_console_mode(std::io::stdout(), mode);
         }
     }
 }
@@ -121,7 +121,7 @@ fn render(session: Option<(&str, &str)>, updated: Option<&str>, cli: &str) -> Op
         lines.push(String::new());
     }
     if let Some((title, id)) = session {
-        lines.push(row("Session", &opencode_tui_ui::terminal_text(title)));
+        lines.push(row("Session", &lm9_opencode_tui_ui::terminal_text(title)));
         lines.push(row("Continue", &format!("{cli} -s {id}")));
         lines.push(String::new());
     }
@@ -157,7 +157,7 @@ mod tests {
 
     #[test]
     fn the_session_title_cannot_write_escape_sequences() {
-        let text = render(Some(("x\x1b]52;c;cHduZWQ=\x07y\u{9b}", "ses_b")), None, "opencode").unwrap();
+        let text = render(Some(("x\x1b]52;c;cHduZWQ=\x07y\u{9b}", "ses_b")), None, "lm9-opencode").unwrap();
         assert!(text.contains("\x1b[1mxy\x1b[0m"), "{text:?}");
     }
 

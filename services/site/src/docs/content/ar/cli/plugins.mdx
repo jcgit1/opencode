@@ -1,11 +1,11 @@
 ---
 title: "ملحقات CLI"
-description: "حمّل ملحقات TUI من OpenCode config في CLI، وأضف الملحقات المخصّصة لـ CLI وخياراتها في cli.json."
+description: "حمّل ملحقات TUI من LM9 OpenCode config في CLI، وأضف الملحقات المخصّصة لـ CLI وخياراتها في cli.json."
 ---
 
-تُحمَّل الملحقات المضبوطة في `opencode.json(c)` التي تعرض مكوّن TUI تلقائيًا بواسطة CLI. ولمعرفة كيفية
+تُحمَّل الملحقات المضبوطة في `lm9-opencode.json(c)` التي تعرض مكوّن TUI تلقائيًا بواسطة CLI. ولمعرفة كيفية
 بناء الملحقات، راجع [بناء الملحقات](/build/plugins). ولا تحتاج إلى إضافة الحزمة نفسها إلى `cli.json`. فـCLI
-يحصل على قائمة الملحقات النشطة من خادم OpenCode المرتبط، لذا يعمل ذلك أيضًا عندما يكون الخادم بعيدًا.
+يحصل على قائمة الملحقات النشطة من خادم LM9 OpenCode المرتبط، لذا يعمل ذلك أيضًا عندما يكون الخادم بعيدًا.
 
 واستخدم `cli.json` لملحقات CLI وحدها. فهي تعمل محليًا في الطرفية وتبقى نشطة عندما يتصل CLI
 بخادم بعيد:
@@ -13,8 +13,8 @@ description: "حمّل ملحقات TUI من OpenCode config في CLI، وأضف
 ```json title="cli.json"
 {
   "plugins": [
-    "opencode.example",
-    "opencode.example@1.0.0",
+    "lm9-opencode.example",
+    "lm9-opencode.example@1.0.0",
     "@example/opencode-tui",
     "@example/opencode-tui@1.0.0",
     "./plugins/status",
@@ -48,7 +48,7 @@ description: "حمّل ملحقات TUI من OpenCode config في CLI، وأضف
 }
 ```
 
-ويكتشف OpenCode الملحقات أيضًا تحت مجلد الإعداد العام ومجلدات `.opencode` في المشروع. ويستخدم كل ملحق
+ويكتشف LM9 OpenCode الملحقات أيضًا تحت مجلد الإعداد العام ومجلدات `.opencode` في المشروع. ويستخدم كل ملحق
 التخطيط نفسه الذي تستخدمه الحزمة المنشورة، مع إبقاء نقاط دخول الخادم وTUI معًا.
 
 ```text title="Plugin discovery paths"
@@ -58,5 +58,5 @@ description: "حمّل ملحقات TUI من OpenCode config في CLI، وأضف
 <project>/.opencode/plugins/status/tui.ts
 ```
 
-يمكن للملحقات المكتشفة استيراد `@opencode/plugin/tui` مباشرةً؛ ويحدّد OpenCode موقع الحزمة وقت التشغيل. راجع
+يمكن للملحقات المكتشفة استيراد `@lm9opencode/plugin/tui` مباشرةً؛ ويحدّد LM9 OpenCode موقع الحزمة وقت التشغيل. راجع
 [بناء ملحقات TUI](/build/plugins/cli) للأمثلة.

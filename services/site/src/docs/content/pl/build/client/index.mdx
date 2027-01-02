@@ -1,16 +1,16 @@
 ---
 title: "JavaScript"
-description: "Połącz swoją aplikację z serwerem OpenCode przez @opencode/client, klienta TypeScript do API HTTP OpenCode."
+description: "Połącz swoją aplikację z serwerem LM9 OpenCode przez @lm9opencode/client, klienta TypeScript do API HTTP LM9 OpenCode."
 ---
 
-`@opencode/client` to klient TypeScript do API HTTP OpenCode. Używaj go, gdy Twoja aplikacja łączy się z serwerem
-OpenCode przez sieć. Jego natywne typy i metody są generowane z tego samego kontraktu co [dokumentacja API](/build/api).
+`@lm9opencode/client` to klient TypeScript do API HTTP LM9 OpenCode. Używaj go, gdy Twoja aplikacja łączy się z serwerem
+LM9 OpenCode przez sieć. Jego natywne typy i metody są generowane z tego samego kontraktu co [dokumentacja API](/build/api).
 Typy RPC pluginów pochodzą z importowanych definicji RPC.
 
 ## Instalacja
 
 ```sh
-bun add @opencode/client
+bun add @lm9opencode/client
 ```
 
 ## Tworzenie klienta
@@ -18,9 +18,9 @@ bun add @opencode/client
 Utwórz klienta z adresem URL serwera, a następnie wywołuj metody pogrupowane według zasobów API:
 
 ```ts
-import { OpenCode } from "@opencode/client"
+import { LM9 OpenCode } from "@lm9opencode/client"
 
-const client = OpenCode.make({
+const client = LM9 OpenCode.make({
   baseUrl: "http://localhost:4096",
 })
 
@@ -36,16 +36,16 @@ await client.session.prompt({
 
 ## Nagłówki i żądania
 
-Przekaż domyślne nagłówki uwierzytelniania lub aplikacji do `OpenCode.make` przez `headers`. Możesz też podać własną
+Przekaż domyślne nagłówki uwierzytelniania lub aplikacji do `LM9 OpenCode.make` przez `headers`. Możesz też podać własną
 implementację `fetch`. Każda operacja przyjmuje opcje żądania jako ostatni argument dla `AbortSignal` lub nagłówków
 żądania. Wyjątkiem są subskrypcje zdarzeń: przyjmują tylko lokalne anulowanie subskrybenta i używają nagłówków klienta
 bazowego.
 
 ```ts
-const client = OpenCode.make({
+const client = LM9 OpenCode.make({
   baseUrl: "https://opencode.example.com",
   headers: {
-    authorization: `Bearer ${process.env.OPENCODE_TOKEN}`,
+    authorization: `Bearer ${process.env.LM9_OPENCODE_TOKEN}`,
   },
 })
 
@@ -88,8 +88,8 @@ for await (const event of client.event.subscribe({ types: ["config.updated"] }))
 Zaimportuj współdzielony kontrakt pluginu i przekaż go do `client.rpc`:
 
 ```ts
-import { OpenCode } from "@opencode/client"
-import { Acme } from "opencode-acme-plugin/rpc"
+import { LM9 OpenCode } from "@lm9opencode/client"
+import { Acme } from "lm9-opencode-acme-plugin/rpc"
 
 const acme = client.rpc(Acme)
 const result = await acme.search(
@@ -138,7 +138,7 @@ wejścia/wyjścia oznaczają brak wartości.
 ## Lokalna usługa w tle
 
 Główne punkty wejścia klienta są zgodne z przeglądarką i nie obejmują zarządzania lokalnymi procesami. W aplikacji Node
-zaimportuj natywne API usługi Promise z `@opencode/client/service`.
+zaimportuj natywne API usługi Promise z `@lm9opencode/client/service`.
 
 - `Service.discover()` zwraca działający zarejestrowany endpoint bez uruchamiania procesu.
 - `Service.ensure()` zwraca zgodną usługę, uruchamiając ją w razie potrzeby.
@@ -146,11 +146,11 @@ zaimportuj natywne API usługi Promise z `@opencode/client/service`.
 - `Service.headers(endpoint)` tworzy nagłówki uwierzytelniania dla klienta.
 
 ```ts
-import { OpenCode } from "@opencode/client"
-import { Service } from "@opencode/client/service"
+import { LM9 OpenCode } from "@lm9opencode/client"
+import { Service } from "@lm9opencode/client/service"
 
 const endpoint = await Service.ensure()
-const client = OpenCode.make({
+const client = LM9 OpenCode.make({
   baseUrl: endpoint.url,
   headers: Service.headers(endpoint),
 })
@@ -165,11 +165,11 @@ const info = await client.server.info()
 const endpoint = await Service.ensure({
   file: "/var/run/opencode/service.json",
   version: (version) => version.startsWith("2."),
-  command: ["opencode", "serve", "--service"],
+  command: ["lm9-opencode", "serve", "--service"],
   onStart(reason, previousVersion) {
     console.log(reason, previousVersion)
   },
 })
 ```
 
-Pomiń te opcje, aby użyć standardowej ścieżki rejestracji i polecenia `opencode serve --service`.
+Pomiń te opcje, aby użyć standardowej ścieżki rejestracji i polecenia `lm9-opencode serve --service`.

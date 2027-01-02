@@ -251,14 +251,14 @@ test "aix_decode_chat_completion_text_reasoning_and_usage" {
     assert resp.usage.has_cost && aix_test_near(resp.usage.cost_usd, 0.00125)
 
     // Scalar reasoning preference, separate reasoning_tokens normalization, and billed cost rules.
-    let extra: ChatCompletionResponse = decode_chat_completion_response(200u16, "{\"choices\":[{\"message\":{\"role\":\"assistant\",\"content\":\"ok\",\"reasoning_content\":\"think-a\",\"reasoning\":\"think-b\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":100,\"completion_tokens\":50,\"completion_tokens_details\":{\"reasoning_tokens\":20},\"total_tokens\":170,\"cost\":-0.5,\"opencode\":{\"list_cost\":1.25}}}")?
+    let extra: ChatCompletionResponse = decode_chat_completion_response(200u16, "{\"choices\":[{\"message\":{\"role\":\"assistant\",\"content\":\"ok\",\"reasoning_content\":\"think-a\",\"reasoning\":\"think-b\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":100,\"completion_tokens\":50,\"completion_tokens_details\":{\"reasoning_tokens\":20},\"total_tokens\":170,\"cost\":-0.5,\"lm9-opencode\":{\"list_cost\":1.25}}}")?
     assert extra.choices[0u64].reasoning == "think-a" && extra.usage.output_tokens == 70u64 && extra.usage.reasoning_tokens == 20u64 && !extra.usage.has_cost
 
     let nano: ChatCompletionResponse = decode_chat_completion_response(200u16, "{\"choices\":[{\"message\":{\"role\":\"assistant\",\"content\":\"ok\",\"reasoning\":\"think-b\"},\"finish_reason\":\"end\"}],\"copilot_usage\":{\"total_nano_aiu\":100000000000}}")?
     assert nano.choices[0u64].reasoning == "think-b" && nano.choices[0u64].finish_reason == "stop" && nano.choices[0u64].raw_finish == "end"
     assert nano.usage.has_cost && nano.usage.cost_usd == 1.0
 
-    let ch_usage: ChatCompletionResponse = decode_chat_completion_response(200u16, "{\"usage\":null,\"choices\":[{\"message\":{\"role\":\"assistant\",\"content\":\"ok\"},\"finish_reason\":\"stop\",\"usage\":{\"opencode\":{\"tokens\":{\"input\":9,\"output\":4,\"cache_read\":2,\"cache_write_5m\":3,\"cache_write_1h\":5}}}}]}")?
+    let ch_usage: ChatCompletionResponse = decode_chat_completion_response(200u16, "{\"usage\":null,\"choices\":[{\"message\":{\"role\":\"assistant\",\"content\":\"ok\"},\"finish_reason\":\"stop\",\"usage\":{\"lm9-opencode\":{\"tokens\":{\"input\":9,\"output\":4,\"cache_read\":2,\"cache_write_5m\":3,\"cache_write_1h\":5}}}}]}")?
     assert ch_usage.usage.input_tokens == 9u64 && ch_usage.usage.output_tokens == 4u64 && ch_usage.usage.total_tokens == 13u64
     assert ch_usage.usage.cache_read_tokens == 2u64 && ch_usage.usage.cache_write_tokens == 8u64
 }

@@ -2,8 +2,8 @@
 // statuses and controls) rather than as code. The host keeps the outline parser and its animated
 // widgets (`ui.genUi`); turning this plugin off shows the outlines as the code they are.
 
-const plugin = require("@opencode/plugin");
-const ui = require("@opencode/ui");
+const plugin = require("@lm9opencode/plugin");
+const ui = require("@lm9opencode/ui");
 
 module.exports = plugin.defineWindow((ctx) => {
     ctx.AddCodeBlock({

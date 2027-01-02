@@ -8,7 +8,7 @@ use std::sync::OnceLock;
 
 use rune::{FontSmoothing, SmoothingSupport};
 
-pub use opencode_runtime::{DockPlacement, NotifyKind, NotifyKinds, ZOOM_LEVELS, ZOOM_MAX, ZOOM_MIN, step_zoom};
+pub use lm9_opencode_runtime::{DockPlacement, NotifyKind, NotifyKinds, ZOOM_LEVELS, ZOOM_MAX, ZOOM_MIN, step_zoom};
 
 use crate::prefs::named_enum;
 
@@ -69,7 +69,7 @@ named_enum! {
 }
 
 impl ScreenReaderMode {
-    /// Parses an `OPENCODE_ACCESSIBILITY` environment override.
+    /// Parses an `LM9_OPENCODE_ACCESSIBILITY` environment override.
     #[cfg(not(target_arch = "wasm32"))]
     fn from_env(raw: &str) -> Option<Self> {
         let trimmed = raw.trim();
@@ -90,14 +90,14 @@ impl ScreenReaderMode {
         }
     }
 
-    /// Cached `OPENCODE_ACCESSIBILITY` override (native only; `None` on `wasm32`).
+    /// Cached `LM9_OPENCODE_ACCESSIBILITY` override (native only; `None` on `wasm32`).
     #[inline]
     pub fn env_override() -> Option<Self> {
         #[cfg(not(target_arch = "wasm32"))]
         {
             static OVERRIDE: OnceLock<Option<ScreenReaderMode>> = OnceLock::new();
             *OVERRIDE.get_or_init(|| {
-                std::env::var_os("OPENCODE_ACCESSIBILITY")
+                std::env::var_os("LM9_OPENCODE_ACCESSIBILITY")
                     .and_then(|v| v.into_string().ok())
                     .as_deref()
                     .and_then(Self::from_env)
@@ -226,7 +226,7 @@ impl HardwareGpu {
         render_tier: Option<rune::RenderTier>,
         launch_cpu_only: bool,
     ) -> Self {
-        if launch_cpu_only || opencode_ui::style::permanent_cpu_canvas() {
+        if launch_cpu_only || lm9_opencode_ui::style::permanent_cpu_canvas() {
             return Self::Unavailable;
         }
         match (active_renderer, render_tier) {
@@ -302,7 +302,7 @@ impl TextRenderer {
     }
 
     pub fn label(self) -> &'static str {
-        use opencode_i18n::t;
+        use lm9_opencode_i18n::t;
         match self {
             Self::Default if Self::mac_default() => t!("rune.textRendering.default.mac"),
             Self::Default => t!("rune.textRendering.default"),
@@ -349,14 +349,14 @@ impl TextRenderer {
     pub fn support(self, hardware_gpu: HardwareGpu) -> SmoothingSupport {
         match self.mode() {
             Some(FontSmoothing::ClearType) if !cfg!(target_os = "windows") => {
-                SmoothingSupport::No(opencode_i18n::t!("rune.textRendering.reason.windowsOnly"))
+                SmoothingSupport::No(lm9_opencode_i18n::t!("rune.textRendering.reason.windowsOnly"))
             }
             // `CpuPainter` leaves Rune's global outline-shader status untried (`MasksOnly`), so
             // `FontSmoothing::Slug::support()` still reports `Yes` without a GPU. Gate Slug on a
             // settled hardware GPU so it never emits non-degradable `NeedsGpu::SlugText` on
             // `CpuPainter` or escalates `SoftwareDeferred` into a software GPU such as WARP.
             Some(FontSmoothing::Slug) if !hardware_gpu.is_ready() => {
-                SmoothingSupport::No(opencode_i18n::t!("rune.textRendering.reason.hardwareGpu"))
+                SmoothingSupport::No(lm9_opencode_i18n::t!("rune.textRendering.reason.hardwareGpu"))
             }
             Some(mode) => mode.support(),
             None => SmoothingSupport::No(""),
@@ -373,7 +373,7 @@ impl TextRenderer {
     }
 }
 
-/// The Terminal font knob's choices, which the setting picks (Desktop's default OpenMono at index 3, `opencode#64797`).
+/// The Terminal font knob's choices, which the setting picks (Desktop's default OpenMono at index 3, `lm9-opencode#64797`).
 pub const TERMINAL_FONTS: [&str; 4] = ["Commit Mono", "IBM Plex Mono", "SF Mono", "OpenMono"];
 
 /// A font a row offers: its name, and the family list behind Rune's sans or mono slot.
@@ -395,7 +395,7 @@ pub const UI_FONTS: [Font; 4] = [
     font("Commit Mono", "CommitMono, Inter"),
 ];
 
-/// The code font row's choices, Desktop's default (OpenMono, `opencode#64797`) first.
+/// The code font row's choices, Desktop's default (OpenMono, `lm9-opencode#64797`) first.
 pub const CODE_FONTS: [Font; 3] = [
     font("OpenMono", "OpenMono, OpenMono Icons"),
     font("Commit Mono", "CommitMono, OpenMono, OpenMono Icons"),

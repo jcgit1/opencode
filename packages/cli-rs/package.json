@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@opencode/cli-rs",
+  "name": "@lm9opencode/cli-rs",
   "private": true,
   "type": "module",
   "scripts": {
@@ -26,10 +26,10 @@
     "typecheck:tsc": "tsc --noEmit"
   },
   "devDependencies": {
-    "@opencode/httpapi-codegen": "workspace:*",
-    "@opencode/plugin": "workspace:*",
-    "@opencode/protocol": "workspace:*",
-    "@opencode/tui": "workspace:*",
+    "@lm9opencode/httpapi-codegen": "workspace:*",
+    "@lm9opencode/plugin": "workspace:*",
+    "@lm9opencode/protocol": "workspace:*",
+    "@lm9opencode/tui": "workspace:*",
     "@opentui/core": "catalog:",
     "@opentui/solid": "catalog:",
     "@tsconfig/bun": "catalog:",

@@ -1,5 +1,5 @@
 //! Settings > Roles (`packages/app/src/settings/roles/agent-models.ts`, `roles.tsx`,
-//! `opencode#69420`): reads and writes global config `agents.<id>.model` via `GET /api/config`
+//! `lm9-opencode#69420`): reads and writes global config `agents.<id>.model` via `GET /api/config`
 //! and `PATCH /api/experimental/config` for subagents (`general`, `explore`, and custom
 //! subagents) and background tasks (`title`), plus the fallback Title generation model card on
 //! Settings > Models while the Model roles experiment is switched off.
@@ -9,19 +9,19 @@ use std::borrow::Cow;
 use std::collections::HashMap;
 #[cfg(target_arch = "wasm32")] use std::marker::PhantomData;
 
-use opencode_i18n::t;
-use opencode_kit::json::__serde::de::{self, Deserialize, Deserializer, MapAccess, SeqAccess, Visitor};
-use opencode_kit::json::lenient::{
+use lm9_opencode_i18n::t;
+use lm9_opencode_kit::json::__serde::de::{self, Deserialize, Deserializer, MapAccess, SeqAccess, Visitor};
+use lm9_opencode_kit::json::lenient::{
     KeyStr, StrictIgnored, StrictLenientBool, StrictLenientStr, StrictLenientString, lenient_arms,
     strict_drain_map, strict_drain_seq, strict_map,
 };
-use opencode_kit::model::Model;
-use opencode_kit::servers::ServerKey;
-use opencode_ui::focus::FocusExt;
-use opencode_ui::palette::Pal;
-#[cfg(not(target_arch = "wasm32"))] use opencode_ui::popup::{self, Item, Menu, MenuButton as _, PopupHost};
-#[cfg(target_arch = "wasm32")] use opencode_ui::popup::{Item, Menu, PopupHost};
-use opencode_ui::virtual_key::with_prefixed_key;
+use lm9_opencode_kit::model::Model;
+use lm9_opencode_kit::servers::ServerKey;
+use lm9_opencode_ui::focus::FocusExt;
+use lm9_opencode_ui::palette::Pal;
+#[cfg(not(target_arch = "wasm32"))] use lm9_opencode_ui::popup::{self, Item, Menu, MenuButton as _, PopupHost};
+#[cfg(target_arch = "wasm32")] use lm9_opencode_ui::popup::{Item, Menu, PopupHost};
+use lm9_opencode_ui::virtual_key::with_prefixed_key;
 #[cfg(not(target_arch = "wasm32"))] use rune::{Align, Color, El, TextStyle, Tx, col, icon, row, text};
 #[cfg(target_arch = "wasm32")] use rune::{Align, Color, El, TextStyle, Tx, col, el, icon, row, text};
 use rune_theme_opencode::icons as ic;
@@ -353,7 +353,7 @@ pub fn parse_global_agent_models_bytes(bytes: &[u8]) -> Result<Option<Snapshot>,
     #[cfg(not(target_arch = "wasm32"))] { parse_global_agent_models_bytes_impl(bytes) }
 }
 pub(super) fn parse_global_agent_models_bytes_impl(bytes: &[u8]) -> Result<Option<Snapshot>, String> {
-    opencode_kit::json::from_slice::<WireGlobalAgentModels>(bytes).map(|r| r.0).map_err(|e| e.to_string())
+    lm9_opencode_kit::json::from_slice::<WireGlobalAgentModels>(bytes).map(|r| r.0).map_err(|e| e.to_string())
 }
 
 /// Per-server cached global agent models and visible subagents for Settings > Roles and Models.

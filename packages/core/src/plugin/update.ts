@@ -1,9 +1,9 @@
 export * as PluginUpdate from "./update.js"
 
 import { Context, Deferred, Effect, Exit, Layer, Option, PubSub, Scope, Stream } from "effect"
-import { Npm } from "@opencode/util/npm"
-import { EffectFlock } from "@opencode/util/effect-flock"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
+import { Npm } from "@lm9opencode/util/npm"
+import { EffectFlock } from "@lm9opencode/util/effect-flock"
+import { makeGlobalNode } from "@lm9opencode/util/effect/app-node"
 import { KeyedMutex } from "../effect/keyed-mutex.js"
 
 /** How often package plugins are checked for newer versions. */
@@ -23,7 +23,7 @@ export interface Interface {
   readonly intervals: () => Stream.Stream<number>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/PluginUpdate") {}
+export class Service extends Context.Service<Service, Interface>()("@lm9opencode/PluginUpdate") {}
 
 const layer = Layer.effect(
   Service,

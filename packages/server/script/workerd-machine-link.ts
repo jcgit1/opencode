@@ -14,21 +14,21 @@ import { randomBytes } from "node:crypto"
 import { mkdtempSync, rmSync } from "node:fs"
 import os from "node:os"
 import { $ } from "bun"
-import { Identity } from "@opencode/core/machine/identity"
-import { Machine } from "@opencode/core/machine/index"
-import { Join } from "@opencode/core/machine/join"
-import { Link } from "@opencode/core/machine/link"
-import { WorkerClient } from "@opencode/core/machine/worker-client"
-import { Info } from "@opencode/schema/device"
+import { Identity } from "@lm9opencode/core/machine/identity"
+import { Machine } from "@lm9opencode/core/machine/index"
+import { Join } from "@lm9opencode/core/machine/join"
+import { Link } from "@lm9opencode/core/machine/link"
+import { WorkerClient } from "@lm9opencode/core/machine/worker-client"
+import { Info } from "@lm9opencode/schema/device"
 import { Effect, Option, Schema, Stream } from "effect"
-import { Environment } from "@opencode/core/environment/index"
+import { Environment } from "@lm9opencode/core/environment/index"
 import { makeWorker } from "../../core/test/fixture/machine-worker"
 
 // The wrangler the SDK's package check deploys with (packages/sdk/script/verify-package.ts).
 const WRANGLER = "4.110.0"
 const LINK = "/api/experimental/device/link"
 const upgrade = { headers: { upgrade: "websocket" } }
-const authorization = `Basic ${btoa("opencode:secret")}`
+const authorization = `Basic ${btoa("lm9-opencode:secret")}`
 /** Noise XX's second message as link.ts lays it out: e, s and its tag, the home's key and signature and their tag. */
 const SECOND = 32 + (32 + 16) + (32 + 64 + 16)
 const decodeInvite = Schema.decodeUnknownSync(Schema.Struct({ data: Schema.Struct({ join: Schema.String }) }))
@@ -39,7 +39,7 @@ async function run(directory: string) {
   await Bun.write(
     path.join(directory, "wrangler.jsonc"),
     JSON.stringify({
-      name: "opencode-workerd-machine-link",
+      name: "lm9-opencode-workerd-machine-link",
       main: path.join(import.meta.dir, "workerd-machine-link.worker.ts"),
       compatibility_date: "2026-07-15",
       compatibility_flags: ["nodejs_compat"],
@@ -346,7 +346,7 @@ function expect(name: string, actual: unknown, expected: unknown, log = true) {
   if (log) console.log(`  ok: ${name}`)
 }
 
-const directory = mkdtempSync(path.join(os.tmpdir(), "opencode-workerd-machine-link-"))
+const directory = mkdtempSync(path.join(os.tmpdir(), "lm9-opencode-workerd-machine-link-"))
 try {
   await run(directory)
 } finally {

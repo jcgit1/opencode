@@ -1,5 +1,5 @@
-import { define } from "@opencode/plugin/effect/plugin"
-import { Form } from "@opencode/schema/form"
+import { define } from "@lm9opencode/plugin/effect/plugin"
+import { Form } from "@lm9opencode/schema/form"
 import { Effect, Option, Result, Schema } from "effect"
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http"
 import { App } from "../../app.js"
@@ -29,7 +29,7 @@ import { ProviderRefresh } from "./refresh.js"
 
 const providerID = Provider.ID.make("bifrost")
 const integrationID = Integration.ID.make("bifrost")
-const modelPackage = "@opencode/ai/providers/openai-compatible"
+const modelPackage = "@lm9opencode/ai/providers/openai-compatible"
 const keyEnv = ["BIFROST_API_KEY"]
 const baseURLEnv = "BIFROST_BASE_URL"
 // Bifrost reads a virtual key from `x-bf-vk` before any other header, and only from there when it lacks the `sk-bf-`
@@ -92,7 +92,7 @@ const baseURLField = Form.StringField.make({
 })
 
 export const BifrostPlugin = define({
-  id: "opencode.provider.bifrost",
+  id: "lm9-opencode.provider.bifrost",
   effect: Effect.fn(function* (ctx) {
     if (!(yield* Flag.enabled("bifrost"))) return
     const config = yield* Effect.serviceOption(Config.Service)

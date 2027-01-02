@@ -64,7 +64,7 @@ await cp(output, assets, {
   filter: (file) => !inBucket(path.relative(output, file)),
 })
 const shipped = await Array.fromAsync(new Bun.Glob("**/*").scan({ cwd: assets, dot: true }))
-// Every opencode.json and V1 TUI config names these as its $schema; /openapi.json is the protocol's.
+// Every lm9-opencode.json and V1 TUI config names these as its $schema; /openapi.json is the protocol's.
 // The V2 config names /v2/cli.json, and the docs link /docs/openapi.json. V1 and V2 TUI themes name
 // /theme.json, and desktop themes /desktop-theme.json.
 const fixed = [

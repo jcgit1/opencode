@@ -1,9 +1,9 @@
 ---
 title: "Gateways"
-description: "Route OpenCode Console and Go models through LiteLLM, Bifrost, Portkey, or Kong AI Gateway."
+description: "Route LM9 OpenCode Console and Go models through LiteLLM, Bifrost, Portkey, or Kong AI Gateway."
 ---
 
-Place an AI gateway in front of OpenCode Console to give your team one endpoint, key, and usage log across Console, Go,
+Place an AI gateway in front of LM9 OpenCode Console to give your team one endpoint, key, and usage log across Console, Go,
 and your other providers. The gateway calls Console like any other client, so usage is billed to the workspace that owns
 the API key.
 
@@ -61,17 +61,17 @@ model_list:
   - model_name: go-glm
     litellm_params:
       model: opencode_go/glm-5.3-flash
-      api_key: os.environ/OPENCODE_API_KEY
+      api_key: os.environ/LM9_OPENCODE_API_KEY
   - model_name: console-glm
     litellm_params:
       model: openai/glm-5.3
       api_base: https://opencode.ai/inference/openai/v1
-      api_key: os.environ/OPENCODE_API_KEY
+      api_key: os.environ/LM9_OPENCODE_API_KEY
   - model_name: console-claude
     litellm_params:
       model: anthropic/claude-sonnet-5-5
       api_base: https://opencode.ai/inference/anthropic
-      api_key: os.environ/OPENCODE_API_KEY
+      api_key: os.environ/LM9_OPENCODE_API_KEY
 
 general_settings:
   master_key: os.environ/LITELLM_MASTER_KEY
@@ -80,7 +80,7 @@ general_settings:
 Set both keys and start the proxy.
 
 ```bash
-export OPENCODE_API_KEY="oc_sk_..."
+export LM9_OPENCODE_API_KEY="oc_sk_..."
 export LITELLM_MASTER_KEY="sk-..."
 litellm --config config.yaml --port 4000
 ```
@@ -91,19 +91,19 @@ does not invent a session ID when none is supplied.
 
 ## Bifrost
 
-Bifrost includes `opencode-zen` for Console Models and `opencode-go` for Go. Override the default base URLs with
+Bifrost includes `lm9-opencode-zen` for Console Models and `lm9-opencode-go` for Go. Override the default base URLs with
 `network_config.base_url`. Bifrost appends `/v1/chat/completions`, `/v1/responses`, and `/v1/models` to the value, so
 stop before `/v1`.
 
 ```json title="config.json"
 {
   "providers": {
-    "opencode-zen": {
-      "keys": [{ "name": "console", "value": "env.OPENCODE_API_KEY", "models": ["*"], "weight": 1.0 }],
+    "lm9-opencode-zen": {
+      "keys": [{ "name": "console", "value": "env.LM9_OPENCODE_API_KEY", "models": ["*"], "weight": 1.0 }],
       "network_config": { "base_url": "https://opencode.ai/inference/openai" }
     },
-    "opencode-go": {
-      "keys": [{ "name": "go", "value": "env.OPENCODE_API_KEY", "models": ["*"], "weight": 1.0 }],
+    "lm9-opencode-go": {
+      "keys": [{ "name": "go", "value": "env.LM9_OPENCODE_API_KEY", "models": ["*"], "weight": 1.0 }],
       "network_config": { "base_url": "https://opencode.ai/inference/go/openai" }
     }
   }
@@ -122,7 +122,7 @@ Include `/v1` in `custom_host`; Portkey appends `/chat/completions` or `/respons
 ```json title="portkey-console.json"
 {
   "provider": "openai",
-  "api_key": "<OPENCODE_API_KEY>",
+  "api_key": "<LM9_OPENCODE_API_KEY>",
   "custom_host": "https://opencode.ai/inference/openai/v1",
   "forward_headers": ["x-opencode-session"]
 }
@@ -133,7 +133,7 @@ For Go, use the Go base URL and keep `forward_headers` so the client's session I
 ```json title="portkey-go.json"
 {
   "provider": "openai",
-  "api_key": "<OPENCODE_API_KEY>",
+  "api_key": "<LM9_OPENCODE_API_KEY>",
   "custom_host": "https://opencode.ai/inference/go/openai/v1",
   "forward_headers": ["x-opencode-session"]
 }

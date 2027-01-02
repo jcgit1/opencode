@@ -2,11 +2,11 @@
 //! `packages/session-ui/src/tools/mcp-app-view.tsx` and `message-part.css:785-855`).
 
 use browser_pane::{BrowserHost, ENGINE_DOWNLOAD_MB, EngineStatus};
-use opencode_i18n::t;
-use opencode_ui::focus::FocusExt;
-use opencode_ui::palette::{Pal, kit};
-use opencode_ui::style::{UI, UI_MED, hover_reveal};
-use opencode_ui::widgets::button;
+use lm9_opencode_i18n::t;
+use lm9_opencode_ui::focus::FocusExt;
+use lm9_opencode_ui::palette::{Pal, kit};
+use lm9_opencode_ui::style::{UI, UI_MED, hover_reveal};
+use lm9_opencode_ui::widgets::button;
 use rune::{Align, El, Icon, Tx, col, icon, row, text};
 #[allow(deprecated)]
 use rune_kit::ButtonSize;
@@ -447,7 +447,7 @@ fn render_frame(
             }
             box_el
                 .center()
-                .child(opencode_ui::widgets::loader().size(18.0).build(&kit(p)))
+                .child(lm9_opencode_ui::widgets::loader().size(18.0).build(&kit(p)))
         }
     }
 }

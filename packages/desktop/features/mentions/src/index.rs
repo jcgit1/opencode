@@ -12,9 +12,9 @@ use std::collections::HashSet;
 use std::hash::{DefaultHasher, Hash, Hasher};
 use std::rc::Rc;
 
-use opencode_kit::servers::ServerKey;
-use opencode_search::case_fold::lower_query;
-use opencode_search::file_rank::file_tab_path;
+use lm9_opencode_kit::servers::ServerKey;
+use lm9_opencode_search::case_fold::lower_query;
+use lm9_opencode_search::file_rank::file_tab_path;
 
 use crate::fuzzysort::{self, Target};
 use crate::{FILE_LIMIT, Item, Kind, MentionsHost, Reference, search};
@@ -113,11 +113,11 @@ struct ItemsKey {
     catalog_stamp: Option<(u64, u64)>,
     context_stamp: (u64, u64, u64),
     recent: Rc<[String]>,
-    /// Current prompt attachments `(id, label, detail)` for `@` attachment mentions (`opencode#68157`).
+    /// Current prompt attachments `(id, label, detail)` for `@` attachment mentions (`lm9-opencode#68157`).
     attachments: Rc<[(String, String, String)]>,
 }
 
-/// `sortGroupsBy`'s order (`interaction.ts:354`, `opencode#68157`).
+/// `sortGroupsBy`'s order (`interaction.ts:354`, `lm9-opencode#68157`).
 fn group(item: &Item) -> u8 {
     match item.kind {
         Kind::Attachment => 0,
@@ -397,7 +397,7 @@ pub fn mention_items_shared(host: &dyn MentionsHost) -> Rc<[Item]> {
                 &key.query,
             );
             // Restrict fuzzy multi-word matches to sessions and attachments; fuzzy matches elsewhere would keep
-            // the popover over prose (`interaction.ts:319-324`, `opencode#68157`).
+            // the popover over prose (`interaction.ts:319-324`, `lm9-opencode#68157`).
             let mut items = if key.query.chars().any(char::is_whitespace) {
                 let mut space_attachments: Vec<Item> = key
                     .attachments

@@ -77,7 +77,7 @@ pub struct BrowseDirs {
 }
 
 pub fn browse_dirs() -> Option<BrowseDirs> {
-    if let Some(root) = non_empty_env_path("OPENCODE_BROWSER_HOME") {
+    if let Some(root) = non_empty_env_path("LM9_OPENCODE_BROWSER_HOME") {
         return Some(BrowseDirs { data: root.clone(), state: root });
     }
     let home = home_dir()?;
@@ -88,9 +88,9 @@ pub fn browse_dirs() -> Option<BrowseDirs> {
     Some(BrowseDirs { data, state })
 }
 
-/// Returns `OPENCODE_BROWSER_PORT` when set to a valid non-zero `u16`.
+/// Returns `LM9_OPENCODE_BROWSER_PORT` when set to a valid non-zero `u16`.
 pub fn configured_port_env() -> Option<u16> {
-    let raw = std::env::var_os("OPENCODE_BROWSER_PORT")?.into_string().ok()?;
+    let raw = std::env::var_os("LM9_OPENCODE_BROWSER_PORT")?.into_string().ok()?;
     raw.trim().parse::<u16>().ok().filter(|&p| p > 0)
 }
 
@@ -198,7 +198,7 @@ fn verify_browse_binary(path: &Path) -> bool {
     }
     let mut cmd = Command::new(path);
     cmd.arg("--version")
-        .env("OPENCODE_BROWSER_AUTOSTART", "0")
+        .env("LM9_OPENCODE_BROWSER_AUTOSTART", "0")
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::null());
@@ -236,14 +236,14 @@ fn verify_browse_binary(path: &Path) -> bool {
 }
 
 /// Discovers the installed `browse` binary in canonical precedence order:
-/// 1. `$OPENCODE_BROWSER_HOME/bin/browse[.exe]`
+/// 1. `$LM9_OPENCODE_BROWSER_HOME/bin/browse[.exe]`
 /// 2. `$XDG_BIN_HOME/browse[.exe]` (if absolute)
 /// 3. `<home>/.local/bin/browse[.exe]`
 /// 4. `PATH` lookup (skipping `xdg-open` symlink aliases, verified via `--version`).
 pub fn discover_binary() -> Option<PathBuf> {
     let name = binary_name();
     let mut candidates = Vec::with_capacity(3);
-    if let Some(root) = non_empty_env_path("OPENCODE_BROWSER_HOME") {
+    if let Some(root) = non_empty_env_path("LM9_OPENCODE_BROWSER_HOME") {
         candidates.push(root.join("bin").join(name));
     }
     if let Some(xdg_bin) = abs_env_path("XDG_BIN_HOME") {
@@ -294,7 +294,7 @@ pub fn relay_is_listening(port: u16) -> bool {
 }
 
 fn autostart_disabled() -> bool {
-    std::env::var_os("OPENCODE_BROWSER_AUTOSTART")
+    std::env::var_os("LM9_OPENCODE_BROWSER_AUTOSTART")
         .and_then(|v| v.into_string().ok())
         .is_some_and(|v| {
         let t = v.trim();
@@ -346,7 +346,7 @@ fn spawn_relay_detached(bin: &Path) -> bool {
         let make = |flags: u32| {
             let mut cmd = Command::new(bin);
             cmd.arg("serve")
-                .env("OPENCODE_BROWSER_MANAGED_RELAY", "1")
+                .env("LM9_OPENCODE_BROWSER_MANAGED_RELAY", "1")
                 .stdin(Stdio::null())
                 .stdout(Stdio::null())
                 .stderr(Stdio::null())
@@ -364,7 +364,7 @@ fn spawn_relay_detached(bin: &Path) -> bool {
         use std::os::unix::process::CommandExt as _;
         let mut cmd = Command::new(bin);
         cmd.arg("serve")
-            .env("OPENCODE_BROWSER_MANAGED_RELAY", "1")
+            .env("LM9_OPENCODE_BROWSER_MANAGED_RELAY", "1")
             .stdin(Stdio::null())
             .stdout(Stdio::null())
             .stderr(Stdio::null())
@@ -420,7 +420,7 @@ impl ExtensionStatus {
 }
 
 /// Queries `GET http://127.0.0.1:<port>/extension/status` with `Authorization: Bearer <token>`.
-/// Pass `include_in_app = true` to send `OpenCode-Browser-Client: opencode-desktop` so `in-app`
+/// Pass `include_in_app = true` to send `LM9 OpenCode-Browser-Client: lm9-opencode-desktop` so `in-app`
 /// and its tabs are included in `browsers[]` and `targets[]`.
 pub fn fetch_extension_status(
     port: u16,
@@ -430,7 +430,7 @@ pub fn fetch_extension_status(
     fetch_extension_status_for(port, token, include_in_app, None)
 }
 
-/// Like [`fetch_extension_status`], also forwarding `OpenCode-Browser-Session` when `session_id`
+/// Like [`fetch_extension_status`], also forwarding `LM9 OpenCode-Browser-Session` when `session_id`
 /// is a valid session identifier so the relay includes `in-app` and its tabs for that caller.
 pub fn fetch_extension_status_for(
     port: u16,
@@ -445,9 +445,9 @@ pub fn fetch_extension_status_for(
         .header("Host", &format!("127.0.0.1:{port}"))
         .header("Authorization", &format!("Bearer {token}"));
     if include_in_app {
-        req = req.header("OpenCode-Browser-Client", "opencode-desktop");
+        req = req.header("LM9 OpenCode-Browser-Client", "lm9-opencode-desktop");
         if let Some(sid) = session_id.filter(|s| super::sessions::is_valid_session_id(s)) {
-            req = req.header("OpenCode-Browser-Session", sid);
+            req = req.header("LM9 OpenCode-Browser-Session", sid);
         }
     }
     let mut resp = req.call().map_err(|e| e.to_string())?;
@@ -517,6 +517,6 @@ pub fn fetch_extension_status_for(
 pub fn is_in_app_browser_name(name: &str) -> bool {
     let t = name.trim();
     t.eq_ignore_ascii_case("in-app")
-        || t.eq_ignore_ascii_case("OpenCode Desktop (in-app)")
+        || t.eq_ignore_ascii_case("LM9 OpenCode Desktop (in-app)")
         || t == "driver:in-app"
 }

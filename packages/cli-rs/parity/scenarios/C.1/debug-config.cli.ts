@@ -11,7 +11,7 @@ export default defineCli({
         json: [
           {
             type: "document",
-            path: "/work/opencode.json",
+            path: "/work/lm9-opencode.json",
             info: {
               permissions: [
                 { action: "shell", resource: "*", effect: "ask" },

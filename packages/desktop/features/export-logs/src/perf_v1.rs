@@ -23,7 +23,7 @@ use super::perf_export::{
     build_perf_json_with, fast_paths_json, pose_telemetry_json, stage_name,
 };
 
-const PERF_LITE_SCHEMA_VERSION: &str = "opencode.export.perf-lite.v1";
+const PERF_LITE_SCHEMA_VERSION: &str = "lm9-opencode.export.perf-lite.v1";
 const MAX_SPIKES: usize = 16;
 
 /// Captures BOTH `perf.json` (`opencode.export.perf.v1`) and `perf/rune-perf-v1.json`
@@ -121,7 +121,7 @@ fn build_meta_json(
     let display_hz = window.display_hz.filter(|hz| hz.is_finite());
 
     json!({
-        "app": match channel { "prod" => "opencode", "beta" => "opencode-rune", _ => "opencode-dev" },
+        "app": match channel { "prod" => "lm9-opencode", "beta" => "lm9-opencode-rune", _ => "lm9-opencode-dev" },
         "appVersion": build.version,
         "channel": channel,
         "os": std::env::consts::OS,
@@ -319,7 +319,7 @@ fn build_memory_json(
     if snap.plugins_vm_bytes > 0 {
         breakdown.insert("app.plugins.vm".into(), json!(snap.plugins_vm_bytes));
     }
-    let (sqlite_used, _) = opencode_storage::sqlite_memory();
+    let (sqlite_used, _) = lm9_opencode_storage::sqlite_memory();
     if let Ok(sqlite_bytes) = u64::try_from(sqlite_used)
         && sqlite_bytes > 0
     {

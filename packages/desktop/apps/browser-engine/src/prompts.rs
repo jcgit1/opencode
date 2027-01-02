@@ -123,7 +123,7 @@ pub struct TabPrompts {
     /// instead of holding a callback on a dying browser.
     pub closing: AtomicBool,
     /// Authoritative OS PID of this tab's current committed main-frame renderer process (`0` until
-    /// reported for the committed main frame by `opencode-browser-engine-helper`).
+    /// reported for the committed main frame by `lm9-opencode-browser-engine-helper`).
     pub renderer_pid: AtomicU32,
     /// Renderer OS PID locked when `Tracing.start` succeeded on this tab (`0` when not tracing).
     pub trace_pid: AtomicU32,

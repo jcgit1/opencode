@@ -1,8 +1,8 @@
-//! OpenCode Drive's frontend (`OPENCODE_DRIVE`): the app runs headless, without a window, and
+//! LM9 OpenCode Drive's frontend (`LM9_OPENCODE_DRIVE`): the app runs headless, without a window, and
 //! serves the simulation protocol's UI endpoint (`rune-drive`) so a Drive script can type, click,
-//! read the element tree and capture the app's pixels, as it drives OpenCode's TUI.
+//! read the element tree and capture the app's pixels, as it drives LM9 OpenCode's TUI.
 //!
-//! Drive passes `--server` (its isolated OpenCode) with `OPENCODE_SERVER_PASSWORD`,
+//! Drive passes `--server` (its isolated LM9 OpenCode) with `LM9_OPENCODE_SERVER_PASSWORD`,
 //! `--directory` (its project) and `RUNE_DIRS_ROOT`, which moves every folder the app writes (its
 //! database, logs and caches, `system::dirs`) under the run's artifacts, so nothing of a person's
 //! profile is read or written. Onboarding doesn't run: `--server` lists Drive's server
@@ -59,10 +59,10 @@ fn send(event: Event) -> Effect {
     step(&mut PHASE.lock().unwrap_or_else(PoisonError::into_inner), event)
 }
 
-/// Whether this launch is Drive's: `OPENCODE_DRIVE` names a drive manifest.
+/// Whether this launch is Drive's: `LM9_OPENCODE_DRIVE` names a drive manifest.
 pub fn requested() -> bool {
     *REQUESTED.get_or_init(|| {
-        std::env::var_os("OPENCODE_DRIVE").is_some_and(|name| !name.is_empty())
+        std::env::var_os("LM9_OPENCODE_DRIVE").is_some_and(|name| !name.is_empty())
     })
 }
 
@@ -71,7 +71,7 @@ pub fn run() {
     let manifest = match rune_drive::Manifest::from_env() {
         Some(Ok(manifest)) => manifest,
         Some(Err(error)) => fail(&error),
-        None => fail("OPENCODE_DRIVE is not set"),
+        None => fail("LM9_OPENCODE_DRIVE is not set"),
     };
     let drive = rune_drive::Drive::start(manifest, env!("CARGO_PKG_VERSION").to_owned())
         .unwrap_or_else(|error| fail(&format!("the drive endpoint: {error}")));

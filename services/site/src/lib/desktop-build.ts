@@ -16,16 +16,16 @@ export function desktopOS(platform: Platform | undefined): OS {
 
 /** Each desktop build's file in the update API's release metadata. */
 export const desktopAssets = {
-  "darwin-aarch64-dmg": "opencode-desktop-mac-arm64.dmg",
-  "darwin-x64-dmg": "opencode-desktop-mac-x64.dmg",
-  "windows-aarch64-nsis": "opencode-desktop-win-arm64.exe",
-  "windows-x64-nsis": "opencode-desktop-win-x64.exe",
-  "linux-x64-deb": "opencode-desktop-linux-amd64.deb",
-  "linux-aarch64-deb": "opencode-desktop-linux-arm64.deb",
-  "linux-x64-rpm": "opencode-desktop-linux-x86_64.rpm",
-  "linux-aarch64-rpm": "opencode-desktop-linux-aarch64.rpm",
-  "linux-x64-appimage": "opencode-desktop-linux-x86_64.AppImage",
-  "linux-aarch64-appimage": "opencode-desktop-linux-arm64.AppImage",
+  "darwin-aarch64-dmg": "lm9-opencode-desktop-mac-arm64.dmg",
+  "darwin-x64-dmg": "lm9-opencode-desktop-mac-x64.dmg",
+  "windows-aarch64-nsis": "lm9-opencode-desktop-win-arm64.exe",
+  "windows-x64-nsis": "lm9-opencode-desktop-win-x64.exe",
+  "linux-x64-deb": "lm9-opencode-desktop-linux-amd64.deb",
+  "linux-aarch64-deb": "lm9-opencode-desktop-linux-arm64.deb",
+  "linux-x64-rpm": "lm9-opencode-desktop-linux-x86_64.rpm",
+  "linux-aarch64-rpm": "lm9-opencode-desktop-linux-aarch64.rpm",
+  "linux-x64-appimage": "lm9-opencode-desktop-linux-x86_64.AppImage",
+  "linux-aarch64-appimage": "lm9-opencode-desktop-linux-arm64.AppImage",
 } as const satisfies Record<DownloadPlatform, string>
 
 /**

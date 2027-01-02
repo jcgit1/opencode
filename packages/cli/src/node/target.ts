@@ -13,7 +13,7 @@ export function nodeTarget(platform: string, arch: string) {
   const parcelWatcherPackage = `@parcel/watcher-${targetPlatform}-${targetArch}${targetPlatform === "linux" ? "-glibc" : ""}`
   const fffPackage = `@ff-labs/fff-bin-${targetPlatform}-${targetArch}${targetPlatform === "linux" ? "-gnu" : ""}`
   const fffFfiPackage = `@yuuang/ffi-rs-${targetPlatform}-${targetArch}${targetPlatform === "linux" ? "-gnu" : targetPlatform === "win32" ? "-msvc" : ""}`
-  const opencodePtyAsset = targetPlatform === "win32" ? "opencode-pty/opencode-pty.exe" : "opencode-pty/opencode-pty"
+  const opencodePtyAsset = targetPlatform === "win32" ? "lm9-opencode-pty/lm9-opencode-pty.exe" : "lm9-opencode-pty/lm9-opencode-pty"
   const ripgrepAsset = targetPlatform === "win32" ? "ripgrep/rg.exe" : "ripgrep/rg"
 
   return {
@@ -36,9 +36,9 @@ export const photonWasmAsset = "@silvia-odwyer/photon-node/photon_rs_bg.wasm"
 export const nodeExecArgv = ["--experimental-ffi", "--use-system-ca", "--disable-warning=ExperimentalWarning"] as const
 
 export const attentionSoundAssets = [
-  "@opencode/ui/audio/bip-bop-01.mp3",
-  "@opencode/ui/audio/bip-bop-03.mp3",
-  "@opencode/ui/audio/staplebops-06.mp3",
-  "@opencode/ui/audio/nope-03.mp3",
-  "@opencode/ui/audio/yup-01.mp3",
+  "@lm9opencode/ui/audio/bip-bop-01.mp3",
+  "@lm9opencode/ui/audio/bip-bop-03.mp3",
+  "@lm9opencode/ui/audio/staplebops-06.mp3",
+  "@lm9opencode/ui/audio/nope-03.mp3",
+  "@lm9opencode/ui/audio/yup-01.mp3",
 ] as const

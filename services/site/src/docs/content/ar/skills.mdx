@@ -1,6 +1,6 @@
 ---
 title: "المهارات"
-description: "اكتب ملفات SKILL.md تمنح وكلاء OpenCode تعليمات قابلة لإعادة الاستخدام لمهمة ما، تُحمَّل فقط عندما تحتاجها المهمة."
+description: "اكتب ملفات SKILL.md تمنح وكلاء LM9 OpenCode تعليمات قابلة لإعادة الاستخدام لمهمة ما، تُحمَّل فقط عندما تحتاجها المهمة."
 ---
 
 أنشئ مهارة لتمنح الوكيل تعليمات قابلة لإعادة الاستخدام لمهمة محدّدة. ضع ملف `SKILL.md` في `.opencode/skills/<skill-id>` ووضّح متى تُستخدم في `description`.
@@ -19,7 +19,7 @@ description: Prepare release notes, version bumps, and GitHub releases
 4. Run `scripts/changelog.ts` only after the user approves the version.
 ```
 
-يعلن OpenCode هذه المهارة عندما تكون مناسبة. ويستطيع الوكيل حينها تحميل تعليماتها بأداة `skill` بدل إضافة كل مهارة إلى كل مطالبة.
+يعلن LM9 OpenCode هذه المهارة عندما تكون مناسبة. ويستطيع الوكيل حينها تحميل تعليماتها بأداة `skill` بدل إضافة كل مهارة إلى كل مطالبة.
 
 ## الإنشاء
 
@@ -39,16 +39,16 @@ description: Prepare release notes, version bumps, and GitHub releases
 
 ## الاكتشاف
 
-يبحث OpenCode تلقائيًا في هذه المواقع:
+يبحث LM9 OpenCode تلقائيًا في هذه المواقع:
 
 | النطاق                 | المصادر                                |
 | --------------------- | -------------------------------------- |
-| عام                | `~/.config/opencode/skills`            |
+| عام                | `~/.config/lm9-opencode/skills`            |
 | توافق عام  | `~/.claude/skills` و`~/.agents/skills` |
 | المشروع               | `.opencode/skills`                     |
 | توافق المشروع | `.claude/skills` و`.agents/skills`     |
 
-يبحث OpenCode عن مصادر المشروع بدءًا من المجلد الحالي وحتى جذر نظام الملفات، ويضمّ المجلدات المطابقة في كل مستوى.
+يبحث LM9 OpenCode عن مصادر المشروع بدءًا من المجلد الحالي وحتى جذر نظام الملفات، ويضمّ المجلدات المطابقة في كل مستوى.
 
 ويمكن لكل مصدر أن يحتوي إحدى الصيغتين:
 
@@ -61,15 +61,15 @@ skills/
 
 - يجب أن تكون ملفات Markdown في جذر المصدر، مثل `skills/review.md`.
 - يمكن أن تكون الملفات المسماة `SKILL.md` تمامًا متداخلة في مجلدات تجميع، مثل `skills/git-release/SKILL.md` أو `skills/teams/release/SKILL.md`.
-- كل مجلد يحتوي `SKILL.md` هو مهارة واحدة. ولا يبحث OpenCode داخله عن مهارات أخرى.
+- كل مجلد يحتوي `SKILL.md` هو مهارة واحدة. ولا يبحث LM9 OpenCode داخله عن مهارات أخرى.
 - تُتخطى الملفات والمجلدات المخفية و`node_modules`.
 - يتوقف البحث ستة مجلدات تحت جذر المصدر.
 
 ## المصادر
 
-أضف مجلدات محلية أو كتالوجات HTTP أخرى بمصفوفة `skills` في أي `opencode.json` أو `opencode.jsonc`:
+أضف مجلدات محلية أو كتالوجات HTTP أخرى بمصفوفة `skills` في أي `lm9-opencode.json` أو `lm9-opencode.jsonc`:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "skills": [
@@ -83,14 +83,14 @@ skills/
 
 | القيمة | التحليل |
 | ----- | ---------- |
-| مسار نسبي | من مجلد عمل OpenCode النشط، لا من ملف الإعداد |
+| مسار نسبي | من مجلد عمل LM9 OpenCode النشط، لا من ملف الإعداد |
 | مسار `~/` | من مجلد المستخدم الحالي الرئيسي |
 | مسار مطلق | يُستخدم كما هو مكتوب |
 | عنوان `http://` أو `https://` | يُحمَّل ككتالوج HTTP |
 
 ويسهم كل ملف إعداد مكتشف بإدخالاته. وتُدمج مصفوفات `skills` ولا تُستبدل.
 
-ويمكن لمساحة عمل [OpenCode Console](/console) المرتبطة أن تشارك المهارات أيضًا.
+ويمكن لمساحة عمل [LM9 OpenCode Console](/console) المرتبطة أن تشارك المهارات أيضًا.
 
 ## الكتالوجات
 
@@ -108,13 +108,13 @@ skills/
 }
 ```
 
-ولهذا الإدخال، ينزّل OpenCode كل ملف من `<base-url>/git-release/<file>`.
+ولهذا الإدخال، ينزّل LM9 OpenCode كل ملف من `<base-url>/git-release/<file>`.
 
 | القاعدة | الشرط |
 | ---- | ----------- |
 | المسارات | يجب أن تكون آمنة ونسبية ومن الأصل نفسه |
 | ملف الإدخال | يتضمن `SKILL.md` أو `<name>.md`، مثل `git-release.md` |
-| التحديثات | زد `version` عند تغيّر الملفات ليحدّث OpenCode ذاكرته المؤقتة |
+| التحديثات | زد `version` عند تغيّر الملفات ليحدّث LM9 OpenCode ذاكرته المؤقتة |
 
 ويصبح كل مجلد مهارة منزّل مصدرًا أساسيًا مسمّى باسم الإدخال، لذا يكون لكل من `git-release.md` و`SKILL.md` المعرّف `git-release`.
 
@@ -164,10 +164,10 @@ Prepare the changelog, version bump, tag, and release notes.
 
 ## الأسبقية
 
-تُختار المهارات بمعرّفاتها. وإذا عرّف مصدران `git-release`، فالمصدر المسجّل لاحقًا هو الذي يوفّر المهارة التي يحمّلها OpenCode:
+تُختار المهارات بمعرّفاتها. وإذا عرّف مصدران `git-release`، فالمصدر المسجّل لاحقًا هو الذي يوفّر المهارة التي يحمّلها LM9 OpenCode:
 
 ```text
-~/.config/opencode/skills/git-release/SKILL.md  ← lower precedence
+~/.config/lm9-opencode/skills/git-release/SKILL.md  ← lower precedence
 .opencode/skills/git-release/SKILL.md           ← loaded
 ```
 
@@ -176,7 +176,7 @@ Prepare the changelog, version bump, tag, and release notes.
 1. المهارات المدمجة
 2. `.claude/skills`، العام أولًا ثم من الأبعد إلى المجلد الحالي
 3. `.agents/skills`، العام أولًا ثم من الأبعد إلى المجلد الحالي
-4. `~/.config/opencode/skills`
+4. `~/.config/lm9-opencode/skills`
 5. `.opencode/skills` الخاص بالمشروع، بدءًا من أبعد مجلد أب وصولًا إلى المجلد الحالي
 6. إدخالات `skills` الصريحة في الإعداد، بأولوية الإعداد وترتيب المصفوفة
 
@@ -184,7 +184,7 @@ Prepare the changelog, version bump, tag, and release notes.
 
 ## التحميل
 
-في كل خطوة نموذج، يسرد OpenCode المهارات المسموحة التي لها وصف ولا تضبط `opencode/autoinvoke` على `false`. وتضم القائمة المعرّف والاسم والوصف فقط، لا متن Markdown كاملًا.
+في كل خطوة نموذج، يسرد LM9 OpenCode المهارات المسموحة التي لها وصف ولا تضبط `opencode/autoinvoke` على `false`. وتضم القائمة المعرّف والاسم والوصف فقط، لا متن Markdown كاملًا.
 
 ويحمّل النموذج مهارة باستدعاء أداة `skill` بمعرّفها الدقيق:
 
@@ -196,7 +196,7 @@ Prepare the changelog, version bump, tag, and release notes.
 
 ثم:
 
-1. يختار OpenCode التعريف الحالي لذلك المعرّف.
+1. يختار LM9 OpenCode التعريف الحالي لذلك المعرّف.
 2. يتحقق من إذن `skill` لدى الوكيل المختار.
 3. يضيف متن Markdown، دون الجزء العلوي، إلى المحادثة.
 4. يوفّر المجلد الأساسي للمهارة وعينة من مسارات الملفات المساندة تصل إلى عشرة.
@@ -209,7 +209,7 @@ Prepare the changelog, version bump, tag, and release notes.
 
 استخدم إجراء `skill` ومعرّف المهارة كمورد. وتُنفّذ القواعد بالترتيب، وتفوز القاعدة المطابقة الأخيرة:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "permissions": [
     { "action": "skill", "resource": "*", "effect": "allow" },

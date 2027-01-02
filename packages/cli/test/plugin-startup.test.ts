@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import type { OpenCodeClient } from "@opencode/client"
+import type { OpenCodeClient } from "@lm9opencode/client"
 import { Effect, Exit } from "effect"
 import { PluginsNotLoadedError, waitForPlugins } from "../src/services/plugin-startup"
 

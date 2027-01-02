@@ -1,4 +1,4 @@
-# OpenCode Data
+# LM9 OpenCode Data
 
 The data site (opencode.ai/data) is separate from the console. Runtime, database, and domain services live in `core`; the SolidStart website lives in `app`; the Cloudflare Workers that sync its data live in `server`.
 
@@ -8,7 +8,7 @@ The data site (opencode.ai/data) is separate from the console. Runtime, database
 - `core`: Effect services, app config, Drizzle schema/migrations, and the data domains.
 - `server`: the `DataSyncWorkflow` Workflow, the cron handler that starts it, and a local sync script.
 
-`services/data` builds and deploys them as the `opencode-data-<stage>`, `opencode-data-og-<stage>` and `opencode-data-sync-<stage>` Workers.
+`services/data` builds and deploys them as the `lm9-opencode-data-<stage>`, `lm9-opencode-data-og-<stage>` and `lm9-opencode-data-sync-<stage>` Workers.
 
 ## Commands
 
@@ -19,7 +19,7 @@ The data site (opencode.ai/data) is separate from the console. Runtime, database
 
 ## Data sync
 
-The sync reads aggregates from R2 SQL and writes them to the `opencode-stats` PlanetScale database. It runs on the `dev` and `production` stages as a Cloudflare Workflow, `DataSyncWorkflow`, in the `opencode-data-sync-<stage>` Worker that `services/data` deploys.
+The sync reads aggregates from R2 SQL and writes them to the `lm9-opencode-stats` PlanetScale database. It runs on the `dev` and `production` stages as a Cloudflare Workflow, `DataSyncWorkflow`, in the `lm9-opencode-data-sync-<stage>` Worker that `services/data` deploys.
 
 Usage and geography include Go, Free and paid Zen (`product = 'standard'` and `payment_source = 'balance'`), excluding custom and BYOK requests. Each sync snapshots the [public Zen model list](https://opencode.ai/zen/v1/models) and counts paid Zen requests only for exact listed IDs, before normalizing aliases. This also applies to retention and history runs. If the list is unavailable or invalid, the plan fails before writing data.
 
@@ -40,11 +40,11 @@ Together these refresh nine ISO weeks of usage. The weekly charts show 20 weeks;
 
 Times and IDs are in UTC. Before starting a run, the cron handler checks this slot's ID and the recent IDs of the same kind: the five previous hours for an hourly run, the two previous days for a history run. It skips the run if any of them is queued, running, waiting or paused, or if this slot's instance already exists, and logs the reason. Hourly and history runs can overlap, since they cover different periods and their writes are idempotent.
 
-To start a run by hand, trigger the `opencode-data-sync-<stage>` Workflow with an ID from the cron handler's convention so scheduled runs of the same kind see it and wait:
+To start a run by hand, trigger the `lm9-opencode-data-sync-<stage>` Workflow with an ID from the cron handler's convention so scheduled runs of the same kind see it and wait:
 
 ```sh
-cf workflows instances create opencode-data-sync-dev --instance-id data-history-2026-11-03 --params '{"history":true}'
-cf workflows instances get data-history-2026-11-03 --workflow-name opencode-data-sync-dev
+cf workflows instances create lm9-opencode-data-sync-dev --instance-id data-history-2026-11-03 --params '{"history":true}'
+cf workflows instances get data-history-2026-11-03 --workflow-name lm9-opencode-data-sync-dev
 ```
 
 Omit `history` for an hourly run. If the ID already exists, that slot has run; wait for the next one. You can also trigger a run from the Workflow's page in the Cloudflare dashboard; without params it runs as an hourly pass.

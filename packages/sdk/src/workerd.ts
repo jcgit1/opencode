@@ -3,7 +3,7 @@ export * as OpenCodeWorkerd from "./workerd"
 import { PromiseSdk } from "./internal/promise"
 import { WorkerdProfile } from "./internal/workerd"
 import type { LogOptions } from "./logging"
-import { OpenCode } from "./opencode"
+import { LM9OpenCode } from "./opencode"
 
 export type {
   Configuration,
@@ -15,8 +15,8 @@ export type {
 
 export interface CreateOptions extends WorkerdProfile.Options {
   readonly log?: LogOptions
-  readonly plugins?: OpenCode.CreateOptions["plugins"]
-  readonly instances?: OpenCode.CreateOptions["instances"]
+  readonly plugins?: LM9OpenCode.CreateOptions["plugins"]
+  readonly instances?: LM9OpenCode.CreateOptions["instances"]
 }
 
 /**
@@ -28,7 +28,7 @@ export interface CreateOptions extends WorkerdProfile.Options {
  */
 export type Hibernation = WorkerdProfile.Hibernation
 
-export type Interface = OpenCode.Interface &
+export type Interface = LM9OpenCode.Interface &
   Hibernation & {
     /**
      * Serves a request from outside the Durable Object, as `ServerWorkerd.create`'s handler does: `/api/*` and the

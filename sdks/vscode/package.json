@@ -1,7 +1,7 @@
 {
-  "name": "opencode",
-  "displayName": "opencode",
-  "description": "opencode for VS Code",
+  "name": "lm9-opencode",
+  "displayName": "lm9-opencode",
+  "description": "lm9-opencode for VS Code",
   "version": "2.7.0",
   "publisher": "sst-dev",
   "repository": {
@@ -25,57 +25,57 @@
   "contributes": {
     "commands": [
       {
-        "command": "opencode.openTerminal",
+        "command": "lm9-opencode.openTerminal",
         "title": "Open Terminal",
-        "category": "OpenCode",
+        "category": "LM9 OpenCode",
         "icon": {
           "light": "images/button-dark.svg",
           "dark": "images/button-light.svg"
         }
       },
       {
-        "command": "opencode.openNewTerminal",
-        "title": "New OpenCode Terminal",
-        "category": "OpenCode",
+        "command": "lm9-opencode.openNewTerminal",
+        "title": "New LM9 OpenCode Terminal",
+        "category": "LM9 OpenCode",
         "icon": {
           "light": "images/button-dark.svg",
           "dark": "images/button-light.svg"
         }
       },
       {
-        "command": "opencode.addFilepathToTerminal",
+        "command": "lm9-opencode.addFilepathToTerminal",
         "title": "Add Filepath to Terminal",
-        "category": "OpenCode"
+        "category": "LM9 OpenCode"
       }
     ],
     "menus": {
       "editor/title": [
         {
-          "command": "opencode.openNewTerminal",
+          "command": "lm9-opencode.openNewTerminal",
           "group": "navigation"
         }
       ]
     },
     "keybindings": [
       {
-        "command": "opencode.openTerminal",
-        "title": "Run opencode",
+        "command": "lm9-opencode.openTerminal",
+        "title": "Run lm9-opencode",
         "key": "cmd+escape",
         "mac": "cmd+escape",
         "win": "ctrl+escape",
         "linux": "ctrl+escape"
       },
       {
-        "command": "opencode.openNewTerminal",
-        "title": "Run opencode",
+        "command": "lm9-opencode.openNewTerminal",
+        "title": "Run lm9-opencode",
         "key": "cmd+shift+escape",
         "mac": "cmd+shift+escape",
         "win": "ctrl+shift+escape",
         "linux": "ctrl+shift+escape"
       },
       {
-        "command": "opencode.addFilepathToTerminal",
-        "title": "opencode: Insert At-Mentioned",
+        "command": "lm9-opencode.addFilepathToTerminal",
+        "title": "lm9-opencode: Insert At-Mentioned",
         "key": "cmd+alt+k",
         "mac": "cmd+alt+k",
         "win": "ctrl+alt+K",

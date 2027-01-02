@@ -1,4 +1,4 @@
-import { define } from "@opencode/plugin/effect/plugin"
+import { define } from "@lm9opencode/plugin/effect/plugin"
 import { Effect } from "effect"
 import { SessionCompaction } from "../../session/compaction.js"
 import type { PluginInternal } from "../internal.js"
@@ -13,7 +13,7 @@ import type { PluginInternal } from "../internal.js"
 const input = 432_000
 
 export const ClaudeContextCapsPlugin = define({
-  id: "opencode.provider.claude-context-caps",
+  id: "lm9-opencode.provider.claude-context-caps",
   effect: Effect.fn(function* (ctx) {
     yield* ctx.model.transform((models) => {
       for (const item of models.provider.list())

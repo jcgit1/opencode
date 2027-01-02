@@ -1,2 +1,2 @@
-export { Error, RegistrationError } from "@opencode/schema/tool"
-export type { Context, Info } from "@opencode/schema/tool"
+export { Error, RegistrationError } from "@lm9opencode/schema/tool"
+export type { Context, Info } from "@lm9opencode/schema/tool"

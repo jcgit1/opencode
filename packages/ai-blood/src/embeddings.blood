@@ -1,7 +1,7 @@
 /// Pure Sans-I/O embedding request/response codecs and endpoint builders (`namespace ai`,
 /// prefix `aiemb_`). Depends only on `std`, `src/schema.blood`, `src/media_common.blood`, and `src/transport.blood` (`caps: []`).
 ///
-/// Protocol notes verified against upstream `@opencode/ai` codecs and recordings:
+/// Protocol notes verified against upstream `@lm9opencode/ai` codecs and recordings:
 /// - `OpenAi`: `POST <base>/embeddings` with `{ model, input: [...], encoding_format: "float",
 ///   dimensions? }`. Upstream also routes Cohere through `OpenAi` at
 ///   `https://api.cohere.ai/compatibility/v1/embeddings`.

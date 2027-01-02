@@ -39,33 +39,33 @@ impl Tip {
 
     pub fn title(self) -> &'static str {
         match self {
-            Tip::Browse => opencode_i18n::t!("tips.browse.title"),
-            Tip::Hex => opencode_i18n::t!("tips.hex.title"),
-            Tip::Mobile => opencode_i18n::t!("rune.tips.mobile.title"),
+            Tip::Browse => lm9_opencode_i18n::t!("tips.browse.title"),
+            Tip::Hex => lm9_opencode_i18n::t!("tips.hex.title"),
+            Tip::Mobile => lm9_opencode_i18n::t!("rune.tips.mobile.title"),
         }
     }
 
     pub fn description(self) -> &'static str {
         match self {
-            Tip::Browse => opencode_i18n::t!("tips.browse.description"),
-            Tip::Hex => opencode_i18n::t!("tips.hex.description"),
-            Tip::Mobile => opencode_i18n::t!("rune.tips.mobile.description"),
+            Tip::Browse => lm9_opencode_i18n::t!("tips.browse.description"),
+            Tip::Hex => lm9_opencode_i18n::t!("tips.hex.description"),
+            Tip::Mobile => lm9_opencode_i18n::t!("rune.tips.mobile.description"),
         }
     }
 
     pub fn install(self) -> &'static str {
         match self {
-            Tip::Browse | Tip::Mobile => opencode_i18n::t!("tips.browse.install"),
-            Tip::Hex => opencode_i18n::t!("tips.hex.install"),
+            Tip::Browse | Tip::Mobile => lm9_opencode_i18n::t!("tips.browse.install"),
+            Tip::Hex => lm9_opencode_i18n::t!("tips.hex.install"),
         }
     }
 
     /// What its button opens.
     pub fn url(self) -> &'static str {
         match self {
-            Tip::Browse => "https://chromewebstore.google.com/detail/mfnicocicmmlkpjnaffgihfjhdgjkdjg?utm_source=opencode-desktop&utm_campaign=tip-browse",
+            Tip::Browse => "https://chromewebstore.google.com/detail/mfnicocicmmlkpjnaffgihfjhdgjkdjg?utm_source=lm9-opencode-desktop&utm_campaign=tip-browse",
             // anoma.ly/hex 404s with a query string; the trailing slash is required.
-            Tip::Hex => "https://anoma.ly/hex/?utm_source=opencode-desktop&utm_campaign=tip-hex",
+            Tip::Hex => "https://anoma.ly/hex/?utm_source=lm9-opencode-desktop&utm_campaign=tip-hex",
             Tip::Mobile => "https://opencode.ai/mobile?utm_source=opencode-desktop&utm_campaign=tip-mobile",
         }
     }
@@ -126,7 +126,7 @@ pub fn select(history: &History, now: i64, installed: &Installed) -> Option<Tip>
 }
 
 thread_local! {
-    /// The coordinator's `opencode:tip` lock: the window showing a tip, so no other one does.
+    /// The coordinator's `lm9-opencode:tip` lock: the window showing a tip, so no other one does.
     static HELD: Cell<bool> = const { Cell::new(false) };
 }
 
@@ -136,7 +136,7 @@ thread_local! {
 pub struct Claim(());
 
 impl Claim {
-    /// `locks.request("opencode:tip", { ifAvailable: true })`.
+    /// `locks.request("lm9-opencode:tip", { ifAvailable: true })`.
     pub fn take() -> Option<Claim> {
         (!HELD.replace(true)).then_some(Claim(()))
     }

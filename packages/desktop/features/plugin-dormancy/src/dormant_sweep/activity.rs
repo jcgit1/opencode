@@ -2,8 +2,8 @@
 
 #![forbid(unsafe_code)]
 
-use opencode_plugin_runtime::dormant::{Record, Wait};
-use opencode_plugin_spec::ServerState;
+use lm9_opencode_plugin_runtime::dormant::{Record, Wait};
+use lm9_opencode_plugin_spec::ServerState;
 
 use super::super::dormant::host::{
     ContribsTarget, DormancyAction, HostQuery, HostText, PluginDormancyHost, PluginLife,
@@ -171,7 +171,7 @@ pub(super) fn busy(host: &dyn PluginDormancyHost, i: usize, id: &str) -> bool {
         || host.query(HostQuery::ThemeOwnedBy(id))
 }
 
-/// Whether plugin `id` must stay awake for model-picker badges or OpenCode Go usage.
+/// Whether plugin `id` must stay awake for model-picker badges or LM9 OpenCode Go usage.
 fn usage_badge_visible(host: &dyn PluginDormancyHost, id: &str) -> bool {
     host.query(HostQuery::HasUsageBadge(id)) && host.query(HostQuery::ModelPickerOpen)
 }

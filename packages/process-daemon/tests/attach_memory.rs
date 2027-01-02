@@ -8,11 +8,11 @@ use std::process::{Child, Command, Stdio};
 use std::thread::sleep;
 use std::time::{Duration, Instant};
 
-use opencode_pty::daemon::Registration;
-use opencode_pty::protocol::{
+use lm9_opencode_pty::daemon::Registration;
+use lm9_opencode_pty::protocol::{
     AttachmentRole, Envelope, Request, Response, read_frame, write_frame,
 };
-use opencode_pty::service::ProcessMode;
+use lm9_opencode_pty::service::ProcessMode;
 
 const TERMINALS: usize = 4;
 /// 3 MB on one row, so that the replay is full and the scrollback is empty.
@@ -62,7 +62,7 @@ impl Daemon {
 #[test]
 fn opening_a_terminal_leaves_no_memory_behind() {
     let root = std::env::temp_dir().join(format!("attach-{:016x}", rand::random::<u64>()));
-    let child = Command::new(env!("CARGO_BIN_EXE_opencode-pty"))
+    let child = Command::new(env!("CARGO_BIN_EXE_lm9-opencode-pty"))
         .args(["daemon", "--name", "test", "--runtime-dir"])
         .arg(&root)
         .stdin(Stdio::null())

@@ -1,14 +1,14 @@
 import { describe, expect } from "bun:test"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { CodeModeApi } from "@opencode/core/codemode/api"
-import { Config } from "@opencode/core/config"
-import { Environment } from "@opencode/core/environment/index"
-import { Workspace } from "@opencode/core/workspace"
-import { Document, Info } from "@opencode/schema/config"
+import { AppNodeBuilder } from "@lm9opencode/core/effect/app-node-builder"
+import { CodeModeApi } from "@lm9opencode/core/codemode/api"
+import { Config } from "@lm9opencode/core/config"
+import { Environment } from "@lm9opencode/core/environment/index"
+import { Workspace } from "@lm9opencode/core/workspace"
+import { Document, Info } from "@lm9opencode/schema/config"
 import { Effect, Layer, Stream } from "effect"
-import { SkillPlugin } from "@opencode/core/plugin/skill"
-import { Skill } from "@opencode/core/skill"
-import { Flag } from "@opencode/core/flag"
+import { SkillPlugin } from "@lm9opencode/core/plugin/skill"
+import { Skill } from "@lm9opencode/core/skill"
+import { Flag } from "@lm9opencode/core/flag"
 import { testEffect } from "../lib/effect"
 import { host } from "./host"
 
@@ -56,10 +56,10 @@ describe("SkillPlugin.Plugin", () => {
 
       expect(skills).toContainEqual(
         expect.objectContaining({
-          id: "opencode",
-          name: "OpenCode",
-          path: "skill://opencode/SKILL.md",
-          description: expect.stringContaining("any question about OpenCode itself"),
+          id: "lm9-opencode",
+          name: "LM9 OpenCode",
+          path: "skill://lm9-opencode/SKILL.md",
+          description: expect.stringContaining("any question about LM9 OpenCode itself"),
         }),
       )
       expect(skills).toContainEqual(
@@ -67,10 +67,10 @@ describe("SkillPlugin.Plugin", () => {
           id: "report",
           name: "Report",
           path: "skill://report/SKILL.md",
-          description: expect.stringContaining("opencode issue"),
+          description: expect.stringContaining("lm9-opencode issue"),
         }),
       )
-      expect(report?.content).toContain("- opencode version: 1.2.3")
+      expect(report?.content).toContain("- lm9-opencode version: 1.2.3")
       expect(report?.content).toContain("- install/channel: beta")
     }),
   )
@@ -99,7 +99,7 @@ describe("SkillPlugin.Plugin", () => {
     ),
   )
 
-  it.effect("leaves opencode:// fetch out of the opencode skill in a confined workspace environment", () =>
+  it.effect("leaves lm9-opencode:// fetch out of the lm9-opencode skill in a confined workspace environment", () =>
     Effect.gen(function* () {
       const skill = yield* Skill.Service
       yield* SkillPlugin.Plugin.effect(
@@ -112,13 +112,13 @@ describe("SkillPlugin.Plugin", () => {
         Effect.provide(sandboxEnvironment),
         Effect.provide(liveApi),
       )
-      const opencode = (yield* skill.list()).find((item) => item.id === "opencode")
+      const opencode = (yield* skill.list()).find((item) => item.id === "lm9-opencode")
       expect(opencode?.content).toBe(SkillPlugin.OpencodeContent)
-      expect(opencode?.content).not.toContain("opencode://")
+      expect(opencode?.content).not.toContain("lm9-opencode://")
     }),
   )
 
-  it.effect("advertises opencode:// fetch in the opencode skill on the server's own environment", () =>
+  it.effect("advertises lm9-opencode:// fetch in the lm9-opencode skill on the server's own environment", () =>
     Effect.gen(function* () {
       const skill = yield* Skill.Service
       yield* SkillPlugin.Plugin.effect(
@@ -131,8 +131,8 @@ describe("SkillPlugin.Plugin", () => {
         Effect.provide(localEnvironment),
         Effect.provide(liveApi),
       )
-      const opencode = (yield* skill.list()).find((item) => item.id === "opencode")
-      expect(opencode?.content).toContain("opencode://")
+      const opencode = (yield* skill.list()).find((item) => item.id === "lm9-opencode")
+      expect(opencode?.content).toContain("lm9-opencode://")
     }),
   )
 })

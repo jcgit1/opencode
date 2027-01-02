@@ -1,6 +1,6 @@
 import { Effect } from "effect"
-import { AI, ai } from "@opencode/ai/effect"
-import { openai } from "@opencode/ai/providers"
+import { AI, ai } from "@lm9opencode/ai/effect"
+import { openai } from "@lm9opencode/ai/providers"
 
 // #region retry
 const send = ai.text({ model: openai().model("gpt-4.1-mini"), prompt: "Say ok." })

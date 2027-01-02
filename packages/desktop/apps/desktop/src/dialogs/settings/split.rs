@@ -8,15 +8,15 @@
 
 use std::collections::VecDeque;
 
-use opencode_feature_settings::{
+use lm9_opencode_feature_settings::{
     ABOUT_NOTICES_OVERLAY_ID, AboutInfo, GuiPluginRow, OVERLAY_ID, SettingsJob, apply_reply, back_to_app,
     close_settings, execute_request, open_settings_at, open_settings_on_server_tx, page, pages,
     search, settings_key, toggle_settings,
 };
-use opencode_i18n::t;
-use opencode_kernel::{AppOverlays, Slot};
-use opencode_kit::integration::McpServer;
-use opencode_kit::servers::ServerKey;
+use lm9_opencode_i18n::t;
+use lm9_opencode_kernel::{AppOverlays, Slot};
+use lm9_opencode_kit::integration::McpServer;
+use lm9_opencode_kit::servers::ServerKey;
 use rune::lazy::{LazyError, LazyView};
 use rune::split::{SplitError, SplitSlot, slot};
 use rune::{Cx, El, Key, KeyEvent, Tx, Waker, col, el, row, text};
@@ -312,14 +312,14 @@ fn about_info_impl(s: &App) -> AboutInfo {
 fn spawn_job_impl(s: &mut App, job: SettingsJob) {
     let run = |s: &mut App, request| {
         #[cfg(all(target_arch = "wasm32", rune_wasm_split))]
-        let guard = matches!(request, opencode_feature_settings::SettingsRequest::LoadAgentModels { .. })
+        let guard = matches!(request, lm9_opencode_feature_settings::SettingsRequest::LoadAgentModels { .. })
             .then(pages::project::split_bridge::begin_agent_models_load);
         s.job_async(move |srv| async move {
             let reply = execute_request(&srv, request).await;
             Box::new(move |s: &mut App, tx: &mut Tx| {
                 #[cfg(all(target_arch = "wasm32", rune_wasm_split))]
                 match reply {
-                    opencode_feature_settings::SettingsReply::AgentModelsLoaded { key, snapshot } => {
+                    lm9_opencode_feature_settings::SettingsReply::AgentModelsLoaded { key, snapshot } => {
                         pages::project::split_bridge::apply_agent_models_reply(s, key, snapshot, guard, tx);
                     }
                     other => apply_reply(s, other, tx),

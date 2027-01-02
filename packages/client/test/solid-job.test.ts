@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test"
 import { createRoot } from "solid-js"
 import { createData, type CreateDataInput } from "../src/solid"
-import { OpenCode, type JobInfo, type OpenCodeEvent } from "../src/promise"
+import { LM9OpenCode, type JobInfo, type OpenCodeEvent } from "../src/promise"
 
 const job = (id: string, status: JobInfo["status"] = "running", sessionID = "ses_root"): JobInfo => ({
   kind: "codemode",
@@ -17,7 +17,7 @@ function setup() {
   const arrived: PromiseWithResolvers<JobInfo[]>[] = []
   const waiting: ((list: PromiseWithResolvers<JobInfo[]>) => void)[] = []
   let requests = 0
-  const api = OpenCode.make({
+  const api = LM9OpenCode.make({
     baseUrl: "http://opencode.local",
     fetch: async (input, init) => {
       const url = new URL((input instanceof Request ? input : new Request(input, init)).url)

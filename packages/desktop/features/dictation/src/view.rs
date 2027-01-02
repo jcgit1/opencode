@@ -4,15 +4,15 @@
 //! are generic over `H: DictationHost + 'static` to bind 1-line `rune::El` press callbacks.
 
 use hex_client::Fix;
-use opencode_ui::focus::FocusExt;
-use opencode_ui::palette::{Elevate as _, Pal};
-use opencode_ui::style::{UI_SMALL, activity_ring_sized, bubble_font};
+use lm9_opencode_ui::focus::FocusExt;
+use lm9_opencode_ui::palette::{Elevate as _, Pal};
+use lm9_opencode_ui::style::{UI_SMALL, activity_ring_sized, bubble_font};
 use rune::{Align, El, Icon, MotionIntent, Side, Spring, Transition, Tx, col, el, icon, row, text};
 
 use crate::machine::{Notice, Phase, Words};
 use crate::{DictationHost, resolve_backend, toggle};
 
-pub(crate) use opencode_ui::style::DICTATION_HEARD as HEARD_KEY;
+pub(crate) use lm9_opencode_ui::style::DICTATION_HEARD as HEARD_KEY;
 
 const MIC: Icon = Icon {
     name: "outline-mic",
@@ -61,8 +61,8 @@ fn toolbar_button(host: &dyn DictationHost, p: &Pal) -> Option<(El, bool)> {
         // The finished take waits behind a cover, with no spinner to keep the window awake.
         Phase::Ready { .. } => return None,
         Phase::Idle => b
-            .label_static(opencode_i18n::t!("rune.command.prompt.dictate"))
-            .help(opencode_i18n::t!("rune.command.prompt.dictate"))
+            .label_static(lm9_opencode_i18n::t!("rune.command.prompt.dictate"))
+            .help(lm9_opencode_i18n::t!("rune.command.prompt.dictate"))
             .help_keys(host.dictate_keycaps())
             .child(icon(&MIC, 16.0).color(p.icon_muted).motion(still)),
         Phase::Failed { problem, notice, .. } => {
@@ -75,13 +75,13 @@ fn toolbar_button(host: &dyn DictationHost, p: &Pal) -> Option<(El, bool)> {
             }
         }
         Phase::Finishing { .. } => b
-            .label_static(opencode_i18n::t!("rune.dictation.finishing"))
+            .label_static(lm9_opencode_i18n::t!("rune.dictation.finishing"))
             .fill(p.layer2)
             .child(activity_ring_sized(p, 14.0)),
         // iOS's stop.fill in a tertiary fill; the same square as the run's Stop.
         Phase::Starting { .. } | Phase::Listening { .. } => b
-            .label_static(opencode_i18n::t!("rune.dictation.stop"))
-            .help(opencode_i18n::t!("rune.dictation.stop"))
+            .label_static(lm9_opencode_i18n::t!("rune.dictation.stop"))
+            .help(lm9_opencode_i18n::t!("rune.dictation.stop"))
             .help_keys(host.dictate_keycaps())
             .fill(p.layer2)
             .child(el().key("stop-glyph").size(10.0, 10.0).radius(2.0).fill(p.text).motion(still)),
@@ -156,9 +156,9 @@ fn overlay_inner(host: &dyn DictationHost, p: &Pal, ops: &dyn overlay_ops::Overl
         Phase::Starting { slow: true, .. } => {
             let tip = notice_surface(p, "dictation-preparing", max_w)
                 .role("status")
-                .label_static(opencode_i18n::t!("rune.dictation.preparing"))
+                .label_static(lm9_opencode_i18n::t!("rune.dictation.preparing"))
                 .child(activity_ring_sized(p, 12.0))
-                .child(text(opencode_i18n::t!("rune.dictation.preparing")).font(UI_SMALL).color(p.muted));
+                .child(text(lm9_opencode_i18n::t!("rune.dictation.preparing")).font(UI_SMALL).color(p.muted));
             vec![anchored_notice(tip, anchor)]
         }
         Phase::Failed { problem, notice: Notice::Shown, .. } => match problem.fix {
@@ -250,8 +250,8 @@ fn notice_frame(el: El, p: &Pal, key: &str, max_w: f32) -> El {
         .px(NOTICE_PAD_X)
         .py(8.0)
         .max_w(max_w);
-    if opencode_ui::glass::is_active() {
-        opencode_ui::glass::apply(base, opencode_ui::glass::GlassTier::Popover)
+    if lm9_opencode_ui::glass::is_active() {
+        lm9_opencode_ui::glass::apply(base, lm9_opencode_ui::glass::GlassTier::Popover)
     } else {
         base.fill(p.layer1).elevate(p.floating)
     }
@@ -280,12 +280,12 @@ fn heard_line(line: El, p: &Pal, w: &Words, preview: &rune::Live<[f32; 4]>) -> E
         .key(HEARD_KEY)
         // A partial promotes words between the two labels in one paint.
         .instant_changes();
-    let words = if opencode_ui::glass::is_active() {
+    let words = if lm9_opencode_ui::glass::is_active() {
         words
     } else {
-        let surface = opencode_ui::style::composer_fill(p);
+        let surface = lm9_opencode_ui::style::composer_fill(p);
         // Take the composer's surface with the words until the bubble clears its edge.
-        words.launch_fill(if surface.a >= 1.0 { surface } else { opencode_ui::palette::flat(surface, p.bg_base) })
+        words.launch_fill(if surface.a >= 1.0 { surface } else { lm9_opencode_ui::palette::flat(surface, p.bg_base) })
     };
     let words = words
         .drawn_rect_into(preview)

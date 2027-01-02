@@ -1,15 +1,15 @@
 import path from "node:path"
 import { expect } from "bun:test"
-import { OpenCode } from "@opencode/client"
+import { LM9OpenCode } from "@lm9opencode/client"
 import { Effect } from "effect"
 import { tmpdirScoped } from "../../core/test/fixture/tmpdir"
 import { it } from "../../core/test/lib/effect"
 import { ServerFetch } from "../src/fetch"
 
-const authorization = `Basic ${btoa("opencode:secret")}`
+const authorization = `Basic ${btoa("lm9-opencode:secret")}`
 
 const client = (handler: (request: Request) => Promise<Response>, headers?: Record<string, string>) =>
-  OpenCode.make({
+  LM9OpenCode.make({
     baseUrl: "http://opencode.local",
     headers,
     fetch: Object.assign((input: string | URL | Request, init?: RequestInit) => handler(new Request(input, init)), {
@@ -46,11 +46,11 @@ const subscribe = async (
 
 it.live("syncs a space through the API and follows it on the event stream, across a restart", () =>
   Effect.gen(function* () {
-    const dir = (yield* tmpdirScoped("opencode-space-api-")).path
+    const dir = (yield* tmpdirScoped("lm9-opencode-space-api-")).path
     const boot = ServerFetch.make({
       app: { version: "test" },
       password: "secret",
-      database: { path: path.join(dir, "opencode.db") },
+      database: { path: path.join(dir, "lm9-opencode.db") },
       config: {
         directory: dir,
         project: false,
@@ -329,11 +329,11 @@ it.live("syncs a space through the API and follows it on the event stream, acros
 
 it.live("two clients follow one space on their own streams, through unsubscribe and a reconnect", () =>
   Effect.gen(function* () {
-    const dir = (yield* tmpdirScoped("opencode-space-clients-")).path
+    const dir = (yield* tmpdirScoped("lm9-opencode-space-clients-")).path
     const handler = yield* ServerFetch.make({
       app: { version: "test" },
       password: "secret",
-      database: { path: path.join(dir, "opencode.db") },
+      database: { path: path.join(dir, "lm9-opencode.db") },
       config: { directory: dir, project: false, claude: false, content: "{}" },
       models: { fetch: false },
       fs: { filewatcher: false },

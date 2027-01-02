@@ -11,7 +11,7 @@
 export * as BrowserTunnelGateway from "./index.js"
 
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
+import { makeGlobalNode } from "@lm9opencode/util/effect/app-node"
 import { Clock, Context, Data, Duration, Effect, Layer } from "effect"
 import { EgressPolicy } from "./egress-policy.js"
 import { StreamMux } from "./stream-mux.js"
@@ -89,7 +89,7 @@ export interface Interface {
   readonly reservedLocalPorts: () => ReadonlySet<number>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/BrowserTunnelGateway") {}
+export class Service extends Context.Service<Service, Interface>()("@lm9opencode/BrowserTunnelGateway") {}
 
 function hashTicket(ticket: string) {
   return createHash("sha256").update(ticket, "utf8").digest()

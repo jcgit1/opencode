@@ -9,7 +9,7 @@
 # smoke-checks the C wrapper, and exports `ZIG` plus Cargo/cc-rs/linker variables to `$GITHUB_ENV`.
 # In `--mode desktop`, also exports `RUSTC_WRAPPER` pointing to
 # `apps/desktop/scripts/rustc-compact-unwind.sh` for `-Zshare-generics=yes`, unless
-# `RUSTC_WRAPPER`/`CARGO_BUILD_RUSTC_WRAPPER` is already set or `OPENCODE_RUNE_SHARE_GENERICS=0`.
+# `RUSTC_WRAPPER`/`CARGO_BUILD_RUSTC_WRAPPER` is already set or `LM9_OPENCODE_RUNE_SHARE_GENERICS=0`.
 set -euo pipefail
 
 glibc="2.31"
@@ -283,12 +283,12 @@ export_var "CXX_${target_lower}" "$out/zig-c++"
 export_var "CXXSTDLIB_${target_lower}" "c++"
 export_var "ZIG" "$zig_bin"
 if [ "$mode" = "desktop" ]; then
-  export_var "OPENCODE_RUNE_CC" "$out/zig-cc"
+  export_var "LM9_OPENCODE_RUNE_CC" "$out/zig-cc"
   # Reuse upstream generic monomorphizations on non-fat-LTO units (`-Zshare-generics=yes` via
   # `rustc-compact-unwind.sh`, whose Darwin-only compact-unwind flags stay off on Linux), matching
   # `apps/desktop/scripts/build-app.sh`. Respect caller-supplied `RUSTC_WRAPPER` (including empty
-  # `RUSTC_WRAPPER=""`) and `CARGO_BUILD_RUSTC_WRAPPER`; opt out via `OPENCODE_RUNE_SHARE_GENERICS=0`.
-  if [ -z "${RUSTC_WRAPPER+x}" ] && [ -z "${CARGO_BUILD_RUSTC_WRAPPER+x}" ] && [ "${OPENCODE_RUNE_SHARE_GENERICS:-1}" = 1 ]; then
+  # `RUSTC_WRAPPER=""`) and `CARGO_BUILD_RUSTC_WRAPPER`; opt out via `LM9_OPENCODE_RUNE_SHARE_GENERICS=0`.
+  if [ -z "${RUSTC_WRAPPER+x}" ] && [ -z "${CARGO_BUILD_RUSTC_WRAPPER+x}" ] && [ "${LM9_OPENCODE_RUNE_SHARE_GENERICS:-1}" = 1 ]; then
     wrapper="$(CDPATH= cd -- "$(dirname "${BASH_SOURCE[0]}")/.." >/dev/null && pwd -P)/apps/desktop/scripts/rustc-compact-unwind.sh"
     if [ -f "$wrapper" ] && [ -x "$wrapper" ]; then
       export_var "RUSTC_WRAPPER" "$wrapper"
@@ -299,4 +299,4 @@ if [ "$mode" = "desktop" ]; then
 else
   export_var "CARGO_TARGET_${target_upper}_LINKER" "$out/zig-cc"
 fi
-export_var "OPENCODE_RUNE_MAX_GLIBC" "$glibc"
+export_var "LM9_OPENCODE_RUNE_MAX_GLIBC" "$glibc"

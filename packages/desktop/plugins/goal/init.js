@@ -4,7 +4,7 @@
 // plugin owns the goal and serves it over its RPC (`opencode.goal`): `get` reads it, `changed`
 // keeps it current, and the actions run `/goal pause|resume|clear` as the session's command.
 
-const plugin = require("@opencode/plugin");
+const plugin = require("@lm9opencode/plugin");
 
 let _machine = null;
 function getMachine() {

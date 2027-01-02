@@ -1,12 +1,12 @@
 ---
 title: "Effect SDK"
-description: "@opencode/sdk/effect で Effect プログラム内に OpenCode をホストします。Effect ネイティブの組み込み SDK です。"
+description: "@lm9opencode/sdk/effect で Effect プログラム内に LM9 OpenCode をホストします。Effect ネイティブの組み込み SDK です。"
 ---
 
-`@opencode/sdk/effect` は Effect ネイティブの組み込み SDK です。操作は型付きの Effect と Stream を返し、所有する Scope を閉じると、ルーター、Location サービス、ファイバー、プラグイン登録が解放されます。
+`@lm9opencode/sdk/effect` は Effect ネイティブの組み込み SDK です。操作は型付きの Effect と Stream を返し、所有する Scope を閉じると、ルーター、Location サービス、ファイバー、プラグイン登録が解放されます。
 
 ```sh
-bun add @opencode/sdk effect@4.0.1
+bun add @lm9opencode/sdk effect@4.0.1
 ```
 
 ## ホストを作成する
@@ -14,12 +14,12 @@ bun add @opencode/sdk effect@4.0.1
 `Effect.scoped` の中でホストを作成し、生成された API グループまたは `sessions` エイリアスを使用します。
 
 ```ts
-import { AbsolutePath, Location, OpenCode } from "@opencode/sdk/effect"
+import { AbsolutePath, Location, LM9 OpenCode } from "@lm9opencode/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.scoped(
   Effect.gen(function* () {
-    const opencode = yield* OpenCode.create()
+    const lm9-opencode = yield* LM9 OpenCode.create()
     const session = yield* opencode.sessions.create({
       location: Location.Ref.make({ directory: AbsolutePath.make("/workspace") }),
     })
@@ -34,7 +34,7 @@ const program = Effect.scoped(
 const session = await Effect.runPromise(program)
 ```
 
-組み込みホストは、`@opencode/client/effect` と同じスキーマ値、宣言されたエラー、リクエストオプション、Stream を使用します。
+組み込みホストは、`@lm9opencode/client/effect` と同じスキーマ値、宣言されたエラー、リクエストオプション、Stream を使用します。
 
 ```ts
 const info = yield* opencode.server.info()
@@ -49,17 +49,17 @@ const sessions = yield* opencode.sessions.list()
 import { Effect, Stream } from "effect"
 
 yield* opencode.events.subscribe().pipe(
-  Stream.runForEach((event) => Effect.logInfo("OpenCode event", { type: event.type })),
+  Stream.runForEach((event) => Effect.logInfo("LM9 OpenCode event", { type: event.type })),
   Effect.forkScoped,
 )
 ```
 
 ## カスタマイズ
 
-Effect プラグインを登録して OpenCode のインスタンスをカスタマイズします。組み込みホストを使って、エージェント、モデル、ツール、その他の動作をカスタマイズします。
+Effect プラグインを登録して LM9 OpenCode のインスタンスをカスタマイズします。組み込みホストを使って、エージェント、モデル、ツール、その他の動作をカスタマイズします。
 
 ```ts
-import { Plugin } from "@opencode/plugin/effect"
+import { Plugin } from "@lm9opencode/plugin/effect"
 import { Effect } from "effect"
 
 const plugin = Plugin.define({
@@ -82,16 +82,16 @@ yield* opencode.plugin(plugin)
 
 ## Layer
 
-組み込みホストをアプリケーションのサービスにする場合は `OpenCode.layer()` を使用します。
+組み込みホストをアプリケーションのサービスにする場合は `LM9 OpenCode.layer()` を使用します。
 
 ```ts
-import { OpenCode } from "@opencode/sdk/effect"
+import { LM9 OpenCode } from "@lm9opencode/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.gen(function* () {
-  const opencode = yield* OpenCode.Service
+  const lm9-opencode = yield* LM9 OpenCode.Service
   return yield* opencode.server.info()
 })
 
-const health = await Effect.runPromise(program.pipe(Effect.provide(OpenCode.layer())))
+const health = await Effect.runPromise(program.pipe(Effect.provide(LM9 OpenCode.layer())))
 ```

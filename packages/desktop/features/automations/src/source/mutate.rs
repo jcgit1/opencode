@@ -3,8 +3,8 @@
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
-use opencode_kit::model::{AutomationExpiry, AutomationInfo, AutomationStatus, AutomationUpdate};
-use opencode_kit::servers::ServerKey;
+use lm9_opencode_kit::model::{AutomationExpiry, AutomationInfo, AutomationStatus, AutomationUpdate};
+use lm9_opencode_kit::servers::ServerKey;
 use rune::Tx;
 
 use super::super::DeleteModal;
@@ -32,7 +32,7 @@ pub enum MutatePhase {
 }
 
 /// Whether `entry` is currently running (reported by the server or triggered via `Run now` before
-/// the server's next list response arrives, `packages/app/src/automations/model.ts`, `opencode#68521`).
+/// the server's next list response arrives, `packages/app/src/automations/model.ts`, `lm9-opencode#68521`).
 pub fn is_running(s: &dyn AutomationsHost, entry: &Entry) -> bool {
     entry.row.running
         || matches!(
@@ -78,7 +78,7 @@ pub fn mutate(s: &mut dyn AutomationsHost, entry: &Entry, op: Operation, tx: &mu
         };
         (Arc::clone(&st.results), Arc::clone(&st.has_results))
     };
-    let task: opencode_kit::async_task::BoxFuture<'static, BgResult> = Box::pin(async move {
+    let task: lm9_opencode_kit::async_task::BoxFuture<'static, BgResult> = Box::pin(async move {
         let res = match op {
             Operation::Pause => server
                 .pause_automation(&id)

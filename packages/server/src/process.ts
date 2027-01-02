@@ -2,21 +2,21 @@ export * as ServerProcess from "./process"
 
 import { NodeHttpServer } from "@effect/platform-node"
 import { NodeHttpCompression, NodeStream } from "@effect/platform-node-shared"
-import { Automation } from "@opencode/core/automation"
-import { Bus } from "@opencode/core/bus"
-import { Devices } from "@opencode/core/device"
-import { BrowserTunnelGateway } from "@opencode/core/experimental/browser-tunnel/index"
-import { P2p } from "@opencode/core/machine/p2p"
-import { SessionRestart } from "@opencode/core/session/execution/restart"
-import { SessionSearchBuild } from "@opencode/core/session/search-build"
-import { hasDeviceFileTicketURL, isDeviceLinkUpgrade } from "@opencode/protocol/groups/device"
-import { hasBrowserTunnelUpgrade } from "@opencode/protocol/groups/experimental/browser-tunnel"
-import { hasMcpClientTicketURL } from "@opencode/protocol/groups/mcp"
-import { hasPersistentPtyConnectTicketURL } from "@opencode/protocol/groups/persistent-pty"
-import { hasPtyConnectTicketURL } from "@opencode/protocol/groups/pty"
-import { isPairingConnectURL } from "@opencode/protocol/groups/server"
-import { InstallationEvent } from "@opencode/schema/installation-event"
-import { Global } from "@opencode/util/global"
+import { Automation } from "@lm9opencode/core/automation"
+import { Bus } from "@lm9opencode/core/bus"
+import { Devices } from "@lm9opencode/core/device"
+import { BrowserTunnelGateway } from "@lm9opencode/core/experimental/browser-tunnel/index"
+import { P2p } from "@lm9opencode/core/machine/p2p"
+import { SessionRestart } from "@lm9opencode/core/session/execution/restart"
+import { SessionSearchBuild } from "@lm9opencode/core/session/search-build"
+import { hasDeviceFileTicketURL, isDeviceLinkUpgrade } from "@lm9opencode/protocol/groups/device"
+import { hasBrowserTunnelUpgrade } from "@lm9opencode/protocol/groups/experimental/browser-tunnel"
+import { hasMcpClientTicketURL } from "@lm9opencode/protocol/groups/mcp"
+import { hasPersistentPtyConnectTicketURL } from "@lm9opencode/protocol/groups/persistent-pty"
+import { hasPtyConnectTicketURL } from "@lm9opencode/protocol/groups/pty"
+import { isPairingConnectURL } from "@lm9opencode/protocol/groups/server"
+import { InstallationEvent } from "@lm9opencode/schema/installation-event"
+import { Global } from "@lm9opencode/util/global"
 import { Cause, Context, Effect, Exit, Latch, Layer, Option, Ref, Scope } from "effect"
 import { HttpBody, HttpMiddleware, HttpRouter, HttpServerRequest, HttpServerResponse, UrlParams } from "effect/http"
 import { NetAddress } from "effect/net"
@@ -392,7 +392,7 @@ function dispatch(
   urls: () => ReadonlyArray<string>,
   tmp: string,
 ): App {
-  const auth = ServerAuth.Config.of({ password: Option.some(password), username: "opencode" })
+  const auth = ServerAuth.Config.of({ password: Option.some(password), username: "lm9-opencode" })
   return Effect.gen(function* () {
     const request = yield* HttpServerRequest.HttpServerRequest
     const url = rawRequestURL(request.url)
@@ -472,7 +472,7 @@ function unavailable(status: Status.State) {
       {
         code: "service_failed",
         message: "The background service could not start.",
-        action: "Run `opencode service restart` after checking the service logs.",
+        action: "Run `lm9-opencode service restart` after checking the service logs.",
       },
       { status: 503 },
     )

@@ -6,18 +6,18 @@
 //! Viewed state is shared by every client, so only a focused window reports what its user has
 //! seen. The routed session's root is reported whenever it has an idle mark it isn't viewed up
 //! to, so a run finishing while it stays open is reported too. Pure state machines live in
-//! `opencode_runtime::machines::viewed`.
+//! `lm9_opencode_runtime::machines::viewed`.
 
 use std::cell::{Cell, RefCell};
 use std::time::Duration;
 
-use opencode_kernel::Slot;
-use opencode_kit::client::{Ticket, TicketKind, Write};
-use opencode_kit::model::SessionInfo;
-use opencode_kit::servers::ServerKey;
-use opencode_kit::wire_error::{WireError, WireKind};
-pub use opencode_runtime::machines::viewed::Viewing;
-use opencode_runtime::machines::viewed::{
+use lm9_opencode_kernel::Slot;
+use lm9_opencode_kit::client::{Ticket, TicketKind, Write};
+use lm9_opencode_kit::model::SessionInfo;
+use lm9_opencode_kit::servers::ServerKey;
+use lm9_opencode_kit::wire_error::{WireError, WireKind};
+pub use lm9_opencode_runtime::machines::viewed::Viewing;
+use lm9_opencode_runtime::machines::viewed::{
     Effect, Event, ReportStore, RetryReadiness, RetryWake, ViewedBumps, ViewedVersionLookup,
 };
 use rune::Tx;
@@ -98,7 +98,7 @@ pub(crate) fn sessions_version_excluding_viewed(app: &App) -> (u64, u64) {
 
 /// Updates `s.sessions[idx].viewed` in place, keeping cost, lineage, and plugin-visible
 /// `Sessions.Changed` versions stable.
-pub(crate) fn set_viewed_at(s: &mut App, idx: usize, viewed: opencode_kit::model::OptTimestamp) {
+pub(crate) fn set_viewed_at(s: &mut App, idx: usize, viewed: lm9_opencode_kit::model::OptTimestamp) {
     let id = rune::Tracked::id(&s.sessions);
     let before = rune::Tracked::version(&s.sessions);
     s.write_session_meta_at(idx, |info| info.viewed = viewed);
@@ -119,7 +119,7 @@ pub fn mark(s: &mut App, id: &str) {
     else {
         return;
     };
-    set_viewed_at(s, idx, opencode_kit::model::OptTimestamp::some(idle));
+    set_viewed_at(s, idx, lm9_opencode_kit::model::OptTimestamp::some(idle));
     crate::windows::peer::touch(s);
     if matches!(*s.source, Source::Live { .. }) && s.fixture_run.stage.is_none() {
         dispatch(s, &root, Event::View { idle });

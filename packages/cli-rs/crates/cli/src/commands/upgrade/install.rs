@@ -8,18 +8,18 @@ use std::path::{Component, Path, PathBuf};
 use std::time::Duration;
 
 use flate2::read::GzDecoder;
-use opencode_local::lock;
-use opencode_util::bundle::SERVER;
-use opencode_util::error;
-use opencode_util::{bail, busy};
+use lm9_opencode_local::lock;
+use lm9_opencode_util::bundle::SERVER;
+use lm9_opencode_util::error;
+use lm9_opencode_util::{bail, busy};
 use tar::EntryType;
 
 use super::INTERRUPTED;
 
-const CLIENT: &str = if cfg!(windows) { "opencode-native.exe" } else { "opencode-native" };
+const CLIENT: &str = if cfg!(windows) { "lm9-opencode-native.exe" } else { "lm9-opencode-native" };
 
 /// The server's version, which a release ships beside it.
-const SERVER_VERSION: &str = "opencode.version";
+const SERVER_VERSION: &str = "lm9-opencode.version";
 
 /// How a staging folder's name starts. Only an upgrade makes these, so [`sweep`] deletes any it finds.
 pub const STAGING: &str = ".opencode-upgrade-";
@@ -161,7 +161,7 @@ impl Fs for RealFs {
 
 /// Moves each entry of `unpacked` into `dir`, after the entry it replaces moves to a backup in `.opencode-native-old`.
 /// Each move is a rename inside `dir`, so a running program keeps its file and none is written in place. A failed move
-/// undoes the ones before it; what cannot be put back stays in an `opencode-native-backup-…` folder in `dir`, or in
+/// undoes the ones before it; what cannot be put back stays in an `lm9-opencode-native-backup-…` folder in `dir`, or in
 /// the backup when that cannot move, and no sweep deletes either.
 pub fn replace(fs: &impl Fs, dir: &Path, staging: &Path, unpacked: &Path) -> error::Result<()> {
     let mut names = fs.list(unpacked)?;
@@ -176,7 +176,7 @@ pub fn replace(fs: &impl Fs, dir: &Path, staging: &Path, unpacked: &Path) -> err
         return Ok(());
     };
     if !failure.restored {
-        let kept = dir.join(id.to_string_lossy().replacen(STAGING, "opencode-native-backup-", 1));
+        let kept = dir.join(id.to_string_lossy().replacen(STAGING, "lm9-opencode-native-backup-", 1));
         if fs.rename(&backup, &kept).is_ok() {
             failure.kept = kept;
         }
@@ -234,7 +234,7 @@ impl fmt::Display for Failure {
 impl std::error::Error for Failure {}
 
 /// Refuses an install `upgrade` must not replace: one a package manager owns, or any folder but a release's, such as
-/// `~/.local/bin`, where the `opencode` the upgrade adds could hide another install.
+/// `~/.local/bin`, where the `lm9-opencode` the upgrade adds could hide another install.
 pub fn check_dir(executable: &Path, dir: &Path) -> error::Result<()> {
     let text = executable.to_string_lossy();
     if text.contains("/Cellar/") || text.contains("/nix/store/") {
@@ -243,8 +243,8 @@ pub fn check_dir(executable: &Path, dir: &Path) -> error::Result<()> {
     let server = fs::symlink_metadata(dir.join(SERVER)).is_ok_and(|meta| meta.is_file());
     if !server || !dir.join(SERVER_VERSION).is_file() {
         bail!(
-            "{} is not an opencode-native release folder, which has its own opencode and opencode.version beside \
-             opencode-native. Unpack a release into a folder of its own and link opencode-native from there",
+            "{} is not an lm9-opencode-native release folder, which has its own lm9-opencode and opencode.version beside \
+             lm9-opencode-native. Unpack a release into a folder of its own and link lm9-opencode-native from there",
             dir.display()
         );
     }
@@ -301,10 +301,10 @@ mod simulation;
 #[cfg(test)]
 mod tests {
     use super::*;
-    use opencode_util::hash::sha256_hex;
-    use opencode_util::temp::{TempDir, tempdir};
+    use lm9_opencode_util::hash::sha256_hex;
+    use lm9_opencode_util::temp::{TempDir, tempdir};
 
-    const NAME: &str = "opencode-native-1.2.3-test";
+    const NAME: &str = "lm9-opencode-native-1.2.3-test";
 
     type Entry = (String, &'static str, EntryType);
 
@@ -425,8 +425,8 @@ mod tests {
     fn only_a_release_folder_is_replaced() {
         let dir = tempdir().unwrap();
         let client = dir.path().join(CLIENT);
-        let refused = |dir: &Path| check_dir(&client, dir).unwrap_err().to_string().contains("not an opencode-native");
-        assert!(refused(dir.path()), "a lone opencode-native, as in ~/.local/bin");
+        let refused = |dir: &Path| check_dir(&client, dir).unwrap_err().to_string().contains("not an lm9-opencode-native");
+        assert!(refused(dir.path()), "a lone lm9-opencode-native, as in ~/.local/bin");
         write(dir.path(), &[(SERVER, "a separate TypeScript install")]);
         assert!(refused(dir.path()), "no opencode.version");
         write(dir.path(), &[(SERVER_VERSION, "1.0.0")]);

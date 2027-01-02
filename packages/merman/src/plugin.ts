@@ -1,9 +1,9 @@
-import { Plugin } from "@opencode/plugin/tui"
+import { Plugin } from "@lm9opencode/plugin/tui"
 import { createMermaidCodeBlockRenderer } from "./markdown.js"
 import { resolveOpenCodeDiagramPalette } from "./palette.js"
 
 export default Plugin.define({
-  id: "opencode.merman",
+  id: "lm9-opencode.merman",
   setup(context) {
     context.markdown.registerCodeBlockRenderer(
       "mermaid",

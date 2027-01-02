@@ -1,4 +1,4 @@
-const ui = require("@opencode/ui");
+const ui = require("@lm9opencode/ui");
 const rates = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
 
 // A replay of the same file owns a new run. A late completion or menu choice

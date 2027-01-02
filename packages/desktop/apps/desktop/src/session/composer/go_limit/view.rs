@@ -1,10 +1,10 @@
-//! View rendering for the OpenCode Go usage-limit & subscription-standing composer tray.
+//! View rendering for the LM9 OpenCode Go usage-limit & subscription-standing composer tray.
 
-use opencode_i18n::t;
-use opencode_kit::model::{GoActionKind, GoProduct, GoWindow};
-use opencode_ui::focus::FocusExt;
-use opencode_ui::palette::Pal;
-use opencode_ui::style::{UI, UI_MED, dock_w};
+use lm9_opencode_i18n::t;
+use lm9_opencode_kit::model::{GoActionKind, GoProduct, GoWindow};
+use lm9_opencode_ui::focus::FocusExt;
+use lm9_opencode_ui::palette::Pal;
+use lm9_opencode_ui::style::{UI, UI_MED, dock_w};
 use rune::{El, LocalTime, Span, Tx, col, icon, row, text};
 use rune_theme_opencode::icons as ic;
 use session_view::composer::submit_surface;
@@ -58,8 +58,8 @@ fn action_label(kind: GoActionKind, product: GoProduct) -> String {
 }
 
 fn next_title_and_body(next: &GoNext) -> (String, Option<String>) {
-    // Titles name OpenCode, as the TUI's notices do; action labels keep short `Go` / `Go Plus` / `Go Teams`.
-    let plan = next.product.opencode_name();
+    // Titles name LM9 OpenCode, as the TUI's notices do; action labels keep short `Go` / `Go Plus` / `Go Teams`.
+    let plan = next.product.lm9_opencode_name();
     match next.kind {
         GoNextKind::EmptyBalance { go_balance, admin_only } => {
             let title = if go_balance {
@@ -209,8 +209,8 @@ pub(crate) fn tray(s: &App, p: &Pal, session_id: &str) -> Option<El> {
         .pr(6.0)
         .pt(6.0)
         .radius(10.0);
-    let frame = if opencode_ui::glass::is_active() {
-        opencode_ui::glass::apply(base.mb(6.0).pb(6.0), opencode_ui::glass::GlassTier::Composer)
+    let frame = if lm9_opencode_ui::glass::is_active() {
+        lm9_opencode_ui::glass::apply(base.mb(6.0).pb(6.0), lm9_opencode_ui::glass::GlassTier::Composer)
     } else {
         base.mb(-TUCK)
             .pb(TUCK + 6.0)
@@ -234,7 +234,7 @@ pub(crate) fn tray(s: &App, p: &Pal, session_id: &str) -> Option<El> {
                 .key("session-go-limit-message")
                 .grow(1.0)
                 .shrink()
-                .min_w(WRAP_MIN_W.min((opencode_ui::style::content_w() - 18.0).max(0.0)))
+                .min_w(WRAP_MIN_W.min((lm9_opencode_ui::style::content_w() - 18.0).max(0.0)))
                 .child(text(title.clone()).key("title").font(UI_MED.features("\"tnum\"")).color(p.text).wrap().w_full())
                 .children(detail.as_ref().map(|d| {
                     text(d.clone()).key("body").font(UI.features("\"tnum\"")).color(p.muted).wrap().w_full()

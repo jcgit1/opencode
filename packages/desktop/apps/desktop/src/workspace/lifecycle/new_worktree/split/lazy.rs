@@ -7,8 +7,8 @@ use std::cell::Cell;
 use std::collections::HashMap;
 use std::sync::Arc;
 
-use opencode_kernel::AppOverlays;
-use opencode_kit::servers::ServerKey;
+use lm9_opencode_kernel::AppOverlays;
+use lm9_opencode_kit::servers::ServerKey;
 use rune::{Tracked, Tx, WakeKey, Waker};
 
 use super::actions::sync_overlay_escape;

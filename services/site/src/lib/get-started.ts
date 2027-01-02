@@ -27,31 +27,31 @@ export function getStarted(route: (path: string) => string, consoleHref = route)
   }
   return {
     title: "Get started",
-    lead: "The easiest way to start is to download OpenCode and use the free models. No account needed. For more, bring your own subscription or use OpenCode Go.",
+    lead: "The easiest way to start is to download LM9 OpenCode and use the free models. No account needed. For more, bring your own subscription or use LM9 OpenCode Go.",
     // Phrases in the lead (and its Design mode options) that link.
     phrases: [
-      { text: "download OpenCode", href: links.download },
+      { text: "download LM9 OpenCode", href: links.download },
       { text: "free models", href: links.free },
       { text: "your own subscription", href: links.subs },
       { text: "a subscription you already have", href: links.subs },
-      { text: "OpenCode Go", href: links.go },
+      { text: "LM9 OpenCode Go", href: links.go },
     ],
     links,
     freeModels,
     subscriptions: byos.yours.items,
     plans: [
-      { name: "OpenCode Go", amount: "$10", href: consoleHref("/console/go#console-go-plan-go") },
-      { name: "OpenCode Go Plus", amount: "$40", href: consoleHref("/console/go#console-go-plan-go-plus") },
+      { name: "LM9 OpenCode Go", amount: "$10", href: consoleHref("/console/go#console-go-plan-go") },
+      { name: "LM9 OpenCode Go Plus", amount: "$40", href: consoleHref("/console/go#console-go-plan-go-plus") },
     ],
     steps: [
       { title: "Download", line: "Desktop, terminal or mobile." },
-      { title: "Use free models", line: "OpenCode comes with a set of free models. No account needed." },
+      { title: "Use free models", line: "LM9 OpenCode comes with a set of free models. No account needed." },
       {
         title: "Add more models",
-        line: "Bring your own subscription, or use OpenCode Go's curated models from $10/month.",
+        line: "Bring your own subscription, or use LM9 OpenCode Go's curated models from $10/month.",
       },
     ],
     sentence:
-      "Download OpenCode, start with free models, and bring your own subscription or OpenCode Go when you want more.",
+      "Download LM9 OpenCode, start with free models, and bring your own subscription or LM9 OpenCode Go when you want more.",
   }
 }

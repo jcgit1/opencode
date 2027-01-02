@@ -1,13 +1,13 @@
 #!/usr/bin/env bun
 /**
- * Differential cassette parity runner between `@opencode/ai` (TypeScript) and `blood-ai` (`ai_replay`).
+ * Differential cassette parity runner between `@lm9opencode/ai` (TypeScript) and `blood-ai` (`ai_replay`).
  *
  * Replays every indexed streaming interaction — the 4 core protocols (`OpenAiChat`, `OpenAiResponses`,
  * `Anthropic`, `Google`) plus the 4 non-core streaming protocols (`unsupported:bedrock-converse`,
  * `unsupported:cohere-chat`, `unsupported:google-interactions`, `unsupported:transport-websocket`) —
  * and the 4 structured non-SSE families (`unsupported:embeddings`, `unsupported:decisions`,
- * `unsupported:responses-compact`, `unsupported:extraction`) from `@opencode/http-recorder` v1
- * cassettes through the real `@opencode/ai` SDK using an in-memory stub `fetch` (zero network calls,
+ * `unsupported:responses-compact`, `unsupported:extraction`) from `@lm9opencode/http-recorder` v1
+ * cassettes through the real `@lm9opencode/ai` SDK using an in-memory stub `fetch` (zero network calls,
  * no golden files) and compares against `ai_replay`'s JSONL output.
  *
  * Usage:
@@ -191,7 +191,7 @@ const HOST_PROVIDER: Record<string, string> = {
   "api.mistral.ai": "mistral",
   "api.moonshot.ai": "moonshot",
   "api.openai.com": "openai",
-  "opencode.ai": "opencode",
+  "opencode.ai": "lm9-opencode",
   "openrouter.ai": "openrouter",
   "api.typesafe.ai": "typesafe-ai",
   "api.venice.ai": "venice",

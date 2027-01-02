@@ -1,6 +1,6 @@
 import { expect } from "bun:test"
 import { WebSocket } from "@effect/platform-node-shared/NodeWS"
-import { BrowserTunnelHost, StreamWire } from "@opencode/core/experimental/browser-tunnel/index"
+import { BrowserTunnelHost, StreamWire } from "@lm9opencode/core/experimental/browser-tunnel/index"
 import {
   BROWSER_TUNNEL_CONNECTION_HEADER,
   BROWSER_TUNNEL_GRANT_PATH,
@@ -8,8 +8,8 @@ import {
   BROWSER_TUNNEL_PROTOCOL_HEADER,
   BROWSER_TUNNEL_TICKET_HEADER,
   BROWSER_TUNNEL_TOKEN_PATH,
-} from "@opencode/protocol/groups/experimental/browser-tunnel"
-import { PTY_CONNECT_TOKEN_HEADER, PTY_CONNECT_TOKEN_HEADER_VALUE } from "@opencode/protocol/groups/pty"
+} from "@lm9opencode/protocol/groups/experimental/browser-tunnel"
+import { PTY_CONNECT_TOKEN_HEADER, PTY_CONNECT_TOKEN_HEADER_VALUE } from "@lm9opencode/protocol/groups/pty"
 import { Effect, Schedule } from "effect"
 import { HttpServer } from "effect/http"
 import { once } from "node:events"
@@ -18,7 +18,7 @@ import { tmpdirScoped } from "../../core/test/fixture/tmpdir"
 import { it } from "../../core/test/lib/effect"
 import { ServerProcess } from "../src/process"
 
-const authHeader = `Basic ${btoa("opencode:secret")}`
+const authHeader = `Basic ${btoa("lm9-opencode:secret")}`
 
 // Refusals are HTTP responses. Reading them before any WebSocket exists avoids runtime-specific WS error events.
 const upgradeStatus = (url: URL, headers: Record<string, string>) =>
@@ -66,7 +66,7 @@ const echoServer = Effect.acquireRelease(
 
 const bootServer = () =>
   Effect.gen(function* () {
-    const directory = (yield* tmpdirScoped("opencode-browser-tunnel-")).path
+    const directory = (yield* tmpdirScoped("lm9-opencode-browser-tunnel-")).path
     const server = yield* ServerProcess.start<never, never>({
       hostname: "127.0.0.1",
       port: 0,

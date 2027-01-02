@@ -1,7 +1,7 @@
 import { describe, expect } from "bun:test"
 import { Effect, Exit, Fiber, Scope } from "effect"
 import { TestClock } from "effect/testing"
-import { ClaudeSessions } from "@opencode/core/plugin/provider/claude-agent/claude/sessions"
+import { ClaudeSessions } from "@lm9opencode/core/plugin/provider/claude-agent/claude/sessions"
 import { it } from "../../../../lib/effect"
 import { FakeClaude } from "../lib/fake-claude"
 import { TestSessions } from "../lib/sessions"
@@ -9,7 +9,7 @@ import { TestTools } from "../lib/tools"
 import { Recorder } from "../lib/recorder"
 
 describe("Claude tool steps", () => {
-  it.effect("a bare tool name and its MCP name both reach OpenCode once", () =>
+  it.effect("a bare tool name and its MCP name both reach LM9 OpenCode once", () =>
     Effect.gen(function* () {
       const script = FakeClaude.replay("tools")
       // Claude keeps the model's spelling in the assistant message but resolves it for hooks and MCP.
@@ -147,7 +147,7 @@ describe("Claude tool steps", () => {
     }),
   )
 
-  it.effect("a turn left waiting for tool results stops IDLE_MS after OpenCode stops running the session", () =>
+  it.effect("a turn left waiting for tool results stops IDLE_MS after LM9 OpenCode stops running the session", () =>
     Effect.gen(function* () {
       const cancel = FakeClaude.replay("tools-waiting-cancel")
       const nextUser = cancel.findIndex(
@@ -163,7 +163,7 @@ describe("Claude tool steps", () => {
     }),
   )
 
-  it.effect("a process exit while OpenCode runs tools resumes with their saved results", () =>
+  it.effect("a process exit while LM9 OpenCode runs tools resumes with their saved results", () =>
     Effect.gen(function* () {
       const steps = FakeClaude.replay("tools-cancel")
       const interrupt = steps.findIndex(
@@ -387,11 +387,11 @@ describe("Claude tool steps", () => {
     }),
   )
 
-  it.effect("an unavailable OpenCode server fails closed", () =>
+  it.effect("an unavailable LM9 OpenCode server fails closed", () =>
     Effect.gen(function* () {
       const turn = FakeClaude.expectTurn()
       const init = turn.replies.find((message) => message.type === "system" && message.subtype === "init")
-      init.mcp_servers = [{ name: "opencode", status: "failed" }]
+      init.mcp_servers = [{ name: "lm9-opencode", status: "failed" }]
       const claude = FakeClaude.make([
         FakeClaude.expectStartup(),
         turn,
@@ -400,7 +400,7 @@ describe("Claude tool steps", () => {
       ])
       const test = yield* TestSessions.start(claude)
       const error = yield* TestTools.step(test.model, TestTools.prompt()).pipe(Effect.flip)
-      expect(String(error.cause)).toContain("OpenCode tool server did not connect")
+      expect(String(error.cause)).toContain("LM9 OpenCode tool server did not connect")
       expect(claude.runs).toHaveLength(1)
       yield* test.registry.close()
       claude.check()

@@ -1,9 +1,9 @@
 import { expect, test } from "bun:test"
-import { OpenCode } from "../src/promise/index"
+import { LM9OpenCode } from "../src/promise/index"
 
 test("session.create forwards parentID from the Promise client", async () => {
   let body: unknown
-  const client = OpenCode.make({
+  const client = LM9OpenCode.make({
     baseUrl: "http://localhost:3000",
     fetch: async (_input, init) => {
       body = JSON.parse(String(init?.body))

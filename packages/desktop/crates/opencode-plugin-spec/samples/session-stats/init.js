@@ -2,8 +2,8 @@
 // side panel. Shows a command with a keybind and a slash form, a settings row backed by a store,
 // a host-owned text field, a cached server read, memoized rendering and a 0-based virtual list.
 
-const plugin = require("@opencode/plugin");
-const ui = require("@opencode/ui");
+const plugin = require("@lm9opencode/plugin");
+const ui = require("@lm9opencode/ui");
 const format = require("./format");
 
 /**

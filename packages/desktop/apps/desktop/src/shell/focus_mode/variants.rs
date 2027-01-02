@@ -1,11 +1,11 @@
 //! Single-line rolling `Drum` status pill anchored above the floating Focus Mode composer.
 
-use opencode_ui::drum::Drum;
-use opencode_ui::focus::FocusExt;
-use opencode_ui::glass::{self, GlassTier};
-use opencode_ui::palette::{Elevate as _, Pal};
-use opencode_ui::roll::{EDGE_X, HEADING_STAGGER, SLIDE, WORD_PAD};
-use opencode_ui::style::{COMPOSER_RADIUS, UI, UI_SMALL, activity_ring_sized, composer_fill};
+use lm9_opencode_ui::drum::Drum;
+use lm9_opencode_ui::focus::FocusExt;
+use lm9_opencode_ui::glass::{self, GlassTier};
+use lm9_opencode_ui::palette::{Elevate as _, Pal};
+use lm9_opencode_ui::roll::{EDGE_X, HEADING_STAGGER, SLIDE, WORD_PAD};
+use lm9_opencode_ui::style::{COMPOSER_RADIUS, UI, UI_SMALL, activity_ring_sized, composer_fill};
 use rune::{El, Spring, SpringPair, Transition, Tx, Vec2, el, icon, row, text};
 use rune_theme_opencode::icons as ic;
 use session_view::TimelineHost as _;

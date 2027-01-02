@@ -4,7 +4,7 @@ import { createRoot, createSignal } from "solid-js"
 import { unwrap } from "solid-js/store"
 import { createData, type CreateDataInput } from "../src/solid"
 import {
-  OpenCode,
+  LM9OpenCode,
   type ModelInfo,
   type OpenCodeEvent,
   type Project,
@@ -25,7 +25,7 @@ const session = (viewed: number): SessionInfo => ({
 
 test("uses the configured initial window and retains normal cursor page sizes", async () => {
   const requests: { limit: string | null; cursor: string | null }[] = []
-  const api = OpenCode.make({
+  const api = LM9OpenCode.make({
     baseUrl: "http://opencode.local",
     fetch: async (input, init) => {
       const url = new URL((input instanceof Request ? input : new Request(input, init)).url)
@@ -69,7 +69,7 @@ test("counts every subagent page in a root session's cost", async () => {
     cost: 1,
   })
   const requests: string[] = []
-  const api = OpenCode.make({
+  const api = LM9OpenCode.make({
     baseUrl: "http://opencode.local",
     fetch: async (input, init) => {
       const url = new URL((input instanceof Request ? input : new Request(input, init)).url)
@@ -114,7 +114,7 @@ test("keeps the previous model in a live variant notice until the projected mess
   const previous = { providerID: "provider", id: "model", variant: "high" }
   const model = { providerID: "provider", id: "model" }
   const listeners = new Set<Parameters<CreateDataInput["event"]["listen"]>[0]>()
-  const api = OpenCode.make({
+  const api = LM9OpenCode.make({
     baseUrl: "http://opencode.local",
     fetch: async (input, init) => {
       const request = input instanceof Request ? input : new Request(input, init)
@@ -178,7 +178,7 @@ test("reconciles a stale running tool when execution settles", async () => {
   const listeners = new Set<Parameters<CreateDataInput["event"]["listen"]>[0]>()
   let completed = false
   let requests = 0
-  const api = OpenCode.make({
+  const api = LM9OpenCode.make({
     baseUrl: "http://opencode.local",
     fetch: async () => {
       requests++
@@ -258,7 +258,7 @@ test("omits inline tool-result file payloads from read and live tool results whe
     time: { created: 1, ran: 1 },
     state,
   })
-  const api = OpenCode.make({
+  const api = LM9OpenCode.make({
     baseUrl: "http://opencode.local",
     fetch: async () =>
       Response.json({
@@ -349,7 +349,7 @@ test("reads a function omitToolFileData for each live tool result", async () => 
     time: { created: 1, ran: 1 },
     state: { status: "running", input: {}, metadata: {} },
   })
-  const api = OpenCode.make({
+  const api = LM9OpenCode.make({
     baseUrl: "http://opencode.local",
     fetch: async () =>
       Response.json({
@@ -427,7 +427,7 @@ test("restores dropped tool files from the server once they are shown again", as
     content: [{ type: "tool", id: "call_shot", name: "execute", time: { created: 1, ran: 1 }, state }],
   })
   const requests: string[] = []
-  const api = OpenCode.make({
+  const api = LM9OpenCode.make({
     baseUrl: "http://opencode.local",
     fetch: async (input) => {
       const url = new URL(input instanceof Request ? input.url : String(input))
@@ -514,7 +514,7 @@ test("restoring dropped tool files keeps live progress made while the server rea
     content,
   })
   const read = Promise.withResolvers<Response>()
-  const api = OpenCode.make({
+  const api = LM9OpenCode.make({
     baseUrl: "http://opencode.local",
     fetch: async (input) => {
       const url = new URL(input instanceof Request ? input.url : String(input))
@@ -586,7 +586,7 @@ test("restoring dropped tool files keeps live progress made while the server rea
 
 test("refreshes a loaded session's execution start when it starts running", async () => {
   const listeners = new Set<Parameters<CreateDataInput["event"]["listen"]>[0]>()
-  const api = OpenCode.make({
+  const api = LM9OpenCode.make({
     baseUrl: "http://opencode.local",
     fetch: async (input, init) => {
       const request = input instanceof Request ? input : new Request(input, init)
@@ -633,7 +633,7 @@ test("revalidates after an event overtakes an active session read", async () => 
   const gate = new Promise<void>((resolve) => (release = resolve))
   const listeners = new Set<Parameters<CreateDataInput["event"]["listen"]>[0]>()
   let requests = 0
-  const api = OpenCode.make({
+  const api = LM9OpenCode.make({
     baseUrl: "http://opencode.local",
     fetch: async (input, init) => {
       const request = input instanceof Request ? input : new Request(input, init)
@@ -693,7 +693,7 @@ test("preserves a live session rename across concurrent session and family reads
   const listeners = new Set<Parameters<CreateDataInput["event"]["listen"]>[0]>()
   let requests = 0
   const stale = { ...session(0), title: undefined }
-  const api = OpenCode.make({
+  const api = LM9OpenCode.make({
     baseUrl: "http://opencode.local",
     fetch: async (input, init) => {
       const request = input instanceof Request ? input : new Request(input, init)
@@ -761,7 +761,7 @@ test("updates authoritative cached project metadata from live events", async () 
     sandboxes: [],
   }
   let requests = 0
-  const api = OpenCode.make({
+  const api = LM9OpenCode.make({
     baseUrl: "http://opencode.local",
     fetch: async (input, init) => {
       const request = input instanceof Request ? input : new Request(input, init)
@@ -835,7 +835,7 @@ test("adopts cached directory-project sessions when their repository is resolved
     location: { directory: "/unknown-alias" },
     subpath: "app",
   }
-  const api = OpenCode.make({
+  const api = LM9OpenCode.make({
     baseUrl: "http://opencode.local",
     fetch: async (input, init) => {
       const request = input instanceof Request ? input : new Request(input, init)
@@ -929,7 +929,7 @@ test("adopts cached directory-project sessions when their repository is resolved
 test("refreshes global credential events across every loaded location", async () => {
   const listeners = new Set<Parameters<CreateDataInput["event"]["listen"]>[0]>()
   const requests: URL[] = []
-  const api = OpenCode.make({
+  const api = LM9OpenCode.make({
     baseUrl: "http://opencode.local",
     fetch: async (input, init) => {
       const request = input instanceof Request ? input : new Request(input, init)
@@ -1020,7 +1020,7 @@ for (const resource of ["provider", "model"] as const) {
     const listeners = new Set<Parameters<CreateDataInput["event"]["listen"]>[0]>()
     const requests: URL[] = []
     const current = { name: "Before" }
-    const api = OpenCode.make({
+    const api = LM9OpenCode.make({
       baseUrl: "http://opencode.local",
       fetch: async (input, init) => {
         const request = input instanceof Request ? input : new Request(input, init)
@@ -1095,7 +1095,7 @@ test("ignores catalog updates for unloaded locations while refreshing loaded loc
   const listeners = new Set<Parameters<CreateDataInput["event"]["listen"]>[0]>()
   const requests: Array<[string, string | null]> = []
   const current = { version: "v1" }
-  const api = OpenCode.make({
+  const api = LM9OpenCode.make({
     baseUrl: "http://opencode.local",
     fetch: async (input, init) => {
       const request = input instanceof Request ? input : new Request(input, init)
@@ -1197,7 +1197,7 @@ test("an agent update without a location refreshes the agents of every loaded lo
   const listeners = new Set<Parameters<CreateDataInput["event"]["listen"]>[0]>()
   const requests: string[] = []
   const current = { agent: "build" }
-  const api = OpenCode.make({
+  const api = LM9OpenCode.make({
     baseUrl: "http://opencode.local",
     fetch: async (input, init) => {
       const url = new URL((input instanceof Request ? input : new Request(input, init)).url)
@@ -1259,7 +1259,7 @@ test("revalidates model discovery when an update overtakes an in-flight model li
   const release = Promise.withResolvers<void>()
   const listeners = new Set<Parameters<CreateDataInput["event"]["listen"]>[0]>()
   let requests = 0
-  const api = OpenCode.make({
+  const api = LM9OpenCode.make({
     baseUrl: "http://opencode.local",
     fetch: async (input, init) => {
       const request = input instanceof Request ? input : new Request(input, init)
@@ -1315,7 +1315,7 @@ test("revalidates model discovery when an update overtakes an in-flight model li
 test("refreshes references for the location an update names", async () => {
   const listeners = new Set<Parameters<CreateDataInput["event"]["listen"]>[0]>()
   const requests: URL[] = []
-  const api = OpenCode.make({
+  const api = LM9OpenCode.make({
     baseUrl: "http://opencode.local",
     fetch: async (input, init) => {
       const request = input instanceof Request ? input : new Request(input, init)
@@ -1375,7 +1375,7 @@ test("reloads VCS info when the branch changes", async () => {
   const location = { directory: "/worktree", project: { id: "project", directory: "/worktree", canonical: "/main" } }
   // A location's first read can land before its VCS provider loads, and so has no branches.
   const responses = [{ branch: {} }, { provider: "git", branch: { current: "feature", default: "dev" } }]
-  const api = OpenCode.make({
+  const api = LM9OpenCode.make({
     baseUrl: "http://opencode.local",
     fetch: async () => Response.json({ location, data: responses.shift() }),
   })
@@ -1419,7 +1419,7 @@ test("preserves sibling catalogs through location preload, branch, shell, and we
   const location = { directory: "/project", project: { id: "project", directory: "/project", canonical: "/project" } }
   const requests: string[] = []
   let branch = "main"
-  const api = OpenCode.make({
+  const api = LM9OpenCode.make({
     baseUrl: "http://opencode.local",
     fetch: async (input, init) => {
       const pathname = new URL((input instanceof Request ? input : new Request(input, init)).url).pathname
@@ -1514,7 +1514,7 @@ test("preserves sibling catalogs through location preload, branch, shell, and we
 
 test("reports optimistic sessions as creating until the request settles", async () => {
   const release = Promise.withResolvers<void>()
-  const api = OpenCode.make({
+  const api = LM9OpenCode.make({
     baseUrl: "http://opencode.local",
     fetch: async (input, init) => {
       const request = input instanceof Request ? input : new Request(input, init)
@@ -1545,7 +1545,7 @@ test("reports optimistic sessions as creating until the request settles", async 
 
 test("loads bounded message pages", async () => {
   const requests: URL[] = []
-  const api = OpenCode.make({
+  const api = LM9OpenCode.make({
     baseUrl: "http://opencode.local",
     fetch: async (input, init) => {
       const request = input instanceof Request ? input : new Request(input, init)
@@ -1588,7 +1588,7 @@ test.each(["success", "failure", "cancel", "cancel-retry", "cancel-page", "join-
     const controller = new AbortController()
     const requests: URL[] = []
     const publications: string[][] = []
-    const api = OpenCode.make({
+    const api = LM9OpenCode.make({
       baseUrl: "http://opencode.local",
       fetch: async (input, init) => {
         const url = new URL(input instanceof Request ? input.url : String(input))
@@ -2206,7 +2206,7 @@ function modelInfo(name: string): ModelInfo {
 
 function activityFixture(read: () => Response | Promise<Response>, sessions: SessionInfo[] = []) {
   const listeners = new Set<Parameters<CreateDataInput["event"]["listen"]>[0]>()
-  const api = OpenCode.make({
+  const api = LM9OpenCode.make({
     baseUrl: "http://opencode.local",
     fetch: async (input, init) => {
       const request = input instanceof Request ? input : new Request(input, init)
@@ -2792,7 +2792,7 @@ function transcript(messages: SessionMessageInfo[]) {
     hold?: (request: string) => Promise<void> | undefined
   } = { messages, requests: [] }
   const listeners = new Set<Parameters<CreateDataInput["event"]["listen"]>[0]>()
-  const api = OpenCode.make({
+  const api = LM9OpenCode.make({
     baseUrl: "http://opencode.local",
     fetch: async (input, init) => {
       const url = new URL((input instanceof Request ? input : new Request(input, init)).url)
@@ -2836,7 +2836,7 @@ const wait = until
 
 test("a text or reasoning part already open when its message was read waits for its full text", async () => {
   const listeners = new Set<Parameters<CreateDataInput["event"]["listen"]>[0]>()
-  const api = OpenCode.make({
+  const api = LM9OpenCode.make({
     baseUrl: "http://opencode.local",
     fetch: async () =>
       Response.json({
@@ -2915,7 +2915,7 @@ test("a text or reasoning part already open when its message was read waits for 
 
 test("a start seen before its message was read does not mark the loaded part as streaming", async () => {
   const listeners = new Set<Parameters<CreateDataInput["event"]["listen"]>[0]>()
-  const api = OpenCode.make({
+  const api = LM9OpenCode.make({
     baseUrl: "http://opencode.local",
     fetch: async () =>
       Response.json({
@@ -2991,7 +2991,7 @@ test("a start seen before its message was read does not mark the loaded part as 
 
 test("session.model.selected replaces the stored model without keeping a stale variant", async () => {
   const listeners = new Set<Parameters<CreateDataInput["event"]["listen"]>[0]>()
-  const api = OpenCode.make({
+  const api = LM9OpenCode.make({
     baseUrl: "http://opencode.local",
     fetch: async () =>
       Response.json({

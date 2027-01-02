@@ -1,10 +1,10 @@
 //! Lightweight snapshot of the active session transcript and reusable stream UI primitives.
 
-use opencode_kit::model::{Message, Part, ToolStatus};
-use opencode_ui::focus::FocusExt;
-use opencode_ui::palette::{Elevate as _, Pal};
-use opencode_ui::scroller::{Bar, scroller};
-use opencode_ui::style::{UI_SMALL, activity_ring_sized};
+use lm9_opencode_kit::model::{Message, Part, ToolStatus};
+use lm9_opencode_ui::focus::FocusExt;
+use lm9_opencode_ui::palette::{Elevate as _, Pal};
+use lm9_opencode_ui::scroller::{Bar, scroller};
+use lm9_opencode_ui::style::{UI_SMALL, activity_ring_sized};
 use rune::{El, ScrollFade, Tracked, Tx, col, el, icon, row, text};
 use rune_theme_opencode::icons as ic;
 
@@ -64,7 +64,7 @@ pub(super) fn header_status(s: &App, session_id: &str) -> (bool, String, bool) {
     let run = session_view::run_state::derive(s, session_id);
     let status_label = match run.activity() {
         Some(act) => act.words().to_owned(),
-        None if busy => opencode_i18n::t!("session.timeline.status.working").to_owned(),
+        None if busy => lm9_opencode_i18n::t!("session.timeline.status.working").to_owned(),
         None => "Done".to_owned(),
     };
     (busy, status_label, latest_has_error(s, session_id))
@@ -189,7 +189,7 @@ pub(super) fn scroll_body(
     growth: Option<rune::Spring>,
     follows: bool,
 ) -> El {
-    let assistive = opencode_ui::style::a11y_active();
+    let assistive = lm9_opencode_ui::style::a11y_active();
     let mut viewport = col()
         .w_full()
         .max_h(max_h)
@@ -214,7 +214,7 @@ pub(super) fn scroll_body(
             }
         });
     if !assistive {
-        viewport = viewport.label_static(opencode_i18n::t!("settings.timeline.title"));
+        viewport = viewport.label_static(lm9_opencode_i18n::t!("settings.timeline.title"));
     }
     if let Some(spring) = growth {
         viewport = viewport.animate_layout().motion(spring).animated_changes();
@@ -223,7 +223,7 @@ pub(super) fn scroll_body(
     if follows {
         sc = sc.stick_bottom();
     }
-    if opencode_ui::style::touch_controls() {
+    if lm9_opencode_ui::style::touch_controls() {
         sc = sc.dismiss_keyboard_on_drag();
     }
     sc.build::<App>(p, viewport, content)
@@ -248,7 +248,7 @@ pub(super) fn tool_chip(p: &Pal, tool: &ToolSnap, idx: usize, selected: bool) ->
     };
     let fill = match (selected, matches!(tool.status, ToolStatus::Error)) {
         (false, _) => p.bg_base.alpha(0.0),
-        (true, true) if opencode_ui::glass::is_active() => p.danger_bg,
+        (true, true) if lm9_opencode_ui::glass::is_active() => p.danger_bg,
         (true, _) => p.row_active,
     };
     row()
@@ -274,8 +274,8 @@ pub(super) fn tool_chip(p: &Pal, tool: &ToolSnap, idx: usize, selected: bool) ->
 /// Standard floating surface styling with crisp elevation and outer contrast ring over any webpage.
 pub(super) fn card_surface(p: &Pal, radius: f32) -> El {
     let base = col().corners([radius; 4]).clip_soft(0.0);
-    if opencode_ui::glass::is_active() {
-        opencode_ui::glass::apply(base, opencode_ui::glass::GlassTier::Popover)
+    if lm9_opencode_ui::glass::is_active() {
+        lm9_opencode_ui::glass::apply(base, lm9_opencode_ui::glass::GlassTier::Popover)
     } else {
         base.fill(if p.dark { p.layer1 } else { p.bg_base }).border(1.0, p.border).elevate(p.floating)
     }

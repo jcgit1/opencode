@@ -6,7 +6,7 @@
 //! `step_of_summary`, `tool_open::relative`, and lightweight unloaded pill/button shells (so cached
 //! timeline rows and `pills_region` never drop buttons or memoize empty counts across chunk load).
 //! All `<App as TabPreviewHost>`, `<App as TodosHost>`, and `<App as AgentRowsHost>` coercions,
-//! `opencode-feature-tab-preview` hover/card logic, `opencode-feature-timeline-extras` todo and
+//! `lm9-opencode-feature-tab-preview` hover/card logic, `lm9-opencode-feature-timeline-extras` todo and
 //! agent-row animations/transitions/polls/plan cache, and `tool_open`'s diff-anchor parsing,
 //! snapshot destination resolution, file-actions popup, and side-pane opener sit behind this chunk.
 //! On native desktop and unsplit web builds, [`eager_module`] returns the `Copy` vtable
@@ -29,11 +29,11 @@ use std::sync::Arc;
 #[cfg(any(not(all(target_arch = "wasm32", rune_wasm_split)), feature = "perf-monitor"))]
 use std::sync::OnceLock;
 
-use opencode_feature_timeline_extras::todos::Todo;
-use opencode_kernel::Slot;
+use lm9_opencode_feature_timeline_extras::todos::Todo;
+use lm9_opencode_kernel::Slot;
 #[cfg(all(not(target_arch = "wasm32"), feature = "stories"))]
-use opencode_kit::model::Transcript;
-use opencode_ui::palette::Pal;
+use lm9_opencode_kit::model::Transcript;
+use lm9_opencode_ui::palette::Pal;
 use rune::split::{SplitSlot, slot};
 use rune::{Cx, El, Transition, Tx, Waker, el};
 use session_view::ChangedFile;
@@ -483,7 +483,7 @@ pub(crate) mod extras {
     use std::cell::Cell;
     use std::collections::VecDeque;
 
-    use opencode_kit::servers::ServerKey;
+    use lm9_opencode_kit::servers::ServerKey;
     use rune::Tx;
     use serde_json::Value;
 

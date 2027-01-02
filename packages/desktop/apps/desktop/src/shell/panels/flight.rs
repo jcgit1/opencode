@@ -6,7 +6,7 @@ use std::cell::Cell;
 use std::collections::hash_map::DefaultHasher;
 use std::hash::{Hash, Hasher};
 
-use opencode_kernel::{AppEnv, KernelBuilder, Slot};
+use lm9_opencode_kernel::{AppEnv, KernelBuilder, Slot};
 
 use super::{SIDE, state, width};
 use crate::App;
@@ -74,7 +74,7 @@ pub(crate) fn main_focus_view(
         && !s.settings_open()
         && !side.chat_resize.dragging()
         && !sidebar_dragging
-        && !opencode_ui::style::settled_software()
+        && !lm9_opencode_ui::style::settled_software()
         && !AppEnv::reduced_motion(s);
     let next = if !active {
         rest

@@ -3,40 +3,40 @@ title: "Pi"
 description: "Use modelos do Console e do Go no agente de codificação Pi."
 ---
 
-O [Pi](https://pi.dev) inclui provedores OpenCode para pagamento por uso e Go. Ele escolhe a API certa para cada modelo
-pago ou do Go. Os modelos de chat grátis exigem o OpenCode e retornam HTTP `403` pelo Pi.
+O [Pi](https://pi.dev) inclui provedores LM9 OpenCode para pagamento por uso e Go. Ele escolhe a API certa para cada modelo
+pago ou do Go. Os modelos de chat grátis exigem o LM9 OpenCode e retornam HTTP `403` pelo Pi.
 
 <Callout>
   A [CLI do Console](/console/harnesses#console-cli) configura o Pi com um comando, incluindo as políticas, os servidores
-  MCP, as skills e as instruções do espaço de trabalho. Execute `npx @opencode/console setup pi`. Os passos abaixo configuram tudo manualmente.
+  MCP, as skills e as instruções do espaço de trabalho. Execute `npx @lm9opencode/console setup pi`. Os passos abaixo configuram tudo manualmente.
 </Callout>
 
 | Provedor      | Plano          |
 | ------------- | ------------- |
-| `opencode`    | Pagamento por uso |
-| `opencode-go` | Go            |
+| `lm9-opencode`    | Pagamento por uso |
+| `lm9-opencode-go` | Go            |
 
 ## Configurar
 
-Os dois provedores leem a chave de `OPENCODE_API_KEY`. Crie uma [chave de API pessoal](/console/harnesses#get-an-api-key).
+Os dois provedores leem a chave de `LM9_OPENCODE_API_KEY`. Crie uma [chave de API pessoal](/console/harnesses#get-an-api-key).
 
 ```bash
-export OPENCODE_API_KEY="oc_sk_..."
+export LM9_OPENCODE_API_KEY="oc_sk_..."
 pi --model opencode/claude-sonnet-5-5
 ```
 
 Você também pode executar `/login` no Pi e selecionar o provedor. O Pi guarda a chave em `~/.pi/agent/auth.json`.
 
 ```text
-/login opencode
+/login lm9-opencode
 ```
 
 ## Go
 
-Use o provedor `opencode-go` com uma chave de um espaço de trabalho com assinatura [Go](/console/go).
+Use o provedor `lm9-opencode-go` com uma chave de um espaço de trabalho com assinatura [Go](/console/go).
 
 ```bash
-pi --model opencode-go/kimi-k3
+pi --model lm9-opencode-go/kimi-k3
 ```
 
 ## Modelos
@@ -45,14 +45,14 @@ Selecione um modelo como `<provider>/<model-id>`, usando IDs da tabela do [Conso
 [Go](/console/go#endpoints). Use `--list-models` para ver a lista de modelos disponíveis no Pi.
 
 ```bash
-pi --list-models opencode-go
+pi --list-models lm9-opencode-go
 ```
 
 Defina um padrão em `~/.pi/agent/settings.json` ou pressione `Ctrl+S` no seletor de `/model`.
 
 ```json title="~/.pi/agent/settings.json"
 {
-  "defaultProvider": "opencode-go",
+  "defaultProvider": "lm9-opencode-go",
   "defaultModel": "kimi-k3"
 }
 ```
@@ -66,5 +66,5 @@ pelo navegador.
 
 ```bash
 pi mcp add opencode-console --url https://opencode.ai/console/mcp
-pi mcp login opencode-console
+pi mcp login lm9-opencode-console
 ```

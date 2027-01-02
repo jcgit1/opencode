@@ -46,14 +46,14 @@ export const MODEL_NAME_ALIASES: Record<string, string> = {
   "deepseek-v4-flash-dsv4-flash-final-rnaovd": "deepseek-v4-flash",
   "ll-alpha": "flint-40b",
   hungerg: "step-5",
-  "opencode-go/hungerg": "step-5",
+  "lm9-opencode-go/hungerg": "step-5",
   "opencode/hungerg": "step-5",
-  "opencode-go/crux-alpha": "crux-alpha",
+  "lm9-opencode-go/crux-alpha": "crux-alpha",
   "opencode/crux-alpha": "crux-alpha",
-  "opencode-go/hy4-flash": "hy4-flash",
+  "lm9-opencode-go/hy4-flash": "hy4-flash",
   "opencode/hy4-flash": "hy4-flash",
   "opencode/tinsel-alpha": "tinsel-alpha",
-  "opencode-go/union-alpha": "union-alpha",
+  "lm9-opencode-go/union-alpha": "union-alpha",
   "opencode/union-alpha": "union-alpha",
   "ox-alpha": "glm-5.3-flash",
   "x-preview-f": "glm-5.3-flash",
@@ -61,7 +61,7 @@ export const MODEL_NAME_ALIASES: Record<string, string> = {
   "xiaomi/mimo-v2.5": "mimo-v2.5",
 }
 export const RETIRED_STAT_MODELS = ["big-pickle", ...Object.keys(MODEL_NAME_ALIASES)]
-export const RETIRED_STAT_PROVIDERS = ["opencode"]
+export const RETIRED_STAT_PROVIDERS = ["lm9-opencode"]
 export const HY4_FLASH_SPLIT = {
   at: "2026-12-24T03:00:00Z",
   from: "hy4-flash",

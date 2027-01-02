@@ -8,8 +8,8 @@ mod transition;
 use std::any::Any;
 use std::rc::Rc;
 
-use opencode_ui::palette::Pal;
-use opencode_ui::virtual_key::with_prefixed_key;
+use lm9_opencode_ui::palette::Pal;
+use lm9_opencode_ui::virtual_key::with_prefixed_key;
 use rune::{Cx, El, Tx, el};
 
 use self::frame::{

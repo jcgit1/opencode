@@ -180,7 +180,7 @@ rune_register::register!(crate::stories::STORY_LIST: Story = [
 ]);
 
 /// Side panel New tab with browser address bar, recent pages, launchers, and recently closed
-/// (`opencode#66818`, UP-270).
+/// (`lm9-opencode#66818`, UP-270).
 fn scene_side_new_tab(s: &mut App) {
     reset_side_stage(s);
     s.workspace_panes.browser.host.set_mock_status(EngineStatus::Ready);
@@ -191,12 +191,12 @@ fn scene_side_new_tab(s: &mut App) {
     seed_browser_history(s, visits);
 }
 
-/// Headless verification scene for `opencode#67580`: side panel New tab page with "From this
+/// Headless verification scene for `lm9-opencode#67580`: side panel New tab page with "From this
 /// session" links (4 GitHub PRs showing open/draft/merged/closed status icons & live titles, a
 /// Console artifact link with Console logo, a normalized 0.0.0.0 -> localhost link, and a preview
 /// link) plus deduplicated "Recent" visits below.
 fn scene_browser_new_tab_links(s: &mut App) {
-    use opencode_kit::model::{Assistant, Message, Part};
+    use lm9_opencode_kit::model::{Assistant, Message, Part};
     reset_side_stage(s);
     s.workspace_panes.browser.host.set_mock_status(EngineStatus::Ready);
     #[cfg(not(target_arch = "wasm32"))]

@@ -7,7 +7,7 @@
 // - Collapsible `Advanced` section automatically expands when Settings search targets an entry
 //   inside it, without mutating the stored `advanced` preference.
 
-const ui = require("@opencode/ui");
+const ui = require("@lm9opencode/ui");
 const hostDisplay = require("./host_display");
 
 const settings = {};
@@ -172,11 +172,11 @@ settings.create = function (env, refresh) {
                             minWidth: 160,
                             items: [
                                 { id: "system", title: linksSystem, checked: !prefs.linksInOpenCode },
-                                { id: "opencode", title: linksOpenCode, checked: prefs.linksInOpenCode },
+                                { id: "lm9-opencode", title: linksOpenCode, checked: prefs.linksInOpenCode },
                             ],
                         });
-                        if ((picked === "opencode" || picked === "system") && (picked === "opencode") !== prefs.linksInOpenCode) {
-                            env.updatePreferences({ linksInOpenCode: picked === "opencode" });
+                        if ((picked === "lm9-opencode" || picked === "system") && (picked === "lm9-opencode") !== prefs.linksInOpenCode) {
+                            env.updatePreferences({ linksInOpenCode: picked === "lm9-opencode" });
                         }
                     },
                 }, [

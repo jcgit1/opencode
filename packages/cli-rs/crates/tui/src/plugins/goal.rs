@@ -1,8 +1,8 @@
 //! Session goal status, commands, and progress panel.
 
-use opencode_api::client::Client;
-use opencode_api::generated::{LocationQueryInput, RpcCallInput, RpcCallOutput, SessionCommandInput, V2Event};
-use opencode_plugin::abi::{
+use lm9_opencode_api::client::Client;
+use lm9_opencode_api::generated::{LocationQueryInput, RpcCallInput, RpcCallOutput, SessionCommandInput, V2Event};
+use lm9_opencode_plugin::abi::{
     self, Action, Click, Command, Dialog, Host, Layout, Node, Panel, PanelAction, PanelBind, PanelSize, RequestId,
     Span, Toast, Variant, Wrap,
 };
@@ -12,7 +12,7 @@ use super::fetch::fetch_of;
 
 use crate::prelude::*;
 
-const RPC: &str = "opencode.goal";
+const RPC: &str = "lm9-opencode.goal";
 const CHANGED: &str = "rpc.opencode.goal.changed";
 const PANEL: &str = "goal";
 /// The hidden commands of the status and the panel. Each takes the session as its input.

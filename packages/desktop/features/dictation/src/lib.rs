@@ -4,7 +4,7 @@
 //! while it listens finishes and sends with the words, as the iOS app's Send does; otherwise
 //! nothing is sent.
 //!
-//! It looks like the OpenCode iOS app's composer: while it listens the mic is a quiet stop beside
+//! It looks like the LM9 OpenCode iOS app's composer: while it listens the mic is a quiet stop beside
 //! Send, which shows a spinner while the words come; the words so far rise above the editor, and
 //! "Preparing dictation…" and what went wrong sit in a tooltip or popover anchored above the mic
 //! without changing the composer's height. `hex_client::dictate` runs each dictation on its
@@ -43,7 +43,7 @@ pub use view::{overlay, preview, toolbar};
 use watch::{Backend, WatchGuard};
 
 /// Who Hex says is recording.
-const SOURCE: &str = "OpenCode";
+const SOURCE: &str = "LM9 OpenCode";
 /// Holding the shortcut longer than this is push-to-talk: the recording ends when it comes up.
 pub(crate) const HOLD: f64 = 0.3;
 /// "Preparing dictation…" shows once Hex has taken this long to start, so a quick start shows
@@ -161,7 +161,7 @@ impl DictationTarget<'_> {
 }
 
 /// Host state and callbacks required by Hex voice dictation in the composer.
-pub trait DictationHost: opencode_kernel::AppEnv {
+pub trait DictationHost: lm9_opencode_kernel::AppEnv {
     fn dictation(&self) -> &Dictation;
     fn dictation_mut(&mut self) -> &mut Dictation;
     /// A toolbar click explicitly targets the composer, even from another editor.

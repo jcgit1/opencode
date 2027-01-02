@@ -1,11 +1,11 @@
 export * as UsageLimits from "./usage-limits.js"
 
-import { Model } from "@opencode/schema/model"
-import { Money } from "@opencode/schema/money"
-import { Provider } from "@opencode/schema/provider"
-import { UsageLimits } from "@opencode/schema/usage-limits"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
-import { httpClient } from "@opencode/util/effect/app-node-platform"
+import { Model } from "@lm9opencode/schema/model"
+import { Money } from "@lm9opencode/schema/money"
+import { Provider } from "@lm9opencode/schema/provider"
+import { UsageLimits } from "@lm9opencode/schema/usage-limits"
+import { makeLocationNode } from "@lm9opencode/util/effect/app-node"
+import { httpClient } from "@lm9opencode/util/effect/app-node-platform"
 import { Context, Clock, Duration, Effect, Layer, Result, Schema } from "effect"
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http"
 import { App } from "./app.js"
@@ -26,7 +26,7 @@ export interface Interface {
   readonly get: () => Effect.Effect<Info | undefined, UnavailableError>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/UsageLimits") {}
+export class Service extends Context.Service<Service, Interface>()("@lm9opencode/UsageLimits") {}
 
 export const layer = Layer.effect(
   Service,
@@ -45,11 +45,11 @@ export const layer = Layer.effect(
       const last = announced.get(workspaceID)
       if (last !== undefined && now - last < Duration.toMillis(Duration.minutes(1))) return
       announced.set(workspaceID, now)
-      yield* refreshes.request("opencode")
+      yield* refreshes.request("lm9-opencode")
     })
 
     const get = Effect.fn("UsageLimits.get")(function* () {
-      const connection = yield* integrations.connection.active(Integration.ID.make("opencode"))
+      const connection = yield* integrations.connection.active(Integration.ID.make("lm9-opencode"))
       if (!connection) return undefined
       const resolved = yield* integrations.connection.resolve(connection).pipe(Effect.result)
       if (Result.isFailure(resolved)) {
@@ -69,7 +69,7 @@ export const layer = Layer.effect(
       ).pipe(
         Effect.timeoutOrElse({
           duration: Duration.seconds(15),
-          orElse: () => Effect.fail(new UnavailableError({ message: "OpenCode Console usage limits timed out" })),
+          orElse: () => Effect.fail(new UnavailableError({ message: "LM9 OpenCode Console usage limits timed out" })),
         }),
         Effect.result,
       )
@@ -174,7 +174,7 @@ function readBudgets(http: HttpClient.HttpClient, server: string, credential: Cr
     Effect.mapError((error) =>
       error instanceof ConsoleAccess.SignedOutError
         ? error
-        : new UnavailableError({ message: `OpenCode Console budgets are unavailable: ${error.message}` }),
+        : new UnavailableError({ message: `LM9 OpenCode Console budgets are unavailable: ${error.message}` }),
     ),
   )
 }
@@ -212,7 +212,7 @@ function readGo(
       ),
       Effect.scoped,
       Effect.mapError(
-        (error) => new UnavailableError({ message: `OpenCode Go usage is unavailable: ${error.message}` }),
+        (error) => new UnavailableError({ message: `LM9 OpenCode Go usage is unavailable: ${error.message}` }),
       ),
     )
 }

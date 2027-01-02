@@ -8,8 +8,8 @@
 
 use std::collections::{HashMap, HashSet};
 
-use opencode_kit::model::{Project, SessionInfo};
-use opencode_i18n::t;
+use lm9_opencode_kit::model::{Project, SessionInfo};
+use lm9_opencode_i18n::t;
 use rune::{El, Tx, row};
 use rustc_hash::FxHashSet;
 
@@ -415,7 +415,7 @@ impl HomeHover {
     }
 }
 
-pub(crate) static HOME_HOVER: opencode_kernel::Slot<HomeHover> = opencode_kernel::Slot::new();
+pub(crate) static HOME_HOVER: lm9_opencode_kernel::Slot<HomeHover> = lm9_opencode_kernel::Slot::new();
 
 pub(super) fn on_home_wheel(s: &App, tx: &mut Tx) {
     s.clear_hover_prefetch(tx);

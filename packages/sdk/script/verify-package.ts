@@ -21,7 +21,7 @@ const names = [
   "server",
   "sdk",
 ]
-const temporary = await mkdtemp(join(tmpdir(), "opencode-sdk-package-"))
+const temporary = await mkdtemp(join(tmpdir(), "lm9-opencode-sdk-package-"))
 const archives = new Map<string, string>()
 
 try {
@@ -85,13 +85,13 @@ try {
   const consumer = join(temporary, "consumer")
   await Bun.write(
     join(consumer, "package.json"),
-    JSON.stringify({ name: "opencode-sdk-consumer", private: true, type: "module" }),
+    JSON.stringify({ name: "lm9-opencode-sdk-consumer", private: true, type: "module" }),
   )
   await Promise.all([
     Bun.write(
       join(consumer, "wrangler.jsonc"),
       JSON.stringify({
-        name: "opencode-sdk-packed-consumer",
+        name: "lm9-opencode-sdk-packed-consumer",
         main: "worker.js",
         compatibility_date: "2026-07-15",
         compatibility_flags: ["nodejs_compat"],
@@ -101,9 +101,9 @@ try {
     ),
     Bun.write(
       join(consumer, "worker.js"),
-      `import { bodyDigest } from "@opencode/core/models-dev"
-import { EnvironmentDriver, WorkspaceProvider } from "@opencode/sdk/environment"
-import { OpenCodeWorkerd } from "@opencode/sdk/workerd"
+      `import { bodyDigest } from "@lm9opencode/core/models-dev"
+import { EnvironmentDriver, WorkspaceProvider } from "@lm9opencode/sdk/environment"
+import { OpenCodeWorkerd } from "@lm9opencode/sdk/workerd"
 
 export class OpenCodeDO {
   constructor(state) {
@@ -137,12 +137,12 @@ export class OpenCodeDO {
 
   async fetch() {
     if (typeof WorkspaceProvider.define !== "function" || typeof EnvironmentDriver.memory !== "function") {
-      throw new Error("Packed @opencode/sdk/environment exports missing")
+      throw new Error("Packed @lm9opencode/sdk/environment exports missing")
     }
     if (bodyDigest("packed-workerd") !== "5fc174bf63e8dd108ebb6c53d85e7bbc4525b2f4c1c43280364cdbfd9b37aaf5") {
       throw new Error("Packed workerd SHA-256 mismatch")
     }
-    const opencode = await this.opencode
+    const lm9-opencode = await this.opencode
     const sessions = await Promise.all([1, 2].map(() => opencode.sessions.create({
       location: { directory: "/workspace" },
       metadata: { thread: "packed-thread" },
@@ -163,7 +163,7 @@ export class OpenCodeDO {
   }
 
   async alarm() {
-    const opencode = await this.opencode
+    const lm9-opencode = await this.opencode
     await opencode.alarm()
   }
 }
@@ -205,20 +205,20 @@ try {
     Bun.write(
       join(consumer, "imports.mjs"),
       `const modules = await Promise.all([
-  import("@opencode/sdk"),
-  import("@opencode/sdk/effect"),
-  import("@opencode/sdk/workerd"),
-  import("@opencode/sdk/workerd/effect"),
+  import("@lm9opencode/sdk"),
+  import("@lm9opencode/sdk/effect"),
+  import("@lm9opencode/sdk/workerd"),
+  import("@lm9opencode/sdk/workerd/effect"),
 ])
 
 for (const module of modules) {
-  const api = module.OpenCode ?? module.OpenCodeWorkerd
+  const api = module.LM9 OpenCode ?? module.OpenCodeWorkerd
   if (typeof api?.create !== "function") throw new Error("Packed SDK entrypoint is missing create()")
 }
 
 const envModules = await Promise.all([
-  import("@opencode/sdk/environment"),
-  import("@opencode/sdk/environment/effect"),
+  import("@lm9opencode/sdk/environment"),
+  import("@lm9opencode/sdk/environment/effect"),
 ])
 
 for (const module of envModules) {
@@ -230,7 +230,7 @@ for (const module of envModules) {
     ),
   ])
 
-  const sdk = archives.get("@opencode/sdk")
+  const sdk = archives.get("@lm9opencode/sdk")
   if (!sdk) throw new Error("Packed SDK archive was not created")
   await $`npm install --ignore-scripts --no-audit --no-fund --package-lock=false ${sdk} wrangler@4.110.0`.cwd(consumer)
   const runtimes = (await $`npm ls effect --all --parseable`.cwd(consumer).text()).trim().split("\n")
@@ -268,7 +268,7 @@ for (const module of envModules) {
   ].filter((specifier) => specifier === "bun" || specifier.startsWith("bun:"))
   if (leaked.length > 0) throw new Error(`Packed workerd bundle statically imports Bun builtins: ${leaked.join(", ")}`)
 
-  // Verify @opencode/sdk/environment public declarations never leak @opencode/core/* imports.
+  // Verify @lm9opencode/sdk/environment public declarations never leak @lm9opencode/core/* imports.
   const sdkDist = join(root, "packages", "sdk", "dist")
   const queue = [join(sdkDist, "environment", "index.d.ts")]
   const seenDts = new Set<string>()
@@ -277,8 +277,8 @@ for (const module of envModules) {
     if (!file || seenDts.has(file)) continue
     seenDts.add(file)
     const dts = await Bun.file(file).text()
-    if (dts.includes("@opencode/core")) {
-      throw new Error(`Public @opencode/sdk/environment declaration leaks @opencode/core: ${file}`)
+    if (dts.includes("@lm9opencode/core")) {
+      throw new Error(`Public @lm9opencode/sdk/environment declaration leaks @lm9opencode/core: ${file}`)
     }
     for (const match of dts.matchAll(/(?:from\s+|import\()["'](\.\.?\/[^"']+)["']/g)) {
       const base = join(file, "..", match[1])

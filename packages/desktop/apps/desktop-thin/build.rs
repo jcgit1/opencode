@@ -20,7 +20,7 @@ fn main() {
     if env("CARGO_CFG_TARGET_OS").as_deref() != Some("windows") {
         return;
     }
-    for name in ["OPENCODE_RUNE_BUILD_CHANNEL", "OPENCODE_RUNE_WINDOW_TITLE"] {
+    for name in ["LM9_OPENCODE_RUNE_BUILD_CHANNEL", "LM9_OPENCODE_RUNE_WINDOW_TITLE"] {
         println!("cargo:rerun-if-env-changed={name}");
     }
     // `win_install::resources::embed` reads these on `gnu` targets.
@@ -29,22 +29,22 @@ fn main() {
         println!("cargo:rerun-if-env-changed=CROSS_COMPILE");
     }
     // No console window and no console host, as for the one-file exe (apps/desktop/build.rs).
-    if env("OPENCODE_RUNE_BUILD_CHANNEL").is_some_and(|c| c != "local") || env("PROFILE").as_deref() == Some("release") {
-        println!("cargo:rustc-link-arg-bin=opencode-desktop-thin=/SUBSYSTEM:WINDOWS");
-        println!("cargo:rustc-link-arg-bin=opencode-desktop-thin=/ENTRY:mainCRTStartup");
+    if env("LM9_OPENCODE_RUNE_BUILD_CHANNEL").is_some_and(|c| c != "local") || env("PROFILE").as_deref() == Some("release") {
+        println!("cargo:rustc-link-arg-bin=lm9-opencode-desktop-thin=/SUBSYSTEM:WINDOWS");
+        println!("cargo:rustc-link-arg-bin=lm9-opencode-desktop-thin=/ENTRY:mainCRTStartup");
     }
     // The main thread's stack is the exe's to reserve: 8 MiB, for the layout's recursion (apps/desktop/build.rs).
     if env("CARGO_CFG_TARGET_ENV").as_deref() == Some("msvc") {
-        println!("cargo:rustc-link-arg-bin=opencode-desktop-thin=/STACK:8388608");
-        println!("cargo:rustc-link-arg-bin=opencode-desktop-thin=/Brepro");
+        println!("cargo:rustc-link-arg-bin=lm9-opencode-desktop-thin=/STACK:8388608");
+        println!("cargo:rustc-link-arg-bin=lm9-opencode-desktop-thin=/Brepro");
         // Omit the CodeView (RSDS) PDB record: rustc passes /DEBUG to the MSVC linker even when
         // debuginfo is off, so lld-link embeds a PDB hash that shifts across builds and changes
         // /Brepro's TimeDateStamp.
-        println!("cargo:rustc-link-arg-bin=opencode-desktop-thin=/DEBUG:NONE");
+        println!("cargo:rustc-link-arg-bin=lm9-opencode-desktop-thin=/DEBUG:NONE");
     }
-    let title = env("OPENCODE_RUNE_WINDOW_TITLE").unwrap_or_else(|| win_install::default_name(env("OPENCODE_RUNE_BUILD_CHANNEL").as_deref()).into());
+    let title = env("LM9_OPENCODE_RUNE_WINDOW_TITLE").unwrap_or_else(|| win_install::default_name(env("LM9_OPENCODE_RUNE_BUILD_CHANNEL").as_deref()).into());
     let dir = std::path::PathBuf::from(env("CARGO_MANIFEST_DIR").unwrap_or_default());
-    let icon = dir.join(if env("OPENCODE_RUNE_BUILD_CHANNEL").as_deref() == Some("stable") { "../desktop/assets/icon-prod/icon.ico" } else { "../desktop/assets/icon-dev/icon.ico" });
+    let icon = dir.join(if env("LM9_OPENCODE_RUNE_BUILD_CHANNEL").as_deref() == Some("stable") { "../desktop/assets/icon-prod/icon.ico" } else { "../desktop/assets/icon-dev/icon.ico" });
     let manifest = dir.join("../desktop/assets/windows/app.manifest");
     let resources = win_install::resources::Resources::new(&icon, &manifest, win_install::EXE, THIN_VERSION).names(&title, &title, win_install::PUBLISHER);
     if let Err(e) = win_install::resources::embed(&resources) {

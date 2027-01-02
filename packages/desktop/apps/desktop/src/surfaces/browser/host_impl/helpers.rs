@@ -1,8 +1,8 @@
 //! Non-panel helper functions backing [`super::surface`] (`impl BrowserSurfaceHost for App`).
 
-use opencode_feature_annotations::quote::QuoteHost as _;
-use opencode_kit::model::NoteComment;
-use opencode_kit::servers::ServerKey;
+use lm9_opencode_feature_annotations::quote::QuoteHost as _;
+use lm9_opencode_kit::model::NoteComment;
+use lm9_opencode_kit::servers::ServerKey;
 use rune::{Tracked, Tx};
 
 use crate::panels::SIDE;
@@ -17,7 +17,7 @@ pub(super) fn cell<T>(t: &Tracked<T>) -> CellStamp {
 }
 
 #[inline]
-fn slot_cell<T: 'static>(app: &App, s: &'static opencode_kernel::Slot<T>) -> CellStamp {
+fn slot_cell<T: 'static>(app: &App, s: &'static lm9_opencode_kernel::Slot<T>) -> CellStamp {
     (app.kernel.slots.cell_id(s), app.kernel.slots.version(s))
 }
 
@@ -57,8 +57,8 @@ pub(super) fn tab_session_busy(app: &App, tab_id: u64) -> bool {
             if running.iter().any(|x| descends(x)) {
                 return true;
             }
-            let is_perm = |p: &opencode_kit::model::Pending| {
-                matches!(p, opencode_kit::model::Pending::Permission { .. })
+            let is_perm = |p: &lm9_opencode_kit::model::Pending| {
+                matches!(p, lm9_opencode_kit::model::Pending::Permission { .. })
             };
             pending.iter().any(is_perm) && {
                 let root = crate::session_state::tab_root_of(app, server, sid);
@@ -168,7 +168,7 @@ pub(super) fn vis_host_cells(app: &App) -> VisHostCells {
         store_gen: crate::plugin_host::services::store::generation(),
         console_ver: crate::plugin_host::console::version(),
         updater_rev: crate::updater::revision_untracked(app),
-        locale: opencode_i18n::I18N.locale_untracked(),
+        locale: lm9_opencode_i18n::I18N.locale_untracked(),
         flags,
     }
 }
@@ -203,7 +203,7 @@ pub(super) fn submit_browser_note(
         if App::send_comment(app, key, false, Some(from), tx).is_some() {
             app.quotes_mut().remove(key);
         }
-    } else if !opencode_ui::style::touch_controls() {
+    } else if !lm9_opencode_ui::style::touch_controls() {
         app.composer.focused = true;
         if app.kernel.slots.try_untracked(&SIDE).is_some_and(|s| s.focus.is_focused()) {
             app.kernel.slots.get_mut(&SIDE).focus.blur();

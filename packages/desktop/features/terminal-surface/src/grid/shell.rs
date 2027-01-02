@@ -3,8 +3,8 @@
 
 use std::sync::Arc;
 
-use opencode_ui::palette::Pal;
-use opencode_ui::style::{UI, UI_SMALL};
+use lm9_opencode_ui::palette::Pal;
+use lm9_opencode_ui::style::{UI, UI_SMALL};
 use rune::{Direction, El, ImePurpose, TextStyle, col, el, spacer, text};
 use terminal::{ScrollbarSnapshot, TerminalSnapshot};
 
@@ -176,7 +176,7 @@ pub(super) fn empty_terminal_el(p: &Pal, key: &'static str, loading: bool) -> El
     if loading {
         base.child(notice(
             p,
-            opencode_i18n::t!("plugin.terminal.loading"),
+            lm9_opencode_i18n::t!("plugin.terminal.loading"),
             None,
             None,
         ))
@@ -194,7 +194,7 @@ pub(super) fn failed_terminal_el(p: &Pal, err: &str, retry: El) -> El {
         .fill(p.bg_base)
         .child(notice(
             p,
-            opencode_i18n::t!("plugin.terminal.list.failed"),
+            lm9_opencode_i18n::t!("plugin.terminal.list.failed"),
             Some(err),
             Some(retry),
         ))
@@ -232,7 +232,7 @@ pub(super) fn pane_shell(
     col()
         .key("terminal-pane")
         .role("region")
-        .label_static(opencode_i18n::t!("plugin.terminal.tab.title"))
+        .label_static(lm9_opencode_i18n::t!("plugin.terminal.tab.title"))
         .w_full()
         .h_full()
         .fill(p.bg_base)
@@ -276,18 +276,18 @@ pub(super) fn screen_a11y_shell(target: El, tab: &TerminalTab) -> El {
         .no_focus_ring()
         // A name that holds while a command runs: a shell retitles its window per command, and
         // each change of the focused element's name is said again. The tab shows the shell's.
-        .label(opencode_i18n::t!(
+        .label(lm9_opencode_i18n::t!(
             "rune.a11y.terminal",
             title = if tab.custom_title {
                 tab.title.clone()
             } else {
-                opencode_i18n::t!(
+                lm9_opencode_i18n::t!(
                     "plugin.terminal.title.numbered",
                     number = tab.title_number.max(1)
                 )
             }
         ))
-        .description_static(opencode_i18n::t!("rune.a11y.terminal.leave"))
+        .description_static(lm9_opencode_i18n::t!("rune.a11y.terminal.leave"))
 }
 
 pub(super) fn on_screen_focus_change(host: &mut dyn TerminalSurfaceHost, focused: bool) {
@@ -308,9 +308,9 @@ pub(super) fn finish_canvas_layer(
     mut canvas_layer: El,
 ) -> El {
     if let Some(((x, y), bar)) = quote {
-        let ui_dir = match opencode_i18n::direction() {
-            opencode_i18n::Direction::Ltr => Direction::Ltr,
-            opencode_i18n::Direction::Rtl => Direction::Rtl,
+        let ui_dir = match lm9_opencode_i18n::direction() {
+            lm9_opencode_i18n::Direction::Ltr => Direction::Ltr,
+            lm9_opencode_i18n::Direction::Rtl => Direction::Rtl,
         };
         canvas_layer = canvas_layer.child(
             el().key("terminal-quote")

@@ -1,5 +1,5 @@
-import { Push } from "@opencode/schema/push"
-import { Session } from "@opencode/schema/session"
+import { Push } from "@lm9opencode/schema/push"
+import { Session } from "@lm9opencode/schema/session"
 import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiSchema, OpenApi } from "effect/http-api"
 import { InvalidRequestError, PushDeviceNotFoundError } from "../errors.js"

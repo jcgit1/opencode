@@ -5,10 +5,10 @@ import { tmpdirScoped } from "../../core/test/fixture/tmpdir"
 import { it } from "../../core/test/lib/effect"
 import { serveRoutes } from "./fixture/routes"
 
-const authorization = `Basic ${btoa("opencode:secret")}`
+const authorization = `Basic ${btoa("lm9-opencode:secret")}`
 
 const start = Effect.fnUntraced(function* () {
-  const directory = (yield* tmpdirScoped("opencode-shell-machine-")).path
+  const directory = (yield* tmpdirScoped("lm9-opencode-shell-machine-")).path
   const server = yield* serveRoutes(
     {
       password: "secret",
@@ -40,7 +40,7 @@ const start = Effect.fnUntraced(function* () {
 it.live("runs a command in a plain local cwd", () =>
   Effect.gen(function* () {
     const { call } = yield* start()
-    const cwd = (yield* tmpdirScoped("opencode-shell-cwd-")).path
+    const cwd = (yield* tmpdirScoped("lm9-opencode-shell-cwd-")).path
     const created = yield* call("/api/shell", { command: "echo hi", cwd })
     expect(created.status).toBe(200)
     const id = created.body.data.id

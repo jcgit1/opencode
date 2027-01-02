@@ -123,7 +123,7 @@ impl App {
         if moved.is_empty() {
             return adopted_closed;
         }
-        let project = opencode_kit::model::intern_project(project);
+        let project = lm9_opencode_kit::model::intern_project(project);
         for idx in moved {
             self.sessions[idx].project = project.clone();
         }

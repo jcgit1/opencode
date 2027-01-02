@@ -1,4 +1,4 @@
-//! Read-only, channel-aware Electron OpenCode (`ai.opencode.desktop*`) browser cookie discovery
+//! Read-only, channel-aware Electron LM9 OpenCode (`ai.opencode.desktop*`) browser cookie discovery
 //! and silent per-OS decryption (`Partitions/opencode-browser`).
 //!
 //! Safety invariants:
@@ -27,10 +27,10 @@ use super::database::SnapshotScratch;
 use super::{CookieRead, ImportFailure, PROBE_COOKIE_HOST, PROBE_COOKIE_NAME};
 use crate::protocol::WireCookie;
 
-/// Electron's persistent in-app browser partition folder (`PARTITION = "persist:opencode-browser"`).
-pub const ELECTRON_PARTITION_DIR: &str = "opencode-browser";
+/// Electron's persistent in-app browser partition folder (`PARTITION = "persist:lm9-opencode-browser"`).
+pub const ELECTRON_PARTITION_DIR: &str = "lm9-opencode-browser";
 
-/// Electron OpenCode channel derived from its `userData` folder name.
+/// Electron LM9 OpenCode channel derived from its `userData` folder name.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ElectronChannel {
     Stable,
@@ -48,7 +48,7 @@ impl ElectronChannel {
     }
 }
 
-/// A discovered Electron OpenCode browser partition holding a cookie SQLite database.
+/// A discovered Electron LM9 OpenCode browser partition holding a cookie SQLite database.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ElectronCookieSource {
     pub user_data: PathBuf,
@@ -79,13 +79,13 @@ pub enum SilentElectronRead {
     Failed(ImportFailure),
 }
 
-/// True when `(host, name)` identifies OpenCode's internal startup persistence probe cookie.
+/// True when `(host, name)` identifies LM9 OpenCode's internal startup persistence probe cookie.
 pub(super) fn is_probe_cookie_row(host: &str, name: &str) -> bool {
     host.trim_start_matches('.').eq_ignore_ascii_case(PROBE_COOKIE_HOST)
         && name == PROBE_COOKIE_NAME
 }
 
-/// True when `cookie` is OpenCode's internal startup persistence probe cookie.
+/// True when `cookie` is LM9 OpenCode's internal startup persistence probe cookie.
 pub(super) fn is_probe_cookie(cookie: &WireCookie) -> bool {
     is_probe_cookie_row(&cookie.host, &cookie.name)
 }
@@ -126,25 +126,25 @@ pub fn discover_electron_source(official_dirs: &[PathBuf]) -> Option<ElectronCoo
     None
 }
 
-/// Channel-appropriate macOS login Keychain `(service, account)` pairs for Electron OpenCode.
-/// `<Name> Key` comes first because Electron's Safe Storage item stores `acct = "OpenCode Key"`
-/// (verified via metadata-only `security find-generic-password -s "OpenCode Safe Storage"`).
+/// Channel-appropriate macOS login Keychain `(service, account)` pairs for Electron LM9 OpenCode.
+/// `<Name> Key` comes first because Electron's Safe Storage item stores `acct = "LM9 OpenCode Key"`
+/// (verified via metadata-only `security find-generic-password -s "LM9 OpenCode Safe Storage"`).
 #[cfg(target_os = "macos")]
 pub(super) fn macos_keychain_candidates(channel: ElectronChannel) -> &'static [(&'static str, &'static str)] {
     match channel {
         ElectronChannel::Stable => &[
-            ("OpenCode Safe Storage", "OpenCode Key"),
-            ("OpenCode Safe Storage", "OpenCode"),
+            ("LM9 OpenCode Safe Storage", "LM9 OpenCode Key"),
+            ("LM9 OpenCode Safe Storage", "LM9 OpenCode"),
         ],
         ElectronChannel::Beta => &[
-            ("OpenCode Beta Safe Storage", "OpenCode Beta Key"),
-            ("OpenCode Beta Safe Storage", "OpenCode Beta"),
-            ("OpenCode Beta Safe Storage", "OpenCode"),
+            ("LM9 OpenCode Beta Safe Storage", "LM9 OpenCode Beta Key"),
+            ("LM9 OpenCode Beta Safe Storage", "LM9 OpenCode Beta"),
+            ("LM9 OpenCode Beta Safe Storage", "LM9 OpenCode"),
         ],
         ElectronChannel::Dev => &[
-            ("OpenCode Dev Safe Storage", "OpenCode Dev Key"),
-            ("OpenCode Dev Safe Storage", "OpenCode Dev"),
-            ("OpenCode Dev Safe Storage", "OpenCode"),
+            ("LM9 OpenCode Dev Safe Storage", "LM9 OpenCode Dev Key"),
+            ("LM9 OpenCode Dev Safe Storage", "LM9 OpenCode Dev"),
+            ("LM9 OpenCode Dev Safe Storage", "LM9 OpenCode"),
         ],
     }
 }
@@ -154,48 +154,48 @@ pub(super) fn macos_keychain_candidates(channel: ElectronChannel) -> &'static [(
 pub(super) fn linux_keyring_candidates(channel: ElectronChannel) -> &'static [&'static str] {
     match channel {
         ElectronChannel::Stable => &[
-            "OpenCode Safe Storage",
-            "OpenCode",
-            "opencode",
+            "LM9 OpenCode Safe Storage",
+            "LM9 OpenCode",
+            "lm9-opencode",
             "Chromium Safe Storage",
             "chromium",
         ],
         ElectronChannel::Beta => &[
-            "OpenCode Beta Safe Storage",
-            "OpenCode Beta",
-            "opencode-beta",
+            "LM9 OpenCode Beta Safe Storage",
+            "LM9 OpenCode Beta",
+            "lm9-opencode-beta",
             "Chromium Safe Storage",
             "chromium",
         ],
         ElectronChannel::Dev => &[
-            "OpenCode Dev Safe Storage",
-            "OpenCode Dev",
-            "opencode-dev",
+            "LM9 OpenCode Dev Safe Storage",
+            "LM9 OpenCode Dev",
+            "lm9-opencode-dev",
             "Chromium Safe Storage",
             "chromium",
         ],
     }
 }
 
-/// Channel-appropriate Linux KDE Wallet `(folder, entry)` candidates for Electron OpenCode.
+/// Channel-appropriate Linux KDE Wallet `(folder, entry)` candidates for Electron LM9 OpenCode.
 #[cfg(not(any(windows, target_os = "macos")))]
 pub(super) fn linux_kwallet_candidates(channel: ElectronChannel) -> &'static [(&'static str, &'static str)] {
     match channel {
         ElectronChannel::Stable => &[
-            ("OpenCode Keys", "OpenCode Safe Storage"),
-            ("Chromium Keys", "OpenCode Safe Storage"),
+            ("LM9 OpenCode Keys", "LM9 OpenCode Safe Storage"),
+            ("Chromium Keys", "LM9 OpenCode Safe Storage"),
             ("Chromium Keys", "Chromium Safe Storage"),
         ],
         ElectronChannel::Beta => &[
-            ("OpenCode Beta Keys", "OpenCode Beta Safe Storage"),
-            ("Chromium Keys", "OpenCode Beta Safe Storage"),
-            ("OpenCode Keys", "OpenCode Safe Storage"),
+            ("LM9 OpenCode Beta Keys", "LM9 OpenCode Beta Safe Storage"),
+            ("Chromium Keys", "LM9 OpenCode Beta Safe Storage"),
+            ("LM9 OpenCode Keys", "LM9 OpenCode Safe Storage"),
             ("Chromium Keys", "Chromium Safe Storage"),
         ],
         ElectronChannel::Dev => &[
-            ("OpenCode Dev Keys", "OpenCode Dev Safe Storage"),
-            ("Chromium Keys", "OpenCode Dev Safe Storage"),
-            ("OpenCode Keys", "OpenCode Safe Storage"),
+            ("LM9 OpenCode Dev Keys", "LM9 OpenCode Dev Safe Storage"),
+            ("Chromium Keys", "LM9 OpenCode Dev Safe Storage"),
+            ("LM9 OpenCode Keys", "LM9 OpenCode Safe Storage"),
             ("Chromium Keys", "Chromium Safe Storage"),
         ],
     }

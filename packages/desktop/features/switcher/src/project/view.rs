@@ -1,17 +1,17 @@
 //! The project/worktree/branch switcher dialog view (`new-session/location/dialog.tsx`):
 //! `<Dialog size="large" fit>` on `bg-base` with `--v2-elevation-overlay` and 12 pt corners.
 
-use opencode_i18n::t;
-use opencode_kit::servers::ServerKey;
-use opencode_ui::dialog as dlg;
-use opencode_ui::focus::FocusExt as _;
-use opencode_ui::keycap::{self, Size as KeycapSize, Tone as KeycapTone};
-use opencode_ui::keymap::Bind;
-use opencode_ui::palette::Pal;
-use opencode_ui::popover::ViewportWindow;
-use opencode_ui::scroller::{Bar, scroller};
-use opencode_ui::style::UI;
-use opencode_ui::widgets::DialogSize;
+use lm9_opencode_i18n::t;
+use lm9_opencode_kit::servers::ServerKey;
+use lm9_opencode_ui::dialog as dlg;
+use lm9_opencode_ui::focus::FocusExt as _;
+use lm9_opencode_ui::keycap::{self, Size as KeycapSize, Tone as KeycapTone};
+use lm9_opencode_ui::keymap::Bind;
+use lm9_opencode_ui::palette::Pal;
+use lm9_opencode_ui::popover::ViewportWindow;
+use lm9_opencode_ui::scroller::{Bar, scroller};
+use lm9_opencode_ui::style::UI;
+use lm9_opencode_ui::widgets::DialogSize;
 use rune::{Cx, Direction, El, PointerEvent, Transition, Tx, col, el, icon, row, text};
 use rune_theme_opencode::icons as ic;
 
@@ -113,9 +113,9 @@ fn view_inner(host: &dyn ProjectSwitcherHost, ops: &dyn ProjectSwitcherOps, p: &
     let (placeholder, step_title) = step_meta(&open.mode);
 
     // Every step past the first steps back from the search field's arrow (`dialog.tsx`:
-    // `view().ownsEscape`), the worktree step too (opencode#66090). A dialog opened on one
+    // `view().ownsEscape`), the worktree step too (lm9-opencode#66090). A dialog opened on one
     // project's worktrees alone has no step to go back to (`step().history.length > 0`,
-    // opencode#66096).
+    // lm9-opencode#66096).
     let leading = if !matches!(open.mode, StepMode::Projects) && !open.history.is_empty() {
         ops.wire_back(search_back_shell(p))
     } else {
@@ -141,7 +141,7 @@ fn view_inner(host: &dyn ProjectSwitcherHost, ops: &dyn ProjectSwitcherOps, p: &
     };
     let mut y = if step_title.is_some() { 0.0_f32 } else { 4.0 };
     if let Some(title) = step_title {
-        // The list's heading, not a control or a Tab stop (opencode#66090): it was the step's
+        // The list's heading, not a control or a Tab stop (lm9-opencode#66090): it was the step's
         // back button.
         list = list.role("group").label_static(title).child(dlg::compact_group_heading(p, "project-switcher-title", title));
         y += 32.0;

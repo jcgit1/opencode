@@ -1,4 +1,4 @@
-use opencode_tui_ui::motion::{
+use lm9_opencode_tui_ui::motion::{
     ACTIVITY_FADE, ACTIVITY_MORPH, Activity, ActivityColors, ActivityLine, ActivitySprites, ActivityState, KittyTarget,
     SPINNER_FRAMES, SPINNER_INTERVAL, balanced_opacity, encode_kitty_command, instance_salt, resolve_spinner_ink,
     set_running, steady_image_id, transient_image_id,

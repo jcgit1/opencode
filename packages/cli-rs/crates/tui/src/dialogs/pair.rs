@@ -2,9 +2,9 @@
 
 use std::net::Ipv4Addr;
 
-use opencode_api::generated::{PairingCode, ServerInfo};
-use opencode_tui_ui::dialog::{DialogCx, layout};
-use opencode_tui_ui::keymap::Slash;
+use lm9_opencode_api::generated::{PairingCode, ServerInfo};
+use lm9_opencode_tui_ui::dialog::{DialogCx, layout};
+use lm9_opencode_tui_ui::keymap::Slash;
 
 use crate::prelude::*;
 
@@ -68,23 +68,23 @@ fn is_loopback(hostname: &str) -> bool {
 pub fn pairing(server: &ServerInfo, pairing: &PairingCode) -> Pairing {
     let four_words = is_four_word_code(&pairing.code);
     let link = |base: &url::Url| {
-        opencode_api::js::join_url(base, &format!("/auth/connect/{}", pairing.code))
+        lm9_opencode_api::js::join_url(base, &format!("/auth/connect/{}", pairing.code))
             .map(String::from)
             .unwrap_or_default()
     };
-    let urls: Vec<url::Url> = server.urls.iter().filter_map(|url| opencode_api::js::parse_url(url).ok()).collect();
+    let urls: Vec<url::Url> = server.urls.iter().filter_map(|url| lm9_opencode_api::js::parse_url(url).ok()).collect();
     let localhost = server
         .urls
         .first()
-        .and_then(|url| opencode_api::js::parse_url(url).ok())
-        .and_then(|mut local| opencode_api::js::set_host(&mut local, Some("localhost")).ok().map(|()| local))
+        .and_then(|url| lm9_opencode_api::js::parse_url(url).ok())
+        .and_then(|mut local| lm9_opencode_api::js::set_host(&mut local, Some("localhost")).ok().map(|()| local))
         .map(|local| link(&local));
     let links: Vec<String> = urls.iter().map(link).collect();
     let qr_payload = if four_words {
         let remote: Vec<&String> = server
             .urls
             .iter()
-            .filter(|url| !opencode_api::js::parse_url(url).is_ok_and(|url| is_loopback(url.host_str().unwrap_or(""))))
+            .filter(|url| !lm9_opencode_api::js::parse_url(url).is_ok_and(|url| is_loopback(url.host_str().unwrap_or(""))))
             .collect();
         let qr_urls: Vec<&String> = if remote.is_empty() { server.urls.iter().collect() } else { remote };
         (!qr_urls.is_empty()).then(|| serde_json::json!({ "code": pairing.code, "urls": qr_urls }).to_string())
@@ -107,7 +107,7 @@ fn load(tui: &Tui, loaded: Loaded, shown: Shown) {
     tui.app.spawn(
         async move {
             let (server, code) = futures_util::future::join(client.server_info(), client.server_pair()).await;
-            Ok::<_, opencode_api::error::Error>(pairing(&server?, &code?))
+            Ok::<_, lm9_opencode_api::error::Error>(pairing(&server?, &code?))
         },
         move |_, result| {
             *loaded.borrow_mut() = Some(result.map_err(|error| error.tui_message()));
@@ -173,7 +173,7 @@ fn content(cx: &DialogCx, value: &Pairing) -> View {
     side.add(&links);
     if !value.four_words && value.loopback {
         side.add(
-            &Text::new(app, "Run `opencode service set hostname 0.0.0.0` to access the service remotely.")
+            &Text::new(app, "Run `lm9-opencode service set hostname 0.0.0.0` to access the service remotely.")
                 .fg(theme.text.muted)
                 .wrap(WrapMode::Word),
         );
@@ -186,7 +186,7 @@ fn content(cx: &DialogCx, value: &Pairing) -> View {
         code.width(Length::Percent(100.0)).align_items(Align::Center);
     }
     if let Some(payload) = &value.qr_payload {
-        code.add(&Text::new(app, opencode_tui_ui::qr::render_unicode_compact(payload, 1)).fg(theme.text.base));
+        code.add(&Text::new(app, lm9_opencode_tui_ui::qr::render_unicode_compact(payload, 1)).fg(theme.text.base));
     }
     if value.four_words {
         code.add(&Text::new(app, value.code.clone()).fg(theme.text.base));

@@ -1,8 +1,8 @@
 //! Navigation Tabs mode (side and top tabs with pins, `packages/app/src/shell/navigation/tabs.tsx`,
-//! `opencode#67793`). Side tabs list in sections (`tabs::sections`).
+//! `lm9-opencode#67793`). Side tabs list in sections (`tabs::sections`).
 
-use opencode_i18n::t;
-use opencode_ui::palette::Pal;
+use lm9_opencode_i18n::t;
+use lm9_opencode_ui::palette::Pal;
 use rune::{El, TextStyle, col, row, text};
 
 use crate::tabs::{Tab, pins};

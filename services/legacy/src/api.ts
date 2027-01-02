@@ -19,7 +19,7 @@ export default new Hono<{ Bindings: Env }>()
       const dev = new URL(c.req.url).hostname === "api.dev.opencode.ai"
       return c.json({ error: dev ? "not configured on dev" : "GitHub App not configured" }, 503)
     }
-    const EXPECTED_AUDIENCE = "opencode-github-action"
+    const EXPECTED_AUDIENCE = "lm9-opencode-github-action"
     const GITHUB_ISSUER = "https://token.actions.githubusercontent.com"
     const JWKS_URL = `${GITHUB_ISSUER}/.well-known/jwks`
 
@@ -62,7 +62,7 @@ export default new Hono<{ Bindings: Env }>()
         console.warn(`GitHub App is not installed on ${repository.owner}/${repository.repo}`)
         return c.json(
           {
-            error: `The OpenCode GitHub App is not installed on ${repository.owner}/${repository.repo}. Install it at https://github.com/apps/opencode-agent`,
+            error: `The LM9 OpenCode GitHub App is not installed on ${repository.owner}/${repository.repo}. Install it at https://github.com/apps/opencode-agent`,
           },
           { status: 404 },
         )

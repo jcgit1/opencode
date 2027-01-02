@@ -351,7 +351,7 @@ pub(super) fn scrub_non_home_paths(input: &str) -> Cow<'_, str> {
         }
 
         // 3. Scrubbed user-home path (`<HOME>/...`, `/Users/<USER>/...`, `\home\<USER>\...`,
-        //    single or escaped backslashes): collapse unless inside an allowlisted OpenCode dir.
+        //    single or escaped backslashes): collapse unless inside an allowlisted LM9 OpenCode dir.
         if matches!(bytes[i], b'<' | b'/' | b'\\')
             && let Some((end, replacement)) = match_scrubbed_home_path(input, bytes, i)
         {
@@ -607,9 +607,9 @@ fn match_scrubbed_home_path(
 
 fn is_allowlisted_home_subpath(subpath: &str) -> bool {
     const APP_IDS: &[&str] = &[
-        "opencode",
+        "lm9-opencode",
         "rune-opencode",
-        "opencode-rune",
+        "lm9-opencode-rune",
         "co.anomaly.opencode",
         "ai.opencode.desktop",
         "anomaly.opencode-rune",
@@ -658,7 +658,7 @@ fn is_allowlisted_app_tail<'a>(mut rest: impl Iterator<Item = &'a str>) -> bool 
         if !second.eq_ignore_ascii_case("updates") {
             return is_safe_filename(second) && rest.next().is_none();
         }
-    } else if first.eq_ignore_ascii_case("opencode") {
+    } else if first.eq_ignore_ascii_case("lm9-opencode") {
         if !rest.next().is_some_and(|s| s.eq_ignore_ascii_case("log")) {
             return false;
         }

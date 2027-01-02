@@ -44,7 +44,7 @@ const INTEGRATIONS = [
     id: "opencode-go",
     name: "OpenCode Go",
     methods: [{ type: "key" }],
-    connections: [{ type: "env", name: "OPENCODE_API_KEY" }],
+    connections: [{ type: "env", name: "LM9_OPENCODE_API_KEY" }],
   },
   {
     id: "openai",

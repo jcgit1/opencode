@@ -6,12 +6,12 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard};
 
 use futures_util::StreamExt;
-use opencode_api::client::Client;
-use opencode_api::generated::{
+use lm9_opencode_api::client::Client;
+use lm9_opencode_api::generated::{
     AgentID, ExperimentalMcpAddInput, ExperimentalMcpAddInputConfig, ExperimentalMcpRemoveInput, LocationQueryInput,
     ModelRef, SessionID, SessionInfo, SessionSwitchAgentInput, SessionSwitchModelInput,
 };
-use opencode_util::lock;
+use lm9_opencode_util::lock;
 use serde_json::{Map, Value, json};
 use tokio::sync::{mpsc, watch};
 use tokio_util::sync::CancellationToken;
@@ -629,7 +629,7 @@ fn mcp_config(server: &Value) -> Value {
 
 #[cfg(test)]
 mod tests {
-    use opencode_util::rng::SplitMix64;
+    use lm9_opencode_util::rng::SplitMix64;
     use serde_json::{Value, json};
 
     use super::goal_update;

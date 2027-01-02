@@ -205,7 +205,7 @@ describe("device output formatting", () => {
         "dev_9a8b7c  Client  client        last seen 5m ago    darwin/arm64  (current)",
         "dev_phone   iPhone  client        last seen just now",
         "old_abcdef  Client  older client  last seen 3d ago",
-        "pro         pro     worker        incompatible        worker speaks protocol 2, this server needs 3; update opencode-worker on that device",
+        "pro         pro     worker        incompatible        worker speaks protocol 2, this server needs 3; update lm9-opencode-worker on that device",
       ].join(EOL),
     )
   })
@@ -230,7 +230,7 @@ describe("device output formatting", () => {
   )
 
   test("formats actionable error messages without --replace and using devices flag", () => {
-    expect(formatDeviceError({ _tag: "ForbiddenError", message: "disabled" })).toContain("OPENCODE_FLAGS=devices")
+    expect(formatDeviceError({ _tag: "ForbiddenError", message: "disabled" })).toContain("LM9_OPENCODE_FLAGS=devices")
     expect(formatDeviceError({ _tag: "ForbiddenError", message: "disabled" })).toContain("experimental.devices: true")
     expect(
       formatDeviceError({ _tag: "ForbiddenError", message: "Blocked by configuration policy: pairing is denied" }),
@@ -240,7 +240,7 @@ describe("device output formatting", () => {
     )
     const conflict = formatDeviceError({ _tag: "ConflictError", resource: "gpu", message: "paired" }, "gpu")
     expect(conflict).not.toContain("--replace")
-    expect(conflict).toContain("opencode device remove gpu")
+    expect(conflict).toContain("lm9-opencode device remove gpu")
     expect(formatDeviceError({ _tag: "DeviceNotFoundError", device: "x", message: "missing" }, "x")).toBe(
       'No device "x".',
     )
@@ -432,7 +432,7 @@ describe("device update", () => {
     expect(result.stdout).toEqual([
       "Skipping laptop: offline.",
       "Skipping fresh: unpaired.",
-      "Skipping pro: incompatible, worker speaks protocol 2, this server needs 3; update opencode-worker on that device.",
+      "Skipping pro: incompatible, worker speaks protocol 2, this server needs 3; update lm9-opencode-worker on that device.",
       "gpu has worker 0.2.0 ready and restarts once 2 running commands and 0 port forwards finish.",
     ])
     expect(result.stderr).toEqual(["cpu did not answer"])

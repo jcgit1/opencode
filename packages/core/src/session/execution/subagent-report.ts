@@ -1,6 +1,6 @@
 export * as SubagentReport from "./subagent-report.js"
 
-import { Automation } from "@opencode/schema/automation"
+import { Automation } from "@lm9opencode/schema/automation"
 import { CodeModeAgents } from "../../codemode/agents.js"
 import { Cause, Effect, Option, Ref, Result, Semaphore } from "effect"
 import type { Job } from "../../job.js"

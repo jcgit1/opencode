@@ -7,7 +7,7 @@ set -eu
 TAG=${1:-peek}
 OUT=${2:-captures/sidebar-peek}
 mkdir -p "$OUT"
-cargo build -p opencode-desktop
+cargo build -p lm9-opencode-desktop
 TARGET=$(cargo metadata --format-version 1 --no-deps | python3 -c 'import json,sys; print(json.load(sys.stdin)["target_directory"])')
 BIN="$TARGET/debug/opencode-desktop"
 COMMON="--fixture apps/desktop/assets/fixture.json --scene sidebar-closed --pointer --size 1280x820 --scale 2 --theme dark"

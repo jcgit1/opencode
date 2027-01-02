@@ -15,14 +15,14 @@ Kør den fra TUI'en med et mål:
 /review src/auth.ts
 ```
 
-OpenCode sender `Review src/auth.ts for bugs and missing tests.` som en brugerprompt.
+LM9 OpenCode sender `Review src/auth.ts for bugs and missing tests.` som en brugerprompt.
 
 ## Markdown
 
-Læg globale kommandoer i `~/.config/opencode/commands/` og projektkommandoer i `.opencode/commands/`.
+Læg globale kommandoer i `~/.config/lm9-opencode/commands/` og projektkommandoer i `.opencode/commands/`.
 
 ```text
-~/.config/opencode/commands/review.md
+~/.config/lm9-opencode/commands/review.md
 .opencode/commands/review.md
 ```
 
@@ -49,10 +49,10 @@ Review $ARGUMENTS. Report bugs first.
 
 ## JSON
 
-Definér kommandoer under `commands` i enhver OpenCode JSON- eller JSONC-[konfigurationsfil](/config). Hver kommando kræver en
+Definér kommandoer under `commands` i enhver LM9 OpenCode JSON- eller JSONC-[konfigurationsfil](/config). Hver kommando kræver en
 `template`.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "commands": {
@@ -79,7 +79,7 @@ Markdown-frontmatter og JSON-poster accepterer de samme felter, bortset fra at M
 
 Denne JSON-kommando angiver f.eks. alle aktuelle valgfrie felter:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "commands": {
     "audit": {
@@ -121,11 +121,11 @@ Pladsholderen med det højeste tal bruger sit argument og alt efter det. Manglen
 Compare $1 with $2.
 ```
 
-For `/compare api stable branch` sender OpenCode `Compare api with stable branch.`
+For `/compare api stable branch` sender LM9 OpenCode `Compare api with stable branch.`
 
 ## Fallback
 
-Når en skabelon ikke har `$ARGUMENTS` eller en positionspladsholder, tilføjer OpenCode ikke-tomme argumenter efter en tom linje.
+Når en skabelon ikke har `$ARGUMENTS` eller en positionspladsholder, tilføjer LM9 OpenCode ikke-tomme argumenter efter en tom linje.
 
 ```md title=".opencode/commands/explain.md"
 Explain this code clearly.
@@ -149,7 +149,7 @@ Review this diff:
 !`git diff --stat && git diff`
 ```
 
-OpenCode kører hver blok med den konfigurerede shell på den aktive projektplacering og indsætter blokkens samlede output.
+LM9 OpenCode kører hver blok med den konfigurerede shell på den aktive projektplacering og indsætter blokkens samlede output.
 Pladsholdere for argumenter erstattes først:
 
 ```md title=".opencode/commands/history.md"
@@ -161,7 +161,7 @@ Summarize these commits:
 For `/history 5` modtager shellen `git log --oneline -5`. Læg ikke ubetroede argumenter i shell-blokke.
 
 <Callout type="warning">
-  Shell-blokke kører, når OpenCode evaluerer kommandoen, uden om agentens tilladelsesflow for værktøjer. Brug kun kommandoer fra
+  Shell-blokke kører, når LM9 OpenCode evaluerer kommandoen, uden om agentens tilladelsesflow for værktøjer. Brug kun kommandoer fra
   kilder, du stoler på.
 </Callout>
 
@@ -173,7 +173,7 @@ Gemte skabeloner udvider ikke `@path`; det forbliver almindelig prompttekst.
 Review @README.md.
 ```
 
-Hvis du vil vedhæfte en fil, skal du tilføje den via inputfeltet, når du kalder kommandoen. OpenCode bevarer disse
+Hvis du vil vedhæfte en fil, skal du tilføje den via inputfeltet, når du kalder kommandoen. LM9 OpenCode bevarer disse
 vedhæftninger fra inputfeltet, når den sender den udvidede prompt.
 
 ## Kørsel
@@ -221,7 +221,7 @@ subagent: true
 Audit $ARGUMENTS for bugs and missing tests.
 ```
 
-Den overordnede session forbliver tilgængelig og beholder sin agent og model. Når undersessionen er færdig, sender OpenCode
+Den overordnede session forbliver tilgængelig og beholder sin agent og model. Når undersessionen er færdig, sender LM9 OpenCode
 dens resultat eller fejl tilbage til den overordnede session.
 
 | Værdi | Adfærd |
@@ -245,16 +245,16 @@ Dette eksempel kører i den aktuelle session, fordi `subagent` har forrang.
 Markdown- og JSON-kommandoer deler ét register. Senere kilder erstatter tidligere kommandoer med samme navn.
 
 ```text
-~/.config/opencode/commands/review.md   # Lower priority
+~/.config/lm9-opencode/commands/review.md   # Lower priority
 .opencode/commands/review.md           # Replaces the global command
 ```
 
 Projektkilder har forrang over globale kilder, og nærmere projektkilder har forrang over kilder i overordnede mapper.
-En brugerdefineret definition kan også erstatte en tidligere indbygget kommando. OpenCode genindlæser automatisk
+En brugerdefineret definition kan også erstatte en tidligere indbygget kommando. LM9 OpenCode genindlæser automatisk
 kommandofiler og ændringer i konfigurationen.
 
 ```md title=".opencode/commands/review.md"
 Review only the staged changes: !`git diff --cached`
 ```
 
-Når du gemmer denne fil, opdateres `/review` uden at genstarte OpenCode.
+Når du gemmer denne fil, opdateres `/review` uden at genstarte LM9 OpenCode.

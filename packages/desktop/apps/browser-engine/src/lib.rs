@@ -1,4 +1,4 @@
-//! Standalone `OpenCode Browser Engine` CEF 156 sidecar daemon.
+//! Standalone `LM9 OpenCode Browser Engine` CEF 156 sidecar daemon.
 //!
 //! Listens on a private Unix domain socket (AF_UNIX on Windows too), streams GPU frames (2x
 //! Retina `IOSurface`s over Mach ports on macOS, D3D11 shared textures on Windows), survives UI
@@ -278,7 +278,7 @@ impl Presence {
 }
 
 /// Windows CEF bootstrap entry point (`include/cef_sandbox_win.h::RunWinMain`): invoked by
-/// CEF's `bootstrap.exe` (renamed to `opencode-browser-engine.exe`) for both the browser process
+/// CEF's `bootstrap.exe` (renamed to `lm9-opencode-browser-engine.exe`) for both the browser process
 /// and every sandboxed subprocess (renderer, GPU, utility). Subprocesses MUST execute and return
 /// from `cef::execute_process` immediately without touching files, sockets, pipes, or D3D11.
 #[cfg(windows)]
@@ -500,7 +500,7 @@ fn run_browser_inner(
         main_args_override,
     );
     context::lockdown_global_native_messaging();
-    let menu_storage_dir = _cef.download_roots().profile.join("opencode-ext-menus");
+    let menu_storage_dir = _cef.download_roots().profile.join("lm9-opencode-ext-menus");
     let ext_host = ext_pipe_bundle.map(|(pipe, rx_in, wake)| {
         pipe.mark_adopted_by_cef();
         extensions::ExtensionHost::new(

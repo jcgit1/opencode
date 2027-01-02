@@ -1,15 +1,15 @@
 [package]
-name = "opencode-feature-timeline-extras"
+name = "lm9-opencode-feature-timeline-extras"
 version = "0.0.1"
-description = "Timeline interaction docks (todos, permission, question), live subagent rows, auto-accept, and timeline capture helpers for OpenCode (Rune)"
+description = "Timeline interaction docks (todos, permission, question), live subagent rows, auto-accept, and timeline capture helpers for LM9 OpenCode (Rune)"
 edition = "2024"
 license.workspace = true
 publish = false
 
 [dependencies]
-opencode-i18n = { path = "../../crates/opencode-i18n" }
-opencode-kernel = { path = "../../crates/opencode-kernel" }
-opencode-kit = { path = "../../crates/opencode-kit" }
+lm9-opencode-i18n = { path = "../../crates/lm9-opencode-i18n" }
+lm9-opencode-kernel = { path = "../../crates/lm9-opencode-kernel" }
+lm9-opencode-kit = { path = "../../crates/lm9-opencode-kit" }
 rune.workspace = true
 rune-knobs.workspace = true
 serde_json.workspace = true

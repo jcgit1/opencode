@@ -1,5 +1,5 @@
-import { Devices } from "@opencode/core/device"
-import { Event } from "@opencode/schema/event"
+import { Devices } from "@lm9opencode/core/device"
+import { Event } from "@lm9opencode/schema/event"
 import { Deferred, Effect, Option, Stream } from "effect"
 import { HttpServerResponse } from "effect/http"
 import { HttpApiBuilder } from "effect/http-api"

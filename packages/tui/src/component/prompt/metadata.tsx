@@ -35,7 +35,7 @@ export function PromptMetadataRow(props: {
   const [measured, setMeasured] = createSignal<number>()
   const free = createMemo(() => {
     const current = local.model.current()
-    if (!current || current.providerID !== "opencode") return false
+    if (!current || current.providerID !== "lm9-opencode") return false
     const model = data.location.model
       .list(location.ref ?? data.location.default())
       ?.find((item) => item.providerID === current.providerID && item.id === current.modelID)

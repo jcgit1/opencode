@@ -25,13 +25,13 @@ const INTERACTIVE_METRICS = [
 ]
 
 function desktopTarget(name: string, extraArgs: string[] = []) {
-  return native("opencode-rune", {
+  return native("lm9-opencode-rune", {
     name,
     output: true,
     viewport: { width: 1280, height: 820 },
     args: ["--fixture", busyFixture, "--scene", "session", ...extraArgs],
     env: {
-      OPENCODE_RUNE_HOLD_UPDATER_DORMANT: "1",
+      LM9_OPENCODE_RUNE_HOLD_UPDATER_DORMANT: "1",
       RUNE_PERF_WARN: "0",
     },
   })
@@ -39,9 +39,9 @@ function desktopTarget(name: string, extraArgs: string[] = []) {
 
 export default bench({
   targets: {
-    desktop: desktopTarget("OpenCode (Rune), busy fixture"),
+    desktop: desktopTarget("LM9 OpenCode (Rune), busy fixture"),
     // Sidebar resize requires vertical/side-tab layout (`TabLayout::has_sidebar`).
-    "desktop-side": desktopTarget("OpenCode (Rune), busy fixture (side tabs)", ["--tab-layout", "vertical"]),
+    "desktop-side": desktopTarget("LM9 OpenCode (Rune), busy fixture (side tabs)", ["--tab-layout", "vertical"]),
   },
   setupKey() {
     // Runs before Strobe spawns the native app, while avoiding disk I/O during module import or `strobe plan`.

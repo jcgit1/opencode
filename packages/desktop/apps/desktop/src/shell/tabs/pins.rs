@@ -7,10 +7,10 @@
 
 use std::collections::{HashMap, HashSet};
 
-use opencode_i18n::t;
-use opencode_kernel::Slot;
-use opencode_kit::servers::ServerKey;
-pub use opencode_runtime::pins::{AUTO_COLORS, PinColor, PinGroup, PinItem, PinRef, PinsDoc};
+use lm9_opencode_i18n::t;
+use lm9_opencode_kernel::Slot;
+use lm9_opencode_kit::servers::ServerKey;
+pub use lm9_opencode_runtime::pins::{AUTO_COLORS, PinColor, PinGroup, PinItem, PinRef, PinsDoc};
 use rune::Tx;
 
 use crate::App;
@@ -21,7 +21,7 @@ use crate::tabs::Tab;
 
 pub static PINS: Slot<PinsState> = Slot::new();
 
-const GLOBAL: &str = "opencode.global.dat";
+const GLOBAL: &str = "lm9-opencode.global.dat";
 const KEY: &str = "navigation.pins";
 
 #[derive(Default)]
@@ -66,7 +66,7 @@ pub fn is_current(s: &App, r: &PinRef) -> bool {
 
 /// Zero-allocation equivalent of `r.uid() == uid`.
 ///
-/// `PinRef` lives in `opencode-runtime`, so this stays a free helper rather than an inherent method.
+/// `PinRef` lives in `lm9-opencode-runtime`, so this stays a free helper rather than an inherent method.
 #[inline]
 pub(crate) fn uid_eq(r: &PinRef, uid: &str) -> bool {
     crate::tabs::session_uid_eq(&r.server, &r.session_id, uid)
@@ -185,7 +185,7 @@ pub(crate) fn ref_visible(s: &App, r: &PinRef) -> bool {
 }
 
 /// Pinned items belonging to visible (non-hidden) servers (`visibleItems`,
-/// `packages/app/src/shell/titlebar/pinned-area.tsx:79-86`, `opencode#67520`).
+/// `packages/app/src/shell/titlebar/pinned-area.tsx:79-86`, `lm9-opencode#67520`).
 pub fn visible_items(s: &App) -> Vec<PinItem> {
     let doc = &state(s).doc;
     let mut out = Vec::new();
@@ -247,7 +247,7 @@ pub fn open_pin(s: &mut App, r: &PinRef, tx: &mut Tx) {
     }
 }
 
-/// A middle click on a pinned session (`pinned-area.tsx`'s `close`, opencode#66265): unpins it
+/// A middle click on a pinned session (`pinned-area.tsx`'s `close`, lm9-opencode#66265): unpins it
 /// and closes its tab, if one is open.
 pub fn close(s: &mut App, r: &PinRef, tx: &mut Tx) {
     tx.instant();

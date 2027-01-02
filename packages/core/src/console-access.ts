@@ -9,7 +9,7 @@ export const defaultServer = "https://opencode.ai/console"
 /** Console's 401 when the session behind the access token was revoked or expired. */
 export const Unauthorized = Schema.Struct({ _tag: Schema.Literal("Unauthorized") })
 
-export const signedOutMessage = "Reconnect OpenCode Console to continue"
+export const signedOutMessage = "Reconnect LM9 OpenCode Console to continue"
 
 /** The Console session or refresh token was revoked or expired; only a new device login recovers. */
 export class SignedOutError extends Schema.TaggedError<SignedOutError>()("OpencodeConsole.SignedOut", {}) {

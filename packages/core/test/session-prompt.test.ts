@@ -1,52 +1,52 @@
 import { describe, expect } from "bun:test"
-import type { FileSystem } from "@opencode/core/filesystem"
+import type { FileSystem } from "@lm9opencode/core/filesystem"
 import { DateTime, Effect, Fiber, Layer, Schema, Stream } from "effect"
 import path from "path"
 import { pathToFileURL } from "url"
 import { eq } from "drizzle-orm"
-import { Database } from "@opencode/core/database/database"
-import { Agent } from "@opencode/core/agent"
-import { App } from "@opencode/core/app"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
-import { Bus } from "@opencode/core/bus"
-import { EventTable } from "@opencode/core/event/sql"
-import { Location } from "@opencode/schema/location"
-import { SessionEvent } from "@opencode/core/session/event"
-import { Model } from "@opencode/core/model"
-import { Provider } from "@opencode/core/provider"
-import { Project } from "@opencode/core/project"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Session } from "@opencode/core/session"
-import { SessionMessage } from "@opencode/core/session/message"
-import { SessionProjector } from "@opencode/core/session/projector"
-import { SessionExecution } from "@opencode/core/session/execution"
-import { SessionInbox } from "@opencode/core/session/inbox"
-import { SessionDoorbell } from "@opencode/core/session/doorbell"
-import { SessionInboxTable, SessionMessageTable, SessionTable } from "@opencode/core/session/sql"
-import { SessionStore } from "@opencode/core/session/store"
-import { BlobStore } from "@opencode/core/blob-store"
-import { BlobV2Table } from "@opencode/core/blob-store/sql"
+import { Database } from "@lm9opencode/core/database/database"
+import { Agent } from "@lm9opencode/core/agent"
+import { App } from "@lm9opencode/core/app"
+import { AppNodeBuilder } from "@lm9opencode/core/effect/app-node-builder"
+import { LayerNode } from "@lm9opencode/util/effect/layer-node"
+import { makeGlobalNode } from "@lm9opencode/util/effect/app-node"
+import { Bus } from "@lm9opencode/core/bus"
+import { EventTable } from "@lm9opencode/core/event/sql"
+import { Location } from "@lm9opencode/schema/location"
+import { SessionEvent } from "@lm9opencode/core/session/event"
+import { Model } from "@lm9opencode/core/model"
+import { Provider } from "@lm9opencode/core/provider"
+import { Project } from "@lm9opencode/core/project"
+import { ProjectTable } from "@lm9opencode/core/project/sql"
+import { AbsolutePath } from "@lm9opencode/core/schema"
+import { Session } from "@lm9opencode/core/session"
+import { SessionMessage } from "@lm9opencode/core/session/message"
+import { SessionProjector } from "@lm9opencode/core/session/projector"
+import { SessionExecution } from "@lm9opencode/core/session/execution"
+import { SessionInbox } from "@lm9opencode/core/session/inbox"
+import { SessionDoorbell } from "@lm9opencode/core/session/doorbell"
+import { SessionInboxTable, SessionMessageTable, SessionTable } from "@lm9opencode/core/session/sql"
+import { SessionStore } from "@lm9opencode/core/session/store"
+import { BlobStore } from "@lm9opencode/core/blob-store"
+import { BlobV2Table } from "@lm9opencode/core/blob-store/sql"
 import { refRows } from "./fixture/blob-refs"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
+import { LocationServiceMap } from "@lm9opencode/core/location-service-map"
 import { makeLocationServiceMap } from "./fixture/location-service-map"
-import type { LocationServices } from "@opencode/core/location-services"
-import { Image } from "@opencode/core/image"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHooks } from "@opencode/core/plugin/hooks"
-import { Snapshot } from "@opencode/core/snapshot"
-import { Skill } from "@opencode/core/skill"
+import type { LocationServices } from "@lm9opencode/core/location-services"
+import { Image } from "@lm9opencode/core/image"
+import { Plugin } from "@lm9opencode/core/plugin"
+import { PluginHooks } from "@lm9opencode/core/plugin/hooks"
+import { Snapshot } from "@lm9opencode/core/snapshot"
+import { Skill } from "@lm9opencode/core/skill"
 import { tmpdirScoped } from "./fixture/tmpdir"
 import { testEffect } from "./lib/effect"
-import { Config } from "@opencode/core/config"
-import { Flag } from "@opencode/core/flag"
-import { Document, Info } from "@opencode/schema/config"
-import { ConfigExperimental } from "@opencode/schema/config/experimental"
-import { SessionStored } from "@opencode/core/session/stored"
-import { SessionTransfer } from "@opencode/core/session/transfer"
-import { PromptInput } from "@opencode/schema/prompt-input"
+import { Config } from "@lm9opencode/core/config"
+import { Flag } from "@lm9opencode/core/flag"
+import { Document, Info } from "@lm9opencode/schema/config"
+import { ConfigExperimental } from "@lm9opencode/schema/config/experimental"
+import { SessionStored } from "@lm9opencode/core/session/stored"
+import { SessionTransfer } from "@lm9opencode/core/session/transfer"
+import { PromptInput } from "@lm9opencode/schema/prompt-input"
 
 const executionCalls: Session.ID[] = []
 const interruptCalls: Session.ID[] = []
@@ -511,7 +511,7 @@ describe("Session.prompt", () => {
     Effect.gen(function* () {
       yield* setup
       const session = yield* Session.Service
-      const directory = yield* tmpdirScoped("opencode-session-prompt-")
+      const directory = yield* tmpdirScoped("lm9-opencode-session-prompt-")
       const source = path.join(directory.path, "image.png")
       const bytes = Buffer.from(
         "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
@@ -543,7 +543,7 @@ describe("Session.prompt", () => {
     Effect.gen(function* () {
       yield* setup
       const session = yield* Session.Service
-      const directory = yield* tmpdirScoped("opencode-session-prompt-")
+      const directory = yield* tmpdirScoped("lm9-opencode-session-prompt-")
       const source = path.join(directory.path, "screenshot.png")
       yield* Effect.promise(() => Bun.write(source, Buffer.from(pngBase64, "base64")))
       const bytes = yield* Effect.promise(() => Bun.file(source).arrayBuffer())

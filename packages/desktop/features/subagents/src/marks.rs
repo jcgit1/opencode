@@ -1,5 +1,5 @@
 //! The mark that leads each row of the activity list: subagent rows show their model's provider
-//! logo (`activity-chips.tsx:373-387`, `opencode#68460`) when known, falling back to the
+//! logo (`activity-chips.tsx:373-387`, `lm9-opencode#68460`) when known, falling back to the
 //! subagent kind glyph; background scripts and shells show the glyph of the timeline's icon tiles
 //! (`session_view::activity::tiles`) without its tile, which would crowd a 28 pt row. Running work
 //! stays monochrome; only a subagent that needs you (`p.warning`) or whose latest step failed or
@@ -9,7 +9,7 @@ use std::cell::RefCell;
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::ptr;
 
-use opencode_kit::model::{Message, Transcript};
+use lm9_opencode_kit::model::{Message, Transcript};
 use rune::{Color, El, Icon, Transition, el, icon};
 use serde_json::Value;
 use session_view::activity::tiles::{self, TileKind};
@@ -222,7 +222,7 @@ fn note_failed(
         return false;
     }
     let info = host.session_info(id);
-    let revert = info.and_then(opencode_kit::model::SessionInfo::revert);
+    let revert = info.and_then(lm9_opencode_kit::model::SessionInfo::revert);
     let busy = info.and_then(|i| i.busy.get());
     if !failed(host, revert, busy) {
         return false;
@@ -342,7 +342,7 @@ pub(crate) fn lead(p: &Pal, kind: Kind, dot: Option<Color>) -> El {
 }
 
 /// Leading `16 pt` mark for a subagent row: its model's provider logo (`16 pt`, `p.icon`,
-/// matching `lead` and `activity-chips.tsx:373-387`, `opencode#68460`) when known, falling back to
+/// matching `lead` and `activity-chips.tsx:373-387`, `lm9-opencode#68460`) when known, falling back to
 /// the subagent kind glyph, with an optional corner status dot overlaid above it. Idle context
 /// rows use the muted icon ink.
 pub(crate) fn subagent_lead(p: &Pal, provider_icon: Option<&'static rune::Icon>, dot: Option<Color>, idle: bool) -> El {
@@ -373,7 +373,7 @@ fn is_subagent_failed(host: &dyn SubagentsHost, id: &str) -> bool {
     if !host.running_sessions().contains(id) && info.and_then(|i| i.outcome_str()) == Some("failed") {
         return true;
     }
-    let revert = info.and_then(opencode_kit::model::SessionInfo::revert);
+    let revert = info.and_then(lm9_opencode_kit::model::SessionInfo::revert);
     let busy = info.and_then(|i| i.busy.get());
     host.transcript(id).is_some_and(|t| transcript_failed(t, revert, busy))
 }

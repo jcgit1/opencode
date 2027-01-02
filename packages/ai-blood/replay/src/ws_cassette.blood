@@ -1,4 +1,4 @@
-/// `@opencode/http-recorder` v1 WebSocket cassette loader and SSE replay adapter
+/// `@lm9opencode/http-recorder` v1 WebSocket cassette loader and SSE replay adapter
 /// (`namespace ai_replay`, internal prefix `airws_`).
 ///
 /// Upstream `WebSocketInteractionSchema` records `transport: "websocket"`, an optional
@@ -150,7 +150,7 @@ priv fn airws_parse_interaction(it: std.json.Value) -> WsInteraction fails { std
     WsInteraction { url, events }
 }
 
-/// Extracts all `transport == "websocket"` interactions from an `@opencode/http-recorder`
+/// Extracts all `transport == "websocket"` interactions from an `@lm9opencode/http-recorder`
 /// v1 JSON document in order, preserving event order and ignoring non-websocket interactions.
 pub fn load_ws_cassette(json_text: str) -> Vec<WsInteraction> fails { std.json.Bad, std.Malformed } {
     let AirEnvelope { interactions: items, .. } = air_load_envelope(json_text)?

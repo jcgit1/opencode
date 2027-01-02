@@ -1,5 +1,5 @@
 //! Settings › Appearance, as Desktop has it (`settings/appearance/appearance.tsx`): colour
-//! scheme, theme (`opencode_ui::themes`), the UI, code and terminal fonts, interface zoom and Reduce
+//! scheme, theme (`lm9_opencode_ui::themes`), the UI, code and terminal fonts, interface zoom and Reduce
 //! motion (System / On / Off). The font rows take any family name, as Desktop's do: one of the
 //! faces the app bundles picks it, and any other installed family stands before the default,
 //! which Rune loads from the system by name.
@@ -28,13 +28,13 @@ use std::sync::{Arc, Mutex, PoisonError};
 
 use rune::Tx;
 
-use opencode_feature_settings::{Renderer, Scheme, Settings};
-use opencode_ui::popup::Menu;
-use opencode_ui::themes;
+use lm9_opencode_feature_settings::{Renderer, Scheme, Settings};
+use lm9_opencode_ui::popup::Menu;
+use lm9_opencode_ui::themes;
 
 pub use adapter::{apply_args, poll};
 use host::AppearanceHost;
-pub use opencode_feature_settings::{CODE_FONTS, ReduceMotion, UI_FONTS, families, font_index};
+pub use lm9_opencode_feature_settings::{CODE_FONTS, ReduceMotion, UI_FONTS, families, font_index};
 
 pub(super) fn cli_arg(name: &str) -> Option<String> {
     let args = rune::extra_args();
@@ -94,7 +94,7 @@ impl Motion {
 }
 
 /// The weights the bundled mono faces answer, as Desktop's `@font-face` rules declare them
-/// (`packages/app/src/index.css`, `opencode#64797`): OpenMono Regular answers every weight below
+/// (`packages/app/src/index.css`, `lm9-opencode#64797`): OpenMono Regular answers every weight below
 /// 600 and OpenMono Bold answers 600 and up. Without them inline code, which Desktop sets at the
 /// medium weight 530 (`session-ui/src/components/markdown.css:431-441`), matched the Bold cut.
 /// Commit Mono, which Desktop doesn't bundle, splits its Regular and Bold cuts the same way.
@@ -111,7 +111,7 @@ const MAX_INTERNED_FAMILIES: usize = 32;
 
 /// Returns a `'static` slice for `family` without leaking on every new window: built-in presets
 /// borrow directly from `builtins`, and custom family lists are deduplicated in a bounded cache.
-fn intern_family(family: String, builtins: &[opencode_feature_settings::types::Font]) -> &'static str {
+fn intern_family(family: String, builtins: &[lm9_opencode_feature_settings::types::Font]) -> &'static str {
     static CACHE: Mutex<Vec<&'static str>> = Mutex::new(Vec::new());
     if let Some(found) = builtins.iter().find(|f| f.family == family.as_str()) {
         return found.family;
@@ -137,7 +137,7 @@ struct SettingsSnapshot {
 
 impl SettingsSnapshot {
     fn capture() -> Self {
-        const GLOBAL: &str = "opencode.global.dat";
+        const GLOBAL: &str = "lm9-opencode.global.dat";
         let storage_text = adapter::launch_env().storage_text;
         Self {
             rune: storage_text(GLOBAL, "rune.settings"),
@@ -186,7 +186,7 @@ pub(crate) fn load_cached_settings() -> Settings {
     {
         return entry.settings.clone();
     }
-    let settings = opencode_feature_settings::load();
+    let settings = lm9_opencode_feature_settings::load();
     let after = SettingsSnapshot::capture();
     // Only cache when the storage snapshot remained unchanged across `settings::load()`; if a
     // concurrent writer or one-time migration mutated backing rows mid-parse, drop the cache so
@@ -305,7 +305,7 @@ struct ReadabilityGuard {
 #[cfg(not(target_arch = "wasm32"))]
 impl Drop for ReadabilityGuard {
     fn drop(&mut self) {
-        opencode_ui::readability::set_frame(self.active, self.dilated);
+        lm9_opencode_ui::readability::set_frame(self.active, self.dilated);
     }
 }
 
@@ -314,7 +314,7 @@ fn warm_resolved_theme(theme_id: &str, scheme: Scheme, readable: bool) {
     if may_need_custom_themes(theme_id) {
         custom_themes::warm_initial();
     }
-    opencode_ui::readability::set_frame(readable, false);
+    lm9_opencode_ui::readability::set_frame(readable, false);
     themes::set_active(theme_id);
     match scheme {
         Scheme::Dark => {
@@ -393,8 +393,8 @@ pub(crate) fn spawn_or_warm_launch_theme() {
     }
     {
         let _readability_guard = ReadabilityGuard {
-            active: opencode_ui::readability::active(),
-            dilated: opencode_ui::readability::dilated(),
+            active: lm9_opencode_ui::readability::active(),
+            dilated: lm9_opencode_ui::readability::dilated(),
         };
         warm_resolved_theme(&theme_id, scheme, readable);
     }
@@ -515,7 +515,7 @@ pub(super) fn apply_appearance_host(host: &mut dyn AppearanceHost) {
         custom_themes::ensure_initial_loaded(host);
     }
     themes::set_active(&host.settings().theme);
-    opencode_ui::keymap::overrides::apply(&host.settings().keybinds);
+    lm9_opencode_ui::keymap::overrides::apply(&host.settings().keybinds);
     apply_reduce_motion_host(host);
     fonts::ensure_for_settings(host.settings(), None);
     let terminal_font = host.settings().terminal_font;
@@ -610,7 +610,7 @@ pub(super) fn set_renderer_host(host: &mut dyn AppearanceHost, renderer: Rendere
 pub(super) fn open_theme_menu_host(host: &mut dyn AppearanceHost, tx: &mut Tx) {
     custom_themes::rescan_sync(host, tx);
     let all = themes::all();
-    let menu = Menu::picker(opencode_i18n::t!("settings.general.row.theme.title"), all.iter().map(|t| (t.id.clone(), t.name.clone())), &all[themes::index(&host.settings().theme)].id);
+    let menu = Menu::picker(lm9_opencode_i18n::t!("settings.general.row.theme.title"), all.iter().map(|t| (t.id.clone(), t.name.clone())), &all[themes::index(&host.settings().theme)].id);
     host.open_theme_picker(menu, "theme-select", tx);
 }
 

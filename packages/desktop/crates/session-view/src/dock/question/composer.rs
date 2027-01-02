@@ -1,5 +1,5 @@
 //! Composer-integrated question dock (`session-question-dock-classic.tsx` with `composer=true`,
-//! `question-answer-composer.css`, `opencode#66825`): preset answers in a raised card above,
+//! `question-answer-composer.css`, `lm9-opencode#66825`): preset answers in a raised card above,
 //! and a composer-styled custom answer field with the single Next/Send button 8 pt below.
 
 mod inner;
@@ -25,7 +25,7 @@ const COMPOSER_INPUT: TextStyle = TextStyle::new(13.0, 440.0).lh(20.0);
 const FOOTER_H: f32 = 52.0;
 
 fn answer_label() -> &'static str {
-    opencode_i18n::t!("ui.question.custom.placeholder")
+    lm9_opencode_i18n::t!("ui.question.custom.placeholder")
 }
 
 #[inline(never)]
@@ -309,7 +309,7 @@ fn face_inner(s: &dyn face_ops::FaceOps, p: &Pal, f: &Form, bound: std::rc::Rc<B
     vec![body, footer]
 }
 
-/// Composer question dock keys (`listKeys` + `nav`, `packages/app/src/session/requests/session-question-dock-classic.tsx:346-465,524-530`, `opencode#67989`, `opencode#68047`).
+/// Composer question dock keys (`listKeys` + `nav`, `packages/app/src/session/requests/session-question-dock-classic.tsx:346-465,524-530`, `lm9-opencode#67989`, `lm9-opencode#68047`).
 #[inline]
 pub fn key<S: DockHost>(s: &mut S, ev: &KeyEvent, tx: &mut Tx) -> bool {
     key_ops(s, ev, tx)
@@ -364,7 +364,7 @@ fn key_with_ops(
     if ops::question_step_back_or_advance(s, bound, &f, tab, ev, submit_list_answer_ops, tx) {
         return true;
     }
-    let nav_step = opencode_ui::popover::nav_step_tx(ev, false, tx);
+    let nav_step = lm9_opencode_ui::popover::nav_step_tx(ev, false, tx);
     if s.dock().is_minimized(&f.id)
         || editing_here
         || ev.mods.alt
@@ -585,7 +585,7 @@ fn typed_key_with_ops(s: &mut dyn ops::DockOps, bound: &std::rc::Rc<BoundRequest
     if ops::question_step_back_or_advance(s, bound, &f, tab, ev, advance_next, tx) {
         return true;
     }
-    if opencode_ui::popover::nav_step_tx(ev, false, tx) == Some(-1) {
+    if lm9_opencode_ui::popover::nav_step_tx(ev, false, tx) == Some(-1) {
         let n = row_count(&f.fields[tab]);
         let collapsed = n > 0
             && s.dock()

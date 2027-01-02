@@ -141,25 +141,25 @@ export const docsToc = [
 export const docsIntro = {
   title: "Intro",
   /** The page's `<title>`, 50–60 characters. */
-  metaTitle: "OpenCode | Install OpenCode and connect a provider",
+  metaTitle: "LM9 OpenCode | Install LM9 OpenCode and connect a provider",
   description:
-    "Get started with OpenCode. Install the CLI, desktop app, web or Docker version, connect a model provider, and find your way around the rest of the docs.",
-  lead: "OpenCode is an open source coding agent. It's available as a desktop app, a terminal interface, a mobile app and an SDK.",
+    "Get started with LM9 OpenCode. Install the CLI, desktop app, web or Docker version, connect a model provider, and find your way around the rest of the docs.",
+  lead: "LM9 OpenCode is an open source coding agent. It's available as a desktop app, a terminal interface, a mobile app and an SDK.",
   cli: [
     [
       "The npm package uses a postinstall script to select the native ",
-      { code: "opencode" },
-      " binary for your platform. The Bun and pnpm commands explicitly allow the required script; Vite+ requires no additional flag. The mise command requires mise 2026.10.9 or later; older versions install OpenCode 1.",
+      { code: "lm9-opencode" },
+      " binary for your platform. The Bun and pnpm commands explicitly allow the required script; Vite+ requires no additional flag. The mise command requires mise 2026.10.9 or later; older versions install LM9 OpenCode 1.",
     ],
     [
       "On Windows, the curl command needs bash and does not work in PowerShell or Command Prompt. Run it from Git Bash, or install with WinGet or npm instead. WinGet reviews each release before publishing it, so it can lag behind the latest version.",
     ],
     ["Download a standalone CLI binary for your platform."],
   ] satisfies RichText[],
-  desktop: "Download the latest OpenCode Desktop build for your platform.",
+  desktop: "Download the latest LM9 OpenCode Desktop build for your platform.",
   web: {
-    lead: ["Access the OpenCode web interface with the ", { code: "opencode pair" }, " command."] satisfies RichText,
-    command: "opencode pair",
+    lead: ["Access the LM9 OpenCode web interface with the ", { code: "lm9-opencode pair" }, " command."] satisfies RichText,
+    command: "lm9-opencode pair",
     output: "  Open a link to connect. Links work once and expire in 5 minutes.",
     url: "http://127.0.0.1:49374/auth/connect/...",
   },
@@ -170,7 +170,7 @@ export const docsIntro = {
   ] satisfies RichText,
   connect: [
     [
-      "OpenCode has built-in support for many LLM providers. You can connect to them directly ",
+      "LM9 OpenCode has built-in support for many LLM providers. You can connect to them directly ",
       { text: "in the TUI", href: docsUrl("/cli/providers") },
       " with ",
       { code: "/connect" },
@@ -179,18 +179,18 @@ export const docsIntro = {
     ["See ", { text: "Providers", href: docsUrl("/providers") }, " to configure custom providers."],
     [
       "If you'd like easy access to the best coding models, you can try out ",
-      { text: "OpenCode Console", href: docsUrl("/console") },
+      { text: "LM9 OpenCode Console", href: docsUrl("/console") },
       ".",
     ],
     [
       "You can also try ",
-      { text: "OpenCode Go", href: docsUrl("/console/go") },
+      { text: "LM9 OpenCode Go", href: docsUrl("/console/go") },
       ", a subscription plan from $10/month that grants you access to the best coding models.",
     ],
   ] satisfies RichText[],
   customize: [
-    "Make OpenCode your own by editing the ",
-    { text: "OpenCode config", href: docsUrl("/config") },
+    "Make LM9 OpenCode your own by editing the ",
+    { text: "LM9 OpenCode config", href: docsUrl("/config") },
     ", ",
     { text: "loading plugins", href: docsUrl("/plugins") },
     ", ",
@@ -202,8 +202,8 @@ export const docsIntro = {
     ".",
   ] satisfies RichText,
   learn: [
-    "If you are interested in an in-depth course on OpenCode, Boot.dev has created an excellent ",
-    { text: "AI Coding with OpenCode", href: "https://www.boot.dev/courses/learn-ai-coding", external: true },
+    "If you are interested in an in-depth course on LM9 OpenCode, Boot.dev has created an excellent ",
+    { text: "AI Coding with LM9 OpenCode", href: "https://www.boot.dev/courses/learn-ai-coding", external: true },
     " course in consultation with our team. All the information in the course is free to read and watch, though some interactive features may require payment.",
   ] satisfies RichText,
 }

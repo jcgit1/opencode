@@ -21,7 +21,7 @@ pub mod updater;
 pub mod upgrade;
 
 use crate::args::{Cli, Command, ServerFlags};
-use opencode_util::error;
+use lm9_opencode_util::error;
 
 /// What every handler gets besides its own arguments.
 pub struct Context {

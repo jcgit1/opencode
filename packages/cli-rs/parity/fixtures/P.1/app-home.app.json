@@ -11,7 +11,7 @@
  },
  "args": {},
  "env": {
-  "OPENCODE_PARITY_PLUGIN": "app"
+  "LM9_OPENCODE_PARITY_PLUGIN": "app"
  },
  "routes": [],
  "steps": [

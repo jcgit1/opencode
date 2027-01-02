@@ -1,8 +1,8 @@
 //! Select a skill to insert it into the prompt.
 
-use opencode_api::generated::{SkillID, SkillInfo};
-use opencode_store::{Catalog, Location};
-use opencode_tui_ui::dialog::DIALOG_LIST_INSET;
+use lm9_opencode_api::generated::{SkillID, SkillInfo};
+use lm9_opencode_store::{Catalog, Location};
+use lm9_opencode_tui_ui::dialog::DIALOG_LIST_INSET;
 
 use crate::prelude::*;
 
@@ -112,7 +112,7 @@ fn options(skills: &[SkillInfo]) -> Vec<SelectOption<SkillID>> {
                 .description
                 .as_deref()
                 .map(|text| {
-                    text.split(opencode_api::js::is_whitespace)
+                    text.split(lm9_opencode_api::js::is_whitespace)
                         .filter(|part| !part.is_empty())
                         .collect::<Vec<_>>()
                         .join(" ")

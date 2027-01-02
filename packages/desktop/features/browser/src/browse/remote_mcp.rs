@@ -3,7 +3,7 @@
 //!
 //! - Checks `GET /api/mcp?location[directory]=...` first; skips if the remote server already lists
 //!   a `browse` MCP server (user config wins, no shadowing).
-//! - Reuses `opencode-kit`'s `Server::dial_client_mcp_raw` (auth, `net_trust`, and `404`
+//! - Reuses `lm9-opencode-kit`'s `Server::dial_client_mcp_raw` (auth, `net_trust`, and `404`
 //!   `LocationNotFoundError` vs `Unsupported` classification) and backoff constants.
 //! - Forwards raw MCP JSON-RPC text frames so `initialize`, `tools/*`, `skills/*`,
 //!   `resources/read`, `notifications/*`, and `_meta["ai.opencode/sessionID"]` pass through intact.
@@ -20,8 +20,8 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Condvar, Mutex, PoisonError};
 use std::time::Duration;
 
-use opencode_kit::client::Server;
-use opencode_kit::client_mcp::{
+use lm9_opencode_kit::client::Server;
+use lm9_opencode_kit::client_mcp::{
     RECONNECT_MAX, RECONNECT_MIN, RawDialOutcome, RawWsEvent, RawWsSender, SESSION_ID_META_KEY,
     UNSUPPORTED_RETRY,
 };
@@ -205,7 +205,7 @@ fn run_bridge(shared: Arc<Shared>, bin: PathBuf, server: Server, directory: Stri
                 effect = step_bridge(&mut state, BridgeEvent::RetryDue, &mut delay);
             }
             BridgeEffect::Check => {
-                let res = opencode_kit::async_task::block_on_fast(server.mcp_servers(Some(&directory)));
+                let res = lm9_opencode_kit::async_task::block_on_fast(server.mcp_servers(Some(&directory)));
                 let ev = match res {
                     Ok(list) if list.iter().any(|m| m.name == MCP_NAME) => BridgeEvent::ExistingBrowse,
                     Ok(_) => BridgeEvent::CheckOk,
@@ -259,18 +259,18 @@ impl Drop for ChildGuard {
 fn spawn_browse_mcp(bin: &PathBuf) -> Option<Child> {
     let mut cmd = Command::new(bin);
     cmd.arg("mcp")
-        .env("OPENCODE_BROWSER_RUNTIME", "auto-update")
+        .env("LM9_OPENCODE_BROWSER_RUNTIME", "auto-update")
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::null());
     if let Some(port) = configured_port_env() {
-        cmd.env("OPENCODE_BROWSER_PORT", port.to_string());
+        cmd.env("LM9_OPENCODE_BROWSER_PORT", port.to_string());
     }
     no_window(&mut cmd);
     cmd.spawn().ok()
 }
 
-fn pump_session(shared: &Arc<Shared>, bin: &PathBuf, conn: opencode_kit::client_mcp::RawWsConn) -> bool {
+fn pump_session(shared: &Arc<Shared>, bin: &PathBuf, conn: lm9_opencode_kit::client_mcp::RawWsConn) -> bool {
     let Some(mut child) = spawn_browse_mcp(bin) else {
         conn.sender().close();
         return false;

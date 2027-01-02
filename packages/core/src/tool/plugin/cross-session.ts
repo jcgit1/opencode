@@ -1,10 +1,10 @@
 export * as CrossSessionTools from "./cross-session.js"
 
-import { Message, ToolFailure } from "@opencode/ai/effect"
-import type { Context } from "@opencode/plugin/effect/plugin"
-import type { SessionHooks, SessionRequestMessage } from "@opencode/plugin/effect/session"
-import { AbsolutePath } from "@opencode/schema/schema"
-import { FSUtil } from "@opencode/util/fs-util"
+import { Message, ToolFailure } from "@lm9opencode/ai/effect"
+import type { Context } from "@lm9opencode/plugin/effect/plugin"
+import type { SessionHooks, SessionRequestMessage } from "@lm9opencode/plugin/effect/session"
+import { AbsolutePath } from "@lm9opencode/schema/schema"
+import { FSUtil } from "@lm9opencode/util/fs-util"
 import { Effect, Option, Schema } from "effect"
 import { Agent } from "../../agent.js"
 import { Config } from "../../config.js"
@@ -43,7 +43,7 @@ const PromptInput = Schema.Struct({
 })
 
 export const Plugin = {
-  id: "opencode.tool.cross-session",
+  id: "lm9-opencode.tool.cross-session",
   effect: Effect.fn("CrossSessionTools.Plugin")(function* (ctx: Context) {
     const sessions = yield* Session.Service
     const agents = yield* Agent.Service
@@ -96,7 +96,7 @@ export const Plugin = {
             "Create independent sessions in existing directories only when explicitly requested by the user. Use the built-in subagent tool for ordinary delegation; subagents return results through their normal final response, not session prompting tools.",
           input: CreateInput,
           output: Schema.Struct({ sessionID: Session.ID, directory: AbsolutePath }),
-          options: { namespace: "opencode.session", codemode: { pinned: true } },
+          options: { namespace: "lm9-opencode.session", codemode: { pinned: true } },
           execute: (input, context) =>
             Effect.gen(function* () {
               const from = yield* caller(context.sessionID)
@@ -163,7 +163,7 @@ export const Plugin = {
             "Send a user-requested instruction to another independent session, immediately or queued. Use only when the user asks for cross-session communication or it is necessary within an explicitly requested cross-session workflow.",
           input: PromptInput,
           output: Schema.Struct({ delivered: Schema.Boolean }),
-          options: { namespace: "opencode.session", codemode: true },
+          options: { namespace: "lm9-opencode.session", codemode: true },
           execute: (input, context) =>
             Effect.gen(function* () {
               const from = yield* caller(context.sessionID)

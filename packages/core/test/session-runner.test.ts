@@ -12,57 +12,57 @@ import {
   ToolFailure,
   type UserMessage,
   TextPart,
-} from "@opencode/ai/effect"
-import { ChatCompletions, Messages } from "@opencode/ai/apis"
-import { openai } from "@opencode/ai/providers/openai"
-import { anthropic } from "@opencode/ai/providers/anthropic"
+} from "@lm9opencode/ai/effect"
+import { ChatCompletions, Messages } from "@lm9opencode/ai/apis"
+import { openai } from "@lm9opencode/ai/providers/openai"
+import { anthropic } from "@lm9opencode/ai/providers/anthropic"
 import { TestLLM, compileRequest } from "../../ai/test/lib/testing"
-import type { SessionHooks } from "@opencode/plugin/effect/session"
-import { Database } from "@opencode/core/database/database"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LayerNodePlatform } from "@opencode/core/effect/app-node-platform"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Bus } from "@opencode/core/bus"
-import { Event } from "@opencode/schema/event"
-import { App } from "@opencode/core/app"
-import { Permission } from "@opencode/core/permission"
-import { EventTable } from "@opencode/core/event/sql"
-import { Project } from "@opencode/core/project"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { Form } from "@opencode/core/form"
-import { Job } from "@opencode/core/job"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Session } from "@opencode/core/session"
-import { Snapshot } from "@opencode/core/snapshot"
-import { StepFailedError } from "@opencode/core/session/error"
-import { SessionEvent } from "@opencode/core/session/event"
-import { SessionCompaction } from "@opencode/core/session/compaction"
-import { SessionInbox } from "@opencode/core/session/inbox"
-import { SessionMessage } from "@opencode/core/session/message"
-import { SessionModelTransport } from "@opencode/core/session/model-transport"
-import { Money } from "@opencode/schema/money"
-import { SessionProjector } from "@opencode/core/session/projector"
-import { SessionExecution } from "@opencode/core/session/execution"
-import { SessionRunCoordinator } from "@opencode/core/session/run-coordinator"
-import { SessionRunner } from "@opencode/core/session/runner/index"
-import { SessionRunnerLLM } from "@opencode/core/session/runner/llm"
-import { SessionRunnerModel } from "@opencode/core/session/runner/model"
-import { SessionUsage } from "@opencode/core/session/usage"
-import { PluginSupervisor } from "@opencode/core/plugin/supervisor"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHooks } from "@opencode/core/plugin/hooks"
-import { PluginPromise } from "@opencode/core/plugin/promise"
-import { OptimizePlugin } from "@opencode/core/plugin/optimize"
-import { IdentityPlugin } from "@opencode/core/plugin/identity"
-import { QuestionTool } from "@opencode/core/tool/plugin/question"
-import { Agent } from "@opencode/core/agent"
-import { Config } from "@opencode/core/config"
-import { Document, Info } from "@opencode/schema/config"
-import { ConfigCompaction } from "@opencode/schema/config/compaction"
-import { ConfigExperimental } from "@opencode/schema/config/experimental"
-import { Tool } from "@opencode/core/tool"
-import type { Info as ToolInfo } from "@opencode/schema/tool"
+import type { SessionHooks } from "@lm9opencode/plugin/effect/session"
+import { Database } from "@lm9opencode/core/database/database"
+import { makeLocationNode } from "@lm9opencode/util/effect/app-node"
+import { AppNodeBuilder } from "@lm9opencode/core/effect/app-node-builder"
+import { LayerNodePlatform } from "@lm9opencode/core/effect/app-node-platform"
+import { LayerNode } from "@lm9opencode/util/effect/layer-node"
+import { Bus } from "@lm9opencode/core/bus"
+import { Event } from "@lm9opencode/schema/event"
+import { App } from "@lm9opencode/core/app"
+import { Permission } from "@lm9opencode/core/permission"
+import { EventTable } from "@lm9opencode/core/event/sql"
+import { Project } from "@lm9opencode/core/project"
+import { ProjectTable } from "@lm9opencode/core/project/sql"
+import { Form } from "@lm9opencode/core/form"
+import { Job } from "@lm9opencode/core/job"
+import { AbsolutePath } from "@lm9opencode/core/schema"
+import { Session } from "@lm9opencode/core/session"
+import { Snapshot } from "@lm9opencode/core/snapshot"
+import { StepFailedError } from "@lm9opencode/core/session/error"
+import { SessionEvent } from "@lm9opencode/core/session/event"
+import { SessionCompaction } from "@lm9opencode/core/session/compaction"
+import { SessionInbox } from "@lm9opencode/core/session/inbox"
+import { SessionMessage } from "@lm9opencode/core/session/message"
+import { SessionModelTransport } from "@lm9opencode/core/session/model-transport"
+import { Money } from "@lm9opencode/schema/money"
+import { SessionProjector } from "@lm9opencode/core/session/projector"
+import { SessionExecution } from "@lm9opencode/core/session/execution"
+import { SessionRunCoordinator } from "@lm9opencode/core/session/run-coordinator"
+import { SessionRunner } from "@lm9opencode/core/session/runner/index"
+import { SessionRunnerLLM } from "@lm9opencode/core/session/runner/llm"
+import { SessionRunnerModel } from "@lm9opencode/core/session/runner/model"
+import { SessionUsage } from "@lm9opencode/core/session/usage"
+import { PluginSupervisor } from "@lm9opencode/core/plugin/supervisor"
+import { Plugin } from "@lm9opencode/core/plugin"
+import { PluginHooks } from "@lm9opencode/core/plugin/hooks"
+import { PluginPromise } from "@lm9opencode/core/plugin/promise"
+import { OptimizePlugin } from "@lm9opencode/core/plugin/optimize"
+import { IdentityPlugin } from "@lm9opencode/core/plugin/identity"
+import { QuestionTool } from "@lm9opencode/core/tool/plugin/question"
+import { Agent } from "@lm9opencode/core/agent"
+import { Config } from "@lm9opencode/core/config"
+import { Document, Info } from "@lm9opencode/schema/config"
+import { ConfigCompaction } from "@lm9opencode/schema/config/compaction"
+import { ConfigExperimental } from "@lm9opencode/schema/config/experimental"
+import { Tool } from "@lm9opencode/core/tool"
+import type { Info as ToolInfo } from "@lm9opencode/schema/tool"
 import {
   InstructionStateTable,
   SessionInboxTable,
@@ -70,20 +70,20 @@ import {
   SessionPartTable,
   SessionTable,
   ToolStateTable,
-} from "@opencode/core/session/sql"
-import { InstructionEntry } from "@opencode/core/session/instruction-entry"
-import { SessionStore } from "@opencode/core/session/store"
-import { Instructions } from "@opencode/core/instructions/index"
-import { InstructionBuiltIns } from "@opencode/core/instructions/builtins"
-import { InstructionDiscovery } from "@opencode/core/instruction-discovery"
-import { SkillInstructions } from "@opencode/core/skill/instructions"
-import { ReferenceInstructions } from "@opencode/core/reference/instructions"
-import { McpInstructions } from "@opencode/core/mcp/instructions"
-import { SessionSystemPrompt } from "@opencode/core/session/system-prompt"
-import { ID, Model } from "@opencode/core/model"
-import { Credential } from "@opencode/schema/credential"
-import { Location } from "@opencode/core/location"
-import { Provider } from "@opencode/core/provider"
+} from "@lm9opencode/core/session/sql"
+import { InstructionEntry } from "@lm9opencode/core/session/instruction-entry"
+import { SessionStore } from "@lm9opencode/core/session/store"
+import { Instructions } from "@lm9opencode/core/instructions/index"
+import { InstructionBuiltIns } from "@lm9opencode/core/instructions/builtins"
+import { InstructionDiscovery } from "@lm9opencode/core/instruction-discovery"
+import { SkillInstructions } from "@lm9opencode/core/skill/instructions"
+import { ReferenceInstructions } from "@lm9opencode/core/reference/instructions"
+import { McpInstructions } from "@lm9opencode/core/mcp/instructions"
+import { SessionSystemPrompt } from "@lm9opencode/core/session/system-prompt"
+import { ID, Model } from "@lm9opencode/core/model"
+import { Credential } from "@lm9opencode/schema/credential"
+import { Location } from "@lm9opencode/core/location"
+import { Provider } from "@lm9opencode/core/provider"
 import {
   Cause,
   Context,
@@ -106,13 +106,13 @@ import { TestDatabase } from "./lib/database"
 import { testEffect } from "./lib/effect"
 import { promptLocationNode } from "./fixture/prompt-location"
 import { httpFailure } from "./fixture/provider-failure"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
+import { LocationServiceMap } from "@lm9opencode/core/location-service-map"
 import { Expected } from "./lib/session-message"
 import { permissionLayer } from "./lib/permission"
 import { agentHost, modelHost, host, noProviders } from "./plugin/host"
-import { CodeModeAgents } from "@opencode/core/codemode/agents"
-import { CodeModeCatalog } from "@opencode/core/codemode/catalog"
-import { CodeModeInstructions } from "@opencode/core/codemode/instructions"
+import { CodeModeAgents } from "@lm9opencode/core/codemode/agents"
+import { CodeModeCatalog } from "@lm9opencode/core/codemode/catalog"
+import { CodeModeInstructions } from "@lm9opencode/core/codemode/instructions"
 import { languageModel } from "../../ai/test/lib/model"
 
 const emptyCodeMode = `${CodeModeInstructions.render(CodeModeCatalog.build({ tools: [] }))}\n\n`
@@ -6220,7 +6220,7 @@ describe("SessionRunnerLLM", () => {
       "User-Agent": App.useragent(App.make()),
       "x-opencode-project": Project.ID.global,
       "x-opencode-session": sessionID,
-      "x-opencode-client": "opencode",
+      "x-opencode-client": "lm9-opencode",
     })
   })
 
@@ -7587,7 +7587,7 @@ describe("SessionRunnerLLM", () => {
           .filter((span) => span.name === "SessionStep.attempt")
           .map((span) => ({
             error: span.attributes.get("error.type"),
-            attempt: span.attributes.get("opencode.retry.attempt"),
+            attempt: span.attributes.get("lm9-opencode.retry.attempt"),
           })),
       ).toEqual([
         { error: "Transport", attempt: undefined },
@@ -8233,7 +8233,7 @@ describe("SessionRunnerLLM", () => {
     expect(yield* recordedEventTypes(sessionID)).not.toContain("session.retry.scheduled.1")
   })
 
-  scenario("records OpenCode Console's Go usage limit 429 as a typed step failure without retrying", function* (s) {
+  scenario("records LM9 OpenCode Console's Go usage limit 429 as a typed step failure without retrying", function* (s) {
     // The exact refusal Console sends a Go subscriber at a limit.
     const body = JSON.stringify({
       type: "error",
@@ -8260,7 +8260,7 @@ describe("SessionRunnerLLM", () => {
           error: {
             type: "provider.go-limit",
             message:
-              "OpenCode Go 5 hour usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in OpenCode Console to keep going.",
+              "LM9 OpenCode Go 5 hour usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in LM9 OpenCode Console to keep going.",
             status: 429,
             response: { body },
             retryAfterMs: 3_600_000,

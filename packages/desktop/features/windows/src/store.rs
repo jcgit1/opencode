@@ -6,13 +6,13 @@
 
 #![forbid(unsafe_code)]
 
-use opencode_kit::json::lenient::StrictIgnored;
+use lm9_opencode_kit::json::lenient::StrictIgnored;
 use serde_json::Value;
 
 use super::host;
 
 #[cfg(not(target_arch = "wasm32"))]
-pub use opencode_storage::WindowFrame as Frame;
+pub use lm9_opencode_storage::WindowFrame as Frame;
 
 /// The window ids saved at the last quit, in the order they opened; none when no list was
 /// ever saved (a fresh profile).
@@ -26,7 +26,7 @@ pub fn save_ids(ids: &[String]) {
 
 /// A new window's id (Desktop's `randomUUID`).
 pub fn new_id() -> String {
-    let id = opencode_kit::client::session_id();
+    let id = lm9_opencode_kit::client::session_id();
     id.strip_prefix("ses_").unwrap_or(&id).to_owned()
 }
 
@@ -84,7 +84,7 @@ impl serde::Serialize for LiveTabClaim {
 
 #[cfg(target_arch = "wasm32")]
 fn read_live_tabs(live_key: &str, now: i64) -> std::collections::BTreeMap<String, LiveTabClaim> {
-    use opencode_kit::json::lenient::{KeyStr, StrictLenientI64, StrictLenientString, strict_map};
+    use lm9_opencode_kit::json::lenient::{KeyStr, StrictLenientI64, StrictLenientString, strict_map};
     use std::collections::BTreeMap;
     struct ClaimEntry(Option<LiveTabClaim>);
     strict_map!('de, ClaimEntry, ClaimEntry(None), |map| {
@@ -180,7 +180,7 @@ impl serde::Serialize for HistoryItem {
 
 #[cfg(target_arch = "wasm32")]
 fn parse_web_tab_history(raw: &str) -> Vec<HistoryItem> {
-    use opencode_kit::json::lenient::{KeyStr, StrictLenientI64, StrictLenientString, strict_drain_seq};
+    use lm9_opencode_kit::json::lenient::{KeyStr, StrictLenientI64, StrictLenientString, strict_drain_seq};
     use serde::de::{self, Deserialize, Deserializer, MapAccess, SeqAccess, Visitor};
     struct Entry(Option<HistoryItem>);
     impl<'de> Deserialize<'de> for Entry {
@@ -222,7 +222,7 @@ fn copy_window_rows(dst_id: &str, rows: std::collections::BTreeMap<String, std::
     if rows.is_empty() {
         return;
     }
-    let dst_ns = opencode_storage::window_namespace(dst_id);
+    let dst_ns = lm9_opencode_storage::window_namespace(dst_id);
     for (k, v) in rows {
         host::storage_set(&dst_ns, &k, v.to_string());
     }
@@ -238,8 +238,8 @@ fn copy_window_rows(dst_id: &str, rows: std::collections::BTreeMap<String, std::
 pub(super) fn web_tab_window_id(canonical_server: &str) -> String {
     let hash = super::registry::fnv1a_64(canonical_server.as_bytes());
     let base_id = format!("browser.{hash:016x}");
-    let ss_key = format!("opencode.tab_window_id.{hash:016x}");
-    let live_key = format!("opencode.tabs.live.{hash:016x}");
+    let ss_key = format!("lm9-opencode.tab_window_id.{hash:016x}");
+    let live_key = format!("lm9-opencode.tabs.live.{hash:016x}");
     let last_key = format!("browserLastWindow.{hash:016x}");
     let hist_key = format!("browserWindowHistory.{hash:016x}");
     let now = js_sys::Date::now() as i64;
@@ -298,7 +298,7 @@ pub(super) fn web_tab_window_id(canonical_server: &str) -> String {
     install_live_tab_lifecycle(live_key.clone(), tab_id.clone(), instance_id);
 
     // Seed initial tabs/layout from the duplicated tab (if Duplicate Tab) or last active server tab.
-    let last_id = host::storage_text_fresh("opencode.settings", &last_key)
+    let last_id = host::storage_text_fresh("lm9-opencode.settings", &last_key)
         .and_then(|s| serde_json::from_str::<String>(&s).ok().or(Some(s.to_string())))
         .filter(|s| !s.is_empty() && s != &tab_id);
     let source_id = ss_existing.as_deref().or(last_id.as_deref()).unwrap_or(&base_id);
@@ -307,12 +307,12 @@ pub(super) fn web_tab_window_id(canonical_server: &str) -> String {
         seed_rows = host::storage_window_rows(&base_id);
     }
     copy_window_rows(&tab_id, seed_rows);
-    host::storage_set_json("opencode.settings", &last_key, &Value::String(tab_id.clone()));
+    host::storage_set_json("lm9-opencode.settings", &last_key, &Value::String(tab_id.clone()));
 
     // Maintain a bounded history of sub-tab IDs and prune ONLY stale inactive entries (never any
     // active live sibling tab, `base_id`, `tab_id`, or `last_id`), cleaning up both localStorage
     // rows and obsolete IndexedDB draft documents.
-    let mut history = host::storage_text_fresh("opencode.settings", &hist_key)
+    let mut history = host::storage_text_fresh("lm9-opencode.settings", &hist_key)
         .map(|s| parse_web_tab_history(&s))
         .unwrap_or_default();
     history.retain(|item| item.id != tab_id);
@@ -334,7 +334,7 @@ pub(super) fn web_tab_window_id(canonical_server: &str) -> String {
         host::storage_forget_web_window(&old.id);
     }
     if let Ok(encoded) = serde_json::to_string(&history) {
-        host::storage_set("opencode.settings", &hist_key, encoded);
+        host::storage_set("lm9-opencode.settings", &hist_key, encoded);
     }
     tab_id
 }
@@ -364,7 +364,7 @@ pub fn launch_ids() -> (Vec<String>, bool) {
             rune::marks::mark("window.adopted");
         }
         if !left.is_empty() {
-            super::reopen_impl::keep_orphans(left.into_iter().map(|(id, _)| id).collect(), opencode_platform::wall_ms());
+            super::reopen_impl::keep_orphans(left.into_iter().map(|(id, _)| id).collect(), lm9_opencode_platform::wall_ms());
         }
     }
     if ids.is_empty() {
@@ -388,7 +388,7 @@ fn orphaned() -> Vec<(String, usize)> {
     let mut windows: Vec<(String, usize)> = names
         .into_iter()
         .filter_map(|name| {
-            let id = name.strip_prefix("opencode.window.")?.strip_suffix(".dat")?;
+            let id = name.strip_prefix("lm9-opencode.window.")?.strip_suffix(".dat")?;
             let tabs = boot.state(name, "tabs").and_then(count_json_array).unwrap_or(0);
             // Snoozed tabs are the window's tabs too, away for a while.
             let snoozed = boot.state(name, host::snooze_row_key()).map_or(0, host::snooze_count_row);
@@ -444,7 +444,7 @@ pub fn save(id: &str, key: &str, value: &Value) {
     if id.is_empty() {
         return;
     }
-    let ns = opencode_storage::window_namespace(id);
+    let ns = lm9_opencode_storage::window_namespace(id);
     match value {
         Value::Null => host::storage_delete(&ns, key),
         v => host::storage_set_json_owned(&ns, key, v.clone()),
@@ -456,7 +456,7 @@ pub fn save_owned(id: &str, key: &str, value: Value) {
     if id.is_empty() {
         return;
     }
-    let ns = opencode_storage::window_namespace(id);
+    let ns = lm9_opencode_storage::window_namespace(id);
     match value {
         Value::Null => host::storage_delete(&ns, key),
         v => host::storage_set_json_owned(&ns, key, v),
@@ -477,9 +477,9 @@ const SETTINGS_LOGICAL_FRAME_KEY: &str = "rune.settingsFrameLogical";
 #[cfg(not(target_arch = "wasm32"))]
 fn logical_frame_slot(id: &str) -> (String, &'static str) {
     if id == super::registry::SETTINGS_WINDOW_ID {
-        ("opencode.settings".to_owned(), SETTINGS_LOGICAL_FRAME_KEY)
+        ("lm9-opencode.settings".to_owned(), SETTINGS_LOGICAL_FRAME_KEY)
     } else {
-        (opencode_storage::window_namespace(id), LOGICAL_FRAME_KEY)
+        (lm9_opencode_storage::window_namespace(id), LOGICAL_FRAME_KEY)
     }
 }
 
@@ -518,19 +518,19 @@ const LAYOUT: &str = "rune.layout";
 
 /// What window `id`'s view last read from layout (`rune::App::layout_seed`): its next launch's
 /// first view is given these rects, so the first frame builds the view once, not twice.
-/// `OPENCODE_RUNE_LAYOUT_SEED=off` gives it none (a bench's arm).
+/// `LM9_OPENCODE_RUNE_LAYOUT_SEED=off` gives it none (a bench's arm).
 #[cfg(not(target_arch = "wasm32"))]
 pub fn load_layout(id: &str) -> Option<rune::LayoutSeed> {
-    if id.is_empty() || rune::env::var("OPENCODE_RUNE_LAYOUT_SEED").is_some_and(|v| v == "off") {
+    if id.is_empty() || rune::env::var("LM9_OPENCODE_RUNE_LAYOUT_SEED").is_some_and(|v| v == "off") {
         return None;
     }
-    let raw = host::storage_text(&opencode_storage::window_namespace(id), LAYOUT)?;
+    let raw = host::storage_text(&lm9_opencode_storage::window_namespace(id), LAYOUT)?;
     parse_layout_seed(&raw)
 }
 
 #[cfg(not(target_arch = "wasm32"))]
 fn parse_layout_seed(raw: &str) -> Option<rune::LayoutSeed> {
-    use opencode_kit::json::lenient::{
+    use lm9_opencode_kit::json::lenient::{
         KeyStr, StrictLenientF64, lenient_arms, strict_drain_map, strict_drain_seq,
     };
     use serde::de::{self, Deserialize, Deserializer, MapAccess, SeqAccess, Visitor};
@@ -712,7 +712,7 @@ pub fn save_layout(id: &str, seed: &rune::LayoutSeed) {
         rects: &seed.rects,
     };
     if let Ok(text) = serde_json::to_string(&row) {
-        host::storage_set(&opencode_storage::window_namespace(id), LAYOUT, text);
+        host::storage_set(&lm9_opencode_storage::window_namespace(id), LAYOUT, text);
     }
 }
 
@@ -735,13 +735,13 @@ const APPEARANCE: &str = "rune.appearance";
 /// answered held the first frame for 100 ms).
 #[cfg(target_os = "linux")]
 pub fn load_appearance() -> Option<rune::Appearance> {
-    let raw = host::storage_text("opencode.global.dat", APPEARANCE)?;
+    let raw = host::storage_text("lm9-opencode.global.dat", APPEARANCE)?;
     parse_appearance(&raw)
 }
 
 #[cfg(target_os = "linux")]
 fn parse_appearance(raw: &str) -> Option<rune::Appearance> {
-    use opencode_kit::json::lenient::{KeyStr, StrictLenientBool, lenient_arms, strict_drain_seq};
+    use lm9_opencode_kit::json::lenient::{KeyStr, StrictLenientBool, lenient_arms, strict_drain_seq};
     use serde::de::{Deserializer, MapAccess, SeqAccess, Visitor};
 
     struct RootV;
@@ -779,5 +779,5 @@ fn parse_appearance(raw: &str) -> Option<rune::Appearance> {
 /// Rune hands over each answer of the portal's that isn't what it last had, on its own thread.
 #[cfg(target_os = "linux")]
 pub fn save_appearance(seen: rune::Appearance) {
-    host::storage_set_json_owned("opencode.global.dat", APPEARANCE, serde_json::json!({ "dark": seen.dark, "reducedMotion": seen.reduced_motion }));
+    host::storage_set_json_owned("lm9-opencode.global.dat", APPEARANCE, serde_json::json!({ "dark": seen.dark, "reducedMotion": seen.reduced_motion }));
 }

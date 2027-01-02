@@ -395,7 +395,7 @@ pub fn ranges(hunks: &[Hunk]) -> String {
         .join(" ")
 }
 
-/// The edits `search` may try, as in `@opencode/util/line-diff`: its cost is quadratic in this.
+/// The edits `search` may try, as in `@lm9opencode/util/line-diff`: its cost is quadratic in this.
 const BUDGET: isize = 4000;
 
 /// Whether `recorded` describes the change from `old` to `new`: its ranges are those `structured_ranges` finds.

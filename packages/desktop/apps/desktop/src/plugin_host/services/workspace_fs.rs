@@ -11,11 +11,11 @@ use std::path::Path;
 #[cfg(not(target_arch = "wasm32"))]
 use super::workspace::rename_with_retry;
 use super::workspace::resolve_local_workspace_root;
-use opencode_plugin_runtime::bindings::{Bytes, TypedCompleter};
-use opencode_plugin_spec as spec;
+use lm9_opencode_plugin_runtime::bindings::{Bytes, TypedCompleter};
+use lm9_opencode_plugin_spec as spec;
 
 #[cfg(not(target_arch = "wasm32"))]
-use opencode_plugin_runtime::js::Data;
+use lm9_opencode_plugin_runtime::js::Data;
 
 use super::fs_net_adapter::{fs_net_env, with_host_opt};
 use super::fs_net_host::{Caller, FsNetRequest};
@@ -51,7 +51,7 @@ pub(super) fn create_dir_spec(
         }
     };
     #[cfg(not(target_arch = "wasm32"))]
-    opencode_plugin_runtime::tasks::run(move || {
+    lm9_opencode_plugin_runtime::tasks::run(move || {
         done.resolve(fs_result(create_dir_confined(&root, &path, recursive)));
     });
     #[cfg(target_arch = "wasm32")]
@@ -71,7 +71,7 @@ fn create_dir_confined(root: &str, raw_path: &str, recursive: bool) -> Result<()
     }
     if recursive {
         let (canon_root, target) =
-            opencode_plugin_runtime::watcher::confine_path(root, trimmed, true)?;
+            lm9_opencode_plugin_runtime::watcher::confine_path(root, trimmed, true)?;
         if target == canon_root {
             return Err("directory path must not be the workspace root".into());
         }
@@ -92,7 +92,7 @@ fn create_dir_confined(root: &str, raw_path: &str, recursive: bool) -> Result<()
         std::fs::create_dir_all(&target).map_err(|e| format!("failed to create directory: {e}"))
     } else {
         let (_, final_target) =
-            opencode_plugin_runtime::watcher::confine_parent(root, trimmed, true)?;
+            lm9_opencode_plugin_runtime::watcher::confine_parent(root, trimmed, true)?;
         std::fs::create_dir(&final_target).map_err(|e| format!("failed to create directory: {e}"))
     }
 }
@@ -110,7 +110,7 @@ pub(super) fn delete_file_spec(
         }
     };
     #[cfg(not(target_arch = "wasm32"))]
-    opencode_plugin_runtime::tasks::run(move || {
+    lm9_opencode_plugin_runtime::tasks::run(move || {
         done.resolve(fs_result(delete_confined(&root, &path, recursive)));
     });
     #[cfg(target_arch = "wasm32")]
@@ -126,7 +126,7 @@ pub(super) fn delete_file_spec(
 pub(super) fn delete_confined(root: &str, raw_path: &str, recursive: bool) -> Result<(), String> {
     // Parent-only confinement: canonicalizes ONLY parent, never following a leaf symlink.
     let (canon_root, final_target) =
-        opencode_plugin_runtime::watcher::confine_parent(root, raw_path, false)?;
+        lm9_opencode_plugin_runtime::watcher::confine_parent(root, raw_path, false)?;
     if final_target == canon_root {
         return Err("refusing to delete the workspace root".into());
     }
@@ -181,7 +181,7 @@ pub(super) fn rename_file_spec(
         }
     };
     #[cfg(not(target_arch = "wasm32"))]
-    opencode_plugin_runtime::tasks::run(move || {
+    lm9_opencode_plugin_runtime::tasks::run(move || {
         done.resolve(fs_result(rename_confined(&root, &from, &to, overwrite)));
     });
     #[cfg(target_arch = "wasm32")]
@@ -232,8 +232,8 @@ fn is_case_only_same_dir_rename(
 #[cfg(not(target_arch = "wasm32"))]
 fn rename_confined(root: &str, from: &str, to: &str, overwrite: bool) -> Result<(), String> {
     // Parent-only confinement on BOTH source and destination: never follows leaf symlinks.
-    let (_, src_final) = opencode_plugin_runtime::watcher::confine_parent(root, from, false)?;
-    let (_, dst_final) = opencode_plugin_runtime::watcher::confine_parent(root, to, true)?;
+    let (_, src_final) = lm9_opencode_plugin_runtime::watcher::confine_parent(root, from, false)?;
+    let (_, dst_final) = lm9_opencode_plugin_runtime::watcher::confine_parent(root, to, true)?;
     let Ok(src_meta) = std::fs::symlink_metadata(&src_final) else {
         return Err("source path does not exist".into());
     };
@@ -260,7 +260,7 @@ pub(super) fn read_file_spec(path: String, done: TypedCompleter<spec::ReadResult
         }
     };
     #[cfg(not(target_arch = "wasm32"))]
-    opencode_plugin_runtime::tasks::run(move || {
+    lm9_opencode_plugin_runtime::tasks::run(move || {
         done.resolve(match read_bytes_confined_limit(&root, &path, MAX_READ_BYTES) {
             Ok(bytes) => match String::from_utf8(bytes) {
                 Ok(text) => spec::ReadResult { text: Some(text), error: None },
@@ -293,7 +293,7 @@ pub(super) fn read_bytes_spec(path: String, done: TypedCompleter<Option<Bytes>>)
         }
     };
     #[cfg(not(target_arch = "wasm32"))]
-    opencode_plugin_runtime::tasks::run(move || {
+    lm9_opencode_plugin_runtime::tasks::run(move || {
         let done = done.into_raw();
         if !done.is_live() {
             return;
@@ -344,7 +344,7 @@ pub(super) fn read_bytes_confined_limit(
 ) -> Result<Vec<u8>, (u64, String)> {
     use std::io::Read as _;
     let (canon_root, target) =
-        opencode_plugin_runtime::watcher::confine_path(root, rel, false).map_err(|e| (0, e))?;
+        lm9_opencode_plugin_runtime::watcher::confine_path(root, rel, false).map_err(|e| (0, e))?;
     // `confine_path` already canonicalized existing paths inside `canon_root`; stat once via
     // `symlink_metadata` and only re-canonicalize on symlinks or Windows reparse points.
     let link_meta = std::fs::symlink_metadata(&target)
@@ -403,7 +403,7 @@ pub(super) fn save_file_as_spec(
         .unwrap_or_else(|| "download".to_owned());
     let env = fs_net_env();
     let options = rune::FileDialogOptions {
-        title: opencode_i18n::t!("desktop.dialog.saveFile").to_owned(),
+        title: lm9_opencode_i18n::t!("desktop.dialog.saveFile").to_owned(),
         file_name: Some(clean_name),
         directory: (env.downloads_dir)(),
         ..Default::default()

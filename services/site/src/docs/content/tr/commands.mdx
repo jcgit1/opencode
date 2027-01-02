@@ -15,14 +15,14 @@ TUI'dan bir hedef vererek çalıştırın:
 /review src/auth.ts
 ```
 
-OpenCode, `Review src/auth.ts for bugs and missing tests.` metnini bir kullanıcı promptu olarak gönderir.
+LM9 OpenCode, `Review src/auth.ts for bugs and missing tests.` metnini bir kullanıcı promptu olarak gönderir.
 
 ## Markdown
 
-Genel komutları `~/.config/opencode/commands/` dizinine, proje komutlarını `.opencode/commands/` dizinine koyun.
+Genel komutları `~/.config/lm9-opencode/commands/` dizinine, proje komutlarını `.opencode/commands/` dizinine koyun.
 
 ```text
-~/.config/opencode/commands/review.md
+~/.config/lm9-opencode/commands/review.md
 .opencode/commands/review.md
 ```
 
@@ -49,10 +49,10 @@ Review $ARGUMENTS. Report bugs first.
 
 ## JSON
 
-Komutları herhangi bir OpenCode JSON veya JSONC [yapılandırma dosyasında](/config) `commands` altında tanımlayın. Her komut
+Komutları herhangi bir LM9 OpenCode JSON veya JSONC [yapılandırma dosyasında](/config) `commands` altında tanımlayın. Her komut
 bir `template` gerektirir.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "commands": {
@@ -79,7 +79,7 @@ Markdown frontmatter ve JSON girdileri aynı alanları kabul eder; ancak Markdow
 
 Örneğin bu JSON komutu güncel tüm isteğe bağlı alanları ayarlar:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "commands": {
     "audit": {
@@ -122,11 +122,11 @@ En yüksek numaralı yer tutucu kendi argümanını ve sonrasındaki her şeyi t
 Compare $1 with $2.
 ```
 
-`/compare api stable branch` için OpenCode `Compare api with stable branch.` metnini gönderir.
+`/compare api stable branch` için LM9 OpenCode `Compare api with stable branch.` metnini gönderir.
 
 ## Yedek davranış
 
-Bir şablonda `$ARGUMENTS` veya konumsal yer tutucu yoksa OpenCode boş olmayan argümanları boş bir satırdan sonra ekler.
+Bir şablonda `$ARGUMENTS` veya konumsal yer tutucu yoksa LM9 OpenCode boş olmayan argümanları boş bir satırdan sonra ekler.
 
 ```md title=".opencode/commands/explain.md"
 Explain this code clearly.
@@ -150,7 +150,7 @@ Review this diff:
 !`git diff --stat && git diff`
 ```
 
-OpenCode her bloğu yapılandırılmış kabukla etkin proje konumunda çalıştırır ve birleşik çıktısını ekler. Argüman yer
+LM9 OpenCode her bloğu yapılandırılmış kabukla etkin proje konumunda çalıştırır ve birleşik çıktısını ekler. Argüman yer
 tutucuları önce genişletilir:
 
 ```md title=".opencode/commands/history.md"
@@ -162,7 +162,7 @@ Summarize these commits:
 `/history 5` için kabuk `git log --oneline -5` alır. Güvenilmeyen argümanları kabuk bloklarının içine koymayın.
 
 <Callout type="warning">
-  Kabuk blokları, OpenCode komutu değerlendirdiğinde agent'ın araç izin akışının dışında çalışır. Yalnızca güvendiğiniz
+  Kabuk blokları, LM9 OpenCode komutu değerlendirdiğinde agent'ın araç izin akışının dışında çalışır. Yalnızca güvendiğiniz
   kaynaklardan gelen komutları kullanın.
 </Callout>
 
@@ -174,7 +174,7 @@ Saklanan şablonlar `@path` ifadesini genişletmez; bu ifade normal prompt metni
 Review @README.md.
 ```
 
-Bir dosya eklemek için komutu çağırırken dosyayı giriş alanından ekleyin. OpenCode, genişletilmiş promptu gönderirken bu
+Bir dosya eklemek için komutu çağırırken dosyayı giriş alanından ekleyin. LM9 OpenCode, genişletilmiş promptu gönderirken bu
 giriş alanı eklerini korur.
 
 ## Yürütme
@@ -223,7 +223,7 @@ subagent: true
 Audit $ARGUMENTS for bugs and missing tests.
 ```
 
-Üst oturum kullanılabilir kalır ve agent'ını ve modelini korur. OpenCode, alt oturum bittiğinde sonucunu veya hatasını üst
+Üst oturum kullanılabilir kalır ve agent'ını ve modelini korur. LM9 OpenCode, alt oturum bittiğinde sonucunu veya hatasını üst
 oturuma geri gönderir.
 
 | Değer | Davranış |
@@ -247,16 +247,16 @@ Bu örnek, `subagent` öncelikli olduğu için geçerli oturumda çalışır.
 Markdown ve JSON komutları tek bir kayıt defterini paylaşır. Sonraki kaynaklar aynı ada sahip önceki komutların yerini alır.
 
 ```text
-~/.config/opencode/commands/review.md   # Lower priority
+~/.config/lm9-opencode/commands/review.md   # Lower priority
 .opencode/commands/review.md           # Replaces the global command
 ```
 
 Proje kaynakları genel kaynakların, yakın proje kaynakları üst dizin kaynaklarının önüne geçer. Özel bir tanım daha önceki
-yerleşik bir komutun yerini de alabilir. OpenCode komut dosyalarını ve yapılandırma değişikliklerini otomatik olarak yeniden
+yerleşik bir komutun yerini de alabilir. LM9 OpenCode komut dosyalarını ve yapılandırma değişikliklerini otomatik olarak yeniden
 yükler.
 
 ```md title=".opencode/commands/review.md"
 Review only the staged changes: !`git diff --cached`
 ```
 
-Bu dosyayı kaydetmek, OpenCode'u yeniden başlatmadan `/review` komutunu günceller.
+Bu dosyayı kaydetmek, LM9 OpenCode'u yeniden başlatmadan `/review` komutunu günceller.

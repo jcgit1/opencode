@@ -1,4 +1,4 @@
-//! Desktop `App` adapter over [`opencode_runtime::recent_page`].
+//! Desktop `App` adapter over [`lm9_opencode_runtime::recent_page`].
 //!
 //! Recent ranks the shared session records by the last list response. Projects and Customize
 //! use the records' live server times (`shell/titlebar/recent-sessions-model.ts:397-417`,
@@ -7,12 +7,12 @@
 use std::cell::RefCell;
 use std::hash::{Hash, Hasher};
 
-use opencode_kit::client::Request;
-use opencode_kit::model::SessionInfo;
-use opencode_kit::servers::ServerKey;
-pub use opencode_runtime::recent_page::{Page, Reload};
-pub(crate) use opencode_runtime::recent_page::{has_ancestor_in, reloads_on};
-use opencode_runtime::recent_page::{
+use lm9_opencode_kit::client::Request;
+use lm9_opencode_kit::model::SessionInfo;
+use lm9_opencode_kit::servers::ServerKey;
+pub use lm9_opencode_runtime::recent_page::{Page, Reload};
+pub(crate) use lm9_opencode_runtime::recent_page::{has_ancestor_in, reloads_on};
+use lm9_opencode_runtime::recent_page::{
     ArmedReloads, CleanReclaimStamp, Effect, Event, KeepMaskBuilder, PrunePolicy, ReclaimMode,
     apply_keep_mask, commit_reclaim_prune, finish_listed_page, listed_policy,
     needs_sessions_shrink, prepare_listed, shrink_sessions_vec, unordered_id_sig,
@@ -40,8 +40,8 @@ struct RecentReloadWake {
     armed: Option<Instant>,
 }
 
-static RECENT_RELOAD_WAKE: opencode_kernel::Slot<RecentReloadWake> =
-    opencode_kernel::Slot::new_untracked_mut();
+static RECENT_RELOAD_WAKE: lm9_opencode_kernel::Slot<RecentReloadWake> =
+    lm9_opencode_kernel::Slot::new_untracked_mut();
 
 fn reconcile_recent_reload_wake(
     state: &mut RecentReloadWake,
@@ -125,7 +125,7 @@ impl App {
         if prep.discarded.len() >= DROP_OFF_UI_MIN_SESSIONS
             || prep.discarded.capacity() >= DROP_OFF_UI_MIN_CAPACITY
         {
-            opencode_ui::drop_off_ui((prep.discarded, prep.evicted));
+            lm9_opencode_ui::drop_off_ui((prep.discarded, prep.evicted));
         }
         if let Source::Live { requests: Some(r), .. } = &*self.source {
             for id in prep.verify {

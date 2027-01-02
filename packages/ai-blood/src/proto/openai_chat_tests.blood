@@ -1149,7 +1149,7 @@ test "oac preserves reasoning field and metadata, validates cost, and normalizes
 
     let st_cost = ChatStreamState.new()
     let out_cost: Vec<StreamEvent> = []
-    openai_chat_feed_data(mut st_cost, "{\"choices\":[],\"usage\":{\"cost\":-0.5,\"opencode\":{\"list_cost\":1.25}}}", mut out_cost)?
+    openai_chat_feed_data(mut st_cost, "{\"choices\":[],\"usage\":{\"cost\":-0.5,\"lm9-opencode\":{\"list_cost\":1.25}}}", mut out_cost)?
     assert !st_cost.usage.has_cost
     openai_chat_feed_data(mut st_cost, "{\"choices\":[],\"usage\":{\"cost\":0}}", mut out_cost)?
     assert st_cost.usage.has_cost && st_cost.usage.cost_usd == 0.0
@@ -1169,7 +1169,7 @@ test "oac preserves reasoning field and metadata, validates cost, and normalizes
 
     let st_sat = ChatStreamState.new()
     let out_sat: Vec<StreamEvent> = []
-    openai_chat_feed_data(mut st_sat, "{\"choices\":[],\"usage\":{\"prompt_tokens\":18446744073709551615,\"completion_tokens\":5,\"opencode\":{\"tokens\":{\"cache_write_5m\":18446744073709551615,\"cache_write_1h\":2}}}}", mut out_sat)?
+    openai_chat_feed_data(mut st_sat, "{\"choices\":[],\"usage\":{\"prompt_tokens\":18446744073709551615,\"completion_tokens\":5,\"lm9-opencode\":{\"tokens\":{\"cache_write_5m\":18446744073709551615,\"cache_write_1h\":2}}}}", mut out_sat)?
     assert st_sat.usage.total_tokens == std.u64.MAX
     assert st_sat.usage.cache_write_tokens == std.u64.MAX
 }

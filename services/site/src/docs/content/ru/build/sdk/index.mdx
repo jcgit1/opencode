@@ -1,26 +1,26 @@
 ---
 title: "Обзор SDK"
-description: "Разместите OpenCode внутри приложения с @opencode/sdk, который обслуживает API в памяти без HTTP-слушателя."
+description: "Разместите LM9 OpenCode внутри приложения с @lm9opencode/sdk, который обслуживает API в памяти без HTTP-слушателя."
 ---
 
-`@opencode/sdk` размещает OpenCode прямо внутри приложения. В отличие от [сетевого клиента](/build/client), он собирает сервер OpenCode и направляет вызовы API через его HTTP-маршрутизатор в памяти. Он не открывает HTTP-слушатель и не добавляет сетевой переход между клиентом и сервером.
+`@lm9opencode/sdk` размещает LM9 OpenCode прямо внутри приложения. В отличие от [сетевого клиента](/build/client), он собирает сервер LM9 OpenCode и направляет вызовы API через его HTTP-маршрутизатор в памяти. Он не открывает HTTP-слушатель и не добавляет сетевой переход между клиентом и сервером.
 
 О Cloudflare Durable Objects см. [руководство по Cloudflare](/build/sdk/cloudflare).
 
 Установите SDK:
 
 ```sh
-bun add @opencode/sdk
+bun add @lm9opencode/sdk
 ```
 
 ## Создание хоста
 
-`OpenCode.create()` возвращает хост, жизненным циклом которого управляет вызывающий код. Используйте `await using`, чтобы при выходе из области видимости освободить маршрутизатор, сервисы Location и файберы и отменить регистрацию плагинов:
+`LM9 OpenCode.create()` возвращает хост, жизненным циклом которого управляет вызывающий код. Используйте `await using`, чтобы при выходе из области видимости освободить маршрутизатор, сервисы Location и файберы и отменить регистрацию плагинов:
 
 ```ts
-import { OpenCode } from "@opencode/sdk"
+import { LM9 OpenCode } from "@lm9opencode/sdk"
 
-await using opencode = await OpenCode.create()
+await using lm9-opencode = await LM9 OpenCode.create()
 const session = await opencode.sessions.create({
   location: { directory: "/workspace" },
 })
@@ -33,11 +33,11 @@ await opencode.sessions.prompt({
 
 Вызывайте `await opencode.close()` явно, когда явное управление ресурсами недоступно.
 
-Встроенный хост использует те же Promise-значения, объявленные ошибки, параметры запросов и потоки `AsyncIterable`, что и `@opencode/client`. Он предоставляет полный сгенерированный клиент и добавляет удобные псевдонимы `sessions` и `events` для групп сессий и событий.
+Встроенный хост использует те же Promise-значения, объявленные ошибки, параметры запросов и потоки `AsyncIterable`, что и `@lm9opencode/client`. Он предоставляет полный сгенерированный клиент и добавляет удобные псевдонимы `sessions` и `events` для групп сессий и событий.
 
 ## Worktree
 
-Для операций с worktree нужен `projectID`. При создании и обновлении OpenCode загружает конфигурацию и плагины из сохранённой основной рабочей копии проекта. Получение списка читает только сохранённые записи. Удаление активирует плагины основной копии и использует сохранённую стратегию. Если эта стратегия недоступна, удаление завершается ошибкой.
+Для операций с worktree нужен `projectID`. При создании и обновлении LM9 OpenCode загружает конфигурацию и плагины из сохранённой основной рабочей копии проекта. Получение списка читает только сохранённые записи. Удаление активирует плагины основной копии и использует сохранённую стратегию. Если эта стратегия недоступна, удаление завершается ошибкой.
 
 ```ts
 const projectID = session.projectID
@@ -60,11 +60,11 @@ for await (const event of opencode.events.subscribe()) {
 
 ## Настройка
 
-Настройте экземпляр OpenCode, регистрируя плагины. Передайте плагины в `OpenCode.create()`, чтобы настроить агентов, модели, инструменты и другое поведение при запуске встроенного хоста:
+Настройте экземпляр LM9 OpenCode, регистрируя плагины. Передайте плагины в `LM9 OpenCode.create()`, чтобы настроить агентов, модели, инструменты и другое поведение при запуске встроенного хоста:
 
 ```ts
-import { Plugin } from "@opencode/plugin"
-import { OpenCode } from "@opencode/sdk"
+import { Plugin } from "@lm9opencode/plugin"
+import { LM9 OpenCode } from "@lm9opencode/sdk"
 
 const plugin = Plugin.define({
   id: "customize-agent",
@@ -77,7 +77,7 @@ const plugin = Plugin.define({
   },
 })
 
-await using opencode = await OpenCode.create({ plugins: [plugin] })
+await using lm9-opencode = await LM9 OpenCode.create({ plugins: [plugin] })
 ```
 
 Вызовите `await opencode.plugin(plugin)`, чтобы зарегистрировать ещё один плагин после запуска.

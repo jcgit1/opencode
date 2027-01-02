@@ -1,4 +1,4 @@
-/// Native `blood-p2p` transport + four-word `opencode-pair/1` joiner & `opencode-link/1` runner.
+/// Native `blood-p2p` transport + four-word `lm9-opencode-pair/1` joiner & `lm9-opencode-link/1` runner.
 ///
 /// Imports `p2p_pair`, `p2p_conn`, `p2p_relay`, `p2p_ice`, `p2p_stun`, and `p2p_core` directly
 /// in pure Blood. Connects to Anomaly's `p2p-relay` (`wss://p2p.anoma.ly/ws`) via `http.WsConn`
@@ -354,8 +354,8 @@ priv fn json_esc_str(s: str) -> str {
     out.to_str() catch { std.Malformed { .. } => "\"\"" }
 }
 
-pub const PROTOCOL_PAIR: str = "opencode-pair/1"
-pub const PROTOCOL_LINK: str = "opencode-link/1"
+pub const PROTOCOL_PAIR: str = "lm9-opencode-pair/1"
+pub const PROTOCOL_LINK: str = "lm9-opencode-link/1"
 
 priv fn dispatch_p2p_actions(
     actions: Vec<p2p_conn.P2pAction>,
@@ -552,7 +552,7 @@ priv fn close_p2p_conn_best_effort(
     let _ = close_res
 }
 
-/// Complete four-word `opencode-pair/1` pairing over `blood-p2p` + `p2p-relay`, returning `SavedHome`.
+/// Complete four-word `lm9-opencode-pair/1` pairing over `blood-p2p` + `p2p-relay`, returning `SavedHome`.
 pub fn p2p_pair_join(
     canon_code: str,
     identity_seed: [u8; 32],
@@ -780,7 +780,7 @@ priv fn check_interrupted(sig_opt: Option<std.sys.SignalWatcher>) -> bool needs 
     }
 }
 
-/// Runs one `opencode-link/1` worker session over `blood-p2p` (Noise XX + framed v3 / mux-v1 RPC loop)
+/// Runs one `lm9-opencode-link/1` worker session over `blood-p2p` (Noise XX + framed v3 / mux-v1 RPC loop)
 /// with dual-stack UDP + STUN ICE direct path upgrade and rotating log output.
 pub fn p2p_run_link_once(
     saved: worker_engine.SavedHome,

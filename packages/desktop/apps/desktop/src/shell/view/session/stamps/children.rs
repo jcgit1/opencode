@@ -181,7 +181,7 @@ impl<'a> RunningSubagentJobs<'a> {
     fn collect(s: &'a App) -> Self {
         let mut jobs = Self::Empty;
         for j in s.running_jobs_untracked() {
-            if let opencode_kit::model::JobKind::Subagent { child_session_id, .. } = &j.kind {
+            if let lm9_opencode_kit::model::JobKind::Subagent { child_session_id, .. } = &j.kind {
                 jobs.insert(child_session_id.as_str());
             }
         }
@@ -282,7 +282,7 @@ impl<'a> ChildActivityCtx<'a> {
 
 fn collect_descendant_indices(
     s: &App,
-    sessions: &[opencode_kit::model::SessionInfo],
+    sessions: &[lm9_opencode_kit::model::SessionInfo],
     shown: &str,
     out: &mut Vec<usize>,
 ) {
@@ -392,7 +392,7 @@ pub(in crate::shell::view::session) fn subagent_children_stamp(
         let t_ver = (Tracked::id(&s.transcripts), Tracked::version(&s.transcripts));
         entry.model_less.clear();
         let act_ctx = ChildActivityCtx::new(s, scope, clock);
-        // Keep SipHash (`DefaultHasher`) for untrusted server/session strings (opencode#74213).
+        // Keep SipHash (`DefaultHasher`) for untrusted server/session strings (lm9-opencode#74213).
         let mut h = DefaultHasher::new();
         entry.indices.len().hash(&mut h);
         for &i in &entry.indices {

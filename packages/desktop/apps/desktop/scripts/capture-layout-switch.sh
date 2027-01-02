@@ -4,7 +4,7 @@
 set -eu
 OUT=${1:-captures/layout-switch}
 mkdir -p "$OUT"
-cargo build -p opencode-desktop
+cargo build -p lm9-opencode-desktop
 TARGET=$(cargo metadata --format-version 1 --no-deps | python3 -c 'import json,sys; print(json.load(sys.stdin)["target_directory"])')
 "$TARGET/debug/opencode-desktop" --fixture apps/desktop/assets/fixture.json \
   --scene settings --script apps/desktop/scripts/layout-switch.json --pointer \

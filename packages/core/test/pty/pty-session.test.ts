@@ -1,15 +1,15 @@
 import { describe, expect } from "bun:test"
 import { Cause, Deferred, Effect, Exit, Layer, Queue } from "effect"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Bus } from "@opencode/core/bus"
-import { EnvironmentHost } from "@opencode/core/environment/host"
-import { Environment } from "@opencode/core/environment/index"
-import { Location } from "@opencode/core/location"
-import { Pty } from "@opencode/core/pty"
-import { AbsolutePath } from "@opencode/core/schema"
-import { ShellSelect } from "@opencode/core/shell/select"
-import { Workspace } from "@opencode/core/workspace"
+import { AppNodeBuilder } from "@lm9opencode/core/effect/app-node-builder"
+import { LayerNode } from "@lm9opencode/util/effect/layer-node"
+import { Bus } from "@lm9opencode/core/bus"
+import { EnvironmentHost } from "@lm9opencode/core/environment/host"
+import { Environment } from "@lm9opencode/core/environment/index"
+import { Location } from "@lm9opencode/core/location"
+import { Pty } from "@lm9opencode/core/pty"
+import { AbsolutePath } from "@lm9opencode/core/schema"
+import { ShellSelect } from "@lm9opencode/core/shell/select"
+import { Workspace } from "@lm9opencode/core/workspace"
 import { location } from "../fixture/location"
 import { testEffect } from "../lib/effect"
 
@@ -43,7 +43,7 @@ const subscribePtyEvents = Effect.fn("PtySessionTest.subscribePtyEvents")(functi
 const createPty = Effect.fn("PtySessionTest.createPty")(function* (command: string, args: string[] = []) {
   const pty = yield* Pty.Service
   return yield* Effect.acquireRelease(
-    pty.create({ command, args, cwd: "/tmp", env: { TERM: "xterm-256color", OPENCODE_TERMINAL: "1" } }),
+    pty.create({ command, args, cwd: "/tmp", env: { TERM: "xterm-256color", LM9_OPENCODE_TERMINAL: "1" } }),
     (info) => pty.remove(info.id).pipe(Effect.ignore),
   )
 })

@@ -1,13 +1,13 @@
 //! The media model (`packages/tui/src/component/media/model.ts`): the images and videos a session shows, and how
 //! the viewer names them.
 
-use opencode_api::generated::{
+use lm9_opencode_api::generated::{
     LocationRef, PromptFileAttachment, PromptFileSource, SessionAssetInfo, SessionAssetType, SessionID,
     SessionMessageAssistantContentItem, SessionMessageAssistantTool, SessionMessageInfo, SessionMessageUser,
     ToolContent,
 };
-use opencode_tui_ui::tool_info::tool_display_content;
-use opencode_util::path::Flavor;
+use lm9_opencode_tui_ui::tool_info::tool_display_content;
+use lm9_opencode_util::path::Flavor;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum MediaKind {
@@ -161,7 +161,7 @@ pub fn tool_media(message: &str, tool: &SessionMessageAssistantTool) -> Vec<Medi
 }
 
 fn generated(
-    message: &opencode_api::generated::SessionMessageSynthetic,
+    message: &lm9_opencode_api::generated::SessionMessageSynthetic,
     location: Option<&LocationRef>,
     local_server: bool,
 ) -> Option<MediaItem> {
@@ -250,7 +250,7 @@ pub struct Mentioned<'a> {
 /// The existing videos a finished reply's text parts name, each file once at its first mention, with ids
 /// `<message>:text:<part>:<mention>`.
 pub fn reply_media(
-    message: &opencode_api::generated::SessionMessageAssistant,
+    message: &lm9_opencode_api::generated::SessionMessageAssistant,
     location: &LocationRef,
     mentioned: &Mentioned<'_>,
 ) -> Vec<MediaItem> {
@@ -528,7 +528,7 @@ fn mention_path(mention: &str, flavor: Flavor, home: Option<&str>) -> Option<Str
 
 /// `fileURLPath`: a local `file:` URL's path, without a fragment or another host.
 fn file_url_path(mention: &str) -> Option<String> {
-    let url = opencode_api::js::parse_url(mention).ok()?;
+    let url = lm9_opencode_api::js::parse_url(mention).ok()?;
     let host = url.host_str().unwrap_or_default();
     if url.scheme() != "file" || url.fragment().is_some_and(|fragment| !fragment.is_empty()) || !host.is_empty() {
         return None;
@@ -543,7 +543,7 @@ fn file_url_path(mention: &str) -> Option<String> {
 /// `lazy:<session>:<sha256>`: an inline file of an unloaded message, kept by the hash of its bytes rather than the
 /// bytes. The message is the first part of the item's id.
 pub fn lazy_uri(session: &str, bytes: &[u8]) -> String {
-    format!("lazy:{session}:{}", opencode_util::hash::sha256_hex(bytes))
+    format!("lazy:{session}:{}", lm9_opencode_util::hash::sha256_hex(bytes))
 }
 
 /// The session and hash of a [`lazy_uri`].
@@ -634,8 +634,8 @@ pub fn content_key(item: &MediaItem) -> Option<std::sync::Arc<str>> {
     if let Some(key) = KEYS.with_borrow(|keys| keys.get(&memo).cloned()) {
         return Some(key);
     }
-    let bytes = opencode_tui_ui::prompt_input::attach::data_uri(&item.uri)?;
-    let key: std::sync::Arc<str> = format!("sha256:{}", opencode_util::hash::sha256_hex(&bytes)).into();
+    let bytes = lm9_opencode_tui_ui::prompt_input::attach::data_uri(&item.uri)?;
+    let key: std::sync::Arc<str> = format!("sha256:{}", lm9_opencode_util::hash::sha256_hex(&bytes)).into();
     KEYS.with_borrow_mut(|keys| {
         if keys.len() >= 1024 {
             keys.clear();
@@ -679,7 +679,7 @@ pub fn file_url(file: &str) -> String {
     let path = file.replace('%', "%25");
     let path = if windows { path.replace('\\', "/") } else { path.replace('\\', "%5C") };
     let path = if path.starts_with('/') { path } else { format!("/{path}") };
-    let mut url = opencode_api::js::parse_url("file:///").expect("a file URL");
+    let mut url = lm9_opencode_api::js::parse_url("file:///").expect("a file URL");
     url.set_path(&path);
     url.into()
 }
@@ -723,7 +723,7 @@ pub fn media_path(item: &MediaItem) -> Option<String> {
         return Some(path.clone());
     }
     let uri = if has_file_scheme(&item.uri) { Some(&*item.uri) } else { item.source.as_deref() };
-    let url = opencode_api::js::parse_url(uri?).ok().filter(|url| url.scheme() == "file")?;
+    let url = lm9_opencode_api::js::parse_url(uri?).ok().filter(|url| url.scheme() == "file")?;
     let raw = url.path();
     let pathname = percent_decode(raw).unwrap_or_else(|| raw.to_owned());
     if let Some(host) = url.host_str().filter(|host| !host.is_empty()) {
@@ -787,7 +787,7 @@ mod tests {
     fn from_asset_handles_blobs_local_guard_and_legacy_keys() {
         let session = SessionID("ses_1".into());
         let loc = LocationRef { directory: "/work".into(), workspace_id: None };
-        let hash = opencode_util::hash::sha256_hex(b"img");
+        let hash = lm9_opencode_util::hash::sha256_hex(b"img");
         let base = |extra: serde_json::Value| {
             let mut obj = serde_json::json!({
                 "id": "m1:0", "sessionID": "ses_1", "messageID": "m1", "source": "user",

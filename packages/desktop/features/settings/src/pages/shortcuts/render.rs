@@ -1,12 +1,12 @@
 #[cfg(target_arch = "wasm32")]
 use std::any::Any;
 
-use opencode_i18n::t;
-use opencode_ui::focus::FocusExt;
-use opencode_ui::keycap::{self, Size as KeycapSize, Tone as KeycapTone};
-use opencode_ui::keymap::{Section, overrides, sequence};
-use opencode_ui::palette::Pal;
-use opencode_ui::virtual_key::with_prefixed_key;
+use lm9_opencode_i18n::t;
+use lm9_opencode_ui::focus::FocusExt;
+use lm9_opencode_ui::keycap::{self, Size as KeycapSize, Tone as KeycapTone};
+use lm9_opencode_ui::keymap::{Section, overrides, sequence};
+use lm9_opencode_ui::palette::Pal;
+use lm9_opencode_ui::virtual_key::with_prefixed_key;
 use rune::{Chord, El, TextEdit, TextStyle, Tx, col, icon, row, rule, text};
 use rune_theme_opencode::icons as ic;
 
@@ -200,9 +200,9 @@ fn filter_section_rows<'a>(slice: &'a [Entry], filter: SearchFilter<'_>) -> Sect
             slice
                 .iter()
                 .filter(|e| {
-                    opencode_search::model_search::score(query, &[&e.title]).is_some()
+                    lm9_opencode_search::model_search::score(query, &[&e.title]).is_some()
                         || e.labels.iter().any(|keys| {
-                            opencode_search::model_search::score(query, &[keys.as_ref()]).is_some()
+                            lm9_opencode_search::model_search::score(query, &[keys.as_ref()]).is_some()
                         })
                 })
                 .collect(),
@@ -345,8 +345,8 @@ mod view_ops {
     #[cfg(target_arch = "wasm32")]
     use std::marker::PhantomData;
 
-    use opencode_i18n::t;
-    use opencode_ui::palette::Pal;
+    use lm9_opencode_i18n::t;
+    use lm9_opencode_ui::palette::Pal;
     use rune::{El, TextEdit};
 
     #[cfg(target_arch = "wasm32")]

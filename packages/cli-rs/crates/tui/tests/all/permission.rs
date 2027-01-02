@@ -4,10 +4,10 @@ use crate::support::{self, Fake, Harness, WAIT, deref_harness};
 
 use std::sync::{Arc, Mutex};
 
-use opencode_api::generated::SessionInfo;
-use opencode_local::cli_config::Permissions;
-use opencode_tui::Deps;
-use opencode_tui::routes::session::permission::{always_lines, presentation};
+use lm9_opencode_api::generated::SessionInfo;
+use lm9_opencode_local::cli_config::Permissions;
+use lm9_opencode_tui::Deps;
+use lm9_opencode_tui::routes::session::permission::{always_lines, presentation};
 use serde_json::{Value, json};
 
 #[derive(Debug, PartialEq)]
@@ -62,7 +62,7 @@ deref_harness!(Prompt);
 
 fn mount(fixture: Fixture, permissions: Permissions) -> Prompt {
     let sent = Arc::default();
-    let mut config = support::config(opencode_local::cli_config::Info::default());
+    let mut config = support::config(lm9_opencode_local::cli_config::Info::default());
     config.permissions = permissions;
     let deps = Deps {
         config,
@@ -178,7 +178,7 @@ fn always_keeps_a_single_saved_pattern_compact() {
 
 #[test]
 fn a_newer_root_permission_does_not_replace_the_shown_subagent_permission() {
-    use opencode_api::memory::{Memory, Route as MemoryRoute};
+    use lm9_opencode_api::memory::{Memory, Route as MemoryRoute};
     let root = session("ses_permission_root", None);
     let child = session("ses_permission_child", Some("ses_permission_root"));
     let child_req = request("per_child", "ses_permission_child", "shell", &["echo CHILD_FIRST"], &[]);
@@ -252,7 +252,7 @@ fn a_subagent_rejection_asks_what_to_do_differently() {
     harness.wait_for("Allow once   Reject   View");
     harness.app.press("l");
     harness.app.press("enter");
-    harness.wait_for("Tell OpenCode what to do differently");
+    harness.wait_for("Tell LM9 OpenCode what to do differently");
     // Escape goes back to the question without replying.
     harness.app.press("escape");
     harness.wait_for("Grep \"TODO\"");
@@ -293,7 +293,7 @@ fn a_theme_switch_keeps_the_rejection_and_its_reason() {
             harness.wait_for("Reject permission");
             harness.app.type_text("use rg");
         },
-        |screen| screen.contains("use rg") && screen.contains("Tell OpenCode what to do differently"),
+        |screen| screen.contains("use rg") && screen.contains("Tell LM9 OpenCode what to do differently"),
     );
 }
 
@@ -347,8 +347,8 @@ fn turning_on_autoaccept_answers_and_hides_the_shown_request() {
         Permissions::Prompt,
     );
     harness.wait_for("Permission required");
-    opencode_tui::dialogs::settings::update(&harness.tui, |draft| {
-        opencode_tui::dialogs::settings::set_path(draft, &["session", "permissions"], json!("autoaccept"))
+    lm9_opencode_tui::dialogs::settings::update(&harness.tui, |draft| {
+        lm9_opencode_tui::dialogs::settings::set_path(draft, &["session", "permissions"], json!("autoaccept"))
     });
     assert_eq!(harness.replies(1), [reply("per_1", "ses_root", json!({ "decision": "once" }))]);
     let screen = harness.wait_for("╹▀");
@@ -372,10 +372,10 @@ fn autoaccept_prompts_for_required_requests_and_approves_ordinary_ones() {
     assert_eq!(harness.replies(1), [reply("per_1", "ses_root", json!({ "decision": "once" }))]);
     let screen = harness.wait_for("Permission required");
     assert!(screen.contains("- git push"), "{screen}");
-    let session = opencode_api::generated::SessionID("ses_root".into());
+    let session = lm9_opencode_api::generated::SessionID("ses_root".into());
     harness.tui.data.read(|state| {
-        assert!(!opencode_tui::routes::session::permission::tool_pending(&harness.tui, state, &session, "call_1"));
-        assert!(opencode_tui::routes::session::permission::tool_pending(&harness.tui, state, &session, "call_2"));
+        assert!(!lm9_opencode_tui::routes::session::permission::tool_pending(&harness.tui, state, &session, "call_1"));
+        assert!(lm9_opencode_tui::routes::session::permission::tool_pending(&harness.tui, state, &session, "call_2"));
     });
     harness.app.press("enter");
     assert_eq!(harness.replies(1), [reply("per_2", "ses_root", json!({ "decision": "once" }))]);
@@ -391,8 +391,8 @@ fn turning_on_autoaccept_keeps_a_required_request_shown() {
     let harness = mount(Fixture { root: vec![required, ordinary], ..Fixture::default() }, Permissions::Prompt);
     let screen = harness.wait_for("Permission required");
     assert!(screen.contains("- git push"), "{screen}");
-    opencode_tui::dialogs::settings::update(&harness.tui, |draft| {
-        opencode_tui::dialogs::settings::set_path(draft, &["session", "permissions"], json!("autoaccept"))
+    lm9_opencode_tui::dialogs::settings::update(&harness.tui, |draft| {
+        lm9_opencode_tui::dialogs::settings::set_path(draft, &["session", "permissions"], json!("autoaccept"))
     });
     assert_eq!(harness.replies(1), [reply("per_2", "ses_root", json!({ "decision": "once" }))]);
     let screen = harness.wait_for("- git push");
@@ -515,10 +515,10 @@ mod model {
     use std::sync::{Arc, Mutex};
     use std::time::Duration;
 
-    use opencode_api::generated::{PermissionRequestListInput, SessionInfo};
-    use opencode_api::memory::{Memory, Route as MemoryRoute};
-    use opencode_api::transport::{BoxFuture, Request, Response, Transport};
-    use opencode_tui::{Deps, Tui};
+    use lm9_opencode_api::generated::{PermissionRequestListInput, SessionInfo};
+    use lm9_opencode_api::memory::{Memory, Route as MemoryRoute};
+    use lm9_opencode_api::transport::{BoxFuture, Request, Response, Transport};
+    use lm9_opencode_tui::{Deps, Tui};
     use opentui::prelude::{Event, KeyEvent};
     use opentui::testing::TestApp;
     use opentui::widget::Widget;
@@ -837,7 +837,7 @@ mod model {
     fn observe(app: &TestApp, tui: &Tui) -> Observation {
         let screen = app.text();
         let commands = tui.keymap.commands();
-        let count = |found: &dyn Fn(&opencode_tui_ui::keymap::CommandView) -> bool| {
+        let count = |found: &dyn Fn(&lm9_opencode_tui_ui::keymap::CommandView) -> bool| {
             commands.iter().filter(|command| found(command)).count()
         };
         let prompt = tui.textarea.borrow().as_ref().map(Widget::id);
@@ -848,7 +848,7 @@ mod model {
         };
         Observation {
             question: screen.contains("Permission required"),
-            rejecting: screen.contains("Tell OpenCode what to do differently"),
+            rejecting: screen.contains("Tell LM9 OpenCode what to do differently"),
             minimize: screen.contains("ctrl+f minimize"),
             always: screen.contains("This will always allow"),
             request: screen
@@ -950,8 +950,8 @@ mod model {
                 }
                 Step::Autoaccept(on) => {
                     let value = if *on { "autoaccept" } else { "prompt" };
-                    opencode_tui::dialogs::settings::update(&self.tui, move |draft| {
-                        opencode_tui::dialogs::settings::set_path(draft, &["session", "permissions"], json!(value))
+                    lm9_opencode_tui::dialogs::settings::update(&self.tui, move |draft| {
+                        lm9_opencode_tui::dialogs::settings::set_path(draft, &["session", "permissions"], json!(value))
                     });
                     model.auto = *on;
                     model.settle()

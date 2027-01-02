@@ -11,8 +11,8 @@ use std::sync::Mutex;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
-use opencode_kit::model::{FieldKind, Pending};
-use opencode_kit::servers::ServerKey;
+use lm9_opencode_kit::model::{FieldKind, Pending};
+use lm9_opencode_kit::servers::ServerKey;
 use rune::time::Instant;
 use rune::{Tx, WakeKey};
 use serde_json::{Value, json};
@@ -90,8 +90,8 @@ pub(crate) fn ask_from_pending(pending: &Pending) -> Ask {
 /// The ask a `permission.asked` or `form.created` event carries.
 pub fn ask(ty: &str, data: &Value) -> Option<Ask> {
     match ty {
-        "permission.asked" => Some(ask_from_pending(&opencode_kit::model::parse_permission(data)?)),
-        "form.created" => Some(ask_from_pending(&opencode_kit::model::parse_form(data)?)),
+        "permission.asked" => Some(ask_from_pending(&lm9_opencode_kit::model::parse_permission(data)?)),
+        "form.created" => Some(ask_from_pending(&lm9_opencode_kit::model::parse_form(data)?)),
         _ => None,
     }
 }
@@ -112,25 +112,25 @@ pub fn buttons(n: rune_notify::Notification, ask: &Ask) -> rune_notify::Notifica
         Ask::Permission { can_save, .. } => {
             let n = n
                 .info("kind", "permission")
-                .action("once", opencode_i18n::t!("ui.permission.allowOnce"));
+                .action("once", lm9_opencode_i18n::t!("ui.permission.allowOnce"));
             let n = if *can_save {
-                n.action("always", opencode_i18n::t!("ui.permission.allowAlways"))
+                n.action("always", lm9_opencode_i18n::t!("ui.permission.allowAlways"))
             } else {
                 n
             };
-            n.action("reject", opencode_i18n::t!("ui.permission.deny"))
+            n.action("reject", lm9_opencode_i18n::t!("ui.permission.deny"))
         }
         Ask::Question { field, choice, .. } => {
             let n = n.info("kind", "question").info("field", field);
             match choice {
-                Choice::Text => n.reply("answer", opencode_i18n::t!("ui.question.custom.placeholder"), opencode_i18n::t!("common.submit")),
+                Choice::Text => n.reply("answer", lm9_opencode_i18n::t!("ui.question.custom.placeholder"), lm9_opencode_i18n::t!("common.submit")),
                 Choice::Boolean => n
-                    .action("true", opencode_i18n::t!("provider.connect.form.yes"))
-                    .action("false", opencode_i18n::t!("provider.connect.form.no")),
+                    .action("true", lm9_opencode_i18n::t!("provider.connect.form.yes"))
+                    .action("false", lm9_opencode_i18n::t!("provider.connect.form.no")),
                 Choice::Options { options, own } => {
                     let n = options.iter().fold(n, |n, (value, label)| n.action(format!("pick:{value}"), label));
                     if *own {
-                        n.reply("answer", opencode_i18n::t!("ui.question.custom.placeholder"), opencode_i18n::t!("common.submit"))
+                        n.reply("answer", lm9_opencode_i18n::t!("ui.question.custom.placeholder"), lm9_opencode_i18n::t!("common.submit"))
                     } else {
                         n
                     }

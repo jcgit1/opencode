@@ -1,4 +1,4 @@
-//! Desktop's sound effects (`shell/notifications/sound.ts`, `@opencode/ui/assets/audio`): the
+//! Desktop's sound effects (`shell/notifications/sound.ts`, `@lm9opencode/ui/assets/audio`): the
 //! sound Settings › Notifications › Sound effects picks for each event, played when the agent
 //! finishes or fails in a session with an open tab (or a listed session in list-based navigation layouts), or asks
 //! a permission or a question, and as
@@ -6,7 +6,7 @@
 //! Desktop's MP3s). Only a window with a person at it plays (`App::persists`), and alerts for the
 //! session already on screen in the focused window stay quiet. In a browser the
 //! clips aren't in the module: the page plays them from `sounds/` beside it (`scripts/web.ps1`).
-//! Native builds decode losslessly compressed clips on demand from `opencode-platform`
+//! Native builds decode losslessly compressed clips on demand from `lm9-opencode-platform`
 //! (embedded on Windows/Linux/unbundled macOS, or from `sounds.pack` in `bundle` on packaged
 //! macOS): at most one buffer on Windows, evicted on sweeps/rest; transient disk cache elsewhere.
 
@@ -22,7 +22,7 @@ pub fn play(id: &str) {
     if crate::headless() {
         return;
     }
-    let Some(idx) = opencode_platform::packed_sounds::NAMES.split('\0').position(|clip| clip == id) else { return };
+    let Some(idx) = lm9_opencode_platform::packed_sounds::NAMES.split('\0').position(|clip| clip == id) else { return };
     platform::play(id, idx);
 }
 
@@ -60,7 +60,7 @@ fn claim_key(key: &str) -> bool {
 /// window with the session's tab decides, and the sound plays once for the event.
 /// Matches `packages/app/src/shell/notifications/notification.tsx` (`handleSessionIdle`,
 /// `handleSessionError`, `handleRequest`) and `coordinator.ts` (`coordinator.sound`).
-fn completion_turn_key(server: &opencode_kit::servers::ServerKey, ty: &str, sid: &str, idle_ms: i64) -> String {
+fn completion_turn_key(server: &lm9_opencode_kit::servers::ServerKey, ty: &str, sid: &str, idle_ms: i64) -> String {
     format!("{}\0turn:{ty}:{sid}:{idle_ms}", server.as_str())
 }
 
@@ -72,7 +72,7 @@ fn form_kind_sound<'a>(sounds: &'a crate::settings::Sounds, kind: &str) -> Optio
     }
 }
 
-fn request_sound_key(server: &opencode_kit::servers::ServerKey, kind: &str, req_id: &str) -> String {
+fn request_sound_key(server: &lm9_opencode_kit::servers::ServerKey, kind: &str, req_id: &str) -> String {
     format!("{}\0{kind}:{req_id}", server.as_str())
 }
 
@@ -116,13 +116,13 @@ pub enum ResyncSoundPriority {
 #[derive(Clone, Copy)]
 pub enum ResyncSoundKind<'a> {
     Session { sid: &'a str, failed: bool, stamp: i64 },
-    Pending(&'a opencode_kit::model::Pending),
+    Pending(&'a lm9_opencode_kit::model::Pending),
 }
 
 fn is_pending<'a>(
     app: &'a App,
     req_id: &str,
-    slice: &mut Option<&'a [opencode_kit::model::Pending]>,
+    slice: &mut Option<&'a [lm9_opencode_kit::model::Pending]>,
     ids: &mut Option<HashSet<&'a str>>,
     lookups: &mut usize,
 ) -> bool {
@@ -131,7 +131,7 @@ fn is_pending<'a>(
     if *lookups == crate::session::meta::status::PENDING_INDEX_LOOKUP
         && pending.len() > crate::session::meta::status::PENDING_INDEX_MIN
     {
-        *ids = Some(pending.iter().map(opencode_kit::model::Pending::id).collect());
+        *ids = Some(pending.iter().map(lm9_opencode_kit::model::Pending::id).collect());
     }
     match ids.as_ref() {
         Some(set) => set.contains(req_id),
@@ -152,7 +152,7 @@ pub fn claim_and_decide_resync<'a>(
 fn claim_and_decide_resync_with<'a>(
     app: &'a App,
     kind: ResyncSoundKind<'_>,
-    pending_slice: &mut Option<&'a [opencode_kit::model::Pending]>,
+    pending_slice: &mut Option<&'a [lm9_opencode_kit::model::Pending]>,
     pending_ids: &mut Option<HashSet<&'a str>>,
     pending_lookups: &mut usize,
 ) -> Option<(ResyncSoundPriority, &'a str)> {
@@ -178,13 +178,13 @@ fn claim_and_decide_resync_with<'a>(
         ResyncSoundKind::Pending(pending) => {
             let sounds = &app.settings.sounds;
             let (kind_tag, asker, req_id, clip) = match pending {
-                opencode_kit::model::Pending::Permission { id, session, required, .. } => {
+                lm9_opencode_kit::model::Pending::Permission { id, session, required, .. } => {
                     if !*required && app.auto_accepts(session) {
                         return None;
                     }
                     ("permission", session.as_str(), id.as_str(), sounds.permissions.as_deref()?)
                 }
-                opencode_kit::model::Pending::Form { id, session, kind, .. } => {
+                lm9_opencode_kit::model::Pending::Form { id, session, kind, .. } => {
                     let kind = kind.as_deref()?;
                     (kind, session.as_str(), id.as_str(), form_kind_sound(sounds, kind)?)
                 }
@@ -568,7 +568,7 @@ mod platform {
         };
         if spawn
             && std::thread::Builder::new()
-                .name("opencode-sound".into())
+                .name("lm9-opencode-sound".into())
                 .spawn(worker)
                 .is_err()
         {

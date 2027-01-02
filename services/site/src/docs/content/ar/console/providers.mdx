@@ -1,6 +1,6 @@
 ---
 title: "مزوّدو Console"
-description: "اربط حسابات مزوّدي النماذج الخاصة بك بمساحة عمل OpenCode Console واختر النماذج التي يمكن للأعضاء استخدامها."
+description: "اربط حسابات مزوّدي النماذج الخاصة بك بمساحة عمل LM9 OpenCode Console واختر النماذج التي يمكن للأعضاء استخدامها."
 ---
 
 اربط حسابات المزوّدين التي تدفع مقابلها بالفعل، مثل Anthropic أو OpenAI أو AWS Bedrock، وشارك نماذجها
@@ -8,7 +8,7 @@ description: "اربط حسابات مزوّدي النماذج الخاصة ب�
 النماذج دون أن يروا مفتاح المزوّد أبدًا. والبوابة نفسها متاحة لأدواتك عبر
 [API المزوّدين](/console/api/providers).
 
-يدير المالك والمسؤول المزوّدين من تبويب **Providers**. ويحصل الأعضاء على النماذج المفعّلة في OpenCode بعد
+يدير المالك والمسؤول المزوّدين من تبويب **Providers**. ويحصل الأعضاء على النماذج المفعّلة في LM9 OpenCode بعد
 تشغيل `/connect`.
 
 ## ربط مزوّد
@@ -83,7 +83,7 @@ OpenAI، فتجاوز الأسعار تحت **Cost Tiers** لتطابق تقار
 انقر **Add Model** لإضافة نموذج لا يتضمنه الكتالوج، مع **Display name** و**Model ID**. واستخدم
 **⋯ › Duplicate...** في نموذج موجود للبدء من إعداداته.
 
-## نماذج OpenCode
+## نماذج LM9 OpenCode
 
 يدير تبويب **Models** [النماذج](/console/models) التي تقدّمها Console، والتي تُدفع من رصيد مساحة العمل. وهو
 يعمل كصفحة مزوّد:
@@ -94,7 +94,7 @@ OpenAI، فتجاوز الأسعار تحت **Cost Tiers** لتطابق تقار
 
 أوقف المزوّد كاملًا من **⋯ › Disable** لاستخدام مزوّديك وحدهم.
 
-## الاستخدام في OpenCode
+## الاستخدام في LM9 OpenCode
 
 يشغّل الأعضاء `/connect` ويختارون مساحة العمل. ويظهر كل مزوّد مفعّل باسم مساحة العمل يتبعه
 اسم المزوّد، ويسرد `/models` نماذجه المفعّلة.
@@ -103,7 +103,7 @@ OpenAI، فتجاوز الأسعار تحت **Cost Tiers** لتطابق تقار
 Acme Inc. / Anthropic
 ```
 
-فعّل **Managed providers only** في **Settings › General** لتقييد OpenCode بمزوّدي مساحة العمل
+فعّل **Managed providers only** في **Settings › General** لتقييد LM9 OpenCode بمزوّدي مساحة العمل
 للجميع.
 
 ## إرسال الهوية
@@ -131,7 +131,7 @@ x-opencode-actor: eyJhbGciOiJFUzI1NiIsInR5cCI6Im9wZW5jb2RlLWFjdG9yK2p3dCIsImtpZC
 | الحقل        | القيمة                                            |
 | ------------ | ------------------------------------------------ |
 | `alg`        | `ES256`                                          |
-| `typ`        | `opencode-actor+jwt`                             |
+| `typ`        | `lm9-opencode-actor+jwt`                             |
 | `iss`        | `https://opencode.ai/inference`                  |
 | `aud`        | عنوان URL الأساسي للمزوّد دون شرطات مائلة في نهايته         |
 | `iat`, `exp` | `exp` بعد `iat` بـ 120 ثانية                     |
@@ -180,7 +180,7 @@ export async function sender(request: Request) {
     issuer: "https://opencode.ai/inference",
     audience: "https://llm.example.com/v1",
     algorithms: ["ES256"],
-    typ: "opencode-actor+jwt",
+    typ: "lm9-opencode-actor+jwt",
     maxTokenAge: "120s",
     clockTolerance: "5s",
   })
@@ -208,4 +208,4 @@ export async function sender(request: Request) {
 يفوترك المزوّد مقابل الرموز؛ ولا تخصم Console رصيدًا مقابلها. ومع ذلك تسجّل Console كل طلب
 وتكلفته باستخدام تسعير النموذج، لذا تشمله تقارير الاستخدام و[الميزانيات](/console/budgets).
 
-ولاستدعاء مزوّد من أدواتك بدل OpenCode، استخدم [API المزوّدين](/console/api/providers).
+ولاستدعاء مزوّد من أدواتك بدل LM9 OpenCode، استخدم [API المزوّدين](/console/api/providers).

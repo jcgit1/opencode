@@ -1,9 +1,9 @@
 import fs from "node:fs/promises"
 import path from "node:path"
 import { expect } from "bun:test"
-import { Config } from "@opencode/core/config"
-import { Generate } from "@opencode/core/generate"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
+import { Config } from "@lm9opencode/core/config"
+import { Generate } from "@lm9opencode/core/generate"
+import { makeLocationNode } from "@lm9opencode/util/effect/app-node"
 import { Effect, Layer, Predicate, Stream } from "effect"
 import { tmpdir } from "../../core/test/fixture/tmpdir"
 import { it } from "../../core/test/lib/effect"
@@ -50,14 +50,14 @@ const generate = makeLocationNode({
 
 it.live("uses base configuration without depending on process.cwd()", () =>
   Effect.gen(function* () {
-    const tmp = yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("opencode-generate-endpoint-")))
+    const tmp = yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("lm9-opencode-generate-endpoint-")))
     const global = path.join(tmp.path, "global")
     const project = path.join(tmp.path, "project")
     yield* Effect.promise(() => Promise.all([fs.mkdir(global), fs.mkdir(project)]))
     yield* Effect.promise(() =>
       Promise.all([
-        fs.writeFile(path.join(global, "opencode.json"), JSON.stringify({ model: "base/default" })),
-        fs.writeFile(path.join(project, "opencode.json"), JSON.stringify({ model: "project/default" })),
+        fs.writeFile(path.join(global, "lm9-opencode.json"), JSON.stringify({ model: "base/default" })),
+        fs.writeFile(path.join(project, "lm9-opencode.json"), JSON.stringify({ model: "project/default" })),
       ]),
     )
     const handler = yield* ServerFetch.make(
@@ -90,7 +90,7 @@ it.live("uses base configuration without depending on process.cwd()", () =>
 
 it.live("transcribes through the Generate service and wraps the result in data", () =>
   Effect.gen(function* () {
-    const tmp = yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("opencode-generate-transcription-")))
+    const tmp = yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("lm9-opencode-generate-transcription-")))
     const handler = yield* ServerFetch.make(
       {
         database: { path: ":memory:" },
@@ -106,7 +106,7 @@ it.live("transcribes through the Generate service and wraps the result in data",
           method: "POST",
           headers: { "content-type": "application/json" },
           body: JSON.stringify({
-            model: { providerID: "opencode", id: "grok-voice-transcribe-2.0" },
+            model: { providerID: "lm9-opencode", id: "grok-voice-transcribe-2.0" },
             audio: { data: "UklGRg==", mime: "audio/wav" },
             language: "en",
           }),
@@ -123,7 +123,7 @@ it.live("transcribes through the Generate service and wraps the result in data",
           method: "POST",
           headers: { "content-type": "application/json" },
           body: JSON.stringify({
-            model: { providerID: "opencode", id: "jeff-asr" },
+            model: { providerID: "lm9-opencode", id: "jeff-asr" },
             audio: { data: "UklGRg==", mime: "audio/wav" },
             timestamps: "segment",
           }),
@@ -143,7 +143,7 @@ it.live("transcribes through the Generate service and wraps the result in data",
 
 it.live("streams speech audio with its format's media type", () =>
   Effect.gen(function* () {
-    const tmp = yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("opencode-generate-speech-")))
+    const tmp = yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("lm9-opencode-generate-speech-")))
     const requests: unknown[] = []
     const speaker = makeLocationNode({
       service: Generate.Service,
@@ -179,7 +179,7 @@ it.live("streams speech audio with its format's media type", () =>
       { overrides: [Generate.node.replace(speaker)] },
     )
     const body = {
-      model: { providerID: "opencode", id: "eleven-v4-turbo" },
+      model: { providerID: "lm9-opencode", id: "eleven-v4-turbo" },
       text: "Hola [laughs]",
       voice: "A3b5TePKEPlJ2JbL6n1c",
       format: "wav",
@@ -205,7 +205,7 @@ it.live("streams speech audio with its format's media type", () =>
 
 it.live("rejects unknown image, decision and transcription models and duplicate question names", () =>
   Effect.gen(function* () {
-    const tmp = yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("opencode-generate-media-")))
+    const tmp = yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("lm9-opencode-generate-media-")))
     const handler = yield* ServerFetch.make({
       database: { path: ":memory:" },
       config: { directory: tmp.path },

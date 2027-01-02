@@ -4,7 +4,7 @@
 
 #[cfg(not(target_os = "macos"))]
 mod stub {
-    use opencode_kernel::Slot;
+    use lm9_opencode_kernel::Slot;
 
     use crate::App;
 
@@ -33,8 +33,8 @@ mod macos {
     use std::process::{Command, Stdio};
     use std::sync::mpsc::{self, TryRecvError};
 
-    use opencode_i18n::t;
-    use opencode_kernel::Slot;
+    use lm9_opencode_i18n::t;
+    use lm9_opencode_kernel::Slot;
 
     use crate::App;
     use crate::status_toast;
@@ -78,7 +78,7 @@ mod macos {
     }
 
     impl App {
-        /// Installs the bundled `opencode-cli` binary onto `PATH` off the UI thread and reports
+        /// Installs the bundled `lm9-opencode-cli` binary onto `PATH` off the UI thread and reports
         /// completion or errors via status toasts.
         pub(crate) fn install_cli(&mut self) {
             let attempt = {
@@ -157,15 +157,15 @@ mod macos {
         }
         let Some(source) = find_bundled_cli() else {
             return InstallResult::Failed(
-                "Bundled opencode-cli was not found in this build. Install from a packaged macOS app bundle."
+                "Bundled lm9-opencode-cli was not found in this build. Install from a packaged macOS app bundle."
                     .into(),
             );
         };
         let Some(source_str) = source.to_str() else {
-            return InstallResult::Failed("Bundled opencode-cli path is not valid UTF-8.".into());
+            return InstallResult::Failed("Bundled lm9-opencode-cli path is not valid UTF-8.".into());
         };
         if source_str.contains(['\0', '\r', '\n']) {
-            return InstallResult::Failed("Bundled opencode-cli path contains invalid characters.".into());
+            return InstallResult::Failed("Bundled lm9-opencode-cli path contains invalid characters.".into());
         }
         let target = Path::new(SYSTEM_TARGET);
         if std::fs::symlink_metadata(target).is_ok_and(|m| m.file_type().is_dir()) {
@@ -193,7 +193,7 @@ mod macos {
     fn find_bundled_cli() -> Option<PathBuf> {
         let exe = std::env::current_exe().ok()?;
         let exe = std::fs::canonicalize(&exe).unwrap_or(exe);
-        let candidate = exe.parent()?.parent()?.join("Resources").join("opencode-cli");
+        let candidate = exe.parent()?.parent()?.join("Resources").join("lm9-opencode-cli");
         let meta = std::fs::metadata(&candidate).ok()?;
         if !meta.is_file() || (meta.permissions().mode() & 0o111 == 0) {
             return None;
@@ -266,7 +266,7 @@ end run"#;
         let home = rune::dirs::home_from(|k| std::env::var_os(k)).ok_or_else(|| {
             std::io::Error::new(std::io::ErrorKind::NotFound, "Home directory unavailable")
         })?;
-        let target = home.join(".opencode").join("bin").join("opencode");
+        let target = home.join(".opencode").join("bin").join("lm9-opencode");
         install_symlink_direct(source, &target)?;
         Ok(target)
     }

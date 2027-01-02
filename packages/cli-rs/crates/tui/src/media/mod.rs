@@ -13,11 +13,11 @@ pub mod zoom;
 
 use std::time::Instant;
 
-use opencode_local::cli_config::Info;
+use lm9_opencode_local::cli_config::Info;
 use opentui::native::{CapabilityFlags, ImageProtocol, KittyImageTransport, Multiplexer};
 use opentui::widget::WeakWidget;
 
-use opencode_api::generated::LocationRef;
+use lm9_opencode_api::generated::LocationRef;
 
 use self::model::MediaItem;
 pub use self::scan::{gallery, open_gallery};
@@ -206,7 +206,7 @@ pub(crate) fn picture_pixels(tui: &Tui, (width, height): (u16, u16)) -> (u32, u3
 }
 
 /// A decoded picture as an image of this app.
-pub(crate) fn image(tui: &Tui, pixels: &opencode_plugin::image::Pixels) -> Option<opentui::native::Image> {
+pub(crate) fn image(tui: &Tui, pixels: &lm9_opencode_plugin::image::Pixels) -> Option<opentui::native::Image> {
     let context = tui.app.session().context();
     opentui::native::Image::from_rgba(context, pixels.width, pixels.height, &pixels.rgba).ok()
 }
@@ -437,7 +437,7 @@ fn measure(view: &View, screen: Clip, scrolls: &[(u32, WeakWidget)]) -> (f64, bo
 /// URIs, so a data URI of many megabytes is not kept as a key.
 fn file_key(item: &MediaItem) -> String {
     let inline = || model::content_key(item).map(|key| key.to_string());
-    model::media_file_key(item).or_else(inline).unwrap_or_else(|| opencode_util::hash::sha256_hex(item.uri.as_bytes()))
+    model::media_file_key(item).or_else(inline).unwrap_or_else(|| lm9_opencode_util::hash::sha256_hex(item.uri.as_bytes()))
 }
 
 /// Whether the session may show any media: what `session.media.view` needs, which the keymap asks at every key. It
@@ -463,15 +463,15 @@ pub fn has_media(tui: &Tui, session: &SessionID) -> bool {
 
 /// The mentions of this TUI: `~/` paths name this machine's home while the server runs here.
 pub fn mentioned<'a>(tui: &Tui, exists: &'a dyn Fn(&str, &LocationRef) -> bool) -> model::Mentioned<'a> {
-    static HOME: std::sync::LazyLock<String> = std::sync::LazyLock::new(opencode_local::paths::home);
+    static HOME: std::sync::LazyLock<String> = std::sync::LazyLock::new(lm9_opencode_local::paths::home);
     let home = (tui.startup.args.local && !HOME.is_empty()).then_some(HOME.as_str());
     model::Mentioned { home, exists }
 }
 
-/// `useRichMedia`: the `rich_media` flag, from the TUI's own config, its channel (`OPENCODE_TUI_CHANNEL`, else
-/// `OPENCODE_CHANNEL`) and `OPENCODE_FLAGS`.
+/// `useRichMedia`: the `rich_media` flag, from the TUI's own config, its channel (`LM9_OPENCODE_TUI_CHANNEL`, else
+/// `LM9_OPENCODE_CHANNEL`) and `LM9_OPENCODE_FLAGS`.
 pub fn rich_media(info: &Info, channel: &str, overrides: Option<&str>) -> bool {
-    opencode_local::flag::enabled("rich_media", info.experimental.as_ref(), channel, overrides)
+    lm9_opencode_local::flag::enabled("rich_media", info.experimental.as_ref(), channel, overrides)
 }
 
 /// `useTranscriptMedia`: whether the transcript shows the files tools return: with rich media unless

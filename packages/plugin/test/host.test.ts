@@ -11,7 +11,7 @@ const source = 'throw new Error("Plugin code must not run during resolution")'
 const name = "@fixture/plugin"
 
 async function fixture(files: Record<string, string>, installed = false) {
-  const root = await realpath(await mkdtemp(path.join(tmpdir(), "opencode-host-")))
+  const root = await realpath(await mkdtemp(path.join(tmpdir(), "lm9-opencode-host-")))
   const directory = installed ? path.join(root, "node_modules", name) : root
   await Promise.all(
     Object.entries(files).map(async ([file, content]) => {
@@ -204,7 +204,7 @@ describe("Host.resolve", () => {
   it("resolves a local directory through its package.json exports, as the published package", async () => {
     await using plugin = await fixture({
       "package.json": JSON.stringify({
-        name: "opencode-acme-plugin",
+        name: "lm9-opencode-acme-plugin",
         exports: { ".": "./src/index.ts", "./gui-experimental": "./gui/plugin.toml" },
       }),
       "src/index.ts": source,
@@ -296,7 +296,7 @@ describe("Host.resolve", () => {
 
     await using exported = await fixture({
       "package.json": JSON.stringify({
-        name: "opencode-explicit-v2",
+        name: "lm9-opencode-explicit-v2",
         exports: { "./gui-experimental": "./gui/plugin.toml" },
       }),
       "gui/plugin.toml": 'id = "explicit"\ncontract = "2.0"\n',
@@ -451,7 +451,7 @@ describe("Host.resolve", () => {
     await using root = await fixture({})
     await using v1 = await fixture({
       "package.json": JSON.stringify({
-        name: "opencode-retarget",
+        name: "lm9-opencode-retarget",
         exports: { ".": "./dist/v1.js", "./tui": "./dist/tui-v1.js", "./gui-experimental": "./gui/plugin.toml" },
       }),
       "dist/v1.js": source,
@@ -460,7 +460,7 @@ describe("Host.resolve", () => {
     })
     await using v2 = await fixture({
       "package.json": JSON.stringify({
-        name: "opencode-retarget",
+        name: "lm9-opencode-retarget",
         exports: { ".": "./dist/v2.js", "./tui": "./dist/tui-v2.js", "./gui-experimental": "./gui/plugin.toml" },
       }),
       "dist/v2.js": source,

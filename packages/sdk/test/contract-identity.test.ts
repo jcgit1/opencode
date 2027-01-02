@@ -1,40 +1,40 @@
 import { expect, test } from "bun:test"
-import { EnvironmentDriver } from "@opencode/core/environment/driver"
-import { EnvironmentFiles } from "@opencode/core/environment/files"
-import { Location as CoreLocation } from "@opencode/core/location"
-import { Identity } from "@opencode/core/machine/identity"
-import { WorkerClient } from "@opencode/core/machine/worker-client"
-import { WorkspaceDriver } from "@opencode/core/workspace/driver"
-import { SessionInbox as CoreSessionInbox } from "@opencode/core/session/inbox"
-import { SessionMessage as CoreSessionMessage } from "@opencode/core/session/message"
-import { Agent } from "@opencode/schema/agent"
-import { Config } from "@opencode/schema/config"
-import { Environment } from "@opencode/schema/environment"
-import { Event } from "@opencode/schema/event"
-import { Location } from "@opencode/schema/location"
-import { Model } from "@opencode/schema/model"
-import { Project } from "@opencode/schema/project"
-import { Provider } from "@opencode/schema/provider"
-import { WebSearch } from "@opencode/schema/websearch"
-import { Session } from "@opencode/schema/session"
-import { SessionInbox } from "@opencode/schema/session-inbox"
-import { SessionMessage } from "@opencode/schema/session-message"
-import { Tool } from "@opencode/schema/tool"
-import { Workspace } from "@opencode/schema/workspace"
-import { Worktree } from "@opencode/schema/worktree"
-import { Api } from "@opencode/server/api"
-import { ClientApi } from "@opencode/protocol/client"
+import { EnvironmentDriver } from "@lm9opencode/core/environment/driver"
+import { EnvironmentFiles } from "@lm9opencode/core/environment/files"
+import { Location as CoreLocation } from "@lm9opencode/core/location"
+import { Identity } from "@lm9opencode/core/machine/identity"
+import { WorkerClient } from "@lm9opencode/core/machine/worker-client"
+import { WorkspaceDriver } from "@lm9opencode/core/workspace/driver"
+import { SessionInbox as CoreSessionInbox } from "@lm9opencode/core/session/inbox"
+import { SessionMessage as CoreSessionMessage } from "@lm9opencode/core/session/message"
+import { Agent } from "@lm9opencode/schema/agent"
+import { Config } from "@lm9opencode/schema/config"
+import { Environment } from "@lm9opencode/schema/environment"
+import { Event } from "@lm9opencode/schema/event"
+import { Location } from "@lm9opencode/schema/location"
+import { Model } from "@lm9opencode/schema/model"
+import { Project } from "@lm9opencode/schema/project"
+import { Provider } from "@lm9opencode/schema/provider"
+import { WebSearch } from "@lm9opencode/schema/websearch"
+import { Session } from "@lm9opencode/schema/session"
+import { SessionInbox } from "@lm9opencode/schema/session-inbox"
+import { SessionMessage } from "@lm9opencode/schema/session-message"
+import { Tool } from "@lm9opencode/schema/tool"
+import { Workspace } from "@lm9opencode/schema/workspace"
+import { Worktree } from "@lm9opencode/schema/worktree"
+import { Api } from "@lm9opencode/server/api"
+import { ClientApi } from "@lm9opencode/protocol/client"
 
 const SDK = await import("../src/index")
 const SDKEffect = await import("../src/effect")
-const CoreAgent = await import("@opencode/core/agent")
-const CoreEnvironment = await import("@opencode/core/environment/index")
-const CoreTool = await import("@opencode/core/tool")
-const CoreWorkspace = await import("@opencode/core/workspace")
-const CoreModel = await import("@opencode/core/model")
-const CoreProject = await import("@opencode/core/project")
-const CoreSession = await import("@opencode/core/session")
-const CoreWorktree = await import("@opencode/core/worktree")
+const CoreAgent = await import("@lm9opencode/core/agent")
+const CoreEnvironment = await import("@lm9opencode/core/environment/index")
+const CoreTool = await import("@lm9opencode/core/tool")
+const CoreWorkspace = await import("@lm9opencode/core/workspace")
+const CoreModel = await import("@lm9opencode/core/model")
+const CoreProject = await import("@lm9opencode/core/project")
+const CoreSession = await import("@lm9opencode/core/session")
+const CoreWorktree = await import("@lm9opencode/core/worktree")
 
 test("re-exports canonical contracts directly from Schema", () => {
   expect(SDK.Agent).toBe(Agent)
@@ -61,7 +61,7 @@ test("re-exports canonical contracts directly from Schema", () => {
     "Integration",
     "Location",
     "Model",
-    "OpenCode",
+    "LM9 OpenCode",
     "Permission",
     "PermissionSaved",
     "Project",
@@ -120,7 +120,7 @@ test("Core and Server reuse the authoritative Schema and Protocol values", () =>
 })
 
 
-test("re-exports workspace and environment driver contracts from @opencode/sdk/effect", () => {
+test("re-exports workspace and environment driver contracts from @lm9opencode/sdk/effect", () => {
   expect(SDKEffect.WorkspaceDriver).toBe(WorkspaceDriver)
   expect(SDKEffect.EnvironmentDriver).toBe(EnvironmentDriver)
   expect(SDKEffect.EnvironmentFiles).toBe(EnvironmentFiles)

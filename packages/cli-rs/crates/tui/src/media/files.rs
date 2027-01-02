@@ -9,20 +9,20 @@ use base64::Engine;
 use futures_util::FutureExt;
 use futures_util::StreamExt;
 use futures_util::future::{BoxFuture, Shared};
-use opencode_api::calls;
-use opencode_api::client::{Call, Client};
-use opencode_api::error::Error as ApiError;
-use opencode_api::generated::{
+use lm9_opencode_api::calls;
+use lm9_opencode_api::client::{Call, Client};
+use lm9_opencode_api::error::Error as ApiError;
+use lm9_opencode_api::generated::{
     BlobID, ExperimentalBlobContentInput, ExperimentalMediaGetInput, FileNotFoundError, FileReadInput,
     LocationQueryInput, MediaHash, SessionID, SessionMessageGetInput, SessionMessageID,
 };
-use opencode_plugin::image::Pixels;
-use opencode_tui_ui::prompt_input::attach::data_uri;
+use lm9_opencode_plugin::image::Pixels;
+use lm9_opencode_tui_ui::prompt_input::attach::data_uri;
 
 use tokio::io::AsyncWriteExt;
 
 use super::model::{MEDIA_EXTENSIONS, MediaItem, blob, lazy, location_path, media_hash, message_media, percent_decode};
-use opencode_util::path::Flavor;
+use lm9_opencode_util::path::Flavor;
 
 const DAY: Duration = Duration::from_secs(24 * 60 * 60);
 
@@ -86,7 +86,7 @@ impl MediaFiles {
 
     /// The file for `name`, and a temporary one to rename to it once written.
     fn paths(&self, name: &str, extension: &str) -> (PathBuf, PathBuf) {
-        let temporary = format!("{name}{extension}.{}.tmp", opencode_local::id::v4());
+        let temporary = format!("{name}{extension}.{}.tmp", lm9_opencode_local::id::v4());
         (self.directory.join(format!("{name}{extension}")), self.directory.join(temporary))
     }
 
@@ -105,7 +105,7 @@ impl MediaFiles {
 
     /// Writes `bytes` under their own hash. Blocks.
     pub fn write(&self, bytes: &[u8], extension: &str) -> std::io::Result<PathBuf> {
-        self.ensure(&opencode_util::hash::sha256_hex(bytes), extension, bytes)
+        self.ensure(&lm9_opencode_util::hash::sha256_hex(bytes), extension, bytes)
     }
 }
 
@@ -374,8 +374,8 @@ async fn download(
     let tag = response.header("etag").unwrap_or_default().to_owned();
     let name = match hash {
         Some(hash) => hash.to_owned(),
-        None if tag.is_empty() => opencode_local::id::v4().to_string(),
-        None => opencode_util::hash::sha256_hex(format!("{url}\n{tag}").as_bytes()),
+        None if tag.is_empty() => lm9_opencode_local::id::v4().to_string(),
+        None => lm9_opencode_util::hash::sha256_hex(format!("{url}\n{tag}").as_bytes()),
     };
     if let Some(path) = existing(name.clone()).await? {
         return Ok(Some(Origin { path, version: tag }));
@@ -433,8 +433,8 @@ pub async fn picture(item: MediaItem, sources: Sources, target: Option<(u32, u32
     let _turn = DECODING.acquire().await.map_err(|error| error.to_string())?;
     blocking(move || {
         let pixels = match target {
-            Some(target) => opencode_plugin::image::thumbnail(&bytes, target),
-            None => opencode_plugin::image::decode(&bytes),
+            Some(target) => lm9_opencode_plugin::image::thumbnail(&bytes, target),
+            None => lm9_opencode_plugin::image::decode(&bytes),
         };
         pixels.ok_or_else(|| "The picture does not decode".into())
     })
@@ -457,7 +457,7 @@ async fn local_file(item: &MediaItem, local_server: bool) -> Option<PathBuf> {
     }
     let uri = if item.uri.starts_with("file:") { Some(&*item.uri) } else { item.source.as_deref() };
     let file =
-        uri.filter(|_| local_server).and_then(|uri| opencode_api::js::parse_url(uri).ok()?.to_file_path().ok())?;
+        uri.filter(|_| local_server).and_then(|uri| lm9_opencode_api::js::parse_url(uri).ok()?.to_file_path().ok())?;
     exists(file).await
 }
 
@@ -515,7 +515,7 @@ async fn read_server_file(item: &MediaItem, client: &Client) -> Result<Vec<u8>, 
 /// The read of a `file:` uri inside the item's Location.
 fn server_file(item: &MediaItem) -> Result<FileReadInput, String> {
     let unreadable = || format!("Cannot read {} from this terminal", item.uri);
-    let url = opencode_api::js::parse_url(&item.uri).map_err(|_| unreadable())?;
+    let url = lm9_opencode_api::js::parse_url(&item.uri).map_err(|_| unreadable())?;
     let location = item.location.as_ref().ok_or_else(unreadable)?;
     if url.scheme() != "file" || url.host_str().is_some_and(|host| !host.is_empty()) {
         return Err(unreadable());
@@ -535,7 +535,7 @@ fn server_file(item: &MediaItem) -> Result<FileReadInput, String> {
 mod tests {
     use super::*;
     use crate::media::model::MediaKind;
-    use opencode_api::memory::{Memory, Route};
+    use lm9_opencode_api::memory::{Memory, Route};
 
     fn item(uri: &str, mime: &str, name: Option<&str>) -> MediaItem {
         MediaItem {
@@ -560,10 +560,10 @@ mod tests {
 
     #[tokio::test]
     async fn blob_caches_by_hash_and_lazy_tries_media_before_message() {
-        let dir = opencode_util::temp::tempdir().unwrap();
-        let hash = opencode_util::hash::sha256_hex(b"blob-bytes");
-        let legacy_hash = opencode_util::hash::sha256_hex(b"legacy-bytes");
-        let inline_hash = opencode_util::hash::sha256_hex(b"inline-bytes");
+        let dir = lm9_opencode_util::temp::tempdir().unwrap();
+        let hash = lm9_opencode_util::hash::sha256_hex(b"blob-bytes");
+        let legacy_hash = lm9_opencode_util::hash::sha256_hex(b"legacy-bytes");
+        let inline_hash = lm9_opencode_util::hash::sha256_hex(b"inline-bytes");
         let inline_b64 = base64::engine::general_purpose::STANDARD.encode(b"inline-bytes");
         let memory = Memory::new(vec![
             Route::body(

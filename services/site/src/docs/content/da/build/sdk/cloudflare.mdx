@@ -1,22 +1,22 @@
 ---
 title: "Cloudflare"
-description: "Kør OpenCode inde i et Cloudflare Durable Object med @opencode/sdk/workerd, understøttet af objektets SQLite-lagring."
+description: "Kør LM9 OpenCode inde i et Cloudflare Durable Object med @lm9opencode/sdk/workerd, understøttet af objektets SQLite-lagring."
 ---
 
-Brug `@opencode/sdk/workerd` i et Cloudflare Durable Object. Profilen bruger objektets SQLite-lager, gemmer hændelser til gendannelse, hvis instansen fjernes fra hukommelsen, og erstatter de lokale filsystem- og procestjenester, der ikke er tilgængelige.
+Brug `@lm9opencode/sdk/workerd` i et Cloudflare Durable Object. Profilen bruger objektets SQLite-lager, gemmer hændelser til gendannelse, hvis instansen fjernes fra hukommelsen, og erstatter de lokale filsystem- og procestjenester, der ikke er tilgængelige.
 
 ```sh
-bun add @opencode/sdk
+bun add @lm9opencode/sdk
 ```
 
 Genbrug én vært i hele Durable Object-instansens levetid i stedet for at oprette en ny ved hver anmodning.
 
 ```ts
-import { OpenCodeWorkerd } from "@opencode/sdk/workerd"
+import { OpenCodeWorkerd } from "@lm9opencode/sdk/workerd"
 import myPlugin from "./my-plugin"
 
 export class OpenCodeDO {
-  private readonly opencode: Promise<OpenCodeWorkerd.Interface>
+  private readonly lm9-opencode: Promise<OpenCodeWorkerd.Interface>
 
   constructor(state: DurableObjectState) {
     this.opencode = state.blockConcurrencyWhile(() =>
@@ -29,7 +29,7 @@ export class OpenCodeDO {
   }
 
   async fetch() {
-    const opencode = await this.opencode
+    const lm9-opencode = await this.opencode
     return Response.json(await opencode.server.info())
   }
 }
@@ -45,7 +45,7 @@ constructor(state: DurableObjectState) {
 }
 ```
 
-Wrangler bruger pakkebetingelsen `workerd` til at vælge de OpenCode-implementeringer, der fungerer i Workerd. Cloudflare kan fjerne et Durable Object fra hukommelsen uden at køre oprydningen, så det skal fungere, selv hvis `close()` ikke kaldes.
+Wrangler bruger pakkebetingelsen `workerd` til at vælge de LM9 OpenCode-implementeringer, der fungerer i Workerd. Cloudflare kan fjerne et Durable Object fra hukommelsen uden at køre oprydningen, så det skal fungere, selv hvis `close()` ikke kaldes.
 
 ```jsonc title="wrangler.jsonc"
 {
@@ -55,7 +55,7 @@ Wrangler bruger pakkebetingelsen `workerd` til at vælge de OpenCode-implementer
 
 ## Videresend udgående anmodninger
 
-Send `fetch` for at lede OpenCodes udgående HTTP-anmodninger (OpenCode Console-konfiguration, modelanmodninger, webhentning og websøgning, well-known-konfiguration og eksterne MCP-servere) gennem din egen handler, f.eks. en Service Binding. Agentkode i Code Mode bruger fortsat `globalThis.fetch`.
+Send `fetch` for at lede OpenCodes udgående HTTP-anmodninger (LM9 OpenCode Console-konfiguration, modelanmodninger, webhentning og websøgning, well-known-konfiguration og eksterne MCP-servere) gennem din egen handler, f.eks. en Service Binding. Agentkode i Code Mode bruger fortsat `globalThis.fetch`.
 
 ```ts
 OpenCodeWorkerd.create({
@@ -69,13 +69,13 @@ OpenCodeWorkerd.create({
 
 ## Tilpas
 
-Tilpas din OpenCode-instans ved at registrere plugins, der er bundlet med din
+Tilpas din LM9 OpenCode-instans ved at registrere plugins, der er bundlet med din
 Worker. Send plugins til `OpenCodeWorkerd.create()` for at tilpasse agenter, modeller,
 værktøjer og anden adfærd:
 
 ```ts
-import { Plugin } from "@opencode/plugin"
-import { OpenCodeWorkerd } from "@opencode/sdk/workerd"
+import { Plugin } from "@lm9opencode/plugin"
+import { OpenCodeWorkerd } from "@lm9opencode/sdk/workerd"
 
 const plugin = Plugin.define({
   id: "customize-agent",

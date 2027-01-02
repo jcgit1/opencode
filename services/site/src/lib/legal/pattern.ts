@@ -295,7 +295,7 @@ const preset = (name: string, params: Partial<PatternParams>) => ({ name, params
 
 export const presets = [
   // The site's c3 grid: 53 × 48 squares, the outer ones 0.8875mm from the sheet's sides and top, the last row ending at 189.3125mm.
-  preset("OpenCode grid", { field: { x: 0, y: 0, w: 210.2, h: 189.3125 }, count: 53, cy: 93.1 / 189.3125 }),
+  preset("LM9 OpenCode grid", { field: { x: 0, y: 0, w: 210.2, h: 189.3125 }, count: 53, cy: 93.1 / 189.3125 }),
   preset("Aligned grid", {
     align: "text",
     // Its last row on the fitted 2.494mm pitch ends at 187.518mm, the last one above 189.3mm.

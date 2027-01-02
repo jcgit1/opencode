@@ -2,8 +2,8 @@
 // popover it opens. Shows server requests in async tasks, server events as signals, a plugin
 // signal as a memo version, and a composer pill whose popover the host owns.
 
-const plugin = require("@opencode/plugin");
-const ui = require("@opencode/ui");
+const plugin = require("@lm9opencode/plugin");
+const ui = require("@lm9opencode/ui");
 
 /**
  * @typedef {{ status: "active" | "paused" | "complete", objective: string }} Goal

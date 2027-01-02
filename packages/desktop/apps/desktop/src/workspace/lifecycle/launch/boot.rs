@@ -11,8 +11,8 @@ pub(super) mod prewarm;
 #[cfg(target_arch = "wasm32")]
 mod web;
 
-use opencode_kit::client::{Request, Server};
-use opencode_kit::project::{WireProject, commit_projects, parse_active_session_ids_bytes, parse_projects_wire_bytes};
+use lm9_opencode_kit::client::{Request, Server};
+use lm9_opencode_kit::project::{WireProject, commit_projects, parse_active_session_ids_bytes, parse_projects_wire_bytes};
 use rune::Tx;
 use rune::time::Instant;
 use rustc_hash::FxHashSet;
@@ -37,7 +37,7 @@ pub fn write_profile() {
     }
 }
 
-/// `opencode-desktop --warm-gpu`: what the setup runs once after an install, in a process nobody
+/// `lm9-opencode-desktop --warm-gpu`: what the setup runs once after an install, in a process nobody
 /// waits for (`apps/installer` `first_start`). It makes the GPU device and Rune's pipelines
 /// with no window (`rune::warm_gpu_cache`) and exits. Direct3D keeps what that leaves (its
 /// shader-cache databases, made with 184 flushed commits inside `D3D12CreateDevice`, and the
@@ -50,19 +50,19 @@ pub fn warm_gpu_if_asked() {
     if std::env::args().nth(1).as_deref() != Some("--warm-gpu") { return; }
     let code = match rune::warm_gpu_cache() {
         Ok(()) => 0,
-        Err(why) => { eprintln!("opencode-rune: the GPU's cache was not made: {why}"); 1 }
+        Err(why) => { eprintln!("lm9-opencode-rune: the GPU's cache was not made: {why}"); 1 }
     };
     std::process::exit(code);
 }
 
-/// `opencode-desktop --version`: the version and the release channel it was built for.
-/// On Linux, when `RUNE_STAGE_WARM=1` or `OPENCODE_STAGE_WARM=1` is also set by background
+/// `lm9-opencode-desktop --version`: the version and the release channel it was built for.
+/// On Linux, when `RUNE_STAGE_WARM=1` or `LM9_OPENCODE_STAGE_WARM=1` is also set by background
 /// update staging, `rune::handoff::stage_warm_linux_on_version_if_asked` prints and flushes the
 /// banner and warms fontconfig and headless GPU caches under a hard 3 s `_exit(0)` watchdog.
 #[cfg(not(target_arch = "wasm32"))]
 pub fn print_version_if_asked() {
     if std::env::args().nth(1).as_deref() == Some("--version") {
-        let banner = format!("opencode-rune {} ({})", crate::updater::build_version(), crate::updater::build_channel());
+        let banner = format!("lm9-opencode-rune {} ({})", crate::updater::build_version(), crate::updater::build_channel());
         #[cfg(target_os = "linux")]
         rune::handoff::stage_warm_linux_on_version_if_asked(&banner);
         // A reader that went away (a GUI-subsystem exe captured by a shell that stopped waiting) is
@@ -74,7 +74,7 @@ pub fn print_version_if_asked() {
     }
 }
 
-/// `opencode-desktop --unwind-check`: panics 17 frames deep, each frame holding a destructor,
+/// `lm9-opencode-desktop --unwind-check`: panics 17 frames deep, each frame holding a destructor,
 /// once under `catch_unwind` and once on a thread, and says whether both ended as panics do and
 /// every destructor ran; exit 0 when they did. The packaged macOS build changes how its
 /// functions' unwind entries are stored (`scripts/rustc-compact-unwind.sh`), and the app relies
@@ -109,13 +109,13 @@ pub fn unwind_check_if_asked() {
     std::process::exit(if caught && alone && dropped == 34 { 0 } else { 1 });
 }
 
-/// Window title (`"OpenCode"` on stable, `"OpenCode Dev"` on dev/local, or `OPENCODE_RUNE_WINDOW_TITLE`).
+/// Window title (`"LM9 OpenCode"` on stable, `"LM9 OpenCode Dev"` on dev/local, or `LM9_OPENCODE_RUNE_WINDOW_TITLE`).
 pub fn window_title() -> &'static str {
     #[cfg(not(target_arch = "wasm32"))]
-    let fallback = win_install::default_name(option_env!("OPENCODE_RUNE_BUILD_CHANNEL"));
+    let fallback = win_install::default_name(option_env!("LM9_OPENCODE_RUNE_BUILD_CHANNEL"));
     #[cfg(target_arch = "wasm32")]
-    let fallback = match option_env!("OPENCODE_RUNE_BUILD_CHANNEL") { Some("stable") => "OpenCode", Some("beta") => "OpenCode (Rune) Beta", _ => "OpenCode Dev" };
-    option_env!("OPENCODE_RUNE_WINDOW_TITLE").unwrap_or(fallback)
+    let fallback = match option_env!("LM9_OPENCODE_RUNE_BUILD_CHANNEL") { Some("stable") => "LM9 OpenCode", Some("beta") => "LM9 OpenCode (Rune) Beta", _ => "LM9 OpenCode Dev" };
+    option_env!("LM9_OPENCODE_RUNE_WINDOW_TITLE").unwrap_or(fallback)
 }
 
 /// The build's identity: its name, its app id (the Windows AppUserModelID, the uninstall
@@ -124,10 +124,10 @@ pub fn window_title() -> &'static str {
 #[cfg(not(target_arch = "wasm32"))]
 pub fn product() -> win_install::Product {
     let product = win_install::Product::from_build(
-        option_env!("OPENCODE_RUNE_WINDOW_TITLE"),
-        option_env!("OPENCODE_RUNE_BUNDLE_ID"),
-        option_env!("OPENCODE_RUNE_BUILD_CHANNEL"),
-        option_env!("OPENCODE_RUNE_URL_SCHEME"),
+        option_env!("LM9_OPENCODE_RUNE_WINDOW_TITLE"),
+        option_env!("LM9_OPENCODE_RUNE_BUNDLE_ID"),
+        option_env!("LM9_OPENCODE_RUNE_BUILD_CHANNEL"),
+        option_env!("LM9_OPENCODE_RUNE_URL_SCHEME"),
         crate::updater::build_version(),
     );
     // `--app-id=<id>`, honoured only when `RUNE_DIRS_ROOT` moves every folder the app writes: a
@@ -188,7 +188,7 @@ pub fn apply_app_icon() {
         let bundled = std::env::current_exe().ok().and_then(|exe| Some(exe.parent()?.parent()?.join("Resources/icon.icns"))).is_some_and(|icon| icon.is_file());
         if !bundled {
             // Keep `.icns` as `const` so only the 512×512 `ic09` PNG (with Dock inset/shadow) ships.
-            const ICNS: &[u8] = match option_env!("OPENCODE_RUNE_BUILD_CHANNEL") {
+            const ICNS: &[u8] = match option_env!("LM9_OPENCODE_RUNE_BUILD_CHANNEL") {
                 Some(ch) if matches!(ch.as_bytes(), b"stable") => include_bytes!("../../../../assets/icon-prod/icon.icns"),
                 _ => include_bytes!("../../../../assets/icon-dev/icon.icns"),
             };
@@ -227,9 +227,9 @@ pub fn initial_server() -> Server {
     // This connection is also cloned by restore, prefetch and reconnect. Negotiating media
     // references can initialize a server location and count it as a project visit. A shared
     // reader must therefore take ordinary message payloads, including for the initial page.
-    let server = Server::new(&explicit.unwrap_or_else(opencode_kit::client::default_server));
+    let server = Server::new(&explicit.unwrap_or_else(lm9_opencode_kit::client::default_server));
     if !crate::servers::has_explicit_server() && !crate::servers::local_server_disabled() && !deferred() {
-        opencode_kit::local_service::discover_local_server(&server)
+        lm9_opencode_kit::local_service::discover_local_server(&server)
     } else {
         server
     }
@@ -241,8 +241,8 @@ pub fn defer() { DEFERRED.store(true, Ordering::Relaxed); }
 pub fn deferred() -> bool { DEFERRED.load(Ordering::Relaxed) }
 
 /// Tier-0 reads for Home and routed sessions: pure SQLite/memory endpoints with zero
-/// `LocationMiddleware` fan-out. The projects' answer says whether the server is OpenCode's.
-const TIER0_READS: [&str; 3] = ["/api/project", opencode_kit::client::SESSION_INDEX_PATH, "/api/session/active"];
+/// `LocationMiddleware` fan-out. The projects' answer says whether the server is LM9 OpenCode's.
+const TIER0_READS: [&str; 3] = ["/api/project", lm9_opencode_kit::client::SESSION_INDEX_PATH, "/api/session/active"];
 
 /// Telemetry path labels for Tier-1 boot catalogs (matched 1:1 with `PickerList::ALL`).
 #[cfg(not(target_arch = "wasm32"))]
@@ -266,7 +266,7 @@ fn has_verified_info(server: &Server) -> bool {
 }
 
 /// The page, as it starts: adopts `window.opencodeStarted` (including any `boot.js` `?session=`
-/// prefetch carrying `X-OpenCode-Capabilities: experimental-media-uri`) and ensures Tier-0 GETs
+/// prefetch carrying `X-LM9 OpenCode-Capabilities: experimental-media-uri`) and ensures Tier-0 GETs
 /// are in flight while the module starts and draws its first frame.
 #[cfg(target_arch = "wasm32")]
 pub fn start_first_reads() {
@@ -279,21 +279,21 @@ pub fn start_first_reads() {
 /// staged catalogs (synchronous for headless snapshots; non-blocking after connect otherwise).
 pub struct First {
     projects: Vec<WireProject>,
-    sessions: Option<Vec<opencode_kit::model::SessionInfo>>,
+    sessions: Option<Vec<lm9_opencode_kit::model::SessionInfo>>,
     active: Option<HashSet<String>>,
     tier1: Option<[Option<Value>; 4]>,
 }
 
-fn optional_index<T>(r: Result<T, opencode_kit::wire_error::WireError>) -> Result<Option<T>, String> {
+fn optional_index<T>(r: Result<T, lm9_opencode_kit::wire_error::WireError>) -> Result<Option<T>, String> {
     match r { Ok(v) => Ok(Some(v)), Err(e) if e.transient() => Err(e.to_string()), Err(_) => Ok(None) }
 }
 
 impl First {
     pub fn fetch_sync(server: &Server) -> Result<First, String> {
         #[cfg(not(target_arch = "wasm32"))]
-        { opencode_kit::async_task::block_on_fast(Self::fetch(server)) }
+        { lm9_opencode_kit::async_task::block_on_fast(Self::fetch(server)) }
         #[cfg(target_arch = "wasm32")]
-        { opencode_kit::async_task::try_block_on_ready(Self::fetch(server)).unwrap_or_else(|| Err("deferred on wasm32".to_owned())) }
+        { lm9_opencode_kit::async_task::try_block_on_ready(Self::fetch(server)).unwrap_or_else(|| Err("deferred on wasm32".to_owned())) }
     }
 
     pub async fn fetch(server: &Server) -> Result<First, String> { Self::fetch_with_tier1(server, !deferred()).await }
@@ -331,7 +331,7 @@ impl First {
         // drain retries cleanly instead of committing an empty session list.
         #[cfg(not(target_arch = "wasm32"))]
         let (projects, sessions, active, tier1) = {
-            use opencode_kit::async_task::block_on_fast;
+            use lm9_opencode_kit::async_task::block_on_fast;
             fn join<T>(t: std::thread::ScopedJoinHandle<'_, T>) -> Result<T, String> { t.join().map_err(|_| "first read panicked".to_owned()) }
             std::thread::scope(|scope| {
                 let s = scope.spawn(move || block_on_fast(get_sessions(sessions_path)));
@@ -381,7 +381,7 @@ pub struct Ready {
 pub(super) fn newest_page(id: &str) -> String { format!("/api/session/{id}/message?limit={}&order=desc", session_pages::LATEST) }
 
 /// Asks `server` for the restored session's newest page (`page`, its path) without waiting for
-/// it. On `wasm32`, `Pages::live` reads with `X-OpenCode-Capabilities: experimental-media-uri`
+/// it. On `wasm32`, `Pages::live` reads with `X-LM9 OpenCode-Capabilities: experimental-media-uri`
 /// (or adopts `boot.js`'s `?session=` prefetch), so headerless `start_gets` is never used here.
 #[cfg(not(target_arch = "wasm32"))]
 fn ask_page(server: &Server, page: Option<String>) -> Option<session_pages::Early> {
@@ -405,7 +405,7 @@ static HEAD: std::sync::Mutex<Option<Head>> = std::sync::Mutex::new(None);
 /// registered service is asked for the first reads now, on a thread, while the app's state
 /// loads, its plugins start and its window is made (about 19 ms of a warm launch). The launch's
 /// first probe takes the answers up (`spawn_probe_waking`); nothing here needs the app's state.
-/// The service's answers to them are the proof that it is OpenCode's: `/api/info` isn't asked
+/// The service's answers to them are the proof that it is LM9 OpenCode's: `/api/info` isn't asked
 /// first, which was a round trip of its own.
 #[cfg(not(target_arch = "wasm32"))]
 pub fn head_start() {
@@ -421,18 +421,18 @@ pub fn head_start() {
     let (read, first) = std::sync::mpsc::channel();
     let work = move || {
         procwatch::alloc::tag_thread("desktop.server_sse");
-        let default = Server::new(&opencode_kit::client::default_server());
-        let candidate = opencode_kit::local_service::registered(&default)
+        let default = Server::new(&lm9_opencode_kit::client::default_server());
+        let candidate = lm9_opencode_kit::local_service::registered(&default)
             .filter(|c| !crate::servers::sidecar::managed() || crate::servers::sidecar::head_start_matches(c))
             .filter(Server::reachable);
         reached.send(candidate.clone()).ok();
         let Some(candidate) = candidate else { return };
         REACHED.store(true, Ordering::Relaxed);
         rune::marks::mark("reads.head.asked");
-        read.send(opencode_kit::async_task::block_on_fast(First::fetch_with_tier1(&candidate, false))).ok();
+        read.send(lm9_opencode_kit::async_task::block_on_fast(First::fetch_with_tier1(&candidate, false))).ok();
         rune::marks::mark("reads.head.in");
     };
-    if std::thread::Builder::new().name("opencode-first-head".into()).spawn(work).is_ok() {
+    if std::thread::Builder::new().name("lm9-opencode-first-head".into()).spawn(work).is_ok() {
         *HEAD.lock().unwrap_or_else(std::sync::PoisonError::into_inner) = Some(Head { reach, first });
     }
 }
@@ -468,7 +468,7 @@ fn probe(server: &Server, discover: bool, grace: Duration, mut registered_up: Op
     loop {
         let tried = Instant::now();
         // Finding the server tried its address: it isn't tried again here.
-        let (actual, up) = if discover { opencode_kit::local_service::discover_local_reach(server, registered_up.take()) } else { (server.clone(), None) };
+        let (actual, up) = if discover { lm9_opencode_kit::local_service::discover_local_reach(server, registered_up.take()) } else { (server.clone(), None) };
         if up.unwrap_or_else(|| actual.reachable()) { return (actual, true); }
         let left = grace.saturating_sub(start.elapsed());
         if left.is_zero() { return (actual, false); }
@@ -496,7 +496,7 @@ pub(super) fn supersede_stale_sidecar(s: &mut App, ready: &Ready, grace: Duratio
     }
     s.launch.early_page = None;
     if let Source::Live { server, .. } = &mut *s.source {
-        *server = published.clone().with_scope(opencode_kit::servers::ServerKey::SIDECAR);
+        *server = published.clone().with_scope(lm9_opencode_kit::servers::ServerKey::SIDECAR);
     }
     crate::servers::runtime::moved(s, &published);
     s.open_outbox();
@@ -536,18 +536,18 @@ pub(super) fn spawn_probe_waking(s: &App, beta_tabs: bool, fallback_fixture: boo
         // page's next turn, after that frame.
         if !discover_local
             && server.gets_in(&TIER0_READS)
-            && let Some(first) = opencode_kit::async_task::try_block_on_ready(First::fetch(&server))
+            && let Some(first) = lm9_opencode_kit::async_task::try_block_on_ready(First::fetch(&server))
         {
             out.send(Ready { server: Some(server), first: Some(first), ..Default::default() }).ok();
             if let Some(w) = &wake { w(); }
             return (rx, accepted);
         }
-        if let Err(e) = opencode_kit::async_task::spawn_async("opencode-first", async move {
+        if let Err(e) = lm9_opencode_kit::async_task::spawn_async("lm9-opencode-first", async move {
             let first = First::fetch(&server).await;
             out.send(Ready { server: Some(server), first: Some(first), ..Default::default() }).ok();
             if let Some(w) = &wake { w(); }
         }) {
-            eprintln!("opencode-rune: failed to spawn first reads: {e}");
+            eprintln!("lm9-opencode-rune: failed to spawn first reads: {e}");
         }
     }
     #[cfg(not(target_arch = "wasm32"))]
@@ -567,7 +567,7 @@ pub(super) fn spawn_probe_waking(s: &App, beta_tabs: bool, fallback_fixture: boo
                 let managed = crate::servers::sidecar::managed();
                 if !managed { registered_up = Some(reach.is_some()); }
                 let candidate = reach.and_then(|head_srv| {
-                    opencode_kit::local_service::registered(&server)
+                    lm9_opencode_kit::local_service::registered(&server)
                         .filter(|c| c.base == head_srv.base && c.auth_header() == head_srv.auth_header())
                         .filter(|c| !managed || crate::servers::sidecar::head_start_matches(c))
                 });
@@ -611,7 +611,7 @@ pub(super) fn spawn_probe_waking(s: &App, beta_tabs: bool, fallback_fixture: boo
                 if fallback {
                     Ready::default()
                 } else {
-                    let msg = start_err.unwrap_or_else(|| format!("No OpenCode server responded at {}", actual.base));
+                    let msg = start_err.unwrap_or_else(|| format!("No LM9 OpenCode server responded at {}", actual.base));
                     Ready { server: Some(actual), first: Some(Err(msg)), ..Default::default() }
                 }
             } else {
@@ -622,14 +622,14 @@ pub(super) fn spawn_probe_waking(s: &App, beta_tabs: bool, fallback_fixture: boo
                 }
                 let beta_tabs = beta_tabs.then(crate::tabs::from_beta).flatten();
                 let page = ask_page(&actual, page);
-                let first = opencode_kit::async_task::block_on_fast(First::fetch(&actual));
+                let first = lm9_opencode_kit::async_task::block_on_fast(First::fetch(&actual));
                 Ready { server: Some(actual), beta_tabs, first: Some(first), page }
             };
             out.send(ready).ok();
             notify();
         };
-        if let Err(e) = rune::task::spawn("opencode-first", work) {
-            eprintln!("opencode-rune: failed to spawn first reads: {e}");
+        if let Err(e) = rune::task::spawn("lm9-opencode-first", work) {
+            eprintln!("lm9-opencode-rune: failed to spawn first reads: {e}");
         }
     }
     (rx, accepted)
@@ -639,7 +639,7 @@ impl App {
     /// Home shows server `key` (a server picked in Settings' switcher, a plugin's `Servers:Connect`):
     /// every server stays connected, and the window's tabs stay, as Desktop never switches a
     /// window to a server (`notes/multi-server.md` §5.1).
-    pub(crate) fn focus_server(&mut self, key: &opencode_kit::servers::ServerKey, tx: &mut Tx) {
+    pub(crate) fn focus_server(&mut self, key: &lm9_opencode_kit::servers::ServerKey, tx: &mut Tx) {
         if !self.live() { return; }
         tx.instant();
         crate::projects::home::focus(self, key);
@@ -671,13 +671,13 @@ impl App {
                     if let Some(item) = browser_policy::preview::artifact_address(&path) {
                         return files.get_bytes(&browser_policy::preview::artifact_view_path(&item)).await.map_err(|e| e.kind.to_string());
                     }
-                    if opencode_kit::machine_path::is_machine_path(&path) {
+                    if lm9_opencode_kit::machine_path::is_machine_path(&path) {
                         return files.machine_file(&path).await.map_err(|e| e.kind.to_string());
                     }
                     #[cfg(not(target_arch = "wasm32"))]
                     if files.is_local() {
-                        let root = opencode_feature_open_in::pinned_local_root(&directory, home.as_deref()).unwrap_or_else(|| directory.clone());
-                        let abs = opencode_kit::path::absolute(&root, &path);
+                        let root = lm9_opencode_feature_open_in::pinned_local_root(&directory, home.as_deref()).unwrap_or_else(|| directory.clone());
+                        let abs = lm9_opencode_kit::path::absolute(&root, &path);
                         if !browser_policy::verify_local_path(&abs).is_ok_and(|v| v.is_file) {
                             return Err("refused non-local or unsafe image path".to_owned());
                         }

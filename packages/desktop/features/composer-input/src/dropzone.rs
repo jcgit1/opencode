@@ -11,7 +11,7 @@ use rune::{Anim, Color, Curve, Easing, El, Spring, SpringPair, TextStyle, Transi
 use rune_theme_opencode::icons as ic;
 use session_view::palette::{Elevate as _, Pal};
 
-pub use opencode_kit::model::AttachmentInput;
+pub use lm9_opencode_kit::model::AttachmentInput;
 
 /// `backdrop-blur-[1.5px]`.
 const BLUR: f32 = 1.5;
@@ -78,7 +78,7 @@ pub enum Effect {
 }
 
 /// Object-safe host boundary for file drag-and-drop overlay transitions and rendering.
-pub trait DropzoneHost: opencode_kernel::AppEnv {
+pub trait DropzoneHost: lm9_opencode_kernel::AppEnv {
     /// Current dropzone state (must not dirty `Tracked` cells).
     fn dropzone(&self) -> Dropzone;
     /// Mutable access to the dropzone state.
@@ -181,10 +181,10 @@ pub fn poll(host: &mut dyn DropzoneHost, tx: &mut Tx) -> bool {
 /// The overlay's words for what the model reads (`dropzone.tsx:15-23`).
 pub fn label(input: AttachmentInput) -> &'static str {
     match (input.image, input.pdf) {
-        (false, false) => opencode_i18n::t!("ui.promptInput.dropFiles"),
-        (true, false) => opencode_i18n::t!("ui.promptInput.dropFiles.image"),
-        (false, true) => opencode_i18n::t!("ui.promptInput.dropFiles.pdf"),
-        (true, true) => opencode_i18n::t!("ui.promptInput.dropFiles.imagePdf"),
+        (false, false) => lm9_opencode_i18n::t!("ui.promptInput.dropFiles"),
+        (true, false) => lm9_opencode_i18n::t!("ui.promptInput.dropFiles.image"),
+        (false, true) => lm9_opencode_i18n::t!("ui.promptInput.dropFiles.pdf"),
+        (true, true) => lm9_opencode_i18n::t!("ui.promptInput.dropFiles.imagePdf"),
     }
 }
 
@@ -217,7 +217,7 @@ pub fn layer(p: &Pal, (w, h): (f32, f32), zone: Dropzone, label: &str, reduced: 
     }
     // Held until the layer has faded (its opacity does the fading).
     let hold = Transition::identity().springs(SpringPair::new(Spring::new(0.3, 0.0), Spring::new(0.3, 0.0)));
-    let glass = opencode_ui::glass::is_active();
+    let glass = lm9_opencode_ui::glass::is_active();
     let (wash, stripe, card) = if p.dark { (0.06, 0.14, p.layer1) } else { (0.04, 0.07, p.bg_base) };
     let badge = el()
         .size(40.0, 40.0)
@@ -225,7 +225,7 @@ pub fn layer(p: &Pal, (w, h): (f32, f32), zone: Dropzone, label: &str, reduced: 
         .center()
         .child(icon(&ic::ARROW_UP, 20.0).color(if glass { p.icon } else { p.icon_muted }));
     let badge = if glass {
-        opencode_ui::glass::apply(badge, opencode_ui::glass::GlassTier::Popover)
+        lm9_opencode_ui::glass::apply(badge, lm9_opencode_ui::glass::GlassTier::Popover)
     } else {
         // `shadow-[var(--v2-elevation-floating)]` (`dropzone.tsx:66`).
         badge.fill(card).elevate(p.floating)
@@ -241,7 +241,7 @@ pub fn layer(p: &Pal, (w, h): (f32, f32), zone: Dropzone, label: &str, reduced: 
         .child(badge)
         .child(text(label.to_owned()).font(LABEL).color(p.text));
     let scrim_tint = if glass {
-        p.bg_base.alpha(if opencode_ui::style::settled_software() { 0.88 } else { 0.68 })
+        p.bg_base.alpha(if lm9_opencode_ui::style::settled_software() { 0.88 } else { 0.68 })
     } else {
         p.bg_base.alpha(0.25)
     };
@@ -255,7 +255,7 @@ pub fn layer(p: &Pal, (w, h): (f32, f32), zone: Dropzone, label: &str, reduced: 
         .child(el().absolute(0.0, 0.0).w_full().h_full().fill(scrim_tint).shape(stripes(w, h, p.text.alpha(stripe * 0.6))))
         .center()
         .child(words);
-    if session_view::style::settled_software() || opencode_ui::glass::current().fallback_solid {
+    if session_view::style::settled_software() || lm9_opencode_ui::glass::current().fallback_solid {
         return layer.child(content);
     }
     // Desktop's mask: 0→1 over the outer 25% across and 28% down, the two multiplied.

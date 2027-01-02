@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Index and SHA-256-verify read-only `@opencode/http-recorder` v1 recordings.
+"""Index and SHA-256-verify read-only `@lm9opencode/http-recorder` v1 recordings.
 
 Scans every `.json` file under `--recordings-dir` without modifying the directory,
 classifies each recorded interaction into one of the four supported streaming
@@ -89,7 +89,7 @@ def _http_error_body_encoding_error(resp: dict[str, Any]) -> str | None:
 
 
 def classify_interaction(metadata: Any, interaction: Any) -> str:
-    """Classify one `@opencode/http-recorder` v1 interaction."""
+    """Classify one `@lm9opencode/http-recorder` v1 interaction."""
     label, _, _ = _inspect_interaction(metadata, interaction)
     return label
 
@@ -347,7 +347,7 @@ def _check_file(target: pathlib.Path, expected: bytes, label: str) -> str | None
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Index and verify @opencode/http-recorder v1 recordings read-only."
+        description="Index and verify @lm9opencode/http-recorder v1 recordings read-only."
     )
     parser.add_argument(
         "--recordings-dir",

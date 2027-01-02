@@ -2,7 +2,7 @@
 
 use std::time::{Duration, Instant};
 
-use opencode_tui_ui::theme::tint;
+use lm9_opencode_tui_ui::theme::tint;
 use opentui::app::{AnimationTick, Tick};
 use opentui::input::{MouseButton, MouseEvent, MouseEventKind};
 use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
@@ -39,7 +39,7 @@ pub struct Strip {
     /// The strip's ticks while a spinner shows and while a pulse moves.
     spin: RefCell<Option<AnimationTick>>,
     drawn: Rc<Cell<u64>>,
-    kitty_tick: Rc<RefCell<Option<opencode_tui_ui::motion::ActivityTick>>>,
+    kitty_tick: Rc<RefCell<Option<lm9_opencode_tui_ui::motion::ActivityTick>>>,
     sprites_claimed: Cell<bool>,
     pulse: RefCell<Option<AnimationTick>>,
     /// The hovered tab's scrolling title.
@@ -90,7 +90,7 @@ pub fn new(app: &App, tui: Weak<Tui>) -> Custom<Strip> {
         if event.kind == MouseEventKind::Moved {
             let x = i32::from(event.x) - hover.element().rect().screen_x.floor() as i32;
             let clickable = hover.with(|strip| strip.slot_at(x).is_some() || strip.on_plus(x));
-            hover.mouse_pointer(opencode_tui_ui::click_pointer(clickable));
+            hover.mouse_pointer(lm9_opencode_tui_ui::click_pointer(clickable));
         }
     })
 }
@@ -146,7 +146,7 @@ pub fn observe(strip: &Custom<Strip>, tui: &Tui, changes: &Changes) {
 /// clears before the next paint still fades out.
 pub(super) fn observe_markers(markers: &RefCell<HashMap<String, MarkerFade>>, tui: &Tui) {
     let theme = tui.page();
-    let animations = opencode_tui_ui::motion::enabled(tui.config().info.animations);
+    let animations = lm9_opencode_tui_ui::motion::enabled(tui.config().info.animations);
     let now = tui.app.now();
     let mut markers = markers.borrow_mut();
     for (session, marker) in markers.iter_mut().filter(|(session, _)| *session != NEW_TAB) {
@@ -172,7 +172,7 @@ pub(super) fn step(spins: &RefCell<HashMap<String, u64>>, ticks: u64) {
 }
 
 pub(super) fn spinner_fps() -> f64 {
-    1.0 / opencode_tui_ui::motion::SPINNER_INTERVAL.as_secs_f64()
+    1.0 / lm9_opencode_tui_ui::motion::SPINNER_INTERVAL.as_secs_f64()
 }
 
 pub(super) fn tab_spinner_cell(
@@ -190,22 +190,22 @@ pub(super) fn tab_spinner_cell(
     }
     let page = tui.page();
     let bg = crate::routes::session::quiet::resolve_background(tui, surface);
-    let (neutral, _, _) = opencode_tui_ui::motion::ActivityColors::new(&page, bg).palette();
-    let ink = opencode_tui_ui::motion::resolve_spinner_ink(requested, neutral);
-    if !sprites.pump_colored(opencode_tui_ui::motion::ActivityState::Thinking, ink, bg, target, animations && !dimmed) {
+    let (neutral, _, _) = lm9_opencode_tui_ui::motion::ActivityColors::new(&page, bg).palette();
+    let ink = lm9_opencode_tui_ui::motion::resolve_spinner_ink(requested, neutral);
+    if !sprites.pump_colored(lm9_opencode_tui_ui::motion::ActivityState::Thinking, ink, bg, target, animations && !dimmed) {
         return None;
     }
     let phase =
-        if animations { sprites.phase(opencode_tui_ui::motion::ActivityState::Thinking, tui.app.now()) } else { 0.0 };
-    let scale = if dimmed { opencode_tui_ui::motion::DIM_MARK_SCALE } else { 1.0 };
-    sprites.steady_placeholder(opencode_tui_ui::motion::ActivityState::Thinking, phase, ink, bg, scale)
+        if animations { sprites.phase(lm9_opencode_tui_ui::motion::ActivityState::Thinking, tui.app.now()) } else { 0.0 };
+    let scale = if dimmed { lm9_opencode_tui_ui::motion::DIM_MARK_SCALE } else { 1.0 };
+    sprites.steady_placeholder(lm9_opencode_tui_ui::motion::ActivityState::Thinking, phase, ink, bg, scale)
 }
 
 pub(super) fn hold_kitty_tick(
     tui: &Tui,
     active: bool,
     drawn: &Rc<Cell<u64>>,
-    slot: &Rc<RefCell<Option<opencode_tui_ui::motion::ActivityTick>>>,
+    slot: &Rc<RefCell<Option<lm9_opencode_tui_ui::motion::ActivityTick>>>,
 ) {
     if !active {
         let old = slot.borrow_mut().take();
@@ -219,7 +219,7 @@ pub(super) fn hold_kitty_tick(
     let slot_weak = Rc::downgrade(slot);
     *slot.borrow_mut() = Some(tui.frame.activity.subscribe(move |cx| {
         let keep =
-            opencode_tui_ui::motion::running() && drawn.upgrade().is_some_and(|d| d.get() >= cx.app().frame_number());
+            lm9_opencode_tui_ui::motion::running() && drawn.upgrade().is_some_and(|d| d.get() >= cx.app().frame_number());
         if !keep && let Some(slot) = slot_weak.upgrade() {
             let old = slot.borrow_mut().take();
             drop(old);
@@ -345,7 +345,7 @@ pub(super) fn indicator<'a>(
     } else if status.attention == Some(Attention::Question) {
         "?"
     } else if status.runs() {
-        let frames = opencode_tui_ui::motion::SPINNER_FRAMES;
+        let frames = lm9_opencode_tui_ui::motion::SPINNER_FRAMES;
         let frame = if animations { (step % frames.len() as u64) as usize } else { 0 };
         frames[frame]
     } else if label == "+" {
@@ -414,7 +414,7 @@ impl Strip {
         let Some(tui) = self.tui.upgrade() else { return };
         match session.and_then(|session| self.titles.borrow().get(session).cloned().map(|title| (session, title))) {
             Some((session, (title, width))) => {
-                let animations = opencode_tui_ui::motion::enabled(tui.config().info.animations);
+                let animations = lm9_opencode_tui_ui::motion::enabled(tui.config().info.animations);
                 self.marquee.enter(app, session, &title, width, animations);
             }
             None => {
@@ -478,8 +478,8 @@ impl Component for Strip {
     fn paint(&self, painter: &mut Painter<'_>) {
         let Some(tui) = self.tui.upgrade() else { return };
         let theme = tui.page();
-        let animations = opencode_tui_ui::motion::enabled(tui.config().info.animations);
-        let numbers = matches!(tui.config().tabs.indicators, opencode_local::cli_config::TabsIndicators::Numbers);
+        let animations = lm9_opencode_tui_ui::motion::enabled(tui.config().info.animations);
+        let numbers = matches!(tui.config().tabs.indicators, lm9_opencode_local::cli_config::TabsIndicators::Numbers);
         let (items, new_tab) = self.items(&tui);
         let active = if new_tab { Some(NEW_TAB.to_owned()) } else { tui.tabs.current(&tui) };
         let show_plus = !new_tab;
@@ -873,7 +873,7 @@ mod tests {
         assert!(marker.moving(at(100)));
         // smoothstep(0.5) = 0.5: half way at 90 ms, so the marker is a blend of background and unread color.
         let half = marker.color(&Status::default(), BG, FLASH, at(90)).unwrap();
-        assert_eq!(half, opencode_tui_ui::theme::tint(BG, UNREAD, 0.5 / 0.8));
+        assert_eq!(half, lm9_opencode_tui_ui::theme::tint(BG, UNREAD, 0.5 / 0.8));
         let (glyph, _) = indicator(&Status::default(), "1", "", false, true, true, 0);
         assert_eq!(glyph, "•", "a fading marker keeps its glyph");
         assert!(!marker.moving(at(180)));

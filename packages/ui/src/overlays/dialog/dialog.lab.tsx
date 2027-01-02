@@ -1,11 +1,11 @@
 import { Overlay, Portal, Root, Trigger } from "@kobalte/core/dialog"
 import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitle, DialogTitleGroup } from "./dialog"
-import { Button } from "@opencode/ui/button"
-import { useDialog, useDialogLayer } from "@opencode/ui/context/dialog"
-import { Menu } from "@opencode/ui/menu"
-import { Select } from "@opencode/ui/select"
-import { Toast, showToast } from "@opencode/ui/toast"
-import { Tooltip } from "@opencode/ui/tooltip"
+import { Button } from "@lm9opencode/ui/button"
+import { useDialog, useDialogLayer } from "@lm9opencode/ui/context/dialog"
+import { Menu } from "@lm9opencode/ui/menu"
+import { Select } from "@lm9opencode/ui/select"
+import { Toast, showToast } from "@lm9opencode/ui/toast"
+import { Tooltip } from "@lm9opencode/ui/tooltip"
 import { createSignal, onMount, type JSX, type ParentProps } from "solid-js"
 
 const docs = `### Overview

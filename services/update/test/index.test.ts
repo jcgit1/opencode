@@ -35,7 +35,7 @@ function database() {
   const insert = (input: { channel: string; version: string; time: number; active?: boolean; minimum?: boolean }) =>
     sqlite
       .query(
-        "INSERT INTO artifact (channel, name, distribution, version, metadata, active, minimum, time_created, time_updated) VALUES (?, 'cli', 'opencode', ?, '{}', ?, ?, ?, ?)",
+        "INSERT INTO artifact (channel, name, distribution, version, metadata, active, minimum, time_created, time_updated) VALUES (?, 'cli', 'lm9-opencode', ?, '{}', ?, ?, ?, ?)",
       )
       .run(input.channel, input.version, input.active ? 1 : 0, input.minimum ? 1 : 0, input.time, input.time)
   return { sqlite, env, queries, insert }
@@ -169,7 +169,7 @@ test("rejects setting a minimum outside the latest channel", async () => {
   const response = await markArtifact(
     new Request("https://opencode.ai/update/admin/minimum", {
       method: "POST",
-      body: new URLSearchParams({ channel: "dev", name: "cli", distribution: "opencode", version: "0.0.0-dev-18952" }),
+      body: new URLSearchParams({ channel: "dev", name: "cli", distribution: "lm9-opencode", version: "0.0.0-dev-18952" }),
     }),
     db.env,
     "minimum",
@@ -217,12 +217,12 @@ test("answers HEAD lookups like GET", async () => {
   const db = database()
   db.sqlite
     .query(
-      "INSERT INTO artifact (channel, name, distribution, version, metadata, active, minimum, time_created, time_updated) VALUES ('head', 'desktop', 'opencode', '1.0.0', ?, 1, 0, 1, 1)",
+      "INSERT INTO artifact (channel, name, distribution, version, metadata, active, minimum, time_created, time_updated) VALUES ('head', 'desktop', 'lm9-opencode', '1.0.0', ?, 1, 0, 1, 1)",
     )
     .run(
       JSON.stringify({
-        files: { "opencode-desktop-win-x64.exe": { url: "https://example.com/opencode-desktop-win-x64.exe" } },
-        manifests: { "desktop.yml": { path: "opencode-desktop-win-x64.exe" } },
+        files: { "lm9-opencode-desktop-win-x64.exe": { url: "https://example.com/opencode-desktop-win-x64.exe" } },
+        manifests: { "desktop.yml": { path: "lm9-opencode-desktop-win-x64.exe" } },
       }),
     )
   const send = (method: string, pathname: string) =>
@@ -305,7 +305,7 @@ function publishClaims(ref: string, event_name = "push", environment = "release"
     sha: "0".repeat(40),
     run_id: "1",
     run_attempt: "1",
-    actor: "opencode",
+    actor: "lm9-opencode",
   }
 }
 

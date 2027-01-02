@@ -9,8 +9,8 @@
 
 use std::cell::OnceCell;
 
-use opencode_plugin::{abi, slot};
-use opencode_tui_ui::motion::Spinner;
+use lm9_opencode_plugin::{abi, slot};
+use lm9_opencode_tui_ui::motion::Spinner;
 
 use super::{Family, Glyph, cut, width};
 use crate::prelude::*;
@@ -51,7 +51,7 @@ pub(crate) struct Inner {
     quiet_pill: OnceCell<Rc<crate::routes::session::quiet::Pill>>,
     /// The root's footer surface, mounted for this session: the context ring and `⠖ N agents`.
     usage: View,
-    footer: RefCell<Option<opencode_plugin::SlotMount>>,
+    footer: RefCell<Option<lm9_opencode_plugin::SlotMount>>,
     stop: Text,
     back: Text,
     model: RefCell<Option<Model>>,
@@ -463,10 +463,10 @@ impl Inner {
         if self.footer.borrow().is_some() {
             return;
         }
-        let input = opencode_plugin::SlotInput {
+        let input = lm9_opencode_plugin::SlotInput {
             session_id: Some(self.session.0.clone()),
             prompt: Some(slot::PromptFooter { shell: false, show_details: true }),
-            ..opencode_plugin::SlotInput::default()
+            ..lm9_opencode_plugin::SlotInput::default()
         };
         let footer = tui.plugins.batch(|| crate::plugins::host::slot(tui, &self.usage, slot::PROMPT_FOOTER, &input));
         *self.footer.borrow_mut() = Some(footer);
@@ -644,7 +644,7 @@ impl Inner {
     fn render_strip(self: &Rc<Self>, tui: &Tui, theme: &Theme, model: &Model, cols: usize) {
         let working = model.glyph == Glyph::Working;
         let quiet = crate::routes::session::grouping::quiet(&tui.settings.info());
-        let animations = opencode_tui_ui::motion::enabled(tui.config().info.animations);
+        let animations = lm9_opencode_tui_ui::motion::enabled(tui.config().info.animations);
         // In Quiet, `quiet::Tail` (or the scrolled-away `quiet::Pill`) is the sole spinner; hide the left slot while
         // working so the identity aligns directly with the transcript's prose column.
         if working && quiet {
@@ -729,7 +729,7 @@ impl Inner {
         };
         let room = cols.saturating_sub(right + status + 4);
         self.stop.visible(!stop.is_empty()).set_text(stop);
-        self.back.set_text(back).mouse_pointer(opencode_tui_ui::click_pointer(!dock));
+        self.back.set_text(back).mouse_pointer(lm9_opencode_tui_ui::click_pointer(!dock));
         let agent = (tui.app.size().0 >= AGENT_WIDTH).then_some(model.agent.as_str());
         let identity = match &model.model {
             Some(identity) => identity_spans(theme, identity, agent, room),

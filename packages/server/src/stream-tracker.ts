@@ -1,6 +1,6 @@
 export * as DeviceStreamTracker from "./stream-tracker"
 
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
+import { makeGlobalNode } from "@lm9opencode/util/effect/app-node"
 import { Context, Effect, Fiber, Layer, Scope } from "effect"
 import { PASSWORD_PRINCIPAL_ID } from "./auth"
 
@@ -63,7 +63,7 @@ export interface Interface {
   readonly activeCount: (principalId?: string) => number
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/DeviceStreamTracker") {}
+export class Service extends Context.Service<Service, Interface>()("@lm9opencode/DeviceStreamTracker") {}
 
 function closeSafely(handles: Iterable<TrackedHandle>): number {
   let closed = 0

@@ -1,7 +1,7 @@
 // @ts-check
 // A counter in the sidebar that `/count` and a click raise and storage keeps,
 // `/count-reset` asks before it clears it, a toast on a finished session, and a `shout` fence.
-import { KEEP, click, column, command, define, show, span, text } from "opencode:plugin"
+import { KEEP, click, column, command, define, show, span, text } from "lm9-opencode:plugin"
 /** @import { Read } from "opencode:plugin" */
 import shout from "./shout.js"
 

@@ -16,8 +16,8 @@
 use std::collections::VecDeque;
 use std::sync::{Arc, OnceLock};
 
-use opencode_kernel::AppOverlays;
-use opencode_kit::servers::ServerKey;
+use lm9_opencode_kernel::AppOverlays;
+use lm9_opencode_kit::servers::ServerKey;
 use rune::split::{SplitSlot, slot};
 use rune::{Tx, WakeKey, Waker};
 

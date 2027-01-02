@@ -23,9 +23,9 @@ import loadBinding, {
 
 export { CloseReason, MAX_FRAME_BYTES, type CloseReasonCode, type EnrollReq, type EnrollResp }
 
-export const PROTOCOL_PAIR = "opencode-pair/1"
-export const PROTOCOL_LINK = "opencode-link/1"
-export const PROTOCOL_HTTP = "opencode-http/1"
+export const PROTOCOL_PAIR = "lm9-opencode-pair/1"
+export const PROTOCOL_LINK = "lm9-opencode-link/1"
+export const PROTOCOL_HTTP = "lm9-opencode-http/1"
 
 const PAIR_STREAM_DEADLINE_MS = 10_000
 const LINK_STREAM_DEADLINE = "10 seconds"
@@ -380,7 +380,7 @@ export const Testing = Context.Reference<{
   readonly offline: boolean
   readonly load: () => Promise<Binding | undefined>
   readonly watch: (endpoint: PeerEndpoint) => void
-}>("@opencode/MachineP2p/Testing", {
+}>("@lm9opencode/MachineP2p/Testing", {
   defaultValue: () => ({ offline: false, load: loadBinding, watch: () => {} }),
 })
 
@@ -821,7 +821,7 @@ export const listen = Effect.fn("P2p.listen")(function* (options: ListenOptions 
     Effect.tryPromise(() =>
       binding.bun.bind({
         secretKey: seed,
-        acceptPool: "opencode",
+        acceptPool: "lm9-opencode",
         ...relayOpts,
         onAuthorize,
         onConnection,

@@ -3,17 +3,17 @@ import { describe, expect } from "bun:test"
 import { Effect, Layer } from "effect"
 import { TestClock } from "effect/testing"
 import { eq } from "drizzle-orm"
-import { Artifact } from "@opencode/core/artifact"
-import { ArtifactTable } from "@opencode/core/artifact/sql"
-import { Credential } from "@opencode/core/credential"
-import { Database } from "@opencode/core/database/database"
-import { Flag } from "@opencode/core/flag"
-import { Integration } from "@opencode/core/integration"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHost } from "@opencode/core/plugin/host"
-import { OpencodePlugin } from "@opencode/core/plugin/provider/opencode"
-import { OpencodeArtifacts } from "@opencode/core/plugin/provider/opencode-artifacts"
-import { OpencodeWatches } from "@opencode/core/plugin/provider/opencode-watches"
+import { Artifact } from "@lm9opencode/core/artifact"
+import { ArtifactTable } from "@lm9opencode/core/artifact/sql"
+import { Credential } from "@lm9opencode/core/credential"
+import { Database } from "@lm9opencode/core/database/database"
+import { Flag } from "@lm9opencode/core/flag"
+import { Integration } from "@lm9opencode/core/integration"
+import { Plugin } from "@lm9opencode/core/plugin"
+import { PluginHost } from "@lm9opencode/core/plugin/host"
+import { OpencodePlugin } from "@lm9opencode/core/plugin/provider/opencode"
+import { OpencodeArtifacts } from "@lm9opencode/core/plugin/provider/opencode-artifacts"
+import { OpencodeWatches } from "@lm9opencode/core/plugin/provider/opencode-watches"
 import { ArtifactConformance } from "../lib/artifact-conformance"
 import { advance } from "../lib/clock"
 import { eventually } from "../lib/eventually"
@@ -105,7 +105,7 @@ const start = Effect.fnUntraced(function* (
 ) {
   const credentials = yield* Credential.Service
   yield* credentials.create({
-    integrationID: Integration.ID.make("opencode"),
+    integrationID: Integration.ID.make("lm9-opencode"),
     value: Credential.Key.make({
       type: "key",
       key: "secret",
@@ -143,7 +143,7 @@ describe("OpencodePlugin artifacts", () => {
         expect(yield* artifacts.providers()).toContainEqual(
           Artifact.Provider.make({
             id: Artifact.ProviderID.make("console"),
-            name: "OpenCode Console",
+            name: "LM9 OpenCode Console",
             capabilities: ["static"],
             audiences: ["private"],
             defaultAudience: "private",
@@ -243,7 +243,7 @@ describe("OpencodePlugin artifacts", () => {
         const created = yield* artifacts.create({ title: "Report", files })
         console.state.gone = true
         const error = yield* Effect.flip(artifacts.get(created.id))
-        expect(String(error)).toContain(`OpenCode Console has no artifact named ${console.state.published[0]?.slug}`)
+        expect(String(error)).toContain(`LM9 OpenCode Console has no artifact named ${console.state.published[0]?.slug}`)
       }),
     ),
   )

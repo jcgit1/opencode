@@ -4,9 +4,9 @@
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::hash::{DefaultHasher, Hash, Hasher};
 
-use opencode_kit::client::{DEFAULT_SERVER, Server};
-use opencode_kit::path;
-use opencode_kit::servers::ServerKey;
+use lm9_opencode_kit::client::{DEFAULT_SERVER, Server};
+use lm9_opencode_kit::path;
+use lm9_opencode_kit::servers::ServerKey;
 
 use super::router::close_later;
 use super::{McpRoute, McpTab, ParkedBusy, RuneMcpHost, WindowEntry, clean_dir, folder_key, parents, tools};

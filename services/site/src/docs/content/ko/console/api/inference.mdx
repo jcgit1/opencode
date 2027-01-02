@@ -18,7 +18,7 @@ curl -X POST "https://opencode.ai/inference/openai/v1/chat/completions" \
 ## 인증
 
 `<token>`을 [개인 API 키](/console/api#personal-api-keys) 또는 [서비스 계정 키](/console/api#service-accounts)로 바꾸세요. 두 키 모두 [Console](https://opencode.ai/console)에서 만듭니다. 유료 모델에는 이
-헤더가 필요합니다. 무료 등급 채팅 모델은 OpenCode 안에서만 사용할 수 있으며, 다른 클라이언트는 API 키가 있어도
+헤더가 필요합니다. 무료 등급 채팅 모델은 LM9 OpenCode 안에서만 사용할 수 있으며, 다른 클라이언트는 API 키가 있어도
 HTTP `403`을 받습니다. 다른 클라이언트에서는 유료 모델이나 [Go](/console/go) 구독을 사용하세요.
 
 ```text
@@ -156,7 +156,7 @@ Gemini는 `usageMetadata`에 표시합니다. 스트림은 최종 사용량을 �
   "prompt_tokens": 1200,
   "completion_tokens": 300,
   "cost": 0.00412,
-  "opencode": {
+  "lm9-opencode": {
     "billing_source": "balance",
     "list_cost": 0.00412,
     "tokens": { "input": 1200, "output": 300, "reasoning": 120, "cache_read": 8000, "cache_write_5m": 0, "cache_write_1h": 0 }

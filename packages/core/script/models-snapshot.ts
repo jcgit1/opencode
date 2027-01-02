@@ -83,7 +83,7 @@ export function compiledModelsSnapshotModule(compiled: ModelsDev.CompiledSnapsho
 }
 
 export async function bundledModelsSnapshot() {
-  const file = process.env.OPENCODE_MODELS_SNAPSHOT
+  const file = process.env.LM9_OPENCODE_MODELS_SNAPSHOT
   const { compiled, providers } = await compile(await Bun.file(file ?? committedSnapshot).text())
   if (file) {
     if (providers < MINIMUM_PROVIDERS)
@@ -96,7 +96,7 @@ export async function bundledModelsSnapshot() {
 export function modelsSnapshotPlugin(compiled: ModelsDev.CompiledSnapshot): BunPlugin {
   const contents = compiledModelsSnapshotModule(compiled)
   return {
-    name: "opencode-models-snapshot",
+    name: "lm9-opencode-models-snapshot",
     setup(build) {
       build.onLoad({ filter: /models-dev[/\\]bundled\.[jt]s$/ }, () => ({ contents, loader: "js" }))
     },

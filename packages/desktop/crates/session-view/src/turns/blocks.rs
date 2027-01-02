@@ -17,7 +17,7 @@ use rune::{El, col};
 
 use std::collections::{HashMap, HashSet};
 
-use opencode_kit::model::{ToolPayload, ToolStatus};
+use lm9_opencode_kit::model::{ToolPayload, ToolStatus};
 
 use super::{Calls, Loc, Step, script_change};
 use crate::TimelineHost;
@@ -252,7 +252,7 @@ struct CallsArgs<'a, 'b> {
 }
 
 mod ops {
-    use opencode_kit::model::{Attachment, Transcript};
+    use lm9_opencode_kit::model::{Attachment, Transcript};
     use rune::El;
     use rune_knobs::Knobs;
 
@@ -352,7 +352,7 @@ fn block_row_inner(s: &dyn ops::BlocksOps, p: &Pal, a: BlockRowArgs<'_, '_>) -> 
 }
 
 /// Renders a non-text [`super::Block`] at `block` inside `blocks` with cross-block script output
-/// placement (`opencode#66509`).
+/// placement (`lm9-opencode#66509`).
 #[inline]
 #[allow(clippy::too_many_arguments)]
 pub fn block_row<S: TimelineHost>(

@@ -7,8 +7,8 @@ pub use markdown::markdown_view;
 pub(crate) use markdown::markdown_view_find_in;
 pub(super) use markdown::markdown_view_top;
 
-use opencode_kit::model::{self, InboxItem, Message, Part, Transcript};
-use opencode_ui::virtual_key::with_prefixed_key;
+use lm9_opencode_kit::model::{self, InboxItem, Message, Part, Transcript};
+use lm9_opencode_ui::virtual_key::with_prefixed_key;
 use rune::{Color, El, TextHighlight, TextStyle, Tx, row, text};
 
 use crate::TimelineHost;
@@ -99,7 +99,7 @@ fn copy_prompt_button<S: TimelineHost>(s: &S, p: &Pal, session: &str, id: &str, 
         CopyPromptSource::Inline { id: id.to_owned(), body: body.to_owned() }
     };
     let glyph = with_prefixed_key("copy-u-", id, |k| crate::copied::glyph(s, k, COPY_GLYPH, p.icon_muted));
-    let base = opencode_i18n::t!("ui.message.copyMessage");
+    let base = lm9_opencode_i18n::t!("ui.message.copyMessage");
     let button = with_prefixed_key("copy-", id, |k| user_action_button(p, k, base));
     let button = match turn {
         Some(n) => button.label(format!("{base} ({n})")),

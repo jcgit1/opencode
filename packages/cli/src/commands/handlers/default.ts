@@ -1,5 +1,5 @@
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Global } from "@opencode/util/global"
+import { LayerNode } from "@lm9opencode/util/effect/layer-node"
+import { Global } from "@lm9opencode/util/global"
 import { Commands } from "../commands"
 import { Runtime } from "../../framework/runtime"
 import { Config } from "../../config"
@@ -9,11 +9,11 @@ import { ServerConnection } from "../../services/server-connection"
 import { ServiceConfig } from "../../services/service-config"
 import { Updater } from "../../services/updater"
 import { UpdatePreflight } from "../../services/update-preflight"
-import { Npm } from "@opencode/util/npm"
-import { OPENCODE_ARTIFACT, OPENCODE_CHANNEL, OPENCODE_HIGHLIGHTS, OPENCODE_VERSION } from "../../version"
+import { Npm } from "@lm9opencode/util/npm"
+import { LM9_OPENCODE_ARTIFACT, LM9_OPENCODE_CHANNEL, LM9_OPENCODE_HIGHLIGHTS, LM9_OPENCODE_VERSION } from "../../version"
 import { Env } from "../../env"
-import { Service } from "@opencode/client/effect/service"
-import { OpenCode } from "@opencode/client/promise"
+import { Service } from "@lm9opencode/client/effect/service"
+import { LM9OpenCode } from "@lm9opencode/client/promise"
 import { findSession } from "../../session-target"
 import { errorMessage } from "../../util/error"
 
@@ -61,7 +61,7 @@ export default Runtime.handler(Commands, (input) =>
       },
     }).pipe(
       Effect.tapError(() =>
-        Effect.promise(() => preflight.fail("OpenCode update could not start the new background service")),
+        Effect.promise(() => preflight.fail("LM9 OpenCode update could not start the new background service")),
       ),
     )
     const session = Option.getOrUndefined(input.session)
@@ -70,7 +70,7 @@ export default Runtime.handler(Commands, (input) =>
       session !== undefined &&
       (yield* Effect.tryPromise({
         try: () =>
-          findSession(OpenCode.make({ baseUrl: server.endpoint.url, headers: Service.headers(server.endpoint) }), session),
+          findSession(LM9OpenCode.make({ baseUrl: server.endpoint.url, headers: Service.headers(server.endpoint) }), session),
         catch: (cause) => new Error(errorMessage(cause)),
       })) !== undefined
     const updater = yield* Updater.Service
@@ -107,14 +107,14 @@ export default Runtime.handler(Commands, (input) =>
     const runFork = Effect.runForkWith(context)
     const runPromise = Effect.runPromiseWith(context)
     const service = server.service
-    const channel = process.env.OPENCODE_TUI_CHANNEL ?? OPENCODE_CHANNEL
-    const { run } = yield* Effect.promise(() => import("@opencode/tui"))
+    const channel = process.env.LM9_OPENCODE_TUI_CHANNEL ?? LM9_OPENCODE_CHANNEL
+    const { run } = yield* Effect.promise(() => import("@lm9opencode/tui"))
     yield* run({
       app: {
-        name: process.env.OPENCODE_CLIENT ?? OPENCODE_ARTIFACT,
-        version: OPENCODE_VERSION,
+        name: process.env.LM9_OPENCODE_CLIENT ?? LM9_OPENCODE_ARTIFACT,
+        version: LM9_OPENCODE_VERSION,
         channel,
-        highlights: OPENCODE_HIGHLIGHTS,
+        highlights: LM9_OPENCODE_HIGHLIGHTS,
       },
       server: {
         endpoint: server.endpoint,

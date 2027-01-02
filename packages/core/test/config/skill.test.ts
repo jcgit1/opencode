@@ -2,23 +2,23 @@ import fs from "fs/promises"
 import path from "path"
 import { describe, expect, test } from "bun:test"
 import { Deferred, Effect, Fiber, Layer, PubSub, Schema, Stream } from "effect"
-import { Config } from "@opencode/core/config"
-import { Directory, Document, type Entry, Event, Info } from "@opencode/schema/config"
-import { ConfigSkillPlugin } from "@opencode/core/config/plugin/skill"
-import { SkillFile } from "@opencode/core/config/plugin/skill-file"
-import { SkillScan } from "@opencode/core/config/plugin/skill-scan"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Watcher } from "@opencode/core/filesystem/watcher"
-import { Bus } from "@opencode/core/bus"
-import { Credential } from "@opencode/core/credential"
-import { FSUtil } from "@opencode/util/fs-util"
-import { Global } from "@opencode/util/global"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Location } from "@opencode/core/location"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Skill } from "@opencode/core/skill"
-import { SkillDiscovery } from "@opencode/core/skill/discovery"
-import { WellKnown } from "@opencode/core/wellknown"
+import { Config } from "@lm9opencode/core/config"
+import { Directory, Document, type Entry, Event, Info } from "@lm9opencode/schema/config"
+import { ConfigSkillPlugin } from "@lm9opencode/core/config/plugin/skill"
+import { SkillFile } from "@lm9opencode/core/config/plugin/skill-file"
+import { SkillScan } from "@lm9opencode/core/config/plugin/skill-scan"
+import { AppNodeBuilder } from "@lm9opencode/core/effect/app-node-builder"
+import { Watcher } from "@lm9opencode/core/filesystem/watcher"
+import { Bus } from "@lm9opencode/core/bus"
+import { Credential } from "@lm9opencode/core/credential"
+import { FSUtil } from "@lm9opencode/util/fs-util"
+import { Global } from "@lm9opencode/util/global"
+import { LayerNode } from "@lm9opencode/util/effect/layer-node"
+import { Location } from "@lm9opencode/core/location"
+import { AbsolutePath } from "@lm9opencode/core/schema"
+import { Skill } from "@lm9opencode/core/skill"
+import { SkillDiscovery } from "@lm9opencode/core/skill/discovery"
+import { WellKnown } from "@lm9opencode/core/wellknown"
 import { emptyCredentialNode, emptyWellknownNode } from "../fixture/config-nodes"
 import { advance, drain } from "../lib/clock"
 import { tmpdir } from "../fixture/tmpdir"
@@ -180,7 +180,7 @@ describe("ConfigSkillPlugin.Plugin", () => {
         Effect.gen(function* () {
           const claude = path.join(tmp.path, "claude")
           const agents = path.join(tmp.path, "agents")
-          const opencode = path.join(tmp.path, "opencode")
+          const opencode = path.join(tmp.path, "lm9-opencode")
           const home = path.join(tmp.path, "home")
           const directory = path.join(tmp.path, "project")
           const expected = [
@@ -585,7 +585,7 @@ describe("ConfigSkillPlugin.Plugin", () => {
           )
           yield* Effect.yieldNow
 
-          yield* configTest.emitChange({ type: "update", path: path.join(tmp.path, "opencode.json") })
+          yield* configTest.emitChange({ type: "update", path: path.join(tmp.path, "lm9-opencode.json") })
           yield* configTest.emitChange({ type: "create", path: path.join(tmp.path, "commands", "review.md") })
           yield* configTest.emitChange({ type: "create", path: path.join(tmp.path, "agents", "reviewer.md") })
           yield* drain

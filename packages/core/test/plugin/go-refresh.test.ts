@@ -1,19 +1,19 @@
 import { describe, expect } from "bun:test"
 import { Context, Duration, Effect, Layer } from "effect"
 import { HttpClient, type HttpClientRequest, HttpClientResponse } from "effect/http"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Instance } from "@opencode/core/instance"
-import { Location } from "@opencode/core/location"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
-import { Plugin } from "@opencode/core/plugin"
-import { Credential } from "@opencode/core/credential"
-import { Integration } from "@opencode/core/integration"
-import { UsageLimits } from "@opencode/core/usage-limits"
-import { Watcher } from "@opencode/core/filesystem/watcher"
-import { AbsolutePath } from "@opencode/core/schema"
-import { httpClient } from "@opencode/util/effect/app-node-platform"
-import { Global } from "@opencode/util/global"
-import { LayerNode } from "@opencode/util/effect/layer-node"
+import { AppNodeBuilder } from "@lm9opencode/core/effect/app-node-builder"
+import { Instance } from "@lm9opencode/core/instance"
+import { Location } from "@lm9opencode/core/location"
+import { LocationServiceMap } from "@lm9opencode/core/location-service-map"
+import { Plugin } from "@lm9opencode/core/plugin"
+import { Credential } from "@lm9opencode/core/credential"
+import { Integration } from "@lm9opencode/core/integration"
+import { UsageLimits } from "@lm9opencode/core/usage-limits"
+import { Watcher } from "@lm9opencode/core/filesystem/watcher"
+import { AbsolutePath } from "@lm9opencode/core/schema"
+import { httpClient } from "@lm9opencode/util/effect/app-node-platform"
+import { Global } from "@lm9opencode/util/global"
+import { LayerNode } from "@lm9opencode/util/effect/layer-node"
 import { Database } from "../../src/database/database"
 import { tempGlobalLayer } from "../fixture/global"
 import { makeLocationServiceMap } from "../fixture/location-service-map"
@@ -55,7 +55,7 @@ describe("Go activation in a location", () => {
       )
       const credentials = yield* Credential.Service
       yield* credentials.create({
-        integrationID: Integration.ID.make("opencode"),
+        integrationID: Integration.ID.make("lm9-opencode"),
         value: Credential.Key.make({
           type: "key",
           key: "secret",

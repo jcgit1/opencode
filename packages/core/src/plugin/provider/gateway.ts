@@ -1,6 +1,6 @@
-import type { Context } from "@opencode/plugin/effect/plugin"
-import type { ProviderEditor } from "@opencode/plugin/effect/provider"
-import { Money } from "@opencode/schema/money"
+import type { Context } from "@lm9opencode/plugin/effect/plugin"
+import type { ProviderEditor } from "@lm9opencode/plugin/effect/provider"
+import { Money } from "@lm9opencode/schema/money"
 import { Effect, Option, Schema, Stream } from "effect"
 import { HttpClientResponse } from "effect/http"
 import { Bus } from "../../bus.js"
@@ -18,12 +18,12 @@ const catalogAliases: Record<string, string> = {
   bedrock: "amazon-bedrock",
   fireworks: "fireworks-ai",
   gemini: "google",
-  "opencode-zen": "opencode",
+  "lm9-opencode-zen": "lm9-opencode",
   vertex: "google-vertex",
 }
 // When the catalog a model ID names doesn't know it, its maker's entry has the limits and capabilities.
 const makers = ["openai", "anthropic", "google", "xai", "mistral", "deepseek"]
-const openaiCompatible = "@opencode/ai/providers/openai-compatible"
+const openaiCompatible = "@lm9opencode/ai/providers/openai-compatible"
 
 /** A secret's fingerprint for a cache or change key, or an empty string without one. */
 export function fingerprint(secret: string | undefined) {

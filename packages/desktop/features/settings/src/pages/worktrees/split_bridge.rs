@@ -2,9 +2,9 @@
 //! WebAssembly (view, toolbar, project filter, delete confirmation dialog, delete state machine
 //! runtime, and server inspection).
 //!
-//! Compiled strictly under `target_arch = "wasm32"` because `opencode-feature-settings` has no
+//! Compiled strictly under `target_arch = "wasm32"` because `lm9-opencode-feature-settings` has no
 //! `build.rs` check-cfg for split web builds. Native builds bypass this module completely.
-//! `opencode-desktop` installs [`WorktreesCoreOps`] and calls [`install_for`] together before
+//! `lm9-opencode-desktop` installs [`WorktreesCoreOps`] and calls [`install_for`] together before
 //! Frame 0 on unsplit web builds, and inside the `settings` split loader (`load_settings_module`)
 //! on split builds; entry points fall back to empty/no-op behavior until installed.
 
@@ -13,10 +13,10 @@
 use std::any::Any;
 use std::cell::Cell;
 
-use opencode_kit::async_task::BoxFuture;
-use opencode_kit::client::Server;
-use opencode_ui::palette::Pal;
-use opencode_ui::popup::{Menu, PopupHost};
+use lm9_opencode_kit::async_task::BoxFuture;
+use lm9_opencode_kit::client::Server;
+use lm9_opencode_ui::palette::Pal;
+use lm9_opencode_ui::popup::{Menu, PopupHost};
 use rune::{Cx, El, Tx, el};
 
 use super::delete::{Event, Inspection};
@@ -220,8 +220,8 @@ pub(super) fn poll(s: &mut dyn SettingsHost, tx: &mut Tx) -> bool {
 mod core_ops {
     use std::any::Any;
 
-    use opencode_ui::palette::Pal;
-    use opencode_ui::popup::{self, Menu, MenuButton as _, PopupHost};
+    use lm9_opencode_ui::palette::Pal;
+    use lm9_opencode_ui::popup::{self, Menu, MenuButton as _, PopupHost};
     use rune::{El, Tx};
 
     use super::{ClosePressCb, MenuOpenCb, MenuPickCb, WorktreesCoreOps};
@@ -283,9 +283,9 @@ mod core_ops {
 mod cold {
     use std::any::Any;
 
-    use opencode_kit::async_task::BoxFuture;
-    use opencode_kit::client::Server;
-    use opencode_ui::palette::Pal;
+    use lm9_opencode_kit::async_task::BoxFuture;
+    use lm9_opencode_kit::client::Server;
+    use lm9_opencode_ui::palette::Pal;
     use rune::{Cx, El};
 
     use super::WorktreesHooks;

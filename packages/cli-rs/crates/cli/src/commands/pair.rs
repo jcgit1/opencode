@@ -3,12 +3,12 @@
 use std::net::Ipv4Addr;
 use std::time::Duration;
 
-use opencode_api::client::Client;
-use opencode_local::service_config::Info;
-use opencode_service::delegate;
-use opencode_service::ts_command::TsCommand;
-use opencode_tui_ui::qr;
-use opencode_util::{bail, err, error};
+use lm9_opencode_api::client::Client;
+use lm9_opencode_local::service_config::Info;
+use lm9_opencode_service::delegate;
+use lm9_opencode_service::ts_command::TsCommand;
+use lm9_opencode_tui_ui::qr;
+use lm9_opencode_util::{bail, err, error};
 
 use super::Context;
 use super::client::block_on;
@@ -18,9 +18,9 @@ use crate::args::PairArgs;
 use crate::output::{Exit, print};
 use crate::prompt;
 
-const NOT_ENABLED: &str = "Remote access was not enabled. To pair locally, run `opencode pair`.";
+const NOT_ENABLED: &str = "Remote access was not enabled. To pair locally, run `lm9-opencode pair`.";
 
-pub const REMOTE_WARNING: &str = "This will expose your OpenCode server to the internet.\nTraffic is end-to-end encrypted, and access is limited to paired devices and your server password.\nTo pair locally instead, run `opencode pair` without the --remote flag.";
+pub const REMOTE_WARNING: &str = "This will expose your LM9 OpenCode server to the internet.\nTraffic is end-to-end encrypted, and access is limited to paired devices and your server password.\nTo pair locally instead, run `lm9-opencode pair` without the --remote flag.";
 
 pub(crate) fn is_four_word_code(code: &str) -> bool {
     let mut parts = code.split('-');
@@ -33,7 +33,7 @@ pub fn run(_context: &Context, args: &PairArgs) -> error::Result<()> {
     let local = Local::from_env()?;
     let config = local.config().read()?;
     if config.disabled == Some(true) {
-        bail!("Pairing requires the background service; run `opencode service unset disabled` first");
+        bail!("Pairing requires the background service; run `lm9-opencode service unset disabled` first");
     }
     if args.remote && args.url.is_some() {
         bail!("--remote cannot be combined with --url");
@@ -91,8 +91,8 @@ fn links(urls: &[String], code: &str, expires_in: i64) -> String {
         .iter()
         .map(|url| {
             // `new URL(`/auth/connect/${code}`, url).href`.
-            opencode_api::js::parse_url(url)
-                .and_then(|base| opencode_api::js::join_url(&base, &format!("/auth/connect/{code}")))
+            lm9_opencode_api::js::parse_url(url)
+                .and_then(|base| lm9_opencode_api::js::join_url(&base, &format!("/auth/connect/{code}")))
                 .map_or_else(|_| format!("{url}/auth/connect/{code}"), String::from)
         })
         .collect();
@@ -100,7 +100,7 @@ fn links(urls: &[String], code: &str, expires_in: i64) -> String {
     // With four-word pairing (devices flag on), fall back to all URLs including loopback when none are non-loopback.
     let remote: Vec<&String> = urls
         .iter()
-        .filter(|url| !opencode_api::js::parse_url(url).is_ok_and(|url| is_loopback(url.host_str().unwrap_or(""))))
+        .filter(|url| !lm9_opencode_api::js::parse_url(url).is_ok_and(|url| is_loopback(url.host_str().unwrap_or(""))))
         .collect();
     let qr_urls: Vec<&String> = if devices && remote.is_empty() { urls.iter().collect() } else { remote };
     let mut lines = vec![
@@ -136,7 +136,7 @@ fn links(urls: &[String], code: &str, expires_in: i64) -> String {
 
 /// The SSH port-forwarding hint for a service on a loopback address, for stderr.
 fn ssh_hint(endpoint: &str) -> Option<String> {
-    let url = opencode_api::js::parse_url(endpoint).ok()?;
+    let url = lm9_opencode_api::js::parse_url(endpoint).ok()?;
     let host = url.host_str()?;
     if !["localhost", "127.0.0.1", "[::1]"].contains(&host) {
         return None;
@@ -148,7 +148,7 @@ fn ssh_hint(endpoint: &str) -> Option<String> {
             format!("  ssh -L {port}:{host}:{port} <host>"),
             format!("  If port {port} is busy locally, forward another port and use it in the link."),
             String::new(),
-            "  To connect from other devices, run `opencode service set hostname 0.0.0.0`.".into(),
+            "  To connect from other devices, run `lm9-opencode service set hostname 0.0.0.0`.".into(),
             String::new(),
         ]
         .join("\n")
@@ -199,7 +199,7 @@ async fn remote_url(local: &Local, client: &Client) -> error::Result<String> {
         let hostname = delegate::tunnel_hostname(&local.paths, &route).ok()??;
         let info = client.server_info().await.ok()?;
         info.urls.into_iter().find(|candidate| {
-            opencode_api::js::parse_url(candidate).is_ok_and(|url| url.host_str() == Some(hostname.as_str()))
+            lm9_opencode_api::js::parse_url(candidate).is_ok_and(|url| url.host_str() == Some(hostname.as_str()))
         })
     };
     let poll = async {
@@ -214,7 +214,7 @@ async fn remote_url(local: &Local, client: &Client) -> error::Result<String> {
         .await
         .map_err(|_| {
             err!(
-                "Timed out waiting for the remote tunnel; run `opencode pair --remote` again to retry.\nBehind an HTTP proxy, give the background service its address with `opencode service set env HTTPS_PROXY <url>` (and `NO_PROXY` for hosts to reach directly)."
+                "Timed out waiting for the remote tunnel; run `lm9-opencode pair --remote` again to retry.\nBehind an HTTP proxy, give the background service its address with `lm9-opencode service set env HTTPS_PROXY <url>` (and `NO_PROXY` for hosts to reach directly)."
             )
         })
 }
@@ -301,7 +301,7 @@ mod tests {
     #[test]
     fn server_urls_with_non_ascii_hosts_do_not_panic() {
         let url = "https://Bücher.example";
-        assert!(matches!(opencode_api::js::parse_url(url), Err(opencode_api::js::UrlError::NonAsciiHost(_))));
+        assert!(matches!(lm9_opencode_api::js::parse_url(url), Err(lm9_opencode_api::js::UrlError::NonAsciiHost(_))));
         assert!(links(&[url.into()], "abc", 600).contains("  https://Bücher.example/auth/connect/abc\n\n  ████"));
         assert_eq!(ssh_hint(url), None);
     }

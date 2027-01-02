@@ -6,16 +6,16 @@ use std::sync::OnceLock;
 use crate::path::realpath;
 
 /// Companion binary base names in lookup order: dedicated server first, legacy name second.
-pub const NAMES: [&str; 2] = ["opencode-server", "opencode"];
+pub const NAMES: [&str; 2] = ["lm9-opencode-server", "lm9-opencode"];
 
 /// The dedicated companion server's file name, preferred over legacy [`SERVER`].
-pub const COMPANION: &str = if cfg!(windows) { "opencode-server.exe" } else { "opencode-server" };
+pub const COMPANION: &str = if cfg!(windows) { "lm9-opencode-server.exe" } else { "lm9-opencode-server" };
 
 /// The bundled TypeScript binary's legacy file name.
-pub const SERVER: &str = if cfg!(windows) { "opencode.exe" } else { "opencode" };
+pub const SERVER: &str = if cfg!(windows) { "lm9-opencode.exe" } else { "lm9-opencode" };
 
 /// Marker file shipped beside standalone preview bundles; absent in unified installs.
-pub const VERSION_FILE: &str = "opencode.version";
+pub const VERSION_FILE: &str = "lm9-opencode.version";
 
 /// This executable's real path, as it was when first asked (at startup). An upgrade moves the running file away, and
 /// Linux's `current_exe` follows it there, so a client already open keeps the folder it was installed in.
@@ -25,8 +25,8 @@ pub fn executable() -> Option<&'static Path> {
     EXECUTABLE.get_or_init(executable).as_deref()
 }
 
-/// Default CLI display name when `OPENCODE_CLI_NAME` is unset: `opencode` when invoked under that name, otherwise
-/// `opencode-native` so preview installs and Cargo test binaries keep their existing name.
+/// Default CLI display name when `LM9_OPENCODE_CLI_NAME` is unset: `lm9-opencode` when invoked under that name, otherwise
+/// `lm9-opencode-native` so preview installs and Cargo test binaries keep their existing name.
 pub fn cli_name() -> &'static str {
     let invoked = std::env::args_os().next();
     cli_name_for(invoked.as_deref())
@@ -35,12 +35,12 @@ pub fn cli_name() -> &'static str {
 fn cli_name_for(arg0: Option<&std::ffi::OsStr>) -> &'static str {
     let is_opencode = arg0.map(Path::new).is_some_and(|path| {
         if cfg!(windows) {
-            path.file_stem().is_some_and(|stem| stem.eq_ignore_ascii_case("opencode"))
+            path.file_stem().is_some_and(|stem| stem.eq_ignore_ascii_case("lm9-opencode"))
         } else {
-            path.file_name().is_some_and(|name| name == "opencode")
+            path.file_name().is_some_and(|name| name == "lm9-opencode")
         }
     });
-    if is_opencode { "opencode" } else { "opencode-native" }
+    if is_opencode { "lm9-opencode" } else { "lm9-opencode-native" }
 }
 
 /// Whether `left` and `right` refer to the same underlying file (following symlinks and matching hard links).
@@ -102,7 +102,7 @@ mod tests {
         let real = |path: &Path| realpath(path).unwrap();
         let install = dir.path().join("lib");
         std::fs::create_dir_all(&install).unwrap();
-        let client = install.join(if cfg!(windows) { "opencode-native.exe" } else { "opencode-native" });
+        let client = install.join(if cfg!(windows) { "lm9-opencode-native.exe" } else { "lm9-opencode-native" });
         std::fs::write(&client, "client").unwrap();
         assert_eq!(beside(&client), None, "no server yet");
         std::fs::create_dir(install.join(SERVER)).unwrap();
@@ -110,7 +110,7 @@ mod tests {
         std::fs::remove_dir(install.join(SERVER)).unwrap();
         std::fs::write(install.join(SERVER), "server").unwrap();
         assert_eq!(beside(&client), Some(real(&install.join(SERVER))));
-        assert_eq!(beside(&install.join(SERVER)), None, "the client named opencode");
+        assert_eq!(beside(&install.join(SERVER)), None, "the client named lm9-opencode");
         // Companion name wins over legacy `SERVER`, and a self-pointing companion falls back to `SERVER`.
         let companion = install.join(COMPANION);
         std::fs::hard_link(&client, &companion).unwrap();
@@ -123,19 +123,19 @@ mod tests {
         std::fs::write(install.join(VERSION_FILE), "1.0.0\n").unwrap();
         assert_eq!(unified_server_beside(&client), None, "preview bundle has marker");
         std::fs::remove_file(install.join(VERSION_FILE)).unwrap();
-        assert_eq!(beside(&install.join(SERVER)), Some(real(&companion)), "client named opencode finds companion");
+        assert_eq!(beside(&install.join(SERVER)), Some(real(&companion)), "client named lm9-opencode finds companion");
         std::fs::remove_file(&companion).unwrap();
         assert_eq!(beside(&dir.path().join("missing")), None);
-        assert_eq!(cli_name_for(Some(std::ffi::OsStr::new("opencode"))), "opencode");
-        assert_eq!(cli_name_for(Some(std::ffi::OsStr::new("opencode-native"))), "opencode-native");
-        assert_eq!(cli_name_for(Some(std::ffi::OsStr::new("all-deadbeef"))), "opencode-native");
+        assert_eq!(cli_name_for(Some(std::ffi::OsStr::new("lm9-opencode"))), "lm9-opencode");
+        assert_eq!(cli_name_for(Some(std::ffi::OsStr::new("lm9-opencode-native"))), "lm9-opencode-native");
+        assert_eq!(cli_name_for(Some(std::ffi::OsStr::new("all-deadbeef"))), "lm9-opencode-native");
         #[cfg(unix)]
         {
             let bin = dir.path().join("bin");
             std::fs::create_dir_all(&bin).unwrap();
-            std::os::unix::fs::symlink(&client, bin.join("opencode-native")).unwrap();
+            std::os::unix::fs::symlink(&client, bin.join("lm9-opencode-native")).unwrap();
             std::fs::write(bin.join(SERVER), "someone else's").unwrap();
-            assert_eq!(beside(&bin.join("opencode-native")), Some(real(&install.join(SERVER))), "through the link");
+            assert_eq!(beside(&bin.join("lm9-opencode-native")), Some(real(&install.join(SERVER))), "through the link");
         }
     }
 }

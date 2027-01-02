@@ -3,11 +3,11 @@
 #
 #   1. builds the instrumented binary for the named target (`--target <triple>` keeps build scripts
 #      and proc macros uninstrumented):
-#        - `-Layout dll` (default, shipped Windows layout): instruments ONLY `opencode-desktop-library`
-#          (`opencode-desktop.dll`, with `OPENCODE_RUNE_BUNDLE_ASSETS=1` and externalized `i18n/`),
-#          builds `opencode-desktop-thin` (`opencode-desktop.exe`) uninstrumented, and stages them
+#        - `-Layout dll` (default, shipped Windows layout): instruments ONLY `lm9-opencode-desktop-library`
+#          (`lm9-opencode-desktop.dll`, with `LM9_OPENCODE_RUNE_BUNDLE_ASSETS=1` and externalized `i18n/`),
+#          builds `lm9-opencode-desktop-thin` (`lm9-opencode-desktop.exe`) uninstrumented, and stages them
 #          together in a fresh run folder;
-#        - `-Layout one-file`: retains the standalone `opencode-desktop.exe` training build;
+#        - `-Layout one-file`: retains the standalone `lm9-opencode-desktop.exe` training build;
 #   2. runs `-Train` inside a fresh sealed root as `<Train> --exe <staged exe> --raw <folder>` with
 #      `LLVM_PROFILE_FILE=<raw>\train-%m-%p.profraw` pre-populated (training commands running
 #      multiple cases should set `LLVM_PROFILE_FILE=<raw>\<case>-%m-%p.profraw` and exit normally so
@@ -94,7 +94,7 @@ function Invoke-Cargo([string[]] $Arguments) {
 # Build the instrumented app for the chosen layout. Clear any PGO-off/override env vars from the
 # caller's shell so the instrumented build is deterministic.
 $savedBuildEnv = @{}
-foreach ($k in @('OPENCODE_NO_PGO', 'OPENCODE_RUNE_PGO_USE', 'OPENCODE_RUNE_PGO_PROFILE', 'OPENCODE_RUNE_PGO_STAMP', 'OPENCODE_RUNE_BUNDLE_ASSETS')) {
+foreach ($k in @('LM9_OPENCODE_NO_PGO', 'LM9_OPENCODE_RUNE_PGO_USE', 'LM9_OPENCODE_RUNE_PGO_PROFILE', 'LM9_OPENCODE_RUNE_PGO_STAMP', 'LM9_OPENCODE_RUNE_BUNDLE_ASSETS')) {
     $savedBuildEnv[$k] = [Environment]::GetEnvironmentVariable($k)
     [Environment]::SetEnvironmentVariable($k, $null)
 }
@@ -103,17 +103,17 @@ $appBin = Join-Path $targetDir "$triple/release"
 try {
     if ($Layout -eq 'dll') {
         # Match apps/installer/scripts/package.ps1: externalize non-English locales into i18n/ beside
-        # opencode-desktop.exe so opencode-desktop.dll carries the exact shipped asset/codegen layout.
-        $env:OPENCODE_RUNE_BUNDLE_ASSETS = '1'
-        & (Join-Path $root 'apps/desktop/scripts/release.ps1') -Target $triple -Cargo $Cargo -Package opencode-desktop-library -Instrument
+        # lm9-opencode-desktop.exe so lm9-opencode-desktop.dll carries the exact shipped asset/codegen layout.
+        $env:LM9_OPENCODE_RUNE_BUNDLE_ASSETS = '1'
+        & (Join-Path $root 'apps/desktop/scripts/release.ps1') -Target $triple -Cargo $Cargo -Package lm9-opencode-desktop-library -Instrument
         if ($LASTEXITCODE -ne 0) { throw 'the instrumented DLL build failed' }
-        # Build the thin loader WITHOUT instrumentation so only opencode-desktop.dll writes counts.
-        Invoke-Cargo @('build', '--release', '--target', $triple, '-p', 'opencode-desktop-thin')
+        # Build the thin loader WITHOUT instrumentation so only lm9-opencode-desktop.dll writes counts.
+        Invoke-Cargo @('build', '--release', '--target', $triple, '-p', 'lm9-opencode-desktop-thin')
 
         New-Item -ItemType Directory -Force $stageDir | Out-Null
-        $exe = Join-Path $stageDir 'opencode-desktop.exe'
-        $dll = Join-Path $stageDir 'opencode-desktop.dll'
-        Copy-Item -LiteralPath (Join-Path $appBin 'opencode-desktop-thin.exe') -Destination $exe -Force
+        $exe = Join-Path $stageDir 'lm9-opencode-desktop.exe'
+        $dll = Join-Path $stageDir 'lm9-opencode-desktop.dll'
+        Copy-Item -LiteralPath (Join-Path $appBin 'lm9-opencode-desktop-thin.exe') -Destination $exe -Force
         Copy-Item -LiteralPath (Join-Path $appBin 'opencode_desktop_app.dll') -Destination $dll -Force
         $i18nSrc = Join-Path $appBin 'i18n'
         if (-not (Test-Path -LiteralPath $i18nSrc -PathType Container)) {
@@ -125,9 +125,9 @@ try {
         Copy-Item -LiteralPath (Join-Path $root 'THIRD_PARTY_NOTICES.md') -Destination (Join-Path $stageDir 'THIRD_PARTY_NOTICES.md') -Force
         $instrumentedBinary = $dll
     } else {
-        & (Join-Path $root 'apps/desktop/scripts/release.ps1') -Target $triple -Cargo $Cargo -Package opencode-desktop -Instrument
+        & (Join-Path $root 'apps/desktop/scripts/release.ps1') -Target $triple -Cargo $Cargo -Package lm9-opencode-desktop -Instrument
         if ($LASTEXITCODE -ne 0) { throw 'the instrumented one-file build failed' }
-        $exe = Join-Path $appBin 'opencode-desktop.exe'
+        $exe = Join-Path $appBin 'lm9-opencode-desktop.exe'
         $instrumentedBinary = $exe
     }
 } finally {
@@ -141,11 +141,11 @@ try {
 $trainEnv = @{
     LLVM_PROFILE_FILE                     = Join-Path $raw 'train-%m-%p.profraw'
     RUNE_DIRS_ROOT                        = $sealedRoot
-    OPENCODE_RUNE_HOME                    = $sealedRoot
-    OPENCODE_RUNE_OTEL                    = '0'
-    OPENCODE_RUNE_HOLD_UPDATER_DORMANT    = '1'
-    OPENCODE_RUNE_PGO_LAYOUT              = $Layout
-    OPENCODE_RUNE_PGO_INSTRUMENTED_BINARY = $instrumentedBinary
+    LM9_OPENCODE_RUNE_HOME                    = $sealedRoot
+    LM9_OPENCODE_RUNE_OTEL                    = '0'
+    LM9_OPENCODE_RUNE_HOLD_UPDATER_DORMANT    = '1'
+    LM9_OPENCODE_RUNE_PGO_LAYOUT              = $Layout
+    LM9_OPENCODE_RUNE_PGO_INSTRUMENTED_BINARY = $instrumentedBinary
 }
 $savedTrainEnv = @{}
 foreach ($k in $trainEnv.Keys) {
@@ -182,7 +182,7 @@ $maxFnCount = if ("$maxFnLine" -match '^Maximum function count:\s*(\d+)') { [int
 if ($maxFnCount -le 0) { throw "the profile has zero execution counts: $maxFnLine" }
 
 # Prove the flushed profile carries real app functions from the instrumented DLL (not only a stub
-# or thin loader: opencode-desktop-thin does not depend on opencode_desktop).
+# or thin loader: lm9-opencode-desktop-thin does not depend on opencode_desktop).
 $appShowLines = @(& $profdata show --function=opencode_desktop $out)
 if ($LASTEXITCODE -ne 0) { throw 'llvm-profdata show --function=opencode_desktop failed' }
 $appShownLine = ($appShowLines | Select-String '^Functions shown:' | Select-Object -First 1).Line

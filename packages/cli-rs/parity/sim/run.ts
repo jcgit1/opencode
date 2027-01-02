@@ -9,8 +9,8 @@ import { cp, mkdir, rm, stat, writeFile } from "node:fs/promises"
 import { homedir } from "node:os"
 import path from "node:path"
 import { Schema } from "effect"
-import { Handshake } from "@opencode/protocol/simulation"
-import { Terminal } from "@opencode/protocol/simulation/terminal"
+import { Handshake } from "@lm9opencode/protocol/simulation"
+import { Terminal } from "@lm9opencode/protocol/simulation/terminal"
 import { applyMasks } from "../lib/app"
 import { writeFixture, type Fixture } from "../lib/cells"
 import { buildRust, command, parseSides, parityRoot, sandbox, type Sandbox, type Side } from "../cli/client"
@@ -27,7 +27,7 @@ const WAIT = 30_000
 const password = "sim-parity"
 const CLOCK = path.join(import.meta.dir, "clock.ts")
 // The instant at which a side's simulated clock starts, shared by its server and client through the side's real
-// start (`OPENCODE_DRIVE_SINCE`), so their message IDs sort on one timeline. A scenario's date must not depend on when
+// start (`LM9_OPENCODE_DRIVE_SINCE`), so their message IDs sort on one timeline. A scenario's date must not depend on when
 // the run happens: the server derives its `core/date` instruction from it, and a run that crosses midnight would
 // change that instruction between the two sides' servers, which start seconds apart, so only one screen would show
 // the "Instructions updated" row (H.2/session-open, 20261127-234831). 06:00 UTC is at least six hours from local
@@ -79,7 +79,7 @@ stopAll()
 process.exit(failed ? 1 : 0)
 
 async function runScenario(name: string, scenario: SimScenario) {
-  const box = await sandbox({ OPENCODE_PASSWORD: password })
+  const box = await sandbox({ LM9_OPENCODE_PASSWORD: password })
   const labels = sides[0] === sides[1] ? [sides[0], `${sides[1]}2`] : sides
   const results = []
   for (const [index, side] of sides.entries()) results.push(await runSide(box, side, labels[index], scenario))
@@ -191,13 +191,13 @@ async function runSide(box: Sandbox, side: Side, label: string, scenario: SimSce
     }),
   )
   const configDir = path.join(box.root, "opencode-config")
-  await Bun.write(path.join(configDir, "opencode.jsonc"), JSON.stringify(serverConfig(scenario), null, 2))
+  await Bun.write(path.join(configDir, "lm9-opencode.jsonc"), JSON.stringify(serverConfig(scenario), null, 2))
   const registry = path.join(box.root, "drive")
   // The fixed clock every side's processes share: Rust reads the variables itself, and each TS process gets the
   // preload that reads them.
   const clock: Record<string, string> = {
-    OPENCODE_DRIVE_NOW: String(scenario.now ?? DEFAULT_NOW),
-    OPENCODE_DRIVE_SINCE: String(Date.now()),
+    LM9_OPENCODE_DRIVE_NOW: String(scenario.now ?? DEFAULT_NOW),
+    LM9_OPENCODE_DRIVE_SINCE: String(Date.now()),
   }
   const start = (side: Side, args: string[]) => {
     const cmd = command(side, args)
@@ -221,11 +221,11 @@ async function runSide(box: Sandbox, side: Side, label: string, scenario: SimSce
   try {
     const server = spawn(start("ts", ["serve", "--port", "0"]), box, log("server.stderr"), log("server.stdout"), {
       ...clock,
-      OPENCODE_SIMULATE: "1",
-      OPENCODE_DRIVE: "server",
+      LM9_OPENCODE_SIMULATE: "1",
+      LM9_OPENCODE_DRIVE: "server",
       DRIVE_REGISTRY_DIR: registry,
-      OPENCODE_DB: ":memory:",
-      OPENCODE_CONFIG_DIR: configDir,
+      LM9_OPENCODE_DB: ":memory:",
+      LM9_OPENCODE_CONFIG_DIR: configDir,
     })
     stopped.push(() => server.kill(9))
     const serverUrl = await waitFor(
@@ -280,9 +280,9 @@ async function runSide(box: Sandbox, side: Side, label: string, scenario: SimSce
       log("client.stdout"),
       {
         ...clock,
-        OPENCODE_DRIVE: side,
+        LM9_OPENCODE_DRIVE: side,
         DRIVE_REGISTRY_DIR: registry,
-        OPENCODE_DRIVE_RENDERER: "headless",
+        LM9_OPENCODE_DRIVE_RENDERER: "headless",
         TERM: "xterm-256color",
       },
     )

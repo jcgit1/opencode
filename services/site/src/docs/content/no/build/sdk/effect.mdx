@@ -1,13 +1,13 @@
 ---
 title: "Effect-SDK"
-description: "Kjør OpenCode i et Effect-program med @opencode/sdk/effect, det Effect-native innebygde SDK-et."
+description: "Kjør LM9 OpenCode i et Effect-program med @lm9opencode/sdk/effect, det Effect-native innebygde SDK-et."
 ---
 
-`@opencode/sdk/effect` er det innebygde SDK-et for Effect. Operasjoner returnerer Effects og Streams med definerte typer.
+`@lm9opencode/sdk/effect` er det innebygde SDK-et for Effect. Operasjoner returnerer Effects og Streams med definerte typer.
 Når Scope-objektet som eier verten, lukkes, frigjøres ruteren, Location-tjenestene, fiberne og plugin-registreringene.
 
 ```sh
-bun add @opencode/sdk effect@4.0.1
+bun add @lm9opencode/sdk effect@4.0.1
 ```
 
 ## Lag en vert
@@ -15,12 +15,12 @@ bun add @opencode/sdk effect@4.0.1
 Lag verten inne i `Effect.scoped`, og bruk deretter de genererte API-gruppene eller `sessions`-aliaset.
 
 ```ts
-import { AbsolutePath, Location, OpenCode } from "@opencode/sdk/effect"
+import { AbsolutePath, Location, LM9 OpenCode } from "@lm9opencode/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.scoped(
   Effect.gen(function* () {
-    const opencode = yield* OpenCode.create()
+    const lm9-opencode = yield* LM9 OpenCode.create()
     const session = yield* opencode.sessions.create({
       location: Location.Ref.make({ directory: AbsolutePath.make("/workspace") }),
     })
@@ -36,7 +36,7 @@ const session = await Effect.runPromise(program)
 ```
 
 Den innebygde verten bruker samme skjemaverdier, deklarerte feil, forespørselsalternativer og Streams som
-`@opencode/client/effect`.
+`@lm9opencode/client/effect`.
 
 ```ts
 const info = yield* opencode.server.info()
@@ -52,18 +52,18 @@ i bakgrunnen.
 import { Effect, Stream } from "effect"
 
 yield* opencode.events.subscribe().pipe(
-  Stream.runForEach((event) => Effect.logInfo("OpenCode event", { type: event.type })),
+  Stream.runForEach((event) => Effect.logInfo("LM9 OpenCode event", { type: event.type })),
   Effect.forkScoped,
 )
 ```
 
 ## Tilpass
 
-Tilpass OpenCode-forekomsten din ved å registrere Effect-plugins. Bruk den innebygde
+Tilpass LM9 OpenCode-forekomsten din ved å registrere Effect-plugins. Bruk den innebygde
 verten til å tilpasse agenter, modeller, verktøy og annen atferd:
 
 ```ts
-import { Plugin } from "@opencode/plugin/effect"
+import { Plugin } from "@lm9opencode/plugin/effect"
 import { Effect } from "effect"
 
 const plugin = Plugin.define({
@@ -87,16 +87,16 @@ hooks, transforms, verktøy og hele pluginkonteksten.
 
 ## Layer
 
-Bruk `OpenCode.layer()` når den innebygde verten skal være en applikasjonstjeneste.
+Bruk `LM9 OpenCode.layer()` når den innebygde verten skal være en applikasjonstjeneste.
 
 ```ts
-import { OpenCode } from "@opencode/sdk/effect"
+import { LM9 OpenCode } from "@lm9opencode/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.gen(function* () {
-  const opencode = yield* OpenCode.Service
+  const lm9-opencode = yield* LM9 OpenCode.Service
   return yield* opencode.server.info()
 })
 
-const health = await Effect.runPromise(program.pipe(Effect.provide(OpenCode.layer())))
+const health = await Effect.runPromise(program.pipe(Effect.provide(LM9 OpenCode.layer())))
 ```

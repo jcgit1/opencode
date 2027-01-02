@@ -1,5 +1,5 @@
 //! Experimental media galleries for files named in assistant inline code
-//! (`packages/session-ui/src/media/*`, `opencode#68464`): images and video in an aspect-aware
+//! (`packages/session-ui/src/media/*`, `lm9-opencode#68464`): images and video in an aspect-aware
 //! bento layout and audio as compact players, under each line or at the end of a reply, plus a
 //! turn-level summary gallery above the footer and tool-result deduplication.
 
@@ -415,7 +415,7 @@ fn start_player(source: &str, waker: Option<&Waker>, kind: ClipKind) -> Player {
 
 #[inline(never)]
 fn failed_clip_button_inner(p: &Pal, key: String, name: &str, focus_ring: bool) -> El {
-    let label = opencode_i18n::t!("common.open");
+    let label = lm9_opencode_i18n::t!("common.open");
     let btn = el()
         .key(key)
         .role("button")
@@ -452,7 +452,7 @@ pub(crate) fn inline_play_pill(
     loading: bool,
 ) -> El {
     let lead = if loading {
-        opencode_ui::widgets::loader().size(14.0).color(p.text).build(&crate::palette::kit(p))
+        lm9_opencode_ui::widgets::loader().size(14.0).color(p.text).build(&crate::palette::kit(p))
     } else {
         icon(glyph, 14.0).color(p.text)
     };

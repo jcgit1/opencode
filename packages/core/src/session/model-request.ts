@@ -16,7 +16,7 @@ import {
   TextPart,
   type StreamOptions,
   type ToolDefinition,
-} from "@opencode/ai/effect"
+} from "@lm9opencode/ai/effect"
 import type {
   SessionCompaction,
   SessionContext,
@@ -24,15 +24,15 @@ import type {
   SessionRequest,
   SessionRequestKind,
   SessionTitle,
-} from "@opencode/plugin/effect/session"
-import type { Agent } from "@opencode/schema/agent"
-import type { Model } from "@opencode/schema/model"
-import type { Content } from "@opencode/schema/tool"
+} from "@lm9opencode/plugin/effect/session"
+import type { Agent } from "@lm9opencode/schema/agent"
+import type { Model } from "@lm9opencode/schema/model"
+import type { Content } from "@lm9opencode/schema/tool"
 import { Cause, Context, Effect, Layer, Option, Result, Stream } from "effect"
 import { HttpClientRequest, HttpClientResponse } from "effect/http"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
-import { FSUtil } from "@opencode/util/fs-util"
-import { Global } from "@opencode/util/global"
+import { makeLocationNode } from "@lm9opencode/util/effect/app-node"
+import { FSUtil } from "@lm9opencode/util/fs-util"
+import { Global } from "@lm9opencode/util/global"
 import { App } from "../app.js"
 import { Database } from "../database/database.js"
 import { Environment } from "../environment/index.js"
@@ -491,7 +491,7 @@ export interface Interface {
   readonly title: (input: Input) => Effect.Effect<Prepared<SessionTitle>>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/SessionModelRequest") {}
+export class Service extends Context.Service<Service, Interface>()("@lm9opencode/SessionModelRequest") {}
 
 const replaceCodeModeParallel = (system: Array<SystemPart>): Array<SystemPart> => {
   const first = system[0]

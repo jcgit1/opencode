@@ -2,7 +2,7 @@
 // face, the close button, the latest turn's TIME and TPS, MEMLOG in debug builds, and at the far
 // end the motion tools. Loaded only when the bar is visible and the window is not narrow.
 
-const ui = require("@opencode/ui");
+const ui = require("@lm9opencode/ui");
 
 let _turn = null;
 function getTurn() {

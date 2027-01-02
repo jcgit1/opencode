@@ -5,8 +5,8 @@ use crate::support::{self, Fake, Harness, Log, WAIT, deref_harness, user};
 use std::sync::Arc;
 use std::time::Duration;
 
-use opencode_api::generated::V2Event;
-use opencode_tui::Deps;
+use lm9_opencode_api::generated::V2Event;
+use lm9_opencode_tui::Deps;
 use serde_json::{Value, json};
 
 const LOCATION: &str = "/project";

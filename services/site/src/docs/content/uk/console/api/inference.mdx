@@ -23,7 +23,7 @@ curl -X POST "https://opencode.ai/inference/openai/v1/chat/completions" \
 
 Замініть `<token>` на [особистий API-ключ](/console/api#personal-api-keys) або
 [ключ сервісного облікового запису](/console/api#service-accounts), створений у [Console](https://opencode.ai/console).
-Платні моделі вимагають цього заголовка. Чат-моделі тарифу Free доступні лише з OpenCode; інші клієнти отримують
+Платні моделі вимагають цього заголовка. Чат-моделі тарифу Free доступні лише з LM9 OpenCode; інші клієнти отримують
 HTTP `403`, навіть із API-ключем. З інших клієнтів використовуйте платні моделі або [підписку Go](/console/go).
 
 ```text
@@ -166,7 +166,7 @@ OpenAI і Anthropic та в `usageMetadata` для Gemini. Потоки пові
   "prompt_tokens": 1200,
   "completion_tokens": 300,
   "cost": 0.00412,
-  "opencode": {
+  "lm9-opencode": {
     "billing_source": "balance",
     "list_cost": 0.00412,
     "tokens": { "input": 1200, "output": 300, "reasoning": 120, "cache_read": 8000, "cache_write_5m": 0, "cache_write_1h": 0 }
@@ -179,7 +179,7 @@ OpenAI і Anthropic та в `usageMetadata` для Gemini. Потоки пові
 | `cost`                    | Долари США, списані з вашого балансу. `0` для безкоштовних моделей і для використання [Go](/console/go) у межах його лімітів. Із власним ключем провайдера — оцінка того, скільки стягує ваш провайдер, якщо він не повідомляє власну суму. Відсутнє, коли модель не має ціни. |
 | `opencode.billing_source` | `free`, `balance`, `go`, `go-plus` або `byok` (власний ключ провайдера).                                                      |
 | `opencode.list_cost`      | Долари США за ціною моделі, включно з піковими годинами й ціноутворенням для довгого контексту.                               |
-| `opencode.estimated`      | `true`, коли `cost` — оцінка за ціною моделі, а не сума, яку стягнув OpenCode. Установлюється лише з власним ключем провайдера. |
+| `opencode.estimated`      | `true`, коли `cost` — оцінка за ціною моделі, а не сума, яку стягнув LM9 OpenCode. Установлюється лише з власним ключем провайдера. |
 | `opencode.allowance`      | Лише Go: скільки запит зарахував до ваших [лімітів використання](/console/go#usage-limits) у доларах місячного ліміту тарифу. |
 | `opencode.tokens`         | Токени, за які нараховано плату. `input` не враховує токенів, прочитаних із кешу або записаних до нього; `output` включає `reasoning`. |
 

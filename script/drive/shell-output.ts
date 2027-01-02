@@ -1,18 +1,18 @@
 import { Effect, Stream } from "effect"
-import { Llm, OpenCodeDriver } from "opencode-drive"
+import { Llm, OpenCodeDriver } from "lm9-opencode-drive"
 
 const label = process.env.DEMO_LABEL ?? "AFTER"
 
 // Run from the repository root with `opencode-drive run script/drive/shell-output.ts`.
-// Set OPENCODE_DEV to an immutable base worktree and DEMO_LABEL=BEFORE for comparison.
+// Set LM9_OPENCODE_DEV to an immutable base worktree and DEMO_LABEL=BEFORE for comparison.
 // Only the conversation is simulated; shell execution and output reads are real.
 export default OpenCodeDriver.use(
   {
-    opencode: { dev: process.env.OPENCODE_DEV ?? process.cwd() },
+    opencode: { dev: process.env.LM9_OPENCODE_DEV ?? process.cwd() },
     keepArtifacts: true,
     tui: { recording: true, keypressOverlay: true, viewport: { cols: 90, rows: 30 } },
     config: { autoupdate: false, username: "Demo" },
-    tuiConfig: { theme: { name: "opencode", mode: "dark" }, animations: false, tabs: { mode: "off" } },
+    tuiConfig: { theme: { name: "lm9-opencode", mode: "dark" }, animations: false, tabs: { mode: "off" } },
     project: {
       git: true,
       files: {

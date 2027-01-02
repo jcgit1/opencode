@@ -1,18 +1,18 @@
 ---
 title: "Console-modeller"
-description: "Udvalgte modeller til kodning, betaling efter forbrug og API-adgang via OpenCode Console."
+description: "Udvalgte modeller til kodning, betaling efter forbrug og API-adgang via LM9 OpenCode Console."
 ---
 
-OpenCode Console tilbyder en liste over modeller, der er testet og verificeret af OpenCode-teamet. Log ind, tilføj kredit, og hent en
-API-nøgle for at bruge dem med OpenCode eller en anden kodningsagent.
+LM9 OpenCode Console tilbyder en liste over modeller, der er testet og verificeret af LM9 OpenCode-teamet. Log ind, tilføj kredit, og hent en
+API-nøgle for at bruge dem med LM9 OpenCode eller en anden kodningsagent.
 
-Console fungerer som enhver anden udbyder i OpenCode. Det er **helt valgfrit**, og du kan bruge enhver anden udbyder
-i stedet. For et abonnement med inkluderet forbrug, se [OpenCode Go](/console/go).
+Console fungerer som enhver anden udbyder i LM9 OpenCode. Det er **helt valgfrit**, og du kan bruge enhver anden udbyder
+i stedet. For et abonnement med inkluderet forbrug, se [LM9 OpenCode Go](/console/go).
 
 ## Sådan fungerer det
 
 1. Log ind på [Console](https://opencode.ai/console), angiv dine faktureringsoplysninger, tilføj kredit, og kopiér din API-nøgle.
-2. Kør `/connect` i TUI'en, vælg OpenCode-udbyderen med betaling efter forbrug, og indsæt din API-nøgle.
+2. Kør `/connect` i TUI'en, vælg LM9 OpenCode-udbyderen med betaling efter forbrug, og indsæt din API-nøgle.
 
    ```text
    /connect
@@ -28,7 +28,7 @@ Du betaler pr. anmodning og kan tilføje kredit til din konto.
 
 ## Endpoints
 
-Du kan også få adgang til modellerne direkte gennem følgende API-endpoints. Chatmodeller på gratisniveauet kræver OpenCode;
+Du kan også få adgang til modellerne direkte gennem følgende API-endpoints. Chatmodeller på gratisniveauet kræver LM9 OpenCode;
 brug betalte modeller eller [Go](/console/go) fra andre klienter.
 
 For hver model vises det API, den selv understøtter, men alle tekstmodeller virker også via de andre API'er, fordi Console oversætter anmodningerne. Se [Base URL'er](/console/harnesses#base-urls) for den fulde oversigt.
@@ -153,10 +153,10 @@ For hver model vises det API, den selv understøtter, men alle tekstmodeller vir
 
 </div>
 
-Disse AI SDK-pakker er til applikationer, der kalder endpoints direkte. Hvis du vil vælge en [model](/models) i OpenCode,
+Disse AI SDK-pakker er til applikationer, der kalder endpoints direkte. Hvis du vil vælge en [model](/models) i LM9 OpenCode,
 skal du bruge formatet `opencode/<model-id>`:
 
-```jsonc title="opencode.jsonc"
+```jsonc title="lm9-opencode.jsonc"
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "opencode/gpt-6.1-sol",
@@ -182,7 +182,7 @@ Brug din OpenCode Console-API-nøgle med endpointet `https://opencode.ai/inferen
 
 ```bash
 curl https://opencode.ai/inference/systemone/v1/systemone \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "jev-1.14",
@@ -200,7 +200,7 @@ Du kan stille flere spørgsmål i én anmodning. Jev evaluerer dem parallelt og 
 
 ```bash
 curl https://opencode.ai/inference/systemone/v1/systemone \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "jev-1.14",
@@ -232,7 +232,7 @@ Brug `jev-1.13-free` for at bruge den tidsbegrænsede gratis model, som kører J
 
 ```bash
 curl https://opencode.ai/inference/systemone/v1/systemone \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gemini-decision-1",
@@ -255,7 +255,7 @@ og `opencode/<model-id>` vælger dem ikke. Kald dem på deres native API med en 
 
 ```bash
 curl https://opencode.ai/inference/openai/v1/images/generations \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gpt-image-2.5-sunburst",
@@ -270,12 +270,12 @@ Google tager sine native `contents` og `generationConfig`, og xAI sine native va
 ### Embedding-modeller
 
 `text-embedding-3-small`, `qwen3-embedding-8b` og de øvrige embedding-modeller i tabellen ovenfor omdanner tekst til
-vektorer. OpenCode bruger dem ikke til chat, så de vises aldrig i `/models`, og gratisniveauet omfatter dem ikke.
+vektorer. LM9 OpenCode bruger dem ikke til chat, så de vises aldrig i `/models`, og gratisniveauet omfatter dem ikke.
 [Go](/console/go#embedding-models) omfatter nogle af dem. Kald dem på OpenAIs Embeddings-API med en Console-nøgle.
 
 ```bash
 curl https://opencode.ai/inference/openai/v1/embeddings \
-  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "Authorization: Bearer $LM9_OPENCODE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "text-embedding-3-small",
@@ -421,7 +421,7 @@ I Console betaler du efter forbrug. Nedenfor står priserne **pr. 1 mio. tokens*
 
 **DeepSeek V4.1 Flash 1214 Fast:** Denne hurtige version er midlertidig og kun tilgængelig i en begrænset periode.
 
-Du kan muligvis se [billige modeller](/models) som Haiku, Nano eller Flash i din forbrugshistorik. OpenCode bruger disse
+Du kan muligvis se [billige modeller](/models) som Haiku, Nano eller Flash i din forbrugshistorik. LM9 OpenCode bruger disse
 modeller til at generere sessionstitler.
 
 <Callout>
@@ -457,20 +457,20 @@ Embedding-modeller opkræver kun for input-tokens. Priserne er **pr. 1 mio. toke
 
 ### Gratis modeller
 
-- DeepSeek V4.1 Flash 1214 Free er gratis på OpenCode i en begrænset periode. Udbyderen følger en politik om nul dataopbevaring og bruger ikke dine data til modeltræning.
-- MiMo-V2.6-Flash Free er tilgængelig på OpenCode i en begrænset periode. Teamet bruger tiden på at indsamle feedback.
-- Nemotron 3.5 Lightning Free er tilgængelig på OpenCode i en begrænset periode. Teamet bruger tiden på at indsamle feedback og forbedre modellen.
-- Nemotron 3.5 Super VL Free er tilgængelig på OpenCode i en begrænset periode. Teamet bruger tiden på at indsamle feedback og forbedre modellen.
-- Crux-Alpha Free er en stealth-model, der er gratis på OpenCode i en begrænset periode. Teamet bruger tiden på at indsamle feedback og forbedre modellen, og dine data kan blive brugt til træning.
-- Big Pickle er en stealth-model, der er gratis på OpenCode i en begrænset periode. Teamet bruger tiden på at indsamle feedback og forbedre modellen.
-- Tidepool Alpha Free er en stealth-model, der er gratis på OpenCode i en begrænset periode. Teamet bruger tiden på at indsamle feedback og forbedre modellen.
-- Iceman Free er en stealth-model, der er gratis på OpenCode i en begrænset periode. Teamet bruger tiden på at indsamle feedback og forbedre modellen.
-- Beam Free er gratis på OpenCode i en begrænset periode. Udbyderen bruger ikke dine data til modeltræning og opbevarer dem i 30 dage af sikkerhedshensyn. Den er ikke tilgængelig i Angola, Belarus, Cambodja, Kina (inklusive Hongkong og Macao), Cuba, Den Demokratiske Republik Congo, Ækvatorialguinea, Iran, Irak, Laos, Libyen, Nigeria, Nordkorea, Rusland, Syrien, Turkmenistan, Usbekistan, Venezuela eller regionerne Krim, Donetsk og Luhansk i Ukraine.
-- Flint 1.1 Free er gratis på OpenCode i en begrænset periode. Teamet bruger tiden på at indsamle feedback og forbedre modellen.
-- Hy4.1 flash Free er gratis på OpenCode i en begrænset periode. Udbyderen følger en politik om nul dataopbevaring og bruger ikke dine data til modeltræning.
-- Jev 1.13 Free er tilgængelig på OpenCode i en begrænset periode.
+- DeepSeek V4.1 Flash 1214 Free er gratis på LM9 OpenCode i en begrænset periode. Udbyderen følger en politik om nul dataopbevaring og bruger ikke dine data til modeltræning.
+- MiMo-V2.6-Flash Free er tilgængelig på LM9 OpenCode i en begrænset periode. Teamet bruger tiden på at indsamle feedback.
+- Nemotron 3.5 Lightning Free er tilgængelig på LM9 OpenCode i en begrænset periode. Teamet bruger tiden på at indsamle feedback og forbedre modellen.
+- Nemotron 3.5 Super VL Free er tilgængelig på LM9 OpenCode i en begrænset periode. Teamet bruger tiden på at indsamle feedback og forbedre modellen.
+- Crux-Alpha Free er en stealth-model, der er gratis på LM9 OpenCode i en begrænset periode. Teamet bruger tiden på at indsamle feedback og forbedre modellen, og dine data kan blive brugt til træning.
+- Big Pickle er en stealth-model, der er gratis på LM9 OpenCode i en begrænset periode. Teamet bruger tiden på at indsamle feedback og forbedre modellen.
+- Tidepool Alpha Free er en stealth-model, der er gratis på LM9 OpenCode i en begrænset periode. Teamet bruger tiden på at indsamle feedback og forbedre modellen.
+- Iceman Free er en stealth-model, der er gratis på LM9 OpenCode i en begrænset periode. Teamet bruger tiden på at indsamle feedback og forbedre modellen.
+- Beam Free er gratis på LM9 OpenCode i en begrænset periode. Udbyderen bruger ikke dine data til modeltræning og opbevarer dem i 30 dage af sikkerhedshensyn. Den er ikke tilgængelig i Angola, Belarus, Cambodja, Kina (inklusive Hongkong og Macao), Cuba, Den Demokratiske Republik Congo, Ækvatorialguinea, Iran, Irak, Laos, Libyen, Nigeria, Nordkorea, Rusland, Syrien, Turkmenistan, Usbekistan, Venezuela eller regionerne Krim, Donetsk og Luhansk i Ukraine.
+- Flint 1.1 Free er gratis på LM9 OpenCode i en begrænset periode. Teamet bruger tiden på at indsamle feedback og forbedre modellen.
+- Hy4.1 flash Free er gratis på LM9 OpenCode i en begrænset periode. Udbyderen følger en politik om nul dataopbevaring og bruger ikke dine data til modeltræning.
+- Jev 1.13 Free er tilgængelig på LM9 OpenCode i en begrænset periode.
 
-Hvis du vil skjule gratis modeller i OpenCode, skal du angive `OPENCODE_DISABLE_FREE_MODELS=1`. Se [gratis modeller](/models#free-models).
+Hvis du vil skjule gratis modeller i LM9 OpenCode, skal du angive `LM9_OPENCODE_DISABLE_FREE_MODELS=1`. Se [gratis modeller](/models#free-models).
 
 [Kontakt os](mailto:help@anoma.ly), hvis du har spørgsmål.
 
@@ -544,7 +544,7 @@ Del Console-modeller med dit team fra et [arbejdsområde](/console/workspaces). 
 Der findes mange modeller, men kun få fungerer godt som kodningsagenter. Udbydere varierer også i konfiguration,
 ydeevne og kvalitet, så en model, der tilgås gennem en gateway som OpenRouter, kan yde anderledes.
 
-<Callout type="tip">Vi testede en udvalgt gruppe modeller og udbydere, der fungerer godt med OpenCode.</Callout>
+<Callout type="tip">Vi testede en udvalgt gruppe modeller og udbydere, der fungerer godt med LM9 OpenCode.</Callout>
 
 Sådan sammensatte vi kataloget:
 
@@ -561,4 +561,4 @@ Vi byggede Console for at:
 1. **Benchmarke** de bedste modeller og udbydere til kodningsagenter.
 2. Tilbyde **den højeste kvalitet** uden at nedgradere ydeevnen eller route til billigere udbydere.
 3. Videregive **prisfald** ved at sælge til kostpris med avance kun til at dække behandlingsgebyrer.
-4. Undgå **lock-in**: brug Console med enhver kodningsagent, eller brug en anden udbyder med OpenCode.
+4. Undgå **lock-in**: brug Console med enhver kodningsagent, eller brug en anden udbyder med LM9 OpenCode.
